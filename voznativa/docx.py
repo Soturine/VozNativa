@@ -47,6 +47,7 @@ _HEADING = re.compile(r"(?i)^(?:heading|ttulo|titulo|título|title)\s*\d*$")
 _RUN = re.compile(r"<w:r(?:\s[^>]*)?>(.*?)</w:r>", re.S)
 _RPR = re.compile(r"<w:rPr>.*?</w:rPr>|<w:rPr/>", re.S)
 _TEXT = re.compile(r"<w:t(?:\s[^>]*)?>(.*?)</w:t>|<w:t\s*/>", re.S)
+_PARAGRAPH_OPEN = re.compile(r"<w:p(?:\s[^>]*)?>")
 # Children of a run that only carry text (anything else protects the paragraph).
 _RUN_TEXT_ONLY = re.compile(r"^(?:\s*(?:<w:rPr>.*?</w:rPr>|<w:rPr/>|<w:t(?:\s[^>]*)?>.*?</w:t>|<w:t\s*/>|"
                             r"<w:lastRenderedPageBreak/>))*\s*$", re.S)
@@ -182,7 +183,7 @@ def extract(path: str | Path) -> dict:
 
 
 def _new_paragraph(xml_p: str, info: dict, text: str) -> str:
-    open_tag = re.match(r"<w:p(?:\s[^>]*)?>", xml_p).group(0)
+    open_tag = _PARAGRAPH_OPEN.match(xml_p).group(0)
     attr = ' xml:space="preserve"' if text != text.strip() or "  " in text else ""
     run = f"<w:r>{info['first_rpr']}<w:t{attr}>{escape(text)}</w:t></w:r>"
     return f"{open_tag}{info['p_pr']}{run}</w:p>"
@@ -260,10 +261,16 @@ def check(original: str | Path, candidate: str | Path, allowed: list[str] | None
             continue
         pid = f"p{n}"
         changed.append(pid)
-        if _analyse(pa)["reasons"] or sa["nested"]:
+        source_info = _analyse(pa)
+        candidate_info = _analyse(pb)
+        if source_info["reasons"] or sa["nested"]:
             problems.append(f"{pid} was protected and changed")
         elif allowed is not None and pid not in allowed:
             problems.append(f"{pid} changed without being listed")
+        elif (candidate_info["reasons"] or sb["nested"]
+              or _PARAGRAPH_OPEN.match(pa).group(0) != _PARAGRAPH_OPEN.match(pb).group(0)
+              or any(source_info[key] != candidate_info[key] for key in ("p_pr", "first_rpr"))):
+            problems.append(f"{pid} formatting or structure changed")
     # Everything between paragraphs (section properties, tables' grid and cell properties...) is identical.
     def gaps(xml, spans):
         out, cursor = [], 0
