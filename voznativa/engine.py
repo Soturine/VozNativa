@@ -321,7 +321,7 @@ def validate_candidate(original: str, candidate: str, context: dict, profile: di
 
 def skill_prompt(text: str, context: dict, profile: dict | None = None, explicit: dict | None = None,
                  protect: list[str] | tuple = (), facts: list[str] | None = None, budget_words: int = 6000,
-                 inline_references: bool = False, project=None) -> str:
+                 inline_references: bool = False, project=None, mode: str | None = None) -> str:
     """The prompt the Agent Skill hands to the host agent (``voznativa
     rewrite-prompt``): same findings, targets and plan as ``rewrite``, so the
     agent acting as the model gets what the engine would send. Moved here from
@@ -332,7 +332,8 @@ def skill_prompt(text: str, context: dict, profile: dict | None = None, explicit
                                                     context["register"]["value"]), context, text)
                 if context["task"] != "create" else None)
     targets = transformation_targets(text, context, profile, explicit) if context["task"] != "create" else None
-    the_plan = planner_mod.plan(text, context, profile, explicit, protect, report=findings) if findings else None
+    the_plan = (planner_mod.plan(text, context, profile, explicit, protect, report=findings, mode=mode)
+                if findings else None)
     return build_prompt(text, context, contract_mod.resolve(context, profile, explicit, text),
                         select(context, budget_words=budget_words), facts=facts or [],
                         inline_references=inline_references, protect=protect, findings=findings,
@@ -361,7 +362,7 @@ def _rewrite(text: str, context: dict, provider: Provider, profile: dict | None 
             judge_provider: Provider | None = None, facts: list[str] | None = None,
             project=None, budget_words: int = 6000, inline_references: bool = True,
             protect: list[str] | tuple = (), force: bool = False, judge_votes: int = 2,
-            document: dict | None = None) -> dict:
+            document: dict | None = None, mode: str | None = None) -> dict:
     voice_contract = contract_mod.resolve(context, profile, explicit, text)
     genre = context["genre"]["value"]
     channel = explicit_channel(context)
@@ -373,7 +374,9 @@ def _rewrite(text: str, context: dict, provider: Provider, profile: dict | None 
     # A text can be free of editorial problems and still not be what was asked
     # for (an e-mail requested as a WhatsApp message): only skip the model when
     # there is neither a finding nor a requested destination.
-    the_plan = planner_mod.plan(text, context, profile, explicit, protect, report=before) if before else None
+    # v0.11: the mode the request declared shapes the plan the writer sees (V105-GAP-16 in the engine path)
+    the_plan = (planner_mod.plan(text, context, profile, explicit, protect, report=before, mode=mode)
+                if before else None)
     decision = {"editorial": before["decision"] if before else None, "targets": targets,
                 **({"plan": {k: the_plan[k] for k in ("decision", "scope", "summary", "warnings")}}
                    if the_plan else {})}

@@ -345,7 +345,7 @@ def cmd_rewrite_prompt(args):
     facts = [_read(f) for f in args.fact or []]
     _emit(None, skill_prompt(text, context, profile, explicit, protect=_protected(args), facts=facts,
                              budget_words=args.budget, inline_references=args.inline_refs,
-                             project=scan(args.repo) if args.repo else None))
+                             project=scan(args.repo) if args.repo else None, mode=args.mode))
 
 
 def _provider(spec: str | None, candidates_files: list[str] | None, timeout: float, env: str = "inherit",
@@ -629,7 +629,8 @@ def _rewrite_text(args, text_only: bool | None = None, *, render_html: bool = Tr
     force = bool(args.force) or (args.mode or "").upper() in ("POLISH", "ADAPT")
     common = dict(candidates=args.candidates, judge_provider=judge, facts=facts,
                   project=scan(args.repo) if args.repo else None, budget_words=args.budget,
-                  protect=protect, force=force, judge_votes=args.judge_votes)
+                  protect=protect, force=force, judge_votes=args.judge_votes,
+                  mode=(args.mode or "").upper() if (args.mode or "").upper() in ("POLISH", "ADAPT") else None)
     long_form = context["task"] != "create" and (
         args.long_form == "on" or (args.long_form == "auto" and len(text.split()) > 1.5 * args.segment_words))
     if long_form:
@@ -672,7 +673,8 @@ def _rewrite_dry_run(args, text: str, context: dict, resolved: dict) -> int:
     deterministic = args.mode in _DETERMINISTIC_MODES
     long_form = not deterministic and context["task"] != "create" and (
         args.long_form == "on" or (args.long_form == "auto" and len(text.split()) > 1.5 * args.segment_words))
-    the_plan = plan(text, context)
+    mode = (args.mode or "").upper()
+    the_plan = plan(text, context, mode=mode if mode in ("POLISH", "ADAPT") else None)
     report = {"kind": "voznativa.rewrite.dry_run", "schema_version": 1, "provider_called": False,
               "decision": the_plan["decision"], "summary": the_plan.get("summary"),
               "would_call_model": not deterministic and (context["task"] == "create" or
@@ -1105,6 +1107,9 @@ def build_parser() -> argparse.ArgumentParser:
         _protect_args(p)
         if name == "rewrite-prompt":
             p.add_argument("--inline-refs", action="store_true", help="embed reference text instead of paths")
+            p.add_argument("--mode", choices=[m for m in _PLAN_MODES if m != "CREATE"],
+                           help="editorial mode chosen from the user's request; shapes the plan in the prompt "
+                                "(POLISH/ADAPT allow changing prose sentences, they do not require it)")
             p.set_defaults(func=cmd_rewrite_prompt)
         else:
             # v0.9 CP1: options that a config file can set default to None here ("not given");

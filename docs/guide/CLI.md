@@ -1097,7 +1097,7 @@ options:
 ## `voznativa rewrite-prompt`
 
 ```text
-usage: voznativa rewrite-prompt [-h] [--profile PROFILE] [--set SET] [--budget BUDGET] [--task {rewrite,audit,create,profile,compare}] [--genre GENRE] [--channel CHANNEL] [--register REGISTER] [--audience AUDIENCE] [--region REGION] [--region-strength REGION_STRENGTH] [--community COMMUNITY] [--slang-strength SLANG_STRENGTH] [--epoch EPOCH] [--fact FACT] [--voice-sample VOICE_SAMPLE] [--voice-channel VOICE_CHANNEL] [--repo REPO] [--document-profile DOCUMENT_PROFILE] [--attr NAME=VALUE] [--attrs-file ATTRS_FILE] [--context-proposal CONTEXT_PROPOSAL] [--protect PROTECT] [--protect-file PROTECT_FILE] [--inline-refs] text
+usage: voznativa rewrite-prompt [-h] [--profile PROFILE] [--set SET] [--budget BUDGET] [--task {rewrite,audit,create,profile,compare}] [--genre GENRE] [--channel CHANNEL] [--register REGISTER] [--audience AUDIENCE] [--region REGION] [--region-strength REGION_STRENGTH] [--community COMMUNITY] [--slang-strength SLANG_STRENGTH] [--epoch EPOCH] [--fact FACT] [--voice-sample VOICE_SAMPLE] [--voice-channel VOICE_CHANNEL] [--repo REPO] [--document-profile DOCUMENT_PROFILE] [--attr NAME=VALUE] [--attrs-file ATTRS_FILE] [--context-proposal CONTEXT_PROPOSAL] [--protect PROTECT] [--protect-file PROTECT_FILE] [--inline-refs] [--mode {PRESERVE,REVIEW,PROOFREAD,POLISH,ADAPT}] text
 
 positional arguments:
   text                  text to rewrite (or the request, with --task create)
@@ -1138,6 +1138,10 @@ options:
   --protect-file PROTECT_FILE
                         file with one protected term per line
   --inline-refs         embed reference text instead of paths
+  --mode {PRESERVE,REVIEW,PROOFREAD,POLISH,ADAPT}
+                        editorial mode chosen from the user's request; shapes the plan in the
+                        prompt (POLISH/ADAPT allow changing prose sentences, they do not require
+                        it)
 ```
 
 ## `voznativa route`

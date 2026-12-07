@@ -174,6 +174,11 @@ def plan(text: str, context: dict, profile: dict | None = None, explicit: dict |
         rows_by_paragraph[sent.paragraph].append(rows[-1])
 
     suggestions = _apply_mode(rows, mode) if mode else []
+    # v0.11: a sentence a finding asks to change is "required"; one opened only by the declared mode is
+    # "permitted" (the writer may keep it when it already serves the request); a kept one has no authority
+    for r in rows:
+        r["authority"] = (None if r["op"] == "keep" else
+                          "required" if any(x["id"] != "requested_mode" for x in r["reasons"]) else "permitted")
 
     paragraphs = []
     for p, group in sorted(rows_by_paragraph.items()):
@@ -187,7 +192,9 @@ def plan(text: str, context: dict, profile: dict | None = None, explicit: dict |
                     r["op"], r["note"] = "keep", "may change only to fit the rewritten paragraph"
         else:
             op = max((r["op"] for r in members), key=OP_RANK.get, default="keep")
-        paragraphs.append({"index": p, "op": op})
+        paragraphs.append({"index": p, "op": op,
+                           "authority": None if op == "keep" else
+                           "required" if any(r["authority"] == "required" for r in members) else "permitted"})
 
     must_change = [t for t in targets if t["differs"]]
     acted = [r for r in rows if r["op"] != "keep"]
@@ -337,10 +344,15 @@ def prompt_block(p: dict) -> str | None:
         why = "; ".join(f'{x["priority"]} {x["family"]}: "{x["text"]}" -> {x["suggestion"]}' for x in r["reasons"])
         extra = (" | preservar: " + ", ".join(r["preserve"][:6])) if r["preserve"] else ""
         link = " | depende da frase anterior: mantenha a ligação" if r["depends_on_previous"] else ""
-        lines.append(f"- {tag}: {OP_LABEL[r['op']]} [{why}]{extra}{link}")
+        label = OP_LABEL[r["op"]]
+        if r.get("authority") == "permitted":
+            label = f"pode {label} se isso servir ao pedido; manter também vale se a frase já o atende"
+        lines.append(f"- {tag}: {label} [{why}]{extra}{link}")
     for para in p["paragraphs"]:
         if para["op"] == "paragraph_rewrite":
-            lines.append(f"- parágrafo {para['index'] + 1}: reescreva o parágrafo inteiro (padrão de parágrafo)")
+            lines.append(f"- parágrafo {para['index'] + 1}: " + (
+                "pode reescrever o parágrafo inteiro se isso servir ao pedido; manter também vale"
+                if para.get("authority") == "permitted" else "reescreva o parágrafo inteiro (padrão de parágrafo)"))
     c = p["consistency"]
     keep = [f"tratamento: {', '.join(c['form_of_address'])}"] if c["form_of_address"] else []
     keep += [f"termos do domínio: {', '.join(c['domain_terms'])}"] if c["domain_terms"] else []
