@@ -17,7 +17,7 @@ credentials included). The empty directory only keeps a tool-using agent from
 finding the caller's project by default. Real isolation needs the CLI's own
 switches (``claude -p --tools ""``, ``codex exec --sandbox read-only``,
 ``gemini --sandbox``), a container or an OS sandbox; ``agent_cli_warnings()``
-flags known agent CLIs launched without them. ``env="minimal"`` passes only
+flags known agent CLIs launched without them. ``env="minimal"`` (the default since 0.11) passes only
 what a CLI needs to start plus the names in ``env_allow``.
 
 The prompt text itself is untrusted: the engine wraps it in delimiters whose
@@ -46,7 +46,10 @@ MAX_OUTPUT_BYTES = 2_000_000
 # Variables a CLI usually needs to start; everything else stays out with env="minimal".
 MINIMAL_ENV = ("PATH", "PATHEXT", "HOME", "USERPROFILE", "HOMEDRIVE", "HOMEPATH", "APPDATA", "LOCALAPPDATA",
                "SYSTEMROOT", "SYSTEMDRIVE", "COMSPEC", "WINDIR", "TEMP", "TMP", "TMPDIR", "LANG", "LC_ALL",
-               "LC_CTYPE", "TERM", "XDG_CONFIG_HOME", "XDG_CACHE_HOME", "XDG_DATA_HOME")
+               "LC_CTYPE", "TERM", "XDG_CONFIG_HOME", "XDG_CACHE_HOME", "XDG_DATA_HOME",
+               # encoding settings, no secrets: without them a Python model process printed in the
+               # locale code page while the engine, run under PYTHONUTF8=1, decoded UTF-8 (v0.11)
+               "PYTHONUTF8", "PYTHONIOENCODING")
 # Known agent CLIs and the argument that turns their tools off or sandboxes them.
 AGENT_CLIS = {
     "claude": (("--tools", "--disallowedTools", "--disallowed-tools"), 'claude -p --tools ""'),
@@ -127,9 +130,9 @@ _CREDENTIAL_NAME = ("KEY", "TOKEN", "SECRET", "PASSWORD", "PASSWD", "CREDENTIAL"
 
 
 def inherited_credential_warnings(env: str, environ: dict | None = None) -> list[str]:
-    """v0.10 CP13 (V08-GAP-23): ``--provider-env inherit`` stays the default in 0.10 (a stricter default
-    could break the CLI's own login), but the user is told when it hands credential-like variables to the
-    model process. Names only, never values; the default is meant to change to ``minimal`` in 0.11."""
+    """v0.10 CP13 (V08-GAP-23): the user is told when ``--provider-env inherit`` hands credential-like
+    variables to the model process. Names only, never values. Since 0.11 ``minimal`` is the default and
+    ``inherit`` must be asked for explicitly."""
     if env != "inherit":
         return []
     environ = os.environ if environ is None else environ
@@ -138,8 +141,8 @@ def inherited_credential_warnings(env: str, environ: dict | None = None) -> list
         return []
     shown = ", ".join(names[:5]) + (f" and {len(names) - 5} more" if len(names) > 5 else "")
     return [f"--provider-env inherit passes {len(names)} credential-like variable(s) to the model command "
-            f"({shown}); use --provider-env minimal, plus --provider-env-allow for the one the CLI needs. "
-            "The default becomes 'minimal' in 0.11."]
+            f"({shown}); the default --provider-env minimal keeps them out (add --provider-env-allow for the "
+            "one the CLI needs)."]
 
 
 def agent_cli_warnings(argv: list[str]) -> list[str]:
@@ -311,7 +314,7 @@ class CommandProvider:
     retries: int = 1          # extra tries after a transient failure (timeout, crash, non-zero exit, empty answer)
     backoff: float = 2.0      # seconds, doubled after each failure
     errors: list = field(default_factory=list)
-    env: str = "inherit"      # "inherit" | "minimal"
+    env: str = "minimal"      # "minimal" (default since 0.11) | "inherit"
     env_allow: tuple = ()     # extra variable names kept with env="minimal"
     max_output_bytes: int = MAX_OUTPUT_BYTES
     warnings: list = field(default_factory=list)

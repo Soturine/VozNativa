@@ -19,7 +19,7 @@ class InheritWarning(unittest.TestCase):
 
     def test_provider_carries_the_warning(self):
         with mock.patch.dict(os.environ, {"DEMO_SECRET": "v"}, clear=False):
-            inherit = CommandProvider(["python", "-c", "print(1)"])
+            inherit = CommandProvider(["python", "-c", "print(1)"], env="inherit")  # explicit since 0.11
             minimal = CommandProvider(["python", "-c", "print(1)"], env="minimal")
         self.assertTrue(any("credential-like" in w for w in inherit.warnings))
         self.assertFalse(any("credential-like" in w for w in minimal.warnings))

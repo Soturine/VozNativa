@@ -84,7 +84,7 @@ class CommandProviderLimits(unittest.TestCase):
         script = "import os, json; print(json.dumps(sorted(os.environ)))"
         os.environ["VOZNATIVA_FAKE_SECRET_TOKEN"] = "fake-value"
         try:
-            inherited = json.loads(CommandProvider([PY, "-c", script]).generate("x")[0])
+            inherited = json.loads(CommandProvider([PY, "-c", script], env="inherit").generate("x")[0])  # explicit since 0.11
             minimal = json.loads(CommandProvider([PY, "-c", script], env="minimal").generate("x")[0])
             allowed = json.loads(CommandProvider([PY, "-c", script], env="minimal",
                                                  env_allow=("VOZNATIVA_FAKE_SECRET_TOKEN",)).generate("x")[0])

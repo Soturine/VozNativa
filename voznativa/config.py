@@ -37,7 +37,7 @@ PROJECT_FILE = ".voznativa.toml"
 KEYS: dict[str, tuple[type | tuple, object, bool]] = {
     "cmd": (str, None, False),
     "judge_cmd": (str, None, False),
-    "provider_env": (str, "inherit", False),
+    "provider_env": (str, "minimal", False),   # v0.11: minimal by default (was inherit)
     "provider_env_allow": (list, [], False),
     # v0.9 CP2: chat-API provider. The URL decides where the text goes: user file or flag only.
     "api_url": (str, None, False),
