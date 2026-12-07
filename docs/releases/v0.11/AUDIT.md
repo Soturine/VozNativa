@@ -35,7 +35,7 @@ Inventário de `git ls-files` (script fora do repositório, reproduzível). **Co
 | Gerados (Observatory) | 7 | a regenerar no CP12 |
 | Outros (raiz, plugin, workflow) | 20 | workflow: só `workflow_dispatch` (conferido antes do push) |
 
-Módulos sem nenhum teste que os importe diretamente: `features`, `numerals`, `corpus/prepare`, `corpus/verify`, `__main__`. Todos são usados por código testado (`features` por `profile` e `drift`; `numerals` por `spans`; `corpus/prepare` e `corpus/verify` pela CLI do corpus e pelos scripts que `test_corpus_cli` exercita; `__main__` é a entrada da CLI). Nenhum é código morto; a cobertura é indireta, e cobertura de linha não é cobertura semântica.
+Módulos sem nenhum teste que os importe diretamente: `features`, `numerals`, `corpus/prepare`, `corpus/verify`, `__main__`. **Correção (A-20, medido):** uma versão anterior deste parágrafo dizia que `corpus/prepare` e `corpus/verify` eram cobertos indiretamente por `test_corpus_cli`; a cobertura por módulo (`coverage run --branch` da suíte inteira, árvore dedicada em `55a482f`) mostrou **0%** nos dois: `test_corpus_cli` só testa o nome do arquivo de execução. `features` (96%) e `numerals` (97%) são de fato cobertos por `profile`, `drift` e `spans`; `__main__` (0%) e a `cli` (57%) são exercitados sobretudo por subprocesso, que a medição em processo não conta. Total do produto: 87,8% das linhas. Cobertura de linha não é cobertura semântica.
 
 ## Achados e decisões
 
@@ -57,6 +57,8 @@ Módulos sem nenhum teste que os importe diretamente: `features`, `numerals`, `c
 | A-15 | Testes herdados e desta rodada | Assertiva (estático) achou 1 `WEAK_ORACLE`: `test_v011_private_corpus::test_deterministic` só comparava duas chamadas no mesmo processo, e a fixture usava `hash()` (aleatório por processo) | dogfood Assertiva 1.2.0; mutante `_bucket` com `hash()` | **IMPROVE** (feito): reprodutibilidade entre processos com `PYTHONHASHSEED` diferentes e semente diferente muda a partição; o teste novo mata o mutante, o antigo não |
 | A-17 | `judge.prompt` no engine | O juiz no laço julga equivalência sem ver o pedido; numa adaptação que condensa (post de 60 palavras), rejeita as omissões que o pedido exige. O próprio texto do bloco de alertas fala em "depende do pedido", que o juiz não recebe | campanha prospectiva, P08: engine sem juiz entrega (pedido 4,8), engine com juiz devolve o original nas 2 execuções | **IMPROVE** (próximo passo): o pedido e o destino vão ao juiz; omissão exigida pelo destino não reprova; fato mantido continua tendo de ser fiel |
 | A-18 | Skill v0.11 | Mais erro crítico julgado que a v0.10.5 no conjunto prospectivo (35% × 18%), concentrado em P07 (pedido contraditório) e P03 | campanha prospectiva | **INVESTIGATE**: mais repetições em P03/P07 e ablação com e sem `--mode` antes de qualquer conclusão |
+| A-19 | `compare._span_issues` | `span_missing`/`span_added` críticos disparam também quando só a **forma** muda: fala passada do travessão para aspas, numeral romano escrito em algarismos, nome trocado pela sigla, grafia histórica de nome atualizada. Precisão medida (A-02): 0,06 e 0,00 | rótulos do juiz nas 108 saídas de desenvolvimento | **FIXED (mecanismo)**: classes de forma com `rewording` (ver seção abaixo); mudança de conteúdo continua `critical` |
+| A-20 | `corpus/prepare`, `corpus/verify` | 0% de cobertura: a escada de status das fontes (catalogada → fonte verificada → acesso verificado → conector pronto) não tinha teste; o manifesto afirmava cobertura indireta que não existia | `coverage` por módulo | **FIXED**: `evals/test_v011_corpus_ladder.py` (19 testes, rede substituída por dublês; 7 mutantes do critério de promoção, todos mortos) |
 | A-16 | Harness do dogfood | O `assertiva audit --execute` abortou com violação de somente-leitura porque o **agente desenvolvedor** importou código da mesma árvore durante a medição (`__pycache__`) | mensagem do Assertiva | registro de erro do próprio procedimento; refeito numa árvore dedicada que ninguém toca |
 
 ## Privacy gate sob controles sintéticos (A-10)
@@ -107,7 +109,7 @@ Limites que continuam: o gate não vê o que vai a um provider (isso é papel do
 
 Leitura: **severidade não é precisão.** `negation_changed` e `span_added` críticos tiveram 0 violação confirmada nesta amostra; `modality_changed` é a única família crítica com precisão razoável. Os mais frequentes (`possible_addition`, `possible_omission`) acertam um terço ou menos, e quase metade quando se soma o contextual. Famílias com 0 ou quase 0 violação em dezenas de alertas (`predicate_missing`, `role_or_order_swapped`, `relation_invented`, `span_repeated`, `qualifier_added`) bloqueiam reescritas válidas sem proteger nada nesta amostra. Limites: um juiz modelo, uma amostra (12 textos, desenvolvimento), saídas de uma geração de modelos; nenhuma revisão humana.
 
-**Decisão A-02 (implementada, V011-GAP-08):** `DELEGATE_TO_AGENT` para achados `major` sem crítico: com juiz disponível, o engine passa a enviar cada alerta como pergunta contextual ao juiz, com a evidência, em vez de devolver `needs_review` sem consultá-lo; sem juiz, nada muda. Achados `critical` continuam bloqueando (invariantes não são enfraquecidos), mas o **mecanismo** das famílias críticas com precisão baixa (`negation_changed`, `span_added`, `span_missing`) fica `IMPROVE`: a contagem global e o alinhamento por similaridade 0,5 tratam como perda uma negação que passou para a frase vizinha. Negação: feito (A-11). `span_added` e `span_missing`: continuam `IMPROVE`; na campanha prospectiva, `span_missing` crítico reprovou todas as tentativas do engine em P06.
+**Decisão A-02 (implementada, V011-GAP-08):** `DELEGATE_TO_AGENT` para achados `major` sem crítico: com juiz disponível, o engine passa a enviar cada alerta como pergunta contextual ao juiz, com a evidência, em vez de devolver `needs_review` sem consultá-lo; sem juiz, nada muda. Achados `critical` continuam bloqueando (invariantes não são enfraquecidos), mas o **mecanismo** das famílias críticas com precisão baixa (`negation_changed`, `span_added`, `span_missing`) fica `IMPROVE`: a contagem global e o alinhamento por similaridade 0,5 tratam como perda uma negação que passou para a frase vizinha. Negação: feito (A-11). `span_added` e `span_missing`: mudanças só de forma feitas (A-19); os críticos restantes dependem de contexto. Na campanha prospectiva, `span_missing` crítico reprovou todas as tentativas do engine em P06 (a medir na reexecução).
 
 ## Negação crítica explicada por reformulação (A-11, medição)
 
@@ -122,6 +124,27 @@ Mecanismo novo em `compare` (dados em `markers_pt_br.json`, `comparison.implicit
 | Negação plantada nos 19 originais (12 de desenvolvimento, 10 prospectivos, quando aplicável) | 18 | 18 |
 
 O controle de negação plantada achou duas versões intermediárias erradas antes do commit: "deixou de passar" → "passa" (cessativo já é marcador de negação, não segunda negação) e "não duráveis" → "duráveis" numa frase que também trocou "caduca" por "perde a validade". As duas viraram teste (`evals/test_v011_negation_rewording.py`, 13 casos, frases sintéticas com membros da classe que não aparecem na campanha; 8 falham no código anterior). Limite: a classe foi identificada a partir desta amostra; a generalização foi verificada só com frases sintéticas e com o controle plantado, não com corpus novo rotulado.
+
+## Span crítico explicado por mudança de forma (A-19, medição)
+
+Os rótulos do juiz para os 51 alertas críticos de span das 108 saídas de desenvolvimento mostraram quatro mecanismos de **forma**, com o conteúdo mantido; `compare._span_forms` os nomeia em `rewording` e muda só a severidade:
+
+| Classe | Exemplo da amostra | Regra | Severidade |
+|---|---|---|---|
+| `quote_marks_on_source_words` | fala com travessão passada para aspas; termo técnico posto entre aspas | as palavras entre aspas estão no original, na mesma ordem (comparação sem acento e sem pontuação) | `info` |
+| `numeral_form` | "capítulo IV" → "capítulo 4" | romano de duas letras ou mais e algarismo com o mesmo valor, pareados um a um | `info` |
+| `acronym` | "Biblioteca Virtual em Saúde" → "BVS" | as palavras perdidas formam, com as iniciais das maiúsculas do original (conectivos saltados), a sigla que a candidata traz; ou o inverso | `info` se o original define a sigla, senão `major` (pergunta ao juiz) |
+| `spelling_variant` | "Annunciada" → "Anunciada", "Siva" → "Shiva" | mesma chave ortográfica: dígrafos históricos (ph, th, rh, sh, y) e letras dobradas simplificados | `major` (escolha editorial para o revisor) |
+
+| Medição (108 saídas, sem âncoras, rótulos do juiz) | Antes (`0c3f164`) | Depois |
+|---|---|---|
+| `span_added` crítico | 18 (0 violação, 6 contextual, 12 aceitável) | 7 (0 violação, 6 contextual, 1 aceitável); 11 `info`, todos aceitáveis |
+| `span_missing` crítico | 33 (2 violação, 16 contextual, 15 aceitável) | 25 (2 violação, 15 contextual, 8 aceitável); 2 `info` e 6 `major`, nenhum violação |
+| Alerta rotulado `violation` rebaixado | — | 0 |
+| Estado das saídas | 42 `fail` | 35 `fail`, 13 `review_required` |
+| Mudança de conteúdo plantada nos originais (palavra trocada dentro de citação, citação removida, nome trocado, sigla alterada, número alterado, citação inventada, romano trocado por outro valor): alerta crítico | 91 de 115 | 91 de 115 (nenhum perdido) |
+
+Os 24 não detectados do controle plantado já escapavam antes: nome trocado (20 de 78) e sigla alterada (4 de 8) quando a mesma entidade aparece em outro ponto do texto, porque a verificação de entidade é por presença. Fica registrado como limite do mecanismo, fora desta mudança. Testes: `evals/test_v011_span_forms.py` (13 casos sintéticos, cada classe nos dois sentidos: a mudança de forma e uma mudança de conteúdo do mesmo formato; 4 falham no código anterior). Uma letra só ("V.") não conta como numeral; "Mario" → "Maria" e "Mariana" → "Marina" seguem críticos. O script de replay pulava alertas `info` e desalinhava os rótulos depois de um rebaixamento; foi corrigido antes desta medição (a base não muda). Limite: as classes vieram desta amostra; a generalização foi verificada com frases sintéticas e com o controle plantado, não com corpus novo rotulado. Os críticos restantes (contagens como "dois" com referentes distintos, "Brasil" retirado de "Supremo Tribunal Federal do Brasil", citação reescrita) dependem de contexto e continuam bloqueando.
 
 ## Qualificação do juiz por controles de resposta conhecida
 

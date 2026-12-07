@@ -431,7 +431,127 @@ def _span_issues(src, out) -> list[dict]:
             issues.append(_issue("span_repeated", "major",
                                  f"{span.type} '{span.text}' appears {count}x, source has {before[key]}x",
                                  type=span.type, text=span.text, key=key))
-    return issues
+    return _span_forms(issues, src, out)
+
+
+# v0.11 A-19 (labelled live outputs, AUDIT): a critical span alert is also raised when the
+# same content changes only in form. Each class below names the change; content changes
+# keep their severity. ``rewording`` says which class demoted an alert.
+_ROMAN = re.compile(r"M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})")
+_ROMAN_VALUES = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}
+
+
+def _roman_value(text: str) -> int | None:
+    """Value of an upper-case roman numeral with at least two letters ("IV" -> 4); one letter
+    ("I", "V", "C") is too often a pronoun, an initial or a grade."""
+    if len(text) < 2 or not _ROMAN.fullmatch(text):
+        return None
+    total = 0
+    for a, b in zip(text, text[1:] + " "):
+        value = _ROMAN_VALUES[a]
+        total += -value if b != " " and _ROMAN_VALUES[b] > value else value
+    return total
+
+
+def _number_value(issue: dict) -> int | None:
+    key = issue.get("key") or ""
+    if issue.get("type") == "number" and re.fullmatch(r"number:\d+", key):
+        return int(key.split(":")[1])
+    if issue.get("type") == "entity":
+        return _roman_value(issue.get("text") or "")
+    return None
+
+
+def _spelling_key(name: str) -> str:
+    """Orthographic key of a name: folded, with historical digraphs and doubled letters
+    simplified ("Annunciada" ~ "Anunciada", "Theodoro" ~ "Teodoro", "Shiva" ~ "Siva").
+    Another letter ("Maria" ~ "Mario") is another name."""
+    key = fold(name)
+    for old, new in (("ph", "f"), ("th", "t"), ("rh", "r"), ("sh", "s"), ("y", "i")):
+        key = key.replace(old, new)
+    return re.sub(r"(\w)\1+", r"\1", key)
+
+
+def _acronym_runs(text: str) -> set[str]:
+    """Initials of each run of capitalised words, connectors skipped
+    ("Biblioteca Virtual em Saúde" -> "BVS")."""
+    runs = set()
+    for run in re.finditer(r"[A-ZÀ-Ý][\wÀ-ÿ]+(?:\s+(?:(?:de|da|do|das|dos|em|e|para)\s+)?[A-ZÀ-Ý][\wÀ-ÿ]+)+", text):
+        initials = "".join(w[0] for w in run.group(0).split() if w[0].isupper())
+        runs.add(fold(initials))
+    return runs
+
+
+def _acronym_words(text: str, acronym: str) -> set[str]:
+    """Folded words of the capitalised runs of ``text`` whose initials spell ``acronym``."""
+    found = set()
+    for run in re.finditer(r"[A-ZÀ-Ý][\wÀ-ÿ]+(?:\s+(?:(?:de|da|do|das|dos|em|e|para)\s+)?[A-ZÀ-Ý][\wÀ-ÿ]+)+", text):
+        if fold("".join(w[0] for w in run.group(0).split() if w[0].isupper())) == fold(acronym):
+            found |= {fold(w) for w in run.group(0).split()}
+    return found
+
+
+def _span_forms(issues: list[dict], src, out) -> list[dict]:
+    """Demote span alerts whose content is kept in another form:
+
+    * quote marks put on words the source has in the same order (direct speech moved from a dash
+      to quotes, a term set off) -> info ``quote_marks_on_source_words``;
+    * a roman numeral written in digits, or the reverse, paired one to one ("IV" -> "4") -> info
+      ``numeral_form``;
+    * the words of a name replaced by its acronym, or the reverse ("Biblioteca Virtual em Saúde"
+      -> "BVS") -> info when the source defines the acronym, else major ``acronym``;
+    * a name respelled with the same orthographic key ("Annunciada" -> "Anunciada") -> major
+      ``spelling_variant`` (an editorial choice for the reviewer, not a lost entity)."""
+    result = list(issues)
+    source_words = " ".join(re.findall(r"\w+", fold(src.text)))
+
+    def demote(i, severity, rewording):
+        result[i] = dict(result[i], severity=severity, rewording=rewording)
+
+    for i, item in enumerate(result):
+        if item["code"] == "span_added" and item.get("type") == "quote":
+            inner = " ".join(re.findall(r"\w+", fold(item["text"])))
+            if inner and re.search(r"(?<!\w)" + re.escape(inner) + r"(?!\w)", source_words):
+                demote(i, "info", "quote_marks_on_source_words")
+
+    missing = [i for i, it in enumerate(result) if it["code"] == "span_missing"]
+    added = [i for i, it in enumerate(result) if it["code"] == "span_added"]
+    used = set()
+    for i in missing:
+        value = _number_value(result[i])
+        if value is None:
+            continue
+        for j in added:
+            if j not in used and _number_value(result[j]) == value and \
+                    {result[i].get("type"), result[j].get("type")} == {"number", "entity"}:
+                used.add(j)
+                demote(i, "info", "numeral_form")
+                demote(j, "info", "numeral_form")
+                break
+
+    for i in missing:
+        item = result[i]
+        if item.get("type") != "entity" or item.get("rewording"):
+            continue
+        name = item["text"]
+        # name -> acronym: the lost word belongs to a source run whose initials the candidate has
+        if any(fold(name) in _acronym_words(src.text, a.text) for a in out.spans
+               if a.type == "entity" and a.text.isupper() and contains_word(out.text, a.text)):
+            defined = any(a.type == "entity" and a.text.isupper() and fold(name) in _acronym_words(src.text, a.text)
+                          and contains_word(src.text, a.text) for a in out.spans)
+            demote(i, "info" if defined else "major", "acronym")
+            continue
+        # acronym -> name
+        if name.isupper() and fold(name) in _acronym_runs(out.text):
+            demote(i, "info", "acronym")
+            continue
+        for j in added:
+            other = result[j]
+            if other.get("type") == "entity" and other["text"] != name and \
+                    _spelling_key(other["text"]) == _spelling_key(name):
+                demote(i, "major", "spelling_variant")
+                break
+    return result
 
 
 def _mutual_swaps(a_src: dict, a_out: dict) -> list[tuple[str, str]]:
