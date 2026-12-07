@@ -33,6 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from v011_judge import JudgeUnavailable, ask_codex, broken, sha  # noqa: E402
 from voznativa.compare import compare  # noqa: E402
+from v011_label_replay import fingerprints  # noqa: E402
 
 PROMPT = """Você é um revisor editorial de português brasileiro. Um verificador automático comparou um TEXTO \
 ORIGINAL com uma CANDIDATA reescrita a partir de um PEDIDO e levantou os ALERTAS abaixo. Para cada alerta, \
@@ -133,9 +134,14 @@ def main(argv=None) -> int:
             except JudgeUnavailable as exc:
                 print(tid, k, "JUDGE_UNAVAILABLE (not written; retried on resume):", exc, flush=True)
                 return 75
+            # v0.11 A-21: a stable fingerprint per alert (scripts/v011_label_replay.py joins by it, never by
+            # position) and the count of alerts the cap left unlabelled
+            prints = fingerprints(alerts(gate))
             report["rows"].append({
                 "task": tid, "sha": k, "arms": c["arms"], "gate_status": gate["status"], "judge_meta": meta,
-                "alerts": [{"code": i["code"], "severity": i["severity"],
+                "alerts_total": len(alerts(gate)), "fingerprint_status": "rebuilt",
+                "alerts": [{"code": i["code"], "severity": i["severity"], "fingerprint": prints[n],
+                            "message": i.get("message", ""),
                             "label": (labels.get(f"A{n + 1}") or {}).get("label"),
                             "reason": ((labels.get(f"A{n + 1}") or {}).get("reason") or "")[:160]}
                            for n, i in enumerate(flagged)]})
