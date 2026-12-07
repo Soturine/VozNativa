@@ -21,6 +21,14 @@
 | CP5 linguística determinística | parcial | (lote local) | `nos_agreement` (casos 22/22), correferência (`V011-GAP-03`), `plan --mode` (causa do V105-GAP-16) |
 | CP6 registro por tentativa | registro concluído; comportamento OPEN | (lote local) | `decision`/`issues`/`judge_reasons` por tentativa; harness grava `attempts` |
 | CP13 `provider-env minimal` | concluído | (lote local) | padrão trocado, migração documentada |
+| CP8 campanha de desenvolvimento | concluída | `2c265ac` | T01–T12 × 2, 5 braços, juiz Codex cego com âncoras e duas ordens; ablações T01/T06/T07; `AUDIT.md` |
+| Auditoria A-02 (precisão do gate) | medida e implementada | `daf0dab`, `2c265ac` | 711 alertas rotulados; alertas `major` viram perguntas ao juiz |
+| A-11 negação crítica | implementada | `db58957` | críticos de negação 15 → 0 sem perder violação; flips plantados 72 → 81 de 112 |
+| CP9 campanha prospectiva interna | concluída (1ª rodada) | `f135468` | P01–P10 × 2, 6 braços; achados A-12, A-17, A-18 |
+| A-12 PROOFREAD delega erro confirmado | implementada | `55a482f` | P10 |
+| A-17 juiz recebe o pedido | implementada | `0c3f164` | P08; reexecução dos braços do engine em andamento |
+| Qualificação do juiz por controles | concluída | `df96e8d` | 37/38 violações plantadas, metamórfico 10/10, repetição 0,07–0,30 |
+| CP11 dogfood | parcial | `3e59ff0`, `f135468` | Assertiva estático e com execução (cobertura medida), Derivanta Engine `inspect`, Framework aplicado ao juiz; VozNativa sobre os docs do Assertiva/Derivanta ainda não |
 
 ## Regras da rodada
 
@@ -28,7 +36,9 @@ Identidade Git do mantenedor, sem coautoria de IA nem trailers; sem force push; 
 
 ## Próximo passo
 
-1. Commitar o lote local (suíte completa e `qualify --offline` verdes, `privacy_gate` no intervalo).
-2. CP8/CP9: campanha live com itens reconstruídos dos textos T01–T12 do Observatory (hash conferido com `item_sha256`) fora do repositório; braços A1_direct, A2_skill (0.10.5 × 0.11), A3_engine; 2 repetições; juiz de outro fornecedor (Codex). Holdouts da v0.10.5 intocados (decisão D-03).
-3. Piloto de voz (CP4) com domínio público, requisições seriais e espaçadas ao Wikisource (houve 429 na primeira tentativa).
-4. DOCX no Word (Q08), hosts (CP10), dogfood (CP11), Observatory (CP12), desempenho e pacote (CP13), docs (CP14), qualificação (CP15).
+1. Medir A-11, A-12 e A-17 em execução real: reexecução dos braços `A3_engine` e `A3_engine_judged` no conjunto prospectivo no `HEAD` (rótulo `v011k`, fora do repositório) e julgamento com `scripts/v011_judge.py`.
+2. A-18 (Skill v0.11 com mais erro crítico julgado em P03/P07): mais repetições e ablação com e sem `--mode`, antes de qualquer conclusão.
+3. `span_missing`/`span_added` críticos (precisão 0,06 e 0): mesmo método de A-11 (rótulos, replay, controle plantado), começando por P06.
+4. V011-GAP-13 (registro desconhecido tratado como formal): decidir com o mantenedor entre o agente declarar o registro e mudar o padrão.
+5. Piloto de voz (CP4), DOCX no Word (Q08), hosts (CP10), dogfood do VozNativa sobre os docs do Assertiva e do Derivanta (CP11), Observatory (CP12), desempenho e pacote (CP13), docs, README, ROADMAP, CHANGELOG e versão (CP14), qualificação e relatório final (CP15).
+6. Pendências do mantenedor: caminho pessoal em 5 logs de integração publicados (`evals/integration/2026101*`), sem reescrita de histórico; autorização de merge, tag e release.
