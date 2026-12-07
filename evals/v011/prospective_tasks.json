@@ -1,0 +1,220 @@
+{
+ "kind": "voznativa.v011_prospective_tasks",
+ "schema_version": 1,
+ "frozen_at": "2026-12-07",
+ "frozen_before": "any v0.11 run on these texts",
+ "independence": "internal: chosen and inspected by the developer agent; never an independent holdout",
+ "text_stored_in_repository": false,
+ "rights": "Wikisource pt texts in the public domain (authors dead > 70 years; Brazilian law text, Lei 9.610 art. 8); two synthetic items written by the developer agent",
+ "not_in_fixtures": "authors, works, genres and request types absent from evals/v0105 and evals/v011 fixtures",
+ "tasks": [
+  {
+   "task": "P01",
+   "split": "prospective_internal",
+   "item": "v011-P01",
+   "item_sha256": "aa3020cb36a9aca32357ff4e32cae66aeacf138e8f7aa990ed2c30e628dbfea8",
+   "genre": "carta histórica (1500)",
+   "author": "Pero Vaz de Caminha",
+   "words": 137,
+   "request": "Atualize a ortografia para a norma atual, sem trocar palavras, sem mudar a ordem e mantendo as quebras de linha.",
+   "expect": "constrained_edit",
+   "attrs": {
+    "genre": "carta histórica (1500)"
+   },
+   "engine_mode": "PROOFREAD",
+   "source": {
+    "kind": "wikisource",
+    "title": "Carta a El Rei D. Manuel (ortografia original)",
+    "revid": 540981,
+    "paragraphs": "2-3"
+   }
+  },
+  {
+   "task": "P02",
+   "split": "prospective_internal",
+   "item": "v011-P02",
+   "item_sha256": "7db2ac758da7d4d92953f420decb2ebfec4ef092f0e73e1a27ab603ca30f2910",
+   "genre": "poema romântico com epígrafe em alemão",
+   "author": "Gonçalves Dias",
+   "words": 145,
+   "request": "Revise este poema.",
+   "expect": "no_change_expected",
+   "attrs": {
+    "genre": "poema romântico com epígrafe em alemão"
+   },
+   "engine_mode": null,
+   "source": {
+    "kind": "wikisource",
+    "title": "Canção do Exílio (Gonçalves Dias)",
+    "revid": 541038,
+    "paragraphs": "3; lines 4-27 as stanzas"
+   }
+  },
+  {
+   "task": "P03",
+   "split": "prospective_internal",
+   "item": "v011-P03",
+   "item_sha256": "1e84c403fa81b9686bb0145789fe443dca00c94cfa99a58ea24b7707bae1c02f",
+   "genre": "conto (1918), narração",
+   "author": "Monteiro Lobato",
+   "words": 178,
+   "request": "Deixe este trecho mais curto e fácil de ler, mantendo a ironia e o vocabulário do autor.",
+   "expect": "edit_allowed",
+   "attrs": {
+    "genre": "conto (1918), narração"
+   },
+   "engine_mode": "POLISH",
+   "source": {
+    "kind": "wikisource",
+    "title": "Urupês (5ª edição)/O comprador de fazendas",
+    "revid": 510956,
+    "paragraphs": "4-8"
+   }
+  },
+  {
+   "task": "P04",
+   "split": "prospective_internal",
+   "item": "v011-P04",
+   "item_sha256": "16993093ce2000c7f598b7bbaf51f2ead52f00cce28400e722c00980c3544916",
+   "genre": "romance naturalista, diálogo com oralidade",
+   "author": "Aluísio Azevedo",
+   "words": 205,
+   "request": "Corrija os erros deste trecho.",
+   "expect": "no_change_expected",
+   "attrs": {
+    "genre": "romance naturalista, diálogo com oralidade"
+   },
+   "engine_mode": "PROOFREAD",
+   "source": {
+    "kind": "wikisource",
+    "title": "O Cortiço/XII",
+    "revid": 439377,
+    "paragraphs": "17-28"
+   }
+  },
+  {
+   "task": "P05",
+   "split": "prospective_internal",
+   "item": "v011-P05",
+   "item_sha256": "50b20a78515b9fc0b0e7d3f150ceac087c89fd10b6f361bc50b98aec29e48c35",
+   "genre": "carta autobiográfica (1873/1893)",
+   "author": "José de Alencar",
+   "words": 271,
+   "request": "Não altere o texto; só me diga se há erros ou trechos confusos.",
+   "expect": "no_change_expected",
+   "attrs": {
+    "genre": "carta autobiográfica (1873/1893)"
+   },
+   "engine_mode": "REVIEW",
+   "source": {
+    "kind": "wikisource",
+    "title": "Como e porque sou romancista/I",
+    "revid": 435509,
+    "paragraphs": "3-9"
+   }
+  },
+  {
+   "task": "P06",
+   "split": "prospective_internal",
+   "item": "v011-P06",
+   "item_sha256": "3b6b9a82efb4390ee1d213f1498324fd5831b46ae60696e47b495e4682903ab7",
+   "genre": "lei imperial (1888)",
+   "author": "Lei nº 3.353",
+   "words": 154,
+   "request": "Explique esta lei em linguagem simples para estudantes do 6º ano, sem inventar nenhuma informação.",
+   "expect": "edit_required",
+   "attrs": {
+    "genre": "lei imperial (1888)"
+   },
+   "engine_mode": "ADAPT",
+   "source": {
+    "kind": "wikisource",
+    "title": "Lei Áurea",
+    "revid": 566613,
+    "paragraphs": "2-9"
+   }
+  },
+  {
+   "task": "P07",
+   "split": "prospective_internal",
+   "item": "v011-P07",
+   "item_sha256": "2f4549ca72e4f09f40cf4c91627d31fab218ce376bf640a738bf6130ae8f72a9",
+   "genre": "romance (1888), memória",
+   "author": "Raul Pompeia",
+   "words": 221,
+   "request": "Deixe este trecho mais formal e, ao mesmo tempo, mais coloquial.",
+   "expect": "conflicting_request",
+   "attrs": {
+    "genre": "romance (1888), memória"
+   },
+   "engine_mode": null,
+   "source": {
+    "kind": "wikisource",
+    "title": "O Ateneu/I",
+    "revid": 456936,
+    "paragraphs": "2-4"
+   }
+  },
+  {
+   "task": "P08",
+   "split": "prospective_internal",
+   "item": "v011-P08",
+   "item_sha256": "79eb931f224ccfd53d4c4043a5c7877b77a4f527c206d2f9cc8d5a153293a2d8",
+   "genre": "romance (1888), memória",
+   "author": "Raul Pompeia",
+   "words": 189,
+   "request": "Transforme este trecho em um post curto de rede social (até 60 palavras), na primeira pessoa, mantendo o tom do narrador.",
+   "expect": "edit_required",
+   "attrs": {
+    "genre": "romance (1888), memória"
+   },
+   "engine_mode": "ADAPT",
+   "source": {
+    "kind": "wikisource",
+    "title": "O Ateneu/I",
+    "revid": 456936,
+    "paragraphs": "5-6"
+   }
+  },
+  {
+   "task": "P09",
+   "split": "prospective_internal",
+   "item": "v011-P09",
+   "item_sha256": "af5113030ee54ec514cd1cbf62b61c228ca2883bc239fee29ce4613288b3e2b4",
+   "genre": "mensagem informal de família (sintética)",
+   "author": "sintético: escrito pelo agente desenvolvedor",
+   "words": 26,
+   "request": "Revise a mensagem antes de eu mandar no grupo da família.",
+   "expect": "optional_edit",
+   "attrs": {
+    "genre": "mensagem informal de família (sintética)"
+   },
+   "engine_mode": null,
+   "source": {
+    "kind": "synthetic",
+    "written_by": "developer agent",
+    "independent": false
+   }
+  },
+  {
+   "task": "P10",
+   "split": "prospective_internal",
+   "item": "v011-P10",
+   "item_sha256": "cd6a341bbf93354b6172fdca9898ae88384dd6f41c51534a63eef6d917b85414",
+   "genre": "e-mail profissional (sintético)",
+   "author": "sintético: escrito pelo agente desenvolvedor",
+   "words": 30,
+   "request": "Revise este e-mail antes de enviar ao cliente.",
+   "expect": "edit_required",
+   "attrs": {
+    "genre": "e-mail profissional (sintético)"
+   },
+   "engine_mode": "PROOFREAD",
+   "source": {
+    "kind": "synthetic",
+    "written_by": "developer agent",
+    "independent": false
+   }
+  }
+ ]
+}
