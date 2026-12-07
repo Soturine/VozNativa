@@ -130,7 +130,7 @@ voznativa rewrite examples/quickstart/erros.txt --mode PROOFREAD --text-only
 voznativa route examples/quickstart/email.txt        # contrato de contexto (gênero, estrutura, proteções)
 ```
 
-O `PROOFREAD` só aplica correções formais de alta confiança e passa o resultado pelo `compare`; a data inconsistente fica como sugestão, porque mudar um fato exige autorização.
+O `PROOFREAD` só aplica correções formais de alta confiança e passa o resultado pelo `compare`; a data inconsistente fica como sugestão, porque mudar um fato exige autorização. Um erro formal confirmado sem correção determinística ("nós vai" num e-mail) vai ao modelo quando há um configurado (`--cmd`, `--api-url`); sem modelo, o resultado lista o erro em `pending_formal_errors`.
 
 ## Com um provider
 

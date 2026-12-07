@@ -384,9 +384,26 @@ def _apply_config(args) -> dict:
 _DETERMINISTIC_MODES = ("PRESERVE", "REVIEW", "PROOFREAD")
 
 
+def _has_writer(args) -> bool:
+    return bool(args.cmd or args.api_url or args.api_model or args.emulate or args.candidate)
+
+
+def _model_free(args) -> bool:
+    """PRESERVE and REVIEW never call a model. PROOFREAD calls one only when a writer is configured, and
+    only for confirmed formal errors it cannot fix deterministically (V011-GAP-12)."""
+    return args.mode in ("PRESERVE", "REVIEW") or (args.mode == "PROOFREAD" and not _has_writer(args))
+
+
+def _pending_formal_errors(diagnosis: dict) -> list[dict]:
+    """Confirmed formal errors with no deterministic fix ("nós vai": the form to use needs the sentence)."""
+    return [{k: d.get(k) for k in ("type", "text", "start", "end", "message")} for d in diagnosis["diagnostics"]
+            if d["class"] == "formal_error" and d.get("status", "ERROR_CONFIRMED") == "ERROR_CONFIRMED"
+            and d["action"] != "auto_fix"]
+
+
 def _call_budget(args, long_form: bool) -> dict:
     """Upper bound of provider calls this rewrite may make (generation, retries and judge)."""
-    if args.mode in _DETERMINISTIC_MODES:
+    if _model_free(args):
         return {"max_provider_calls": 0, "counted": "deterministic mode"}
     from .engine import JUDGE_TRIES
     judge = args.judge_votes * JUDGE_TRIES if (args.judge_cmd or args.judge_api_url or args.judge_api_model) else 0
@@ -613,7 +630,7 @@ def _rewrite_text(args, text_only: bool | None = None, *, render_html: bool = Tr
     original = None if context["task"] == "create" else text
     facts, protect = [_read(f) for f in args.fact or []], _protected(args)
     if args.mode:
-        moded = _mode_result(text, context, args.mode, facts, protect)
+        moded = _mode_result(text, context, args.mode, facts, protect, writer=_has_writer(args))
         if moded is not None:
             if render_html:
                 _rewrite_html(args, original, moded)
@@ -630,7 +647,8 @@ def _rewrite_text(args, text_only: bool | None = None, *, render_html: bool = Tr
     common = dict(candidates=args.candidates, judge_provider=judge, facts=facts,
                   project=scan(args.repo) if args.repo else None, budget_words=args.budget,
                   protect=protect, force=force, judge_votes=args.judge_votes,
-                  mode=(args.mode or "").upper() if (args.mode or "").upper() in ("POLISH", "ADAPT") else None)
+                  mode=(args.mode or "").upper() if (args.mode or "").upper() in ("POLISH", "ADAPT", "PROOFREAD")
+                  else None)
     long_form = context["task"] != "create" and (
         args.long_form == "on" or (args.long_form == "auto" and len(text.split()) > 1.5 * args.segment_words))
     if long_form:
@@ -670,15 +688,20 @@ def _rewrite_dry_run(args, text: str, context: dict, resolved: dict) -> int:
     the plan, the units of a long document, the call budget and the
     effective configuration. Nothing is sent anywhere."""
     from .planner import plan
-    deterministic = args.mode in _DETERMINISTIC_MODES
+    deterministic = _model_free(args)
     long_form = not deterministic and context["task"] != "create" and (
         args.long_form == "on" or (args.long_form == "auto" and len(text.split()) > 1.5 * args.segment_words))
     mode = (args.mode or "").upper()
-    the_plan = plan(text, context, mode=mode if mode in ("POLISH", "ADAPT") else None)
+    the_plan = plan(text, context, mode=mode if mode in ("POLISH", "ADAPT", "PROOFREAD") else None)
+    if mode == "PROOFREAD":
+        from .diagnose import diagnose
+        would_call = not deterministic and bool(_pending_formal_errors(diagnose(text, context)))
+    else:
+        would_call = not deterministic and (context["task"] == "create" or the_plan["decision"] != "no_change"
+                                            or bool(args.force) or args.mode in ("POLISH", "ADAPT"))
     report = {"kind": "voznativa.rewrite.dry_run", "schema_version": 1, "provider_called": False,
               "decision": the_plan["decision"], "summary": the_plan.get("summary"),
-              "would_call_model": not deterministic and (context["task"] == "create" or
-                  the_plan["decision"] != "no_change" or bool(args.force) or args.mode in ("POLISH", "ADAPT")),
+              "would_call_model": would_call,
               "long_form": long_form, "budget": _call_budget(args, long_form),
               "provider": {"cmd": bool(args.cmd), "api": bool(args.api_url), "emulate": bool(args.emulate),
                            "judge": bool(args.judge_cmd or args.judge_api_url or args.judge_api_model),
@@ -724,9 +747,12 @@ def cmd_diagnose(args):
     _emit(report)
 
 
-def _mode_result(text: str, context: dict, mode: str, facts: list[str], protect: list[str]) -> dict | None:
-    """PRESERVE/REVIEW never change the text; PROOFREAD applies only
-    authorised formal fixes, checked by compare. Other modes: None."""
+def _mode_result(text: str, context: dict, mode: str, facts: list[str], protect: list[str],
+                 writer: bool = False) -> dict | None:
+    """PRESERVE/REVIEW never change the text; PROOFREAD applies the authorised deterministic formal fixes,
+    checked by compare. A confirmed formal error with no deterministic fix goes to the writer when one is
+    configured (None: the engine runs with a PROOFREAD plan); without one, the result names it. Other
+    modes: None."""
     from .compare import compare
     from .diagnose import diagnose, mode_policy, proofread
     if mode not in _DETERMINISTIC_MODES:
@@ -736,8 +762,19 @@ def _mode_result(text: str, context: dict, mode: str, facts: list[str], protect:
             "provider": None, "attempts": []}
     if mode != "PROOFREAD":
         return dict(base, outcome="no_change", text=text, reason=f"mode {mode} never changes the text")
+    pending = _pending_formal_errors(diagnosis)
+    if pending and writer:
+        return None
+    if pending:
+        base["pending_formal_errors"] = pending
     fixed = proofread(text, diagnosis, mode)
     if not fixed["applied"]:
+        if pending:
+            types = ", ".join(sorted({p["type"] for p in pending}))
+            return dict(base, outcome="no_change", text=text,
+                        reason=f"{len(pending)} confirmed formal error(s) without a deterministic fix ({types}): "
+                               "PROOFREAD fixes them only through a writer (--cmd, --api-url/--api-model); "
+                               "or apply the diagnosis suggestions")
         return dict(base, outcome="no_change", text=text, reason="no authorised formal fix")
     report = compare(text, fixed["text"], protect)
     if report["status"] == "fail":
@@ -1153,7 +1190,8 @@ def build_parser() -> argparse.ArgumentParser:
                            help="show the plan, units, call budget and effective configuration; start no provider")
             p.add_argument("--mode", choices=[m for m in MODES if m != "CREATE"],
                            help="editorial mode: PRESERVE/REVIEW never change the text and call no model; "
-                                "PROOFREAD applies only high-confidence formal fixes; POLISH/ADAPT rewrite")
+                                "PROOFREAD applies high-confidence formal fixes, and sends a confirmed formal error with "
+                                "no deterministic fix to the writer when one is configured; POLISH/ADAPT rewrite")
             p.add_argument("--rewrite-verse", action="store_true",
                            help="allow verse blocks to be rewritten (otherwise they are protected)")
             _html_args(p)

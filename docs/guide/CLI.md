@@ -1089,7 +1089,9 @@ options:
                         provider
   --mode {PRESERVE,REVIEW,PROOFREAD,POLISH,ADAPT}
                         editorial mode: PRESERVE/REVIEW never change the text and call no model;
-                        PROOFREAD applies only high-confidence formal fixes; POLISH/ADAPT rewrite
+                        PROOFREAD applies high-confidence formal fixes, and sends a confirmed
+                        formal error with no deterministic fix to the writer when one is
+                        configured; POLISH/ADAPT rewrite
   --rewrite-verse       allow verse blocks to be rewritten (otherwise they are protected)
   --html-out HTML_OUT   write a new standalone editorial report (.html)
 ```
