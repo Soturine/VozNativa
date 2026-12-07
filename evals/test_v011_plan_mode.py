@@ -43,7 +43,10 @@ class PlanMode(unittest.TestCase):
         self.assertTrue(all(any(x["id"] == "requested_mode" for x in r["reasons"]) for r in prose))
         # the request is not a detector finding: the summary keeps counting findings only
         self.assertEqual(p["summary"]["findings_used"], 0)
-        self.assertGreaterEqual(p["summary"]["findings_ignored"], 0)
+        # (audit: ">= 0" was always true) the mode adds no finding: the same total as without the mode
+        without = plan(ABSTRACT, ctx(ABSTRACT, genre="academic"))["summary"]
+        self.assertEqual(p["summary"]["findings_ignored"],
+                         without["findings_used"] + without["findings_ignored"])
         # values still listed for preservation
         self.assertTrue(any("64%" in v for r in prose for v in r["preserve"]))
 

@@ -54,6 +54,19 @@ class Tasks(unittest.TestCase):
         self.assertTrue(all("X" in (t["a"]["arm"], t["b"]["arm"]) for t in focused))
         self.assertEqual(build_tasks(RUN, seed=7), build_tasks(RUN, seed=7))
 
+    # v0.11 audit (inherited tests): blinding rests on the random side and order, and no test showed
+    # either; a build that always put the same arm in A, or never shuffled, passed every test.
+    def test_side_is_random_across_seeds(self):
+        sides = {t["a"]["arm"] for seed in range(20) for t in build_tasks(RUN, seed=seed)["tasks"]
+                 if {t["a"]["arm"], t["b"]["arm"]} == {"X", "Y"}}
+        self.assertEqual(sides, {"X", "Y"})
+
+    def test_order_changes_with_the_seed(self):
+        many = {"rows": [{"arm": arm, "id": f"c{i}", "output": f"{arm} {i}."}
+                         for i in range(6) for arm in ("B0-original", "X")]}
+        orders = {tuple(t["case"] for t in build_tasks(many, seed=seed)["tasks"]) for seed in range(5)}
+        self.assertGreater(len(orders), 1)
+
 
 class ReviewAndSummary(unittest.TestCase):
     def test_only_verified_answers_count(self):
