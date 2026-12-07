@@ -115,19 +115,20 @@ class Authorization(unittest.TestCase):
     def test_basis_must_be_an_excerpt_of_the_request(self):
         j = self.check(REQUEST, basis="o usuário quer algo curto")
         self.assertEqual(j["verdict"], "uncertain")
-        self.assertEqual(j["omission_not_requested"], ["request_basis is not an excerpt of the request"])
+        self.assertEqual(j.get("omission_not_requested"), ["request_basis is not an excerpt of the request"])
         self.assertEqual(self.check(REQUEST, basis="")["verdict"], "uncertain")
 
     def test_omission_needs_a_shorter_candidate(self):
-        longer = SUMMARY + " Era uma escola antiga, conhecida de todos no bairro, com muitos alunos, "                            "professores dedicados e uma biblioteca pequena, mas muito procurada pelas famílias."
+        longer = SUMMARY + (" Era uma escola antiga, conhecida de todos no bairro, com muitos alunos, "
+                            "professores dedicados e uma biblioteca pequena, mas muito procurada pelas famílias.")
         self.assertGreaterEqual(len(longer.split()), len(ORIGINAL.split()))
         j = self.check(REQUEST, candidate=longer)
-        self.assertEqual(j["omission_not_requested"], ["the candidate is not shorter than the original"])
+        self.assertEqual(j.get("omission_not_requested"), ["the candidate is not shorter than the original"])
 
     def test_not_allowed_by_the_engine_is_refused_whatever_the_judge_quotes(self):
         j = self.check(dict(REQUEST, mode="PROOFREAD", omission_allowed=False))
         self.assertEqual(j["verdict"], "uncertain")
-        self.assertEqual(j["omission_not_requested"], ["omission is not allowed for this mode and destination"])
+        self.assertEqual(j.get("omission_not_requested"), ["omission is not allowed for this mode and destination"])
         self.assertTrue(all(c.get("omission_refused") for c in j["claims"] if c["status"] == "omitted_by_request"))
 
     def test_engine_allows_omission_only_in_adapt_or_unset_mode_with_a_reshaping_request(self):

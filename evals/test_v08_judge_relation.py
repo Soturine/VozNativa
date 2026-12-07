@@ -58,12 +58,15 @@ class Contract(unittest.TestCase):
             with self.subTest(relation=relation):
                 observed = dict(judgment(relation=relation), relation_evidence="ENGINE_OBSERVED")
                 self.assertEqual(apply_judgment(self.report, observed)["status"], "accepted_by_llm")
+        # v0.11 audit (A-27): without ENGINE_OBSERVED the declared-relation guard refuses first, so the loop could
+        # not tell whether the relation itself is refused; the mutant "unknown accepts" passed it. Observed too.
         for relation in (None, "unknown", "same_model", "same_agent"):
-            with self.subTest(relation=relation):
-                report = apply_judgment(self.report, judgment(relation=relation))
-                self.assertEqual(report["status"], "no_deterministic_issues")
-                self.assertIn("independent_judgment", report["requires"])
-                self.assertFalse(report["safe_to_auto_accept"])
+            for evidence in ({}, {"relation_evidence": "ENGINE_OBSERVED"}):
+                with self.subTest(relation=relation, **evidence):
+                    report = apply_judgment(self.report, dict(judgment(relation=relation), **evidence))
+                    self.assertEqual(report["status"], "no_deterministic_issues")
+                    self.assertIn("independent_judgment", report["requires"])
+                    self.assertFalse(report["safe_to_auto_accept"])
 
     def test_invalid_relation_is_refused(self):
         with self.assertRaises(ValueError):

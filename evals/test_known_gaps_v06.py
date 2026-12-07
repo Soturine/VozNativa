@@ -1,7 +1,9 @@
 """v0.6.0 known gaps, reproducible (BACKLOG). Each test states the desired
-behaviour and is marked expectedFailure: it documents the gap today and
-fails the suite ("unexpected success") the day the gap is closed, so the
-backlog entry cannot go stale silently. Priorities and reasons are in
+behaviour. They were written as expectedFailure, so closing a gap failed the
+suite ("unexpected success") until its marker was removed; all three are
+closed (G2 in b19e92a, G1 in f7c10f1, G3 in 2e88a46) and the tests are now
+plain regressions. (v0.11 audit: this header still said "is marked
+expectedFailure" after the last marker was gone.) Priorities and reasons are in
 docs/ROADMAP.md (v0.6 backlog) and evals/corpus/LONGFORM_v0.6.md.
 
 G1 (P1) router: hard-wrapped literature with "--" dialogue is read as

@@ -76,7 +76,10 @@ class RedactedIntegrationReports(unittest.TestCase):
             report = json.loads(content)
             self.assertTrue(report["redacted"])
             self.assertIn(MASK, json.dumps(report["command"]))
-            self.assertIn("judge", (report["results"][0]["judge_error"] or "") + "judge")
+            # The fake judge quotes the secret in a claim with an invalid status: the rejection path must
+            # run, or "no secret in the report" says nothing about it. (v0.11 audit: this line was
+            # assertIn("judge", (judge_error or "") + "judge"), true whatever the run did.)
+            self.assertIn("claim status must be one of", report["results"][0]["judge_error"] or "")
             self.assert_nothing_sensitive(content, Path(tmp))
 
     def test_provider_error_that_echoes_the_prompt_is_scrubbed(self):
