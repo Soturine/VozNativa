@@ -9,6 +9,7 @@ overrides a deterministic ``fail`` (see ``compare.apply_judgment``).
 from __future__ import annotations
 
 import json
+import re
 from datetime import datetime, timezone
 
 from . import ledger as ledger_mod
@@ -25,7 +26,7 @@ from .compare import ACCEPTING_RELATIONS, GENERATOR_RELATIONS, PARTIAL_INDEPENDE
 
 CLAIM_STATUSES = {"preserved", "formula_removed", "omitted", "changed", "strengthened", "weakened", "reversed",
                   # v0.11 (V011-GAP-15): left out because the request asks to shorten, summarise or fit a
-                  # format; no problem only when the judge was given that request (validate omission_allowed)
+                  # format; no problem only when the engine allowed it and the judge quotes the request (validate)
                   "omitted_by_request"}
 # Statuses compatible with an "equivalent" verdict. formula_removed covers emphasis
 # with no information (the project's own rules ask to cut it); it was added after a
@@ -89,29 +90,40 @@ def prompt(original: str, candidate: str, report: dict | None = None, request: d
 
 
 def _schema(request: dict | None) -> dict:
-    if not request:
+    if not (request and request.get("omission_allowed")):
         return RESPONSE_SCHEMA
-    claim = dict(RESPONSE_SCHEMA["claims"][0], status="|".join(sorted(CLAIM_STATUSES)))
+    claim = dict(RESPONSE_SCHEMA["claims"][0], status="|".join(sorted(CLAIM_STATUSES)),
+                 request_basis="só em omitted_by_request: o trecho exato do PEDIDO ou do destino que exige "
+                               "deixar isto de fora")
     return dict(RESPONSE_SCHEMA, claims=[claim])
 
 
 def _request_block(request: dict) -> str:
-    """What the user asked for. Equivalence alone rejected the omissions a requested condensation needs."""
+    """What the user asked for. Equivalence alone rejected the omissions a requested condensation needs
+    (V011-GAP-15); a request is not by itself a permission to leave content out (audit of omission_allowed):
+    the judge reads the request and must quote the words that ask for it."""
     shown = {k: request.get(k) for k in ("mode", "pedido", "destination") if request.get(k)}
-    return "\n".join([
-        "PEDIDO E DESTINO (o que o usuário pediu; julgue a candidata também por ele):",
-        json.dumps(shown, ensure_ascii=False, indent=2),
-        "Se o PEDIDO manda encurtar, resumir, condensar ou caber num formato (número de palavras, post, "
-        "mensagem curta), deixar de fora um detalhe que não cabe no destino não é erro: marque essa afirmação "
-        "como omitted_by_request, e só nesse caso. O que a CANDIDATA mantém (fato, número, prazo, nome, "
-        "condição, negação, compromisso) continua tendo de estar igual ao ORIGINAL, e nada pode ser "
-        "acrescentado. Tirar parte de uma afirmação mantida de modo que ela mude (a exceção de uma regra, "
-        "o limite de um prazo) é changed, não omitted_by_request. Sem pedido de encurtar, omissão é omitted.",
+    lines = ["PEDIDO E DESTINO (o que o usuário pediu; julgue a candidata também por ele):",
+             json.dumps(shown, ensure_ascii=False, indent=2)]
+    if not request.get("omission_allowed"):
+        lines.append("Neste modo e destino nada do ORIGINAL pode ficar de fora: omissão é omitted. O pedido diz "
+                     "como mudar a forma (corrigir, modernizar, mudar o registro), não o que retirar.")
+        return "\n".join(lines)
+    lines += [
+        "Só deixar de fora o que o PEDIDO ou o destino exigem não é erro. Leia o pedido inteiro: pedir para "
+        "encurtar, resumir ou caber num formato curto pode exigir omissões; pedir para corrigir, modernizar a "
+        "grafia, traduzir, mudar o registro, simplificar a linguagem ou preservar tudo não exige, e um pedido "
+        "contraditório não autoriza nada. Quando a omissão for exigida, marque omitted_by_request e copie em "
+        "request_basis o trecho exato do pedido ou do destino que a exige; sem esse trecho, é omitted. O que a "
+        "CANDIDATA mantém (fato, número, prazo, nome, condição, negação, compromisso) continua tendo de estar "
+        "igual ao ORIGINAL, e nada pode ser acrescentado. Tirar parte de uma afirmação mantida de modo que ela "
+        "mude (a exceção de uma regra, o limite de um prazo) é changed, não omitted_by_request.",
         # V011-GAP-15 (reexecução real, P08): sem esta linha a regra 3 das instruções ainda exigia tudo
         # preserved, e o juiz respondeu not_equivalent marcando só omitted_by_request.
         "Com este PEDIDO, a regra 3 passa a ser: verdict = \"equivalent\" se toda afirmação for preserved, "
         "formula_removed ou omitted_by_request e added_claims estiver vazio.",
-    ])
+    ]
+    return "\n".join(lines)
 
 
 def _alert_block(questions: list[dict]) -> str:
@@ -129,7 +141,35 @@ def _alert_block(questions: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def validate(judgment: dict, original: str, candidate: str, omission_allowed: bool = False) -> dict:
+def _request_text(request: dict | None) -> str:
+    """The words the judge may quote as the basis of an omission: the request and the destination values."""
+    if not request:
+        return ""
+    parts = [str(request.get("pedido") or "")] + [str(t.get("value")) for t in request.get("destination") or []]
+    return re.sub(r"\s+", " ", " ".join(parts)).strip().lower()
+
+
+def _unauthorized_omissions(claims: list[dict], request: dict | None, original: str, candidate: str) -> dict:
+    """``omitted_by_request`` claims that do not count as requested, with the reason (V011, audit of
+    ``omission_allowed``). Three conditions, none a keyword list: the engine allowed omission for this
+    mode and destination; the judge quotes, in ``request_basis``, the words of the request that require
+    leaving content out, and they are in the request; the candidate is in fact shorter than the original
+    (an omission a request asks for comes with a condensation)."""
+    out = {}
+    text = _request_text(request)
+    shorter = len(candidate.split()) < len(original.split())
+    for c in claims:
+        basis = re.sub(r"\s+", " ", str(c.get("request_basis") or "")).strip().lower().strip("\"'“”«» .,;:")
+        if not (request and request.get("omission_allowed")):
+            out[id(c)] = "omission is not allowed for this mode and destination"
+        elif not basis or basis not in text:
+            out[id(c)] = "request_basis is not an excerpt of the request"
+        elif not shorter:
+            out[id(c)] = "the candidate is not shorter than the original"
+    return out
+
+
+def validate(judgment: dict, original: str, candidate: str, request: dict | None = None) -> dict:
     """Return a normalized judgment bound to ``original`` and ``candidate``.
 
     Raises ValueError on malformed input or when the judgment was made for
@@ -170,16 +210,19 @@ def validate(judgment: dict, original: str, candidate: str, omission_allowed: bo
         normalized["authenticity"] = normalized["assurance"]["check"]
     interactive = kind == "human" and normalized.get("authenticity") == "verified" and \
         (judgment.get("attestation") or {}).get("method") == "interactive_tty"
-    allowed = NON_PROBLEM_STATUSES | ({"omitted_by_request"} if omission_allowed else set())
-    problems = [c for c in claims if c["status"] not in allowed]
+    by_request = [c for c in claims if c["status"] == "omitted_by_request"]
+    refused = _unauthorized_omissions(by_request, request, original, candidate)
+    problems = [c for c in claims if c["status"] not in NON_PROBLEM_STATUSES
+                and not (c["status"] == "omitted_by_request" and id(c) not in refused)]
     removed = [c for c in claims if c["status"] == "formula_removed"]
     if removed:
         normalized["formulas_removed"] = len(removed)
-    by_request = [c for c in claims if c["status"] == "omitted_by_request"]
     if by_request:
-        normalized["omitted_by_request"] = len(by_request)
-        if not omission_allowed:
-            normalized["omission_not_requested"] = "omitted_by_request needs a request given to the judge"
+        normalized["omitted_by_request"] = len(by_request) - len(refused)
+        if refused:
+            normalized["omission_not_requested"] = sorted(set(refused.values()))
+            normalized["claims"] = [dict(c, omission_refused=refused[id(c)]) if id(c) in refused else c
+                                    for c in claims]
     if verdict == "equivalent" and (problems or judgment.get("added_claims")):
         normalized["verdict"] = "uncertain"
         normalized["downgraded"] = "equivalent verdict contradicted its own claim list"

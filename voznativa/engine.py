@@ -380,7 +380,12 @@ def _rewrite(text: str, context: dict, provider: Provider, profile: dict | None 
     decision = {"editorial": before["decision"] if before else None, "targets": targets,
                 **({"plan": {k: the_plan[k] for k in ("decision", "scope", "summary", "warnings")}}
                    if the_plan else {})}
-    if the_plan and not force and the_plan["decision"] == "no_change":
+    # v0.11 (V011-GAP-20, prospective P01): an explicit request is the agent's to read; the deterministic plan
+    # finding nothing does not mean the request asks for nothing. The writer may still answer NO_CHANGE.
+    from .task_context import request_text
+    requested = request_text((((context.get("task_context") or {}).get("attributes") or {})
+                              .get("pedido") or {}).get("value"))
+    if the_plan and not force and not requested and the_plan["decision"] == "no_change":
         return _result("no_change", text, None, [], provider, voice_contract, select(context, budget_words=0),
                        reason="no editorial findings and no requested destination; use force to rewrite anyway",
                        quality={"before": before["summary"], "after": before["summary"], "model_called": False},
@@ -903,18 +908,18 @@ def _judge_request(context: dict, mode: str | None, targets: list[dict]) -> dict
     (v0.11, V011-GAP-15): the mode, the user's request (``--attr pedido=...``) and the destination targets.
     A requested condensation may leave details out (``omitted_by_request``) only when one of them is given."""
     task_context = context.get("task_context") or {}
-    pedido = ((task_context.get("attributes") or {}).get("pedido") or {}).get("value")
+    from .task_context import request_text
+    pedido = request_text(((task_context.get("attributes") or {}).get("pedido") or {}).get("value"))
     destination = [{"target": t["target"], "value": t["value"]} for t in targets if t.get("differs") is not False]
     if not (pedido or mode or destination):
         return None
+    # Audit of omission_allowed (v0.11): a request is not a permission to omit. The mode contract decides
+    # whether omission can be considered at all (PRESERVE, REVIEW, PROOFREAD and POLISH change form, never
+    # content); a register, region, community or audience target changes how, not what. Whether the
+    # request asks for it is the judge's reading, checked in judge.validate (quoted basis, shorter text).
+    reshapes = [t for t in destination if t["target"] in ("genre", "channel")]
     return {"mode": mode, "pedido": pedido, "destination": destination,
-            "omission_allowed": bool(pedido or mode == "ADAPT" or destination)}
-
-
-def _requested_omission(judgment: dict) -> set[str]:
-    """``omitted_by_request`` is no problem when the judge had the request (validate counted it then);
-    sent back to the writer as a problem, it asked for the detail the destination leaves out."""
-    return {"omitted_by_request"} if "omitted_by_request" in judgment and         "omission_not_requested" not in judgment else set()
+            "omission_allowed": mode in (None, "ADAPT") and bool(pedido or reshapes)}
 
 
 def _judge_feedback(report: dict) -> list[str]:
@@ -925,8 +930,10 @@ def _judge_feedback(report: dict) -> list[str]:
         lines += [f'evidência citada não está nas fontes: "{c}"' for c in last.get("unbacked_claims", [])]
         return lines or ["o juiz não encontrou nas fontes autorizadas o que a candidata afirma"]
     lines = [f'o juiz semântico apontou: "{c.get("source", "")}" -> {c.get("status")}: {c.get("note", "")}'.strip()
-             for c in last.get("claims", [])
-             if c.get("status") not in judge_mod.NON_PROBLEM_STATUSES | _requested_omission(last)]
+             for c in last.get("claims", []) if c.get("status") not in judge_mod.NON_PROBLEM_STATUSES
+             # a requested omission the judge justified is no problem; sent back to the writer, it asked for
+             # the detail the destination leaves out (V011-GAP-15)
+             and not (c.get("status") == "omitted_by_request" and not c.get("omission_refused"))]
     lines += [f"afirmação sem suporte no original: {a}" for a in last.get("added_claims", [])]
     return lines or ["o juiz semântico considerou a candidata não equivalente ao original"]
 
@@ -977,8 +984,7 @@ def _judge(judge_provider, text: str, candidate: str, report: dict, tries: int =
             answer["parse_repairs"] = repairs + ([f"answered on judge attempt {attempt}"] if attempt > 1 else [])
         try:
             judgment = (judge_mod.validate_grounding(answer, sources, candidate) if grounding
-                        else judge_mod.validate(answer, text, candidate,
-                                                omission_allowed=bool(request and request.get("omission_allowed"))))
+                        else judge_mod.validate(answer, text, candidate, request=request))
             return apply_judgment(report, judgment)
         except ValueError as exc:
             return dict(report, judge_error=str(exc))

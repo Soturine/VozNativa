@@ -74,9 +74,53 @@ class ProofreadDelegates(unittest.TestCase):
         self.assertNotIn("o o cliente", out["text"])
         self.assertIsNone(out["provider"])
 
+    # V011-GAP-20 (prospective P01): an explicit request in PROOFREAD was not read when no formal error was
+    # found. Synthetic text in the old spelling; the request, not a rule, asks for the change.
+    OLD = "A pharmacia do bairro abriu cedo e o pharmaceutico já estava no balcão."
+    MODERN = "A farmácia do bairro abriu cedo e o farmacêutico já estava no balcão."
+    ASK = "pedido=Atualize a ortografia para a norma atual, sem trocar palavras"
+
+    def test_a_request_goes_to_the_writer_even_with_no_formal_error(self):
+        code, out = self.run_cli(self.OLD, "--attr", self.ASK, candidate=self.MODERN)
+        self.assertIsNotNone(out["provider"])
+        self.assertEqual(out["text"], self.MODERN)
+
+    def test_without_a_writer_the_unread_request_is_named(self):
+        code, out = self.run_cli(self.OLD, "--attr", self.ASK)
+        self.assertEqual((out["outcome"], out["text"]), ("no_change", self.OLD))
+        self.assertIn("Atualize a ortografia", out["request_not_read"])
+        self.assertIn("only through a writer", out["reason"])
+
+    def test_a_request_the_writer_leaves_unchanged_is_no_change(self):
+        code, out = self.run_cli(self.OLD, "--attr", "pedido=Corrija os erros deste trecho", candidate=self.OLD)
+        self.assertEqual(out["text"], self.OLD)
+        self.assertIn(out["outcome"], {"no_change", "returned_original"})
+
+    def test_dry_run_counts_the_call_for_a_request(self):
+        code, out = self.run_cli(self.OLD, "--attr", self.ASK, "--dry-run", candidate=self.MODERN)
+        self.assertTrue(out["would_call_model"])
+
     def test_the_call_budget_counts_the_writer_in_proofread(self):
         code, out = self.run_cli(EMAIL, "--dry-run", candidate=EMAIL_FIXED)
         self.assertGreater(out["budget"]["max_provider_calls"], 0)
+
+
+class RequestIsFreeText(unittest.TestCase):
+    """V011-GAP-20: "--attr pedido=..." with commas reached the writer and the judge as list fragments (and
+    more than 8 commas refused the request). Lists stay for the other attributes."""
+
+    def test_pedido_keeps_its_commas(self):
+        from voznativa.task_context import parse_pairs
+        ask = "Transforme em um post curto (até 60 palavras), na primeira pessoa, mantendo o tom, sem emojis, " \
+              "sem hashtags, sem links, sem nomes, sem datas, sem números"
+        self.assertEqual(parse_pairs([f"pedido={ask}", "genre=e-mail,post"]),
+                         {"pedido": ask, "genre": ["e-mail", "post"]})
+
+    def test_a_list_given_by_an_agent_is_read_as_one_request(self):
+        from voznativa import engine
+        context = {"task_context": {"attributes": {"pedido": {"value": ["Resuma em 60 palavras", "na primeira pessoa"]}}}}
+        self.assertEqual(engine._judge_request(context, "ADAPT", [])["pedido"],
+                         "Resuma em 60 palavras, na primeira pessoa")
 
 
 if __name__ == "__main__":

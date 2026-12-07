@@ -93,13 +93,29 @@ def _clean_value(value):
     raise ValueError(f"unsupported value type {type(value).__name__} (use text, number, true/false or a list)")
 
 
+# Free-text attributes are never split on commas: "pedido=Resuma em 60 palavras, na primeira pessoa" is one
+# request (v0.11, V011-GAP-20: the request reached the writer and the judge as a list of fragments).
+FREE_TEXT = frozenset({"pedido"})
+
+
+def request_text(value) -> str | None:
+    """The user's request as one text, also when an agent or an older parser gave a list."""
+    if isinstance(value, (list, tuple)):
+        value = ", ".join(str(v) for v in value)
+    return str(value).strip() or None if value else None
+
+
 def parse_pairs(pairs: list[str] | None) -> dict:
-    """``["tone=cordial", "genre=poema,post"]`` -> dict; a comma makes a list."""
+    """``["tone=cordial", "genre=poema,post"]`` -> dict; a comma makes a list, except in free text
+    (``pedido``)."""
     out: dict = {}
     for pair in pairs or []:
         if "=" not in pair:
             raise ValueError(f"attribute must be NAME=VALUE: {pair!r}")
         name, value = pair.split("=", 1)
+        if normalize_name(name) in FREE_TEXT:
+            out[name.strip()] = value.strip()
+            continue
         parts = [v.strip() for v in value.split(",") if v.strip()]
         out[name.strip()] = parts if len(parts) > 1 else value.strip()
     return out

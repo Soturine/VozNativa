@@ -226,9 +226,10 @@ options:
                         JSON file describing the document (type, authority, series, event year,
                         submission date); attaches the applicable standards
   --attr NAME=VALUE     open task attribute (repeatable), any name: tone=cordial, genre=roteiro de
-                        podcast, purpose=convidar; a comma makes a list (genre=e-mail,post).
-                        Context for the writer, never a rule that edits text; safety fields
-                        (facts, protect, judge…) are refused
+                        podcast, purpose=convidar; a comma makes a list (genre=e-mail,post),
+                        except in pedido=..., the request, which is free text read by the writer
+                        and the judge. Context for the writer, never a rule that edits text;
+                        safety fields (facts, protect, judge…) are refused
   --attrs-file ATTRS_FILE
                         JSON object of open task attributes (same rules as --attr)
   --context-proposal CONTEXT_PROPOSAL
@@ -269,9 +270,10 @@ options:
                         JSON file describing the document (type, authority, series, event year,
                         submission date); attaches the applicable standards
   --attr NAME=VALUE     open task attribute (repeatable), any name: tone=cordial, genre=roteiro de
-                        podcast, purpose=convidar; a comma makes a list (genre=e-mail,post).
-                        Context for the writer, never a rule that edits text; safety fields
-                        (facts, protect, judge…) are refused
+                        podcast, purpose=convidar; a comma makes a list (genre=e-mail,post),
+                        except in pedido=..., the request, which is free text read by the writer
+                        and the judge. Context for the writer, never a rule that edits text;
+                        safety fields (facts, protect, judge…) are refused
   --attrs-file ATTRS_FILE
                         JSON object of open task attributes (same rules as --attr)
   --context-proposal CONTEXT_PROPOSAL
@@ -439,9 +441,10 @@ options:
                         JSON file describing the document (type, authority, series, event year,
                         submission date); attaches the applicable standards
   --attr NAME=VALUE     open task attribute (repeatable), any name: tone=cordial, genre=roteiro de
-                        podcast, purpose=convidar; a comma makes a list (genre=e-mail,post).
-                        Context for the writer, never a rule that edits text; safety fields
-                        (facts, protect, judge…) are refused
+                        podcast, purpose=convidar; a comma makes a list (genre=e-mail,post),
+                        except in pedido=..., the request, which is free text read by the writer
+                        and the judge. Context for the writer, never a rule that edits text;
+                        safety fields (facts, protect, judge…) are refused
   --attrs-file ATTRS_FILE
                         JSON object of open task attributes (same rules as --attr)
   --context-proposal CONTEXT_PROPOSAL
@@ -698,9 +701,10 @@ options:
                         JSON file describing the document (type, authority, series, event year,
                         submission date); attaches the applicable standards
   --attr NAME=VALUE     open task attribute (repeatable), any name: tone=cordial, genre=roteiro de
-                        podcast, purpose=convidar; a comma makes a list (genre=e-mail,post).
-                        Context for the writer, never a rule that edits text; safety fields
-                        (facts, protect, judge…) are refused
+                        podcast, purpose=convidar; a comma makes a list (genre=e-mail,post),
+                        except in pedido=..., the request, which is free text read by the writer
+                        and the judge. Context for the writer, never a rule that edits text;
+                        safety fields (facts, protect, judge…) are refused
   --attrs-file ATTRS_FILE
                         JSON object of open task attributes (same rules as --attr)
   --context-proposal CONTEXT_PROPOSAL
@@ -869,9 +873,10 @@ options:
                         JSON file describing the document (type, authority, series, event year,
                         submission date); attaches the applicable standards
   --attr NAME=VALUE     open task attribute (repeatable), any name: tone=cordial, genre=roteiro de
-                        podcast, purpose=convidar; a comma makes a list (genre=e-mail,post).
-                        Context for the writer, never a rule that edits text; safety fields
-                        (facts, protect, judge…) are refused
+                        podcast, purpose=convidar; a comma makes a list (genre=e-mail,post),
+                        except in pedido=..., the request, which is free text read by the writer
+                        and the judge. Context for the writer, never a rule that edits text;
+                        safety fields (facts, protect, judge…) are refused
   --attrs-file ATTRS_FILE
                         JSON object of open task attributes (same rules as --attr)
   --context-proposal CONTEXT_PROPOSAL
@@ -939,9 +944,10 @@ options:
                         JSON file describing the document (type, authority, series, event year,
                         submission date); attaches the applicable standards
   --attr NAME=VALUE     open task attribute (repeatable), any name: tone=cordial, genre=roteiro de
-                        podcast, purpose=convidar; a comma makes a list (genre=e-mail,post).
-                        Context for the writer, never a rule that edits text; safety fields
-                        (facts, protect, judge…) are refused
+                        podcast, purpose=convidar; a comma makes a list (genre=e-mail,post),
+                        except in pedido=..., the request, which is free text read by the writer
+                        and the judge. Context for the writer, never a rule that edits text;
+                        safety fields (facts, protect, judge…) are refused
   --attrs-file ATTRS_FILE
                         JSON object of open task attributes (same rules as --attr)
   --context-proposal CONTEXT_PROPOSAL
@@ -1031,9 +1037,10 @@ options:
                         JSON file describing the document (type, authority, series, event year,
                         submission date); attaches the applicable standards
   --attr NAME=VALUE     open task attribute (repeatable), any name: tone=cordial, genre=roteiro de
-                        podcast, purpose=convidar; a comma makes a list (genre=e-mail,post).
-                        Context for the writer, never a rule that edits text; safety fields
-                        (facts, protect, judge…) are refused
+                        podcast, purpose=convidar; a comma makes a list (genre=e-mail,post),
+                        except in pedido=..., the request, which is free text read by the writer
+                        and the judge. Context for the writer, never a rule that edits text;
+                        safety fields (facts, protect, judge…) are refused
   --attrs-file ATTRS_FILE
                         JSON object of open task attributes (same rules as --attr)
   --context-proposal CONTEXT_PROPOSAL
@@ -1128,9 +1135,10 @@ options:
                         JSON file describing the document (type, authority, series, event year,
                         submission date); attaches the applicable standards
   --attr NAME=VALUE     open task attribute (repeatable), any name: tone=cordial, genre=roteiro de
-                        podcast, purpose=convidar; a comma makes a list (genre=e-mail,post).
-                        Context for the writer, never a rule that edits text; safety fields
-                        (facts, protect, judge…) are refused
+                        podcast, purpose=convidar; a comma makes a list (genre=e-mail,post),
+                        except in pedido=..., the request, which is free text read by the writer
+                        and the judge. Context for the writer, never a rule that edits text;
+                        safety fields (facts, protect, judge…) are refused
   --attrs-file ATTRS_FILE
                         JSON object of open task attributes (same rules as --attr)
   --context-proposal CONTEXT_PROPOSAL
@@ -1175,9 +1183,10 @@ options:
                         JSON file describing the document (type, authority, series, event year,
                         submission date); attaches the applicable standards
   --attr NAME=VALUE     open task attribute (repeatable), any name: tone=cordial, genre=roteiro de
-                        podcast, purpose=convidar; a comma makes a list (genre=e-mail,post).
-                        Context for the writer, never a rule that edits text; safety fields
-                        (facts, protect, judge…) are refused
+                        podcast, purpose=convidar; a comma makes a list (genre=e-mail,post),
+                        except in pedido=..., the request, which is free text read by the writer
+                        and the judge. Context for the writer, never a rule that edits text;
+                        safety fields (facts, protect, judge…) are refused
   --attrs-file ATTRS_FILE
                         JSON object of open task attributes (same rules as --attr)
   --context-proposal CONTEXT_PROPOSAL

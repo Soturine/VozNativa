@@ -222,7 +222,8 @@ def _contract_args(p):
     p.add_argument("--document-profile", help="JSON file describing the document (type, authority, series, event year, submission date); attaches the applicable standards")
     p.add_argument("--attr", action="append", metavar="NAME=VALUE",
                    help="open task attribute (repeatable), any name: tone=cordial, genre=roteiro de podcast, "
-                        "purpose=convidar; a comma makes a list (genre=e-mail,post). Context for the writer, "
+                        "purpose=convidar; a comma makes a list (genre=e-mail,post), except in pedido=..., the "
+                        "request, which is free text read by the writer and the judge. Context for the writer, "
                         "never a rule that edits text; safety fields (facts, protect, judge…) are refused")
     p.add_argument("--attrs-file", help="JSON object of open task attributes (same rules as --attr)")
     p.add_argument("--context-proposal", help="JSON answer to `voznativa context --interpret-prompt` from an "
@@ -695,10 +696,12 @@ def _rewrite_dry_run(args, text: str, context: dict, resolved: dict) -> int:
     the_plan = plan(text, context, mode=mode if mode in ("POLISH", "ADAPT", "PROOFREAD") else None)
     if mode == "PROOFREAD":
         from .diagnose import diagnose
-        would_call = not deterministic and bool(_pending_formal_errors(diagnose(text, context)))
+        would_call = not deterministic and (bool(_pending_formal_errors(diagnose(text, context)))
+                                            or bool(_request_of(context)))
     else:
         would_call = not deterministic and (context["task"] == "create" or the_plan["decision"] != "no_change"
-                                            or bool(args.force) or args.mode in ("POLISH", "ADAPT"))
+                                            or bool(args.force) or args.mode in ("POLISH", "ADAPT")
+                                            or bool(_request_of(context)))
     report = {"kind": "voznativa.rewrite.dry_run", "schema_version": 1, "provider_called": False,
               "decision": the_plan["decision"], "summary": the_plan.get("summary"),
               "would_call_model": would_call,
@@ -747,6 +750,13 @@ def cmd_diagnose(args):
     _emit(report)
 
 
+def _request_of(context: dict) -> str | None:
+    """The user's request (``--attr pedido=...``), if any."""
+    from .task_context import request_text
+    attributes = (context.get("task_context") or {}).get("attributes") or {}
+    return request_text((attributes.get("pedido") or {}).get("value"))
+
+
 def _mode_result(text: str, context: dict, mode: str, facts: list[str], protect: list[str],
                  writer: bool = False) -> dict | None:
     """PRESERVE/REVIEW never change the text; PROOFREAD applies the authorised deterministic formal fixes,
@@ -765,6 +775,12 @@ def _mode_result(text: str, context: dict, mode: str, facts: list[str], protect:
     pending = _pending_formal_errors(diagnosis)
     if pending and writer:
         return None
+    # v0.11 (prospective P01, V011-GAP-20): "Atualize a ortografia para a norma atual" in PROOFREAD found no
+    # formal error and came back unchanged, the request unread. An explicit request is the agent's to read:
+    # with a writer it goes to the engine (form-only contract, gate); without one, the result says so.
+    requested = _request_of(context)
+    if requested and writer:
+        return None
     if pending:
         base["pending_formal_errors"] = pending
     fixed = proofread(text, diagnosis, mode)
@@ -775,6 +791,10 @@ def _mode_result(text: str, context: dict, mode: str, facts: list[str], protect:
                         reason=f"{len(pending)} confirmed formal error(s) without a deterministic fix ({types}): "
                                "PROOFREAD fixes them only through a writer (--cmd, --api-url/--api-model); "
                                "or apply the diagnosis suggestions")
+        if requested:
+            return dict(base, outcome="no_change", text=text, request_not_read=requested,
+                        reason="no authorised formal fix; the request is read only through a writer "
+                               "(--cmd, --api-url/--api-model)")
         return dict(base, outcome="no_change", text=text, reason="no authorised formal fix")
     report = compare(text, fixed["text"], protect)
     if report["status"] == "fail":
