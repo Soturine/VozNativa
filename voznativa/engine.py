@@ -274,13 +274,14 @@ def _temporal_and_community_issues(original: str, candidate: str, context: dict)
 
 
 def validate_candidate(original: str, candidate: str, context: dict, profile: dict | None,
-                       facts: list[str] | None = None, project=None, protect: list[str] | tuple = ()) -> dict:
+                       facts: list[str] | None = None, project=None, protect: list[str] | tuple = (),
+                       omission_allowed: bool = False) -> dict:
     if context["task"] == "create":
         from .project import ground
         # The request is an authorized source for the facts it states itself.
         report = ground(candidate, None, (facts or []) + ([original] if original.strip() else []), project)
     else:
-        report = compare(original, candidate, protect)
+        report = compare(original, candidate, protect, omission_allowed=omission_allowed)
     extra = []
     smuggled = sorted(t for t in PROTOCOL_TOKENS if t in candidate and t not in original)
     if smuggled:
@@ -410,7 +411,8 @@ def _rewrite(text: str, context: dict, provider: Provider, profile: dict | None 
         reports, best = [], None
         for raw in raws:
             candidate, no_change = parse_candidate(raw, text)
-            report = validate_candidate(text, candidate, context, profile, facts, project, protect)
+            report = validate_candidate(text, candidate, context, profile, facts, project, protect,
+                                        omission_allowed=bool(judge_request and judge_request["omission_allowed"]))
             reports.append(report)
             fit = (planner_mod.adherence(the_plan, text, candidate, genre, channel, register)
                    if the_plan and not no_change else None)

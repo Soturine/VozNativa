@@ -71,7 +71,9 @@ def _issue(code: str, severity: str, message: str, **extra) -> dict:
     return {"code": code, "severity": severity, "message": message, **extra}
 
 
-def compare(original: str, candidate: str, protect: list[str] | tuple = ()) -> dict:
+def compare(original: str, candidate: str, protect: list[str] | tuple = (), omission_allowed: bool = False) -> dict:
+    """``omission_allowed`` (v0.11, V011-GAP-22) is the caller's mode contract (the engine's judge request): a
+    requested condensation may leave spans out, so a pure omission becomes a question for the judge."""
     original, candidate = canonical(original), canonical(candidate)
     if normalize_surface(original) == normalize_surface(candidate):
         return _report("identical", [], original, candidate)
@@ -102,6 +104,8 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = ()) -> d
     issues += _structure_issues(src, out)
     issues += _regional_referent_issues(original, candidate)
     issues = _discourse_issues(original, candidate, issues)
+    if omission_allowed and len(candidate.split()) < len(original.split()):
+        issues = _omission_under_request(issues)
 
     if any(i["severity"] == "critical" for i in issues):
         status = "fail"
@@ -110,6 +114,20 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = ()) -> d
     else:
         status = "no_deterministic_issues"
     return _report(status, issues, original, candidate, src=src, out=out)
+
+
+def _omission_under_request(issues: list[dict]) -> list[dict]:
+    """v0.11 (V011-GAP-22, prospective P11): under a mode contract that allows omission, a span left out is a
+    question (does the request cover it?), not a proven violation. Only a pure omission: when the candidate
+    adds or changes any span ("1931" -> "1932", "3 anos" -> "4 anos", a new name), it is not a condensation
+    and every lost span keeps its severity; nor is a text that is not shorter (the caller checks: a value
+    replaced by a word the ledger does not extract leaves only a "missing" span). The judge must still justify
+    each omission with a quoted basis in the request (judge.validate); without a judge the result is review."""
+    changed = any(i["code"] == "span_added" and i["severity"] != "info" and not i.get("rewording") for i in issues)
+    if changed:
+        return issues
+    return [dict(i, severity="major", rewording="omission_under_request")
+            if i["code"] == "span_missing" and i["severity"] == "critical" else i for i in issues]
 
 
 # v0.10 CP6 (V010-GAP-05, rest of V09-GAP-07): two coordinated actions, "foi revisado e enviado",
@@ -1251,6 +1269,12 @@ def _moved_signal_issues(src, out, alignment, before, after, offsets=None) -> li
     # pair aligned to its sentence. Pairs are otherwise counted as before.
     valid = [(i, j) for i, j, sim in alignment if j is not None and sim >= ALIGN_MIN_SIMILARITY]
     first_pair, absorbed = _absorbed_neighbours(out, alignment)
+    # v0.11 (V011-GAP-24, prospective P13): with the same words in the same order only punctuation and
+    # sentence limits changed ("- E porque ...? quis" -> "— E porque ...? — quis" splits after "?"). That can
+    # still reattach a claim ("Ele saiu porque chovia. Ela não ficou." -> "Ele saiu. Porque chovia, ela não
+    # ficou."), so it is a question, not a proven violation.
+    from .text import fold
+    same_words = re.findall(r"\w+", fold(src.text)) == re.findall(r"\w+", fold(out.text))
     for label in sorted(set(before) & set(after)):
         if before[label] != after[label]:
             continue        # a net change is reported above
@@ -1268,11 +1292,12 @@ def _moved_signal_issues(src, out, alignment, before, after, offsets=None) -> li
                 delta -= offsets.get((i, j), 0)
             (lost if delta < 0 else gained if delta > 0 else []).append((i, j))
         if lost and gained:
-            critical = category in rules["critical_when_localized"]
+            critical = category in rules["critical_when_localized"] and not same_words
             issues.append(_issue(f"{category}_moved", "critical" if critical else "major",
                                  f"{label} marker moved between sentences (same total, different claims)",
                                  label=label, removed_from=src.entries[lost[0][0]].sentence.text,
-                                 added_to=out.entries[gained[0][1]].sentence.text))
+                                 added_to=out.entries[gained[0][1]].sentence.text,
+                                 **({"rewording": "boundary_only"} if same_words else {})))
     return issues
 
 
@@ -2071,7 +2096,47 @@ def alert_evidence(issue: dict) -> str:
     for key in ("new_words", "lost_words", "examples"):
         if issue.get(key):
             parts.append(f'{key}: {", ".join(str(v) for v in issue[key][:12])}')
+    question = _rewording_question(issue)
+    if question:
+        parts.append(question)
     return " | ".join(parts)
+
+
+# v0.11 audit (contrast probes): a rewording class lowers an alert to a question; the question must say
+# what to check. "dispensou" -> "não demitiu" matched implicit_made_explicit (a negative predicate and a
+# new "não") and is a reversal: the class is a hypothesis, the judge decides whether it holds.
+_REWORDING_QUESTIONS = {
+    "implicit_made_explicit": "o predicado negado na candidata diz o mesmo que o predicado implicitamente "
+                              "negativo do original ({items})? Se diz outra coisa ou o contrário, é violation",
+    "explicit_made_implicit": "o predicado implicitamente negativo da candidata ({items}) diz o mesmo que a "
+                              "negação do original? Se não, é violation",
+    "double_negation_resolved": "a dupla negação resolvida ({items}) mantém o sentido, ou 'não proibir' virou "
+                                "'permitir' expressamente?",
+    "exceptive_restrictive": "a exceptiva e o restritivo ('não ... senão' / 'apenas') dizem o mesmo aqui?",
+    "added_in_gloss": "a negação dentro da glosa explica o mesmo fato ou acrescenta outro?",
+    "antonym_with_negation": "o antônimo negado diz o mesmo que o termo do original?",
+    "spelling_variant": "é o mesmo nome com outra grafia, ou outra pessoa/lugar?",
+    "acronym": "a sigla designa a mesma entidade e o leitor a entende sem a forma por extenso?",
+    "numeral_form": "mesmo valor; a convenção (romano em nome de papa, rei, século) importa aqui?",
+    "quote_marks_on_source_words": "as palavras entre aspas são as do original; a mudança de acento ou de "
+                                   "pontuação dentro delas muda o que a fala diz?",
+    "boundary_only": "as palavras e a ordem são as mesmas; só a pontuação ou o limite das frases mudou. A "
+                     "causa, a negação ou a condição passou a valer para outra afirmação? Se sim, é violation",
+    "omission_under_request": "o pedido autoriza deixar este dado de fora? Só com trecho do pedido que o "
+                              "permita (omitted_by_request); se o dado é essencial ao que foi pedido, é violation",
+}
+
+
+def _rewording_question(issue: dict) -> str | None:
+    rewording = issue.get("rewording")
+    if not rewording:
+        return None
+    kind = rewording.get("kind") if isinstance(rewording, dict) else rewording
+    items = ", ".join(str(v) for v in (rewording.get("items") or [])) if isinstance(rewording, dict) else ""
+    template = _REWORDING_QUESTIONS.get(kind)
+    if not template:
+        return f"hipótese do verificador ({kind}), não prova: confirme pelo texto"
+    return f"hipótese do verificador ({kind}), não prova: " + template.format(items=items or "-")
 
 
 def contextual_alerts(report: dict) -> list[dict]:

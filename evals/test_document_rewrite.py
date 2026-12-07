@@ -185,8 +185,8 @@ class SegmentedRewrite(unittest.TestCase):
     def test_global_failure_reverts_units_until_the_document_passes(self):
         real = engine.compare
 
-        def strict(original, candidate, protect=()):
-            report = real(original, candidate, protect)
+        def strict(original, candidate, protect=(), **kwargs):
+            report = real(original, candidate, protect, **kwargs)
             if len(original) > 500 and FORMULA + "o lote 1 saiu" not in candidate:
                 # Simulated cross-unit failure the unit gates could not see.
                 return dict(report, status="fail", issues=report["issues"] + [
