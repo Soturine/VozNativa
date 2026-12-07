@@ -16,7 +16,9 @@ import time
 
 
 def main() -> int:
-    model = sys.argv[1] if len(sys.argv) > 1 else "haiku"
+    # v0.11: "--model <id>" is also accepted, the form the engine reads to observe who wrote (providers.identity)
+    args = sys.argv[1:]
+    model = args[args.index("--model") + 1] if "--model" in args[:-1] else (args[0] if args else "haiku")
     prompt = sys.stdin.buffer.read().decode("utf-8")
     env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDE_CODE_", "CLAUDECODE"))}
     started = time.time()

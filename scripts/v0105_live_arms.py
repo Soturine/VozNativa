@@ -39,7 +39,11 @@ ARMS = ("A1_direct", "A2_skill", "A3_engine", "A3_bare")
 # open attribute ``pedido``) and the same mode; only the other attributes and the knowledge block change.
 # (A3_bare, kept for the frozen development data, removed the request too, so it measured the request.)
 ABLATION = {"A3_noattrs": (False, True), "A3_noknow": (True, False), "A3_neither": (False, False)}
-ALL_ARMS = ARMS + tuple(ABLATION)
+ALL_ARMS = ARMS + tuple(ABLATION) + ("A3_engine_judged",)
+# v0.11 (audit A-02): the engine with a judge of another vendor, so contextual alerts are put to it. Both
+# commands state the model, so the engine observes the relation (different_provider) instead of "unknown".
+MODEL_IDS = {"haiku": "claude-haiku-5-5", "sonnet": "claude-sonnet-5-5", "opus": "claude-opus-5-5"}
+JUDGE_CMD = ["codex", "exec", "--model", "gpt-6.2-sol", "--sandbox", "read-only", "--skip-git-repo-check", "-"]
 NO_KNOWLEDGE = ("import sys; from voznativa import knowledge as k; "
                 "k.for_text = lambda *a, **kw: {'selected': [], 'skipped': [], 'used_chars': 0, 'budget_chars': 0, "
                 "'registry_errors': []}; from voznativa.cli import main; sys.exit(main(sys.argv[1:]))")
@@ -86,11 +90,14 @@ def direct(task, text, model, work: Path) -> dict:
 
 
 def engine(task, text_file: Path, model, root: Path, work: Path, bare: bool, attrs_on: bool = True,
-           knowledge_on: bool = True) -> dict:
+           knowledge_on: bool = True, judged: bool = False) -> dict:
     log = work / "cost.jsonl"
-    cmd = json.dumps([sys.executable, str(PROVIDER), model])
+    cmd = json.dumps([sys.executable, str(PROVIDER), "--model", MODEL_IDS.get(model, model)] if judged
+                     else [sys.executable, str(PROVIDER), model])
     args = ["rewrite", str(text_file), "--cmd", cmd, "--provider-env", "minimal", "--provider-env-allow",
             "VN_COST_LOG", "--provider-env-allow", "PYTHONIOENCODING", "--attempts", "2"]
+    if judged:
+        args += ["--judge-cmd", json.dumps(JUDGE_CMD)]
     if task.get("engine_mode"):
         args += ["--mode", task["engine_mode"]]
     if not bare:
@@ -110,6 +117,8 @@ def engine(task, text_file: Path, model, root: Path, work: Path, bare: bool, att
                 "error": done.stderr.decode("utf-8", "replace")[-600:]}
     return {"output": result.get("text"), "outcome": result.get("outcome"), "exit_code": done.returncode,
             "status": (result.get("report") or {}).get("status"), "cost_usd": cost, "calls": calls,
+            "resolved_by_judge": (result.get("report") or {}).get("review_resolved_by_judge"),
+            "judge_relation": ((result.get("report") or {}).get("judge_independence") or {}).get("relation"),
             "knowledge": [k["id"] for k in (result.get("knowledge") or {}).get("selected", [])],
             # v0.11 CP6 (V105-GAP-23): each attempt's decision, issues and judge reasons, so a returned
             # original can be classified as a necessary or unnecessary rejection afterwards.
@@ -190,6 +199,8 @@ def main(argv=None) -> int:
                     elif arm in ABLATION:
                         rec = engine(task, text_file, args.model, root, work, bare=False,
                                      attrs_on=ABLATION[arm][0], knowledge_on=ABLATION[arm][1])
+                    elif arm == "A3_engine_judged":
+                        rec = engine(task, text_file, args.model, root, work, bare=False, judged=True)
                     else:
                         rec = engine(task, text_file, args.model, root, work, bare=arm == "A3_bare")
                 rec.update({"task": task["task"], "rep": rep, "arm": arm, "label": args.label, "model": args.model,
