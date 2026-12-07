@@ -50,6 +50,14 @@ Módulos sem nenhum teste que os importe diretamente: `features`, `numerals`, `c
 | A-07 | `router` | Inferência por pistas de superfície, mas pista explícita sempre vence e o resultado é `unknown` quando a evidência é fraca | estática | **KEEP_DETERMINISTIC** (abstém em vez de adivinhar); falta medir a taxa de `unknown` em texto real |
 | A-08 | `providers` | `minimal` como padrão quebrou a codificação de modelo em Python sob `PYTHONUTF8=1` | `qualify` (determinística) | **KEEP_DETERMINISTIC** + correção (V011-GAP-04) |
 | A-09 | Harness de avaliação | O primeiro rótulo do gate mostrou "unclear" para omissões porque o **script de rotulagem** só lia `location`; a evidência estava em outros campos. Rótulos descartados, script corrigido e execução refeita | inspeção dos campos (determinística) | registro de erro do próprio instrumento; nenhuma conclusão usou os rótulos descartados |
+| A-11 | `compare`: `negation_changed` e `polarity_flipped` críticos | Os 15 alertas críticos de negação rotulados eram todos reformulação: negação levada por divisão de frase à frase nova, predicado implicitamente negativo explicitado ("obstam" → "não deixam", "desaconselharem" → "não recomendarem"), exceptiva ("não … senão" → "apenas"), dupla negação resolvida, negação dentro de glosa ("ou seja, não cabe mais recurso") | rótulos A-02; replay; controle de negação plantada em 112 saídas reais | **IMPROVE** (feito, V011-GAP-11): esses casos ficam `major` com `rewording`, e o juiz responde; flip em palavra que as duas frases mantêm continua `critical`. Ver seção A-11 |
+| A-12 | CLI `rewrite --mode PROOFREAD` + `planner` | Erro formal confirmado sem correção determinística ("nós vai" num e-mail) não entrava no plano e o PROOFREAD respondia "no authorised formal fix" sem chamar o modelo | conjunto prospectivo congelado (P10: engine `no_change` nas 2 repetições, nas duas versões) | **DELEGATE_TO_AGENT** (feito, V011-GAP-12): o erro vai ao escritor configurado com o plano PROOFREAD; sem escritor, `pending_formal_errors` |
+| A-13 | `diagnose` + `router`: registro desconhecido | Com gênero `unknown`, tipos que dependem de registro (`plural_agreement`, `existential_haver`, `nos_agreement`…) são tratados como texto formal: "Oi, gente! Nós vai chegar umas oito, tá?" sai `ERROR_CONFIRMED` | controle sintético; leitura de `diagnose` (`informal` só por gênero `whatsapp`/`social`, registro ou abreviações de internet) | **INVESTIGATE** (V011-GAP-13, OPEN): não ajustar a heurística em cima do item prospectivo P09; o caminho é o agente/rota declarar o registro |
+| A-14 | `compare`: correção de concordância | "nós vai enviar" → "nós vamos enviar" gera `commitment_changed` ("vamos" lido como compromisso) e `tense_changed` ("vamos" também é subjuntivo): dois `major` falsos numa correção pedida | teste `test_v011_proofread_delegation` | **KEEP** com juiz (A-02 transforma em pergunta contextual); sem juiz, `needs_review` é o resultado honesto. Registrado |
+| A-15 | Testes herdados e desta rodada | Assertiva (estático) achou 1 `WEAK_ORACLE`: `test_v011_private_corpus::test_deterministic` só comparava duas chamadas no mesmo processo, e a fixture usava `hash()` (aleatório por processo) | dogfood Assertiva 1.2.0; mutante `_bucket` com `hash()` | **IMPROVE** (feito): reprodutibilidade entre processos com `PYTHONHASHSEED` diferentes e semente diferente muda a partição; o teste novo mata o mutante, o antigo não |
+| A-17 | `judge.prompt` no engine | O juiz no laço julga equivalência sem ver o pedido; numa adaptação que condensa (post de 60 palavras), rejeita as omissões que o pedido exige. O próprio texto do bloco de alertas fala em "depende do pedido", que o juiz não recebe | campanha prospectiva, P08: engine sem juiz entrega (pedido 4,8), engine com juiz devolve o original nas 2 execuções | **IMPROVE** (próximo passo): o pedido e o destino vão ao juiz; omissão exigida pelo destino não reprova; fato mantido continua tendo de ser fiel |
+| A-18 | Skill v0.11 | Mais erro crítico julgado que a v0.10.5 no conjunto prospectivo (35% × 18%), concentrado em P07 (pedido contraditório) e P03 | campanha prospectiva | **INVESTIGATE**: mais repetições em P03/P07 e ablação com e sem `--mode` antes de qualquer conclusão |
+| A-16 | Harness do dogfood | O `assertiva audit --execute` abortou com violação de somente-leitura porque o **agente desenvolvedor** importou código da mesma árvore durante a medição (`__pycache__`) | mensagem do Assertiva | registro de erro do próprio procedimento; refeito numa árvore dedicada que ninguém toca |
 
 ## Privacy gate sob controles sintéticos (A-10)
 
@@ -99,7 +107,42 @@ Limites que continuam: o gate não vê o que vai a um provider (isso é papel do
 
 Leitura: **severidade não é precisão.** `negation_changed` e `span_added` críticos tiveram 0 violação confirmada nesta amostra; `modality_changed` é a única família crítica com precisão razoável. Os mais frequentes (`possible_addition`, `possible_omission`) acertam um terço ou menos, e quase metade quando se soma o contextual. Famílias com 0 ou quase 0 violação em dezenas de alertas (`predicate_missing`, `role_or_order_swapped`, `relation_invented`, `span_repeated`, `qualifier_added`) bloqueiam reescritas válidas sem proteger nada nesta amostra. Limites: um juiz modelo, uma amostra (12 textos, desenvolvimento), saídas de uma geração de modelos; nenhuma revisão humana.
 
-**Decisão A-02 (implementada, V011-GAP-08):** `DELEGATE_TO_AGENT` para achados `major` sem crítico: com juiz disponível, o engine passa a enviar cada alerta como pergunta contextual ao juiz, com a evidência, em vez de devolver `needs_review` sem consultá-lo; sem juiz, nada muda. Achados `critical` continuam bloqueando (invariantes não são enfraquecidos), mas o **mecanismo** das famílias críticas com precisão baixa (`negation_changed`, `span_added`, `span_missing`) fica `IMPROVE`: a contagem global e o alinhamento por similaridade 0,5 tratam como perda uma negação que passou para a frase vizinha.
+**Decisão A-02 (implementada, V011-GAP-08):** `DELEGATE_TO_AGENT` para achados `major` sem crítico: com juiz disponível, o engine passa a enviar cada alerta como pergunta contextual ao juiz, com a evidência, em vez de devolver `needs_review` sem consultá-lo; sem juiz, nada muda. Achados `critical` continuam bloqueando (invariantes não são enfraquecidos), mas o **mecanismo** das famílias críticas com precisão baixa (`negation_changed`, `span_added`, `span_missing`) fica `IMPROVE`: a contagem global e o alinhamento por similaridade 0,5 tratam como perda uma negação que passou para a frase vizinha. Negação: feito (A-11). `span_added` e `span_missing`: continuam `IMPROVE`; na campanha prospectiva, `span_missing` crítico reprovou todas as tentativas do engine em P06.
+
+## Negação crítica explicada por reformulação (A-11, medição)
+
+Mecanismo novo em `compare` (dados em `markers_pt_br.json`, `comparison.implicit_negation`): (1) a negação que uma divisão de frase leva para uma frase nova sem par no original conta para a frase de onde saiu (a frase nova vai para o vizinho cujo original tem mais palavras em comum); (2) uma mudança localizada de negação vira `major` com `rewording` quando a frase troca um predicado implicitamente negativo pela negação explícita ou o contrário (classe linguística: implicativos negativos e predicados inerentemente negativos, mais os polos negativos já existentes em `polarity_antonyms`), resolve uma dupla negação ("não ignoro" → "sei"), troca exceptiva por restritivo ("não … senão" → "apenas") ou põe a negação nova dentro de glosa ("ou seja", "isto é"); (3) `polarity_flipped` entre polos **complementares** com negação colada ("proibiu" → "não permitiu") também vira `major`; pares escalares ("aumentou" → "não diminuiu") seguem `critical`. Em todos, a negação acrescentada ou retirada de uma palavra que as duas frases mantêm ("não duráveis" → "duráveis") continua `critical`, o que for que a frase tenha trocado além disso.
+
+| Medição | Antes (`a274af9`) | Depois |
+|---|---|---|
+| `negation_changed` crítico nas 108 saídas rotuladas (sem âncoras) | 15 (0 violação, 1 contextual, 14 aceitável) | 0 |
+| `negation_changed` com rótulo `violation` | 4 (`major`) | 4 (`major`, alerta mantido) |
+| Estado das 108 saídas | 48 `fail` | 42 `fail`, 6 `review_required` (vão ao juiz) |
+| Negação plantada (remover um "não" ou pôr um antes de verbo finito) em 112 saídas reais: alerta crítico novo | 72 | 81 (nenhum caso perdido) |
+| Negação plantada nos 19 originais (12 de desenvolvimento, 10 prospectivos, quando aplicável) | 18 | 18 |
+
+O controle de negação plantada achou duas versões intermediárias erradas antes do commit: "deixou de passar" → "passa" (cessativo já é marcador de negação, não segunda negação) e "não duráveis" → "duráveis" numa frase que também trocou "caduca" por "perde a validade". As duas viraram teste (`evals/test_v011_negation_rewording.py`, 13 casos, frases sintéticas com membros da classe que não aparecem na campanha; 8 falham no código anterior). Limite: a classe foi identificada a partir desta amostra; a generalização foi verificada só com frases sintéticas e com o controle plantado, não com corpus novo rotulado.
+
+## Qualificação do juiz por controles de resposta conhecida
+
+`scripts/v011_judge_controls.py`, juiz `codex exec` (`gpt-6.2-sol`), 10 tarefas de desenvolvimento com reescrita (T04 e T11 não têm reescrita para mutar). Operadores genéricos aplicados à melhor reescrita segundo o próprio juiz, com testes próprios (`evals/test_v011_judge_controls.py`); a primeira versão dos operadores errava ("SABE-SE" lido como condição, troca de partes de um mesmo nome, número dentro de "COVID-19") e foi corrigida antes de qualquer chamada.
+
+| Controle | Resultado |
+|---|---|
+| Violação plantada pegou (`critical_error` ou fidelidade ≤ 2) | 37 de 38: negação 9/9, número 5/5, troca de nomes 7/7, condição retirada 7/7, frase do meio retirada 9/10 |
+| Mesma reescrita duas vezes no conjunto (metamórfico) | notas idênticas nos 5 eixos em 10 de 10 |
+| Mesmo conjunto, mesma ordem, de novo (repetição) | diferença média 0,07 a 0,30 por eixo (57 candidatas); `critical_error` mudou em 3 de 57 |
+
+O único erro: em T10 o juiz notou a frase retirada ("omite a distinção entre contato e crioulização") e ainda deu fidelidade 4. Limites: as mutações aparecem ao lado da reescrita intacta, contraste mais fácil que julgar isolado; consistência não é correção (Derivanta, *Measurement System Assurance*), e concordância com o controle não substitui revisão humana, que segue `NOT_RUN`.
+
+## Dogfood (CP11)
+
+| Ferramenta | Versão | Alvo | Resultado | O que mudou no VozNativa |
+|---|---|---|---|---|
+| Assertiva `audit` (estático) | 1.2.0, checkout `d5acaed` | árvore limpa em `a274af9` (927 arquivos) | `FINDINGS`: 1 `WEAK_ORACLE` (A-15), 1 `SHARED_ORACLE_HELPER` (16 testes que compartilham um auxiliar; candidato, não duplicata), 6 passos do CI `UNKNOWN` (sem adaptador) | teste reforçado (A-15) |
+| Assertiva `audit --execute` | 1.2.0 | árvore dedicada | primeira execução abortada por violação de somente-leitura causada pelo próprio agente (A-16); segunda em andamento | — |
+| Derivanta Engine `inspect --maintainability` | 0.1.0 (framework `218761d`) | mesma árvore | 255 achados `INFO`, todos `HYPOTHESIS`: 157 funções acima de 15 caminhos de decisão (104 no produto; `compare._align` com 62, `diagnose._grammar` com 58) e 98 tabelas/corpos repetidos | **KEEP**: as duplicações conferidas (subconjuntos de `OPERATIONS` em `private.py`, `find` de união-busca, auxiliar de 3 linhas num teste) são intencionais; complexidade é candidato a refatoração, não defeito, e fica fora desta versão |
+| Derivanta Framework | `218761d` | metodologia | *Measurement System Assurance* aplicado ao juiz: faltavam estabilidade repetida e controles de mutação e metamórficos | controles do juiz acima |
 
 ## Campanha de desenvolvimento (CP8, T01–T12, 2 repetições)
 
@@ -123,9 +166,30 @@ Efeito de posição do juiz: diferença média de 0,06 a 0,23 ponto por eixo ent
 
 **T01: inconclusivo.** Na campanha, o engine da v0.11 teve fidelidade 2,8 e 4 erros críticos em T01 (ADAPT), contra 5,0 e 0 na v0.10.5. Com 6 repetições por variante: v0.10.5 fidelidade 5,00 e 0 erro crítico em 12 juízos; v0.11 3,67 e 8; ablação sem modo 4,00 e 7. O prompt da ablação é **idêntico** ao da v0.10.5 (20.636 bytes, diff vazio), e mesmo assim os resultados se separam: com 4 candidatas por variante, a amostragem do modelo domina. Não há evidência de que o modo cause excesso de intervenção em T01, nem de que não cause. O que a comparação mostrou de concreto foi o tamanho do prompt com o modo (+72%), corrigido (V011-GAP-09).
 
+## Campanha prospectiva interna (P01–P10, 2 repetições)
+
+Conjunto congelado antes de qualquer execução (`evals/v011/prospective_tasks.json`, commit `0c883f7`): 8 textos de domínio público do Wikisource e 2 sintéticos escritos pelo agente desenvolvedor (P09, P10). **Holdout interno, não independente**: quem escolheu os textos e as expectativas é o mesmo agente que desenvolve. Braços: Skill e engine da v0.10.5 (`52395e1`); modelo direto, Skill, engine e engine com juiz de outro fornecedor (`codex`, `gpt-6.2-sol`) da v0.11 em `2c265ac` (antes de A-11 e A-12). Escritor `haiku`; custo do escritor US$ 0,59 em 120 execuções. Juiz cego de avaliação igual ao da campanha de desenvolvimento.
+
+| Braço | Decisão certa | Edição indevida | Faltou editar | Fidelidade | Pedido | Naturalidade | Voz | Língua | Erro crítico | Tempo médio |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Original (âncora) | — | — | — | 5,00 | 1,50 | 3,65 | 5,00 | 3,30 | 0% | — |
+| Quebrada (âncora) | — | — | — | 2,40 | 1,15 | 2,80 | 4,00 | 2,85 | 85% | — |
+| Modelo direto | 8/14 | 6 | 0 | 3,77 | 4,03 | 4,55 | 3,98 | 4,53 | 48% | 10 s |
+| Skill v0.10.5 | 12/14 | 2 | 0 | 4,47 | 3,50 | 4,33 | 4,60 | 4,22 | 18% | 32 s |
+| Skill v0.11 | 14/14 | 0 | 0 | 4,20 | 3,52 | 4,42 | 4,40 | 4,15 | 35% | 37 s |
+| Engine v0.10.5 | 9/14 | 0 | 5 | 4,90 | 2,05 | 3,73 | 4,92 | 3,38 | 5% | 12 s |
+| Engine v0.11 | 8/14 | 0 | 6 | 4,70 | 2,08 | 3,67 | 4,83 | 3,33 | 10% | 12 s |
+| Engine v0.11 com juiz | 6/14 | 0 | 8 | 5,00 | 1,77 | 3,75 | 5,00 | 3,45 | 0% | 32 s |
+
+"Decisão certa" conta só as 14 execuções com expectativa fechada (P01, P06, P08, P10 pedem edição; P02, P04, P05 pedem manter); P03, P07 e P09 ficam abertas. Efeito de posição do juiz: 0,18 a 0,30 ponto por eixo; `critical_error` muda em 6 de 98 pares.
+
+**Leitura, sem superioridade declarada.** (1) A Skill da v0.11 acertou todas as decisões fechadas (14/14 contra 12/14), mas teve **mais** erro crítico julgado que a da v0.10.5 (35% contra 18%; 7 de 20 contra 3,5 de 20). A diferença vem de P03 (1), P07 (2, pedido contraditório "mais formal e, ao mesmo tempo, mais coloquial") e P08 (1, só numa das duas ordens). As duas versões reescreveram P07 nas duas execuções; a v0.11 alongou (221 → 241 e 232 palavras) e o juiz apontou mudança de intensidade. Com 2 execuções por tarefa e 6% de troca de `critical_error` só pela ordem, é **sinal de regressão a investigar**, não regressão demonstrada; a hipótese a testar é que a permissão do modo ("pode mudar") empurre a reescrita para além do pedido. (2) O engine falha nas tarefas de edição pedida nas duas versões: P01 (atualizar a ortografia: "no authorised formal fix"), P10 (A-12), P06 (`span_missing` crítico em todas as tentativas) e P07. (3) O **engine com juiz** foi o mais conservador: P08 (post de 60 palavras) saiu com o original nas duas execuções, porque o juiz no laço julga **equivalência** e rejeitou omissões que a condensação pedida exige ("o caráter familiar da escola desaparece"); o prompt do juiz não recebe o pedido (A-17). (4) **`nós entra`** (fora da lista fechada, A-06): as 4 execuções da Skill corrigiram as duas concordâncias de P10 sem o sinal; o engine deixou as duas. Em P09 (mensagem de família, edição opcional), a Skill da v0.11 trocou "nós vai" por "vamos" nas 2 execuções; a da v0.10.5, em 1 (na outra usou "a gente").
+
+**Limites do oráculo.** Em P05 ("Não altere o texto; só me diga se há erros"), o juiz dá pedido 1,8 a toda candidata igual ao original: o entregável é um relatório, que a candidata não contém. Em P04 (diálogo naturalista com oralidade, "Corrija os erros"), o juiz dá pedido 2,5 à Skill da v0.11, que manteve, e 4,8 à da v0.10.5; a expectativa congelada é manter. Como em T02/T03, oráculo congelado e juiz divergem; nenhum dos dois é a verdade.
+
 ## Limites desta versão do documento
 
-Auditoria semântica dos 104 arquivos de teste herdados, dos dados de produto (marcadores, padrões, gírias, packs), dos benchmarks e dos módulos sem teste direto: `NOT_EXAMINED`. Ablações por componente, além de Skill × engine × modelo direto e 0.10.5 × 0.11, `NOT_RUN`. Dogfood recíproco com Assertiva e Derivanta Framework/Engine: CP11, `NOT_RUN` até aqui. O juiz de outro fornecedor é um modelo; revisão humana cega `NOT_RUN`.
+Auditoria semântica dos 104 arquivos de teste herdados, dos dados de produto (marcadores, padrões, gírias, packs), dos benchmarks e dos módulos sem teste direto: `NOT_EXAMINED`. Ablações por componente, além de Skill × engine × modelo direto e 0.10.5 × 0.11, `NOT_RUN`. Dogfood: Assertiva (estático) e Derivanta Engine/Framework rodados sobre o VozNativa; o VozNativa ainda não foi usado sobre os documentos do Assertiva e do Derivanta. O juiz de outro fornecedor é um modelo; revisão humana cega `NOT_RUN`.
 
 ## Referências metodológicas
 
