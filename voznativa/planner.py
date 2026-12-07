@@ -355,15 +355,24 @@ def prompt_block(p: dict) -> str | None:
     lines = []
     if p["scope"] == "document":
         lines.append("Escopo: o texto inteiro muda de destino (DESTINO PEDIDO); adapte tudo, preservando fatos.")
+    # v0.11: the mode's permission is stated once; it used to be repeated on every sentence (+72% prompt in T01)
+    mode_only = [r for r in p["sentences"] if r["op"] != "keep" and r["reasons"]
+                 and all(x["id"] == "requested_mode" for x in r["reasons"])]
+    if mode_only:
+        lines.append(f'Frases marcadas "pode mudar (pedido)": {mode_only[0]["reasons"][0]["suggestion"]}. '
+                     "Mude só o que servir ao pedido; manter também vale quando a frase já o atende.")
     for r in p["sentences"]:
         tag = f'F{r["index"] + 1} "{r["preview"][:50]}"'
         if r["op"] == "keep":
             if p["scope"] != "document":
                 lines.append(f"- {tag}: manter" + (" (só o necessário para encaixar)" if r.get("note") else " como está"))
             continue
-        why = "; ".join(f'{x["priority"]} {x["family"]}: "{x["text"]}" -> {x["suggestion"]}' for x in r["reasons"])
         extra = (" | preservar: " + ", ".join(r["preserve"][:6])) if r["preserve"] else ""
         link = " | depende da frase anterior: mantenha a ligação" if r["depends_on_previous"] else ""
+        if r in mode_only:
+            lines.append(f"- {tag}: pode mudar (pedido){extra}{link}")
+            continue
+        why = "; ".join(f'{x["priority"]} {x["family"]}: "{x["text"]}" -> {x["suggestion"]}' for x in r["reasons"])
         label = OP_LABEL[r["op"]]
         if r.get("authority") == "suggested":
             label = f"sugerido: {label}, se o problema apontado se confirmar neste contexto; se não, manter"
@@ -375,7 +384,7 @@ def prompt_block(p: dict) -> str | None:
     for para in p["paragraphs"]:
         if para["op"] == "paragraph_rewrite":
             lines.append(f"- parágrafo {para['index'] + 1}: " + (
-                "pode reescrever o parágrafo inteiro se isso servir ao pedido; manter também vale"
+                "pode reescrever o parágrafo inteiro, se isso servir ao pedido"
                 if para.get("authority") == "permitted" else "reescreva o parágrafo inteiro (padrão de parágrafo)"))
     c = p["consistency"]
     keep = [f"tratamento: {', '.join(c['form_of_address'])}"] if c["form_of_address"] else []

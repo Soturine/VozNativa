@@ -96,6 +96,23 @@ class Authority(unittest.TestCase):
                                                     if r.get("authority") == "permitted"))
 
 
+class CompactPrompt(unittest.TestCase):
+    """The mode's permission is said once, not repeated on every sentence (T01: +72% prompt with the mode)."""
+
+    def test_mode_permission_is_stated_once(self):
+        block = prompt_block(plan(ABSTRACT, ctx(ABSTRACT, genre="academic"), mode="POLISH"))
+        self.assertEqual(block.count("o pedido declarado (POLISH)"), 1)
+        self.assertEqual(block.count("manter também vale"), 1)
+
+    def test_each_opened_sentence_keeps_its_line_and_what_to_preserve(self):
+        p = plan(ABSTRACT, ctx(ABSTRACT, genre="academic"), mode="POLISH")
+        block = prompt_block(p)
+        for r in p["sentences"]:
+            if r["authority"] == "permitted":
+                self.assertIn(f'F{r["index"] + 1} ', block)
+        self.assertIn("120", block)          # a protected number of the abstract is still listed to preserve
+
+
 class ModeReachesEveryPath(unittest.TestCase):
     def test_skill_prompt_with_mode_opens_the_sentences(self):
         c = ctx(ABSTRACT, genre="academic")
