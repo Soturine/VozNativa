@@ -9,7 +9,9 @@ import json
 import os
 import subprocess
 import tempfile
+import sys
 import unittest
+import zlib
 from pathlib import Path
 from unittest import mock
 
@@ -188,7 +190,7 @@ class Splits(Base):
             for k in range(4):
                 doc_id = f"{author}-{k}"
                 docs.append({"id": doc_id, "author": author, "work": doc_id, "consent": LOCAL})
-                texts[doc_id] = words(hash(doc_id) % 1000 + k)
+                texts[doc_id] = words(zlib.crc32(doc_id.encode()) % 1000 + k)
         # a second version of a1-0 under another work id: near duplicate
         docs.append({"id": "a1-0v2", "author": "a1", "work": "other", "consent": LOCAL})
         texts["a1-0v2"] = texts["a1-0"] + " revisão final"
@@ -203,9 +205,26 @@ class Splits(Base):
         self.assertEqual(s["assignment"]["a1-0"], s["assignment"]["a1-0v2"])
         self.assertEqual(s["assignment"]["a2-0"], s["assignment"]["a2-0b"])
 
-    def test_deterministic(self):
+    def test_same_seed_gives_the_same_assignment_in_another_process(self):
+        # A frozen split is only reproducible if the assignment depends on the seed and the
+        # documents alone, not on per-process state such as Python's randomised str hash.
         c = self.corpus(*self.docs())
-        self.assertEqual(c.make_splits("seed-1")["assignment"], c.make_splits("seed-1")["assignment"])
+        here = c.make_splits("seed-1")["assignment"]
+        self.assertEqual(set(here), {d["id"] for d in self.docs()[0]})
+        code = ("import json,sys; from voznativa.corpus.private import PrivateCorpus; from pathlib import Path; "
+                "print(json.dumps(PrivateCorpus.open(Path(sys.argv[1])).make_splits('seed-1')['assignment']))")
+        root = Path(__file__).resolve().parents[1]
+        for hash_seed in ("1", "2"):
+            env = dict(os.environ, PYTHONHASHSEED=hash_seed, PYTHONPATH=str(root))
+            out = subprocess.run([sys.executable, "-c", code, str(self.root)], capture_output=True, text=True,
+                                 env=env, check=True).stdout
+            self.assertEqual(json.loads(out), here)
+
+    def test_another_seed_gives_another_assignment(self):
+        c = self.corpus(*self.docs())
+        first, second = c.make_splits("seed-1"), c.make_splits("seed-2")
+        self.assertNotEqual(first["assignment"], second["assignment"])
+        self.assertEqual(second["assignment"]["a1-0"], second["assignment"]["a1-0v2"])
 
     def test_unseen_author_takes_every_document_of_that_author(self):
         c = self.corpus(*self.docs())
