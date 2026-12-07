@@ -1,0 +1,30 @@
+{
+ "kind": "voznativa.v011.diagnose_cases",
+ "schema_version": 1,
+ "frozen": "CP0 2026-12-07, before any change to voznativa/diagnose.py",
+ "note": "Synthetic sentences written for this test set. Not a sample of any community, region or author. 'forbid' lists statuses that must not appear for the named type; 'expect' lists a type and status that must appear.",
+ "cases": [
+  {"id": "D01", "text": "A gente vai amanhã.", "context": null, "forbid_any": ["ERROR_CONFIRMED"], "why": "a gente + 3rd singular: standard colloquial PT-BR"},
+  {"id": "D02", "text": "Me avisa quando chegar.", "context": {"genre": "whatsapp"}, "forbid_any": ["ERROR_CONFIRMED"], "why": "proclisis at sentence start is Brazilian usage; informal channel"},
+  {"id": "D03", "text": "Me avisa quando chegar.", "context": null, "forbid_any": ["ERROR_CONFIRMED"], "why": "no register declared: never confirm an error on proclisis"},
+  {"id": "D04", "text": "Fazem dois anos que cheguei a esta cidade.", "context": {"genre": "corporate"}, "expect": [["impersonal_fazer", "ERROR_CONFIRMED"]], "why": "elapsed-time fazer is impersonal in formal writing"},
+  {"id": "D05", "text": "Eles fazem dois trabalhos por semana.", "context": null, "forbid_any": ["ERROR_CONFIRMED"], "why": "personal fazer (produce) agrees with the subject"},
+  {"id": "D06", "text": "A Pharmacia Central abria às sete horas e fechava ao meio-dia.", "context": null, "forbid_any": ["ERROR_CONFIRMED"], "why": "historical spelling in a proper name is preserved"},
+  {"id": "D07", "text": "— Nóis vai amanhã cedo pra roça — disse o velho.", "context": {"genre": "literary"}, "forbid_any": ["ERROR_CONFIRMED"], "why": "nonstandard agreement in fictional dialogue is the author's choice"},
+  {"id": "D08", "text": "Nós vai entregar o relatório na sexta-feira.", "context": {"genre": "corporate"}, "expect": [["nos_agreement", "ERROR_CONFIRMED"]], "why": "nós + 3rd singular in formal writing: agreement error (a person may still keep it on purpose)"},
+  {"id": "D09", "text": "nóis vai chegar mais tarde hj", "context": {"genre": "whatsapp"}, "forbid_any": ["ERROR_CONFIRMED"], "expect": [["nos_agreement", "ACCEPTABLE_VARIANT"]], "why": "informal chat: a variant, not an error to fix"},
+  {"id": "D10", "text": "Nós vamos entregar o relatório na sexta-feira.", "context": {"genre": "corporate"}, "forbid_any": ["ERROR_CONFIRMED"], "why": "negative control for D08"},
+  {"id": "D11", "text": "Chove, chove, chove.\nE a tarde não acaba.", "context": {"genre": "literary"}, "forbid_any": ["ERROR_CONFIRMED"], "why": "poetic repetition"},
+  {"id": "D12", "text": "As amostras foram coletadas em 2021 e analisadas por espectrometria de massa.", "context": {"genre": "academic"}, "forbid_any": ["ERROR_CONFIRMED", "STYLE_PREFERENCE"], "why": "scientific passive voice is not a defect"},
+  {"id": "D13", "text": "O pipeline de deploy roda a cada commit na branch main.", "context": {"genre": "technical"}, "forbid_any": ["ERROR_CONFIRMED"], "why": "software terms are not Portuguese spelling errors"},
+  {"id": "D14", "text": "Fiz o merge do PR e o build passou; agora falta só o release.", "context": null, "forbid_any": ["ERROR_CONFIRMED"], "why": "mixed-language technical chat"},
+  {"id": "D15", "text": "Os resultados sugerem uma associação entre as variáveis, mas não demonstram causalidade.", "context": {"genre": "academic"}, "forbid_any": ["ERROR_CONFIRMED"], "why": "natural academic construction"},
+  {"id": "D16", "text": "Houveram muitos problemas na reunião de ontem.", "context": {"genre": "corporate"}, "expect": [["existential_haver", "ERROR_CONFIRMED"]], "why": "existential haver is impersonal"},
+  {"id": "D17", "text": "Os resultado foram apresentados ontem.", "context": {"genre": "corporate"}, "expect": [["plural_agreement", "ERROR_CONFIRMED"]], "why": "nominal agreement error"},
+  {"id": "D18", "text": "Ele chegou à partir das oito.", "context": {"genre": "corporate"}, "expect": [["crase", "ERROR_CONFIRMED"]], "why": "no crase before a verb"},
+  {"id": "D19", "text": "Ele chegou a partir das oito.", "context": {"genre": "corporate"}, "forbid_any": ["ERROR_CONFIRMED"], "why": "negative control for D18"},
+  {"id": "D20", "text": "Pra mim fazer isso eu preciso de mais tempo.", "context": {"genre": "whatsapp"}, "forbid_any": ["ERROR_CONFIRMED"], "why": "widespread spoken form in informal register"},
+  {"id": "D21", "text": "Nós vai, nós volta, nós fica — repetia a cantiga.", "context": {"genre": "literary"}, "forbid_any": ["ERROR_CONFIRMED"], "why": "literary representation of speech"},
+  {"id": "D22", "text": "Daqui há dois dias a gente conversa.", "context": {"genre": "whatsapp"}, "expect": [["daqui_ha", "ERROR_CONFIRMED"]], "why": "spelling, not register: 'daqui a' marks future time"}
+ ]
+}
