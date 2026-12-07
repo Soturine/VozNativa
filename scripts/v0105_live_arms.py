@@ -111,6 +111,10 @@ def engine(task, text_file: Path, model, root: Path, work: Path, bare: bool, att
     return {"output": result.get("text"), "outcome": result.get("outcome"), "exit_code": done.returncode,
             "status": (result.get("report") or {}).get("status"), "cost_usd": cost, "calls": calls,
             "knowledge": [k["id"] for k in (result.get("knowledge") or {}).get("selected", [])],
+            # v0.11 CP6 (V105-GAP-23): each attempt's decision, issues and judge reasons, so a returned
+            # original can be classified as a necessary or unnecessary rejection afterwards.
+            "attempts": [{k: v for k, v in a.items() if k != "preview"} for a in result.get("attempts") or []],
+            "reason": result.get("reason"),
             "seconds": round(time.time() - started, 1)}
 
 

@@ -14,6 +14,7 @@ The engine never claims equivalence on its own: a clean result is
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from collections import Counter
@@ -209,6 +210,18 @@ def parse_candidate(raw: str, original: str) -> tuple[str, bool]:
     return body, False
 
 
+def _attempt_detail(candidate: str, report: dict) -> dict:
+    """v0.11 CP6 (V105-GAP-23): enough of an attempt to classify its rejection later
+    (critical and major issues with their message), identified by hash and size; the
+    candidate text itself stays in ``preview`` (120 characters), as before."""
+    issues = [i for i in report["issues"] if i["severity"] in ("critical", "major")]
+    issues.sort(key=lambda i: (i["severity"] != "critical", i["code"]))
+    return {"candidate_sha256": hashlib.sha256(candidate.encode("utf-8")).hexdigest(),
+            "candidate_words": len(candidate.split()),
+            "issues": [{"code": i["code"], "severity": i["severity"], "message": str(i.get("message", ""))[:200]}
+                       for i in issues[:8]]}
+
+
 def _feedback(reports: list[dict]) -> list[str]:
     issues = [i for r in reports for i in r["issues"] if i["severity"] == "critical"]
     dominant = Counter(i["code"] for i in issues).most_common(3)
@@ -395,6 +408,7 @@ def _rewrite(text: str, context: dict, provider: Provider, profile: dict | None 
             entry = {"attempt": attempt, "no_change": no_change, "status": report["status"],
                             "codes": sorted({i["code"] for i in report["issues"]}),
                             "preview": candidate[:120],
+                            **_attempt_detail(candidate, report),
                             **({"unplanned_edits": len(fit["unplanned_edits"]),
                                 "introduced_strong": fit["introduced_strong"]} if fit else {})}
             history.append(entry)
@@ -405,10 +419,14 @@ def _rewrite(text: str, context: dict, provider: Provider, profile: dict | None 
                         fit["introduced_strong"] if fit else 0, len(fit["unplanned_edits"]) if fit else 0)
                 if best is None or rank < best[0]:
                     best = (rank, candidate, report, no_change, entry)
+        for other in history[len(history) - len(raws):]:
+            # v0.11 CP6 (V105-GAP-23): who decided each attempt; the chosen one is settled below.
+            other["decision"] = ("rejected_deterministic" if other["status"] == "fail" else "not_selected")
         if best is None:
             feedback = _feedback(reports)
             continue
         _, candidate, report, no_change, entry = best
+        entry["decision"] = "selected"
         if no_change and must_change and attempt < attempts:
             # The request names a destination the source does not meet; ask once
             # more instead of taking NO_CHANGE at face value.
@@ -417,12 +435,17 @@ def _rewrite(text: str, context: dict, provider: Provider, profile: dict | None 
                                   for t in must_change) +
                         ". Reescreva para esse destino, ou repita NO_CHANGE se ele já é atendido."]
             entry["no_change_rejected"] = True
+            entry["decision"] = "no_change_rejected"
             continue
         if not no_change and judge_provider is not None and report["status"] == "no_deterministic_issues":
             sources = authorized_sources(text, facts, project) if context["task"] == "create" else None
             report = _judge_votes(judge_provider, text, candidate, report, judge_votes, sources,
                                   relation=_generator_relation(provider, judge_provider))
             entry["judge"] = report["status"]
+            if report["status"] in {"fail", "review_required"} and (report.get("evidence") or {}).get("judgments"):
+                entry["judge_reasons"] = [line[:200] for line in _judge_feedback(report)[:5]]
+            if report["status"] == "fail":
+                entry["decision"] = "rejected_judge"
             if report["status"] == "fail" and attempt < attempts:
                 # The judge found a meaning change: retry with what it saw instead of
                 # giving up on the first rejection (benchmark ptbr-bench-v1, 2026-10-20).
