@@ -92,10 +92,31 @@ def ask_codex(prompt: str) -> tuple[dict, dict]:
     meta = {"model": (re.search(r"^model:\s*(\S+)", log, re.M) or [None, None])[1],
             "effort": (re.search(r"^reasoning effort:\s*(\S+)", log, re.M) or [None, None])[1],
             "tokens": (re.search(r"tokens used\s*\n\s*([\d.,]+)", log) or [None, None])[1]}
-    m = re.search(r"\{.*\}", body, re.S)
-    if done.returncode != 0 or not m:
+    answer = one_json_object(body)
+    if done.returncode != 0 or answer is None:
         raise JudgeUnavailable(f"exit {done.returncode}: {body[:120]!r}")
-    return json.loads(m.group(0)), meta
+    return answer, meta
+
+
+def one_json_object(text: str) -> dict | None:
+    """The single JSON object of a judge's answer. A greedy ``{.*}`` joined two objects (or an object and a
+    trailing remark with braces) into invalid JSON and crashed the run (rewording controls, haiku). Two
+    objects are an ambiguous answer: None, never a guess."""
+    start = text.find("{")
+    if start < 0:
+        return None
+    try:
+        obj, end = json.JSONDecoder().raw_decode(text, start)
+    except ValueError:
+        return None
+    rest = text[end:]
+    if "{" in rest:
+        try:
+            json.JSONDecoder().raw_decode(rest, rest.find("{"))
+            return None
+        except ValueError:
+            pass
+    return obj if isinstance(obj, dict) else None
 
 
 def ask_claude(prompt: str, model: str) -> tuple[dict, dict]:
@@ -107,10 +128,10 @@ def ask_claude(prompt: str, model: str) -> tuple[dict, dict]:
         outer = json.loads(done.stdout.decode("utf-8", "replace"))
     except ValueError:
         raise JudgeUnavailable(f"exit {done.returncode}, no JSON") from None
-    m = re.search(r"\{.*\}", outer.get("result") or "", re.S)
-    if done.returncode != 0 or outer.get("is_error") or not m:
-        raise JudgeUnavailable(f"exit {done.returncode}")
-    return json.loads(m.group(0)), {"model": model, "cost_usd": outer.get("total_cost_usd")}
+    answer = one_json_object(outer.get("result") or "")
+    if done.returncode != 0 or outer.get("is_error") or answer is None:
+        raise JudgeUnavailable(f"exit {done.returncode}: no single JSON object")
+    return answer, {"model": model, "cost_usd": outer.get("total_cost_usd")}
 
 
 def main(argv=None) -> int:

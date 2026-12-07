@@ -836,6 +836,23 @@ def _extract_json(raw: str) -> tuple[dict, list[str]]:
     match = re.search(r"\{.*\}", raw, re.S)
     if not match:
         raise ValueError("judge answer has no JSON object")
+    # v0.11 A-28: read one object from its first "{"; the greedy match ran to the last "}" of any remark.
+    decoder = json.JSONDecoder()
+    try:
+        data, end = decoder.raw_decode(raw, match.start())
+    except json.JSONDecodeError:
+        data = None
+    if isinstance(data, dict):
+        rest = raw[end:]
+        if "{" in rest:
+            try:
+                decoder.raw_decode(rest, rest.index("{"))
+                raise ValueError("judge answer has more than one JSON object; refusing to choose one")
+            except json.JSONDecodeError:
+                pass
+        if raw[:match.start()].strip() or rest.strip():
+            repairs.append("extracted the JSON object from surrounding text or a code fence")
+        return data, repairs
     body = match.group(0)
     if body != raw.strip():
         repairs.append("extracted the JSON object from surrounding text or a code fence")
