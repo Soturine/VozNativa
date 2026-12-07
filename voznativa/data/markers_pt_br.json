@@ -944,6 +944,17 @@
       "negation"
     ],
     "_doc": "for these categories only the category total is compared, so não é possível <-> é impossível is not a flip",
+    "implicit_negation": {
+      "_doc": "v0.11 audit A-11: predicates that carry a negation in their meaning (negative implicatives: obstar = não deixar, desaconselhar = não recomendar, caducar = deixar de valer). When a localized negation change trades one of these for an explicit 'não' (or back), it is a rewording the judge must confirm, not a proven flip: the alert stays, as major. The class is linguistic (Karttunen's negative implicatives and inherently negative predicates), not a list of test words; poles reuses the negative side of polarity_antonyms. What already counts as a negation marker (the cessative 'deixou de' + infinitive, the privative 'sem') is never an implicit one. A removed negation is a rewording only if an explicit head left together with the negative predicate ('não ignoro' -> 'sei'). Entries are folded (no accents); '*' is a prefix.",
+      "stems": ["obst*", "desaconselh*", "caduc*", "imped*", "impec*", "evit*", "dispens*", "carec*", "ignor*", "desconhec*", "omit*", "omiss*", "abstem", "abstiveram", "absteve", "abster*", "impossibilit*", "inviabiliz*", "descart*", "isent*", "decai*", "decaden*", "expir*", "prescrev*", "prescric*", "falta", "faltam", "faltou", "faltar", "faltaram", "cessa", "cessam", "cessou", "cessar", "cessaram", "recus*", "nega", "negam", "negou", "negar", "negaram", "veta", "vetam", "vetou", "vetar", "veda", "vedam", "vedou", "vedar", "desist*", "inadmit*", "inadmiss*", "insuficien*", "incapaz*", "impossiv*", "invalid*"],
+      "phrases": [],
+      "poles": ["reject", "lose", "disable", "exclude", "forbid", "failure"],
+      "exceptive": ["senao", "mais que", "mais do que", "outra coisa que", "outra coisa senao"],
+      "restrictive": ["apenas", "so", "somente", "unicamente", "exclusivamente", "meramente", "tao somente", "tao so"],
+      "complementary_doc": "antonym pairs where denying one pole asserts the other (não permitir = proibir). Scalar pairs (increase/decrease, larger/smaller, better/worse) are not here: não diminuiu is not aumentou.",
+      "complementary": [["approve", "reject"], ["enable", "disable"], ["include", "exclude"], ["allow", "forbid"], ["success", "failure"], ["open", "closed"], ["switch_on", "switch_off"]],
+      "glosses": ["ou seja", "isto e", "quer dizer", "em outras palavras", "ou melhor", "vale dizer"]
+    },
     "severity": {
       "_doc": "localized changes in these categories fail; others need review. Additions of causal connectives need review because they may only make an implied relation explicit; removals and correlation->causation shifts fail.",
       "critical_when_localized": [

@@ -222,6 +222,139 @@ def _negation_head_issues(src, out, alignment) -> list[dict]:
     return issues
 
 
+# v0.11 audit A-11: the per-family precision audit found no confirmed violation among the critical
+# negation_changed alerts of the live campaign (0 of 15), all of one of three kinds: the negation went to a
+# new neighbouring sentence (a split), an implicitly negative predicate was made explicit ("obstam" ->
+# "não deixam", "desaconselharem" -> "não recomendarem"), or a negation was added inside an explanatory
+# gloss ("ou seja, não cabe mais recurso"). The class lives in markers_pt_br.json
+# (comparison.implicit_negation). Each case keeps its alert, as major, so the judge must answer it; a
+# localized flip with none of these explanations stays critical.
+@lru_cache(maxsize=1)
+def _implicit_negation() -> tuple[tuple[str, ...], tuple[str, ...], frozenset[str], tuple[str, ...]]:
+    raw = signals.lexicon().get("comparison", {}).get("implicit_negation", {})
+    return (tuple(raw.get("stems", [])), tuple(raw.get("phrases", [])), frozenset(raw.get("poles", [])),
+            tuple(raw.get("glosses", [])))
+
+
+def _implicit_negatives(entry) -> set[str]:
+    """Implicitly negative items of a sentence: class stems and phrases, and negative polarity poles."""
+    stems, phrases, poles, _ = _implicit_negation()
+    # what is already a negation marker (cessative "deixou de passar", privative "sem") is the negation
+    # itself, never a second, implicit one
+    negated = {fold(w) for m in entry.markers if m.category == "negation" for w in words(m.phrase)}
+    tokens = [t for t in (fold(w) for w in words(entry.sentence.text)) if t not in negated]
+    found = {p for p in stems for t in tokens
+             if (t.startswith(p[:-1]) and len(t) > len(p) - 1 if p.endswith("*") else t == p)}
+    joined = f" {' '.join(tokens)} "
+    found |= {p for p in phrases if f" {p} " in joined}
+    found |= {f"polarity.{m.cls}" for m in entry.markers if m.category == "polarity" and m.cls in poles}
+    return found
+
+
+def _negations_after_gloss(entry) -> int:
+    """Negation markers that come after the first explanatory gloss ("ou seja", "isto é") of a sentence."""
+    *_, glosses = _implicit_negation()
+    text = fold(entry.sentence.text)
+    starts = [m.start() for g in glosses for m in re.finditer(rf"\b{re.escape(g)}\b", text)]
+    if not starts:
+        return 0
+    return sum(1 for m in entry.markers if m.category == "negation" and m.start >= min(starts))
+
+
+def _exceptive(entry) -> tuple[int, int]:
+    """(negated exceptives "não ... senão", restrictive adverbs "apenas"): "não trata senão de X" and
+    "trata apenas de X" say the same."""
+    raw = signals.lexicon().get("comparison", {}).get("implicit_negation", {})
+    joined = f" {' '.join(fold(w) for w in words(entry.sentence.text))} "
+    return (sum(joined.count(f" {p} ") for p in raw.get("exceptive", [])),
+            sum(joined.count(f" {p} ") for p in raw.get("restrictive", [])))
+
+
+def _negated_anchors(entry) -> list[str]:
+    """Stem of the first content word after each negation head: what the head negates."""
+    tokens = words(entry.sentence.text)
+    anchors = []
+    for k, token in enumerate(tokens):
+        if fold(token) in _NEG_HEADS:
+            nxt = next((t for t in tokens[k + 1:k + 4] if t.lower() not in STOPWORDS and fold(t) not in STOPWORDS
+                        and fold(t) not in _NEG_HEADS and len(t) > 2), None)
+            if nxt:
+                anchors.append(stem(nxt))
+    return anchors
+
+
+def _kept_anchor_flipped(s_entry, c_entry, delta: int) -> bool:
+    """A negation added to (or removed from) a word both sentences keep: "não duráveis" -> "duráveis",
+    "pode" -> "não pode". A rewording changes the anchor itself ("obstam" -> "não deixam", "não ignoro" ->
+    "sei"); a flip on a kept word stays critical whatever else the sentence traded."""
+    negated_from, negated_to = (s_entry, c_entry) if delta < 0 else (c_entry, s_entry)
+    other_stems = set(content_stems(negated_to.sentence.text))
+    still_negated = Counter(_negated_anchors(negated_to))
+    for anchor in _negated_anchors(negated_from):
+        if anchor in other_stems and not still_negated[anchor]:
+            return True
+        still_negated[anchor] -= 1
+    return False
+
+
+def _negation_rewording(s_entry, c_entry, delta: int, local_delta: int) -> dict | None:
+    s_items, c_items = _implicit_negatives(s_entry), _implicit_negatives(c_entry)
+    (s_exc, s_res), (c_exc, c_res) = _exceptive(s_entry), _exceptive(c_entry)
+    if (delta < 0 and s_exc > c_exc and c_res > s_res) or (delta > 0 and c_exc > s_exc and s_res > c_res):
+        return {"kind": "exceptive_restrictive"}
+    if _kept_anchor_flipped(s_entry, c_entry, delta):
+        return None
+    if delta > 0 and s_items - c_items:
+        return {"kind": "implicit_made_explicit", "items": sorted(s_items - c_items)}
+    if delta < 0 and c_items - s_items:
+        return {"kind": "explicit_made_implicit", "items": sorted(c_items - s_items)}
+    if delta < 0 and s_items - c_items and _negation_shape(s_entry)[0] > _negation_shape(c_entry)[0]:
+        # "não ignoro" -> "sei": an explicit head and the negative predicate leave together
+        return {"kind": "double_negation_resolved", "items": sorted(s_items - c_items)}
+    if delta > 0 and local_delta > 0 and _negations_after_gloss(c_entry) >= local_delta:
+        return {"kind": "added_in_gloss"}
+    return None
+
+
+def _absorbed_neighbours(out, alignment) -> tuple[dict[int, int], dict[int, list[int]]]:
+    """For each aligned candidate sentence, its first source pair and the unaligned candidate neighbours
+    it absorbs (a split sends part of a sentence to a new one no source aligns to; v0.8.1 DF-09)."""
+    valid = [(i, j) for i, j, sim in alignment if j is not None and sim >= ALIGN_MIN_SIMILARITY]
+    aligned_out = {j for _, j in valid}
+    first_pair: dict[int, int] = {}
+    for i, j in valid:
+        first_pair.setdefault(j, i)
+    absorbed: dict[int, list[int]] = {}
+    for k in range(len(out.entries)):
+        if k in aligned_out:
+            continue
+        owner = k - 1 if k - 1 in aligned_out else k + 1 if k + 1 in aligned_out else None
+        if owner is not None:
+            absorbed.setdefault(owner, []).append(k)
+    return first_pair, absorbed
+
+
+def _split_sources(src, out, alignment) -> dict[int, list[int]]:
+    """Source sentence -> unaligned candidate sentences next to its own candidate that came from it: each
+    unaligned sentence goes to the aligned neighbour (before or after) whose source sentence shares more
+    of its content words, so one split sentence is never counted for two sources."""
+    first_pair, _ = _absorbed_neighbours(out, alignment)
+    owners: dict[int, list[int]] = {}
+    for k in range(len(out.entries)):
+        if k in first_pair:
+            continue
+        stems_k = set(content_stems(out.entries[k].sentence.text))
+        best = None
+        for j in (k - 1, k + 1):
+            if j in first_pair:
+                overlap = len(stems_k & set(content_stems(src.entries[first_pair[j]].sentence.text)))
+                if overlap and (best is None or overlap > best[0]):
+                    best = (overlap, first_pair[j])
+        if best:
+            owners.setdefault(best[1], []).append(k)
+    return owners
+
+
 def _report(status, issues, original, candidate, src=None, out=None) -> dict:
     equivalence = {"identical": "identical", "fail": "violated"}.get(status, "unverified")
     requires = []
@@ -861,23 +994,31 @@ def _signal_issues(src, out, alignment) -> list[dict]:
     if offsets:
         before["negation"] -= sum(-n for n in offsets.values() if n < 0)
         after["negation"] -= sum(n for n in offsets.values() if n > 0)
+    split_from = _split_sources(src, out, alignment)
     for label in sorted(set(before) | set(after)):
         delta = after.get(label, 0) - before.get(label, 0)
         if delta == 0:
             continue
         category = label.split(".")[0]
         located = None
+        located_pair = None
         for i, j, sim in alignment:
             if j is None or sim < ALIGN_MIN_SIMILARITY:
                 continue
             s_count = _bucket(src.entries[i].signal_counts()).get(label, 0)
             c_count = _bucket(out.entries[j].signal_counts()).get(label, 0)
+            if label == "negation":
+                # A-11: a negation sent by a split to a new neighbouring sentence (one no source aligns to,
+                # before or after) did not leave the claim; the change is then not localized here
+                c_count += sum(_bucket(out.entries[k].signal_counts()).get(label, 0)
+                               for k in split_from.get(i, []))
             local_delta = c_count - s_count
             if label == "negation":
                 local_delta -= offsets.get((i, j), 0)
             if local_delta * delta > 0:
                 located = {"source_sentence": src.entries[i].sentence.text,
                            "candidate_sentence": out.entries[j].sentence.text, "similarity": sim}
+                located_pair = (i, j, local_delta)
                 break
         rules = signals.severity_rules()
         if category in rules["informational"] or label in rules["informational"]:
@@ -889,6 +1030,12 @@ def _signal_issues(src, out, alignment) -> list[dict]:
             severity = "major"
         direction = "added" if delta > 0 else "removed"
         extra = {}
+        if severity == "critical" and label == "negation" and located_pair:
+            i, j, local_delta = located_pair
+            rewording = _negation_rewording(src.entries[i], out.entries[j], delta, local_delta)
+            if rewording:
+                severity = "major"          # the alert stays; the judge answers it (A-02 contextual alerts)
+                extra["rewording"] = rewording
         if located is None:
             # v0.11 audit A-04: in a heavy rewrite no aligned pair localises the change; say at least
             # which sentences hold the marker, so the judge or a person can contest the signal.
@@ -923,17 +1070,7 @@ def _moved_signal_issues(src, out, alignment, before, after, offsets=None) -> li
     # half "loses" it. (a) is skipped; in (b) the new neighbour counts with the first
     # pair aligned to its sentence. Pairs are otherwise counted as before.
     valid = [(i, j) for i, j, sim in alignment if j is not None and sim >= ALIGN_MIN_SIMILARITY]
-    aligned_out = {j for _, j in valid}
-    first_pair: dict[int, int] = {}
-    for i, j in valid:
-        first_pair.setdefault(j, i)
-    absorbed: dict[int, list[int]] = {}
-    for k in range(len(out.entries)):
-        if k in aligned_out:
-            continue
-        owner = k - 1 if k - 1 in aligned_out else k + 1 if k + 1 in aligned_out else None
-        if owner is not None:
-            absorbed.setdefault(owner, []).append(k)
+    first_pair, absorbed = _absorbed_neighbours(out, alignment)
     for label in sorted(set(before) & set(after)):
         if before[label] != after[label]:
             continue        # a net change is reported above
@@ -1437,6 +1574,8 @@ def _polarity_issues(src, out, alignment) -> list[dict]:
     """A polarity class replaced by its antonym in an aligned sentence
     ("aumentou" -> "diminuiu", "aprovado" -> "recusado")."""
     issues = []
+    raw = signals.lexicon().get("comparison", {}).get("implicit_negation", {})
+    complementary = {frozenset(pair) for pair in raw.get("complementary", [])}
     for i, j, sim in alignment:
         if j is None or sim < ALIGN_MIN_SIMILARITY:
             continue
@@ -1445,11 +1584,26 @@ def _polarity_issues(src, out, alignment) -> list[dict]:
             lx, ly = f"polarity.{x}", f"polarity.{y}"
             for lost, gained in ((lx, ly), (ly, lx)):
                 if after.get(lost, 0) < before.get(lost, 0) and after.get(gained, 0) > before.get(gained, 0):
-                    issues.append(_issue("polarity_flipped", "critical",
+                    extra, severity = {}, "critical"
+                    # A-11: "proibiu" -> "não permitiu" (or back) denies the other pole of a complementary
+                    # pair, which says the same; the alert stays for the judge, as major
+                    if frozenset((x, y)) in complementary and (
+                            _negated_pole(out.entries[j], gained) > _negated_pole(src.entries[i], gained)
+                            or _negated_pole(src.entries[i], lost) > _negated_pole(out.entries[j], lost)):
+                        extra, severity = {"rewording": {"kind": "antonym_with_negation"}}, "major"
+                    issues.append(_issue("polarity_flipped", severity,
                                          f"{lost} replaced by its antonym {gained}",
                                          location={"source_sentence": src.entries[i].sentence.text,
-                                                   "candidate_sentence": out.entries[j].sentence.text}))
+                                                   "candidate_sentence": out.entries[j].sentence.text}, **extra))
     return issues
+
+
+def _negated_pole(entry, label: str) -> int:
+    """Markers of a polarity label with a negation head at most three words before them ("não permitiu")."""
+    text = entry.sentence.text
+    heads = [m.end for m in entry.markers if m.category == "negation" and fold(m.phrase) in _NEG_HEADS]
+    return sum(1 for m in entry.markers if m.label == label
+               and any(h <= m.start and len(words(text[h:m.start])) <= 3 for h in heads))
 
 
 PREPOSED_SOURCE = {"segundo", "de acordo com", "conforme"}
