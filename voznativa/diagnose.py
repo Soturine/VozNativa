@@ -39,7 +39,7 @@ STATUSES = ("ERROR_CONFIRMED", "ACCEPTABLE_VARIANT", "STYLE_PREFERENCE", "CONTEX
             "UNCERTAIN", "NO_CHANGE_EXPECTED")
 # Grammar types that the knowledge registry describes as legitimate variants in informal registers.
 VARIANT_IN_INFORMAL = frozenset({"plural_agreement", "existential_haver", "impersonal_fazer", "para_mim_infinitive",
-                                 "ter_existential"})
+                                 "ter_existential", "nos_agreement"})
 
 
 def status_of(d: dict, informal: bool) -> str:
@@ -314,6 +314,17 @@ _PARA_MIM = re.compile(r"\b(pr?a(?:ra)?\s+mim)\s+([^\W\d_]+(?:ar|er|ir|or))\b", 
 _TER_EXIST = re.compile(r"^(Tem|Tinha|Teve)\s+(?!que\b|de\b|razão\b|certeza\b|como\b|sido\b)([^\W\d_]+)")
 _A_GENTE = re.compile(r"\b(a gente)\s+([^\W\d_]+mos)\b", re.I)
 _A_GENTE_NOT_VERB = frozenset({"mesmos", "todos", "ramos", "anos", "mesmas"})
+# v0.11 CP5 (V011-GAP-01): stressed 'nós'/'nóis' as subject with a third-person singular verb.
+# A closed list of frequent singular forms, not a conjugator: a missed form is a silent miss, never
+# a false error. 'é/foi/era que' is the invariable cleft ("Nós é que pagamos"), and 'nós' after a
+# preposition is not a subject ("Para nós é difícil", "A nós cabe decidir").
+_NOS_SUBJECT = re.compile(
+    r"(?:(?P<before>[^\W\d_]+)\s+)?\b(?P<nos>n[óo]is|nós)\s+(?P<verb>vai|foi|é|era|está|tá|estava|tava|tem|tinha|"
+    r"teve|fica|ficou|volta|voltou|chega|chegou|faz|fez|pode|podia|deve|quer|queria|sabe|sabia|precisa|precisou|"
+    r"veio|gosta|mora|trabalha|fala|falou|diz|disse|viu|entrega|entregou|compra|comprou|pega|pegou|come|comeu|"
+    r"anda|andou|sai|saiu|acha|achou|ganha|ganhou|perde|perdeu|joga|jogou|leva|levou|manda|mandou|passa|passou)\b"
+    r"(?!\s+que\b)", re.I)
+_PREPOSITIONS = frozenset("a para pra entre de por com sem sobre contra perante até após ante desde trás".split())
 
 
 def _looks_plural_verb(word: str) -> bool:
@@ -430,6 +441,14 @@ def _grammar(text: str, informal: bool, artistic: bool) -> list[dict]:
                 continue
             add("a_gente_plural", s.start + m.start(), s.start + m.end(), m.group(0),
                 f"'{m.group(0)}': 'a gente' takes the verb in the third person singular")
+        for m in _NOS_SUBJECT.finditer(s.text):
+            if (m.group("before") or "").lower() in _PREPOSITIONS:
+                continue
+            start, end = s.start + m.start("nos"), s.start + m.end("verb")
+            found_text = text[start:end]
+            add("nos_agreement", start, end, found_text,
+                f"'{found_text}': with 'nós' as subject the standard uses the first person plural "
+                "(a representation of speech may keep it on purpose)")
         for m in _CRASE.finditer(s.text):
             target = m.group(1).lower()
             if target in _CRASE_FEMININE_ER:
