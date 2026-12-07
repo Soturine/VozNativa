@@ -27,7 +27,7 @@ from . import ledger as ledger_mod
 from . import patterns as patterns_mod
 from . import planner as planner_mod
 from . import region as region_mod
-from .compare import apply_judgment, compare
+from .compare import apply_judgment, compare, contextual_alerts
 from .paths import home
 from .providers import Provider, ProviderError
 from .references import select
@@ -440,7 +440,15 @@ def _rewrite(text: str, context: dict, provider: Provider, profile: dict | None 
             entry["no_change_rejected"] = True
             entry["decision"] = "no_change_rejected"
             continue
-        if not no_change and judge_provider is not None and report["status"] == "no_deterministic_issues":
+        # v0.11 audit A-02: only major alerts (no critical) go to the judge as contextual questions instead
+        # of leaving the candidate for review unread; create mode keeps its grounding judge only.
+        questions = (contextual_alerts(report) if not no_change and judge_provider is not None
+                     and context["task"] != "create" else [])
+        if questions:
+            report = dict(report, contextual_alerts=questions)
+            entry["contextual_alerts"] = [q["code"] for q in questions]
+        if not no_change and judge_provider is not None and (report["status"] == "no_deterministic_issues"
+                                                             or questions):
             sources = authorized_sources(text, facts, project) if context["task"] == "create" else None
             report = _judge_votes(judge_provider, text, candidate, report, judge_votes, sources,
                                   relation=_generator_relation(provider, judge_provider))

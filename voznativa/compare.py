@@ -1713,6 +1713,74 @@ JUDGE_KINDS = {"llm", "human"}
 JUDGE_VERDICTS = {"equivalent", "not_equivalent", "uncertain"}
 
 
+ALERT_LABELS = ("acceptable", "contextual", "violation")
+
+
+def alert_evidence(issue: dict) -> str:
+    """The evidence a gate alert carries, as text a judge or a person can check: the sentences it
+    points to (``location``, ``where``, ``sentence``...), the clause, the words, the values."""
+    loc = issue.get("location") or {}
+    parts = []
+    for label, value in (("original", loc.get("source_sentence") or issue.get("source_sentence")),
+                         ("candidata", loc.get("candidate_sentence") or issue.get("candidate_sentence"))):
+        if value:
+            parts.append(f'{label}: "{value[:300]}"')
+    if issue.get("sentence"):
+        parts.append(f'frase: "{issue["sentence"][:300]}"')
+    where = issue.get("where") or {}
+    for sentence in where.get("sentences", []):
+        side = "original" if where.get("side") == "source" else "candidata"
+        parts.append(f'marcador no {side}: "{sentence[:300]}"')
+    for key in ("clause", "text", "removed_from", "added_to"):
+        if isinstance(issue.get(key), str):
+            parts.append(f'{key}: "{issue[key][:200]}"')
+    for key in ("new_words", "lost_words", "examples"):
+        if issue.get(key):
+            parts.append(f'{key}: {", ".join(str(v) for v in issue[key][:12])}')
+    return " | ".join(parts)
+
+
+def contextual_alerts(report: dict) -> list[dict]:
+    """v0.11 audit A-02: the ``major`` alerts of a report with no ``critical`` one, numbered, with their
+    evidence, as questions for a judge the engine runs. A report with any critical alert has none: a
+    critical alert is never put to a judge as a question, it keeps failing the candidate."""
+    issues = report.get("issues") or []
+    if report.get("status") != "review_required" or any(i["severity"] == "critical" for i in issues):
+        return []
+    major = [i for i in issues if i["severity"] == "major"]
+    return [{"id": f"A{n + 1}", "code": i["code"], "severity": i["severity"], "message": i.get("message", ""),
+             "evidence": alert_evidence(i)} for n, i in enumerate(major)]
+
+
+def _resolve_alerts(merged: dict, report: dict, judgment: dict) -> dict:
+    """Every contextual alert must come back ``acceptable`` with a reason; a ``violation`` fails the
+    candidate; anything else (``contextual``, unknown, missing) keeps it for a person."""
+    questions = report["contextual_alerts"]
+    answers = {a.get("id"): a for a in judgment.get("alerts") or [] if isinstance(a, dict)}
+    got = [(q, answers.get(q["id"]) or {}) for q in questions]
+    verdicts = [a.get("label") if a.get("label") in ALERT_LABELS and str(a.get("reason", "")).strip() else None
+                for _, a in got]
+    record = [{"id": q["id"], "code": q["code"], "label": v} for (q, _), v in zip(got, verdicts)]
+    merged["alert_answers"] = record
+    if "violation" in verdicts:
+        merged.update(status="fail", semantic_equivalence="violated", safe_to_auto_accept=False, requires=[])
+        return merged
+    if any(v != "acceptable" for v in verdicts):
+        merged.update(status="review_required", safe_to_auto_accept=False, requires=["human_review"])
+        merged.pop("review_resolved_by_judge", None)
+        return merged
+    merged.update(status="accepted_by_llm", semantic_equivalence="judged_equivalent_by_llm",
+                  safe_to_auto_accept=True, requires=[],
+                  review_resolved_by_judge=[q["code"] for q in questions])
+    merged["judge_independence"] = {
+        "relation": judgment.get("generator_relation"),
+        "level": "partial" if judgment.get("generator_relation") in PARTIAL_INDEPENDENCE else "provider",
+        "relation_evidence": "ENGINE_OBSERVED",
+        "note": "the deterministic gate raised only non-critical alerts and the judge the engine ran answered "
+                "each one as acceptable, with a reason; a model judge is evidence, not a human review"}
+    return merged
+
+
 def apply_judgment(report: dict, judgment: dict) -> dict:
     """Merge an external semantic judgment into a comparison report.
 
@@ -1765,6 +1833,11 @@ def apply_judgment(report: dict, judgment: dict) -> dict:
         merged["safe_to_auto_accept"] = False
         merged["requires"] = sorted(set(report.get("requires") or []) | {"independent_judgment"})
         return merged
+    if (verdict == "equivalent" and kind == "llm" and report.get("contextual_alerts")
+            and judgment.get("relation_evidence") == "ENGINE_OBSERVED"
+            and (status == "review_required" or report.get("review_resolved_by_judge"))):
+        # v0.11 audit A-02: each vote must resolve every alert again (votes are applied in turn)
+        return _resolve_alerts(merged, report, judgment)
     if verdict == "not_equivalent":
         # Rejections are accepted from any source: they can only make the result safer.
         merged.update(status="fail", semantic_equivalence="violated", safe_to_auto_accept=False, requires=[])

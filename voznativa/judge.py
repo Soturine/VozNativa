@@ -74,9 +74,25 @@ def prompt(original: str, candidate: str, report: dict | None = None) -> str:
         "LEDGER (determinístico, do ORIGINAL):\n" + json.dumps(
             {"protected": led["protected"], "signals": led["signals"]}, ensure_ascii=False, indent=2),
         "ACHADOS DETERMINÍSTICOS (não provam equivalência):\n" + json.dumps(findings, ensure_ascii=False, indent=2),
+        *([_alert_block(report["contextual_alerts"])] if report and report.get("contextual_alerts") else []),
         fence("ORIGINAL", original),
         fence("CANDIDATA", candidate),
     ])
+
+
+def _alert_block(questions: list[dict]) -> str:
+    """v0.11 audit A-02: the gate's non-critical alerts as questions. Measured precision was low (16% of
+    711 alerts confirmed as violations by a judge of another vendor), so each one is put to the judge with
+    its evidence instead of blocking the candidate unread."""
+    lines = ["ALERTAS DO VERIFICADOR (perguntas; julgue cada uma pelo texto, sem presumir que procede ou não).",
+             "Para cada alerta, responda em \"alerts\": [{\"id\": \"A1\", \"label\": \"acceptable | contextual | "
+             "violation\", \"reason\": \"até 20 palavras\"}].",
+             "violation: a candidata muda de fato sentido, fato, compromisso, condição ou quem fez o quê; "
+             "contextual: depende do leitor ou do pedido; acceptable: paráfrase legítima. "
+             "Responda todos; sem resposta, o alerta fica para uma pessoa."]
+    for q in questions:
+        lines.append(f'{q["id"]} [{q["code"]}] {q["message"][:200]} | {q["evidence"][:700]}')
+    return "\n".join(lines)
 
 
 def validate(judgment: dict, original: str, candidate: str) -> dict:
