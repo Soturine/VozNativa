@@ -85,6 +85,7 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = ()) -> d
     issues += _signal_issues(src, out, alignment)
     issues += _causal_direction_issues(src, out, alignment)
     issues += _negation_head_issues(src, out, alignment)
+    issues += _negation_role_issues(src, out, alignment)
     issues += _crossing_issues(src, out, alignment)
     issues += _order_issues(src, out, alignment)
     issues += _referent_issues(src, out, alignment)
@@ -199,6 +200,32 @@ def _negation_shape(entry) -> tuple[int, int, list[int], bool]:
             if text[:m.start].strip(" \"'“«(—-"):
                 inner = True              # the sentence does not open with it ("Nunca vi" opens with it)
     return heads, concord, late, inner
+
+
+# v0.11 (maintainer's contrast, "Não, espere." / "Não espere."): the same "não" is an answer when
+# punctuation follows it and negates the predicate when a word follows it. The marker count is the same,
+# so no negation check saw the change (also in v0.10.5). Major: adding the comma a text lacked
+# ("Não eu não vou" -> "Não, eu não vou") can be the right correction, and only a reader of the context
+# can say which "não" was meant.
+_NAO_ANSWER = re.compile(r"(?<!\w)nao(?=\s*(?:[,.!?;:…—–)\"'”»]|$))")
+_NAO_PREDICATE = re.compile(r"(?<!\w)nao(?=\s+\w)")
+
+
+def _negation_role_issues(src, out, alignment) -> list[dict]:
+    issues = []
+    for i, j, sim in alignment:
+        if j is None or sim < ALIGN_MIN_SIMILARITY:
+            continue
+        a, b = fold(src.entries[i].sentence.text), fold(out.entries[j].sentence.text)
+        roles_a = (len(_NAO_ANSWER.findall(a)), len(_NAO_PREDICATE.findall(a)))
+        roles_b = (len(_NAO_ANSWER.findall(b)), len(_NAO_PREDICATE.findall(b)))
+        if sum(roles_a) == sum(roles_b) and roles_a != roles_b:
+            issues.append(_issue("negation_role_changed", "major",
+                                 "a 'não' changed role between an answer ('Não, ...') and the negation of "
+                                 "the verb ('Não espere'): same count, other meaning",
+                                 source_sentence=src.entries[i].sentence.text,
+                                 candidate_sentence=out.entries[j].sentence.text))
+    return issues
 
 
 def _negation_head_issues(src, out, alignment) -> list[dict]:
@@ -431,7 +458,7 @@ def _span_issues(src, out) -> list[dict]:
             issues.append(_issue("span_repeated", "major",
                                  f"{span.type} '{span.text}' appears {count}x, source has {before[key]}x",
                                  type=span.type, text=span.text, key=key))
-    return _span_forms(issues, src, out)
+    return _span_forms(issues, src, out) + _quote_form_issues(src, out)
 
 
 # v0.11 A-19 (labelled live outputs, AUDIT): a critical span alert is also raised when the
@@ -491,28 +518,60 @@ def _acronym_words(text: str, acronym: str) -> set[str]:
     return found
 
 
+def _quote_tokens(text: str) -> list[str]:
+    """Words (lower-case, accents kept) and inner punctuation of a passage; the closing mark
+    (. ! ? …) and quote glyphs are not compared, a comma or a dash inside is."""
+    return re.findall(r"\w+|[,;:()—–-]", text.lower())
+
+
+def _contains_run(haystack: str, needle: str) -> bool:
+    return re.search(r"(?<![\w,;:()—–-])" + re.escape(needle) + r"(?![\w,;:()—–-])",
+                     haystack) is not None
+
+
+def _quote_form_issues(src, out) -> list[dict]:
+    """A quote kept under the same folded key but with other accents or inner punctuation
+    ("já é dia" -> "ja e dia", "Não, espere." -> "Não espere."): the key folds them, the reader does not."""
+    issues = []
+    before = {s.key: s for s in src.spans if s.type == "quote"}
+    for span in out.spans:
+        kept = before.get(span.key)
+        if span.type == "quote" and kept and _quote_tokens(kept.text[1:-1]) != _quote_tokens(span.text[1:-1]):
+            issues.append(_issue("quote_form_changed", "major",
+                                 f"quote {kept.text} now reads {span.text}: accents or inner punctuation changed",
+                                 type="quote", text=span.text))
+    return issues
+
+
 def _span_forms(issues: list[dict], src, out) -> list[dict]:
     """Demote span alerts whose content is kept in another form:
 
-    * quote marks put on words the source has in the same order (direct speech moved from a dash
-      to quotes, a term set off) -> info ``quote_marks_on_source_words``;
-    * a roman numeral written in digits, or the reverse, paired one to one ("IV" -> "4") -> info
-      ``numeral_form``;
+    * quote marks put on words the source has in the same order, with the same accents and inner
+      punctuation (direct speech moved from a dash to quotes, a term set off) -> info
+      ``quote_marks_on_source_words``; the same words with other accents or commas -> major;
+    * a roman numeral written in digits, or the reverse, paired one to one ("IV" -> "4") -> major
+      ``numeral_form`` (same value; the convention may matter: "Pio IX");
     * the words of a name replaced by its acronym, or the reverse ("Biblioteca Virtual em Saúde"
       -> "BVS") -> info when the source defines the acronym, else major ``acronym``;
     * a name respelled with the same orthographic key ("Annunciada" -> "Anunciada") -> major
       ``spelling_variant`` (an editorial choice for the reviewer, not a lost entity)."""
     result = list(issues)
     source_words = " ".join(re.findall(r"\w+", fold(src.text)))
+    source_exact = " ".join(_quote_tokens(src.text))
 
-    def demote(i, severity, rewording):
-        result[i] = dict(result[i], severity=severity, rewording=rewording)
+    def demote(i, severity, rewording, **extra):
+        result[i] = dict(result[i], severity=severity, rewording=rewording, **extra)
 
     for i, item in enumerate(result):
         if item["code"] == "span_added" and item.get("type") == "quote":
             inner = " ".join(re.findall(r"\w+", fold(item["text"])))
-            if inner and re.search(r"(?<!\w)" + re.escape(inner) + r"(?!\w)", source_words):
+            exact = " ".join(_quote_tokens(item["text"][1:-1]))
+            if exact and _contains_run(source_exact, exact):
                 demote(i, "info", "quote_marks_on_source_words")
+            elif inner and _contains_run(source_words, inner):
+                # same words, other accents or inner punctuation ("Não, espere." / "Não espere."):
+                # the form of the speech changed, which can change what it says
+                demote(i, "major", "quote_marks_on_source_words", form_differs=True)
 
     missing = [i for i, it in enumerate(result) if it["code"] == "span_missing"]
     added = [i for i, it in enumerate(result) if it["code"] == "span_added"]
@@ -525,8 +584,9 @@ def _span_forms(issues: list[dict], src, out) -> list[dict]:
             if j not in used and _number_value(result[j]) == value and \
                     {result[i].get("type"), result[j].get("type")} == {"number", "entity"}:
                 used.add(j)
-                demote(i, "info", "numeral_form")
-                demote(j, "info", "numeral_form")
+                # same value, another convention ("Pio IX" -> "Pio 9"): a question, not equivalence
+                demote(i, "major", "numeral_form")
+                demote(j, "major", "numeral_form")
                 break
 
     for i in missing:

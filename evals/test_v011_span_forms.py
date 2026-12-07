@@ -34,6 +34,27 @@ class QuoteMarks(unittest.TestCase):
         candidate = 'A diretora encerrou a reunião às pressas e disse "voltem amanhã cedo".'
         self.assertTrue(any(i.get("type") == "quote" for i in critical(original, candidate)))
 
+    def test_a_comma_dropped_inside_the_speech_is_a_question(self):
+        # "Não, espere." (answer, then a request) is not "Não espere." (do not wait)
+        original = "Ela olhou para ele.\n— Não, espere."
+        candidate = 'Ela olhou para ele e disse: "Não espere."'
+        found = [i for i in spans(original, candidate) if i.get("type") == "quote"]
+        self.assertEqual([(i["severity"], i.get("form_differs")) for i in found], [("major", True)])
+
+    def test_closing_mark_and_capital_are_not_a_difference(self):
+        original = "Ela olhou para ele.\n— não, espere."
+        candidate = 'Ela olhou para ele e disse: "Não, espere!"'
+        found = [i for i in spans(original, candidate) if i.get("type") == "quote"]
+        self.assertEqual([i["severity"] for i in found], ["info"])
+
+    def test_accents_changed_inside_a_kept_quote_are_reported(self):
+        # the quote key folds accents: "já é dia" and "ja e dia" had the same key and no alert
+        issues = compare('O sabiá cantou: "já é dia".', 'O sabiá cantou: "ja e dia".')["issues"]
+        self.assertEqual([(i["code"], i["severity"]) for i in issues if i["code"] == "quote_form_changed"],
+                         [("quote_form_changed", "major")])
+        self.assertEqual(compare('O sabiá cantou: "já é dia".', 'O sabiá cantou: “já é dia”.')["status"],
+                         "identical")
+
     def test_words_must_be_in_the_same_order(self):
         original = "Ele disse que a conta seria paga amanhã."
         candidate = 'Ele disse: "amanhã a conta seria paga".'
@@ -41,12 +62,13 @@ class QuoteMarks(unittest.TestCase):
 
 
 class NumeralForm(unittest.TestCase):
-    def test_roman_to_digits_is_info(self):
+    def test_roman_to_digits_is_a_question(self):
+        # same value, another convention: "Pio IX" -> "Pio 9" is not presumed equivalent
         original = "O episódio está no capítulo XII do livro de Ester."
         candidate = "O episódio está no capítulo 12 do livro de Ester."
         found = spans(original, candidate)
         self.assertEqual({i["rewording"] for i in found}, {"numeral_form"})
-        self.assertTrue(all(i["severity"] == "info" for i in found))
+        self.assertTrue(all(i["severity"] == "major" for i in found))
         self.assertEqual(compare(original, candidate)["summary"]["critical"], 0)
 
     def test_roman_to_another_number_stays_critical(self):
