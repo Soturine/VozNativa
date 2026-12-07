@@ -67,12 +67,29 @@ def alerts(report: dict) -> list[dict]:
 
 
 def describe(n: int, issue: dict) -> str:
-    loc = issue.get("location") or {}
+    """Every piece of evidence the gate attached, whatever field it is in (``location``, ``sentence``,
+    ``source_sentence``, ``clause``, ``examples``, ``text``...). When no excerpt is attached, it says so:
+    the judge must not guess where a count-based marker changed."""
     parts = [f'A{n}: [{issue["code"]}] {issue.get("message", "")}'[:300]]
-    if loc.get("source_sentence"):
-        parts.append(f'   no original: "{loc["source_sentence"][:300]}"')
-    if loc.get("candidate_sentence"):
-        parts.append(f'   na candidata: "{loc["candidate_sentence"][:300]}"')
+    loc = issue.get("location") or {}
+    fields = dict(issue, **{k: v for k, v in loc.items() if v})
+    located = False
+    for key, value in fields.items():
+        if key in ("code", "severity", "message", "location", "key") or value in (None, "", []):
+            continue
+        if key == "where" and isinstance(value, dict):
+            side = "no original" if value.get("side") == "source" else "na candidata"
+            parts += [f'   marcador {side}: "{s[:300]}"' for s in value.get("sentences", [])]
+            located = True
+            continue
+        if isinstance(value, list):
+            value = ", ".join(str(v) for v in value[:12])
+        elif isinstance(value, dict):
+            continue
+        located |= key in ("sentence", "source_sentence", "candidate_sentence", "clause", "removed_from", "added_to")
+        parts.append(f"   {key}: {str(value)[:300]}")
+    if not located:
+        parts.append("   (o verificador não indicou a frase)")
     return "\n".join(parts)
 
 
