@@ -97,6 +97,23 @@ _GRAMMAR_TYPES = ("plural_agreement", "impersonal_fazer", "existential_haver", "
                   "daqui_ha", "nonstandard_subjunctive", "menas", "a_gente_plural")
 
 
+# v0.11 (second addendum): a finding does not oblige an edit by itself. Only an objective invariant is
+# "required": a formal error diagnose confirmed with high confidence. An editorial finding is "suggested"
+# (the agent judges whether it applies here); a weak or meaning-sensitive one is "uncertain" (check it
+# first); the declared mode only "permits".
+AUTHORITY_RANK = {"uncertain": 1, "permitted": 2, "suggested": 3, "required": 4}
+
+
+def reason_authority(reason: dict) -> str:
+    if reason["id"] == "requested_mode":
+        return "permitted"
+    if reason.get("family") == "grammar":
+        return "required"
+    if reason.get("priority") == "P3" or reason.get("meaning_sensitive"):
+        return "uncertain"
+    return "suggested"
+
+
 def _grammar_reasons(text: str, context: dict, sents) -> dict[int, list[dict]]:
     """High-confidence grammar errors of ``diagnose`` (v0.9 CP4, V09-GAP-08) as point
     edits of their sentence. Before, a text whose only problem was "os resultado"
@@ -174,11 +191,13 @@ def plan(text: str, context: dict, profile: dict | None = None, explicit: dict |
         rows_by_paragraph[sent.paragraph].append(rows[-1])
 
     suggestions = _apply_mode(rows, mode) if mode else []
-    # v0.11: a sentence a finding asks to change is "required"; one opened only by the declared mode is
-    # "permitted" (the writer may keep it when it already serves the request); a kept one has no authority
+    # v0.11: how binding each reason is (see reason_authority); a sentence takes the strongest of its
+    # reasons, and a kept sentence has none. The decision logic does not change; only the instruction does.
     for r in rows:
+        for x in r["reasons"]:
+            x["authority"] = reason_authority(x)
         r["authority"] = (None if r["op"] == "keep" else
-                          "required" if any(x["id"] != "requested_mode" for x in r["reasons"]) else "permitted")
+                          max((x["authority"] for x in r["reasons"]), key=AUTHORITY_RANK.get, default=None))
 
     paragraphs = []
     for p, group in sorted(rows_by_paragraph.items()):
@@ -194,7 +213,8 @@ def plan(text: str, context: dict, profile: dict | None = None, explicit: dict |
             op = max((r["op"] for r in members), key=OP_RANK.get, default="keep")
         paragraphs.append({"index": p, "op": op,
                            "authority": None if op == "keep" else
-                           "required" if any(r["authority"] == "required" for r in members) else "permitted"})
+                           max((r["authority"] for r in members if r["authority"]), key=AUTHORITY_RANK.get,
+                               default="permitted")})
 
     must_change = [t for t in targets if t["differs"]]
     acted = [r for r in rows if r["op"] != "keep"]
@@ -345,8 +365,12 @@ def prompt_block(p: dict) -> str | None:
         extra = (" | preservar: " + ", ".join(r["preserve"][:6])) if r["preserve"] else ""
         link = " | depende da frase anterior: mantenha a ligação" if r["depends_on_previous"] else ""
         label = OP_LABEL[r["op"]]
-        if r.get("authority") == "permitted":
+        if r.get("authority") == "suggested":
+            label = f"sugerido: {label}, se o problema apontado se confirmar neste contexto; se não, manter"
+        elif r.get("authority") == "permitted":
             label = f"pode {label} se isso servir ao pedido; manter também vale se a frase já o atende"
+        elif r.get("authority") == "uncertain":
+            label = f"achado incerto: verifique antes; só {label} se houver um problema real"
         lines.append(f"- {tag}: {label} [{why}]{extra}{link}")
     for para in p["paragraphs"]:
         if para["op"] == "paragraph_rewrite":

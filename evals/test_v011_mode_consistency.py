@@ -25,6 +25,7 @@ ABSTRACT = ("Este estudo teve como objetivo analisar a adesão ao tratamento em 
             "Conclui-se que o acompanhamento mensal pode estar associado a maior adesão.")
 # a sentence with a detector finding ("É importante destacar que" is a formula the planner cuts)
 WITH_FINDING = "É importante destacar que o prazo de entrega é sexta-feira. A equipe já foi avisada por e-mail."
+GRAMMAR_ERROR = "Os resultado da pesquisa saiu ontem. A equipe já analisou tudo."
 MIXED = ("A função abaixo calcula o total do pedido.\n\n```python\ndef total(itens):\n    return sum(itens)\n```\n\n"
          "> Nada se cria, tudo se transforma.\n\nO resultado é usado no relatório mensal.")
 
@@ -40,10 +41,40 @@ class Authority(unittest.TestCase):
         self.assertTrue(prose)
         self.assertEqual({r["authority"] for r in prose}, {"permitted"})
 
-    def test_a_finding_makes_its_sentence_required(self):
+    def test_an_editorial_finding_is_a_suggestion_not_an_order(self):
+        # second addendum (07/12): a finding does not by itself oblige an edit; the agent judges the context
         p = plan(WITH_FINDING, ctx(WITH_FINDING, genre="corporate"), mode="POLISH")
         first = p["sentences"][0]
-        self.assertEqual(first["authority"], "required")
+        self.assertEqual(first["authority"], "suggested")
+        self.assertEqual(first["reasons"][0]["authority"], "suggested")
+
+    def test_a_confirmed_formal_error_is_required(self):
+        p = plan(GRAMMAR_ERROR, ctx(GRAMMAR_ERROR, genre="corporate"))
+        self.assertEqual(p["sentences"][0]["authority"], "required")
+        self.assertEqual(p["sentences"][1]["authority"], None)
+
+    def test_weak_or_meaning_sensitive_findings_are_uncertain(self):
+        from voznativa.planner import reason_authority
+        self.assertEqual(reason_authority({"id": "x", "family": "f", "priority": "P3"}), "uncertain")
+        self.assertEqual(reason_authority({"id": "x", "family": "f", "priority": "P2", "meaning_sensitive": True}),
+                         "uncertain")
+        self.assertEqual(reason_authority({"id": "grammar_crase", "family": "grammar", "priority": "P2"}), "required")
+        self.assertEqual(reason_authority({"id": "requested_mode", "family": "request", "priority": "P1"}), "permitted")
+
+    def test_sentence_takes_the_strongest_authority(self):
+        p = plan(WITH_FINDING, ctx(WITH_FINDING, genre="corporate"), mode="POLISH")
+        # the first sentence has a finding (suggested) and the mode (permitted): suggested wins
+        self.assertEqual({x["authority"] for x in p["sentences"][0]["reasons"]}, {"suggested", "permitted"})
+        self.assertEqual(p["sentences"][0]["authority"], "suggested")
+
+    def test_prompt_frames_each_authority(self):
+        block = prompt_block(plan(WITH_FINDING, ctx(WITH_FINDING, genre="corporate")))
+        first = next(line for line in block.splitlines() if line.startswith("- F1"))
+        self.assertIn("sugerido", first)
+        block = prompt_block(plan(GRAMMAR_ERROR, ctx(GRAMMAR_ERROR, genre="corporate")))
+        first = next(line for line in block.splitlines() if line.startswith("- F1"))
+        self.assertNotIn("sugerido", first)
+        self.assertNotIn("manter também vale", first)
 
     def test_kept_sentences_have_no_authority(self):
         p = plan(ABSTRACT, ctx(ABSTRACT, genre="academic"), mode="REVIEW")
@@ -54,10 +85,6 @@ class Authority(unittest.TestCase):
         self.assertNotIn("manter como está", block)
         self.assertIn("manter também vale", block)
 
-    def test_prompt_keeps_the_order_for_required_sentences(self):
-        block = prompt_block(plan(WITH_FINDING, ctx(WITH_FINDING, genre="corporate"), mode="POLISH"))
-        first = next(line for line in block.splitlines() if line.startswith("- F1"))
-        self.assertNotIn("manter também vale", first)
 
     def test_code_and_quotations_stay_closed_under_polish_and_adapt(self):
         for mode in ("POLISH", "ADAPT"):
