@@ -87,6 +87,7 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = ()) -> d
     issues += _negation_head_issues(src, out, alignment)
     issues += _crossing_issues(src, out, alignment)
     issues += _order_issues(src, out, alignment)
+    issues += _referent_issues(src, out, alignment)
     issues += _tense_issues(src, out, alignment)
     issues += _predicate_issues(src, out, alignment)
     issues += _class_issues(src, out, alignment)
@@ -414,6 +415,121 @@ def _binding_issues(src, out) -> list[dict]:
                                  f"'{entities[key_a]}' and '{entities[key_b]}' swapped roles "
                                  "(each now attaches to the other's words)",
                                  text=entities[key_a], swapped_with=entities[key_b]))
+    issues += _initial_name_swaps(src, out, entities)
+    return issues
+
+
+_LEAD_PUNCT = "—–-\"“'«( \t"
+_INITIAL_WORD = re.compile(r"[^\W\d_]+")
+
+
+def _initial_names(src, out, known: dict[str, str]) -> dict[str, str]:
+    """v0.11 CP5 (VN-L07): capitalized words that open a sentence and look like names. Extraction skips
+    sentence-initial capitals (PT-BR capitalizes every sentence), so "Ana aprovou... Bruno revisou..."
+    had no entities at all. A word counts only when it is not a function word, never appears in lower
+    case in either text, and opens or appears capitalized on both sides."""
+    known_folded = {fold(t) for t in known.values()}
+    found: dict[str, str] = {}
+    for entry in src.entries:
+        m = _INITIAL_WORD.match(entry.sentence.text.lstrip(_LEAD_PUNCT))
+        if not m:
+            continue
+        word = m.group(0)
+        folded = fold(word)
+        if (len(word) < 3 or not (word[0].isupper() and word[1:].islower()) or folded in _STOP_FOLDED
+                or folded in known_folded or folded in found):
+            continue
+        lower = re.compile(r"(?<!\w)" + re.escape(word.lower()) + r"(?!\w)")
+        exact = re.compile(r"(?<!\w)" + re.escape(word) + r"(?!\w)")
+        if lower.search(src.text) or lower.search(out.text) or not exact.search(out.text):
+            continue
+        found["initial:" + folded] = word
+    return found
+
+
+def _initial_name_swaps(src, out, entities: dict[str, str]) -> list[dict]:
+    """Mutual swaps where at least one side is a sentence-initial name candidate. Major, not critical:
+    the evidence that both words are names is weaker than for extracted entities."""
+    initial = _initial_names(src, out, entities)
+    if not initial:
+        return []
+    union = {**entities, **initial}
+    issues = []
+    for key_a, key_b in _mutual_swaps(_entity_anchors(src, union), _entity_anchors(out, union)):
+        if key_a in entities and key_b in entities:
+            continue        # reported above with the extracted entities
+        issues.append(_issue("entity_binding_changed", "major",
+                             f"'{union[key_a]}' and '{union[key_b]}' seem to have swapped roles across "
+                             "sentences (each now attaches to the other's words); confirm who did what",
+                             text=union[key_a], swapped_with=union[key_b], evidence="sentence_initial_name"))
+    return issues
+
+
+# v0.11 CP5 (VN-L07): a subject pronoun opening a sentence, replaced in the candidate by a noun phrase.
+_SUBJECT_PRONOUN = re.compile(r"(Ele|Ela|Eles|Elas)\b")
+_NP_AT_START = re.compile(r"(?:(O|A|Os|As|Esse|Essa|Esses|Essas|Este|Esta|Estes|Estas|Aquele|Aquela|Aqueles|"
+                          r"Aquelas)\s+)?([^\W\d_]+)")
+_NP_IN_TEXT = re.compile(r"(?<!\w)(o|a|os|as|um|uma|O|A|Os|As|Um|Uma)\s+([^\W\d_]{2,})")
+_DET_GENDER = {"o": ("m", "sg"), "a": ("f", "sg"), "os": ("m", "pl"), "as": ("f", "pl"), "um": ("m", "sg"),
+               "uma": ("f", "sg"), "esse": ("m", "sg"), "essa": ("f", "sg"), "esses": ("m", "pl"),
+               "essas": ("f", "pl"), "este": ("m", "sg"), "esta": ("f", "sg"), "estes": ("m", "pl"),
+               "estas": ("f", "pl"), "aquele": ("m", "sg"), "aquela": ("f", "sg"), "aqueles": ("m", "pl"),
+               "aquelas": ("f", "pl")}
+_PRONOUN_FEATURES = {"ele": ("m", "sg"), "ela": ("f", "sg"), "eles": ("m", "pl"), "elas": ("f", "pl")}
+
+
+def _noun_phrases(sentence: str) -> list[tuple[str, str | None, str | None]]:
+    """(folded head, gender, number) of determiner + word phrases, in order."""
+    out = []
+    for m in _NP_IN_TEXT.finditer(sentence):
+        if fold(m.group(2)) in _STOP_FOLDED:
+            continue
+        gender, number = _DET_GENDER[m.group(1).lower()]
+        out.append((fold(m.group(2)), gender, number))
+    return out
+
+
+def _referent_issues(src, out, alignment) -> list[dict]:
+    issues = []
+    for i, j, sim in alignment:
+        if j is None or sim < ALIGN_MIN_SIMILARITY:
+            continue
+        source_sentence = src.entries[i].sentence.text.lstrip(_LEAD_PUNCT)
+        pronoun = _SUBJECT_PRONOUN.match(source_sentence)
+        if not pronoun:
+            continue
+        candidate_sentence = out.entries[j].sentence.text.lstrip(_LEAD_PUNCT)
+        head = _NP_AT_START.match(candidate_sentence)
+        if not head or _SUBJECT_PRONOUN.match(candidate_sentence):
+            continue
+        determiner, word = head.group(1), head.group(2)
+        if determiner is None and not (word[0].isupper() and word[1:].islower()):
+            continue                  # null subject or another construction: out of scope
+        if determiner is None and fold(word) in _STOP_FOLDED:
+            continue
+        chosen = fold(word)
+        if not contains_word(src.text, word):
+            issues.append(_issue("referent_introduced", "major",
+                                 f"'{pronoun.group(1)}' became '{candidate_sentence[:head.end()]}', a referent the "
+                                 "original never mentions", sentence=src.entries[i].sentence.text))
+            continue
+        if i == 0:
+            continue
+        gender, number = _PRONOUN_FEATURES[pronoun.group(1).lower()]
+        previous = _noun_phrases(src.entries[i - 1].sentence.text)
+        compatible = [h for h, g, n in previous if g == gender and n == number]
+        if chosen not in compatible:
+            if chosen in {h for h, _, _ in previous}:
+                issues.append(_issue("referent_changed", "major",
+                                     f"'{pronoun.group(1)}' was replaced by '{word}', which does not agree with it: "
+                                     "the referent may have changed", sentence=src.entries[i].sentence.text))
+            continue
+        subject = compatible[0] if previous and previous[0][0] == compatible[0] else None
+        if len(compatible) >= 2 and chosen != subject:
+            issues.append(_issue("ambiguous_referent_resolved", "major",
+                                 f"'{pronoun.group(1)}' could refer to {', '.join(compatible)}; the candidate chose "
+                                 f"'{word}', not the subject of the previous sentence. Confirm the referent",
+                                 sentence=src.entries[i].sentence.text))
     return issues
 
 
