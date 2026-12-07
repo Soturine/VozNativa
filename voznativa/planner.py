@@ -118,7 +118,16 @@ def _grammar_reasons(text: str, context: dict, sents) -> dict[int, list[dict]]:
 
 
 def plan(text: str, context: dict, profile: dict | None = None, explicit: dict | None = None,
-         protect: list[str] | tuple = (), report: dict | None = None) -> dict:
+         protect: list[str] | tuple = (), report: dict | None = None, mode: str | None = None) -> dict:
+    """``mode`` (v0.11 CP6, V105-GAP-16) is the editorial mode the agent chose after reading the
+    request, the same values as ``rewrite --mode``. POLISH and ADAPT open every prose sentence to the
+    requested change; PROOFREAD keeps only formal errors as actions; REVIEW and PRESERVE edit nothing.
+    Findings a mode does not act on are returned as ``suggestions``. Without a mode, nothing changes."""
+    if mode is not None:
+        from .diagnose import MODES
+        mode = mode.upper()
+        if mode not in MODES or mode == "CREATE":
+            raise ValueError(f"mode must be one of {[m for m in MODES if m != 'CREATE']}")
     text = canonical(text)
     genre = context["genre"]["value"]
     channel = explicit_channel(context)
@@ -164,6 +173,8 @@ def plan(text: str, context: dict, profile: dict | None = None, explicit: dict |
                      "preview": sent.text[:80]})
         rows_by_paragraph[sent.paragraph].append(rows[-1])
 
+    suggestions = _apply_mode(rows, mode) if mode else []
+
     paragraphs = []
     for p, group in sorted(rows_by_paragraph.items()):
         members = [r for r in group if r["kind"] in {"prose", "list_item"}]
@@ -180,7 +191,7 @@ def plan(text: str, context: dict, profile: dict | None = None, explicit: dict |
 
     must_change = [t for t in targets if t["differs"]]
     acted = [r for r in rows if r["op"] != "keep"]
-    if must_change or (targets and not acted):
+    if must_change or (targets and not acted) or (mode == "ADAPT" and acted):
         scope, decision = "document", "transform"
     elif not acted:
         scope, decision = "none", "no_change"
@@ -193,7 +204,7 @@ def plan(text: str, context: dict, profile: dict | None = None, explicit: dict |
     # request; literary prose found to need work is edited locally only.
     # A requested destination (a target) is the user's explicit request.
     from .longform import literary_policy
-    literary = literary_policy(text, genre, explicit=bool(explicit) or bool(must_change),
+    literary = literary_policy(text, genre, explicit=bool(explicit) or bool(must_change) or mode in ("POLISH", "ADAPT"),
                                conservative=bool((context.get("protections") or {}).get("conservative")))
     if literary["policy"] == "verse" and literary["max_scope"] is None and decision == "edit":
         scope, decision = "none", "no_change"
@@ -221,6 +232,7 @@ def plan(text: str, context: dict, profile: dict | None = None, explicit: dict |
         for p in paragraphs:
             p["op"] = "keep"
 
+    used = sum(1 for r in rows for x in r["reasons"] if x["id"] != "requested_mode")
     tr = ptbr.treatment(text)
     names = sorted({s.text for s in led.spans if s.type == "entity"})
     consistency = {
@@ -247,10 +259,41 @@ def plan(text: str, context: dict, profile: dict | None = None, explicit: dict |
         "community": _community(text, context),
         "summary": {"sentences": len(rows), "keep": sum(r["op"] == "keep" for r in rows),
                     **{op: sum(r["op"] == op for r in rows) for op in OPS if op != "keep"},
-                    "findings_used": sum(len(r["reasons"]) for r in rows),
-                    "findings_ignored": len(report["findings"]) - sum(len(r["reasons"]) for r in rows)},
+                    "findings_used": used,
+                    "findings_ignored": len(report["findings"]) - used},
         "note": "deterministic plan from findings, ledger and request; the detector is an input, not the quality measure",
+        **({"mode": mode, "suggestions": suggestions} if mode else {}),
     }
+
+
+_MODE_OP = {"POLISH": "sentence_rewrite", "ADAPT": "paragraph_rewrite"}
+_MODE_WHY = {"POLISH": "o pedido declarado (POLISH) autoriza reescrever esta frase para o objetivo pedido "
+                       "(clareza, concisão, fluidez), mantendo o que está em 'preserve'",
+             "ADAPT": "o pedido declarado (ADAPT) muda o destino do texto: adapte esta frase ao público ou ao "
+                      "formato pedido, mantendo o que está em 'preserve'"}
+
+
+def _apply_mode(rows: list[dict], mode: str) -> list[dict]:
+    """Rows rewritten in place by the declared mode; returns the findings kept only as suggestions."""
+    suggestions = []
+    if mode in ("PRESERVE", "REVIEW", "PROOFREAD"):
+        for r in rows:
+            acting = [x for x in r["reasons"] if mode == "PROOFREAD" and x["family"] == "grammar"]
+            suggestions += [dict(x, sentence=r["index"]) for x in r["reasons"] if x not in acting]
+            r["reasons"] = acting
+            r["op"] = max((x["op"] for x in acting), key=OP_RANK.get, default="keep")
+            r["priority"] = min((x["priority"] for x in acting), default=None)
+        return suggestions
+    op = _MODE_OP[mode]
+    for r in rows:
+        if r["kind"] not in ("prose", "list_item"):
+            continue            # code, verse, tables and quotations stay as they are
+        if OP_RANK[r["op"]] < OP_RANK[op]:
+            r["op"] = op
+        r["reasons"].append({"id": "requested_mode", "family": "request", "priority": "P1", "text": "",
+                             "op": op, "suggestion": _MODE_WHY[mode]})
+        r["priority"] = "P1"
+    return suggestions
 
 
 def _regional(text: str, context: dict, profile: dict | None) -> dict:

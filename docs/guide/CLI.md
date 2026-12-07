@@ -837,13 +837,17 @@ options:
 ## `voznativa plan`
 
 ```text
-usage: voznativa plan [-h] [--profile PROFILE] [--set SET] [--task {rewrite,audit,create,profile,compare}] [--genre GENRE] [--channel CHANNEL] [--register REGISTER] [--audience AUDIENCE] [--region REGION] [--region-strength REGION_STRENGTH] [--community COMMUNITY] [--slang-strength SLANG_STRENGTH] [--epoch EPOCH] [--fact FACT] [--voice-sample VOICE_SAMPLE] [--voice-channel VOICE_CHANNEL] [--repo REPO] [--document-profile DOCUMENT_PROFILE] [--attr NAME=VALUE] [--attrs-file ATTRS_FILE] [--context-proposal CONTEXT_PROPOSAL] [--protect PROTECT] [--protect-file PROTECT_FILE] text
+usage: voznativa plan [-h] [--mode {PRESERVE,REVIEW,PROOFREAD,POLISH,ADAPT}] [--profile PROFILE] [--set SET] [--task {rewrite,audit,create,profile,compare}] [--genre GENRE] [--channel CHANNEL] [--register REGISTER] [--audience AUDIENCE] [--region REGION] [--region-strength REGION_STRENGTH] [--community COMMUNITY] [--slang-strength SLANG_STRENGTH] [--epoch EPOCH] [--fact FACT] [--voice-sample VOICE_SAMPLE] [--voice-channel VOICE_CHANNEL] [--repo REPO] [--document-profile DOCUMENT_PROFILE] [--attr NAME=VALUE] [--attrs-file ATTRS_FILE] [--context-proposal CONTEXT_PROPOSAL] [--protect PROTECT] [--protect-file PROTECT_FILE] text
 
 positional arguments:
   text
 
 options:
   -h, --help            show this help message and exit
+  --mode {PRESERVE,REVIEW,PROOFREAD,POLISH,ADAPT}
+                        editorial mode chosen from the user's request: POLISH/ADAPT open every
+                        prose sentence to the requested change, PROOFREAD acts only on formal
+                        errors, REVIEW/PRESERVE edit nothing
   --profile PROFILE
   --set SET             explicit voice instruction as JSON
   --task {rewrite,audit,create,profile,compare}
@@ -1062,9 +1066,9 @@ options:
                         candidates per try (default 1)
   --timeout TIMEOUT     seconds per provider call (default 300)
   --provider-env {inherit,minimal}
-                        environment for --cmd/--judge-cmd: all variables (default inherit) or only
-                        what a CLI needs to start; minimal keeps unrelated credentials out of the
-                        model process
+                        environment for --cmd/--judge-cmd: only what a CLI needs to start (default
+                        minimal, since 0.11) or all variables (inherit); minimal keeps unrelated
+                        credentials out of the model process
   --provider-env-allow PROVIDER_ENV_ALLOW
                         variable kept with --provider-env minimal (repeatable), e.g.
                         ANTHROPIC_API_KEY

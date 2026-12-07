@@ -749,7 +749,7 @@ def cmd_plan(args):
     from .planner import plan
     profile, explicit = _voice_inputs(args)
     text = _read(args.text)
-    _emit(plan(text, _route(args, text), profile, explicit, _protected(args)))
+    _emit(plan(text, _route(args, text), profile, explicit, _protected(args), mode=args.mode))
 
 
 def cmd_patterns(args):
@@ -963,6 +963,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("plan", help="rewrite plan: what to change, why, how much (no model call)")
     p.add_argument("text")
+    from .diagnose import MODES as _PLAN_MODES
+    p.add_argument("--mode", choices=[m for m in _PLAN_MODES if m != "CREATE"],
+                   help="editorial mode chosen from the user's request: POLISH/ADAPT open every prose sentence to "
+                        "the requested change, PROOFREAD acts only on formal errors, REVIEW/PRESERVE edit nothing")
     p.add_argument("--profile")
     p.add_argument("--set", help="explicit voice instruction as JSON")
     _contract_args(p)
@@ -1123,8 +1127,9 @@ def build_parser() -> argparse.ArgumentParser:
             p.add_argument("--candidates", type=int, help="candidates per try (default 1)")
             p.add_argument("--timeout", type=float, help="seconds per provider call (default 300)")
             p.add_argument("--provider-env", choices=["inherit", "minimal"],
-                           help="environment for --cmd/--judge-cmd: all variables (default inherit) or only what "
-                                "a CLI needs to start; minimal keeps unrelated credentials out of the model process")
+                           help="environment for --cmd/--judge-cmd: only what a CLI needs to start (default minimal, since "
+                                "0.11) or all variables (inherit); minimal keeps unrelated credentials out of the "
+                                "model process")
             p.add_argument("--provider-env-allow", action="append",
                            help="variable kept with --provider-env minimal (repeatable), e.g. ANTHROPIC_API_KEY")
             p.add_argument("--text-only", action="store_true")
