@@ -38,3 +38,7 @@ Nenhum campo antigo mudou de sentido. Quem lê só `status` e `codes` não preci
 ## `compare`: novos códigos de correferência
 
 `compare` pode emitir `referent_introduced`, `referent_changed` e `ambiguous_referent_resolved` (severidade `major`, estado `review_required`), e `entity_binding_changed` com evidência `sentence_initial_name` quando nomes no início de frase trocam de lugar. Quem trata códigos desconhecidos como revisão não precisa mudar nada.
+
+## `authority` no plano e `--mode` em `rewrite-prompt` (aditivo)
+
+Cada frase e cada parágrafo do plano ganham `authority`: `required` quando um achado pede a mudança, `permitted` quando só o modo declarado (`POLISH`/`ADAPT`) abre a frase, `null` quando ela fica. No prompt, frase `permitted` aparece como "pode … se isso servir ao pedido; manter também vale". `rewrite-prompt` aceita `--mode`; `rewrite --mode POLISH|ADAPT` e `rewrite --dry-run` passam o modo ao plano, e `engine.skill_prompt`/`engine.rewrite` aceitam `mode=`. Sem modo, o texto do prompt é o mesmo de antes.
