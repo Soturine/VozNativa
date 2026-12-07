@@ -28,7 +28,15 @@
 | A-12 PROOFREAD delega erro confirmado | implementada | `55a482f` | P10 |
 | A-17 juiz recebe o pedido | implementada | `0c3f164` | P08; reexecução dos braços do engine em andamento |
 | Qualificação do juiz por controles | concluída | `df96e8d` | 37/38 violações plantadas, metamórfico 10/10, repetição 0,07–0,30 |
-| CP11 dogfood | parcial | `3e59ff0`, `f135468` | Assertiva estático e com execução (cobertura medida), Derivanta Engine `inspect`, Framework aplicado ao juiz; VozNativa sobre os docs do Assertiva/Derivanta ainda não |
+| CP11 dogfood | parcial | `3e59ff0`, `f135468` | Assertiva estático e com execução (cobertura medida), Derivanta Engine `inspect`, Framework aplicado ao juiz; gaps registrados upstream (Assertiva#18, Derivanta#20); triagem KEEP no ledger do Engine pendente; VozNativa sobre os docs do Assertiva/Derivanta ainda não |
+| A-19 span por forma | implementada e revista | `261f2be`, `e6d36f2` | aspas, numeral, sigla, grafia; revisão por contraste ("Não, espere") |
+| A-20 cobertura `corpus/prepare`/`verify` | implementada | `261f2be` | 19 testes, 7 mutantes mortos |
+| A-21 instrumento de replay | implementado | `5c24d84` | impressão digital estável, reconstrução 120/120, controle negativo |
+| A-22 papel do "não"; acento em citação | implementado | `e6d36f2` | `negation_role_changed`, `quote_form_changed` |
+| A-23 omissão autorizada | implementada e qualificada | `bf834e3`, `102af54` | contrato de modo + trecho citado + texto mais curto; controles reais 0 aceitação falsa em 24 |
+| A-24 pedido lido pelo redator | implementado | `bf834e3` | P01; `pedido` como texto livre |
+| A-25 testes herdados (varredura) | parcial | `102af54` | cegamento aleatório agora testado; varredura de oráculos fracos |
+| Prospectiva 2 (P11–P15) | congelada; em execução | `a5d5140` | autores e obras novos; não é holdout independente |
 
 ## Regras da rodada
 
@@ -36,9 +44,11 @@ Identidade Git do mantenedor, sem coautoria de IA nem trailers; sem force push; 
 
 ## Próximo passo
 
-1. Medir A-11, A-12 e A-17 em execução real: reexecução dos braços `A3_engine` e `A3_engine_judged` no conjunto prospectivo no `HEAD` (rótulo `v011k`, fora do repositório) e julgamento com `scripts/v011_judge.py`.
-2. A-18 (Skill v0.11 com mais erro crítico julgado em P03/P07): mais repetições e ablação com e sem `--mode`, antes de qualquer conclusão.
-3. `span_missing`/`span_added` críticos (precisão 0,06 e 0): mesmo método de A-11 (rótulos, replay, controle plantado), começando por P06.
-4. V011-GAP-13 (registro desconhecido tratado como formal): decidir com o mantenedor entre o agente declarar o registro e mudar o padrão.
-5. Piloto de voz (CP4), DOCX no Word (Q08), hosts (CP10), dogfood do VozNativa sobre os docs do Assertiva e do Derivanta (CP11), Observatory (CP12), desempenho e pacote (CP13), docs, README, ROADMAP, CHANGELOG e versão (CP14), qualificação e relatório final (CP15).
-6. Pendências do mantenedor: caminho pessoal em 5 logs de integração publicados (`evals/integration/2026101*`), sem reescrita de histórico; autorização de merge, tag e release.
+1. Analisar as duas execuções em andamento (fora do repositório): reexecução dos braços do engine em P01–P04, P06–P10 no `102af54` (rótulo `v011m`; regressão e correção de A-23/A-24, **não** holdout) e a campanha P11–P15 (rótulo `v011n`, 4 braços, mais a Skill da v0.10.5). Julgar ambas com `scripts/v011_judge.py` (cego, duas ordens) e registrar no AUDIT.
+2. P06 (Lei Áurea): críticos restantes são entidade falsa por maiúscula antiga ("Faz", "Revogam", "Ella") e grafia fora da chave ("Princeza", "Magestade"); `IMPROVE`, só com textos históricos novos rotulados, não com P06.
+3. A-18 (Skill v0.11 com mais erro crítico em P03/P07): mais repetições e ablação com e sem `--mode`.
+4. Leitura semântica, arquivo a arquivo, dos testes herdados, dos dados de produto (marcadores, padrões, gírias, packs), benchmarks e prompts (`NOT_EXAMINED`); a varredura mecânica de A-25 não substitui essa leitura.
+5. Registrar as decisões KEEP do Derivanta Engine no ledger de triagem (`compare --triage`).
+6. V011-GAP-13 (registro desconhecido tratado como formal): decisão do mantenedor.
+7. Piloto de voz (CP4), DOCX no Word (Q08), hosts (CP10), dogfood do VozNativa sobre os docs do Assertiva e do Derivanta (CP11), Observatory (CP12), desempenho e pacote (CP13), docs, README, ROADMAP, CHANGELOG e versão (CP14), qualificação e relatório final (CP15).
+8. Pendências do mantenedor: caminho pessoal em 5 logs de integração publicados (`evals/integration/2026101*`); intake por PR na Assertiva (dispara o CI dela); autorização de merge, tag e release.
