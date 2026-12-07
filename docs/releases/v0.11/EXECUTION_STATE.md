@@ -16,7 +16,11 @@
 
 | CP | Estado | Commit | Evidência |
 |---|---|---|---|
-| CP0 reconciliação | concluído | (commit do CP0) | `PLAN.md` (Q01–Q13 e orçamento congelados), `TRACEABILITY.md` (alocação de todos os IDs), `AS_IS.md`, `evals/v011/diagnose_cases.json` congelado (sha256 `c1c3d979…`) |
+| CP0 reconciliação | concluído | `f9b54d8` | `PLAN.md` (Q01–Q13 e orçamento congelados), `TRACEABILITY.md` (alocação de todos os IDs), `AS_IS.md`, `evals/v011/diagnose_cases.json` congelado (sha256 `c1c3d979…`) |
+| CP2 corpus privado (contrato) | implementado, testado localmente | (lote local) | `voznativa/corpus/private.py`, 22 testes; nenhum corpus privado usado |
+| CP5 linguística determinística | parcial | (lote local) | `nos_agreement` (casos 22/22), correferência (`V011-GAP-03`), `plan --mode` (causa do V105-GAP-16) |
+| CP6 registro por tentativa | registro concluído; comportamento OPEN | (lote local) | `decision`/`issues`/`judge_reasons` por tentativa; harness grava `attempts` |
+| CP13 `provider-env minimal` | concluído | (lote local) | padrão trocado, migração documentada |
 
 ## Regras da rodada
 
@@ -24,4 +28,7 @@ Identidade Git do mantenedor, sem coautoria de IA nem trailers; sem force push; 
 
 ## Próximo passo
 
-CP2/CP5/CP6 locais (sem custo): `--provider-env minimal`, registro por tentativa no engine (GAP-23), concordância "nós vai" (D08/D09), correferência (V09-GAP-05), contrato do corpus privado.
+1. Commitar o lote local (suíte completa e `qualify --offline` verdes, `privacy_gate` no intervalo).
+2. CP8/CP9: campanha live com itens reconstruídos dos textos T01–T12 do Observatory (hash conferido com `item_sha256`) fora do repositório; braços A1_direct, A2_skill (0.10.5 × 0.11), A3_engine; 2 repetições; juiz de outro fornecedor (Codex). Holdouts da v0.10.5 intocados (decisão D-03).
+3. Piloto de voz (CP4) com domínio público, requisições seriais e espaçadas ao Wikisource (houve 429 na primeira tentativa).
+4. DOCX no Word (Q08), hosts (CP10), dogfood (CP11), Observatory (CP12), desempenho e pacote (CP13), docs (CP14), qualificação (CP15).

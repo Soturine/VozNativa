@@ -1,0 +1,40 @@
+# Migração para a v0.11.0
+
+Mudanças de contrato desta versão, em relação à v0.10.5 (que, por sua vez, documenta as dela em [`../v0.10.5/MIGRATION.md`](../v0.10.5/MIGRATION.md)).
+
+## `--provider-env minimal` passa a ser o padrão
+
+**Antes (0.10):** `--cmd` e `--judge-cmd` recebiam todas as variáveis do ambiente (`inherit`), com um aviso quando havia nomes parecidos com credencial.
+**Agora (0.11):** o processo do modelo recebe só o necessário para um CLI iniciar (`PATH`, pasta do usuário, `APPDATA`, `TEMP`, variáveis de codificação como `PYTHONUTF8` e afins; lista em `voznativa/providers.py`, `MINIMAL_ENV`) mais os nomes passados em `--provider-env-allow`. Vale para a CLI, para o arquivo de configuração (`provider_env`) e para `CommandProvider` usado como biblioteca.
+
+**O que fazer:**
+
+- CLI que lê a chave de uma variável (por exemplo, um wrapper que usa `ANTHROPIC_API_KEY`): acrescente `--provider-env-allow ANTHROPIC_API_KEY`, ou `provider_env_allow = ["ANTHROPIC_API_KEY"]` na configuração do usuário.
+- CLIs que usam o login guardado na pasta do usuário (como `claude` e `codex`) continuam funcionando: a pasta do usuário está na lista mínima.
+- Para o comportamento antigo: `--provider-env inherit` (ou `provider_env = "inherit"`). O aviso sobre variáveis com cara de credencial continua valendo nesse caso.
+- `voznativa doctor` aponta nomes de `provider_env_allow` que não existem no ambiente.
+
+## `attempts` do `rewrite` ganha campos (aditivo)
+
+Cada item de `attempts` no resultado do `rewrite` continua com `attempt`, `no_change`, `status`, `codes` e `preview`, e passa a trazer:
+
+| Campo | Significado |
+|---|---|
+| `decision` | `selected`, `not_selected` (segura, mas outra candidata da mesma tentativa ganhou), `rejected_deterministic` (o gate reprovou), `rejected_judge` (o juiz que o engine rodou reprovou), `no_change_rejected` (o modelo respondeu NO_CHANGE para um destino que o texto não atende e foi perguntado de novo) |
+| `issues` | até 8 achados `critical`/`major` com `code`, `severity` e `message` (até 200 caracteres) |
+| `judge_reasons` | até 5 motivos do juiz quando ele reprova ou pede revisão |
+| `candidate_sha256`, `candidate_words` | identificação da candidata sem repetir o texto |
+
+Nenhum campo antigo mudou de sentido. Quem lê só `status` e `codes` não precisa mudar nada.
+
+## Diagnóstico: novo tipo `nos_agreement`
+
+`diagnose` reconhece "nós/nóis" como sujeito com verbo na 3ª pessoa do singular ("Nós vai entregar"). Em texto formal o estado é `ERROR_CONFIRMED` com ação `suggest` (nunca `auto_fix`: a pessoa pode estar representando fala de propósito); em conversa informal, `ACCEPTABLE_VARIANT`; em texto literário, `LITERARY_CHOICE` com `preserve`. Clientes que contam tipos por nome passam a ver esse tipo novo.
+
+## `plan --mode` (aditivo)
+
+`plan` aceita `--mode PRESERVE|REVIEW|PROOFREAD|POLISH|ADAPT` (e `planner.plan(..., mode=...)`). Sem o argumento, a saída é a mesma da 0.10.5. Com ele, a saída ganha `mode` e `suggestions`, e o motivo `requested_mode` (família `request`) aparece nas frases que o modo manda reescrever. `summary.findings_used` continua contando só achados de detector.
+
+## `compare`: novos códigos de correferência
+
+`compare` pode emitir `referent_introduced`, `referent_changed` e `ambiguous_referent_resolved` (severidade `major`, estado `review_required`), e `entity_binding_changed` com evidência `sentence_initial_name` quando nomes no início de frase trocam de lugar. Quem trata códigos desconhecidos como revisão não precisa mudar nada.

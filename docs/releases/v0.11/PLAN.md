@@ -16,6 +16,8 @@
 
 **Decisão D-02 (planejamento).** #5 e #6 são planejamento, não código. Ficam nos caminhos originais (raiz e `docs/research/`) para preservar links e histórico; a visão única do ciclo é a [`TRACEABILITY.md`](TRACEABILITY.md) desta pasta, que aloca cada ID.
 
+**Decisão D-03 (itens da campanha live).** Os holdouts da v0.10.5 não são reabertos. A campanha da v0.11 usa itens de desenvolvimento reconstruídos dos textos T01–T12 publicados no Observatory (cada texto conferido com o `item_sha256` registrado na v0.10.5) e, se o orçamento permitir, um conjunto novo congelado antes da primeira chamada. Os itens montados ficam fora do repositório; só hashes e resultados agregados entram.
+
 ## O que esta rodada responde
 
 1. Os gaps abertos da candidata (GAP-01, 16, 17, 18, 23 e os herdados V09-GAP-05/V08-GAP-19) podem ser reproduzidos e reduzidos sem relaxar nenhum guard?
