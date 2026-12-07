@@ -888,12 +888,22 @@ def _signal_issues(src, out, alignment) -> list[dict]:
         else:
             severity = "major"
         direction = "added" if delta > 0 else "removed"
+        extra = {}
+        if located is None:
+            # v0.11 audit A-04: in a heavy rewrite no aligned pair localises the change; say at least
+            # which sentences hold the marker, so the judge or a person can contest the signal.
+            # Evidence only: the severity above still depends on ``location``.
+            side = out if delta > 0 else src
+            holders = [e.sentence.text for e in side.entries
+                       if _bucket(e.signal_counts()).get(label, 0)][:3]
+            if holders:
+                extra["where"] = {"side": "candidate" if delta > 0 else "source", "sentences": holders}
         issues.append(_issue(
             f"{category}_changed", severity,
             f"{label} marker {direction} ({before.get(label, 0)} -> {after.get(label, 0)})",
             label=label, before=before.get(label, 0), after=after.get(label, 0),
             location=located,
-            examples=_marker_examples(src if delta < 0 else out, label)))
+            examples=_marker_examples(src if delta < 0 else out, label), **extra))
     issues += _moved_signal_issues(src, out, alignment, before, after, offsets)
     return issues
 
