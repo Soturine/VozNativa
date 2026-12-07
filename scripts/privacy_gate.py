@@ -41,6 +41,7 @@ a private input lives inside the repository).
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import re
 import subprocess
@@ -56,6 +57,14 @@ WORD = re.compile(r"[\wÀ-ÿ]+")
 DISTINCT = re.compile(r"\b(?:\d{3,}(?:[.,]\d+)?|\d+,\d+|[A-ZÀ-Ú][A-ZÀ-Ú0-9_]{2,}|[a-z]+_[A-Za-z]+|[A-Z][a-z]+[A-Z]\w*)\b")
 PERSONAL_PATH = re.compile(r"(?i)(?:[A-Z]:[\\/]+Users[\\/]+|/home/|/Users/)(?!<)([A-Za-z0-9._-]+)")
 EMAIL = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
+# v0.11 audit A-10 (synthetic controls): Brazilian personal identifiers (formatted CPF and CNPJ, phone numbers
+# with area code), reported by count, never echoed.
+PERSONAL_IDS = re.compile(r"(?<![\d.])\d{3}\.\d{3}\.\d{3}-\d{2}(?!\d)"
+                          r"|(?<![\d.])\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}(?!\d)"
+                          r"|\(\d{2}\)\s?9?\d{4}-\d{4}(?!\d)")
+# v0.11 audit A-10: a private document pasted as base64 passed every check; long base64 runs are decoded
+# and scanned together with the rest of the public text.
+BASE64_RUN = re.compile(r"[A-Za-z0-9+/]{80,}={0,2}")
 # Addresses that are public by design (placeholders and GitHub noreply identities).
 EMAIL_OK = re.compile(r"(?i)@(?:users\.noreply\.github\.com|example\.(?:com|org|net)|anthropic\.com)$|^noreply@")
 # Path owners that are not personal (CI runners, generic placeholders).
@@ -118,7 +127,17 @@ def public_text(base: str, head: str, tree: bool) -> tuple[dict, str]:
                 continue
             parts.append(raw.decode("utf-8", "replace"))
             tree_files += 1
-    return {"commits": len(commits), "added_lines": len(added), "tree_files": tree_files}, "\n".join(parts)
+    public = "\n".join(parts)
+    decoded = []
+    for m in BASE64_RUN.finditer(public):
+        try:
+            decoded.append(base64.b64decode(m.group(0), validate=True).decode("utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            continue
+    if decoded:
+        public += "\n" + "\n".join(decoded)
+    return {"commits": len(commits), "added_lines": len(added), "tree_files": tree_files,
+            "base64_decoded": len(decoded)}, public
 
 
 _NUMBER = re.compile(r"[\d.,]+")
@@ -175,6 +194,9 @@ def scan(public: str, base: str, privates: list[Path], terms: list[str]) -> dict
     paths = sorted({m.group(0) for m in PERSONAL_PATH.finditer(public) if m.group(1).lower() not in PATH_OK})
     if paths:
         findings["personal_paths"] = paths
+    ids = len(PERSONAL_IDS.findall(public))
+    if ids:
+        findings["personal_ids"] = [{"count": ids}]
     mails = sorted({m.group(0) for m in EMAIL.finditer(public) if not EMAIL_OK.search(m.group(0))})
     if mails:
         findings["emails"] = mails
