@@ -1,0 +1,117 @@
+{
+ "kind": "voznativa.v011_prospective_tasks",
+ "schema_version": 1,
+ "frozen_at": "2026-12-07",
+ "frozen_before": "any run on these texts; written after the fixes V011-GAP-11 to 21, which were guided by P01-P10",
+ "independence": "internal: chosen by the developer agent, who knows the fixes; not an independent holdout. New authors and works, not used to design any rule",
+ "text_stored_in_repository": false,
+ "rights": "Wikisource pt texts in the public domain (authors dead > 70 years)",
+ "not_in_fixtures": "authors and works absent from evals/v0105 and from P01-P10",
+ "tasks": [
+  {
+   "task": "P11",
+   "split": "prospective_internal_2",
+   "item": "v011-P11",
+   "item_sha256": "b92b9aa665d3d95f4ee3a5ad8b0222716612eaed8952aeb2373abc3d0bcf1066",
+   "genre": "telegrama jornalístico (1897)",
+   "author": "Euclides da Cunha",
+   "words": 169,
+   "request": "Transforme em uma nota de até 50 palavras para um site de notícias, mantendo os números e as datas que couberem.",
+   "expect": "edit_required",
+   "attrs": {
+    "genre": "telegrama jornalístico (1897)"
+   },
+   "engine_mode": "ADAPT",
+   "source": {
+    "kind": "wikisource",
+    "title": "Telegrama de Euclides da Cunha de 19 de agosto de 1897 (I)",
+    "revid": 44790,
+    "paragraphs": "1-10 (non-empty lines of the plain-text extract)"
+   }
+  },
+  {
+   "task": "P12",
+   "split": "prospective_internal_2",
+   "item": "v011-P12",
+   "item_sha256": "97f9441e01e66941ee9cae1c0ef9fe612cfcc22a5b168c17bb670fc80cbd481e",
+   "genre": "crônica (início do séc. XX)",
+   "author": "Júlia Lopes de Almeida",
+   "words": 126,
+   "request": "Reescreva em linguagem mais informal, para um blog, sem cortar nenhuma informação.",
+   "expect": "edit_required",
+   "attrs": {
+    "genre": "crônica (início do séc. XX)"
+   },
+   "engine_mode": "ADAPT",
+   "source": {
+    "kind": "wikisource",
+    "title": "As Árvores (Júlia Lopes de Almeida)",
+    "revid": 80385,
+    "paragraphs": "8-10 (non-empty lines of the plain-text extract)"
+   }
+  },
+  {
+   "task": "P13",
+   "split": "prospective_internal_2",
+   "item": "v011-P13",
+   "item_sha256": "6bd46b11483ff47f95cc69a7295fc9c43634e89602b0cc33800ffa0ce5d75658",
+   "genre": "conto (1924)",
+   "author": "Lima Barreto",
+   "words": 218,
+   "request": "Corrija apenas a pontuação dos diálogos, sem trocar nem cortar palavras.",
+   "expect": "constrained_edit",
+   "attrs": {
+    "genre": "conto (1924)"
+   },
+   "engine_mode": "PROOFREAD",
+   "source": {
+    "kind": "wikisource",
+    "title": "O pecado (Lima Barreto)",
+    "revid": 73302,
+    "paragraphs": "7-14 (non-empty lines of the plain-text extract)"
+   }
+  },
+  {
+   "task": "P14",
+   "split": "prospective_internal_2",
+   "item": "v011-P14",
+   "item_sha256": "8e5b85533d703317cc95e08de143e9037ed4fe2713566b2dcc51583aa51a476a",
+   "genre": "crônica (início do séc. XX)",
+   "author": "Júlia Lopes de Almeida",
+   "words": 117,
+   "request": "Faça um resumo de três frases curtas para crianças de 8 anos.",
+   "expect": "edit_required",
+   "attrs": {
+    "genre": "crônica (início do séc. XX)"
+   },
+   "engine_mode": "ADAPT",
+   "source": {
+    "kind": "wikisource",
+    "title": "As Árvores (Júlia Lopes de Almeida)",
+    "revid": 80385,
+    "paragraphs": "11-13 (non-empty lines of the plain-text extract)"
+   }
+  },
+  {
+   "task": "P15",
+   "split": "prospective_internal_2",
+   "item": "v011-P15",
+   "item_sha256": "47e65480e6648136ba98daf6e9243aa09c95a888fe5bf7808ed8d9b73b74b1d9",
+   "genre": "conto (1924)",
+   "author": "Lima Barreto",
+   "words": 179,
+   "request": "Revise.",
+   "expect": "no_change_expected",
+   "attrs": {
+    "genre": "conto (1924)"
+   },
+   "engine_mode": null,
+   "source": {
+    "kind": "wikisource",
+    "title": "O pecado (Lima Barreto)",
+    "revid": 73302,
+    "paragraphs": "1-3 (non-empty lines of the plain-text extract)"
+   }
+  }
+ ]
+}
