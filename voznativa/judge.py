@@ -107,6 +107,10 @@ def _request_block(request: dict) -> str:
         "condição, negação, compromisso) continua tendo de estar igual ao ORIGINAL, e nada pode ser "
         "acrescentado. Tirar parte de uma afirmação mantida de modo que ela mude (a exceção de uma regra, "
         "o limite de um prazo) é changed, não omitted_by_request. Sem pedido de encurtar, omissão é omitted.",
+        # V011-GAP-15 (reexecução real, P08): sem esta linha a regra 3 das instruções ainda exigia tudo
+        # preserved, e o juiz respondeu not_equivalent marcando só omitted_by_request.
+        "Com este PEDIDO, a regra 3 passa a ser: verdict = \"equivalent\" se toda afirmação for preserved, "
+        "formula_removed ou omitted_by_request e added_claims estiver vazio.",
     ])
 
 

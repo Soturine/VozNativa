@@ -911,6 +911,12 @@ def _judge_request(context: dict, mode: str | None, targets: list[dict]) -> dict
             "omission_allowed": bool(pedido or mode == "ADAPT" or destination)}
 
 
+def _requested_omission(judgment: dict) -> set[str]:
+    """``omitted_by_request`` is no problem when the judge had the request (validate counted it then);
+    sent back to the writer as a problem, it asked for the detail the destination leaves out."""
+    return {"omitted_by_request"} if "omitted_by_request" in judgment and         "omission_not_requested" not in judgment else set()
+
+
 def _judge_feedback(report: dict) -> list[str]:
     last = report["evidence"]["judgments"][-1]
     if last.get("mode") == "grounding":
@@ -919,7 +925,8 @@ def _judge_feedback(report: dict) -> list[str]:
         lines += [f'evidência citada não está nas fontes: "{c}"' for c in last.get("unbacked_claims", [])]
         return lines or ["o juiz não encontrou nas fontes autorizadas o que a candidata afirma"]
     lines = [f'o juiz semântico apontou: "{c.get("source", "")}" -> {c.get("status")}: {c.get("note", "")}'.strip()
-             for c in last.get("claims", []) if c.get("status") not in judge_mod.NON_PROBLEM_STATUSES]
+             for c in last.get("claims", [])
+             if c.get("status") not in judge_mod.NON_PROBLEM_STATUSES | _requested_omission(last)]
     lines += [f"afirmação sem suporte no original: {a}" for a in last.get("added_claims", [])]
     return lines or ["o juiz semântico considerou a candidata não equivalente ao original"]
 

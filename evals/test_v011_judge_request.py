@@ -42,6 +42,31 @@ class Prompt(unittest.TestCase):
         self.assertIn("omitted_by_request", p)
         self.assertIn("ADAPT", p)
 
+    def test_with_a_request_the_verdict_rule_admits_the_requested_omission(self):
+        # Real rerun (P08): rule 3 still demanded every claim preserved, so a judge that marked only
+        # omitted_by_request answered not_equivalent. The prompt must not contradict itself.
+        p = judge.prompt(ORIGINAL, SUMMARY, request=REQUEST)
+        self.assertRegex(p, r'verdict = \\?"equivalent\\?" se toda afirmação for preserved, formula_removed '
+                            r'ou omitted_by_request')
+        self.assertNotIn("ou omitted_by_request e added_claims", judge.prompt(ORIGINAL, SUMMARY))
+
+
+class Feedback(unittest.TestCase):
+    """What goes back to the writer after a rejection: a requested omission is not a problem to fix."""
+
+    def feedback(self, allowed):
+        j = judge.validate(judgment(["weakened", "omitted_by_request", "preserved", "omitted_by_request"],
+                                    verdict="not_equivalent"), ORIGINAL, SUMMARY, omission_allowed=allowed)
+        return engine._judge_feedback({"evidence": {"judgments": [j]}})
+
+    def test_with_a_request_only_the_real_problem_goes_back(self):
+        lines = self.feedback(True)
+        self.assertEqual(len(lines), 1)
+        self.assertIn("weakened", lines[0])
+
+    def test_without_a_request_the_omission_is_reported(self):
+        self.assertEqual(sum("omitted_by_request" in line for line in self.feedback(False)), 2)
+
 
 class Validate(unittest.TestCase):
     STATUSES = ["preserved", "omitted_by_request", "preserved", "omitted_by_request"]
