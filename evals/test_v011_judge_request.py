@@ -1,0 +1,108 @@
+"""v0.11 prospective finding (P08, V011-GAP-15): the engine's judge never saw the request.
+
+Asked for a 60-word social post, the engine with a judge of another vendor returned the original in both
+runs: the judge checks equivalence and rejected the omissions the condensation itself requires ("o caráter
+familiar da escola desaparece"). The request and the destination now go to the judge. A claim left out
+because the request asks to shorten, summarise or fit a format is ``omitted_by_request``, which counts as
+no problem **only** when the judge was given a request; a claim the candidate keeps must still match, and
+nothing may be added. Without a request the contract is unchanged."""
+import json
+import unittest
+from unittest import mock
+
+from voznativa import engine, judge
+from voznativa.providers import StaticProvider
+from voznativa.review import content_hash
+from voznativa.router import route
+from voznativa.task_context import build
+
+ORIGINAL = ("A escola funcionava numa casa grande do bairro, com um jardim de laranjeiras nos fundos. "
+            "As aulas começavam às sete horas e terminavam ao meio-dia. Os alunos almoçavam em casa.")
+SUMMARY = "A escola funcionava numa casa grande do bairro, com aulas das sete horas ao meio-dia."
+REQUEST = {"mode": "ADAPT", "pedido": "Resuma em uma frase para um post curto", "destination": []}
+
+
+def judgment(statuses, verdict="equivalent", added=()):
+    sources = ["a escola funcionava numa casa grande do bairro", "jardim de laranjeiras nos fundos",
+               "aulas das sete ao meio-dia", "os alunos almoçavam em casa"]
+    return {"kind": "llm", "judge_id": "unit", "verdict": verdict, "generator_relation": "different_provider",
+            "original_sha256": content_hash(ORIGINAL), "candidate_sha256": content_hash(SUMMARY),
+            "claims": [{"source": s, "status": st} for s, st in zip(sources, statuses)],
+            "added_claims": list(added)}
+
+
+class Prompt(unittest.TestCase):
+    def test_without_a_request_the_prompt_is_unchanged(self):
+        self.assertNotIn("PEDIDO", judge.prompt(ORIGINAL, SUMMARY))
+        self.assertNotIn("omitted_by_request", judge.prompt(ORIGINAL, SUMMARY))
+
+    def test_with_a_request_the_judge_reads_it_and_the_rule(self):
+        p = judge.prompt(ORIGINAL, SUMMARY, request=REQUEST)
+        self.assertIn("Resuma em uma frase para um post curto", p)
+        self.assertIn("omitted_by_request", p)
+        self.assertIn("ADAPT", p)
+
+
+class Validate(unittest.TestCase):
+    STATUSES = ["preserved", "omitted_by_request", "preserved", "omitted_by_request"]
+
+    def test_omission_by_request_needs_a_request(self):
+        j = judge.validate(judgment(self.STATUSES), ORIGINAL, SUMMARY)
+        self.assertEqual(j["verdict"], "uncertain")
+        j = judge.validate(judgment(self.STATUSES), ORIGINAL, SUMMARY, omission_allowed=True)
+        self.assertEqual(j["verdict"], "equivalent")
+        self.assertEqual(j["omitted_by_request"], 2)
+
+    def test_a_changed_kept_claim_still_fails_the_equivalence(self):
+        j = judge.validate(judgment(["changed", "omitted_by_request", "preserved", "preserved"]),
+                           ORIGINAL, SUMMARY, omission_allowed=True)
+        self.assertEqual(j["verdict"], "uncertain")
+
+    def test_an_added_claim_still_fails_the_equivalence(self):
+        j = judge.validate(judgment(self.STATUSES, added=["a escola era a melhor da cidade"]),
+                           ORIGINAL, SUMMARY, omission_allowed=True)
+        self.assertEqual(j["verdict"], "uncertain")
+
+    def test_omitting_everything_is_not_a_summary(self):
+        j = judge.validate(judgment(["omitted_by_request"] * 4), ORIGINAL, SUMMARY, omission_allowed=True)
+        self.assertEqual(j["verdict"], "uncertain")
+
+
+class EnginePath(unittest.TestCase):
+    def reply(self):
+        body = {"kind": "llm", "judge_id": "unit", "verdict": "equivalent", "added_claims": [],
+                "claims": judgment(Validate.STATUSES)["claims"],
+                "alerts": [{"id": f"A{i}", "label": "acceptable", "reason": "omissão que o resumo pedido exige"}
+                           for i in range(1, 7)]}
+        return json.dumps(body, ensure_ascii=False)
+
+    def run_engine(self, mode, pedido):
+        context = route(ORIGINAL, genre="literary")
+        if pedido:
+            context["task_context"] = build(ORIGINAL, context, attributes={"pedido": pedido})
+        seen = []
+
+        class Judge(StaticProvider):
+            def generate(self, prompt, n=1):
+                seen.append(prompt)
+                return super().generate(prompt, n)
+        with mock.patch.object(engine, "_generator_relation", return_value="different_provider"):
+            result = engine.rewrite(ORIGINAL, context, StaticProvider([SUMMARY]), attempts=1,
+                                    judge_provider=Judge([self.reply()] * 4), judge_votes=2, force=True, mode=mode)
+        return result, seen
+
+    def test_the_request_reaches_the_judge_and_a_requested_condensation_is_accepted(self):
+        result, seen = self.run_engine("ADAPT", "Resuma em uma frase para um post curto")
+        self.assertTrue(seen)
+        self.assertIn("Resuma em uma frase para um post curto", seen[0])
+        self.assertEqual(result["outcome"], "accepted")
+        self.assertEqual(result["text"], SUMMARY)
+
+    def test_without_a_request_the_same_omissions_are_not_accepted(self):
+        result, seen = self.run_engine(None, None)
+        self.assertNotIn("PEDIDO", seen[0] if seen else "")
+        self.assertNotEqual(result["outcome"], "accepted")
+
+
+if __name__ == "__main__":
+    unittest.main()

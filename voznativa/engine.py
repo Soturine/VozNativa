@@ -386,6 +386,7 @@ def _rewrite(text: str, context: dict, provider: Provider, profile: dict | None 
                        quality={"before": before["summary"], "after": before["summary"], "model_called": False},
                        decision=dict(decision, no_change_reason="no_editorial_findings"))
     must_change = [t for t in targets if t["differs"]]
+    judge_request = _judge_request(context, mode, targets) if context["task"] != "create" else None
     if hasattr(provider, "style_from_contract") and not getattr(provider, "style", None):
         # System-level providers (Emulate) cannot read our prompt; give them the
         # closest style hint the Voice Contract allows.
@@ -451,7 +452,7 @@ def _rewrite(text: str, context: dict, provider: Provider, profile: dict | None 
                                                              or questions):
             sources = authorized_sources(text, facts, project) if context["task"] == "create" else None
             report = _judge_votes(judge_provider, text, candidate, report, judge_votes, sources,
-                                  relation=_generator_relation(provider, judge_provider))
+                                  relation=_generator_relation(provider, judge_provider), request=judge_request)
             entry["judge"] = report["status"]
             if report["status"] in {"fail", "review_required"} and (report.get("evidence") or {}).get("judgments"):
                 entry["judge_reasons"] = [line[:200] for line in _judge_feedback(report)[:5]]
@@ -873,7 +874,8 @@ def _generator_relation(provider, judge_provider) -> str:
 
 
 def _judge_votes(judge_provider, text: str, candidate: str, report: dict, votes: int,
-                 sources: list[tuple[str, str]] | None = None, relation: str = "unknown") -> dict:
+                 sources: list[tuple[str, str]] | None = None, relation: str = "unknown",
+                 request: dict | None = None) -> dict:
     """Independent judge calls; acceptance needs every vote to say equivalent.
 
     A single LLM verdict proved unstable (same model and prompt accepted and
@@ -883,7 +885,8 @@ def _judge_votes(judge_provider, text: str, candidate: str, report: dict, votes:
     unjudged instead of accepted."""
     deterministic, current = report, report
     for _ in range(max(1, votes)):
-        current = _judge(judge_provider, text, candidate, current, sources=sources, relation=relation)
+        current = _judge(judge_provider, text, candidate, current, sources=sources, relation=relation,
+                         request=request)
         if "judge_error" in current:
             if current["status"] == "fail":
                 return current
@@ -893,6 +896,19 @@ def _judge_votes(judge_provider, text: str, candidate: str, report: dict, votes:
         if current["status"] in {"fail", "review_required"}:
             return current
     return current
+
+
+def _judge_request(context: dict, mode: str | None, targets: list[dict]) -> dict | None:
+    """What the judge needs to judge the candidate against the request, not only against the original
+    (v0.11, V011-GAP-15): the mode, the user's request (``--attr pedido=...``) and the destination targets.
+    A requested condensation may leave details out (``omitted_by_request``) only when one of them is given."""
+    task_context = context.get("task_context") or {}
+    pedido = ((task_context.get("attributes") or {}).get("pedido") or {}).get("value")
+    destination = [{"target": t["target"], "value": t["value"]} for t in targets if t.get("differs") is not False]
+    if not (pedido or mode or destination):
+        return None
+    return {"mode": mode, "pedido": pedido, "destination": destination,
+            "omission_allowed": bool(pedido or mode == "ADAPT" or destination)}
 
 
 def _judge_feedback(report: dict) -> list[str]:
@@ -912,14 +928,15 @@ JUDGE_TRIES = 2
 
 
 def _judge(judge_provider, text: str, candidate: str, report: dict, tries: int = JUDGE_TRIES,
-           sources: list[tuple[str, str]] | None = None, relation: str = "unknown") -> dict:
+           sources: list[tuple[str, str]] | None = None, relation: str = "unknown",
+           request: dict | None = None) -> dict:
     """Ask the judge; on unparseable JSON, ask once more with the error.
 
     With ``sources`` (create mode) the judge checks the candidate against the
     authorized sources instead of comparing it with an original."""
     grounding = sources is not None
     prompt = (judge_mod.grounding_prompt(sources, candidate, report) if grounding
-              else judge_mod.prompt(text, candidate, report))
+              else judge_mod.prompt(text, candidate, report, request=request))
     error = None
     for attempt in range(1, tries + 1):
         ask = prompt if error is None else prompt + f"\n\nSUA RESPOSTA ANTERIOR NÃO ERA JSON VÁLIDO ({error}). " \
@@ -953,7 +970,8 @@ def _judge(judge_provider, text: str, candidate: str, report: dict, tries: int =
             answer["parse_repairs"] = repairs + ([f"answered on judge attempt {attempt}"] if attempt > 1 else [])
         try:
             judgment = (judge_mod.validate_grounding(answer, sources, candidate) if grounding
-                        else judge_mod.validate(answer, text, candidate))
+                        else judge_mod.validate(answer, text, candidate,
+                                                omission_allowed=bool(request and request.get("omission_allowed"))))
             return apply_judgment(report, judgment)
         except ValueError as exc:
             return dict(report, judge_error=str(exc))
