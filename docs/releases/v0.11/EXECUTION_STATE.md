@@ -36,7 +36,14 @@
 | A-23 omissão autorizada | implementada e qualificada | `bf834e3`, `102af54` | contrato de modo + trecho citado + texto mais curto; controles reais 0 aceitação falsa em 24 |
 | A-24 pedido lido pelo redator | implementado | `bf834e3` | P01; `pedido` como texto livre |
 | A-25 testes herdados (varredura) | parcial | `102af54` | cegamento aleatório agora testado; varredura de oráculos fracos |
-| Prospectiva 2 (P11–P15) | congelada; em execução | `a5d5140` | autores e obras novos; não é holdout independente |
+| Prospectiva 2 (P11–P15) | executada e julgada (40 + 10 execuções) | `a5d5140` | autores e obras novos; não é holdout independente; achou A-26 e A-29 |
+| Reexecução do engine `v011m` (P01–P10) | executada e julgada (36 execuções) | `102af54` | regressão: com juiz pedido 2,31 → 2,75 e 0% de erro crítico; sem juiz 17% → 31% em saídas `needs_review` |
+| A-26 condensação pedida | implementada e qualificada | `13b342b` | V011-GAP-22; controle plantado 91 → 89 (só citações retiradas); efeito em P11 não medido |
+| A-27 bateria de mutantes críticos | refeita válida | `3071cc9` | a primeira foi inválida (ambiente); 6/7 mortos, o sobrevivente virou V011-GAP-23 |
+| A-28 JSON do juiz | corrigido | `e161c4c` | objeto único; dois objetos recusados |
+| A-29 movimento só de limite | implementado | `13b342b` | V011-GAP-24; 509 saídas reais: muda só as 6 de P13 |
+| Ancoragem da hipótese do verificador | medida | `13b342b` | 2 juízes × 3 condições × 8 casos × 2: sem ancoragem, sem ganho mensurável |
+| Leitura semântica dos testes herdados | iniciada | `3071cc9` | 34 arquivos/dados lidos; 1 tautologia real (`test_privacy`), 1 oráculo estreito (`test_semantic_layer`), 1 braço negativo confundido (`test_v08_judge_relation`), 1 cabeçalho vencido |
 
 ## Regras da rodada
 
@@ -44,10 +51,13 @@ Identidade Git do mantenedor, sem coautoria de IA nem trailers; sem force push; 
 
 ## Próximo passo
 
-1. Analisar as duas execuções em andamento (fora do repositório): reexecução dos braços do engine em P01–P04, P06–P10 no `102af54` (rótulo `v011m`; regressão e correção de A-23/A-24, **não** holdout) e a campanha P11–P15 (rótulo `v011n`, 4 braços, mais a Skill da v0.10.5). Julgar ambas com `scripts/v011_judge.py` (cego, duas ordens) e registrar no AUDIT.
-2. P06 (Lei Áurea): críticos restantes são entidade falsa por maiúscula antiga ("Faz", "Revogam", "Ella") e grafia fora da chave ("Princeza", "Magestade"); `IMPROVE`, só com textos históricos novos rotulados, não com P06.
-3. A-18 (Skill v0.11 com mais erro crítico em P03/P07): mais repetições e ablação com e sem `--mode`.
-4. Leitura semântica, arquivo a arquivo, dos testes herdados, dos dados de produto (marcadores, padrões, gírias, packs), benchmarks e prompts (`NOT_EXAMINED`); a varredura mecânica de A-25 não substitui essa leitura.
-5. V011-GAP-13 (registro desconhecido tratado como formal): decisão do mantenedor.
-6. Piloto de voz (CP4), DOCX no Word (Q08), hosts (CP10), dogfood do VozNativa sobre os docs do Assertiva e do Derivanta (CP11), Observatory (CP12), desempenho e pacote (CP13), docs, README, ROADMAP, CHANGELOG e versão (CP14), qualificação e relatório final (CP15).
-7. Pendências do mantenedor: caminho pessoal em 5 logs de integração publicados (`evals/integration/2026101*`); intake por PR na Assertiva (dispara o CI dela); autorização de merge, tag e release.
+1. Decisão de contrato pendente (P08): detalhe "enfraquecido" numa condensação pedida exige a mesma justificativa de uma omissão? Registrado no AUDIT (reexecução `v011m`); não afrouxar a fidelidade por conta própria.
+2. Reexecutar P11 e P13 no código atual (efeito de A-26 e A-29) **como regressão**, e criar um terceiro conjunto prospectivo congelado antes de medir generalização.
+3. Bateria de mutantes no `HEAD` deste lote com os 5 mutantes novos (regras de A-26, A-28, A-29) além dos 7 críticos.
+4. P12/P14 (engine com juiz rejeita informalização e resumo para crianças por mudança de sentido real, confirmada pelo juiz de avaliação nas outras saídas): não é só conservadorismo do gate; investigar se o redator recebe o retorno do juiz de forma útil.
+5. Continuar a leitura semântica, arquivo a arquivo, dos 113 arquivos de teste herdados e dos dados (marcadores, padrões, gírias, packs), benchmarks e prompts; ledger em andamento no AUDIT.
+6. P06 (Lei Áurea): entidade falsa por maiúscula antiga e grafia fora da chave; `IMPROVE` só com textos históricos novos rotulados.
+7. A-18 (Skill v0.11 × v0.10.5): P01–P10 e P11–P15 apontam em direções opostas; mais repetições e ablação com e sem `--mode` antes de qualquer conclusão.
+8. V011-GAP-13 (registro desconhecido tratado como formal): decisão do mantenedor.
+9. Piloto de voz (CP4), DOCX no Word (Q08), hosts (CP10), dogfood do VozNativa sobre os docs do Assertiva e do Derivanta (CP11), Observatory (CP12), desempenho e pacote (CP13), docs, README, ROADMAP, CHANGELOG e versão (CP14), qualificação e relatório final (CP15).
+10. Pendências do mantenedor: caminho pessoal em 5 logs de integração publicados (`evals/integration/2026101*`); intake por PR na Assertiva (dispara o CI dela); autorização de merge, tag e release.
