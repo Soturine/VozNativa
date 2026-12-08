@@ -77,8 +77,14 @@ def _load_key(create: bool = False) -> bytes | None:
     return key
 
 
+# Fields the engine writes over whatever the file says: never part of what a reviewer signs.
+# relation_evidence is stamped DECLARED on every judgment read from a file (cli._declared_judgment);
+# signing it made every signed review read through `compare --judgment` fail verification.
+_ENGINE_FIELDS = frozenset({"signature", "authenticity", "assurance", "relation_evidence"})
+
+
 def _canonical(judgment: dict) -> bytes:
-    body = {k: v for k, v in judgment.items() if k not in {"signature", "authenticity", "assurance"}}
+    body = {k: v for k, v in judgment.items() if k not in _ENGINE_FIELDS}
     return json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
 
 
