@@ -16,6 +16,7 @@ Release candidate, not stable: frozen criteria of the round are not all met (the
 - **Unknown register is not formal** (V011-GAP-13); "nós + 3rd person singular" agreement recognised by register, as a suggestion (V011-GAP-01); PROOFREAD sends a confirmed formal error it cannot fix to the writer (V011-GAP-12).
 - **Privacy** (V011-GAP-10, 28): the privacy gate catches Brazilian personal identifiers and private text pasted as base64; personal paths are stripped from command records; published evidence was sanitized with traceable hashes (the residual exposure in already-published history is documented in `PRIVACY_EXPOSURE.md`).
 - **Judge answers** (A-28): exactly one JSON object is read from a judge answer; two are refused.
+- **Signed human review read through `compare --judgment`** (found by the final CI): since 0.10.5 the engine-written `relation_evidence` field was part of the signed body, so every signed review was downgraded to `human_review_claimed`. Engine-written fields are now outside the signature; changing the content still breaks it.
 
 ### Changed
 - `--provider-env minimal` is the default, keeping encoding settings (V08-GAP-23, V011-GAP-04).
