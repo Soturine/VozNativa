@@ -61,6 +61,7 @@
 | V011-GAP-36 acréscimo de modalidade vira pergunta | corrigido por simplificação | este commit | regra de grafia descartada pelo adendo de rigidez; `mod-006` declarado como divergência |
 | V011-GAP-37 valor da fonte repetido em outra forma | corrigido (generalização) | este commit | 0 mudança de status em 277 saídas |
 | Adendo de rigidez (METHODOLOGY.md) | princípios incorporados | este commit | `docs/evaluation/METHODOLOGY.md`; autoauditoria das correções da v0.11 contra o adendo pendente |
+| V011-GAP-34 bloco de condensação no redator (A/B) | medido, não adotado | este commit | Skill: pedido 4,50 × 3,80, crítico 5/10 × 6/10 (ruído); engine sem juiz: crítico 5,5/10 × 1/10; código revertido, resultado em A-33 |
 
 ## Regras da rodada
 
@@ -69,13 +70,14 @@ Identidade Git do mantenedor, sem coautoria de IA nem trailers; sem force push; 
 ## Próximo passo
 
 1. ~~Decisão de contrato pendente (P08 e agora P11):~~ decidido pelo contrato de condensação (V011-GAP-32): enfraquecer um detalhe nunca é autorizado por um pedido de resumo; o retorno ao redator diz isso. Texto original do item: detalhe "enfraquecido" numa condensação pedida exige a mesma justificativa de uma omissão? Registrado no AUDIT; não afrouxar a fidelidade por conta própria.
-2. Terceiro conjunto prospectivo (P16–P22) congelado em `15d6296` antes de qualquer execução; medir v0.10.5 × v0.11 (A1, A2, A3, A3 com juiz) e guardar o resultado, favorável ou não.
+2. ~~Terceiro conjunto prospectivo~~ medido (AUDIT, "Campanha prospectiva interna 3"): Skill v0.11 não supera a v0.10.5 (dentro do ruído, desfavorável); engine com juiz 6/14. Próximo conjunto prospectivo novo só depois das simplificações abaixo, para medi-las fora da amostra.
 3. P12/P14 (engine com juiz rejeita informalização e resumo para crianças por mudança de sentido real): investigar se o redator recebe o retorno do juiz de forma útil.
-3a. V011-GAP-34: o prompt do redator não carrega o contrato de condensação (manda preservar todo valor mesmo num pedido de resumo). A/B com e sem o bloco, em tarefas reais de resumo (P11, P14, P16, P17 e T-tarefas de resumo), depois que a medição de P16–P22 do código atual terminar; manter só se pagar o custo.
-4. Testes herdados (113 de 113) e dados de produto (58 de 58): leitura concluída. Falta a leitura dos benchmarks, dos prompts (redator e juiz) e dos módulos sem teste direto.
-5. Ponto 4, modalidade: a amostra nova não tem crítico de modalidade; a opção (c) espera rótulos de saídas novas. V011-GAP-26 (entidade derivada) espera textos novos.
+3a. ~~V011-GAP-34 A/B~~ medido (A-33): bloco não adotado. A divergência entre redator e juiz continua aberta; a variante sem licença de generalizar só em conjunto novo.
+4. Testes herdados (113), dados de produto (58), benchmarks, `numerals`/`spans` (A-30) e `features` (A-34): lidos. Faltam a leitura completa dos prompts (redator e juiz), `corpus/prepare`, `corpus/verify` e `__main__`.
+5. ~~Modalidade~~ decidida (A-31, opção c). Por simetria, rotular os 7 acréscimos críticos de negação que restam nas saídas reais e decidir se a taxonomia de V011-GAP-11 é substituída pela regra simples (autoauditoria). V011-GAP-26 (entidade derivada) espera textos novos.
 6. P06 (Lei Áurea): entidade falsa por maiúscula antiga e grafia fora da chave; `IMPROVE` só com textos históricos novos rotulados.
 7. A-18 (Skill v0.11 × v0.10.5): P01–P10 e P11–P15 apontam em direções opostas; mais repetições e ablação com e sem `--mode` antes de qualquer conclusão.
 8. V011-GAP-13 corrigido em `4f15db7` (pedido do mantenedor).
+8a. Adendo de rigidez: medir se os campos e verificações do contrato de condensação pagam o custo (+25–29% de tokens, nenhuma decisão mudada nos controles); reavaliar as listas de V011-GAP-31; avaliações de flexibilidade (respostas válidas múltiplas, não editar texto adequado, editar a fundo quando pedido) na qualificação; Assertiva e Derivanta sobre a rigidez dos próprios testes.
 9. Piloto de voz (CP4), DOCX no Word (Q08), hosts (CP10), dogfood do VozNativa sobre os docs do Assertiva e do Derivanta (CP11), Observatory (CP12), desempenho e pacote (CP13), docs, README, ROADMAP, CHANGELOG e versão (CP14), qualificação e relatório final (CP15).
 10. Pendências do mantenedor: remediação do histórico já publicado (opções em `PRIVACY_EXPOSURE.md`; os arquivos atuais foram saneados em `a9c31d1`); intake por PR na Assertiva (dispara o CI dela); autorização de merge, tag e release.
