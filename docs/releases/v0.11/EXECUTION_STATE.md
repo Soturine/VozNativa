@@ -43,7 +43,7 @@
 | A-28 JSON do juiz | corrigido | `e161c4c` | objeto único; dois objetos recusados |
 | A-29 movimento só de limite | implementado | `13b342b` | V011-GAP-24; 509 saídas reais: muda só as 6 de P13 |
 | Ancoragem da hipótese do verificador | medida | `13b342b` | 2 juízes × 3 condições × 8 casos × 2: sem ancoragem, sem ganho mensurável |
-| Leitura semântica dos testes herdados | iniciada | `3071cc9` | 34 arquivos/dados lidos; 1 tautologia real (`test_privacy`), 1 oráculo estreito (`test_semantic_layer`), 1 braço negativo confundido (`test_v08_judge_relation`), 1 cabeçalho vencido |
+| Leitura semântica dos testes herdados | iniciada | `3071cc9` | 43 arquivos/dados lidos; 1 tautologia real (`test_privacy`), 2 oráculos estreitos (`test_semantic_layer`, `test_v09_semantic_safeguards`), 1 braço negativo confundido (`test_v08_judge_relation`), 2 testes que passavam com a opção ignorada (`test_protected_terms`), 1 cabeçalho vencido |
 
 ## Regras da rodada
 

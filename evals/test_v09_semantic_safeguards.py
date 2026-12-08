@@ -72,14 +72,24 @@ class Qualifiers(unittest.TestCase):
 class EventsStatusAspect(unittest.TestCase):
 
     def test_different_event_class_is_major(self):
+        # v0.11 semantic read: the oracle was only "not green", so any other alert satisfied it; it now names
+        # the rule and its severity (a question for a person, never critical).
         for original, candidate in (
             ("O síndico assinou a ata da assembleia.", "O síndico leu a ata da assembleia."),
-            ("A clínica cancelou as consultas de sexta.", "A clínica confirmou as consultas de sexta."),
             ("O conselho aprovou o regimento da escola.", "O conselho revisou o regimento da escola."),
         ):
             with self.subTest(candidate=candidate):
-                status, found = codes(original, candidate)
-                self.assertNotEqual(status, "no_deterministic_issues")
+                report = compare(original, candidate)
+                self.assertEqual(report["status"], "review_required")
+                self.assertIn(("event_changed", "major"), {(i["code"], i["severity"]) for i in report["issues"]})
+
+    def test_inversion_with_a_verb_outside_the_event_classes_is_not_green(self):
+        # "confirmar" is in no event class, so the event rule abstains by design (no list is widened for a
+        # test). The pair is not green today only because "confirmou" counts as a certainty marker
+        # (modality_changed): the safety property is pinned, the mechanism is recorded as fragile.
+        report = compare("A clínica cancelou as consultas de sexta.", "A clínica confirmou as consultas de sexta.")
+        self.assertNotEqual(report["status"], "no_deterministic_issues")
+        self.assertNotIn("event_changed", {i["code"] for i in report["issues"]})
 
     def test_same_class_synonyms_are_not_changes(self):
         for original, candidate in (

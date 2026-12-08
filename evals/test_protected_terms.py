@@ -27,14 +27,23 @@ class ProtectedTerms(unittest.TestCase):
         self.assertEqual(report["status"], "fail")
         self.assertIn("protected_term", {i.get("type") for i in report["issues"]})
 
+    # v0.11 semantic read: the two tests below used capitalized names, which the entity extraction already
+    # protects, so they passed with the option ignored ("Max" -> "Maxwell" fails without --protect). Lower-case
+    # terms isolate the option; each has the control without it.
+
     def test_case_and_position_do_not_matter(self):
-        candidate = "Plano Turbo Plus: suporte prioritário, válido para a squad Fênix."
-        report = compare(ORIGINAL, candidate, protect=["plano turbo plus"])
-        self.assertNotIn("span_missing", {i["code"] for i in report["issues"]})
+        original = "o modo foco silencia as notificações durante a reunião."
+        moved = "Durante a reunião, as notificações são silenciadas pelo Modo Foco."
+        self.assertEqual(compare(original, moved, protect=["MODO FOCO"])["status"], "no_deterministic_issues")
+        report = compare(original, "Durante a reunião, as notificações são silenciadas.", protect=["MODO FOCO"])
+        self.assertEqual(report["status"], "fail")
+        self.assertIn("protected_term", {i.get("type") for i in report["issues"]})
 
     def test_whole_word_only(self):
-        report = compare("Use o modo Max.", "Use o modo Maxwell.", protect=["Max"])
+        report = compare("Use o modo max.", "Use o modo maxwell.", protect=["max"])
         self.assertEqual(report["status"], "fail")
+        self.assertIn("protected_term", {i.get("type") for i in report["issues"]})
+        self.assertNotEqual(compare("Use o modo max.", "Use o modo maxwell.")["status"], "fail")
 
     def test_cli_protect_and_protect_file(self):
         with tempfile.TemporaryDirectory() as tmp:
