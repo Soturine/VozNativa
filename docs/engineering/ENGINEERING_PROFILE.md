@@ -119,6 +119,8 @@ Regra central: **uma correção localizada não vira alegação de melhoria gera
 6. **Controles de falso positivo.** Todo detector novo ou ampliado tem casos que **não** devem disparar (ex.: "de boa qualidade" para G3; WhatsApp real para G1; artigos do mesmo tema para G2).
 7. **Escopo da alegação.** Um resultado vale para os gêneros, épocas e variedades medidos; combinações não observadas ficam declaradas como não cobertas.
 
+Desde a v0.11 esta política é completada por [METHODOLOGY.md](../evaluation/METHODOLOGY.md): auditar a capacidade e não só a implementação, comparar manter, generalizar, simplificar, substituir, remover ou delegar ao agente antes de acrescentar uma heurística, e qualificar a flexibilidade.
+
 ## ADRs
 
 Nenhuma decisão desta rodada justificou ADR até aqui. O contrato de Regional Evidence Pack (CP5) é decisão material e terá registro próprio.

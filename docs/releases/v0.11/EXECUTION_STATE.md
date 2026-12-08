@@ -57,6 +57,10 @@
 | V011-GAP-33 leituras brasileiras na camada PT-BR | corrigido | este commit | "fixe" verbo, "RS" estado, "Pro" produto e "pô-lo" não são mais PT-PT nem oralidade; diferença nos 1.332 textos: só as 3 ocorrências erradas saem |
 | Leitura semântica dos dados de produto | concluída (58 de 58) | este commit | IMPROVE em marcadores (GAP-31), camada PT-BR (GAP-33) e `kn-crase`; lacunas descritivas anotadas (advérbio em -mente, "foi massa") |
 | V011-GAP-35 escala e metade de valores no gate | corrigido | este commit | "2 milhões" → "2 mil" e "um milhão e meio" → "um milhão" agora reprovam; "dois milhões", "2.000.000" e "1,5 milhão" deixam de reprovar; 0 mudança de chave em 48.822 spans de 879 textos reais |
+| Conjunto prospectivo 3 (P16–P22) | medido | este commit | Skill v0.11 14/14 decisões, pedido 4,50, crítico 14% × Skill v0.10.5 14/14, 4,68, 7% (dentro do ruído, desfavorável); engine com juiz 6/14; detalhes e causas em AUDIT |
+| V011-GAP-36 acréscimo de modalidade vira pergunta | corrigido por simplificação | este commit | regra de grafia descartada pelo adendo de rigidez; `mod-006` declarado como divergência |
+| V011-GAP-37 valor da fonte repetido em outra forma | corrigido (generalização) | este commit | 0 mudança de status em 277 saídas |
+| Adendo de rigidez (METHODOLOGY.md) | princípios incorporados | este commit | `docs/evaluation/METHODOLOGY.md`; autoauditoria das correções da v0.11 contra o adendo pendente |
 
 ## Regras da rodada
 
