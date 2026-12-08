@@ -451,6 +451,17 @@ Leitura arquivo a arquivo: o que o teste ou o dado protege, se o oráculo prova 
 | `test_providers_hardening.py` (15) | timeout mata a árvore de processos (inclusive neto órfão) | resposta grande = erro sem retry; vazia = transitória; executável ausente sem retry; ambiente mínimo exclui credencial não permitida; CLIs de agente sem sandbox sinalizados; texto não fecha seu bloco; tokens de protocolo reprovam; juiz fora do ar ou lixo = needs_judgment, nunca aceito | KEEP |
 | dado `markers_pt_br.json` | marcadores de negação, modalidade, quantificação, condição, causalidade, compromisso, atribuição, aspecto (E1, não calibrado) | lista a lista, com sondas pareadas (homógrafo × marcador real) no gate: "preciso" adjetivo, "segundo" ordinal e "salvo" particípio disparavam (V011-GAP-31, corrigido); "prova" e "causa" substantivos e "nada" verbo disparam crítico e "caso" substantivo, revisão, mas o determinante não separa os sentidos ("a prova de que", "foi ela a causa", "no caso de chuva"), então ficam como lacuna declarada; "segue" ("Segue o relatório") conta como continuidade (revisão, `major`); "deve" sempre necessidade (lacuna já declarada) | IMPROVE (feito, GAP-31) e lacunas registradas em `known_gaps` |
 
+## Contrato de condensação (ponto 1, V011-GAP-32)
+
+Desenho, alternativas pesquisadas (equivalência estrita, NLI/SummaC, taxonomia FRANK, QAGS/QuestEval, FActScore) e resultados em `CONDENSATION_CONTRACT.md`. Resumo das medições, uma repetição, 13 casos pontuados × 2 formas:
+
+| Juiz | legacy (`b67aee8`) aceitas / recusadas | contract aceitas / recusadas | Falsas aceitações |
+|---|---|---|---|
+| codex | 4/8 / 18/18 | 8/8 / 18/18 | 0 |
+| claude-haiku | 3/8 / 18/18 | 6/8 / 18/18 (7/8 post hoc) | 0 |
+
+Achados que valem além deste ponto: a validação exigia que a base citada fosse um único trecho contíguo do pedido e recusou uma base feita de dois trechos verdadeiros (corrigido, com controle); nenhuma das verificações de campo (`essential`, `entailed`, `degree_kept`, `reason`) mudou uma decisão nas respostas reais, porque os juízes expressam a perda essencial e a mudança de grau pelo status; o benefício delas fica `NOT_MEASURED`. Primeira rodada (v1) arquivada como desenvolvimento, com três defeitos do controle registrados. Efeito em tarefas reais: pendente do terceiro conjunto prospectivo.
+
 ## Qualificação do juiz por controles de resposta conhecida
 
 `scripts/v011_judge_controls.py`, juiz `codex exec` (`gpt-6.2-sol`), 10 tarefas de desenvolvimento com reescrita (T04 e T11 não têm reescrita para mutar). Operadores genéricos aplicados à melhor reescrita segundo o próprio juiz, com testes próprios (`evals/test_v011_judge_controls.py`); a primeira versão dos operadores errava ("SABE-SE" lido como condição, troca de partes de um mesmo nome, número dentro de "COVID-19") e foi corrigida antes de qualquer chamada.

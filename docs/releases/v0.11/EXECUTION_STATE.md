@@ -52,6 +52,8 @@
 | V011-GAP-29 pedido longo | corrigido | `b67aee8` | limite de 12 000 caracteres fundamentado e declarado; quebras de linha mantidas; `--request-file`; propagação testada até redator (várias unidades), `rewrite-prompt`, juiz e `--dry-run` |
 | Leitura semântica dos testes herdados | concluída (113 de 113) | `3071cc9`, `5e5668c`, `2020ba7`, este commit | 113 arquivos de teste lidos (nenhum REMOVE); 1 tautologia real (`test_privacy`), 2 oráculos estreitos (`test_semantic_layer`, `test_v09_semantic_safeguards`), 1 braço negativo confundido (`test_v08_judge_relation`), 2 testes que passavam com a opção ignorada (`test_protected_terms`), 1 controle com fixture contraditória (`test_v0105_grounding_evidence`), 1 conferência num só sentido (`test_skill_contract`), 1 cabeçalho vencido; depois dos 46: 2 oráculos só de tipo/presença anotados (`test_voice_layer`, `test_v010_language_guard`) e V011-GAP-30 |
 | V011-GAP-30 evidência pós-CI | corrigido | este commit | `docs/releases/v0.11/EXECUTION_STATE.md` e `RELEASE_QUALIFICATION.md` em `EVIDENCE_PATHS`; achado na leitura de `test_v08_evidence_paths` |
+| V011-GAP-31 homógrafos dos marcadores | corrigido | `9131873` | ordinal, adjetivo "preciso" e particípio "salvo" pelo contexto gramatical; "prova"/"causa" refutados no corpus e mantidos como lacuna; 0 mudança nas 220 saídas reais |
+| V011-GAP-32 contrato de condensação | qualificado em controles; efeito em tarefas reais pendente | este commit | codex 8/8 e 18/18, haiku 6/8 (7/8 post hoc) e 18/18 contra 4/8 e 3/8 do juiz anterior; nenhuma falsa aceitação; verificações de campo sem efeito medido; custo do juízo +25–29% |
 
 ## Regras da rodada
 
@@ -59,7 +61,7 @@ Identidade Git do mantenedor, sem coautoria de IA nem trailers; sem force push; 
 
 ## Próximo passo
 
-1. Decisão de contrato pendente (P08 e agora P11): detalhe "enfraquecido" numa condensação pedida exige a mesma justificativa de uma omissão? Registrado no AUDIT; não afrouxar a fidelidade por conta própria.
+1. ~~Decisão de contrato pendente (P08 e agora P11):~~ decidido pelo contrato de condensação (V011-GAP-32): enfraquecer um detalhe nunca é autorizado por um pedido de resumo; o retorno ao redator diz isso. Texto original do item: detalhe "enfraquecido" numa condensação pedida exige a mesma justificativa de uma omissão? Registrado no AUDIT; não afrouxar a fidelidade por conta própria.
 2. Terceiro conjunto prospectivo (P16–P22) congelado em `15d6296` antes de qualquer execução; medir v0.10.5 × v0.11 (A1, A2, A3, A3 com juiz) e guardar o resultado, favorável ou não.
 3. P12/P14 (engine com juiz rejeita informalização e resumo para crianças por mudança de sentido real): investigar se o redator recebe o retorno do juiz de forma útil.
 4. Testes herdados: leitura concluída (113 de 113). Falta a leitura dos dados (marcadores, padrões, gírias, packs), benchmarks, corpora e prompts.

@@ -17,6 +17,7 @@ import json
 import re
 from bisect import bisect_left
 from collections import Counter
+from decimal import ROUND_FLOOR, ROUND_HALF_UP, Decimal, InvalidOperation
 from functools import lru_cache
 from pathlib import Path
 
@@ -105,7 +106,7 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = (), omis
     issues += _regional_referent_issues(original, candidate)
     issues = _discourse_issues(original, candidate, issues)
     if omission_allowed and len(candidate.split()) < len(original.split()):
-        issues = _omission_under_request(issues)
+        issues = _omission_under_request(_precision_reduced(issues, original, candidate))
 
     if any(i["severity"] == "critical" for i in issues):
         status = "fail"
@@ -114,6 +115,67 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = (), omis
     else:
         status = "no_deterministic_issues"
     return _report(status, issues, original, candidate, src=src, out=out)
+
+
+_REDUCIBLE = {"number", "money", "percent", "quantity"}
+
+
+def _key_value(issue: dict) -> tuple[str, Decimal] | None:
+    """(type and unit, value) of a numeric span from its ledger key ("money:BRL:3200000" ->
+    ("money:BRL", 3200000), "quantity:3:mo" -> ("quantity:mo", 3)); None for any other span."""
+    parts = (issue.get("key") or "").split(":")
+    if issue.get("type") not in _REDUCIBLE or len(parts) < 2:
+        return None
+    at = 2 if parts[0] == "money" and len(parts) > 2 else 1
+    try:
+        return ":".join(parts[:at] + parts[at + 1:]), Decimal(parts[at])
+    except InvalidOperation:
+        return None
+
+
+def _coarsens(value: Decimal, reduced: Decimal) -> bool:
+    """``reduced`` is ``value`` rounded to the nearest, or truncated, at a coarser place than ``value``
+    has: 1247 -> 1200, 1000 or 1250; 3.2 -> 3; 12.4 -> 12. Not 1300 (neither), 1248 (as precise)."""
+    if reduced == value or reduced <= 0 or value <= 0:
+        return False
+    place = Decimal(1).scaleb(reduced.normalize().as_tuple().exponent)
+    if value % place == 0:      # the original is already as coarse: another value, not a reduction
+        return False
+    return reduced in {(value / place).quantize(Decimal(1), rounding=ROUND_HALF_UP) * place,
+                       (value / place).to_integral_value(rounding=ROUND_FLOOR) * place}
+
+
+def _counted(text: str, span: str) -> set[str]:
+    """The word right after each occurrence of a number: what it counts ("1.247 famílias" -> famílias)."""
+    return {fold(m.group(1)) for m in re.finditer(re.escape(span) + r"\s+(\w+)", text)}
+
+
+def _precision_reduced(issues: list[dict], original: str, candidate: str) -> list[dict]:
+    """v0.11 condensation contract: under an authorized omission, a value left out and replaced by its
+    rounded or truncated form, same type and unit ("1.247 famílias" -> "mais de mil famílias", "R$ 3,2
+    milhões" -> "R$ 3 milhões"), paired one to one, is a question for the judge (major
+    ``precision_reduced_under_request``): whether the wording around it ("mais de", "cerca de") is true and
+    the request allows it is the judge's reading (``generalized_by_request``). Any other replaced value is
+    still a change. Protected spans have another type and are never reduced. A plain number has its unit in
+    the word it counts: both must count the same thing ("1.247 famílias" / "2 mil famílias"), so a year
+    ("em 2024") is not paired with a rounded count that happens to truncate it."""
+    result = list(issues)
+    added = [j for j, it in enumerate(result) if it["code"] == "span_added" and it["severity"] == "critical"]
+    used = set()
+    for i, item in enumerate(result):
+        if item["code"] != "span_missing" or item["severity"] != "critical":
+            continue
+        source = _key_value(item)
+        for j in added:
+            target = None if j in used else _key_value(result[j])
+            if source and target and source[0] == target[0] and _coarsens(source[1], target[1]) and \
+                    (item.get("type") != "number" or
+                     _counted(original, item["text"]) & _counted(candidate, result[j]["text"])):
+                used.add(j)
+                for k in (i, j):
+                    result[k] = dict(result[k], severity="major", rewording="precision_reduced_under_request")
+                break
+    return result
 
 
 def _omission_under_request(issues: list[dict]) -> list[dict]:

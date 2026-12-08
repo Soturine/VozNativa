@@ -941,6 +941,19 @@ def _judge_request(context: dict, mode: str | None, targets: list[dict]) -> dict
             "omission_allowed": mode in (None, "ADAPT") and bool(pedido or reshapes)}
 
 
+# v0.11 condensation contract: what each kind of rejection asks the writer to do. A summary may leave out or
+# make less precise what the request lets go; it may not move what it keeps.
+_FEEDBACK_HINTS = {
+    "weakened": " — mantenha o grau de certeza, compromisso e condição do original; resumir permite cortar, "
+                "não mudar o grau",
+    "strengthened": " — mantenha o grau de certeza, compromisso e condição do original; resumir permite cortar, "
+                    "não mudar o grau",
+    "changed": " — o que fica no texto tem de dizer o mesmo que o original (quem, quanto, quando, sob que condição)",
+    "reversed": " — a direção (causa, quem fez a quem) tem de ser a do original",
+    "omitted": " — isto não pode sair; se não cabe, encurte outra coisa",
+}
+
+
 def _judge_feedback(report: dict) -> list[str]:
     last = report["evidence"]["judgments"][-1]
     if last.get("mode") == "grounding":
@@ -948,11 +961,13 @@ def _judge_feedback(report: dict) -> list[str]:
                  for c in last.get("claims", []) if c.get("status") != "supported"]
         lines += [f'evidência citada não está nas fontes: "{c}"' for c in last.get("unbacked_claims", [])]
         return lines or ["o juiz não encontrou nas fontes autorizadas o que a candidata afirma"]
-    lines = [f'o juiz semântico apontou: "{c.get("source", "")}" -> {c.get("status")}: {c.get("note", "")}'.strip()
+    lines = [(f'o juiz semântico apontou: "{c.get("source", "")}" -> {c.get("status")}: {c.get("note", "")}'.strip()
+              + _FEEDBACK_HINTS.get(c.get("status"), "")
+              + (f' (não aceito como pedido: {c["omission_refused"]})' if c.get("omission_refused") else ""))
              for c in last.get("claims", []) if c.get("status") not in judge_mod.NON_PROBLEM_STATUSES
              # a requested omission the judge justified is no problem; sent back to the writer, it asked for
              # the detail the destination leaves out (V011-GAP-15)
-             and not (c.get("status") == "omitted_by_request" and not c.get("omission_refused"))]
+             and not (c.get("status") in judge_mod.BY_REQUEST and not c.get("omission_refused"))]
     lines += [f"afirmação sem suporte no original: {a}" for a in last.get("added_claims", [])]
     return lines or ["o juiz semântico considerou a candidata não equivalente ao original"]
 

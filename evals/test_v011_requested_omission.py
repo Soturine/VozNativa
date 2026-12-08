@@ -93,6 +93,8 @@ class EnginePath(unittest.TestCase):
         for c in claims:
             if c["status"] == "omitted_by_request":
                 c["request_basis"] = "Resuma em uma nota de até 20 palavras"
+                # condensation contract: not needed by the note, and a reason, since the claim has numbers
+                c.update(essential=False, reason="custo e pintura não cabem numa nota de 20 palavras")
         body = {"kind": "llm", "judge_id": "unit", "verdict": "equivalent", "added_claims": [], "claims": claims,
                 "alerts": [{"id": f"A{i}", "label": "acceptable", "reason": "omissão que a nota pedida exige"}
                            for i in range(1, 9)]}

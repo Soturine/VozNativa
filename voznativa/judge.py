@@ -27,7 +27,12 @@ from .compare import ACCEPTING_RELATIONS, GENERATOR_RELATIONS, PARTIAL_INDEPENDE
 CLAIM_STATUSES = {"preserved", "formula_removed", "omitted", "changed", "strengthened", "weakened", "reversed",
                   # v0.11 (V011-GAP-15): left out because the request asks to shorten, summarise or fit a
                   # format; no problem only when the engine allowed it and the judge quotes the request (validate)
-                  "omitted_by_request"}
+                  "omitted_by_request",
+                  # v0.11 condensation contract: kept, but less specific (a generalization or a precision
+                  # reduction the original makes true), because the request asks to shorten; same checks as
+                  # omitted_by_request plus entailed, degree_kept, a quoted candidate excerpt and a reason
+                  "generalized_by_request"}
+BY_REQUEST = {"omitted_by_request", "generalized_by_request"}
 # Statuses compatible with an "equivalent" verdict. formula_removed covers emphasis
 # with no information (the project's own rules ask to cut it); it was added after a
 # real judge rejected the removal of "E isso muda tudo." (integration run 2026-10-19).
@@ -43,7 +48,7 @@ RESPONSE_SCHEMA = {
                           "nothing)",
     "verdict": "equivalent | not_equivalent | uncertain",
     "claims": [{"source": "claim as stated in the ORIGINAL",
-                "status": "|".join(sorted(CLAIM_STATUSES - {"omitted_by_request"})),
+                "status": "|".join(sorted(CLAIM_STATUSES - BY_REQUEST)),
                 "candidate": "matching text in the CANDIDATE or null", "note": "short reason"}],
     "added_claims": ["any assertion in the CANDIDATE with no support in the ORIGINAL"],
     "rationale": "one or two sentences",
@@ -93,8 +98,17 @@ def _schema(request: dict | None) -> dict:
     if not (request and request.get("omission_allowed")):
         return RESPONSE_SCHEMA
     claim = dict(RESPONSE_SCHEMA["claims"][0], status="|".join(sorted(CLAIM_STATUSES)),
-                 request_basis="só em omitted_by_request: o trecho exato do PEDIDO ou do destino que exige "
-                               "deixar isto de fora")
+                 request_basis="só em omitted_by_request e generalized_by_request: o trecho exato do PEDIDO ou "
+                               "do destino que exige deixar isto de fora ou menos preciso",
+                 essential="só nesses dois: true se, sem isto, o texto deixa de cumprir o propósito do pedido "
+                           "ou leva o leitor a erro sobre o que ficou; false se não (ser relevante ou interessante "
+                           "não basta: resumir é escolher); \"unclear\" só se você não consegue decidir isso",
+                 entailed="só em generalized_by_request: true se o ORIGINAL torna verdadeira a versão da "
+                          "CANDIDATA (copie-a em candidate)",
+                 degree_kept="só em generalized_by_request: true se certeza, modalidade, compromisso, condição, "
+                             "atribuição e direção ficaram iguais",
+                 reason="nesses dois: por que o propósito do pedido sobrevive assim; obrigatório se a afirmação "
+                        "tem número, data ou nome, e em generalized_by_request")
     return dict(RESPONSE_SCHEMA, claims=[claim])
 
 
@@ -118,10 +132,24 @@ def _request_block(request: dict) -> str:
         "CANDIDATA mantém (fato, número, prazo, nome, condição, negação, compromisso) continua tendo de estar "
         "igual ao ORIGINAL, e nada pode ser acrescentado. Tirar parte de uma afirmação mantida de modo que ela "
         "mude (a exceção de uma regra, o limite de um prazo) é changed, não omitted_by_request.",
+        # v0.11 condensation contract: the questions the decision turns on, not a list of words or of types
+        # (the examples are deliberately unlike the known-answer controls of scripts/v011_condensation_controls)
+        "Condensar pode também deixar uma afirmação mantida menos precisa: generalizar (\"os três netos\" -> "
+        "\"a família\") ou reduzir a precisão (\"R$ 48.730\" -> \"quase R$ 50 mil\"). Isso é "
+        "generalized_by_request só se o ORIGINAL torna verdadeira a versão da CANDIDATA (entailed) e se "
+        "certeza, modalidade, compromisso, condição, atribuição, quantidade e direção ficam iguais "
+        "(degree_kept): \"deve\" -> \"talvez\", \"segundo o laudo\" -> afirmação sem fonte, \"se chover\" "
+        "retirado de algo mantido, \"cerca de R$ 60 mil\" para R$ 48.730 não são condensação, são weakened, "
+        "changed ou strengthened. Para cada omitted_by_request e generalized_by_request diga se, sem isto, o "
+        "texto deixa de cumprir o propósito do pedido ou leva o leitor a erro sobre o que ficou (essential). "
+        "Ser relevante ou interessante não basta: um limite de tamanho obriga a escolher, e a pergunta é se a "
+        "escolha serve ao propósito, não se cada detalhe teria interesse. O que o propósito exige não pode sair "
+        "nem ficar vago; use \"unclear\" só quando não consegue decidir isso. Justifique em reason na medida do "
+        "que se perde: número, data, nome, condição ou compromisso pedem uma razão concreta.",
         # V011-GAP-15 (reexecução real, P08): sem esta linha a regra 3 das instruções ainda exigia tudo
         # preserved, e o juiz respondeu not_equivalent marcando só omitted_by_request.
         "Com este PEDIDO, a regra 3 passa a ser: verdict = \"equivalent\" se toda afirmação for preserved, "
-        "formula_removed ou omitted_by_request e added_claims estiver vazio.",
+        "formula_removed, omitted_by_request ou generalized_by_request e added_claims estiver vazio.",
     ]
     return "\n".join(lines)
 
@@ -149,23 +177,54 @@ def _request_text(request: dict | None) -> str:
     return re.sub(r"\s+", " ", " ".join(parts)).strip().lower()
 
 
+def _flat(text) -> str:
+    return re.sub(r"\s+", " ", normalize_surface(str(text or ""))).strip().lower()
+
+
 def _unauthorized_omissions(claims: list[dict], request: dict | None, original: str, candidate: str) -> dict:
-    """``omitted_by_request`` claims that do not count as requested, with the reason (V011, audit of
-    ``omission_allowed``). Three conditions, none a keyword list: the engine allowed omission for this
-    mode and destination; the judge quotes, in ``request_basis``, the words of the request that require
-    leaving content out, and they are in the request; the candidate is in fact shorter than the original
-    (an omission a request asks for comes with a condensation)."""
+    """``omitted_by_request`` and ``generalized_by_request`` claims that do not count as requested, with the
+    reason (V011, audit of ``omission_allowed`` and condensation contract). None is a keyword list; each
+    checks the judge's own answer for grounding and coherence:
+
+    * the engine allowed omission for this mode and destination;
+    * ``request_basis`` is an excerpt of the request (or several, joined by ";" or "..."), and the candidate
+      is in fact shorter;
+    * ``essential`` is false: the judge assessed that the destination's purpose does not need the content
+      (true, "unclear" or absent leaves the claim for review);
+    * the justification is proportional to materiality: a claim carrying a number, date or name (a ledger
+      span) needs a ``reason``, and so does every generalization;
+    * a generalization quotes the candidate's version (``candidate``, found in the candidate), and the judge
+      says the original makes it true (``entailed``) with the same certainty, commitment, condition,
+      attribution and direction (``degree_kept``)."""
     out = {}
     text = _request_text(request)
     shorter = len(candidate.split()) < len(original.split())
     for c in claims:
-        basis = re.sub(r"\s+", " ", str(c.get("request_basis") or "")).strip().lower().strip("\"'“”«» .,;:")
+        basis = re.sub(r"\s+", " ", str(c.get("request_basis") or "")).strip().lower()
+        # several excerpts may be quoted together ("sobre o que muda; no máximo 50 palavras"): each must be one
+        pieces = [p.strip("\"'“”«» .,;:") for p in re.split(r";|…|\.\.\.", basis)]
+        pieces = [p for p in pieces if p]
+        general = c.get("status") == "generalized_by_request"
+        reason = str(c.get("reason") or "").strip()
+        material = general or bool(ledger_mod.build(str(c.get("source") or "")).spans)
         if not (request and request.get("omission_allowed")):
             out[id(c)] = "omission is not allowed for this mode and destination"
-        elif not basis or basis not in text:
+        elif not pieces or any(p not in text for p in pieces):
             out[id(c)] = "request_basis is not an excerpt of the request"
         elif not shorter:
             out[id(c)] = "the candidate is not shorter than the original"
+        elif c.get("essential") is True:
+            out[id(c)] = "the judge found it essential to the purpose of the request"
+        elif c.get("essential") is not False:
+            out[id(c)] = "essential to the purpose of the request not assessed (must be false)"
+        elif material and not reason:
+            out[id(c)] = "a claim with a number, date or name, or a generalization, needs a reason"
+        elif general and not (c.get("candidate") and _flat(c["candidate"]) in _flat(candidate)):
+            out[id(c)] = "the generalized version quoted in candidate is not in the candidate"
+        elif general and c.get("entailed") is not True:
+            out[id(c)] = "the original does not make the generalized version true (entailed is not true)"
+        elif general and c.get("degree_kept") is not True:
+            out[id(c)] = "the generalization changes certainty, commitment, condition, attribution or degree"
     return out
 
 
@@ -210,15 +269,21 @@ def validate(judgment: dict, original: str, candidate: str, request: dict | None
         normalized["authenticity"] = normalized["assurance"]["check"]
     interactive = kind == "human" and normalized.get("authenticity") == "verified" and \
         (judgment.get("attestation") or {}).get("method") == "interactive_tty"
-    by_request = [c for c in claims if c["status"] == "omitted_by_request"]
+    by_request = [c for c in claims if c["status"] in BY_REQUEST]
     refused = _unauthorized_omissions(by_request, request, original, candidate)
     problems = [c for c in claims if c["status"] not in NON_PROBLEM_STATUSES
-                and not (c["status"] == "omitted_by_request" and id(c) not in refused)]
+                and not (c["status"] in BY_REQUEST and id(c) not in refused)]
     removed = [c for c in claims if c["status"] == "formula_removed"]
     if removed:
         normalized["formulas_removed"] = len(removed)
     if by_request:
         normalized["omitted_by_request"] = len(by_request) - len(refused)
+        accepted = [c for c in by_request if id(c) not in refused]
+        if accepted:
+            # what the condensation left out or made less precise, with the judge's basis and reason: shown
+            # to the user, who asked for it and can see what it cost
+            normalized["requested_changes"] = [
+                {k: c.get(k) for k in ("source", "status", "candidate", "request_basis", "reason")} for c in accepted]
         if refused:
             normalized["omission_not_requested"] = sorted(set(refused.values()))
             normalized["claims"] = [dict(c, omission_refused=refused[id(c)]) if id(c) in refused else c
@@ -229,7 +294,8 @@ def validate(judgment: dict, original: str, candidate: str, request: dict | None
     elif verdict == "equivalent" and not claims and not interactive:
         normalized["verdict"] = "uncertain"
         normalized["downgraded"] = "equivalent verdict without any claim inventory"
-    elif verdict == "equivalent" and claims and not any(c["status"] == "preserved" for c in claims):
+    elif verdict == "equivalent" and claims and \
+            not any(c["status"] in ("preserved", "generalized_by_request") for c in claims):
         normalized["verdict"] = "uncertain"
         normalized["downgraded"] = "equivalent verdict where nothing was preserved (all formula_removed)"
     return normalized

@@ -29,7 +29,8 @@ def judgment(statuses, verdict="equivalent", added=(), basis=BASIS):
                "aulas das sete ao meio-dia", "os alunos almoçavam em casa"]
     return {"kind": "llm", "judge_id": "unit", "verdict": verdict, "generator_relation": "different_provider",
             "original_sha256": content_hash(ORIGINAL), "candidate_sha256": content_hash(SUMMARY),
-            "claims": [dict({"source": s, "status": st}, **({"request_basis": basis}
+            # v0.11 condensation contract: the judge states that the destination does not need it
+            "claims": [dict({"source": s, "status": st}, **({"request_basis": basis, "essential": False}
                                                             if st == "omitted_by_request" else {}))
                        for s, st in zip(sources, statuses)],
             "added_claims": list(added)}
@@ -50,8 +51,8 @@ class Prompt(unittest.TestCase):
         # Real rerun (P08): rule 3 still demanded every claim preserved, so a judge that marked only
         # omitted_by_request answered not_equivalent. The prompt must not contradict itself.
         p = judge.prompt(ORIGINAL, SUMMARY, request=REQUEST)
-        self.assertRegex(p, r'verdict = \\?"equivalent\\?" se toda afirmação for preserved, formula_removed '
-                            r'ou omitted_by_request')
+        self.assertRegex(p, r'verdict = \\?"equivalent\\?" se toda afirmação for preserved, formula_removed, '
+                            r'omitted_by_request ou generalized_by_request')
         self.assertNotIn("ou omitted_by_request e added_claims", judge.prompt(ORIGINAL, SUMMARY))
 
 
