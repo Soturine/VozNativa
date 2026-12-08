@@ -65,7 +65,8 @@ class EditorialHtml(unittest.TestCase):
 
     def test_rewrite_stdin_and_protected_formal_correction(self):
         text = "Avisamos que fazem dois anos desde a mudança."
-        run = self.cli("rewrite", "-", "--mode", "PROOFREAD", "--protect", "fazem dois anos",
+        # v0.11 (V011-GAP-13): the formal correction needs a formal register; unknown is not formal
+        run = self.cli("rewrite", "-", "--mode", "PROOFREAD", "--genre", "corporate", "--protect", "fazem dois anos",
                        "--html-out", self.report, stdin=text)
         self.assertEqual(run.returncode, 1, run.stderr)
         self.assertEqual(json.loads(run.stdout)["text"], text)

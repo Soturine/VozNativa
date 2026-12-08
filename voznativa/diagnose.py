@@ -42,6 +42,37 @@ VARIANT_IN_INFORMAL = frozenset({"plural_agreement", "existential_haver", "imper
                                  "ter_existential", "nos_agreement"})
 
 
+# v0.11 (V011-GAP-13, maintainer decision): the register is three-valued. Registers the router knows as formal
+# writing; "unknown" is not one of them.
+FORMAL_REGISTERS = frozenset({"professional-natural", "professional-formal", "technical", "academic", "journalistic"})
+INFORMAL_REGISTERS = frozenset({"colloquial", "casual", "spoken"})
+_CHAT_MARKERS = re.compile(r"\b(?:vc|pq|tbm|kkk+|rs|blz|vlw)\b", re.I)
+
+
+def register_state(text: str, context: dict | None) -> dict:
+    """``formal``, ``informal`` or ``unknown``, with what it rests on. A formal register needs evidence: declared,
+    or the default of a genre that was declared or inferred with more than low confidence."""
+    context = context or {}
+    genre = context.get("genre") or {}
+    register = context.get("register") or {}
+    value, source = register.get("value"), register.get("source")
+    if not value and genre.get("value"):
+        # a context with a genre and no register (an agent's or a caller's): the genre's default register
+        from .router import data as router_data
+        value = router_data()["default_register"].get(genre["value"])
+        source = "genre_default" if value else None
+    if genre.get("value") in ("whatsapp", "social") or value in INFORMAL_REGISTERS:
+        return {"value": "informal", "from": f"register {value}" if value in INFORMAL_REGISTERS
+                else f"genre {genre.get('value')}"}
+    if _CHAT_MARKERS.search(text):
+        return {"value": "informal", "from": "chat abbreviations in the text"}
+    if value in FORMAL_REGISTERS and (source == "explicit" or (
+            source == "genre_default" and (genre.get("source") in ("explicit", "declared") or
+                                           genre.get("confidence") in ("medium", "high")))):
+        return {"value": "formal", "from": f"register {value} ({source})"}
+    return {"value": "unknown", "from": "no declared register and no evidence of one"}
+
+
 def status_of(d: dict, informal: bool) -> str:
     cls = d["class"]
     if cls == "formal_error":
@@ -160,8 +191,9 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
     artistic = _artistic(context, text)
     genre = ((context or {}).get("genre") or {}).get("value")
     register = ((context or {}).get("register") or {}).get("value")
-    informal = genre in ("whatsapp", "social") or register in ("colloquial", "casual") or bool(
-        re.search(r"\b(?:vc|pq|tbm|kkk+|rs|blz|vlw)\b", text, re.I))
+    register_info = register_state(text, context)
+    informal = register_info["value"] == "informal"
+    unknown_register = register_info["value"] == "unknown"
 
     for m in _REPEATED_WORD.finditer(text):
         word = m.group(1).lower()
@@ -226,7 +258,7 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
     from .ptbr import language_of
     language = language_of(text)
     if language["value"] != "en":       # v0.10 CP11: Portuguese grammar is not checked on English text
-        out += _grammar(text, informal, artistic)
+        out += _grammar(text, informal, artistic, unknown_register)
     out += _tense_mix(text, artistic)
     grounding = _grounding(text, facts, context)
     out += grounding["diagnostics"]
@@ -236,6 +268,7 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
         d["recommend_edit"] = d["status"] == "ERROR_CONFIRMED"
     counts = {c: sum(d["class"] == c for d in out) for c in CLASSES}
     return {"kind": "voznativa.diagnosis", "schema_version": SCHEMA_VERSION, "diagnostics": out,
+            "register": register_info,
             "counts": {k: v for k, v in counts.items() if v},
             "statuses": {st: n for st in STATUSES if (n := sum(d["status"] == st for d in out))},
             "grounding": grounding["status"],
@@ -335,7 +368,7 @@ def _looks_plural_verb(word: str) -> bool:
     return bool(_PLURAL_VERB.search(word)) and not word.endswith(("ão",))
 
 
-def _grammar(text: str, informal: bool, artistic: bool) -> list[dict]:
+def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool = False) -> list[dict]:
     from .text import sentences
     out = []
 
@@ -343,6 +376,13 @@ def _grammar(text: str, informal: bool, artistic: bool) -> list[dict]:
         if artistic:
             out.append(_d("literary_license", kind, "info", "medium", start, end, found,
                           message + " (literary text: may be the author's choice)", "none", "preserve"))
+        elif unknown_register and kind in VARIANT_IN_INFORMAL:
+            # V011-GAP-13: a variant of informal registers is an error only in formal writing; the register is
+            # not known, so it is a suggestion that says so, with the standard form when there is one.
+            out.append(_d("possible_contextual_error", kind, "minor", "medium", start, end, found,
+                          message + " (register unknown: an error in formal writing, a legitimate variant in "
+                          "informal speech; declare the register or read the request)", "form only", "suggest",
+                          **({"fix": fix} if fix else {})))
         elif informal:
             out.append(_d("possible_contextual_error", kind, "info", "medium", start, end, found,
                           message + " (informal register: a person decides)", "form only", "suggest"))

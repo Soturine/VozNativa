@@ -139,18 +139,21 @@ def grammar(text, genre=None):
 class Grammar(unittest.TestCase):
 
     def test_high_confidence_errors(self):
-        self.assertEqual(grammar("As vacina chegaram ao posto na terça-feira."),
+        # v0.11 (V011-GAP-13): confirmed in formal writing; with an unknown register these three are
+        # context-dependent suggestions (evals/test_v011_register_unknown.py). The crase is an error of the written
+        # code and stays confirmed without a register.
+        self.assertEqual(grammar("As vacina chegaram ao posto na terça-feira.", genre="corporate"),
                          [("formal_error", "plural_agreement", None)])
-        self.assertEqual(grammar("Fazem cinco meses que a quadra está fechada."),
+        self.assertEqual(grammar("Fazem cinco meses que a quadra está fechada.", genre="corporate"),
                          [("formal_error", "impersonal_fazer", "Faz")])
-        self.assertEqual(grammar("Houveram três reuniões sobre a horta."),
+        self.assertEqual(grammar("Houveram três reuniões sobre a horta.", genre="corporate"),
                          [("formal_error", "existential_haver", "Houve")])
         self.assertEqual(grammar("A vacinação continua à partir das 8h."), [("formal_error", "crase", "a")])
 
     def test_houveram_before_a_plural_noun(self):
         # v0.9 CP8 dogfood: "Houveram atrasos ..." was not diagnosed (only "houveram muitas ..." was),
         # the plan had no grammar reason for it and a real rewrite was accepted with the error kept.
-        self.assertEqual(grammar("Houveram falhas na entrega das cestas."),
+        self.assertEqual(grammar("Houveram falhas na entrega das cestas.", genre="corporate"),
                          [("formal_error", "existential_haver", "Houve")])
         for text in ("Os sócios houveram por bem adiar a assembleia.", "Eles houveram de partir cedo.",
                      "Os técnicos houveram terminado antes da chuva."):
@@ -171,11 +174,12 @@ class Grammar(unittest.TestCase):
 
     def test_the_plan_acts_on_a_grammar_error(self):
         text = "As vacina chegaram ao posto na terça-feira."
-        result = plan(text, route(text))
+        result = plan(text, route(text, genre="corporate"))
         self.assertEqual(result["decision"], "edit")
         self.assertEqual(result["sentences"][0]["reasons"][0]["id"], "grammar_plural_agreement")
         self.assertEqual(plan("As vacinas chegaram ao posto na terça-feira.",
-                              route("As vacinas chegaram ao posto na terça-feira."))["decision"], "no_change")
+                              route("As vacinas chegaram ao posto na terça-feira.", genre="corporate"))["decision"],
+                         "no_change")
 
 
 class TechnicalTerms(unittest.TestCase):
