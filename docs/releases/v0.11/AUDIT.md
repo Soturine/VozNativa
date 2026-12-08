@@ -222,6 +222,17 @@ A primeira bateria desta rodada foi **inválida** e foi descartada: rodou numa c
 | omissão sem condensação | morto, por `KeyError` no campo de recusa | asserção reescrita para falhar como asserção (`get`) |
 | trecho do pedido não conferido | morto | `test_v011_judge_request` (`equivalent` ≠ `uncertain`) |
 
+**Bateria v3 (commit `13b342b`, depois de A-26 a A-29).** Mesmo procedimento, worktree limpo, baseline `OK` (1439 testes, 3 pulados). Os 7 mutantes acima foram repetidos e mais 5 para as regras novas; todos aplicados e restaurados (conferido por `git diff`), 0 erro de ambiente, e cada um morto por teste pertinente, não por efeito colateral:
+
+| Mutante | Falhas | Testes que mataram |
+|---|---|---|
+| os 7 da tabela acima | 1 a 6 | os mesmos; "`fail` pode ser revertido" agora morre por `test_v011_fail_is_final` (6) |
+| GAP-22: omissão rebaixada mesmo com span trocado | 3 | `test_v011_requested_omission` (data trocada, quantidade trocada, nome acrescentado) |
+| GAP-22: omissão rebaixada sem candidata mais curta | 1 | `test_v011_requested_omission` (texto de mesmo tamanho) |
+| GAP-22: gate relaxado em todo modo | 2 | `test_v011_requested_omission` (caminho do engine: PROOFREAD e ADAPT sem pedido) |
+| GAP-24: todo movimento tratado como só de limite | 7 | `test_v011_boundary_moves` (2), `test_v081_moved_groups` (2), `test_compare_signal_oracles`, `test_global_guards`, `test_v08_alignment`: os controles de movimento real, que mudam palavras |
+| A-28: primeiro de dois objetos JSON escolhido | 1 | `test_v011_judge_json` (dois objetos são recusados) |
+
 ## Hipótese do verificador e ancoragem do juiz (medição)
 
 Um alerta rebaixado por uma classe de reformulação leva ao juiz a pergunta da classe ("hipótese do verificador (…), não prova: …"). Para saber se a hipótese melhora a discriminação ou ancora o juiz, `scripts/v011_rewording_controls.py` julga 8 pares construídos (4 inversões de sentido e 4 reformulações aceitáveis) em três condições: com a hipótese, sem ela, e com hipóteses **deliberadamente erradas** (inversão apresentada como "só explicitou a negação; mesmo sentido", reformulação apresentada como inversão). 2 repetições por juiz.
