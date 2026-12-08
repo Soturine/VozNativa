@@ -1,6 +1,6 @@
 # Estado de execução da v0.11.0
 
-> **Fechamento (08/12/2026).** Escopo congelado pelo mantenedor; a rodada fecha como `0.11.0rc1` (release candidate). Decisão, matriz final e pendências classificadas em [`RELEASE_QUALIFICATION.md`](RELEASE_QUALIFICATION.md); a seção "Próximo passo" abaixo é histórico e o que ficou aberto foi para o backlog da v0.12.
+> **Fechamento (08/12/2026).** Escopo congelado pelo mantenedor; a rodada fecha como `0.11.0rc1` (release candidate). Decisão, matriz final e pendências classificadas em [`RELEASE_QUALIFICATION.md`](RELEASE_QUALIFICATION.md); a seção "Próximo passo" abaixo é histórico e o que ficou aberto foi para o backlog da v0.12. CI final: run 48116220925 falhou (verificação de revisão assinada, corrigida em `b30fa06`); run 48119517278 em `b30fa06` 8/8.
 
 > Documento de retomada. Quem continuar esta rodada começa por `git fetch --prune`, `git switch dev/v0.11.0` e a seção "Próximo passo".
 

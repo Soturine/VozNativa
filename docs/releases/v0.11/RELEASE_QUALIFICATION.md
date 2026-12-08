@@ -24,7 +24,7 @@
 | Q12 | PASS | suíte verde nas duas codificações; sdist → wheel → venv → smoke PASS (`qualify`); bateria de mutantes dos guards novos 12 de 12 mortos (A-27); `compare` em 17.600 palavras 1,02× a v0.10.5 em CPU (1,03× em tempo de parede; em 8.800 palavras 1,17×, fora do critério) |
 | Q13 | PASS | esta decisão, por SHA, com migração ([`MIGRATION.md`](MIGRATION.md)) e limitações explícitas |
 
-CI remoto: `workflow_dispatch` uma vez na revisão final; resultado registrado no commit de evidência seguinte.
+CI remoto: `workflow_dispatch` no fechamento. A primeira execução (run 48116220925, em `819ac58`) falhou nos jobs Ubuntu, na revisão humana por pseudo-terminal: uma revisão assinada lida por `compare --judgment` saía `human_review_claimed`, porque o campo `relation_evidence`, escrito pelo motor desde a v0.10.5, entrava no corpo assinado. Bloqueador de integridade do contrato de revisão humana, corrigido em `b30fa06` (campos do motor fora do corpo canônico; adulterar o conteúdo continua invalidando a assinatura; teste de regressão). Segunda execução (run 48119517278, em `b30fa06`): **8/8 success** (testes 3.11/3.12/3.13 em Ubuntu e Windows, mais o pacote nos dois). `qualify --scope release --offline` em `b30fa06`: todos os gates locais PASS; INCOMPLETE só pelos itens NOT_RUN (holdout independente, revisão humana cega) e pelo pty, que só roda no CI.
 
 ## Matriz final de requisitos
 
