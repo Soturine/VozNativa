@@ -1,6 +1,45 @@
 # Changelog
 
-## 0.10.5 — unreleased (qualified locally 2026-11-19; integration pending; not on PyPI)
+## 0.11.0rc1 — release candidate (2026-12-08; not on PyPI)
+
+Release candidate, not stable: frozen criteria of the round are not all met (the three-repetition editorial gain campaign Q03 was not run; diagnosis false alarms on real corpus, Q04, not measured; historical privacy exposure awaits a maintainer decision, Q05; blind human review and an independent holdout stay `NOT_RUN`). Qualification, the final requirement matrix and the classified backlog are in `docs/releases/v0.11/RELEASE_QUALIFICATION.md`.
+
+**What passing tests mean.** Every fix has a test that was red before it and a control; the live and prospective numbers come from internal sets written by the same author as the code (never an independent holdout) and are reported with their unfavourable parts.
+
+### Fixed
+- **Scale and half of a value** (V011-GAP-35): "2 milhões" was keyed as 2 mil, so "2 milhões" → "2 mil" passed and "dois milhões" failed; "e meio"/"e meia" was dropped, so "um milhão e meio" → "um milhão" passed; "2.000.000" was read as a software version.
+- **A value the source states, repeated in another form** (V011-GAP-37): "esta idade" → "aos oito" (with "oito anos" in the source) is a question, not a number "not in the source".
+- **Requested condensation** (V011-GAP-15, 21, 22, 32): the engine's judge reads the request; a summary may leave out, generalize or round what the request does not need, quoting the request, and never change certainty, condition, attribution, quantity or direction of what it keeps. A request is not a permission to omit by itself (mode contract, quoted excerpt, shorter candidate).
+- **Explicit request read** (V011-GAP-20, 25, 29): the request is free text with its line breaks, can come from a file and reaches every writer unit and the judge whole; an explicit request that cannot be read stops the command.
+- **Markers and PT-BR data** (V011-GAP-31, 33): "cálculo preciso", "no segundo lugar", "foi salvo" no longer count as necessity, attribution or exception markers; "Fixe o aviso", "Porto Alegre, RS", "plano Pro" and "pô-lo" are no longer European Portuguese or chat orality.
+- **Gate false reds and false greens** (V011-GAP-03, 11, 16, 19, 24, 27): swapped names and pronoun referents across sentences are seen; a short sentence removed is `sentence_dropped`; changes of form only (quotes, roman numerals, acronyms, historical spelling) and moves with the same words are questions for the judge instead of failures; "Não, espere." → "Não espere." is seen.
+- **Unknown register is not formal** (V011-GAP-13); "nós + 3rd person singular" agreement recognised by register, as a suggestion (V011-GAP-01); PROOFREAD sends a confirmed formal error it cannot fix to the writer (V011-GAP-12).
+- **Privacy** (V011-GAP-10, 28): the privacy gate catches Brazilian personal identifiers and private text pasted as base64; personal paths are stripped from command records; published evidence was sanitized with traceable hashes (the residual exposure in already-published history is documented in `PRIVACY_EXPOSURE.md`).
+- **Judge answers** (A-28): exactly one JSON object is read from a judge answer; two are refused.
+
+### Changed
+- `--provider-env minimal` is the default, keeping encoding settings (V08-GAP-23, V011-GAP-04).
+- The plan has four authority levels: only a confirmed formal error obliges an edit; editorial findings are suggestions; the declared mode reaches `plan`, `rewrite-prompt`, the engine and `--dry-run`.
+- Non-critical gate alerts become contextual questions for the judge the engine runs.
+- The judge is leaner: per-claim fields that changed no decision in the known-answer controls were removed (judge input 19% shorter; 7/8 accept, 18/18 refuse, no false accept).
+- Permanent methodology: `docs/evaluation/METHODOLOGY.md` (capability before mechanism; compare keeping, generalizing, simplifying, replacing, removing or delegating before adding a heuristic).
+
+### Added
+- Private human corpus contract: per-operation consent, isolation outside the checkout, grouped splits, sealed holdout (`voznativa corpus private`).
+- Cross-vendor blind judge harness with calibration anchors, two orders and separate axes; judge controls with known answers.
+- Per-attempt decision, issues and judge reasons in the rewrite record.
+
+### Measured (details in `docs/releases/v0.11/AUDIT.md`)
+- Prospective set 3 (P16–P22, internal, 2 repetitions, frozen before running): Skill v0.11 and v0.10.5 both 14/14 right decisions; request 4.50 × 4.68 and critical errors 2/14 × 1/14 (within noise, unfavourable to v0.11); the engine with judge delivered 6/14.
+- A writer-prompt condensation block was measured (A/B) and **not adopted**: the Skill improved within noise and the engine without judge rose from 1/10 to 5.5/10 critical errors.
+- `compare` on 17,600 words: 1.02× v0.10.5 CPU.
+
+### Known limitations
+- Correcting the spelling of a modal word ("concerteza" → "com certeza") is refused as a certainty added (V011-GAP-36): conservative false block, fix recommended for v0.12 with a new frozen suite.
+- The writer and the judge still use different contracts for a summary request (V011-GAP-34).
+- The engine with judge is the arm that delivers least in every campaign; the Skill is the recommended path.
+
+## 0.10.5 — integrated with 0.11.0rc1 (qualified locally 2026-11-19; never tagged on its own)
 
 PT-BR fire trial: the product run on real Portuguese text nobody wrote for the engine (427 items, 28 genre labels), real Claude Code sessions with the Skill installed, four arms with the same model, a blind judge and three whole documents. Plan, frozen criteria R1–R18, gaps and qualification: `docs/releases/v0.10.5/`; results site: `docs/observatory/index.html`; release notes: `docs/releases/v0.10.5/RELEASE_NOTES.md`.
 

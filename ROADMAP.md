@@ -290,7 +290,7 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [x] dogfood recíproco com correções em Assertiva (PR #11) e Derivanta (PR #6)
 - [ ] contexto aberto e conhecimento com ganho demonstrado em modelo real (n = 1: sem ganho medido)
 - [ ] correferência e troca de papéis entre orações (V09-GAP-05/V08-GAP-19)
-- [ ] `--provider-env minimal` como padrão (0.11; a 0.10 só avisa)
+- [x] `--provider-env minimal` como padrão (entregue na 0.11.0rc1)
 - [ ] modelo local real, Codex, Gemini CLI, revisão humana cega, holdout independente
 
 ## v0.10.5 — Prova de fogo PT-BR (`docs/releases/v0.10.5/`)
@@ -312,6 +312,24 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] herdados sem trabalho nesta rodada: correferência e troca de papéis (V09-GAP-05/V08-GAP-19), `--provider-env minimal` como padrão
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
+
+## v0.11.0 — release candidate `0.11.0rc1` (`docs/releases/v0.11/`)
+- [x] contrato de corpus humano privado: direitos por operação, fora do checkout, splits por obra/autor, holdout selado
+- [x] `--provider-env minimal` como padrão; plano com modo declarado e quatro níveis de autoridade
+- [x] pedido explícito lido inteiro (quebras de linha, arquivo, todas as unidades e o juiz)
+- [x] contrato de condensação no juiz, enxuto: deixar de fora, generalizar e arredondar com trecho do pedido; nunca mudar grau, atribuição ou quantidade
+- [x] gate: escala e metade de valores, valor da fonte repetido, troca de referente, frase curta retirada, mudanças só de forma como pergunta
+- [x] juiz cego de outro fornecedor com âncoras; três campanhas prospectivas internas, resultados desfavoráveis registrados
+- [x] metodologia permanente: capacidade antes de mecanismo (`docs/evaluation/METHODOLOGY.md`)
+- [ ] para a estável: campanha de ganho com 3 repetições (Q03), falsos alarmes do diagnóstico em corpus real (Q04), decisão sobre o histórico publicado (Q05), estados por requisito (Q01)
+
+## v0.12 — backlog classificado na qualificação da 0.11 (`docs/releases/v0.11/RELEASE_QUALIFICATION.md`)
+- [ ] correção de grafia de palavra modal sem bloqueio (V011-GAP-36), com suíte congelada nova
+- [ ] redator e juiz com o mesmo contrato num pedido de resumo (V011-GAP-34; o bloco testado na 0.11 foi rejeitado)
+- [ ] simplificar sinais de baixa precisão medida (taxonomia de negação, listas de homógrafos) em vez de ampliar listas
+- [ ] Voice Profile v3 e piloto de voz (CP4, Q07); hosts (CP10); dogfoods recíprocos (CP11); Observatory com dados da 0.11 (o atual mostra a 0.10.5)
+- [ ] avaliações de flexibilidade e ablações agente puro × Skill × engine com custo
+- [ ] revisão humana cega e holdout independente (dependem de pessoas reais)
 
 ## Research track — Optional Model / Adapter
 - [x] arquitetura e gates documentados
