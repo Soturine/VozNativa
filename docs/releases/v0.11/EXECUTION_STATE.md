@@ -45,7 +45,13 @@
 | V011-GAP-25 pedido longo | corrigido | `e781e91` | limite próprio do texto livre (2000); pedido explícito ilegível encerra o comando (64) em vez de sumir |
 | Autoridade dos sinais críticos (ponto 4) | medida com rótulos novos | `0eecbd1` | 51/51 candidatas rotuladas sem teto; crítico fora de condensação: só as 7 quebradas plantadas (7/7 violação); em condensação 0 violação em 76 ocorrências de `span_missing` (12 saídas, P11 e P14; corrigido de "0/78", que somava 2 movimentos da quebrada de P13), e com `omission_allowed` P14 (prospectiva interna fora da regra, não holdout independente) deixa 4 ocorrências críticas aceitáveis em 3 saídas (V011-GAP-26, aberto); quebrada de P13 reprovava pelo motivo errado (V011-GAP-27, corrigido); modalidade sem crítico na amostra, decisão aberta |
 | Ancoragem da hipótese do verificador | medida | `13b342b` | 2 juízes × 3 condições × 8 casos × 2: sem ancoragem, sem ganho mensurável |
-| Leitura semântica dos testes herdados | em andamento | `3071cc9`, `5e5668c`, `2020ba7` | 46 arquivos/dados lidos; 1 tautologia real (`test_privacy`), 2 oráculos estreitos (`test_semantic_layer`, `test_v09_semantic_safeguards`), 1 braço negativo confundido (`test_v08_judge_relation`), 2 testes que passavam com a opção ignorada (`test_protected_terms`), 1 controle com fixture contraditória (`test_v0105_grounding_evidence`), 1 conferência num só sentido (`test_skill_contract`), 1 cabeçalho vencido |
+| Reconciliação 76 × 78 | corrigida | `f2f8e04` | contagem por ocorrência, candidata e tarefa; "78" somava 2 movimentos da quebrada de P13; P14 descrita como prospectiva interna, não holdout independente |
+| V011-GAP-27 frase curta suprimida | corrigido | `91e99f7` | frase interna de 3+ palavras ausente com vizinhas adjacentes vira `sentence_dropped`; 0 mudança nas 220 saídas reais |
+| V011-GAP-28 privacidade dos registros | corrigido; exposição histórica registrada | `a9c31d1`, `5d4604b` | comandos sem caminho absoluto sempre; 5 logs e 6 JSONs da Assertiva saneados com hash do original; `PRIVACY_EXPOSURE.md` (opções de remediação, decisão do mantenedor) |
+| V011-GAP-13 registro desconhecido | corrigido | `4f15db7` | `register_state` (formal só declarado ou inferido com confiança); variante informal com registro desconhecido vira sugestão contextual; erro de escrita segue confirmado; das 27 tarefas só P09 muda, e a expectativa congelada dela é edição opcional |
+| V011-GAP-29 pedido longo | corrigido | `b67aee8` | limite de 12 000 caracteres fundamentado e declarado; quebras de linha mantidas; `--request-file`; propagação testada até redator (várias unidades), `rewrite-prompt`, juiz e `--dry-run` |
+| Leitura semântica dos testes herdados | concluída (113 de 113) | `3071cc9`, `5e5668c`, `2020ba7`, este commit | 113 arquivos de teste lidos (nenhum REMOVE); 1 tautologia real (`test_privacy`), 2 oráculos estreitos (`test_semantic_layer`, `test_v09_semantic_safeguards`), 1 braço negativo confundido (`test_v08_judge_relation`), 2 testes que passavam com a opção ignorada (`test_protected_terms`), 1 controle com fixture contraditória (`test_v0105_grounding_evidence`), 1 conferência num só sentido (`test_skill_contract`), 1 cabeçalho vencido; depois dos 46: 2 oráculos só de tipo/presença anotados (`test_voice_layer`, `test_v010_language_guard`) e V011-GAP-30 |
+| V011-GAP-30 evidência pós-CI | corrigido | este commit | `docs/releases/v0.11/EXECUTION_STATE.md` e `RELEASE_QUALIFICATION.md` em `EVIDENCE_PATHS`; achado na leitura de `test_v08_evidence_paths` |
 
 ## Regras da rodada
 
@@ -54,12 +60,12 @@ Identidade Git do mantenedor, sem coautoria de IA nem trailers; sem force push; 
 ## Próximo passo
 
 1. Decisão de contrato pendente (P08 e agora P11): detalhe "enfraquecido" numa condensação pedida exige a mesma justificativa de uma omissão? Registrado no AUDIT; não afrouxar a fidelidade por conta própria.
-2. Criar um terceiro conjunto prospectivo congelado antes de medir generalização (P11/P13 já são regressão).
+2. Terceiro conjunto prospectivo (P16–P22) congelado em `15d6296` antes de qualquer execução; medir v0.10.5 × v0.11 (A1, A2, A3, A3 com juiz) e guardar o resultado, favorável ou não.
 3. P12/P14 (engine com juiz rejeita informalização e resumo para crianças por mudança de sentido real): investigar se o redator recebe o retorno do juiz de forma útil.
-4. Continuar a leitura semântica dos testes herdados (46 de 113 lidos; a lista dos não lidos é recalculada pelo AUDIT contra a árvore anterior a `f9b54d8`) e dos dados (marcadores, padrões, gírias, packs), benchmarks e prompts.
+4. Testes herdados: leitura concluída (113 de 113). Falta a leitura dos dados (marcadores, padrões, gírias, packs), benchmarks, corpora e prompts.
 5. Ponto 4, modalidade: a amostra nova não tem crítico de modalidade; a opção (c) espera rótulos de saídas novas. V011-GAP-26 (entidade derivada) espera textos novos.
 6. P06 (Lei Áurea): entidade falsa por maiúscula antiga e grafia fora da chave; `IMPROVE` só com textos históricos novos rotulados.
 7. A-18 (Skill v0.11 × v0.10.5): P01–P10 e P11–P15 apontam em direções opostas; mais repetições e ablação com e sem `--mode` antes de qualquer conclusão.
-8. V011-GAP-13 (registro desconhecido tratado como formal): decisão do mantenedor.
+8. V011-GAP-13 corrigido em `4f15db7` (pedido do mantenedor).
 9. Piloto de voz (CP4), DOCX no Word (Q08), hosts (CP10), dogfood do VozNativa sobre os docs do Assertiva e do Derivanta (CP11), Observatory (CP12), desempenho e pacote (CP13), docs, README, ROADMAP, CHANGELOG e versão (CP14), qualificação e relatório final (CP15).
-10. Pendências do mantenedor: caminho pessoal em 5 logs de integração publicados (`evals/integration/2026101*`); intake por PR na Assertiva (dispara o CI dela); autorização de merge, tag e release.
+10. Pendências do mantenedor: remediação do histórico já publicado (opções em `PRIVACY_EXPOSURE.md`; os arquivos atuais foram saneados em `a9c31d1`); intake por PR na Assertiva (dispara o CI dela); autorização de merge, tag e release.
