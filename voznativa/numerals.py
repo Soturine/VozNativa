@@ -61,6 +61,15 @@ def _joins(last: str, nxt: str) -> bool:
     return big % 10 == 0 and big >= 20 and small < big
 
 
+def _half_follows(text: str, tokens: list, j: int) -> bool:
+    """"e meio" / "e meia" right after the numeral, with only spaces between ("meio ambiente" is a noun)."""
+    if j + 1 >= len(tokens) or tokens[j][0] != "e" or tokens[j + 1][0] not in ("meio", "meia"):
+        return False
+    if j + 2 < len(tokens) and tokens[j + 2][0] == "ambiente":
+        return False
+    return not (text[tokens[j - 1][2]:tokens[j][1]].strip() or text[tokens[j][2]:tokens[j + 1][1]].strip())
+
+
 def find(text: str) -> list[tuple[int, int, Decimal]]:
     """(start, end, value) for each numeral sequence in ``text``."""
     tokens = [(fold(m.group(0)), m.start(), m.end()) for m in _TOKEN.finditer(text)]
@@ -90,6 +99,12 @@ def find(text: str) -> list[tuple[int, int, Decimal]]:
             continue
         if words == [HALF]:  # "meia hora": the unit follows; value 0.5
             out.append((tokens[i][1], tokens[i][2], Decimal("0.5")))
+        elif _half_follows(text, tokens, j):
+            # v0.11: "um milhão e meio" = 1.500.000, "uma dúzia e meia" = 18, "dois e meio" = 2,5; the half
+            # used to be dropped, so cutting it ("um milhão") read as the same value
+            step = SCALES.get(words[-1]) or DOZEN.get(words[-1]) or 1
+            out.append((tokens[i][1], tokens[j + 1][2], _value(words) + Decimal("0.5") * step))
+            j += 2
         elif not (len(words) == 1 and words[0] in AMBIGUOUS_ALONE):
             out.append((tokens[i][1], tokens[j - 1][2], _value(words)))
         i = j

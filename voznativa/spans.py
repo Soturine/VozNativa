@@ -35,7 +35,9 @@ NUMBER_WORDS = {
 }
 MULTIPLIERS = {"mil": 1000, "milhao": 10**6, "milhoes": 10**6, "bilhao": 10**9, "bilhoes": 10**9,
                "mi": 10**6, "bi": 10**9}
-_MULT_ALT = r"mil|milh(?:ão|ões|ao|oes)|bilh(?:ão|ões|ao|oes)|mi|bi"
+# v0.11: longest first; "mil" is a prefix of "milhões", and a pattern without a word boundary after the
+# group read "2 milhões" as 2 mil (see the number key below)
+_MULT_ALT = r"milh(?:ão|ões|ao|oes)|bilh(?:ão|ões|ao|oes)|mil|mi|bi"
 
 UNITS = {
     "ms": "ms", "milissegundo": "ms", "milissegundos": "ms",
@@ -151,7 +153,8 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
     ("money", re.compile(rf"(?:R\$|US\$|U\$|€|£|\$)\s?(?:{_NUM})(?:\s+(?:{_MULT_ALT})\b)?", re.I)),
     ("money", re.compile(rf"\b(?:{_NUM})(?:\s+(?:{_MULT_ALT})\b)?\s+(?:de\s+)?(?:reais|real|d[oó]lares|euros)\b", re.I)),
     ("percent", re.compile(rf"(?<![\w.,])(?:{_NUM})\s?%|\b(?:{_NUM})\s+por\s+cento\b", re.I)),
-    ("version", re.compile(r"(?<![\w.])v?\d+(?:\.\d+){2,}(?:-[0-9A-Za-z.]+)?\b|\bv\d+(?:\.\d+)?\b")),
+    # v0.11: "2.000.000" is a PT-BR number with thousands separators, not a version (it never matched "2 milhões")
+    ("version", re.compile(r"(?<![\w.])(?!\d{1,3}(?:\.\d{3}){2,}(?![\w.-]))v?\d+(?:\.\d+){2,}(?:-[0-9A-Za-z.]+)?\b|\bv\d+(?:\.\d+)?\b")),
     ("identifier", re.compile(r"\b[A-Z][A-Z0-9]+(?:[-_][A-Z0-9]+)*[-_]\d+[A-Z0-9]*\b")),
     ("identifier", re.compile(r"\b(?:HTTP|RFC|ISO|NBR|ABNT|CVE|PEP|ADR|LGPD|PL|PR|CPU|GPU)\s?-?\d[\d.:/-]*\b")),
     ("identifier", re.compile(r"(?<![\w.])(?:[a-z]+(?:_[a-z0-9]+)+|[a-z]+(?:[A-Z][a-z0-9]+)+)(?:\(\))?(?![\w])")),
@@ -257,7 +260,7 @@ def _key(kind: str, raw: str) -> str:
                 return f"number:{factor}"
         if low in NUMBER_WORDS:
             return f"number:{NUMBER_WORDS[low]}"
-        m = re.match(rf"({_NUM})(?:\s+({_MULT_ALT}))?", raw, re.I)
+        m = re.match(rf"({_NUM})(?:\s+({_MULT_ALT})\b)?", raw, re.I)
         return f"number:{_scaled(m.group(1), m.group(2))}"
     if kind == "weekday":
         return "weekday:" + WEEKDAYS.get(low.split("-")[0].replace("ç", "c"), low)
@@ -322,6 +325,16 @@ class _Occupied:
 
 _CURRENCY_AFTER = re.compile(r"\s+(?:de\s+)?(reais|real|d[oó]lares|d[oó]lar|euros|euro)\b", re.I)
 _UNIT_AFTER = re.compile(rf"\s+({_UNIT_ALT})(?![\w/])", re.I)
+# v0.11: "e meio" / "e meia" after a value adds half of its last unit ("2 milhões e meio", "2 horas e meia");
+# it used to be left out of the span, so cutting it read as the same value. "meio ambiente" is a noun.
+_HALF_AFTER = re.compile(r"\s+e\s+mei[oa]\b(?!\s+ambiente)", re.I)
+
+
+def _plus_half(raw: str) -> str:
+    """``raw`` with its number increased by one half of its unit: "R$ 2 milhões" -> "R$ 2,5 milhões"."""
+    m = re.search(_NUM, raw)
+    value = Decimal(_dec(m.group(0))) + Decimal("0.5")
+    return raw[:m.start()] + format(value.normalize(), "f").replace(".", ",") + raw[m.end():]
 
 
 def _numeral_spans(text: str, occupied: _Occupied) -> list[Span]:
@@ -340,6 +353,10 @@ def _numeral_spans(text: str, occupied: _Occupied) -> list[Span]:
             kind, key = "money", f"money:{code}:{number}"
         elif unit:
             end += unit.end()
+            half = _HALF_AFTER.match(text, end)
+            if half:  # "duas horas e meia" = 2,5 h
+                end = half.end()
+                number = numerals.as_text(value + Decimal("0.5"))
             unit_key = UNITS.get(fold(unit.group(1)), fold(unit.group(1)))
             kind, key = "quantity", _quantity_key(number, unit_key)
         elif value == Decimal("0.5"):
@@ -472,8 +489,13 @@ def extract(text: str, include_entities: bool = True, protect: list[str] | tuple
                 end = start + len(raw)
             if start == end or occupied.overlaps(start, end):
                 continue
+            key_raw = raw
+            half = _HALF_AFTER.match(text, end) if kind in ("number", "money", "quantity") else None
+            if half and not occupied.overlaps(end, half.end()) and re.search(_NUM, raw):
+                key_raw, end = _plus_half(raw), half.end()
+                raw = text[start:end]
             occupied.add(start, end)
-            out.append(Span(kind, raw, start, end, _key(kind, raw), _anchors(text, start, end)))
+            out.append(Span(kind, raw, start, end, _key(kind, key_raw), _anchors(text, start, end)))
     if include_entities:
         out.extend(_entities(text, occupied))
     return sorted(out, key=lambda span: span.start)

@@ -56,6 +56,7 @@
 | V011-GAP-32 contrato de condensação | qualificado em controles; efeito em tarefas reais pendente | este commit | codex 8/8 e 18/18, haiku 6/8 (7/8 post hoc) e 18/18 contra 4/8 e 3/8 do juiz anterior; nenhuma falsa aceitação; verificações de campo sem efeito medido; custo do juízo +25–29% |
 | V011-GAP-33 leituras brasileiras na camada PT-BR | corrigido | este commit | "fixe" verbo, "RS" estado, "Pro" produto e "pô-lo" não são mais PT-PT nem oralidade; diferença nos 1.332 textos: só as 3 ocorrências erradas saem |
 | Leitura semântica dos dados de produto | concluída (58 de 58) | este commit | IMPROVE em marcadores (GAP-31), camada PT-BR (GAP-33) e `kn-crase`; lacunas descritivas anotadas (advérbio em -mente, "foi massa") |
+| V011-GAP-35 escala e metade de valores no gate | corrigido | este commit | "2 milhões" → "2 mil" e "um milhão e meio" → "um milhão" agora reprovam; "dois milhões", "2.000.000" e "1,5 milhão" deixam de reprovar; 0 mudança de chave em 48.822 spans de 879 textos reais |
 
 ## Regras da rodada
 
