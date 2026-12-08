@@ -132,8 +132,10 @@ entries:
     phenomena: [crase]
     area: ortografia
     statement: >-
-      Não há crase antes de verbo, de palavra masculina nem de pronome pessoal ("a partir de",
-      "a pé", "a ele"); a crase é a fusão da preposição "a" com o artigo feminino.
+      A crase é a fusão da preposição "a" com o artigo feminino "a" ou com o "a" inicial de "aquele",
+      "aquela" e "aquilo" ("àquele", "àquilo"). Não há crase antes de verbo, de pronome pessoal nem,
+      em geral, de palavra masculina ("a partir de", "a ele", "a pé"); diante de masculino, só quando
+      fica subentendido "à moda de" ("bife à milanesa").
     applies_to: {registers: [any], genres: [any]}
     sources: [src-bechara-2009, src-acordo-1990]
   - id: kn-concessao

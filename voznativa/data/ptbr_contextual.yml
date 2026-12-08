@@ -30,7 +30,9 @@ variant_markers:
     - {pt: "montras?", br: "vitrine", confidence: exclusive}
     - {pt: "autoclismo", br: "descarga", confidence: exclusive}
     - {pt: "bué", br: "muito", confidence: exclusive}
-    - {pt: "fixe", br: "legal", confidence: exclusive}
+    # v0.11 (V011-GAP-33): "fixe" alone is also the PT-BR verb (fixe o aviso, que ele fixe); the PT-PT adjective
+    # is recognised after a copula or an intensifier and not followed by the verb's object or place ("que fixe o aviso")
+    - {pt: "(?:é|são|era|eram|foi|está|estava|muito|tão|bem|super|bué|que|mais) fixes?(?!\\s+(?:o|a|os|as|um|uma|na|no|nas|nos|em|isso|isto|esse|essa|este|esta|seu|sua|seus|suas|lá|aqui|ali)\\b)", br: "legal", confidence: exclusive}
     - {pt: "comboios?", br: "trem", confidence: likely, note: "em PT-BR, comboio é fila de veículos"}
     - {pt: "partilh(?:ar|a|am|ou|amos|ado|ada)", br: "compartilhar", confidence: likely}
     - {pt: "descarreg(?:ar|ue|a|ou)(?= (?:o|a|os|as) (?:app|aplicação|ficheiro|arquivo|programa|documento))", br: "baixar", confidence: likely}
@@ -97,8 +99,10 @@ treatment:
 orality:
   # Chat abbreviations do not belong in any non-casual register; speech forms
   # ("pra", "tá") are ordinary in Brazilian work e-mail and only clash with formal ones.
-  chat: "\\b(?:vc|vcs|kkk+|rs|haha+|blz|vlw|tbm|pq|msg|obg|qdo|tb)\\b"
-  speech: "\\b(?:pra|pro|pros|pras|tá|tô|tava|né|cê|tipo assim|sei lá|poxa|pô)\\b"
+  # v0.11 (V011-GAP-33): the laughter "rs" and the contraction "pro" are written in lower case; "RS" (the state)
+  # and "Pro" (a product plan) are not orality. "pô" followed by a hyphen is the verb pôr with a clitic (pô-lo).
+  chat: "\\b(?:vc|vcs|kkk+|(?-i:rs)|haha+|blz|vlw|tbm|pq|msg|obg|qdo|tb)\\b"
+  speech: "\\b(?:pra|(?-i:pros?)|pras|tá|tô|tava|né|cê|tipo assim|sei lá|poxa|pô(?!-))\\b"
   formal_registers: [professional-formal, academic, technical, journalistic]
   casual_registers: [colloquial, casual, personalized, spoken]
   casual_genres: [whatsapp, social, literary]

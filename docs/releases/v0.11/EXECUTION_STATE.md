@@ -54,6 +54,8 @@
 | V011-GAP-30 evidência pós-CI | corrigido | este commit | `docs/releases/v0.11/EXECUTION_STATE.md` e `RELEASE_QUALIFICATION.md` em `EVIDENCE_PATHS`; achado na leitura de `test_v08_evidence_paths` |
 | V011-GAP-31 homógrafos dos marcadores | corrigido | `9131873` | ordinal, adjetivo "preciso" e particípio "salvo" pelo contexto gramatical; "prova"/"causa" refutados no corpus e mantidos como lacuna; 0 mudança nas 220 saídas reais |
 | V011-GAP-32 contrato de condensação | qualificado em controles; efeito em tarefas reais pendente | este commit | codex 8/8 e 18/18, haiku 6/8 (7/8 post hoc) e 18/18 contra 4/8 e 3/8 do juiz anterior; nenhuma falsa aceitação; verificações de campo sem efeito medido; custo do juízo +25–29% |
+| V011-GAP-33 leituras brasileiras na camada PT-BR | corrigido | este commit | "fixe" verbo, "RS" estado, "Pro" produto e "pô-lo" não são mais PT-PT nem oralidade; diferença nos 1.332 textos: só as 3 ocorrências erradas saem |
+| Leitura semântica dos dados de produto | concluída (58 de 58) | este commit | IMPROVE em marcadores (GAP-31), camada PT-BR (GAP-33) e `kn-crase`; lacunas descritivas anotadas (advérbio em -mente, "foi massa") |
 
 ## Regras da rodada
 
@@ -64,7 +66,8 @@ Identidade Git do mantenedor, sem coautoria de IA nem trailers; sem force push; 
 1. ~~Decisão de contrato pendente (P08 e agora P11):~~ decidido pelo contrato de condensação (V011-GAP-32): enfraquecer um detalhe nunca é autorizado por um pedido de resumo; o retorno ao redator diz isso. Texto original do item: detalhe "enfraquecido" numa condensação pedida exige a mesma justificativa de uma omissão? Registrado no AUDIT; não afrouxar a fidelidade por conta própria.
 2. Terceiro conjunto prospectivo (P16–P22) congelado em `15d6296` antes de qualquer execução; medir v0.10.5 × v0.11 (A1, A2, A3, A3 com juiz) e guardar o resultado, favorável ou não.
 3. P12/P14 (engine com juiz rejeita informalização e resumo para crianças por mudança de sentido real): investigar se o redator recebe o retorno do juiz de forma útil.
-4. Testes herdados: leitura concluída (113 de 113). Falta a leitura dos dados (marcadores, padrões, gírias, packs), benchmarks, corpora e prompts.
+3a. V011-GAP-34: o prompt do redator não carrega o contrato de condensação (manda preservar todo valor mesmo num pedido de resumo). A/B com e sem o bloco, em tarefas reais de resumo (P11, P14, P16, P17 e T-tarefas de resumo), depois que a medição de P16–P22 do código atual terminar; manter só se pagar o custo.
+4. Testes herdados (113 de 113) e dados de produto (58 de 58): leitura concluída. Falta a leitura dos benchmarks, dos prompts (redator e juiz) e dos módulos sem teste direto.
 5. Ponto 4, modalidade: a amostra nova não tem crítico de modalidade; a opção (c) espera rótulos de saídas novas. V011-GAP-26 (entidade derivada) espera textos novos.
 6. P06 (Lei Áurea): entidade falsa por maiúscula antiga e grafia fora da chave; `IMPROVE` só com textos históricos novos rotulados.
 7. A-18 (Skill v0.11 × v0.10.5): P01–P10 e P11–P15 apontam em direções opostas; mais repetições e ablação com e sem `--mode` antes de qualquer conclusão.
