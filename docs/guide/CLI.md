@@ -198,7 +198,7 @@ options:
 ## `voznativa context`
 
 ```text
-usage: voznativa context [-h] [--interpret-prompt] [--task {rewrite,audit,create,profile,compare}] [--genre GENRE] [--channel CHANNEL] [--register REGISTER] [--audience AUDIENCE] [--region REGION] [--region-strength REGION_STRENGTH] [--community COMMUNITY] [--slang-strength SLANG_STRENGTH] [--epoch EPOCH] [--fact FACT] [--voice-sample VOICE_SAMPLE] [--voice-channel VOICE_CHANNEL] [--repo REPO] [--document-profile DOCUMENT_PROFILE] [--attr NAME=VALUE] [--attrs-file ATTRS_FILE] [--context-proposal CONTEXT_PROPOSAL] text
+usage: voznativa context [-h] [--interpret-prompt] [--task {rewrite,audit,create,profile,compare}] [--genre GENRE] [--channel CHANNEL] [--register REGISTER] [--audience AUDIENCE] [--region REGION] [--region-strength REGION_STRENGTH] [--community COMMUNITY] [--slang-strength SLANG_STRENGTH] [--epoch EPOCH] [--fact FACT] [--voice-sample VOICE_SAMPLE] [--voice-channel VOICE_CHANNEL] [--repo REPO] [--document-profile DOCUMENT_PROFILE] [--attr NAME=VALUE] [--attrs-file ATTRS_FILE] [--request-file REQUEST_FILE] [--context-proposal CONTEXT_PROPOSAL] text
 
 positional arguments:
   text
@@ -232,6 +232,9 @@ options:
                         safety fields (facts, protect, judge…) are refused
   --attrs-file ATTRS_FILE
                         JSON object of open task attributes (same rules as --attr)
+  --request-file REQUEST_FILE
+                        the user's request (pedido) read from a UTF-8 file, line breaks kept; the
+                        same as --attr pedido=... for long or structured requests
   --context-proposal CONTEXT_PROPOSAL
                         JSON answer to `voznativa context --interpret-prompt` from an agent;
                         attributes without evidence are dropped and never override the user's
@@ -240,7 +243,7 @@ options:
 ## `voznativa contract`
 
 ```text
-usage: voznativa contract [-h] [--context CONTEXT] [--profile PROFILE] [--set SET] [--compact] [--task {rewrite,audit,create,profile,compare}] [--genre GENRE] [--channel CHANNEL] [--register REGISTER] [--audience AUDIENCE] [--region REGION] [--region-strength REGION_STRENGTH] [--community COMMUNITY] [--slang-strength SLANG_STRENGTH] [--epoch EPOCH] [--fact FACT] [--voice-sample VOICE_SAMPLE] [--voice-channel VOICE_CHANNEL] [--repo REPO] [--document-profile DOCUMENT_PROFILE] [--attr NAME=VALUE] [--attrs-file ATTRS_FILE] [--context-proposal CONTEXT_PROPOSAL] [text]
+usage: voznativa contract [-h] [--context CONTEXT] [--profile PROFILE] [--set SET] [--compact] [--task {rewrite,audit,create,profile,compare}] [--genre GENRE] [--channel CHANNEL] [--register REGISTER] [--audience AUDIENCE] [--region REGION] [--region-strength REGION_STRENGTH] [--community COMMUNITY] [--slang-strength SLANG_STRENGTH] [--epoch EPOCH] [--fact FACT] [--voice-sample VOICE_SAMPLE] [--voice-channel VOICE_CHANNEL] [--repo REPO] [--document-profile DOCUMENT_PROFILE] [--attr NAME=VALUE] [--attrs-file ATTRS_FILE] [--request-file REQUEST_FILE] [--context-proposal CONTEXT_PROPOSAL] [text]
 
 positional arguments:
   text
@@ -276,6 +279,9 @@ options:
                         safety fields (facts, protect, judge…) are refused
   --attrs-file ATTRS_FILE
                         JSON object of open task attributes (same rules as --attr)
+  --request-file REQUEST_FILE
+                        the user's request (pedido) read from a UTF-8 file, line breaks kept; the
+                        same as --attr pedido=... for long or structured requests
   --context-proposal CONTEXT_PROPOSAL
                         JSON answer to `voznativa context --interpret-prompt` from an agent;
                         attributes without evidence are dropped and never override the user's
@@ -413,7 +419,7 @@ options:
 ## `voznativa diagnose`
 
 ```text
-usage: voznativa diagnose [-h] [--mode {PRESERVE,REVIEW,PROOFREAD,POLISH,ADAPT,CREATE}] [--task {rewrite,audit,create,profile,compare}] [--genre GENRE] [--channel CHANNEL] [--register REGISTER] [--audience AUDIENCE] [--region REGION] [--region-strength REGION_STRENGTH] [--community COMMUNITY] [--slang-strength SLANG_STRENGTH] [--epoch EPOCH] [--fact FACT] [--voice-sample VOICE_SAMPLE] [--voice-channel VOICE_CHANNEL] [--repo REPO] [--document-profile DOCUMENT_PROFILE] [--attr NAME=VALUE] [--attrs-file ATTRS_FILE] [--context-proposal CONTEXT_PROPOSAL] text
+usage: voznativa diagnose [-h] [--mode {PRESERVE,REVIEW,PROOFREAD,POLISH,ADAPT,CREATE}] [--task {rewrite,audit,create,profile,compare}] [--genre GENRE] [--channel CHANNEL] [--register REGISTER] [--audience AUDIENCE] [--region REGION] [--region-strength REGION_STRENGTH] [--community COMMUNITY] [--slang-strength SLANG_STRENGTH] [--epoch EPOCH] [--fact FACT] [--voice-sample VOICE_SAMPLE] [--voice-channel VOICE_CHANNEL] [--repo REPO] [--document-profile DOCUMENT_PROFILE] [--attr NAME=VALUE] [--attrs-file ATTRS_FILE] [--request-file REQUEST_FILE] [--context-proposal CONTEXT_PROPOSAL] text
 
 positional arguments:
   text
@@ -447,6 +453,9 @@ options:
                         safety fields (facts, protect, judge…) are refused
   --attrs-file ATTRS_FILE
                         JSON object of open task attributes (same rules as --attr)
+  --request-file REQUEST_FILE
+                        the user's request (pedido) read from a UTF-8 file, line breaks kept; the
+                        same as --attr pedido=... for long or structured requests
   --context-proposal CONTEXT_PROPOSAL
                         JSON answer to `voznativa context --interpret-prompt` from an agent;
                         attributes without evidence are dropped and never override the user's
@@ -674,7 +683,7 @@ options:
 ### `voznativa knowledge select`
 
 ```text
-usage: voznativa knowledge select [-h] [--budget BUDGET] [--task {rewrite,audit,create,profile,compare}] [--genre GENRE] [--channel CHANNEL] [--register REGISTER] [--audience AUDIENCE] [--region REGION] [--region-strength REGION_STRENGTH] [--community COMMUNITY] [--slang-strength SLANG_STRENGTH] [--epoch EPOCH] [--fact FACT] [--voice-sample VOICE_SAMPLE] [--voice-channel VOICE_CHANNEL] [--repo REPO] [--document-profile DOCUMENT_PROFILE] [--attr NAME=VALUE] [--attrs-file ATTRS_FILE] [--context-proposal CONTEXT_PROPOSAL] text
+usage: voznativa knowledge select [-h] [--budget BUDGET] [--task {rewrite,audit,create,profile,compare}] [--genre GENRE] [--channel CHANNEL] [--register REGISTER] [--audience AUDIENCE] [--region REGION] [--region-strength REGION_STRENGTH] [--community COMMUNITY] [--slang-strength SLANG_STRENGTH] [--epoch EPOCH] [--fact FACT] [--voice-sample VOICE_SAMPLE] [--voice-channel VOICE_CHANNEL] [--repo REPO] [--document-profile DOCUMENT_PROFILE] [--attr NAME=VALUE] [--attrs-file ATTRS_FILE] [--request-file REQUEST_FILE] [--context-proposal CONTEXT_PROPOSAL] text
 
 positional arguments:
   text
@@ -707,6 +716,9 @@ options:
                         safety fields (facts, protect, judge…) are refused
   --attrs-file ATTRS_FILE
                         JSON object of open task attributes (same rules as --attr)
+  --request-file REQUEST_FILE
+                        the user's request (pedido) read from a UTF-8 file, line breaks kept; the
+                        same as --attr pedido=... for long or structured requests
   --context-proposal CONTEXT_PROPOSAL
                         JSON answer to `voznativa context --interpret-prompt` from an agent;
                         attributes without evidence are dropped and never override the user's
@@ -841,7 +853,7 @@ options:
 ## `voznativa plan`
 
 ```text
-usage: voznativa plan [-h] [--mode {PRESERVE,REVIEW,PROOFREAD,POLISH,ADAPT}] [--profile PROFILE] [--set SET] [--task {rewrite,audit,create,profile,compare}] [--genre GENRE] [--channel CHANNEL] [--register REGISTER] [--audience AUDIENCE] [--region REGION] [--region-strength REGION_STRENGTH] [--community COMMUNITY] [--slang-strength SLANG_STRENGTH] [--epoch EPOCH] [--fact FACT] [--voice-sample VOICE_SAMPLE] [--voice-channel VOICE_CHANNEL] [--repo REPO] [--document-profile DOCUMENT_PROFILE] [--attr NAME=VALUE] [--attrs-file ATTRS_FILE] [--context-proposal CONTEXT_PROPOSAL] [--protect PROTECT] [--protect-file PROTECT_FILE] text
+usage: voznativa plan [-h] [--mode {PRESERVE,REVIEW,PROOFREAD,POLISH,ADAPT}] [--profile PROFILE] [--set SET] [--task {rewrite,audit,create,profile,compare}] [--genre GENRE] [--channel CHANNEL] [--register REGISTER] [--audience AUDIENCE] [--region REGION] [--region-strength REGION_STRENGTH] [--community COMMUNITY] [--slang-strength SLANG_STRENGTH] [--epoch EPOCH] [--fact FACT] [--voice-sample VOICE_SAMPLE] [--voice-channel VOICE_CHANNEL] [--repo REPO] [--document-profile DOCUMENT_PROFILE] [--attr NAME=VALUE] [--attrs-file ATTRS_FILE] [--request-file REQUEST_FILE] [--context-proposal CONTEXT_PROPOSAL] [--protect PROTECT] [--protect-file PROTECT_FILE] text
 
 positional arguments:
   text
@@ -879,6 +891,9 @@ options:
                         safety fields (facts, protect, judge…) are refused
   --attrs-file ATTRS_FILE
                         JSON object of open task attributes (same rules as --attr)
+  --request-file REQUEST_FILE
+                        the user's request (pedido) read from a UTF-8 file, line breaks kept; the
+                        same as --attr pedido=... for long or structured requests
   --context-proposal CONTEXT_PROPOSAL
                         JSON answer to `voznativa context --interpret-prompt` from an agent;
                         attributes without evidence are dropped and never override the user's
@@ -916,7 +931,7 @@ options:
 ## `voznativa refs`
 
 ```text
-usage: voznativa refs [-h] [--contract CONTRACT] [--budget BUDGET] [--task {rewrite,audit,create,profile,compare}] [--genre GENRE] [--channel CHANNEL] [--register REGISTER] [--audience AUDIENCE] [--region REGION] [--region-strength REGION_STRENGTH] [--community COMMUNITY] [--slang-strength SLANG_STRENGTH] [--epoch EPOCH] [--fact FACT] [--voice-sample VOICE_SAMPLE] [--voice-channel VOICE_CHANNEL] [--repo REPO] [--document-profile DOCUMENT_PROFILE] [--attr NAME=VALUE] [--attrs-file ATTRS_FILE] [--context-proposal CONTEXT_PROPOSAL] [text]
+usage: voznativa refs [-h] [--contract CONTRACT] [--budget BUDGET] [--task {rewrite,audit,create,profile,compare}] [--genre GENRE] [--channel CHANNEL] [--register REGISTER] [--audience AUDIENCE] [--region REGION] [--region-strength REGION_STRENGTH] [--community COMMUNITY] [--slang-strength SLANG_STRENGTH] [--epoch EPOCH] [--fact FACT] [--voice-sample VOICE_SAMPLE] [--voice-channel VOICE_CHANNEL] [--repo REPO] [--document-profile DOCUMENT_PROFILE] [--attr NAME=VALUE] [--attrs-file ATTRS_FILE] [--request-file REQUEST_FILE] [--context-proposal CONTEXT_PROPOSAL] [text]
 
 positional arguments:
   text
@@ -950,6 +965,9 @@ options:
                         safety fields (facts, protect, judge…) are refused
   --attrs-file ATTRS_FILE
                         JSON object of open task attributes (same rules as --attr)
+  --request-file REQUEST_FILE
+                        the user's request (pedido) read from a UTF-8 file, line breaks kept; the
+                        same as --attr pedido=... for long or structured requests
   --context-proposal CONTEXT_PROPOSAL
                         JSON answer to `voznativa context --interpret-prompt` from an agent;
                         attributes without evidence are dropped and never override the user's
@@ -1008,7 +1026,7 @@ options:
 ## `voznativa rewrite`
 
 ```text
-usage: voznativa rewrite [-h] [--profile PROFILE] [--set SET] [--budget BUDGET] [--task {rewrite,audit,create,profile,compare}] [--genre GENRE] [--channel CHANNEL] [--register REGISTER] [--audience AUDIENCE] [--region REGION] [--region-strength REGION_STRENGTH] [--community COMMUNITY] [--slang-strength SLANG_STRENGTH] [--epoch EPOCH] [--fact FACT] [--voice-sample VOICE_SAMPLE] [--voice-channel VOICE_CHANNEL] [--repo REPO] [--document-profile DOCUMENT_PROFILE] [--attr NAME=VALUE] [--attrs-file ATTRS_FILE] [--context-proposal CONTEXT_PROPOSAL] [--protect PROTECT] [--protect-file PROTECT_FILE] [--cmd CMD] [--emulate] [--candidate CANDIDATE] [--judge-cmd JUDGE_CMD] [--api-url API_URL] [--api-model API_MODEL] [--api-key-env API_KEY_ENV] [--api-allow-remote] [--judge-api-url JUDGE_API_URL] [--judge-api-model JUDGE_API_MODEL] [--attempts ATTEMPTS] [--candidates CANDIDATES] [--timeout TIMEOUT] [--provider-env {inherit,minimal}] [--provider-env-allow PROVIDER_ENV_ALLOW] [--text-only] [--judge-votes JUDGE_VOTES] [--force] [--long-form {auto,on,off}] [--segment-words SEGMENT_WORDS] [--max-calls MAX_CALLS] [--docx-out DOCX_OUT] [--dry-run] [--mode {PRESERVE,REVIEW,PROOFREAD,POLISH,ADAPT}] [--rewrite-verse] [--html-out HTML_OUT] text
+usage: voznativa rewrite [-h] [--profile PROFILE] [--set SET] [--budget BUDGET] [--task {rewrite,audit,create,profile,compare}] [--genre GENRE] [--channel CHANNEL] [--register REGISTER] [--audience AUDIENCE] [--region REGION] [--region-strength REGION_STRENGTH] [--community COMMUNITY] [--slang-strength SLANG_STRENGTH] [--epoch EPOCH] [--fact FACT] [--voice-sample VOICE_SAMPLE] [--voice-channel VOICE_CHANNEL] [--repo REPO] [--document-profile DOCUMENT_PROFILE] [--attr NAME=VALUE] [--attrs-file ATTRS_FILE] [--request-file REQUEST_FILE] [--context-proposal CONTEXT_PROPOSAL] [--protect PROTECT] [--protect-file PROTECT_FILE] [--cmd CMD] [--emulate] [--candidate CANDIDATE] [--judge-cmd JUDGE_CMD] [--api-url API_URL] [--api-model API_MODEL] [--api-key-env API_KEY_ENV] [--api-allow-remote] [--judge-api-url JUDGE_API_URL] [--judge-api-model JUDGE_API_MODEL] [--attempts ATTEMPTS] [--candidates CANDIDATES] [--timeout TIMEOUT] [--provider-env {inherit,minimal}] [--provider-env-allow PROVIDER_ENV_ALLOW] [--text-only] [--judge-votes JUDGE_VOTES] [--force] [--long-form {auto,on,off}] [--segment-words SEGMENT_WORDS] [--max-calls MAX_CALLS] [--docx-out DOCX_OUT] [--dry-run] [--mode {PRESERVE,REVIEW,PROOFREAD,POLISH,ADAPT}] [--rewrite-verse] [--html-out HTML_OUT] text
 
 positional arguments:
   text                  text to rewrite (or the request, with --task create)
@@ -1043,6 +1061,9 @@ options:
                         safety fields (facts, protect, judge…) are refused
   --attrs-file ATTRS_FILE
                         JSON object of open task attributes (same rules as --attr)
+  --request-file REQUEST_FILE
+                        the user's request (pedido) read from a UTF-8 file, line breaks kept; the
+                        same as --attr pedido=... for long or structured requests
   --context-proposal CONTEXT_PROPOSAL
                         JSON answer to `voznativa context --interpret-prompt` from an agent;
                         attributes without evidence are dropped and never override the user's
@@ -1106,7 +1127,7 @@ options:
 ## `voznativa rewrite-prompt`
 
 ```text
-usage: voznativa rewrite-prompt [-h] [--profile PROFILE] [--set SET] [--budget BUDGET] [--task {rewrite,audit,create,profile,compare}] [--genre GENRE] [--channel CHANNEL] [--register REGISTER] [--audience AUDIENCE] [--region REGION] [--region-strength REGION_STRENGTH] [--community COMMUNITY] [--slang-strength SLANG_STRENGTH] [--epoch EPOCH] [--fact FACT] [--voice-sample VOICE_SAMPLE] [--voice-channel VOICE_CHANNEL] [--repo REPO] [--document-profile DOCUMENT_PROFILE] [--attr NAME=VALUE] [--attrs-file ATTRS_FILE] [--context-proposal CONTEXT_PROPOSAL] [--protect PROTECT] [--protect-file PROTECT_FILE] [--inline-refs] [--mode {PRESERVE,REVIEW,PROOFREAD,POLISH,ADAPT}] text
+usage: voznativa rewrite-prompt [-h] [--profile PROFILE] [--set SET] [--budget BUDGET] [--task {rewrite,audit,create,profile,compare}] [--genre GENRE] [--channel CHANNEL] [--register REGISTER] [--audience AUDIENCE] [--region REGION] [--region-strength REGION_STRENGTH] [--community COMMUNITY] [--slang-strength SLANG_STRENGTH] [--epoch EPOCH] [--fact FACT] [--voice-sample VOICE_SAMPLE] [--voice-channel VOICE_CHANNEL] [--repo REPO] [--document-profile DOCUMENT_PROFILE] [--attr NAME=VALUE] [--attrs-file ATTRS_FILE] [--request-file REQUEST_FILE] [--context-proposal CONTEXT_PROPOSAL] [--protect PROTECT] [--protect-file PROTECT_FILE] [--inline-refs] [--mode {PRESERVE,REVIEW,PROOFREAD,POLISH,ADAPT}] text
 
 positional arguments:
   text                  text to rewrite (or the request, with --task create)
@@ -1141,6 +1162,9 @@ options:
                         safety fields (facts, protect, judge…) are refused
   --attrs-file ATTRS_FILE
                         JSON object of open task attributes (same rules as --attr)
+  --request-file REQUEST_FILE
+                        the user's request (pedido) read from a UTF-8 file, line breaks kept; the
+                        same as --attr pedido=... for long or structured requests
   --context-proposal CONTEXT_PROPOSAL
                         JSON answer to `voznativa context --interpret-prompt` from an agent;
                         attributes without evidence are dropped and never override the user's
@@ -1157,7 +1181,7 @@ options:
 ## `voznativa route`
 
 ```text
-usage: voznativa route [-h] [--task {rewrite,audit,create,profile,compare}] [--genre GENRE] [--channel CHANNEL] [--register REGISTER] [--audience AUDIENCE] [--region REGION] [--region-strength REGION_STRENGTH] [--community COMMUNITY] [--slang-strength SLANG_STRENGTH] [--epoch EPOCH] [--fact FACT] [--voice-sample VOICE_SAMPLE] [--voice-channel VOICE_CHANNEL] [--repo REPO] [--document-profile DOCUMENT_PROFILE] [--attr NAME=VALUE] [--attrs-file ATTRS_FILE] [--context-proposal CONTEXT_PROPOSAL] text
+usage: voznativa route [-h] [--task {rewrite,audit,create,profile,compare}] [--genre GENRE] [--channel CHANNEL] [--register REGISTER] [--audience AUDIENCE] [--region REGION] [--region-strength REGION_STRENGTH] [--community COMMUNITY] [--slang-strength SLANG_STRENGTH] [--epoch EPOCH] [--fact FACT] [--voice-sample VOICE_SAMPLE] [--voice-channel VOICE_CHANNEL] [--repo REPO] [--document-profile DOCUMENT_PROFILE] [--attr NAME=VALUE] [--attrs-file ATTRS_FILE] [--request-file REQUEST_FILE] [--context-proposal CONTEXT_PROPOSAL] text
 
 positional arguments:
   text
@@ -1189,6 +1213,9 @@ options:
                         safety fields (facts, protect, judge…) are refused
   --attrs-file ATTRS_FILE
                         JSON object of open task attributes (same rules as --attr)
+  --request-file REQUEST_FILE
+                        the user's request (pedido) read from a UTF-8 file, line breaks kept; the
+                        same as --attr pedido=... for long or structured requests
   --context-proposal CONTEXT_PROPOSAL
                         JSON answer to `voznativa context --interpret-prompt` from an agent;
                         attributes without evidence are dropped and never override the user's

@@ -33,8 +33,12 @@ SOURCES = ("explicit", "agent_proposed", "document", "standard", "inferred", "ge
 _RANK = {s: i for i, s in enumerate(SOURCES)}           # lower wins
 MAX_ATTRIBUTES = 40
 MAX_VALUE_CHARS = 200
-# The user's request is free text, not a short attribute value: it has its own limit (v0.11, V011-GAP-25).
-MAX_FREE_TEXT_CHARS = 2000
+# The user's request is free text, not a short attribute value (v0.11, V011-GAP-25/29). Its limit is a guard
+# against a document or a style guide pasted where an instruction goes, not a context budget: the request is sent
+# whole in every writer call, every judge vote and every unit of a long document, so its cost is multiplied by the
+# call budget the dry run reports. 12000 characters is about 3000 tokens, half of the 6000-word reference budget of
+# one writer call (engine.rewrite budget_words); material longer than that belongs in the text or in --fact.
+MAX_FREE_TEXT_CHARS = 12000
 NAME_RE = re.compile(r"^[a-z][a-z0-9_]{0,39}$")
 # Fields that only dedicated flags may set; an open attribute with these names is refused.
 RESERVED = frozenset({
@@ -75,6 +79,21 @@ def _fold(text: str) -> str:
 
 def normalize_name(name: str) -> str:
     return re.sub(r"[\s\-]+", "_", _fold(str(name)))
+
+
+def _clean_free_text(value):
+    """The request as the user wrote it: line breaks kept (numbered or listed constraints stay apart), line endings
+    normalized, trailing spaces removed. A list (an older parser or an agent) is joined as one text."""
+    if isinstance(value, (list, tuple)):
+        value = ", ".join(str(v) for v in value)
+    if not isinstance(value, str):
+        raise ValueError(f"unsupported value type {type(value).__name__} (the request is text)")
+    value = "\n".join(line.rstrip() for line in value.replace("\r\n", "\n").replace("\r", "\n").split("\n")).strip()
+    if not value:
+        raise ValueError("empty value")
+    if len(value) > MAX_FREE_TEXT_CHARS:
+        raise ValueError(f"value longer than {MAX_FREE_TEXT_CHARS} characters ({len(value)})")
+    return value
 
 
 def _clean_value(value, limit: int = MAX_VALUE_CHARS):
@@ -135,13 +154,16 @@ def _admit(raw: dict | None, source: str, confidence: str) -> tuple[dict, list[d
                              "reason": "reserved safety field: set it with its own option, not as an attribute"})
             continue
         try:
-            clean = _clean_value(value, MAX_FREE_TEXT_CHARS if key in FREE_TEXT else MAX_VALUE_CHARS)
+            clean = _clean_free_text(value) if key in FREE_TEXT else _clean_value(value)
         except ValueError as error:
             if key in FREE_TEXT and source == "explicit":
                 # The user's own request is never dropped silently: the writer and the judge would run as if
                 # nothing had been asked (V011-GAP-25).
-                raise ValueError(f"o pedido (--attr {name}=...) não pôde ser lido: {error}; "
-                                 f"encurte-o para até {MAX_FREE_TEXT_CHARS} caracteres") from error
+                raise ValueError(f"o pedido ({name}) não pôde ser lido: {error}. O limite de {MAX_FREE_TEXT_CHARS} "
+                                 "caracteres protege contra um documento ou guia colado no lugar de uma instrução "
+                                 "(o pedido vai inteiro em cada chamada do redator e do juiz): deixe no pedido só a "
+                                 "instrução e passe o material de referência com --fact, ou o texto como entrada"
+                                 ) from error
             rejected.append({"name": key, "source": source, "reason": str(error)})
             continue
         accepted[key] = {"value": clean, "source": source, "confidence": confidence}

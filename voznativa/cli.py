@@ -226,6 +226,8 @@ def _contract_args(p):
                         "request, which is free text read by the writer and the judge. Context for the writer, "
                         "never a rule that edits text; safety fields (facts, protect, judge…) are refused")
     p.add_argument("--attrs-file", help="JSON object of open task attributes (same rules as --attr)")
+    p.add_argument("--request-file", help="the user's request (pedido) read from a UTF-8 file, line breaks kept; "
+                                          "the same as --attr pedido=... for long or structured requests")
     p.add_argument("--context-proposal", help="JSON answer to `voznativa context --interpret-prompt` from an "
                                               "agent; attributes without evidence are dropped and never "
                                               "override the user's")
@@ -240,6 +242,14 @@ def _task_attributes(args) -> tuple[dict, dict | None]:
             raise ValueError("--attrs-file must hold a JSON object")
         attrs.update(data)
     attrs.update(parse_pairs(getattr(args, "attr", None)))
+    if getattr(args, "request_file", None):
+        request = _read(args.request_file)
+        given = {k: v for k, v in attrs.items() if k.strip().lower() == "pedido"}
+        if any(str(v).strip() != request.strip() for v in given.values()):
+            raise ValueError("pedido given twice with different texts (--request-file and --attr/--attrs-file)")
+        for k in given:
+            del attrs[k]
+        attrs["pedido"] = request
     proposal = (validate_proposal(json.loads(_read(args.context_proposal)))
                 if getattr(args, "context_proposal", None) else None)
     return attrs, proposal
@@ -712,6 +722,13 @@ def _rewrite_dry_run(args, text: str, context: dict, resolved: dict) -> int:
                            "env": args.provider_env},
               # where each non-default option came from; values are not echoed (a command line may hold a path)
               "config_sources": {k: v["source"] for k, v in resolved.items() if v["source"] != "default"}}
+    requested = _request_of(context)
+    if requested:
+        # V011-GAP-29: the request is never cut; it is sent whole in every writer call and judge vote, so its
+        # size multiplies by the call budget. The text itself is not echoed.
+        from .task_context import MAX_FREE_TEXT_CHARS
+        report["request"] = {"chars": len(requested), "lines": requested.count("\n") + 1,
+                             "limit_chars": MAX_FREE_TEXT_CHARS, "sent_whole_in_every_call": True}
     if long_form:
         from .document import Limits, build_plan
         doc = build_plan(text, context, Limits(segment_words=args.segment_words), verse_explicit=args.rewrite_verse)
