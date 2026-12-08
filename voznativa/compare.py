@@ -1911,8 +1911,39 @@ def _dropped_between_kept(entry, src, adjacent: set, kept: set) -> bool:
     return pair in adjacent
 
 
+_INNER_SPLIT = re.compile(r"(?<=[.!?…])\s+")
+_DIALOGUE_DASH = re.compile(r"(?:(?<=\s)|^)[-–—]+(?=\s|$)")
+
+
+def _flat(text: str) -> str:
+    """Lower-cased text with whitespace collapsed and standalone dialogue dashes removed."""
+    return _norm_sentence(_DIALOGUE_DASH.sub(" ", text))
+
+
+def _dropped_inside_units(src, candidate_flat: str) -> list[str]:
+    """v0.11 (V011-GAP-27): the structural evidence of ``_dropped_between_kept`` at the level of the sentences
+    inside the ledger units (a dialogue turn is one unit, so a sentence removed inside it, or at its edge, was
+    invisible): a sentence of 3+ words is gone while the sentences before and after it now stand together word for
+    word in the candidate. A paraphrase or a punctuation edit keeps the sentence between them, so it is not
+    reported."""
+    raw = [p for e in src.entries for p in _INNER_SPLIT.split(e.sentence.text.strip()) if _flat(p)]
+    parts = [_flat(p) for p in raw]
+    whole = {_flat(e.sentence.text) for e in src.entries}
+    dropped = []
+    for k in range(1, len(parts) - 1):
+        if parts[k] in whole or len(parts[k].split()) < 3 or parts[k] in candidate_flat:
+            continue                          # whole units are the job of _dropped_between_kept
+        if parts[k - 1] + " " + parts[k + 1] in candidate_flat:
+            dropped.append(raw[k])
+    return dropped
+
+
 def _coverage_issues(src, out) -> list[dict]:
     issues = []
+    for part in _dropped_inside_units(src, _flat(" ".join(e.sentence.text for e in out.entries))):
+        issues.append(_issue("sentence_dropped", "major",
+                             "the sentences before and after it are kept word for word and now stand together: "
+                             "this sentence was removed", sentence=part))
     out_stems, src_stems = out.stems(), src.stems()
     index: dict[str, list[int]] = {}
     for j, entry in enumerate(out.entries):
@@ -1923,6 +1954,12 @@ def _coverage_issues(src, out) -> list[dict]:
     for entry in src.entries:
         stems = set(entry.stems)
         if len(stems) < MIN_STEMS_FOR_COVERAGE:
+            # v0.11 (V011-GAP-27): the structural check rests on the neighbours, not on content words, so a
+            # short sentence ("Leia com calma.") removed between two kept sentences is still seen.
+            if _dropped_between_kept(entry, src, adjacent, kept):
+                issues.append(_issue("sentence_dropped", "major",
+                                     "the sentences before and after it are kept word for word and are now "
+                                     "adjacent: this sentence was removed", sentence=entry.sentence.text))
             continue
         coverage = len(stems & out_stems) / len(stems)
         if coverage < OMISSION_MAX_COVERAGE:
