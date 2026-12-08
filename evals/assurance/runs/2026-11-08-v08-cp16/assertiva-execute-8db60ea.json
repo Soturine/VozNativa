@@ -1697,7 +1697,7 @@
             "evals/test_v08_doc_validator.py::PlantedDefects::test_broken_link": "PASSED",
             "evals/test_v08_doc_validator.py::PlantedDefects::test_controls_are_clean": "PASSED",
             "evals/test_v08_doc_validator.py::PlantedDefects::test_missing_anchor": "PASSED",
-            "evals/test_v08_doc_validator.py::PlantedDefects::test_personal_paths[(body='Em /home/ana/projeto/\\n')]": "PASSED",
+            "evals/test_v08_doc_validator.py::PlantedDefects::test_personal_paths[(body='Em /home/fulano/projeto/\\n')]": "PASSED",
             "evals/test_v08_doc_validator.py::PlantedDefects::test_personal_paths[(body='Em C:/Users/maria/x\\n')]": "PASSED",
             "evals/test_v08_doc_validator.py::PlantedDefects::test_personal_paths[(body='Em <HOME>\\\\docs\\n')]": "PASSED",
             "evals/test_v08_doc_validator.py::PlantedDefects::test_secrets[(token='-----BEG')]": "PASSED",

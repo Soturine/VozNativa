@@ -17,7 +17,7 @@ Varredura feita nesta rodada, sem achado: nome de usuário local e e-mail pessoa
 
 * **Causa:** o comando gravado tem os caminhos tirados com ou sem `--redact` (teste vermelho antes: `evals/test_privacy.py`, `test_command_paths_are_stripped_even_without_redact`).
 * **5 relatórios de integração:** `command[0]` passou por `voznativa.redact.strip_paths` (vira `<path>/<executável>`); nenhum outro campo mudou. Cada arquivo ganhou o bloco `sanitization` com data, campo alterado, método, motivo e o `sha256` do arquivo como estava commitado antes (conferível com `git show <commit anterior>:<arquivo>`).
-* **Fixture:** a pasta de usuário de exemplo virou `ana`, como nos outros testes de privacidade.
+* **Fixture:** as pastas de usuário de exemplo viraram `fulano` e `alice`, marcadores genéricos que o gate reconhece como não pessoais.
 * **6 relatórios do Assertiva:** as 11 ocorrências nos ids dos testes da fixture foram trocadas pelo novo nome; cada entrada do `MANIFEST.json` ganhou `resanitized` com o `published_sha256` anterior, o que foi trocado e quantas ocorrências, e o `published_sha256` foi atualizado. O `raw_sha256` (saída bruta original, nunca publicada) não mudou.
 * **Lista de bloqueio:** o nome saiu; nomes e identificadores passam a vir de `--terms-file`, arquivo fora do repositório, como em `privacy_gate.py`.
 * **Testes de integridade** (`evals/test_v011_privacy_records.py`): todo `published_sha256` de todo manifesto confere com o arquivo; toda ressanitização guarda o hash anterior e o motivo; nenhum relatório de integração tem caminho absoluto no comando.

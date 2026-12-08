@@ -8,13 +8,13 @@
       "command": "assertiva audit <clone 8db60ea> --execute --output json",
       "exit_code": 0,
       "raw_sha256": "3101b0b33a21e72336eae229ff66902bfbdbd030e26ffa70891590ed23d59d87",
-      "published_sha256": "47c1702addccc95012703f5b5b198828949afa38b4806f92b6f4aba0c6f3f5cb",
+      "published_sha256": "dd421113c8c99fd4421353a627db4bc91a8b3bb230301ce1ea379385f47e4922",
       "sanitized": true,
       "resanitized": {
         "release": "v0.11.0",
         "date": "2026-12-08",
         "previous_published_sha256": "22a57993644a99e8653c4da63436f3c6581ebd3d3e6e6d8224f6948f5a8792d9",
-        "replaced": "the user-folder name inside recorded test ids of a privacy fixture (test_v08_doc_validator test_personal_paths), renamed to 'ana' in the fixture itself (V011-GAP-28)",
+        "replaced": "the user-folder name inside recorded test ids of a privacy fixture (test_v08_doc_validator test_personal_paths), renamed to 'fulano', a generic placeholder in the fixture itself (V011-GAP-28)",
         "occurrences": 1
       }
     },
