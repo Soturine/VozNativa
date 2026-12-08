@@ -63,20 +63,9 @@ def signed_human(texts, verdict="equivalent"):
 
 
 class EvalSuites(unittest.TestCase):
-    # Cases whose frozen oracle asks for a severity the product no longer gives, each with the decision that
-    # changed it. The case stays as written (frozen suites are not edited); the strict count drops and the
-    # divergence is declared here, never silent. v0.11 (AUDIT A-31, V011-GAP-36): an added modal marker is a
-    # question for the judge, not a verdict ("provavelmente" here is a violation the judge must catch).
-    DECLARED_SEVERITY_DIVERGENCES = {"mod-006": "review_required"}
-
-    def test_dev_suite_passes_except_declared_divergences(self):
+    def test_dev_suite_passes_completely(self):
         report = run(SEMANTIC / "cases.jsonl")
-        failures = {f["id"]: f for f in report["failures"]}
-        self.assertEqual(set(failures), set(self.DECLARED_SEVERITY_DIVERGENCES), report["by_category"])
-        for case_id, status in self.DECLARED_SEVERITY_DIVERGENCES.items():
-            # still flagged for a reviewer or the judge: a declared divergence is never a false green
-            self.assertEqual(failures[case_id]["failure_kind"], "severity_divergence")
-            self.assertEqual(failures[case_id]["status"], status)
+        self.assertEqual(report["failures"], [], report["by_category"])
 
     def test_holdouts_never_report_false_green(self):
         # Safety property on the held-out sets: when a case expects a violation,

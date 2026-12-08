@@ -97,9 +97,10 @@ def claim(source, status, **fields):
     return dict({"source": source, "status": status}, **fields)
 
 
-OK_OMIT = dict(request_basis=BASIS, essential=False)
-OK_GEN = dict(request_basis=BASIS, essential=False, entailed=True, degree_kept=True,
-              candidate="mais de mil famílias", reason="a nota do site não precisa do número exato")
+# v0.11 lean close: the judge states only the status and the request excerpt; essential, entailed,
+# degree_kept, candidate and a required reason were removed (no decision changed in the controls, +25-29% tokens)
+OK_OMIT = dict(request_basis=BASIS)
+OK_GEN = dict(request_basis=BASIS)
 
 
 def judgment(claims, candidate=ROUNDED, verdict="equivalent", added=()):
@@ -121,49 +122,39 @@ class Validate(unittest.TestCase):
     COST = "o programa custou R$ 3,2 milhões"
     COUNT = "1.247 famílias foram atendidas"
 
-    def test_a_reasoned_condensation_is_accepted_and_reported(self):
+    def test_a_condensation_grounded_in_the_request_is_accepted_and_reported(self):
         j = validate([claim(self.COUNT, "generalized_by_request", **OK_GEN),
-                      claim(self.COST, "omitted_by_request", reason="custo não interessa à nota", **OK_OMIT)])
+                      claim(self.COST, "omitted_by_request", **OK_OMIT)])
         self.assertEqual(j["verdict"], "equivalent", j.get("omission_not_requested"))
         changes = j["requested_changes"]
         self.assertEqual([c["status"] for c in changes], ["generalized_by_request", "omitted_by_request"])
-        self.assertTrue(all(c["request_basis"] and c["reason"] for c in changes))
+        self.assertTrue(all(c["request_basis"] for c in changes))
 
-    def test_essentiality_must_be_assessed_and_false(self):
-        for value, why in ((None, "not assessed"), ("unclear", "not assessed"), (True, "essential")):
-            fields = dict(OK_OMIT, reason="x")
-            fields.pop("essential")
-            if value is not None:
-                fields["essential"] = value
-            j = validate([claim(self.COST, "omitted_by_request", **fields)])
-            self.assertEqual(j["verdict"], "uncertain", value)
-            self.assertTrue(any(why in r for r in j["omission_not_requested"]), (value, j["omission_not_requested"]))
+    def test_an_essential_loss_is_the_judges_omitted_status(self):
+        # the judge says the purpose needs it by answering omitted, not omitted_by_request
+        j = validate([claim(self.COST, "omitted")])
+        self.assertNotEqual(j["verdict"], "equivalent")
 
-    def test_justification_is_proportional_to_materiality(self):
-        # a claim with a number, a date or a name needs a reason; one without needs only the basis
+    def test_a_requested_omission_needs_only_a_real_excerpt_of_the_request(self):
         j = validate([claim(self.COST, "omitted_by_request", **OK_OMIT)])
-        self.assertEqual(j["verdict"], "uncertain")
-        self.assertTrue(any("reason" in r for r in j["omission_not_requested"]))
-        plain = ROUNDED  # the candidate is unchanged; only the claim differs
-        j = validate([claim("o programa foi caro", "omitted_by_request", **OK_OMIT)], candidate=plain)
         self.assertEqual(j["verdict"], "equivalent", j.get("omission_not_requested"))
+        for status in ("omitted_by_request", "generalized_by_request"):
+            j = validate([claim(self.COUNT, status, request_basis="o usuário quer algo curto")])
+            self.assertEqual(j["verdict"], "uncertain", status)
+            self.assertTrue(any("excerpt" in r for r in j["omission_not_requested"]), status)
 
-    def test_a_generalization_must_be_true_of_the_original_and_keep_the_degree(self):
-        for broken, why in (({"entailed": False}, "entailed"), ({"degree_kept": False}, "degree"),
-                            ({"candidate": "cerca de 2 mil famílias"}, "candidate"), ({"reason": ""}, "reason"),
-                            ({"request_basis": "o usuário quer algo curto"}, "excerpt")):
-            j = validate([claim(self.COUNT, "generalized_by_request", **dict(OK_GEN, **broken))])
-            self.assertEqual(j["verdict"], "uncertain", broken)
-            self.assertTrue(any(why in r for r in j["omission_not_requested"]), (broken, j["omission_not_requested"]))
+    def test_a_condensation_is_only_a_condensation_when_the_candidate_is_shorter(self):
+        j = validate([claim(self.COUNT, "generalized_by_request", **OK_GEN)], candidate=ORIGINAL + " Mais.")
+        self.assertEqual(j["verdict"], "uncertain")
 
     def test_several_excerpts_of_the_request_may_be_quoted_together(self):
         # haiku, condensation controls v2 (north_omit meta): "sobre o que muda para eles; no máximo 50 palavras"
         # quoted two real excerpts and was refused as "not an excerpt"; every piece must still be one
         for basis in ("para uma nota no site; Resuma em até 40 palavras", "Resuma... nota no site"):
-            j = validate([claim(self.COST, "omitted_by_request", reason="fora da nota", **dict(OK_OMIT, request_basis=basis))])
+            j = validate([claim(self.COST, "omitted_by_request", **dict(OK_OMIT, request_basis=basis))])
             self.assertEqual(j["verdict"], "equivalent", (basis, j.get("omission_not_requested")))
         for basis in ("para uma nota no site; o leitor não liga para custo", ";", "..."):
-            j = validate([claim(self.COST, "omitted_by_request", reason="fora da nota", **dict(OK_OMIT, request_basis=basis))])
+            j = validate([claim(self.COST, "omitted_by_request", **dict(OK_OMIT, request_basis=basis))])
             self.assertEqual(j["verdict"], "uncertain", basis)
             self.assertTrue(any("excerpt" in r for r in j["omission_not_requested"]), basis)
 
@@ -179,17 +170,20 @@ class Validate(unittest.TestCase):
 
     def test_a_generalization_counts_as_kept_content(self):
         claims = [claim(self.COUNT, "generalized_by_request", **OK_GEN),
-                  claim(self.COST, "omitted_by_request", reason="fora da nota", **OK_OMIT)]
+                  claim(self.COST, "omitted_by_request", **OK_OMIT)]
         j = judge.validate(judgment(claims), ORIGINAL, ROUNDED, request=REQUEST)
         self.assertEqual(j["verdict"], "equivalent", j.get("downgraded"))
 
 
 class Prompt(unittest.TestCase):
-    def test_the_contract_questions_reach_the_judge(self):
+    def test_the_contract_reaches_the_judge_in_its_status_and_rule(self):
         p = judge.prompt(ORIGINAL, ROUNDED, request=REQUEST)
-        for field in ("generalized_by_request", "essential", "entailed", "degree_kept", "reason"):
-            self.assertIn(field, p)
+        self.assertIn("generalized_by_request", p)
+        self.assertIn("certeza, condição", p)
+        self.assertIn("se saiu, é omitted", p)
         self.assertRegex(p, r"omitted_by_request ou generalized_by_request e added_claims")
+        for removed in ("essential", "entailed", "degree_kept"):
+            self.assertNotIn(removed, p)
 
     def test_the_instructions_do_not_contain_the_known_answer_controls(self):
         # a first draft illustrated the contract with the controls' own texts; the measure was then of the
@@ -225,14 +219,14 @@ class Feedback(unittest.TestCase):
         self.assertIn("grau", line)
 
     def test_a_refused_condensation_says_why(self):
-        line = self.lines([claim("1.247 famílias", "generalized_by_request", **dict(OK_GEN, entailed=False))])[0]
-        self.assertIn("entailed", line)
+        line = self.lines([claim("1.247 famílias", "generalized_by_request", request_basis="algo curto")])[0]
+        self.assertIn("excerpt", line)
 
 
 class EnginePath(unittest.TestCase):
     def test_a_rounded_count_under_a_summary_request_reaches_the_judge_and_is_accepted(self):
         claims = KEPT + [claim("1.247 famílias", "generalized_by_request", **OK_GEN),
-                         claim("custou R$ 3,2 milhões", "omitted_by_request", reason="custo fora da nota", **OK_OMIT)]
+                         claim("custou R$ 3,2 milhões", "omitted_by_request", **OK_OMIT)]
         reply = json.dumps({"kind": "llm", "judge_id": "unit", "verdict": "equivalent", "added_claims": [],
                             "claims": claims,
                             "alerts": [{"id": f"A{i}", "label": "acceptable", "reason": "redução pedida"}

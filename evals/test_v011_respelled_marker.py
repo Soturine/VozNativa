@@ -1,15 +1,14 @@
-"""v0.11 prospective set 3 (P21, V011-GAP-36): an added modal marker is a question, not a verdict.
+"""Known limitation pinned at the v0.11.0 close (V011-GAP-36, deferred to v0.12).
 
-"Revise esta mensagem... corrija só erros de escrita": the engine's candidate fixed "concerteza" ->
-"com certeza" and "pudé" -> "puder", the same text the Skill and the direct model returned. The gate read a
-certainty and a possibility marker added (0 -> 1), both critical, and the engine returned the original in
-all four engine runs. Same mechanism as the 8 acceptable additions of the development labels (AUDIT,
-"Autoridade dos sinais críticos"): the source already said it, in a form the list does not have.
+Prospective P21 ("corrija só erros de escrita"): correcting "concerteza" -> "com certeza" and "pudé" -> "puder"
+reads as a certainty and a possibility marker added (critical), and the engine returns the original. The
+same mechanism explains half of the critical modal additions in the development labels (AUDIT A-31).
 
-Decision (AUDIT option c, chosen over a spelling-distance rule fitted to this case): a modal marker
-**added** in an aligned sentence is ``major`` and goes to the judge or a reviewer; it is never accepted
-silently. A modal marker **removed** still fails. These tests hold the capability, not the mechanism: any
-other way of getting there (a judge reading the pair, a lemma check) may replace the rule."""
+Making an added modal marker a question for the judge (AUDIT option c) fixed it, but it changed the frozen
+development case mod-006 ("suporta" -> "provavelmente suporta", which must fail), and the v0.11 criteria
+are frozen: no test that passed at the base may fail (Q02). The change was reverted for the release and is
+recommended for v0.12 with a new frozen suite. Until then the false block is conservative: the candidate is
+refused, never accepted silently. When v0.12 changes this, invert the first test and keep the other two."""
 import unittest
 
 from voznativa.compare import compare
@@ -24,19 +23,17 @@ SOURCE = "A obra vai terminar em março, segundo o síndico."
 
 
 class AddedModality(unittest.TestCase):
-    def test_a_spelling_correction_is_not_rejected(self):
-        self.assertNotEqual(compare(ORIGINAL, CORRECTED)["status"], "fail")
+    def test_known_limitation_a_spelling_correction_of_a_modal_word_is_refused(self):
+        self.assertEqual(compare(ORIGINAL, CORRECTED)["status"], "fail")
 
     def test_an_inserted_modal_marker_is_never_a_silent_pass(self):
         for candidate in ("A obra com certeza vai terminar em março, segundo o síndico.",
                           "A obra certamente vai terminar em março, segundo o síndico.",
                           "A obra talvez termine em março, segundo o síndico."):
             with self.subTest(candidate=candidate):
-                report = compare(SOURCE, candidate)
-                self.assertIn(report["status"], ("review_required", "fail"))
-                self.assertIn("modality_changed", [i["code"] for i in report["issues"]])
+                self.assertEqual(compare(SOURCE, candidate)["status"], "fail")
 
-    def test_a_removed_modal_marker_still_fails(self):
+    def test_a_removed_modal_marker_fails(self):
         for source, candidate in (("A obra talvez termine em março.", "A obra termina em março."),
                                   ("A obra certamente termina em março.", "A obra termina em março."),
                                   ("O síndico deve convocar a reunião.", "O síndico convoca a reunião.")):
