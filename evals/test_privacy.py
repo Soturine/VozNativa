@@ -95,6 +95,16 @@ class RedactedIntegrationReports(unittest.TestCase):
             self.assertNotIn(FAKE_TOKEN, content)
             self.assertIn("SEGREDO-42", content)  # texts are kept on purpose without --redact
 
+    def test_command_paths_are_stripped_even_without_redact(self):
+        # v0.11 (V011-GAP-28): five published reports kept the model CLI's absolute path, with the user's profile
+        # folder, because paths were stripped only with --redact. The path says nothing the basename does not.
+        with tempfile.TemporaryDirectory() as tmp:
+            _, content = run_integration(Path(tmp), MODEL, "privacy-unit-path")
+            command = json.dumps(json.loads(content)["command"])
+            for leak in (str(tmp), json.dumps(str(tmp))[1:-1], Path(tmp).name):
+                self.assertNotIn(leak, command)
+            self.assertIn("<path>/model.py", command)
+
     def test_redact_key_makes_hashes_comparable_across_runs(self):
         with tempfile.TemporaryDirectory() as tmp:
             key = Path(tmp, "redact.key")

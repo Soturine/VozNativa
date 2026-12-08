@@ -8,32 +8,60 @@
       "command": "assertiva audit <clone at dc4078d> --execute --output json",
       "exit_code": 0,
       "raw_sha256": "4c6878f4639506b2e74bc2168af8916f5f4d76675db14d82b00656e1bb23f7a5",
-      "published_sha256": "181176f6ccdd0a172c6931e567c3be6868ef05986106cc8a8e9387ba718f8ab1",
-      "sanitized": true
+      "published_sha256": "c81b37fd5caf83f4e8f9a128307f624eb01fe64e3efd0ce57235c789c167f642",
+      "sanitized": true,
+      "resanitized": {
+        "release": "v0.11.0",
+        "date": "2026-12-08",
+        "previous_published_sha256": "181176f6ccdd0a172c6931e567c3be6868ef05986106cc8a8e9387ba718f8ab1",
+        "replaced": "the user-folder name inside recorded test ids of a privacy fixture (test_v08_doc_validator test_personal_paths), renamed to 'ana' in the fixture itself (V011-GAP-28)",
+        "occurrences": 2
+      }
     },
     {
       "file": "assertiva-execute-e8a05c2.json",
       "command": "assertiva audit <clone at e8a05c2> --execute --output json",
       "exit_code": 0,
       "raw_sha256": "e529a8ecde0b37754602c49330bb3cc9e52e06e3152d249db73b692669514b22",
-      "published_sha256": "8c7b7337d4eea56d88c3a3ae72985867f504d9db7d84021e92d806960f5b7c27",
-      "sanitized": true
+      "published_sha256": "ac7144ea208f9924951d9fce5a55273b0d88c16eb01d4b1ba9aee9f0717d8636",
+      "sanitized": true,
+      "resanitized": {
+        "release": "v0.11.0",
+        "date": "2026-12-08",
+        "previous_published_sha256": "8c7b7337d4eea56d88c3a3ae72985867f504d9db7d84021e92d806960f5b7c27",
+        "replaced": "the user-folder name inside recorded test ids of a privacy fixture (test_v08_doc_validator test_personal_paths), renamed to 'ana' in the fixture itself (V011-GAP-28)",
+        "occurrences": 2
+      }
     },
     {
       "file": "assertiva-final-69e4c9b-assessed.json",
       "command": "assertiva audit <clone at 69e4c9b> --execute --mutation-report cosmic-ray-events-69e4c9b.jsonl; then --assessment assessment-cp14.json",
       "exit_code": 0,
       "raw_sha256": "1c21c7e10c1e62d8c148ca05c31e685edc02fa036340a3773b1ddc51357df582",
-      "published_sha256": "8b7e8ae3ac0edacf8dbed2cc0fe88c7f93debfe99b2778ce32b4f853187a416d",
-      "sanitized": true
+      "published_sha256": "8b3ecf153067fc4865e23713862b74dcd352931cba9da5448c6ccbbf42e2ae61",
+      "sanitized": true,
+      "resanitized": {
+        "release": "v0.11.0",
+        "date": "2026-12-08",
+        "previous_published_sha256": "8b7e8ae3ac0edacf8dbed2cc0fe88c7f93debfe99b2778ce32b4f853187a416d",
+        "replaced": "the user-folder name inside recorded test ids of a privacy fixture (test_v08_doc_validator test_personal_paths), renamed to 'ana' in the fixture itself (V011-GAP-28)",
+        "occurrences": 2
+      }
     },
     {
       "file": "assertiva-mutate-events-dc4078d.json",
       "command": "assertiva audit <clone at dc4078d> --execute --mutate voznativa/events.py --mutate-tests evals/test_v08_events.py --output json",
       "exit_code": 0,
       "raw_sha256": "007bc907783ab8a0458bc4467710544a6abe911fea86848bfc3790456c719812",
-      "published_sha256": "7479f56d35a1eae3b970e09360a2ec973c6739621ea297a3e43aee0010111517",
-      "sanitized": true
+      "published_sha256": "9033fad70744afd368c1924c777ffc8ba9ce83c9a788feceb67b10161b0adcda",
+      "sanitized": true,
+      "resanitized": {
+        "release": "v0.11.0",
+        "date": "2026-12-08",
+        "previous_published_sha256": "7479f56d35a1eae3b970e09360a2ec973c6739621ea297a3e43aee0010111517",
+        "replaced": "the user-folder name inside recorded test ids of a privacy fixture (test_v08_doc_validator test_personal_paths), renamed to 'ana' in the fixture itself (V011-GAP-28)",
+        "occurrences": 2
+      }
     },
     {
       "file": "assertiva-patch0001-static-dc4078d.json",
@@ -56,8 +84,15 @@
       "command": "PYTHONPATH=<assertiva 5d95167> assertiva audit <clone at dc4078d> --execute --mutate voznativa/events.py --mutate-tests evals/test_v08_events.py --output json",
       "exit_code": 0,
       "raw_sha256": "a07919215e81dcf0cecb5781e42d1acc5e5cdac27a191db6008d537525dff1d7",
-      "published_sha256": "e65ceb2e699cae15c6a6e8d5e31df0523a360497709e7d4ca029b66f45a1c892",
-      "sanitized": true
+      "published_sha256": "bb7ef3d93bab2f965b71a2c1eba8099591a0fdc40cc3c983b2e979014d8f1fa1",
+      "sanitized": true,
+      "resanitized": {
+        "release": "v0.11.0",
+        "date": "2026-12-08",
+        "previous_published_sha256": "e65ceb2e699cae15c6a6e8d5e31df0523a360497709e7d4ca029b66f45a1c892",
+        "replaced": "the user-folder name inside recorded test ids of a privacy fixture (test_v08_doc_validator test_personal_paths), renamed to 'ana' in the fixture itself (V011-GAP-28)",
+        "occurrences": 2
+      }
     },
     {
       "file": "assertiva-static-659fb3e.json",

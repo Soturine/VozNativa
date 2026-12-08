@@ -59,7 +59,7 @@ class PlantedDefects(unittest.TestCase):
         self.assertTrue(any("anchor" in p for p in self.problems("[x](../alvo.md#nao-ha)\n")))
 
     def test_personal_paths(self):
-        for body in ("Em C:\\Users\\rafael\\docs\n", "Em /home/rafael/projeto/\n", "Em C:/Users/maria/x\n"):
+        for body in ("Em C:\\Users\\ana\\docs\n", "Em /home/ana/projeto/\n", "Em C:/Users/maria/x\n"):
             with self.subTest(body=body):
                 self.assertTrue(any("personal absolute path" in p for p in self.problems(body)))
         self.assertEqual(self.problems("Use C:\\Users\\<voce>\\pasta\n"), [], "a placeholder is fine")

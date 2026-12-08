@@ -33,7 +33,9 @@ from pathlib import Path
 
 PAGE = Path(__file__).resolve().parent.parent / "docs" / "observatory" / "index.html"
 EDGE = Path(r"C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
-FORBIDDEN = [r"[A-Za-z]:\\\\?Users", r"/Users/", r"AppData", r"vn-fire-", r"\brafael\b", r"\.voznativa/fire-trial/items",
+# Generic leak patterns only. Names and other identifying terms are never listed in a versioned file (v0.11,
+# V011-GAP-28): pass them with --terms-file, a file kept outside the repository (same rule as privacy_gate.py).
+FORBIDDEN = [r"[A-Za-z]:\\\\?Users", r"/Users/", r"AppData", r"vn-fire-", r"/home/[^/\s]+", r"\.voznativa/fire-trial/items",
              r"voznativa_cli\.py", r"--protect"]
 HOSTILE = '<img src=x onerror="window.__xss=1">'
 
@@ -55,7 +57,13 @@ def main(argv=None) -> int:
     ap.add_argument("--shots", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--page", default=str(PAGE))
+    ap.add_argument("--terms-file", help="file outside the repository with one sensitive term per line (names, "
+                                         "ids); none may appear in the page")
     args = ap.parse_args(argv)
+    if args.terms_file:
+        terms = [t.strip() for t in Path(args.terms_file).read_text(encoding="utf-8").splitlines()
+                 if t.strip() and not t.startswith("#")]
+        FORBIDDEN.extend(r"(?i)(?<!\w)" + re.escape(t) + r"(?!\w)" for t in terms)
     shots = Path(args.shots)
     shots.mkdir(parents=True, exist_ok=True)
     page_path = Path(args.page).resolve()

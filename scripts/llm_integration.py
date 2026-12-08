@@ -88,8 +88,9 @@ def main() -> int:
             "kind": "voznativa.llm_integration_run",
             "kind_of_evidence": "real external model call; not deterministic; not human review",
             "run_at": stamp,
-            # Credentials in the command are masked with or without --redact.
-            "command": [strip_paths(a) if args.redact else a for a in redact_argv(json.loads(args.cmd))],
+            # Credentials are masked and paths stripped with or without --redact (paths: v0.11, V011-GAP-28; the
+            # absolute path of the model CLI carried the user's profile folder into five published reports).
+            "command": [strip_paths(a) for a in redact_argv(json.loads(args.cmd))],
             "model_label": args.model_label,
             "cli_version": version,
             "voznativa_code": code_state,

@@ -3,7 +3,7 @@
   "kind_of_evidence": "real external model call; not deterministic; not human review",
   "run_at": "20261020T060212Z",
   "command": [
-    "C:\\Users\\rafael\\.vscode\\extensions\\anthropic.claude-code-2.1.301-win32-x64\\resources\\native-binary\\claude.exe",
+    "<path>/claude.exe",
     "-p",
     "--tools",
     "",
@@ -410,5 +410,17 @@
         }
       ]
     }
-  ]
+  ],
+  "sanitization": {
+    "date": "2026-12-08",
+    "release": "v0.11.0",
+    "fields": [
+      "command[0]"
+    ],
+    "method": "voznativa.redact.strip_paths: absolute path replaced by <path>/<basename>",
+    "reason": "the path carried the name of the user's profile folder (V011-GAP-28)",
+    "original_sha256": "4499a0e28416f0871c13bee6b7e983127f7f289cb6084a4b201ed9adca6b15d4",
+    "note": "no other field changed; the original bytes are in the Git history before this commit",
+    "original_sha256_of": "the file as committed before this sanitization (git show <previous commit>:<path>)"
+  }
 }
