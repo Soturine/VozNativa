@@ -973,8 +973,10 @@
         "modality",
         "causality"
       ],
+      "_review_only_on_addition_doc": "a label or a whole category. modality (v0.11, AUDIT option c): an added modal marker was a violation in 8 of 16 labelled development cases and acceptable in the other 8, all by one mechanism the list cannot see (the source said it in a form outside the list: 'era forca ir', 'ha de', or misspelled: 'concerteza' -> 'com certeza' in prospective P21). The judge or a reviewer answers it; a removed modal marker still fails.",
       "review_only_on_addition": [
-        "causality.causal"
+        "causality.causal",
+        "modality"
       ],
       "informational": [
         "idiom",

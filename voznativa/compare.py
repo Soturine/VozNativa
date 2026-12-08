@@ -569,6 +569,18 @@ def _number_value(issue: dict) -> int | None:
     return None
 
 
+def _text_values(text: str) -> set:
+    """Every numeric value written in ``text``, in words or digits ("oito anos", "aos 8" -> {8})."""
+    from . import numerals
+    values = {v.normalize() for _, _, v in numerals.find(text)}
+    for m in re.finditer(spans_mod._NUM, text):
+        try:
+            values.add(Decimal(spans_mod._dec(m.group(0))).normalize())
+        except (InvalidOperation, ValueError):
+            pass
+    return values
+
+
 def _spelling_key(name: str) -> str:
     """Orthographic key of a name: folded, with historical digraphs and doubled letters
     simplified ("Annunciada" ~ "Anunciada", "Theodoro" ~ "Teodoro", "Shiva" ~ "Siva").
@@ -668,6 +680,21 @@ def _span_forms(issues: list[dict], src, out) -> list[dict]:
                 demote(i, "major", "numeral_form")
                 demote(j, "major", "numeral_form")
                 break
+
+    # v0.11 (prospective P16): "Chegando o filho a esta idade" -> "Aos oito": the candidate repeats a value
+    # the source states ("oito anos"), resolving a reference. A number added with a value the source has is
+    # a question, not a new fact, unless another value went missing (then it may be a substitution).
+    source_values = _text_values(src.text)
+    numeric = ("number", "quantity", "money", "percent")
+    for j in added:
+        item = result[j]
+        if item.get("type") != "number" or item.get("rewording") or item["severity"] != "critical":
+            continue
+        value = _text_values(item.get("text") or "")
+        lost = set().union(*[_text_values(result[i].get("text") or "") for i in missing
+                             if result[i].get("type") in numeric]) if missing else set()
+        if len(value) == 1 and value <= source_values and lost <= value:
+            demote(j, "major", "repeated_source_value", items=[item.get("text")])
 
     for i in missing:
         item = result[i]
@@ -1284,7 +1311,8 @@ def _signal_issues(src, out, alignment) -> list[dict]:
         if category in rules["informational"] or label in rules["informational"]:
             severity = "info"
         elif located and category in rules["critical_when_localized"] and not (
-                delta > 0 and label in rules["review_only_on_addition"]):
+                delta > 0 and (label in rules["review_only_on_addition"]
+                                        or category in rules["review_only_on_addition"])):
             severity = "critical"
         else:
             severity = "major"
@@ -2217,6 +2245,8 @@ _REWORDING_QUESTIONS = {
     "spelling_variant": "é o mesmo nome com outra grafia, ou outra pessoa/lugar?",
     "acronym": "a sigla designa a mesma entidade e o leitor a entende sem a forma por extenso?",
     "numeral_form": "mesmo valor; a convenção (romano em nome de papa, rei, século) importa aqui?",
+    "repeated_source_value": "o número acrescentado retoma um valor que o original já dá (\"esta idade\" -> "
+                             "\"aos oito\"), referindo-se à mesma coisa? Se aponta para outra coisa, é violation",
     "quote_marks_on_source_words": "as palavras entre aspas são as do original; a mudança de acento ou de "
                                    "pontuação dentro delas muda o que a fala diz?",
     "boundary_only": "as palavras e a ordem são as mesmas; só a pontuação ou o limite das frases mudou. A "
