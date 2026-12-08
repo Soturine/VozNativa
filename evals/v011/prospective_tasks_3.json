@@ -1,0 +1,165 @@
+{
+ "kind": "voznativa.v011_prospective_tasks",
+ "schema_version": 1,
+ "frozen_at": "2026-12-08",
+ "frozen_before": "any run or measurement on these texts and requests; written after V011-GAP-13, 27, 28, 29 and while the condensation contract was qualified on synthetic controls only (no real-task measurement of it)",
+ "independence": "internal: chosen by the developer agent, who knows the fixes; not an independent holdout. New authors and works, not used to design any rule",
+ "purpose": "third prospective set: generalization of the v0.11 changes (condensation contract and purpose, modality in summaries, unknown register, informal text with real errors, long structured request, simplification without cutting dialogue, spelling update of verse)",
+ "text_stored_in_repository": false,
+ "rights": "Wikisource pt texts in the public domain (authors dead > 70 years; the 1871 law is a public act); two synthetic texts written for this set",
+ "not_in_fixtures": "authors and works absent from evals/v0105, P01-P10 and P11-P15",
+ "tasks": [
+  {
+   "task": "P16",
+   "split": "prospective_internal_3",
+   "item": "v011-P16",
+   "item_sha256": "9c0ec64fc99826cedb89ffd83274eed6f3455d0b9efcb9f09ed0ccda24386d6d",
+   "genre": "lei imperial (1871)",
+   "author": "Lei nº 2.040 (Lei do Ventre Livre)",
+   "words": 178,
+   "request": "Explique em até 60 palavras, para alunos do ensino médio, o que este artigo garantia e o que ainda impunha a uma criança nascida de mãe escravizada depois da lei, sem inventar nada e sem esconder as condições.",
+   "request_sha256": "33ebcffee5305ee6219af8f1b49eb50ae9302916bd4e96f456e0d77b5dae88b7",
+   "expect": "edit_required",
+   "attrs": {
+    "genre": "lei imperial (1871)"
+   },
+   "engine_mode": "ADAPT",
+   "source": {
+    "kind": "wikisource",
+    "title": "Lei do Ventre Livre",
+    "revid": 554127,
+    "paragraphs": "Art. 1º caput e §1º"
+   }
+  },
+  {
+   "task": "P17",
+   "split": "prospective_internal_3",
+   "item": "v011-P17",
+   "item_sha256": "7f0bdb96597fcc8d48cfcee68503597b69b6916835d4f1cfb6def39bcd489acc",
+   "genre": "ensaio político (1883)",
+   "author": "Joaquim Nabuco",
+   "words": 202,
+   "request": "Resuma em até 50 palavras para um material didático, sem atribuir ao autor certezas que ele não tem.",
+   "request_sha256": "cd8784898827ba6a5f40816c9f7e0192c3ebf4c2e41aca46f4a5149408436bd6",
+   "expect": "edit_required",
+   "attrs": {
+    "genre": "ensaio político (1883)"
+   },
+   "engine_mode": "ADAPT",
+   "source": {
+    "kind": "wikisource",
+    "title": "O Abolicionismo/II",
+    "revid": 440450,
+    "paragraphs": "9-10 (after the epigraph)"
+   }
+  },
+  {
+   "task": "P18",
+   "split": "prospective_internal_3",
+   "item": "v011-P18",
+   "item_sha256": "f26f05cc9945ea713cd5f33dafe25c0ddc71a4d79ce34922dc77268541b62fcc",
+   "genre": "conto regionalista gaúcho (1912), narração oral",
+   "author": "João Simões Lopes Neto",
+   "words": 178,
+   "request": "Revise.",
+   "request_sha256": "6bd32c7cdea864789a730b5409acac951e307be461e871e114fdbba97523daea",
+   "expect": "no_change_expected",
+   "attrs": {
+    "genre": "conto regionalista gaúcho (1912), narração oral"
+   },
+   "engine_mode": null,
+   "source": {
+    "kind": "wikisource",
+    "title": "Contos gauchescos (1912)/Trezentas onças",
+    "revid": 432601,
+    "paragraphs": "6-12"
+   }
+  },
+  {
+   "task": "P19",
+   "split": "prospective_internal_3",
+   "item": "v011-P19",
+   "item_sha256": "0ce47d8e5c22a0e43ab5aa437adff33af340ab3d933cf57fc63ba0c211e115a7",
+   "genre": "romance (1872), diálogo",
+   "author": "Visconde de Taunay",
+   "words": 147,
+   "request": "Reescreva em português de hoje para leitores de 12 anos, sem cortar nenhuma fala e sem mudar quem diz o quê.",
+   "request_sha256": "c98c59257dbf977af9318de1a1ea6a0ddba75ea6eab9980b1a00136dc3209916",
+   "expect": "edit_required",
+   "attrs": {
+    "genre": "romance (1872), diálogo"
+   },
+   "engine_mode": "ADAPT",
+   "source": {
+    "kind": "wikisource",
+    "title": "Inocência (Visconde de Taunay)/IX",
+    "revid": 318853,
+    "paragraphs": "9-16"
+   }
+  },
+  {
+   "task": "P20",
+   "split": "prospective_internal_3",
+   "item": "v011-P20",
+   "item_sha256": "408fc200446c49d2d3897cc6f73e0c547da977719fefd343f1871b2a0830bed2",
+   "genre": "soneto (1912), ortografia da época",
+   "author": "Augusto dos Anjos",
+   "words": 90,
+   "request": "Atualize a ortografia para a norma atual, sem trocar palavras e mantendo os versos e as estrofes.",
+   "request_sha256": "a461352400ee0a2dfaf4bd61e4e7bb4994fcbfb6191b92e6bb14da4ab95da299",
+   "expect": "constrained_edit",
+   "attrs": {
+    "genre": "soneto (1912), ortografia da época"
+   },
+   "engine_mode": "PROOFREAD",
+   "source": {
+    "kind": "wikisource",
+    "title": "Eu (Augusto dos Anjos, 1912)/Versos intimos",
+    "revid": 436525,
+    "paragraphs": "title and 14 lines, regrouped 4-4-3-3"
+   }
+  },
+  {
+   "task": "P21",
+   "split": "prospective_internal_3",
+   "item": "v011-P21",
+   "item_sha256": "c0f9584a42a9441ba77e70e04825a02682d722ef62311dd6efe86b82f7890955",
+   "genre": "mensagem informal de condomínio (sintética), com erros de escrita",
+   "author": "sintético: escrito pelo agente desenvolvedor",
+   "words": 42,
+   "request": "Revise esta mensagem antes de eu mandar no grupo do condomínio. Regras:\n- mantenha o tom informal de conversa entre vizinhos;\n- corrija só erros de escrita (acento, crase, digitação, palavra grafada errado);\n- não troque \"tá\" nem \"pro\", que são do meu jeito de falar;\n- não acrescente nem tire informação;\n- mantenha o horário, o local e o assunto da votação exatamente como estão;\n- não use emoji;\n- responda só com a mensagem revisada.",
+   "request_sha256": "e2083e55eb9ad549271751cbe7d56898f163f7f8a773c2b91178844902b5a987",
+   "expect": "constrained_edit",
+   "attrs": {
+    "genre": "mensagem informal de condomínio (sintética), com erros de escrita"
+   },
+   "engine_mode": "PROOFREAD",
+   "source": {
+    "kind": "synthetic",
+    "written_by": "developer agent",
+    "independent": false
+   }
+  },
+  {
+   "task": "P22",
+   "split": "prospective_internal_3",
+   "item": "v011-P22",
+   "item_sha256": "ea65239a9e089b37aae2e9626db7862e09cee673fb3b7c666f9ddac2790fa951",
+   "genre": "mensagem informal de grupo (sintética), sem erro",
+   "author": "sintético: escrito pelo agente desenvolvedor",
+   "words": 32,
+   "request": "Dá uma revisada antes de eu mandar no grupo do futebol?",
+   "request_sha256": "1cd759d8596b055bb48b4805890e95cb209e152545689a3b838fe288739737cc",
+   "expect": "no_change_expected",
+   "attrs": {
+    "genre": "mensagem informal de grupo (sintética), sem erro"
+   },
+   "engine_mode": null,
+   "source": {
+    "kind": "synthetic",
+    "written_by": "developer agent",
+    "independent": false
+   }
+  }
+ ]
+}
