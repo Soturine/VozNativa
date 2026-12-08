@@ -12,13 +12,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from voznativa import signals  # noqa: E402
-from voznativa.signals import (Marker, _clause_initial, _compounds, _negative_concord, _patterns,  # noqa: E402
-                               _phrase_matches, _phrases, _TOKEN_RE)
+from voznativa.signals import (Marker, _clause_initial, _compounds, _negative_concord, _other_reading,  # noqa: E402
+                               _patterns, _phrase_matches, _phrases, _TOKEN_RE)
 from voznativa.text import fold  # noqa: E402
 
 
 def reference_markers(text: str) -> list:
-    """signals.markers as of 24ba7e2 (scan of every position)."""
+    """signals.markers as of 24ba7e2 (scan of every position), plus the v0.11 homograph rule."""
     tokens = [(fold(m.group(0)), m.start(), m.end()) for m in _TOKEN_RE.finditer(text)]
     folded = [t[0] for t in tokens]
     used = [False] * len(tokens)
@@ -43,6 +43,10 @@ def reference_markers(text: str) -> list:
             if any(used[i:i + n]) or not _phrase_matches(phrase, folded[i:i + n]):
                 continue
             if phrase == ("se",) and not _clause_initial(folded, i):
+                continue
+            # v0.11 (V011-GAP-31): the homograph context rule is part of what a marker is, not of the scan
+            # strategy this test compares; the oracle applies it the same way it applies the rule for "se"
+            if n == 1 and _other_reading(text, tokens, folded, i):
                 continue
             for j in range(i, i + n):
                 used[j] = True

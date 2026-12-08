@@ -144,6 +144,8 @@ def markers(text: str) -> list[Marker]:
                 continue
             if phrase == ("se",) and not _clause_initial(folded, i):
                 continue
+            if n == 1 and _other_reading(text, tokens, folded, i):
+                continue
             for j in range(i, i + n):
                 used[j] = True
             found.append(Marker(category, cls, text[tokens[i][1]:tokens[i + n - 1][2]],
@@ -217,6 +219,43 @@ def _negative_concord(found: list[Marker]) -> list[Marker]:
 
 def _clause_initial(folded: list[str], i: int) -> bool:
     return i == 0 or folded[i - 1] in _CLAUSE_OPENERS
+
+
+@lru_cache(maxsize=1)
+def _homographs() -> dict[str, frozenset[str]]:
+    data = lexicon().get("homographs", {})
+    return {k: frozenset(fold(w) for w in v) for k, v in data.items() if not k.startswith("_")}
+
+
+def _sentence_initial(text: str, tokens: list, i: int) -> bool:
+    # look back only over the characters between the previous token and this one (no slice of the text)
+    stop = tokens[i - 1][2] if i else 0
+    for k in range(tokens[i][1] - 1, stop - 1, -1):
+        if text[k] in ".!?\n":
+            return True
+    return i == 0
+
+
+def _other_reading(text: str, tokens: list, folded: list[str], i: int) -> bool:
+    """True when a one-word marker is, here, a homograph that never carries its meaning (V011-GAP-31): the
+    ordinal after a determiner, the adjective "preciso" outside the verb's contexts, the participle "salvo"
+    after a copula.
+    Decided by the grammatical context only; see ``homographs`` in the marker data."""
+    h = _homographs()
+    word = folded[i]
+    prev = folded[i - 1] if i and not _sentence_initial(text, tokens, i) else None
+    nxt = folded[i + 1] if i + 1 < len(folded) else None
+    if word in h.get("noun_after_determiner", ()):
+        return prev in h.get("determiners", ())
+    if word in h.get("participle_after_copula", ()):
+        return prev in h.get("copulas", ())
+    if word in h.get("verb_unless_adjective", ()):
+        if prev is None or prev in h.get("verb_heads", ()):
+            return False
+        if nxt and (nxt in h.get("verb_complements", ()) or re.fullmatch(r"\w*(?:ar|er|ir|or)", nxt)):
+            return False
+        return True
+    return False
 
 
 def profile(text: str) -> Counter:
