@@ -33,6 +33,8 @@ SOURCES = ("explicit", "agent_proposed", "document", "standard", "inferred", "ge
 _RANK = {s: i for i, s in enumerate(SOURCES)}           # lower wins
 MAX_ATTRIBUTES = 40
 MAX_VALUE_CHARS = 200
+# The user's request is free text, not a short attribute value: it has its own limit (v0.11, V011-GAP-25).
+MAX_FREE_TEXT_CHARS = 2000
 NAME_RE = re.compile(r"^[a-z][a-z0-9_]{0,39}$")
 # Fields that only dedicated flags may set; an open attribute with these names is refused.
 RESERVED = frozenset({
@@ -75,18 +77,18 @@ def normalize_name(name: str) -> str:
     return re.sub(r"[\s\-]+", "_", _fold(str(name)))
 
 
-def _clean_value(value):
+def _clean_value(value, limit: int = MAX_VALUE_CHARS):
     if isinstance(value, bool) or isinstance(value, (int, float)):
         return value
     if isinstance(value, str):
         value = " ".join(value.split())
         if not value:
             raise ValueError("empty value")
-        if len(value) > MAX_VALUE_CHARS:
-            raise ValueError(f"value longer than {MAX_VALUE_CHARS} characters")
+        if len(value) > limit:
+            raise ValueError(f"value longer than {limit} characters")
         return value
     if isinstance(value, (list, tuple)):
-        items = [_clean_value(v) for v in value]
+        items = [_clean_value(v, limit) for v in value]
         if not items or len(items) > 8 or any(isinstance(v, list) for v in items):
             raise ValueError("a list value needs 1-8 scalar items")
         return items
@@ -133,8 +135,13 @@ def _admit(raw: dict | None, source: str, confidence: str) -> tuple[dict, list[d
                              "reason": "reserved safety field: set it with its own option, not as an attribute"})
             continue
         try:
-            clean = _clean_value(value)
+            clean = _clean_value(value, MAX_FREE_TEXT_CHARS if key in FREE_TEXT else MAX_VALUE_CHARS)
         except ValueError as error:
+            if key in FREE_TEXT and source == "explicit":
+                # The user's own request is never dropped silently: the writer and the judge would run as if
+                # nothing had been asked (V011-GAP-25).
+                raise ValueError(f"o pedido (--attr {name}=...) não pôde ser lido: {error}; "
+                                 f"encurte-o para até {MAX_FREE_TEXT_CHARS} caracteres") from error
             rejected.append({"name": key, "source": source, "reason": str(error)})
             continue
         accepted[key] = {"value": clean, "source": source, "confidence": confidence}
