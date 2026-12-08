@@ -63,6 +63,18 @@ class SkillMatchesCli(unittest.TestCase):
         for code, status in re.findall(r"^\| (\d) \| `([a-z_]+)`", SKILL, re.M):
             self.assertEqual(cli.EXIT_BY_STATUS[status], int(code), status)
 
+    def test_every_cli_status_is_in_the_exit_table(self):
+        # v0.11 semantic read: the test above checks the table against the CLI, never the other way, and passes
+        # with an empty table. Every status the CLI can return must be in a row with its code (`accepted_*`
+        # covers the accepted statuses).
+        rows = re.findall(r"^\| (\d) \| (`[^|]+)\|", SKILL, re.M)
+        self.assertGreaterEqual(len(rows), 4)
+        for status, code in cli.EXIT_BY_STATUS.items():
+            with self.subTest(status=status):
+                self.assertTrue(any(int(c) == code and any(re.fullmatch(name.replace("*", "[a-z_]+"), status)
+                                                           for name in re.findall(r"`([a-z_*]+)`", cell))
+                                    for c, cell in rows), status)
+
     def test_no_script_shadows_the_package(self):
         # scripts/voznativa.py shadowed the package for code run from scripts/ (found on Linux).
         names = {p.stem for p in (ROOT / "scripts").glob("*.py")}
