@@ -38,12 +38,14 @@
 | A-25 testes herdados (varredura) | parcial | `102af54` | cegamento aleatório agora testado; varredura de oráculos fracos |
 | Prospectiva 2 (P11–P15) | executada e julgada (40 + 10 execuções) | `a5d5140` | autores e obras novos; não é holdout independente; achou A-26 e A-29 |
 | Reexecução do engine `v011m` (P01–P10) | executada e julgada (36 execuções) | `102af54` | regressão: com juiz pedido 2,31 → 2,75 e 0% de erro crítico; sem juiz 17% → 31% em saídas `needs_review` |
-| A-26 condensação pedida | implementada e qualificada | `13b342b` | V011-GAP-22; controle plantado 91 → 89 (só citações retiradas); efeito em P11 não medido |
-| A-27 bateria de mutantes críticos | refeita válida | `3071cc9` | a primeira foi inválida (ambiente); 6/7 mortos, o sobrevivente virou V011-GAP-23 |
+| A-26 condensação pedida | implementada e qualificada | `13b342b`, `4928243` | V011-GAP-22; controle plantado 91 → 89 (só citações retiradas); P11 reexecutado: as tentativas chegam ao juiz, que as rejeita por mudanças reais |
+| A-27 bateria de mutantes críticos | refeita válida; v3 no `13b342b` | `3071cc9`, `1aa47db` | a primeira foi inválida (ambiente); 6/7 mortos, o sobrevivente virou V011-GAP-23; v3: 12/12 mortos por teste pertinente |
 | A-28 JSON do juiz | corrigido | `e161c4c` | objeto único; dois objetos recusados |
-| A-29 movimento só de limite | implementado | `13b342b` | V011-GAP-24; 509 saídas reais: muda só as 6 de P13 |
+| A-29 movimento só de limite | implementado | `13b342b`, `4928243` | V011-GAP-24; 509 saídas reais: muda só as 6 de P13; P13 reexecutado: engine edita com fidelidade 5/5, com juiz aceito 2/2 |
+| V011-GAP-25 pedido longo | corrigido | `e781e91` | limite próprio do texto livre (2000); pedido explícito ilegível encerra o comando (64) em vez de sumir |
+| Autoridade dos sinais críticos (ponto 4) | medida com rótulos novos | `0eecbd1` | 51/51 candidatas rotuladas sem teto; crítico fora de condensação: só as 7 quebradas plantadas (7/7 violação); em condensação 0/78 violação, e com `omission_allowed` P14 (independente da regra) deixa 4 críticos aceitáveis (V011-GAP-26, aberto); modalidade sem crítico na amostra, decisão aberta |
 | Ancoragem da hipótese do verificador | medida | `13b342b` | 2 juízes × 3 condições × 8 casos × 2: sem ancoragem, sem ganho mensurável |
-| Leitura semântica dos testes herdados | iniciada | `3071cc9` | 46 arquivos/dados lidos; 1 tautologia real (`test_privacy`), 2 oráculos estreitos (`test_semantic_layer`, `test_v09_semantic_safeguards`), 1 braço negativo confundido (`test_v08_judge_relation`), 2 testes que passavam com a opção ignorada (`test_protected_terms`), 1 controle com fixture contraditória (`test_v0105_grounding_evidence`), 1 conferência num só sentido (`test_skill_contract`), 1 cabeçalho vencido |
+| Leitura semântica dos testes herdados | em andamento | `3071cc9`, `5e5668c`, `2020ba7` | 46 arquivos/dados lidos; 1 tautologia real (`test_privacy`), 2 oráculos estreitos (`test_semantic_layer`, `test_v09_semantic_safeguards`), 1 braço negativo confundido (`test_v08_judge_relation`), 2 testes que passavam com a opção ignorada (`test_protected_terms`), 1 controle com fixture contraditória (`test_v0105_grounding_evidence`), 1 conferência num só sentido (`test_skill_contract`), 1 cabeçalho vencido |
 
 ## Regras da rodada
 
@@ -51,11 +53,11 @@ Identidade Git do mantenedor, sem coautoria de IA nem trailers; sem force push; 
 
 ## Próximo passo
 
-1. Decisão de contrato pendente (P08): detalhe "enfraquecido" numa condensação pedida exige a mesma justificativa de uma omissão? Registrado no AUDIT (reexecução `v011m`); não afrouxar a fidelidade por conta própria.
-2. Reexecutar P11 e P13 no código atual (efeito de A-26 e A-29) **como regressão**, e criar um terceiro conjunto prospectivo congelado antes de medir generalização.
-3. Bateria de mutantes no `HEAD` deste lote com os 5 mutantes novos (regras de A-26, A-28, A-29) além dos 7 críticos.
-4. P12/P14 (engine com juiz rejeita informalização e resumo para crianças por mudança de sentido real, confirmada pelo juiz de avaliação nas outras saídas): não é só conservadorismo do gate; investigar se o redator recebe o retorno do juiz de forma útil.
-5. Continuar a leitura semântica, arquivo a arquivo, dos 113 arquivos de teste herdados e dos dados (marcadores, padrões, gírias, packs), benchmarks e prompts; ledger em andamento no AUDIT.
+1. Decisão de contrato pendente (P08 e agora P11): detalhe "enfraquecido" numa condensação pedida exige a mesma justificativa de uma omissão? Registrado no AUDIT; não afrouxar a fidelidade por conta própria.
+2. Criar um terceiro conjunto prospectivo congelado antes de medir generalização (P11/P13 já são regressão).
+3. P12/P14 (engine com juiz rejeita informalização e resumo para crianças por mudança de sentido real): investigar se o redator recebe o retorno do juiz de forma útil.
+4. Continuar a leitura semântica dos testes herdados (46 de 113 lidos; a lista dos não lidos é recalculada pelo AUDIT contra a árvore anterior a `f9b54d8`) e dos dados (marcadores, padrões, gírias, packs), benchmarks e prompts.
+5. Ponto 4, modalidade: a amostra nova não tem crítico de modalidade; a opção (c) espera rótulos de saídas novas. V011-GAP-26 (entidade derivada) espera textos novos.
 6. P06 (Lei Áurea): entidade falsa por maiúscula antiga e grafia fora da chave; `IMPROVE` só com textos históricos novos rotulados.
 7. A-18 (Skill v0.11 × v0.10.5): P01–P10 e P11–P15 apontam em direções opostas; mais repetições e ablação com e sem `--mode` antes de qualquer conclusão.
 8. V011-GAP-13 (registro desconhecido tratado como formal): decisão do mantenedor.
