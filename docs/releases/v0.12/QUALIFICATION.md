@@ -6,6 +6,16 @@
 
 **`0.12.0rc1`, release candidate, não estável.** A regra congelada pede a regra da v0.11 satisfeita **e** D1–D6 PASS. D1–D6 passam e Q03 foi medido com o protocolo congelado (ganho sobre o modelo sozinho; nenhum ganho mensurável sobre a v0.10.5). A regra da v0.11 continua não satisfeita: Q05 espera decisão do mantenedor sobre a exposição histórica, e revisão humana cega e holdout independente dependem de pessoas reais. Nenhuma afirmação de superioridade linguística, de suporte universal a documentos ou de auditoria integral de privacidade. Merge, tag e GitHub Release são decisões posteriores do mantenedor; PyPI não é publicado.
 
+## CI final
+
+`workflow_dispatch` autorizado no fechamento, uma execução: **run 49217943825, em `102b94e`, 8/8 success** (14/12/2026, 05:14–05:18 UTC).
+- Testes 3.11, 3.12 e 3.13 em Ubuntu e Windows: 1.564 testes por job, `OK`. No Ubuntu há 5 pulados, todos de recursos só do Windows (caminhos curtos 8.3, junções); no Windows, 1.
+- Pacote (sdist → wheel → venv limpo) nos dois sistemas.
+- Suíte semântica de desenvolvimento completa.
+- Revisão humana assinada por pseudo-terminal real no Linux: `tty_exit_code` 0, `signed` true, status final `accepted_by_human`; sem terminal, recusa com código 64. É o gate `review:pty`, que fica `NOT_RUN` no Windows local.
+
+Este registro entra num commit só de evidência depois da execução (`scripts/ci_evidence.py`, caminho declarado), sem mudar código.
+
 ## Critérios D (documentos e compatibilidade)
 
 | ID | Estado | Evidência |
@@ -37,7 +47,7 @@ Mutação dirigida dos guards novos de documentos: 9 de 9 mutantes mortos. Dois 
 | Q12 | PASS | suíte completa em `a6c90fc`: 1.561 testes, 3 pulados, 753 subtestes, 0 falhas; `validate_package` PASS; sdist → wheel → venv → smoke PASS (`qualify`); mutação dirigida (documentos 9/9; GAP-36 abaixo); `compare` em 17.600 palavras **1,003×** a v0.10.5 em CPU (1,017× em tempo de parede), mínimo de 5 rodadas intercaladas × 3 chamadas, mesmo documento do teste `test_v08_compare_perf` |
 | Q13 | PASS | esta decisão, por SHA, com limitações explícitas; nenhuma publicação sem autorização |
 
-`qualify --scope release --offline` em `a6c90fc` (árvore limpa): todos os gates locais PASS. Veredito `INCOMPLETE` (código 3) só por `review:pty` (roda só no CI Linux), `holdout:independent` e `review:blind-human` `NOT_RUN`, e `ci:github-actions` `INCONCLUSIVE` (offline; CI remoto não autorizado ainda).
+`qualify --scope release --offline` em `a6c90fc` (árvore limpa): todos os gates locais PASS. Veredito `INCOMPLETE` (código 3) por `review:pty` (só roda no Linux; PASS no CI final), `ci:github-actions` (`INCONCLUSIVE` offline; CI final 8/8 acima), e por `holdout:independent` e `review:blind-human`, que continuam `NOT_RUN` porque dependem de pessoas reais.
 
 ## Q03: campanha de ganho editorial (protocolo congelado da v0.11)
 
