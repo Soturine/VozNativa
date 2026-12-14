@@ -29,12 +29,32 @@ Scope, stated before the code (docs/releases/v0.9/DOCUMENTS.md):
 Not supported (reported, never silently changed): tracked changes,
 comments, text in headers/footers/footnotes/text boxes, equations, fields,
 rich formatting inside a paragraph.
+
+v0.12 (VN12-03/04, docs/releases/v0.12/PLAN.md D1-D6):
+
+* **Coverage**: ``extract`` says which parts it read (``word/document.xml``)
+  and which hold text it did not read (headers, footers, notes, comments),
+  with counts only, and counts tables, images, equations, text boxes, tracked
+  changes, comment anchors, fields and links in the body. ``text_complete``
+  is false whenever any text is out of reach; visual content is never
+  claimed as read.
+* **Unsafe packages**: an OLE container (password-protected or legacy .doc),
+  too many or too large parts, and absolute or '..' part names are refused
+  before anything is read; macros, embedded objects, ActiveX, external
+  relationships and digital signatures are reported. Nothing is executed,
+  fetched or updated; a signed document is not edited.
+* **Delivered copy**: written to a partial file, re-read from disk and
+  checked (parts, protected paragraphs, formatting, the text of each edit)
+  before it gets its final name with an atomic rename; any failure removes
+  the partial file. The report carries the sha256 of the source and of the
+  delivered file.
 """
 from __future__ import annotations
 
 import hashlib
+import os
 import re
-import shutil
+import tempfile
 import zipfile
 from pathlib import Path
 from xml.etree import ElementTree
@@ -70,25 +90,113 @@ def _sha(text: str) -> str:
 
 
 MAX_DOCUMENT_BYTES = 50 * 1024 * 1024     # uncompressed document.xml; a larger one is refused (decompression bomb)
+# v0.12 (D5): the whole package is bounded too. A Word package is copied part by part into the new file, so
+# a part that expands without limit would be read into memory; these bounds are far above real documents.
+MAX_PACKAGE_BYTES = 500 * 1024 * 1024    # sum of the declared uncompressed sizes
+MAX_MEMBERS = 10_000
+_CFB_MAGIC = bytes.fromhex("d0cf11e0a1b11ae1")   # OLE container: legacy .doc or a password-protected .docx
+# Parts whose text the extraction does not read (listed with counts, never with their text).
+_TEXT_PARTS = re.compile(r"^word/(?:header\d*|footer\d*|footnotes|endnotes|comments|glossary/document)\.xml$")
+_BODY_ELEMENTS = (("tables", r"<w:tbl[\s>]"), ("images", r"<w:drawing[\s>]|<w:pict[\s>]"),
+                  ("equations", r"<m:oMath[\s>]"), ("text_boxes", r"<w:txbxContent[\s>]"),
+                  ("tracked_insertions", r"<w:ins[\s>]"), ("tracked_deletions", r"<w:del[\s>]"),
+                  ("tracked_moves", r"<w:moveFrom[\s>]|<w:moveTo[\s>]"),
+                  ("comment_anchors", r"<w:commentReference[\s/>]"),
+                  ("fields", r"<w:fldSimple[\s>]|w:fldCharType=\"begin\""),
+                  ("note_references", r"<w:footnoteReference[\s/>]|<w:endnoteReference[\s/>]"),
+                  ("hyperlinks", r"<w:hyperlink[\s>]"), ("content_controls", r"<w:sdt[\s>]"),
+                  ("sections", r"<w:sectPr[\s>]"))
+
+
+def _open_package(path: Path) -> zipfile.ZipFile:
+    """The package, opened only after the container and its member list are known to be safe (v0.12 D5)."""
+    with open(path, "rb") as fh:
+        head = fh.read(8)
+    if head == _CFB_MAGIC:
+        raise DocxError(f"{path.name}: OLE container, not a DOCX package: a password-protected (encrypted) "
+                        "document or a legacy .doc. Nothing was read; remove the password or save as .docx in "
+                        "Word, then try again")
+    try:
+        z = zipfile.ZipFile(path)
+    except zipfile.BadZipFile as error:
+        raise DocxError(f"{path.name}: not a ZIP package ({error})") from None
+    infos = z.infolist()
+    problem = None
+    if len(infos) > MAX_MEMBERS:
+        problem = f"{len(infos)} parts (limit {MAX_MEMBERS})"
+    elif sum(i.file_size for i in infos) > MAX_PACKAGE_BYTES:
+        problem = f"more than {MAX_PACKAGE_BYTES} bytes uncompressed (decompression bomb?)"
+    else:
+        bad = [i.filename for i in infos
+               if i.filename.startswith(("/", "\\")) or ".." in re.split(r"[/\\]", i.filename)
+               or re.match(r"^[A-Za-z]:", i.filename)]
+        if bad:
+            problem = f"{len(bad)} unsafe part name(s) (absolute or '..')"
+    if problem:
+        z.close()
+        raise DocxError(f"{path.name}: {problem}; refused, nothing was read")
+    return z
 
 
 def _read_document(path: Path) -> tuple[str, list[str]]:
-    try:
-        with zipfile.ZipFile(path) as z:
-            names = z.namelist()
-            if DOCUMENT not in names:
-                raise DocxError(f"{path.name}: no {DOCUMENT} (not a Word document)")
-            if z.getinfo(DOCUMENT).file_size > MAX_DOCUMENT_BYTES:
-                raise DocxError(f"{path.name}: {DOCUMENT} larger than {MAX_DOCUMENT_BYTES} bytes uncompressed")
+    with _open_package(path) as z:
+        names = z.namelist()
+        if DOCUMENT not in names:
+            raise DocxError(f"{path.name}: no {DOCUMENT} (not a Word document)")
+        if z.getinfo(DOCUMENT).file_size > MAX_DOCUMENT_BYTES:
+            raise DocxError(f"{path.name}: {DOCUMENT} larger than {MAX_DOCUMENT_BYTES} bytes uncompressed")
+        try:
             xml = z.read(DOCUMENT).decode("utf-8")
-    except zipfile.BadZipFile as error:
-        raise DocxError(f"{path.name}: not a ZIP package ({error})") from None
-    except UnicodeDecodeError:
-        raise DocxError(f"{path.name}: {DOCUMENT} is not UTF-8") from None
+        except UnicodeDecodeError:
+            raise DocxError(f"{path.name}: {DOCUMENT} is not UTF-8") from None
     # A Word document never declares a DTD; one here is the entity-expansion vector, refused before any parse.
     if re.search(r"<!DOCTYPE|<!ENTITY", xml[:4096] + xml[-4096:], re.I) or "<!ENTITY" in xml:
         raise DocxError(f"{path.name}: {DOCUMENT} declares a DTD or entities (refused)")
     return xml, names
+
+
+def _paragraphs_with_text(xml: str) -> int:
+    return sum(1 for p in re.findall(r"<w:p[\s>].*?</w:p>", xml, re.S)
+               if any((t.group(1) or "").strip() for t in _TEXT.finditer(p)))
+
+
+def _package_report(path: Path, xml: str) -> tuple[dict, dict]:
+    """Coverage (what the extraction read and did not) and risks of the package. Counts only: the text of
+    the parts that are not read is never copied into the report (v0.12 D4/D5)."""
+    parts, rels_external, content_types = [], 0, ""
+    with _open_package(path) as z:
+        names = z.namelist()
+        for name in sorted(names):
+            if _TEXT_PARTS.match(name):
+                text = z.read(name).decode("utf-8", "replace")
+                parts.append({"part": name, "read": False, "paragraphs_with_text": _paragraphs_with_text(text)})
+            elif name.endswith(".rels"):
+                rels_external += len(re.findall(r'TargetMode="External"', z.read(name).decode("utf-8", "replace")))
+        if "[Content_Types].xml" in names:
+            content_types = z.read("[Content_Types].xml").decode("utf-8", "replace")
+    body = {label: len(re.findall(pattern, xml)) for label, pattern in _BODY_ELEMENTS}
+    parts.insert(0, {"part": DOCUMENT, "read": True, "paragraphs_with_text": _paragraphs_with_text(xml)})
+    not_read = [f"{p['part']}: {p['paragraphs_with_text']} paragraph(s) with text not read (listed, not extracted)"
+                for p in parts if not p["read"] and p["paragraphs_with_text"]]
+    if body["text_boxes"]:
+        not_read.append("text boxes: their text only appears inside a protected paragraph")
+    if body["tracked_deletions"] or body["tracked_moves"]:
+        not_read.append("tracked changes: deleted text is not in the extracted text; inserted text reads as if "
+                        "accepted (nothing is accepted or rejected)")
+    if body["images"] or body["equations"]:
+        not_read.append("images and equations: visual content, alt text and math are not interpreted")
+    coverage = {"parts": parts, "body": body,
+                "text_complete": not any(p for p in not_read if not p.startswith("images")),
+                "visual_complete": not (body["images"] or body["equations"]),
+                "not_read": not_read}
+    risks = {"macros": any(n.lower().endswith("vbaproject.bin") for n in names) or "macroEnabled" in content_types,
+             "digital_signature": any(n.startswith("_xmlsignatures/") for n in names),
+             "external_relationships": rels_external,
+             "embedded_objects": sum(n.startswith("word/embeddings/") for n in names),
+             "activex": any(n.startswith("word/activeX/") for n in names),
+             "policy": "nothing in the package is executed, fetched or updated; macros and embedded objects are "
+                       "copied byte for byte; a signed document is not edited (the edit would invalidate it)"}
+    return coverage, risks
 
 
 def _paragraph_spans(xml: str) -> list[dict]:
@@ -173,7 +281,9 @@ def extract(path: str | Path) -> dict:
         elements.append({"id": f"p{n}", "type": kind, "style": info["style"], "text": info["text"],
                          "editable": not reasons, "protected_reasons": sorted(set(reasons)),
                          "sha256": _sha(xml_p)})
+    coverage, risks = _package_report(path, xml)
     return {"kind": "voznativa.document_ir", "schema_version": SCHEMA_VERSION,
+            "coverage": coverage, "risks": risks,
             "source": {"format": "docx", "file": path.name, "sha256": hashlib.sha256(raw).hexdigest()},
             "parts": sorted(names), "edited_part": DOCUMENT,
             "untouched_parts": sorted(n for n in names if n != DOCUMENT),
@@ -199,7 +309,11 @@ def apply(source: str | Path, edits: dict[str, str], output: str | Path, overwri
         raise DocxError("the output must be a new file; the original is never written")
     if output.exists() and not overwrite:
         raise DocxError(f"{output.name} already exists")
-    xml, _ = _read_document(source)
+    source_sha = hashlib.sha256(source.read_bytes()).hexdigest()
+    xml, names = _read_document(source)
+    if any(n.startswith("_xmlsignatures/") for n in names):
+        raise DocxError(f"{source.name} carries a digital signature: any edit invalidates it, so no copy is "
+                        "written. Ask for a review report instead, or remove the signature in Word first")
     spans = _paragraph_spans(xml)
     by_id = {f"p{n}": s for n, s in enumerate(spans)}
     replaced = []
@@ -222,14 +336,35 @@ def apply(source: str | Path, edits: dict[str, str], output: str | Path, overwri
         ElementTree.fromstring(new_xml.encode("utf-8"))
     except ElementTree.ParseError as error:          # pragma: no cover - escape() makes this unreachable
         raise DocxError(f"the edited document.xml is not well-formed: {error}") from None
-    tmp = output.with_name(output.name + ".tmp")
-    with zipfile.ZipFile(source) as zin, zipfile.ZipFile(tmp, "w") as zout:
-        for item in zin.infolist():
-            data = new_xml.encode("utf-8") if item.filename == DOCUMENT else zin.read(item.filename)
-            zout.writestr(item, data, compress_type=item.compress_type)
-    shutil.move(str(tmp), str(output))
-    return {"output": output.name, "edited": sorted(pid for *_, pid in replaced),
-            "unchanged_edits": sorted(set(edits) - {pid for *_, pid in replaced})}
+    edited = sorted(pid for *_, pid in replaced)
+    # v0.12 (D2/D3): the copy is written to a partial file next to the output, re-read from disk and checked
+    # (parts, protected paragraphs, formatting, and the text of each edit) before it gets its final name. Any
+    # failure removes the partial file: an unverified or half-written copy is never delivered.
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{output.stem}-", suffix=".partial", dir=output.parent)
+    os.close(fd)
+    tmp = Path(tmp_name)
+    try:
+        with _open_package(source) as zin, zipfile.ZipFile(tmp, "w") as zout:
+            for item in zin.infolist():
+                data = new_xml.encode("utf-8") if item.filename == DOCUMENT else zin.read(item.filename)
+                zout.writestr(item, data, compress_type=item.compress_type)
+        verified = check(source, tmp, allowed=edited)
+        read_back = {e["id"]: e["text"] for e in extract(tmp)["elements"]}
+        mismatched = [pid for pid in edited if read_back.get(pid) != edits[pid]]
+        if verified["status"] != "PASS" or mismatched:
+            raise DocxError("the written copy does not read back as planned "
+                            f"({'; '.join(verified['problems'] + [f'{p} text differs' for p in mismatched])}); "
+                            "nothing was delivered")
+        if hashlib.sha256(source.read_bytes()).hexdigest() != source_sha:
+            raise DocxError(f"{source.name} changed while the copy was written; nothing was delivered")
+        os.replace(tmp, output)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
+    return {"output": output.name, "edited": edited,
+            "unchanged_edits": sorted(set(edits) - set(edited)),
+            "source_sha256": source_sha, "output_sha256": hashlib.sha256(output.read_bytes()).hexdigest(),
+            "verified": verified}
 
 
 def check(original: str | Path, candidate: str | Path, allowed: list[str] | None = None) -> dict:
@@ -237,7 +372,7 @@ def check(original: str | Path, candidate: str | Path, allowed: list[str] | None
     the element ids that were meant to change (default: any editable one)."""
     original, candidate = Path(original), Path(candidate)
     problems = []
-    with zipfile.ZipFile(original) as a, zipfile.ZipFile(candidate) as b:
+    with _open_package(original) as a, _open_package(candidate) as b:
         names_a, names_b = sorted(a.namelist()), sorted(b.namelist())
         if names_a != names_b:
             problems.append(f"parts differ: {sorted(set(names_a) ^ set(names_b))}")
