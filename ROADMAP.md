@@ -330,7 +330,8 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [x] leitura com cobertura honesta (DOCX e PDF), riscos do pacote, recusa de pacote inseguro
 - [x] cópia DOCX verificada antes de existir, com hashes; conferência real no Word
 - [x] SKILL.md com um fluxo detalhado e seção de documentos
-- [ ] para a estável: Q03 (juiz cego de outro fornecedor), Q05 (decisão sobre o histórico), revisão humana cega e holdout independente
+- [x] Q03 medido com o protocolo congelado: ganho sobre o modelo sozinho, nenhum ganho mensurável sobre a v0.10.5
+- [ ] para a estável: Q05 (decisão sobre o histórico), revisão humana cega e holdout independente
 - [ ] redator e juiz com o mesmo contrato num pedido de resumo (V011-GAP-34; o bloco testado na 0.11 foi rejeitado)
 - [ ] simplificar sinais de baixa precisão medida (taxonomia de negação, listas de homógrafos) em vez de ampliar listas
 - [ ] templates de documento, Voice Profile v3 e piloto de voz, Observatory com dados da 0.11/0.12 (adiados na 0.12)

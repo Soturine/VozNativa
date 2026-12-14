@@ -2,7 +2,7 @@
 
 ## 0.12.0rc1 — release candidate (2026-12-14; not on PyPI, not tagged)
 
-Release candidate, not stable: the frozen v0.11 rule still blocks a stable release (the three-repetition editorial gain campaign Q03 needs a cross-vendor blind judge that is not available on this machine, so it was not run; the historical privacy exposure, Q05, awaits a maintainer decision; blind human review and an independent holdout stay `NOT_RUN`). Plan, criteria D1–D6 and the qualification are in `docs/releases/v0.12/`.
+Release candidate, not stable: the frozen v0.11 rule still blocks a stable release (the historical privacy exposure, Q05, awaits a maintainer decision; blind human review and an independent holdout stay `NOT_RUN`). The three-repetition editorial gain campaign Q03 was run with the frozen protocol and a blind judge of another vendor: the Skill gains over the model alone; **no measurable gain over v0.10.5**, and fidelity not worse. Plan, criteria D1–D6 and the qualification are in `docs/releases/v0.12/`.
 
 ### Added
 - **Honest document coverage.** `docx extract` reports which parts it read and which hold text it did not (headers, footers, notes, comments), with counts only, and the body's tables, images, equations, text boxes, tracked changes, comment anchors, fields and links; `text_complete` is false whenever text is out of reach and visual content is never claimed as read. `pdf extract` reports pages without a text layer and pages with images.
@@ -22,6 +22,8 @@ Release candidate, not stable: the frozen v0.11 rule still blocks a stable relea
 
 ### Measured (details in `docs/releases/v0.12/QUALIFICATION.md`)
 - Offline campaign, 427 real public texts, same machine: meaning changes without a signal 7 (0.10.5) / 6 (rc1) / 6; benign false alarms 1 / 3 / 1; items with `ERROR_CONFIRMED` 2 / 1 / 1 (the two of 0.10.5 were both false alarms); `edit` plans 18 / 17 / 17.
+- Q03 (12 development tasks × 3 repetitions, haiku writer, blind `codex exec` judge in two orders, broken anchor caught 36/36): editorial score of the Skill over the model alone +0.33 in 3 of 3 repetitions (noise 0.22), GAIN; Skill 0.12 over Skill 0.10.5 0.00, NO_MEASURABLE_GAIN; engine over the model alone NO_MEASURABLE_GAIN. Only 3 tasks require editing; the judge is a model, never a human review. US$ 1.23 of writer.
+- Final dogfood on this revision: Assertiva 1.2.0 (native run PASS, wheel PASS) and Derivanta Engine 0.1.0 (8 requirements linked to 28 tests; no defect, only `INFO` hypotheses).
 - One real Claude Code session with the Skill installed outside the checkout (haiku, n = 1): spontaneous activation, the four spelling errors fixed in register, `compare` run, `review_required` reported honestly; `plan` and the HTML report skipped.
 
 ### Known limitations

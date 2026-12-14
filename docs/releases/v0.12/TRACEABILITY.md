@@ -9,10 +9,10 @@
 | ID | Estado | Evidência | Nota |
 |---|---|---|---|
 | VN12-01 reconciliação | PASS | [`PLAN.md`](PLAN.md), esta matriz, errata da v0.11, GAP-36 corrigido para OPEN | intake de `23e12f3`, `038a2ba`, parte de `0259dab` |
-| VN12-02 qualidade editorial | PARTIAL | [`QUALIFICATION.md`](QUALIFICATION.md): GAP-36 FIXED (`94ce643`), quebra de linha (`77b1758`), Q04 PASS no R9 local | GAP-34 OPEN sem nova campanha; Q03 NOT_RUN |
+| VN12-02 qualidade editorial | PARTIAL | [`QUALIFICATION.md`](QUALIFICATION.md): GAP-36 FIXED (`94ce643`), quebra de linha (`77b1758`), Q04 PASS no R9 local | GAP-34 OPEN sem nova campanha; Q03 medido: GAIN sobre o modelo, NO_MEASURABLE_GAIN sobre a v0.10.5 |
 | VN12-03 leitura native-first | PASS | D4, D5 (`1328fe9`, `evals/test_v012_documents.py`) | sem OCR; visual nunca declarado completo |
 | VN12-04 DOCX seguro | PASS | D1–D3, D6; Word 16 real ([`word_check.json`](word_check.json)) | Track Changes nativo não implementado |
-| VN12-05 qualificação e UX | PARTIAL | Q02, Q09, Q12 PASS em `a6c90fc`; Q05 e Q06 PARTIAL; SKILL com um fluxo (`eb3686a`) | decisão `0.12.0rc1`; CI remoto não autorizado ainda |
+| VN12-05 qualificação e UX | PARTIAL | Q02, Q09, Q12 PASS em `a6c90fc`; Q05, Q06 e Q10 PARTIAL; Q03 e Q11 PASS; SKILL com um fluxo (`eb3686a`) | decisão `0.12.0rc1`; CI final no fechamento |
 | VN12-06 templates e ciência | DEFERRED → v0.12.x/0.13 | — | P1 sem orçamento depois do P0 |
 | VN12-07 voz autoral (Q07) | DEFERRED → v0.13 | — | P1; sem material autorizado nem avaliação nesta rodada |
 | VN12-08 Observatory | DEFERRED → v0.12.x | — | o Observatory publicado continua o da v0.10.5, identificado como histórico |
@@ -22,7 +22,7 @@
 | ID | Estado atual | Destino |
 |---|---|---|
 | E01 reconciliar #4 | PASS (integrado na rc1, `ac3b74e`) | — |
-| E02 avaliação semântica independente | PARTIAL: juiz de outro fornecedor rodou na v0.11; humano NOT_RUN; outro fornecedor indisponível nesta máquina | v0.12.x/1.0 |
+| E02 avaliação semântica independente | PARTIAL: juiz de outro fornecedor (`codex exec`) rodou na v0.11 e na campanha Q03 desta rodada; humano NOT_RUN | 1.0 |
 | E03 meta-avaliação e mutação | PARTIAL: mutantes dos guards da v0.11 12/12; guards novos desta rodada em QUALIFICATION | rodada |
 | E04 contexto aberto | PARTIAL (V105-GAP-18 aceito) | v0.13 |
 | E05 documentos nativos | rodada (VN12-03/04) | — |
@@ -52,7 +52,7 @@
 | L23 templates e normas | DEFERRED (VN12-06) | v0.12.x/0.13 |
 | L24, L25 layout, documento longo | rodada (D1–D3; render no Word) | — |
 | L26 proveniência | PASS herdado | — |
-| L27, L28 baselines, juízo humano | NOT_RUN (Q03 sem juiz de outro fornecedor; humano sem pessoas) | 1.0 |
+| L27, L28 baselines, juízo humano | PARTIAL: baselines B0/B3 medidos no Q03; juízo humano NOT_RUN (sem pessoas) | 1.0 |
 | L29 detectores isolados | PASS (Q09) | — |
 | L30 pesquisa e licenças | rodada ([`RESEARCH.md`](RESEARCH.md)) | — |
 | L31 Observatory/Studio | DEFERRED | v0.12.x / v0.14 |
@@ -67,7 +67,7 @@
 | VO-01 autoridade dos sinais | PARTIAL (quatro níveis da v0.11; GAP-36) | VN12-02 |
 | VO-02 auditoria de testes e dados | PASS herdado (113 testes, 58 dados lidos na v0.11); incremental nesta rodada | — |
 | VO-03 contexto, voz, regional, templates | DEFERRED | v0.13 |
-| VO-04 Skill e qualidade editorial | NOT_RUN (Q03) | 1.0 |
+| VO-04 Skill e qualidade editorial | PARTIAL: Q03 mostra ganho sobre o modelo sozinho e nenhum sobre a v0.10.5; sem humano | 1.0 |
 | VO-05 privacidade, documentos, integração | rodada (D1–D5, privacidade) | — |
 
 ## Q01–Q13 (critérios congelados da v0.11)
