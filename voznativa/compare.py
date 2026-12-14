@@ -1270,6 +1270,54 @@ def _privative_offsets(src, out, alignment) -> dict[tuple[int, int], int]:
     return offsets
 
 
+_TOKEN = re.compile(r"\w+", re.UNICODE)
+
+
+def _marker_replaces_a_word(src_entry, out_entry, label: str) -> bool:
+    """V011-GAP-36 (v0.12): every new occurrence of ``label`` in the candidate sentence stands exactly where one
+    source word stood, and that word was not itself a marker: a respelling or a word swap ("concerteza" ->
+    "com certeza"), as opposed to an insertion where no source word stood ("suporta" -> "provavelmente
+    suporta", frozen case mod-006). Token alignment only: no list, no distance threshold. A replacement can
+    still add modality ("vai" -> "deve"), so it is never accepted here; it becomes a question."""
+    from difflib import SequenceMatcher
+    s_tok = [(m.group(0).lower(), m.start(), m.end()) for m in _TOKEN.finditer(src_entry.sentence.text)]
+    c_tok = [(m.group(0).lower(), m.start(), m.end()) for m in _TOKEN.finditer(out_entry.sentence.text)]
+    s_marked = {k for k, (_, a, b) in enumerate(s_tok) if any(mk.start < b and a < mk.end for mk in src_entry.markers)}
+    ops = SequenceMatcher(None, [t for t, _, _ in s_tok], [t for t, _, _ in c_tok], autojunk=False).get_opcodes()
+    new = 0
+    for mk in out_entry.markers:
+        if mk.label != label:
+            continue
+        idx = [k for k, (_, a, b) in enumerate(c_tok) if a < mk.end and mk.start < b]
+        op = next((o for o in ops if idx and o[3] <= idx[0] < o[4]), None)
+        if op is None:
+            return False
+        tag, i1, i2, j1, j2 = op
+        if tag == "equal":
+            continue
+        if tag != "replace" or i2 - i1 != 1 or list(range(j1, j2)) != idx or i1 in s_marked:
+            return False
+        new += 1
+    return new > 0
+
+
+def _added_marker_only_replaces_words(src, out, alignment, label: str, delta: int) -> bool:
+    """Every aligned sentence that gains ``label`` gains it by replacement, and those gains are the whole
+    increase (a gain in a sentence no source aligns to keeps the alert critical)."""
+    gained = 0
+    for i, j, sim in alignment:
+        if j is None or sim < ALIGN_MIN_SIMILARITY:
+            continue
+        local = (_bucket(out.entries[j].signal_counts()).get(label, 0)
+                 - _bucket(src.entries[i].signal_counts()).get(label, 0))
+        if local <= 0:
+            continue
+        if not _marker_replaces_a_word(src.entries[i], out.entries[j], label):
+            return False
+        gained += local
+    return gained == delta
+
+
 def _signal_issues(src, out, alignment) -> list[dict]:
     issues = []
     before, after = _bucket(src.signal_counts()), _bucket(out.signal_counts())
@@ -1318,6 +1366,10 @@ def _signal_issues(src, out, alignment) -> list[dict]:
             severity = "major"
         direction = "added" if delta > 0 else "removed"
         extra = {}
+        if (severity == "critical" and category == "modality" and delta > 0
+                and _added_marker_only_replaces_words(src, out, alignment, label, delta)):
+            severity = "major"              # a question for the judge or a person, never an acceptance
+            extra["rewording"] = "word_replaced_by_marker"
         if severity == "critical" and label == "negation" and located_pair:
             i, j, local_delta = located_pair
             rewording = _negation_rewording(src.entries[i], out.entries[j], delta, local_delta)
