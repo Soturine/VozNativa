@@ -9,10 +9,10 @@
 | ID | Estado | Evidência | Nota |
 |---|---|---|---|
 | VN12-01 reconciliação | PASS | [`PLAN.md`](PLAN.md), esta matriz, errata da v0.11, GAP-36 corrigido para OPEN | intake de `23e12f3`, `038a2ba`, parte de `0259dab` |
-| VN12-02 qualidade editorial | ver [`QUALIFICATION.md`](QUALIFICATION.md) | GAP-36, Q04 | GAP-34 sem nova campanha |
-| VN12-03 leitura native-first | ver QUALIFICATION | D4, D5 | |
-| VN12-04 DOCX seguro | ver QUALIFICATION | D1–D3, D6 | Track Changes nativo não implementado |
-| VN12-05 qualificação e UX | ver QUALIFICATION | Q02, Q05, Q09, Q12, sessão de host | |
+| VN12-02 qualidade editorial | PARTIAL | [`QUALIFICATION.md`](QUALIFICATION.md): GAP-36 FIXED (`94ce643`), quebra de linha (`77b1758`), Q04 PASS no R9 local | GAP-34 OPEN sem nova campanha; Q03 NOT_RUN |
+| VN12-03 leitura native-first | PASS | D4, D5 (`1328fe9`, `evals/test_v012_documents.py`) | sem OCR; visual nunca declarado completo |
+| VN12-04 DOCX seguro | PASS | D1–D3, D6; Word 16 real ([`word_check.json`](word_check.json)) | Track Changes nativo não implementado |
+| VN12-05 qualificação e UX | PARTIAL | Q02, Q09, Q12 PASS em `a6c90fc`; Q05 e Q06 PARTIAL; SKILL com um fluxo (`eb3686a`) | decisão `0.12.0rc1`; CI remoto não autorizado ainda |
 | VN12-06 templates e ciência | DEFERRED → v0.12.x/0.13 | — | P1 sem orçamento depois do P0 |
 | VN12-07 voz autoral (Q07) | DEFERRED → v0.13 | — | P1; sem material autorizado nem avaliação nesta rodada |
 | VN12-08 Observatory | DEFERRED → v0.12.x | — | o Observatory publicado continua o da v0.10.5, identificado como histórico |
@@ -78,7 +78,7 @@ Estado final por SHA em [`QUALIFICATION.md`](QUALIFICATION.md).
 
 | ID | Estado | Destino |
 |---|---|---|
-| V011-GAP-36 | OPEN (corrigido no CP0); hipótese da rodada em PLAN | VN12-02 |
+| V011-GAP-36 | FIXED em `94ce643`: substituição no lugar é pergunta; inserção, retirada, troca e frase nova continuam falha; `mod-006` intacto | — |
 | V011-GAP-34 | OPEN: bloco rejeitado (A-33) não é reintroduzido; a hipótese "o que fica não muda" exige conjunto novo e juiz | v0.12.x |
 | V011-GAP-14, 26 | OPEN por decisão (sem lista ampliada) | v0.12.x com textos novos |
 | V105-GAP-23 (comportamento) | OPEN | v0.12.x |
