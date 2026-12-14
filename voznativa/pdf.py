@@ -21,8 +21,9 @@ reliably, or recognise inline math inside a sentence.
 from __future__ import annotations
 
 import hashlib
+import os
 import re
-import shutil
+import tempfile
 import unicodedata
 from collections import Counter
 from pathlib import Path
@@ -78,6 +79,7 @@ def extract(path: str | Path) -> dict:
         if reader.is_encrypted:
             raise ValueError(f"{path.name}: encrypted PDF (decrypt it first; no password is tried)")
         pages = [normalise(page.extract_text() or "") for page in reader.pages]
+        images = [_image_count(page) for page in reader.pages]
     except ValueError:
         raise
     except Exception as error:  # noqa: BLE001 - pypdf raises many types on a malformed file
@@ -134,9 +136,37 @@ def extract(path: str | Path) -> dict:
             "hyphenation_kept": hyphen_kept, "pages_without_text": empty_pages,
             "summary": {"pages": len(pages), "paragraphs": sum(e["type"] == "paragraph" for e in elements),
                         "protected": len(protected), "pages_without_text": len(empty_pages)},
+            "coverage": _coverage(pages, images, empty_pages),
             "limits": ["no word boxes: suggestions become page notes", "no OCR: scanned pages have no text",
                        "multi-column reading order follows the PDF's text order",
                        "inline math inside a sentence is not recognised"]}
+
+
+def _image_count(page) -> int:
+    """Image XObjects the page draws (read from its resources, never decoded)."""
+    try:
+        xobjects = page.get("/Resources", {}).get_object().get("/XObject") or {}
+        xobjects = xobjects.get_object()
+        return sum(1 for ref in xobjects.values() if ref.get_object().get("/Subtype") == "/Image")
+    except Exception:  # noqa: BLE001 - malformed resources: unknown, counted as none, never fatal
+        return 0
+
+
+def _coverage(pages: list[str], images: list[int], empty_pages: list[int]) -> dict:
+    """What the text layer covers (v0.12 D4): pages with and without text and pages that draw images.
+    A page without text may be scanned (no OCR here) or only graphic; an image's content is never read."""
+    with_images = [n for n, count in enumerate(images, 1) if count]
+    not_read = []
+    if empty_pages:
+        not_read.append(f"{len(empty_pages)} page(s) without a text layer (scanned or graphic): not read, no OCR")
+    if with_images:
+        not_read.append(f"{len(with_images)} page(s) with images: figures, charts and text inside images are "
+                        "not interpreted")
+    not_read.append("layout is not verified: columns, tables, captions, headers and footers follow the PDF's "
+                    "text order")
+    return {"pages_with_text": [n for n in range(1, len(pages) + 1) if n not in empty_pages],
+            "pages_without_text": list(empty_pages), "pages_with_images": with_images,
+            "text_complete": not empty_pages, "visual_complete": False, "not_read": not_read}
 
 
 def to_text(ir: dict) -> str:
@@ -154,6 +184,7 @@ def annotate(source: str | Path, notes: list[dict], output: str | Path, overwrit
         raise ValueError("the output must be a new file; the original is never written")
     if output.exists() and not overwrite:
         raise ValueError(f"{output.name} already exists")
+    source_sha = hashlib.sha256(source.read_bytes()).hexdigest()
     reader = pypdf.PdfReader(str(source))
     writer = pypdf.PdfWriter(clone_from=reader)
     by_page: dict[int, list[str]] = {}
@@ -166,8 +197,18 @@ def annotate(source: str | Path, notes: list[dict], output: str | Path, overwrit
         box = reader.pages[page - 1].mediabox
         rect = (float(box.left) + 10, float(box.top) - 40, float(box.left) + 30, float(box.top) - 20)
         writer.add_annotation(page - 1, Text(rect=rect, text="\n\n".join(texts), open=False))
-    tmp = output.with_name(output.name + ".tmp")
-    with open(tmp, "wb") as fh:
-        writer.write(fh)
-    shutil.move(str(tmp), str(output))
-    return {"output": output.name, "pages_annotated": sorted(by_page), "notes": len(notes)}
+    # v0.12 (D1/D3): partial file next to the output, atomic rename, removed on any failure.
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{output.stem}-", suffix=".partial", dir=output.parent)
+    os.close(fd)
+    tmp = Path(tmp_name)
+    try:
+        with open(tmp, "wb") as fh:
+            writer.write(fh)
+        if hashlib.sha256(source.read_bytes()).hexdigest() != source_sha:
+            raise ValueError(f"{source.name} changed while the copy was written; nothing was delivered")
+        os.replace(tmp, output)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
+    return {"output": output.name, "pages_annotated": sorted(by_page), "notes": len(notes),
+            "source_sha256": source_sha}

@@ -1,0 +1,30 @@
+"""v0.12: the round's qualification record is evidence (V011-GAP-30 applied before the final CI).
+
+docs/releases/v0.12/QUALIFICATION.md receives the result of the final CI and of qualify after the code is
+frozen; it must not count as a code change. The other v0.12 documents stay non-evidence."""
+import importlib.util
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location("ci_evidence_v012", ROOT / "scripts" / "ci_evidence.py")
+ci = importlib.util.module_from_spec(spec)
+sys.modules["ci_evidence_v012"] = ci
+spec.loader.exec_module(ci)
+is_evidence = ci.is_evidence_path
+
+
+class V012EvidencePaths(unittest.TestCase):
+    def test_qualification_is_evidence(self):
+        self.assertTrue(is_evidence("docs/releases/v0.12/QUALIFICATION.md"))
+
+    def test_other_round_documents_are_not(self):
+        for path in ("docs/releases/v0.12/PLAN.md", "docs/releases/v0.12/TRACEABILITY.md",
+                     "docs/releases/v0.12/RESEARCH.md", "docs/releases/v0.12/word_check.json"):
+            with self.subTest(path=path):
+                self.assertFalse(is_evidence(path))
+
+
+if __name__ == "__main__":
+    unittest.main()

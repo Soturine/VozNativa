@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.12.0rc1 — release candidate (2026-12-14; not on PyPI, not tagged)
+
+Release candidate, not stable: the frozen v0.11 rule still blocks a stable release (the historical privacy exposure, Q05, awaits a maintainer decision; blind human review and an independent holdout stay `NOT_RUN`). The three-repetition editorial gain campaign Q03 was run with the frozen protocol and a blind judge of another vendor: the Skill gains over the model alone; **no measurable gain over v0.10.5**, and fidelity not worse. Plan, criteria D1–D6 and the qualification are in `docs/releases/v0.12/`.
+
+### Added
+- **Honest document coverage.** `docx extract` reports which parts it read and which hold text it did not (headers, footers, notes, comments), with counts only, and the body's tables, images, equations, text boxes, tracked changes, comment anchors, fields and links; `text_complete` is false whenever text is out of reach and visual content is never claimed as read. `pdf extract` reports pages without a text layer and pages with images.
+- **Package risks.** Macros, embedded objects, ActiveX, external relationships and digital signatures are reported (nothing is executed, fetched or updated); a signed document is not edited.
+- `scripts/v012_word_check.py`: real Word check of a delivered copy (Word writes the original; Word opens original and copy read-only without repair; counts, read-back and PDF render). Qualification instrument, not a product dependency.
+
+### Changed
+- **A delivered DOCX copy is verified on disk before it exists**: written to a partial file, re-read and checked (parts, protected paragraphs, formatting, each edit's text), then renamed atomically; any failure removes the partial file and keeps an earlier copy. The report carries the sha256 of the source and of the delivered file. `pdf annotate` writes atomically too.
+- An edited paragraph can no longer gain formatting or protected content (intake of a never-published v0.10.5 fix).
+- SKILL.md has one detailed flow (the minimal flow repeated it) and a section on reading and revising Word and PDF.
+
+### Fixed
+- **Respelled modal word** (V011-GAP-36): correcting "concerteza" → "com certeza" is a question (`review_required`) instead of a critical failure, because the marker replaces one source word in place; an inserted modal marker, a removed one, one swapped for another marker and a gain in a new sentence still fail. The frozen case `mod-006` is unchanged. Cost: a common word replaced by a modal ("vai" → "deve") is a question instead of a failure.
+- **Line wrapping changed marker readings**: a single line break was a sentence start for the homograph context, so wrapped text raised necessity or attribution alerts. Benign false alarms on the 427-text offline campaign: 1 (0.10.5) → 3 (0.11.0rc1) → 1.
+- Refusals with actionable messages for password-protected or legacy `.doc` containers, absolute or `..` part names and decompression bombs.
+- Integration reports record no absolute cases path or version path without `--redact`.
+
+### Measured (details in `docs/releases/v0.12/QUALIFICATION.md`)
+- Offline campaign, 427 real public texts, same machine: meaning changes without a signal 7 (0.10.5) / 6 (rc1) / 6; benign false alarms 1 / 3 / 1; items with `ERROR_CONFIRMED` 2 / 1 / 1 (the two of 0.10.5 were both false alarms); `edit` plans 18 / 17 / 17.
+- Q03 (12 development tasks × 3 repetitions, haiku writer, blind `codex exec` judge in two orders, broken anchor caught 36/36): editorial score of the Skill over the model alone +0.33 in 3 of 3 repetitions (noise 0.22), GAIN; Skill 0.12 over Skill 0.10.5 0.00, NO_MEASURABLE_GAIN; engine over the model alone NO_MEASURABLE_GAIN. Only 3 tasks require editing; the judge is a model, never a human review. US$ 1.23 of writer.
+- Final dogfood on this revision: Assertiva 1.2.0 (native run PASS, wheel PASS) and Derivanta Engine 0.1.0 (8 requirements linked to 28 tests; no defect, only `INFO` hypotheses).
+- One real Claude Code session with the Skill installed outside the checkout (haiku, n = 1): spontaneous activation, the four spelling errors fixed in register, `compare` run, `review_required` reported honestly; `plan` and the HTML report skipped.
+
+### Known limitations
+- V011-GAP-34 (writer and judge contracts in a summary) stays open: no new campaign was possible.
+- Not tracked changes: the copy carries the edits and a diff; tracked changes, comments and revisions already in the document are kept, never accepted or rejected.
+- PDF: no OCR, no word boxes, no layout editing.
+
 ## 0.11.0rc1 — release candidate (2026-12-08; not on PyPI)
 
 Release candidate, not stable: frozen criteria of the round are not all met (the three-repetition editorial gain campaign Q03 was not run; diagnosis false alarms on real corpus, Q04, not measured; historical privacy exposure awaits a maintainer decision, Q05; blind human review and an independent holdout stay `NOT_RUN`). Qualification, the final requirement matrix and the classified backlog are in `docs/releases/v0.11/RELEASE_QUALIFICATION.md`.
