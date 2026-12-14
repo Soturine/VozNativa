@@ -228,11 +228,18 @@ def _homographs() -> dict[str, frozenset[str]]:
 
 
 def _sentence_initial(text: str, tokens: list, i: int) -> bool:
-    # look back only over the characters between the previous token and this one (no slice of the text)
+    # look back only over the characters between the previous token and this one (no slice of the text).
+    # v0.12: a single line break is wrapping, not a sentence start; only sentence punctuation or a blank line
+    # (paragraph break) is. Wrapping changed the reading of a homograph in rc1 (evals/test_v012_wrap_invariance).
     stop = tokens[i - 1][2] if i else 0
+    breaks = 0
     for k in range(tokens[i][1] - 1, stop - 1, -1):
-        if text[k] in ".!?\n":
+        if text[k] in ".!?":
             return True
+        if text[k] == "\n":
+            breaks += 1
+            if breaks == 2:
+                return True
     return i == 0
 
 
