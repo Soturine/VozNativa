@@ -74,7 +74,9 @@ def main() -> int:
     code_state = {"commit": commit or None, "dirty": bool(git("status", "--porcelain", "voznativa")) if commit else None}
     version = None
     if args.version_cmd:
-        version = subprocess.run(json.loads(args.version_cmd), capture_output=True, text=True).stdout.strip()
+        version = subprocess.run(json.loads(args.version_cmd), capture_output=True, text=True,
+                                 check=False).stdout.strip()
+        version = strip_paths(scrub_secrets(version))   # a version line can name the install folder
     cases_path = Path(args.cases).resolve()
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -126,8 +128,9 @@ def main() -> int:
         return scrub_message(message, texts) if args.redact else scrub_secrets(message) if message else message
 
     in_root = cases_path.is_relative_to(ROOT)
-    cases_file = (cases_path.name if args.redact else
-                  cases_path.relative_to(ROOT).as_posix() if in_root else str(cases_path))
+    # Outside the checkout only the file name is recorded, with or without --redact (v0.12): the absolute
+    # path carried the user's profile folder.
+    cases_file = cases_path.relative_to(ROOT).as_posix() if in_root and not args.redact else cases_path.name
 
     cases = load_cases(cases_path)
     total = len(cases)

@@ -105,6 +105,20 @@ class RedactedIntegrationReports(unittest.TestCase):
                 self.assertNotIn(leak, command)
             self.assertIn("<path>/model.py", command)
 
+    def test_cases_file_and_version_carry_no_absolute_path_without_redact(self):
+        # Capability (v0.12 intake of local commit 0259dab): a run without --redact whose cases file lives outside
+        # the checkout recorded the cases file as an absolute path, and the CLI version line verbatim, so a
+        # profile folder could still reach a published report after V011-GAP-28 cleaned the command.
+        with tempfile.TemporaryDirectory() as tmp:
+            version_cmd = json.dumps([sys.executable, "-c", f"print('cli 1.0 at ' + {str(Path(tmp) / 'bin')!r})"])
+            done, content = run_integration(Path(tmp), MODEL, "privacy-unit-cases", "--version-cmd", version_cmd)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            report = json.loads(content)
+            self.assertEqual(report["cases_file"], "cases.jsonl")
+            self.assertTrue(report["cli_version"].startswith("cli 1.0 at "), report["cli_version"])
+            for leak in (str(tmp), json.dumps(str(tmp))[1:-1], Path(tmp).name):
+                self.assertNotIn(leak, content)
+
     def test_redact_key_makes_hashes_comparable_across_runs(self):
         with tempfile.TemporaryDirectory() as tmp:
             key = Path(tmp, "redact.key")
