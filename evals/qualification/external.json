@@ -88,6 +88,16 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of v0.10.0 on the merge commit of PR #3; the tag commit only adds this record (evidence_only)"
+      },
+      {
+        "run": 135,
+        "id": 49217943825,
+        "head_sha": "102b94edfad936e766a167af98ea4fc6d2a8e6c3",
+        "branch": "dev/v0.12.0",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of 0.12.0rc1 (PR #7), single dispatch authorized at the close; later commits only add evidence paths"
       }
     ],
     "history": [
