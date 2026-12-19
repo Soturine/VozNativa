@@ -2028,7 +2028,9 @@ def _local_containment(stems: set, out, index: dict) -> float:
         for j in index.get(stem, ()):
             counts[j] = counts.get(j, 0) + 1
     best = 0.0
-    for j in sorted(counts, key=counts.get, reverse=True)[:3]:
+    # integral round: ties broken by position. They followed the iteration order of a set of strings, which
+    # changes with PYTHONHASHSEED, so sentence_not_carried came and went between runs of the same input
+    for j in sorted(counts, key=lambda j: (-counts[j], j))[:3]:
         for k in (j - 1, j, j + 1):
             window = set(out.entries[j].stems)
             if 0 <= k < len(out.entries) and k != j:
