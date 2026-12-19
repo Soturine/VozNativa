@@ -59,6 +59,28 @@
    "source": "docs/releases/v0.13/AUDIT.md"
   },
   {
+   "id": "r9-literary-v013",
+   "title": "Prova de fogo em mais oito autores (R9, corpus literário novo)",
+   "version": "rodada integral",
+   "revision": "7dcaa67",
+   "status": "PASS",
+   "result": "120 trechos de 12 obras em domínio público (romance, conto, relato de viagem, conto infantil, verso, memórias): 593 de 598 desfechos corretos na candidata anterior; achou 2 negações retiradas sem sinal, corrigidas na regra geral (595 de 598 depois). No corpus de 427 textos, que não serviu para escrever a regra, 1.625 → 1.627.",
+   "protocol": "scripts/v0105_offline_campaign.py sem mudança; scripts/v013_build_literary_corpus.py; fonte gutenberg-ptbr-dominio-publico",
+   "limits": "o conjunto literário virou desenvolvimento depois de usado; trechos de uma obra não são amostras independentes; ortografia anterior à reforma",
+   "source": "docs/releases/v0.13/AUDIT.md"
+  },
+  {
+   "id": "drift-v013",
+   "title": "Voice Drift: autor ou gênero?",
+   "version": "rodada integral",
+   "revision": "7dcaa67",
+   "status": "PARTIAL",
+   "result": "Limiar 2,0, obra inédita do mesmo autor e gênero já visto: 5,9% dos trechos sinalizados. Outro autor no mesmo gênero (romance): 31,9%. Outro gênero do mesmo autor: 20,6%. Acadêmico e jurídico contra perfil literário: 59% e 70%. O drift separa gênero bem e autor pouco.",
+   "protocol": "scripts/experiments/v013_drift_calibration.py, deixa-uma-obra-de-fora nos 3 autores com mais de uma obra; 8 autores de prosa em domínio público",
+   "limits": "literatura dos séculos XIX e XX; sinal de revisão, não identidade nem autoria; sem autor contemporâneo consentido",
+   "source": "docs/releases/v0.13/AUDIT.md"
+  },
+  {
    "id": "human-review",
    "title": "Revisão humana cega",
    "version": "todas",

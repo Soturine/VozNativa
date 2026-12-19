@@ -105,6 +105,23 @@
    "edit_plans": 17,
    "items": 427,
    "cpu_s": 505.4
+  },
+  {
+   "version": "candidata integral (unidades, negação)",
+   "revision": "7dcaa67",
+   "measured_in": "rodada integral",
+   "correct": 1627,
+   "total": 1632,
+   "ci": [
+    0.9928,
+    0.9987
+   ],
+   "missed": 4,
+   "false_alarms": 1,
+   "confirmed_items": 1,
+   "edit_plans": 17,
+   "items": 427,
+   "cpu_s": 576.7
   }
  ]
 }

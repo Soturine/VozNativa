@@ -146,3 +146,42 @@ Leitura qualitativa (o que o número não diz):
 - B troca atendimento ao limite por perda de fato exigido: a licença para deixar de fora é usada também no que o pedido precisa.
 
 Para uma próxima tentativa (não feita): fatos atômicos, âncoras auditadas por um segundo leitor antes do congelamento, e o braço medido pelo engine inteiro (gate + juiz), não pelo prompt.
+
+## Corpus literário ampliado, negação entre orações e Voice Drift (CP5, CP7; 19/12/2026)
+
+### Fonte nova (I-07)
+
+A prova de fogo tinha um só autor literário (Machado, 219 de 427 textos): autor e gênero não se separavam. Fonte `gutenberg-ptbr-dominio-publico` (registro em `ACCESS_VERIFIED`): 12 obras de 8 autores mortos antes de 1935 — Taunay (romance, contos, relato de viagem), Júlia Lopes de Almeida (dois romances, contos infantis), Lima Barreto, Raul Pompeia, Aluísio Azevedo, Bernardo Guimarães, Gonçalves Dias (verso), Joaquim Nabuco (memórias). Aquisição: catálogo pelo feed legível por máquina, 12 páginas de ebook lidas (autor, título, idioma, "Public domain in the USA."), 12 arquivos baixados um a um com pausa, sha256 por arquivo no registro; só o texto entre os marcadores START/END (cabeçalho e licença do Project Gutenberg não entram). Teixeira de Queiroz ficou de fora: autor português.
+
+Política de dados: código `public-domain`, que **não é licença** — é afirmação sobre jurisdição e data; só libera operações com `license.public_domain_basis` declarado (Lei 9.610/1998, art. 41: 70 anos a partir de 1º de janeiro após a morte; status do host), senão `UNKNOWN`.
+
+`scripts/v013_build_literary_corpus.py`: 10 trechos por obra em posições igualmente espaçadas (120 itens; 29 curtos, 67 médios, 24 longos); textos fora do repositório, `evals/v013/LITERARY_MANIFEST.json` sem texto.
+
+### R9 no corpus novo e defeito encontrado
+
+Protocolo R9 sem mudança nos 120 trechos: **593/598** na candidata `256190d`, 4 sem sinal, 1 falso alarme benigno, 0 `ERROR_CONFIRMED`. Duas das quatro faltas eram negação retirada sem sinal: em "Se papae **não** tivesse qualidades extraordinarias, a senhora, por mais que fizesse, **nada** alcançaria!" o "nada" contava como concordância negativa do "não" da oração condicional, embora negue a sua própria oração; tirar o "não" mantinha a contagem e passava como `info`. O mesmo no verso de Gonçalves Dias ("não póde … desprender-me, / Nem …").
+
+Correção geral (`7dcaa67`): a checagem existente `negation_head_changed` (major, revisão) dispara também quando, no original, todo "não" anterior à palavra negativa estava em outra oração. A contagem não muda — a alternativa mais simples, zerar a concordância a cada vírgula, foi **rejeitada**: "Não vi, nem ouvi nada" e "Não vi nem ouvi nada" passariam a contar negações diferentes, bloqueio crítico de paráfrase legítima. Controles: "Não vi nada" → "Nada vi" e "Quando chegou, não encontrou ninguém" → "Quando chegou, ninguém encontrou" seguem sem sinal. Vermelho antes da mudança.
+
+| Conjunto | Antes | Depois | Linhas que mudaram |
+|---|---|---|---|
+| literário novo (desenvolvimento: o defeito foi achado nele) | 593/598 | 595/598 | as 2 negações |
+| R9, 427 textos (não usado para escrever a regra) | 1.625/1.632 | **1.627/1.632** | `ft-0152`, `ft-0249`: 2 das 6 faltas conhecidas (negação retirada), agora em revisão; nenhum falso alarme novo |
+
+O conjunto literário deixa de ser inédito depois deste uso; uma próxima prova precisa de obras que não serviram para escrever regras.
+
+### Voice Drift: autor ou gênero? (I-09)
+
+`scripts/experiments/v013_drift_calibration.py`, trechos de prosa com ≥ 120 palavras. Perfil construído como o `style` de `profile.build` (a única parte que `voice_distance` lê), conferido igual ao `profile.build` na primeira dobra; deixa uma obra de fora nos três autores com mais de uma obra (Machado, Taunay, Júlia Lopes).
+
+| Comparação | Sinalizados no limiar 2,0 | 3,0 | Obras com algum sinal (2,0) |
+|---|---|---|---|
+| mesmo autor, obra inédita, gênero já visto | 11/187 (5,9%) | 2,1% | 9/64 |
+| mesmo autor, gênero não visto (relato de viagem de Taunay, contos infantis) | 7/34 (20,6%) | 5,9% | 3/6 |
+| outro autor, mesmo gênero (romance × romance) | 157/492 (31,9%) | 14,2% | 12/15 |
+| acadêmico contra perfil literário | 59% | 24,8% | 60/65 |
+| jurídico contra perfil literário | 70% | 58,1% | 17/17 |
+
+Leitura: o drift separa **gênero** bem e **autor** pouco; um gênero novo do mesmo autor parece "outra voz" em um quinto dos trechos. O traço que mais dispara no mesmo autor é reticências por 100 palavras (8 dos 22 traços sinalizados) — marca de edição tipográfica tanto quanto de estilo. O limiar 2,0 fica (é sinal de revisão; subir para 3,0 corta falso alarme e também metade da detecção de outro autor).
+
+**Decisão Voice Profile v3: não adotado; v2 mantido.** Nenhum ganho foi medido, não há corpus de autor contemporâneo consentido, e a medição mostra que um perfil v3 precisaria controlar gênero antes de acrescentar traços. Registrado como requisito para uma v3: perfil por gênero/canal e medir o efeito com autor consentido.

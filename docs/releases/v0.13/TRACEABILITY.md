@@ -37,6 +37,9 @@
 | Ordem temporal e conteúdo trocado sem sinal no gate | QUALIFIED (`3ca3c1d`): haiku e Codex, 0/44 falso aceite cada | `scripts/v013_judge_qualification.py`, `evals/v013/judge_pairs.json` | pares de desenvolvimento, não holdout |
 | Juiz de outro fornecedor (I-03) | QUALIFIED: Codex 0/44 falso aceite, 31/34 legítimas aceitas | [`AUDIT.md`](AUDIT.md) | `vnc1-L1` rótulo discutível (alcance da exceção) |
 | Texto técnico/científico na fidelidade (CP4) | PARTIAL: 0/26 violações aceitas; unidade por extenso FIXED; hedge reescrito bloqueado pelo gate | `evals/v013/judge_pairs_technical.json`; `evals/test_numerals.py::MeasureNames` | hedge: regra VN-A exige texto real; normas ABNT só "prováveis" (`docs/research/RESEARCH_LOG.md`) |
+| Corpus literário de um só autor (CP5) | IMPROVED (`5686568`): 8 autores novos, 12 obras, `ACCESS_VERIFIED`; R9 nelas 593/598 | `evals/v013/LITERARY_MANIFEST.json`; [`AUDIT.md`](AUDIT.md) | autores contemporâneos, outros gêneros e regiões; o conjunto virou desenvolvimento |
+| Negação retirada de outra oração passava como info | FIXED (`7dcaa67`): R9 1.625 → 1.627 sem falso alarme novo | `evals/test_v0105_real_text_gaps.py` | 4 faltas restantes no R9 |
+| Voice Profile v3 (CP7) | NOT_ADOPTED: drift mede gênero mais que autor; v2 mantido | `scripts/experiments/v013_drift_calibration.py` | autor consentido; perfil por gênero/canal |
 | V011-GAP-34 condensação no redator | INCONCLUSIVE (juiz 5/8 âncoras fiéis limpas < 6/8); produto inalterado | [`AUDIT.md`](AUDIT.md), [`PLAN.md`](PLAN.md) | fatos atômicos e âncoras auditadas antes de congelar |
 
 ## Pacotes VN12, VN-E, VN-L/T, VO, gaps herdados
