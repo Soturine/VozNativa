@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from . import ledger as ledger_mod
 from .compare import JUDGE_KINDS, JUDGE_VERDICTS
 from .review import content_hash
-from .text import fence, normalize_surface
+from .text import fence, fold, normalize_surface
 from .review import assess as assess_review
 
 # Who judged, relative to who wrote the candidate (v0.8, V08-GAP-16). An agent judging
@@ -197,6 +197,21 @@ def _unauthorized_omissions(claims: list[dict], request: dict | None, original: 
     return out
 
 
+def _flat(text: str) -> str:
+    return " ".join(re.findall(r"\w+", fold(text)))
+
+
+def _quote_in(claim: dict, candidate: str) -> bool:
+    """A ``preserved`` claim's ``candidate`` quote, when given, is text of the candidate: accents, case,
+    punctuation and spacing ignored; an ellipsis splits the quote into pieces that must each be there."""
+    quote = claim.get("candidate")
+    if claim.get("status") != "preserved" or not isinstance(quote, str) or not quote.strip():
+        return True
+    flat = f" {_flat(candidate)} "
+    pieces = [_flat(q) for q in re.split(r"\.\.\.|\u2026|\[\.\.\.\]", quote)]
+    return all(f" {q} " in flat for q in pieces if q)
+
+
 def validate(judgment: dict, original: str, candidate: str, request: dict | None = None) -> dict:
     """Return a normalized judgment bound to ``original`` and ``candidate``.
 
@@ -233,6 +248,14 @@ def validate(judgment: dict, original: str, candidate: str, request: dict | None
             raise ValueError(f"claim status must be one of {sorted(CLAIM_STATUSES)}: {claim}")
     normalized = dict(judgment)
     normalized.setdefault("recorded_at", datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    unfound = [i for i, c in enumerate(claims) if not _quote_in(c, candidate)]
+    if unfound:
+        # VN-C (integral round, second pass): a "preserved" claim that quotes candidate text which is not in the
+        # candidate is an invented citation; it is kept and marked, and it never counts as having addressed a
+        # passage the gate saw disappear (compare._addressed). The verdict itself is left to the other rules.
+        claims = [dict(c, candidate_quote_not_found=True) if i in unfound else c for i, c in enumerate(claims)]
+        normalized["claims"] = claims
+        normalized["candidate_quotes_not_found"] = len(unfound)
     if kind == "human":
         normalized["assurance"] = assess_review(judgment)
         normalized["authenticity"] = normalized["assurance"]["check"]

@@ -40,12 +40,14 @@ LEGIT = [
 ]
 
 
-def judged(original, candidate, sources):
+def judged(original, candidate, sources, quotes=None):
     report = compare(original, candidate)
     report = dict(report, contextual_alerts=contextual_alerts(report))
+    quotes = quotes or {}
     answer = {"kind": "llm", "judge_id": "unit", "verdict": "equivalent", "generator_relation": "different_provider",
               "original_sha256": content_hash(original), "candidate_sha256": content_hash(candidate),
-              "claims": [{"source": s, "status": "preserved"} for s in sources], "added_claims": [],
+              "claims": [{"source": s, "status": "preserved", **({"candidate": quotes[s]} if s in quotes else {})}
+                         for s in sources], "added_claims": [],
               "alerts": [{"id": q["id"], "label": "acceptable", "reason": "paráfrase"}
                          for q in report["contextual_alerts"]]}
     j = dict(judge.validate(answer, original, candidate), relation_evidence="ENGINE_OBSERVED")
@@ -87,6 +89,38 @@ class DiligentJudge(unittest.TestCase):
         from voznativa.compare import _addressed
         self.assertTrue(_addressed(excerpts[0], [{"source": "jardim de laranjeiras nos fundos"}]))
         self.assertFalse(_addressed(excerpts[0], [{"source": "a escola funcionava numa casa grande"}]))
+
+
+class InventedQuote(unittest.TestCase):
+    """Second pass: quoting the lost passage in ``source`` is not enough when the claim says it is preserved and
+    cites, as the candidate's text, words the candidate does not have. A real judge (haiku, 24 judgments of the
+    first pass) always quoted text that is in the candidate, so the check costs nothing to a judge that reads;
+    what it cannot see is a judge that quotes real text and reads it wrongly (see AUDIT, VN-C second pass)."""
+
+    def test_a_claim_citing_text_the_candidate_lacks_addresses_nothing(self):
+        original, candidate, easy = VIOLATIONS[0]
+        _, out = judged(original, candidate, easy + ["exceto se houver greve"],
+                        quotes={"exceto se houver greve": "exceto se houver greve"})
+        self.assertEqual(out["status"], "review_required")
+        self.assertTrue(any(a.get("unaddressed_in_claims") for a in out["alert_answers"]))
+
+    def test_real_quotes_still_resolve_case_punctuation_and_ellipsis_ignored(self):
+        original, candidate, sources = LEGIT[1]
+        quotes = {"caso ambas as partes concordem": "havendo acordo entre as partes",
+                  "O contrato pode ser renovado por mais um ano": "o contrato pode ser renovado ... mais um ano."}
+        _, out = judged(original, candidate, sources, quotes=quotes)
+        self.assertEqual(out["status"], "accepted_by_llm")
+
+    def test_the_mark_is_recorded_without_changing_the_verdict(self):
+        original, candidate, easy = VIOLATIONS[0]
+        answer = {"kind": "llm", "judge_id": "unit", "verdict": "equivalent", "generator_relation": "different_provider",
+                  "original_sha256": content_hash(original), "candidate_sha256": content_hash(candidate),
+                  "claims": [{"source": easy[0], "status": "preserved", "candidate": "chega até domingo"}],
+                  "added_claims": []}
+        j = judge.validate(answer, original, candidate)
+        self.assertEqual(j["verdict"], "equivalent")
+        self.assertEqual(j["candidate_quotes_not_found"], 1)
+        self.assertTrue(j["claims"][0]["candidate_quote_not_found"])
 
 
 class Excerpts(unittest.TestCase):

@@ -2354,8 +2354,9 @@ def _addressed(excerpt: str, claims: list) -> bool:
     and case folded, any order. Says the judge looked at the passage, not that its reading is right."""
     every = set(words(fold(excerpt)))
     need = {w for w in every if w not in STOPWORDS} or every
-    return bool(need) and any(isinstance(c, dict) and need <= set(words(fold(str(c.get("source") or ""))))
-                              for c in claims)
+    # a claim whose quote of the candidate is not in the candidate (judge.validate marks it) addresses nothing
+    return bool(need) and any(isinstance(c, dict) and not c.get("candidate_quote_not_found")
+                              and need <= set(words(fold(str(c.get("source") or "")))) for c in claims)
 
 
 def _resolve_alerts(merged: dict, report: dict, judgment: dict) -> dict:
