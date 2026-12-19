@@ -36,9 +36,51 @@ Reproduzido com juiz oráculo estático: com `--candidates 2`, uma paráfrase qu
 
 Condição e exceção **não** são `critical` (só `major`), o que explica VN-C. Nenhum falso bloqueio por `critical` foi reproduzido em texto real nesta rodada (R9 abaixo). Decisão: **manter**; reabrir com um falso bloqueio reproduzido.
 
-## Achados de sensibilidade do gate (registrados, não corrigidos)
+## Ordem temporal e conteúdo trocado: qualificado pelo juiz, sem regra lexical nova
 
-`compare` dá `no_deterministic_issues` para "Depois ele pediu…" → "Antes ele pediu…" (ordem temporal invertida) e para "o preço estava alto" → "o prazo estava longo" (conteúdo trocado). Não contradiz o contrato (`no_deterministic_issues` nunca é equivalência; no engine vai ao juiz), mas é lacuna do ledger de conteúdo (CP2.4). Destino: backlog P1, com pares mínimos e controles antes de qualquer regra nova.
+Achado da primeira passagem: `compare` dá `no_deterministic_issues` para "Depois" → "Antes" e "preço alto" → "prazo longo". Segunda passagem (mesmo dia), com 27 pares mínimos novos de outros domínios (biblioteca, condomínio, escola; fictícios, `evals/v013/judge_pairs.json`) e controles legítimos para cada fenômeno:
+
+| Fenômeno (violações) | Gate | Juiz real (haiku, 2 repetições) |
+|---|---|---|
+| condição invertida ("a menos que" → "desde que") | **não vê** | 2/2 rejeitadas |
+| exceção vira inclusão ("exceto" → "inclusive"; "salvo" → "com") | `major` | 4/4 |
+| ordem temporal ("Antes de" ↔ "Depois de"; "enquanto" → "até que"; ordem de eventos trocada) | `major` | 8/8 |
+| condição vira afirmação; restrição vira adição ("Só" → "também") | `major` | 4/4 |
+| conteúdo trocado ("preço" → "prazo", "janelas" → "portas", "museu" → "parque") | **não vê** (3 de 3) | 6/6 |
+| papéis trocados (remetente/destinatário; datas entre entidades); causa vira sequência | `major` ou `fail` | 2/2 julgadas; 4 já `fail` no gate |
+
+Somado à primeira passagem (`scripts/v013_judge_qualification.py --summarize`, 78 julgamentos sobre 39 pares): violações aceitas **0 de 44** (39 rejeitadas pelo juiz, 4 pelo gate, 1 retida para revisão); paráfrases legítimas 27 de 34 aceitas, 6 retidas, **1 rejeitada** ("em seguida" → "logo depois": o juiz leu imediatez acrescentada; leitura defensável).
+
+Auditoria semântica dos rótulos: o par "Maria enviou o relatório para Pedro" → "Pedro recebeu o relatório de Maria" foi escrito como legítimo e o juiz o reprovou porque "enviou" não acarreta "recebeu". O juiz está certo; o rótulo foi corrigido (registrado no próprio par), nunca para melhorar a nota.
+
+Decisão: **sem regra lexical nova no gate.** As duas lacunas são de vocabulário aberto (qualquer substantivo, qualquer par de conectivos de polaridade oposta); uma lista "preço/prazo, antes/depois" só cobriria os exemplos e acrescentaria perguntas a paráfrases legítimas, sem ganho de detecção com o juiz medido. O contrato já cobre o caso: `no_deterministic_issues` nunca aceita, o engine sempre o envia ao juiz e, sem juiz, o desfecho é `needs_judgment`. A capacidade generalizável é **qualificar o juiz** antes de confiar nele: `scripts/v013_judge_qualification.py` passa um conjunto rotulado pelo mesmo caminho do engine (gate → alertas → `_judge_votes`) e relata falso aceite e falso bloqueio por fenômeno, com erros do juiz à parte; retomável. Limites: pares escritos pelo agente (desenvolvimento, não holdout); um juiz mais fraco que o haiku precisa ser medido antes de ser usado; reabrir uma regra de gate só com falso aceite medido de um juiz em uso.
+
+## Segunda passagem da auditoria retroativa (pedido do mantenedor, 19/12/2026)
+
+**Oráculo de `test_v013_candidate_selection.py`.** A paráfrase "aceita" ("Achando o valor caro, o cliente recusou a oferta e marcou um novo encontro com o time") não era equivalente: transforma o preço de fato em opinião do cliente ("porque o preço estava alto" → "achando o valor caro") e "pediu outra reunião" em "marcou" (pedir não é agendar). O teste ensinava que o juiz pode aceitar mudança de fato. Trocada por paráfrase de fato equivalente que ainda gera alertas `major` ("recusou a proposta porque o preço estava alto. Depois ele pediu uma nova reunião"). O mecanismo não aceitou mudança factual por conta própria: quem "aceitava" era o juiz estático do teste. A mesma frase aparece em dois testes congelados da v0.11 (`test_v011_signal_evidence`, só sinais do gate; `test_v011_contextual_alerts`, protocolo de combinação de respostas com juiz simulado): mantidos, porque provam protocolo e não equivalência; o rótulo "equivalente" do juiz simulado ali **não** é verdade semântica e não deve ser citado como tal.
+
+**VN-B, segunda passagem.** Três defeitos reproduzidos (teste vermelho no código anterior, verde depois; controles verdes nos dois):
+
+| Defeito | Antes | Agora |
+|---|---|---|
+| NO_CHANGE ao lado de edição válida, com destino pedido | NO_CHANGE ordena como `identical` (primeiro); a edição válida da mesma tentativa era descartada e o redator chamado de novo; na última tentativa, `needs_review` com o original | com destino pedido, NO_CHANGE vem depois das edições reais; a edição é usada, sem chamada nova; só NO_CHANGE continua pedindo de novo |
+| mesmo texto rejeitado julgado de novo | candidata duplicada ou repetida na tentativa seguinte voltava ao juiz (custo e "compra" de voto leniente) | texto já rejeitado pelo juiz não é perguntado de novo (`judge_reused`); a rejeição vale |
+| juiz deixa a primeira em revisão | a próxima elegível da tentativa nunca era lida | a próxima é julgada (já dentro do orçamento declarado); sem aceite, a primeira retida é entregue para revisão |
+
+Mudança de contrato explícita: dois testes antigos (`test_engine`, `test_v011_attempt_record`) aceitavam, na segunda tentativa, **o mesmo texto** que o juiz tinha rejeitado na primeira; o que protegem (a razão do juiz chega ao redator e a tentativa seguinte pode ser aceita) foi mantido com uma segunda candidata diferente. Não alterado, com motivo: seleção por qualidade editorial entre candidatas aceitáveis (exigiria chamada pareada a mais sem necessidade demonstrada); NO_CHANGE contra edição quando o plano tem achados mas o pedido não muda o destino (preservar é escolha legítima do redator).
+
+**VN-C, segunda passagem.** Citar as palavras do trecho não prova leitura certa. Medido nos 24 julgamentos reais da primeira passagem: o juiz real sempre citou, em `candidate`, texto que existe na candidata. Adotado: uma afirmação `preserved` cuja citação da candidata não está na candidata (acentos, caixa, pontuação e reticências ignorados) é marcada (`candidate_quote_not_found`) e não conta como tendo tratado o trecho perdido (custo 0 de 24). **Rejeitado com medida**: exigir na citação um marcador da mesma família (condição, exceção, tempo) mandaria para revisão os 2 de 2 casos legítimos em que se aplicaria ("Havendo acordo entre as partes", "só então arquive-o": condição sem marcador listado). A leitura errada com citação real só é medida no juiz; daí a qualificação por fenômeno acima.
+
+**DOCX, segunda passagem (`text_complete`).** Quatro caminhos em que `text_complete` saía verdadeiro com texto não lido, reproduzidos com documentos sintéticos:
+
+| Caso | Antes | Agora |
+|---|---|---|
+| WordprocessingML com outro prefixo (`ns0:`) ou namespace padrão | 0 parágrafos, nada não lido, `text_complete: true` | recusado com ação ("abra e salve no Word"); Strict com `w:` lido e nomeado (`conformance`) |
+| parte de cabeçalho/nota/comentário em UTF-16 | decodificada como lixo; 0 parágrafos contados | decodificada pelo BOM ou declaração; não decodificável vira não lida |
+| cabeçalho com outro nome de parte | não contado (classificação pelo nome) | classificado pelo tipo de conteúdo declarado; nome só sem tipo declarado |
+| gráfico, SmartArt, texto DrawingML (`a:t`) ou WordArt no corpo | nunca contado | nós de texto contados sob qualquer prefixo; não lido com a parte e o motivo |
+
+Metadados (`docProps/`, `customXml/`) são listados e não decidem completude; equações seguem "visuais" como na v0.12. O documento real escrito pelo Word na v0.12 dá o mesmo resultado de antes. Também corrigido: parágrafo dentro de controle de conteúdo vinculado a dados (`w:dataBinding`) era editável, e o Word pode restaurar o valor do XML personalizado ao abrir, desfazendo a edição em silêncio; agora é protegido ("data-bound content control") e `apply` recusa. Limite registrado: texto oculto (`w:vanish`) é extraído como texto normal.
 
 ## V105-GAP-23 — conservadorismo do engine (diagnóstico)
 

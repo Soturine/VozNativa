@@ -30,6 +30,11 @@
 | Evidência bruta da v0.12 em pasta temporária | FIXED (copiada para fora da pasta temporária) | `../v012-integral-evidence/v012-round-raw/` | — |
 | Gate 4 (falsos positivos): replay R9 | PASS sem regressão: 1.625/1.632, 1 falso alarme, 1 `ERROR_CONFIRMED` | [`AUDIT.md`](AUDIT.md) | falsos negativos restantes (6) seguem limite |
 | Não determinismo por `PYTHONHASHSEED` em `compare` | FIXED (`13f852b`) | `evals/test_v013_hashseed_determinism.py`; campanha sob 2 sementes idêntica | — |
+| Oráculo de seleção aceitava paráfrase não equivalente | FIXED (`d9e09fa`) | `evals/test_v013_candidate_selection.py` | testes v0.11 congelados mantidos (protocolo, não equivalência) |
+| VN-B: NO_CHANGE ao lado de edição; texto rejeitado rejulgado; candidata retida | FIXED (`d9e09fa`) | idem; vermelho no código anterior | seleção por qualidade editorial: não adotada (custo sem necessidade) |
+| VN-C: citação inventada da candidata | FIXED (`c3450e3`) | `evals/test_v013_judge_inventory.py` | leitura errada com citação real: só medida no juiz (I-03) |
+| DOCX `text_complete` com texto não lido (prefixo, UTF-16, nome de parte, gráfico/DrawingML); controle vinculado a dados | FIXED (`ebd25f5`) | `evals/test_v013_docx_coverage_honesty.py` | texto oculto extraído como normal |
+| Ordem temporal e conteúdo trocado sem sinal no gate | QUALIFIED (`3ca3c1d`): juiz real 0/44 falso aceite | `scripts/v013_judge_qualification.py`, `evals/v013/judge_pairs.json` | pares de desenvolvimento; juiz de outro fornecedor NOT_RUN |
 
 ## Pacotes VN12, VN-E, VN-L/T, VO, gaps herdados
 

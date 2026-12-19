@@ -24,24 +24,35 @@
 | CP2 V105-GAP-23 | concluído (EXPLAINED) | — | [`AUDIT.md`](AUDIT.md) |
 | CP3 leitura de outras partes do DOCX | concluído (TESTED_LOCAL; Word real n=1) | `0eec64e` | `evals/test_v013_docx_other_parts.py` |
 | CP11 R9 na candidata + determinismo | concluído | `13f852b` | [`AUDIT.md`](AUDIT.md) |
+| CP1' segunda passagem da auditoria (oráculo, VN-B, VN-C, DOCX) | concluído | `d9e09fa`, `c3450e3`, `ebd25f5` | [`AUDIT.md`](AUDIT.md) "Segunda passagem" |
+| CP2.4 ordem temporal e conteúdo trocado | concluído (QUALIFIED pelo juiz; sem regra lexical) | `3ca3c1d` | `scripts/v013_judge_qualification.py`; [`AUDIT.md`](AUDIT.md) |
 
-Suíte na candidata (árvore de trabalho igual a `13f852b`): 1.586 testes, 1.583 aprovados, 3 pulados, 0 falhas; gates locais congelados PASS. Mutação dirigida dos guards novos: 6/6 mortos.
+Suíte na candidata (árvore de trabalho igual a `13f852b`): 1.586 testes, 1.583 aprovados, 3 pulados, 0 falhas; gates locais congelados PASS. Mutação dirigida dos guards novos: 6/6 mortos. Segunda passagem (árvore igual a `3ca3c1d`): 1.605 testes, 1.602 aprovados, 3 pulados, 0 falhas; mutação dirigida de 3 guards novos: 3 mortos, depois de um sobrevivente (entrega da candidata retida) revelar um teste fraco, reforçado.
 
 ## Fila (por prioridade)
 
-| # | Item | Estado | Próxima ação |
+Estados: READY, RUNNING, DONE, PARTIAL, BLOCKED, NOT_RUN, DEFERRED. Mandatos: prompt integral v0.12–v1.0 e mandato de continuidade (19/12/2026); IDs VN-L/VN-E nos registros de `docs/research/` e da v0.11/v0.12.
+
+| ID | Capacidade (CP do prompt) | Estado | Próxima ação / aceite |
 |---|---|---|---|
-| 1 | `qualify --scope release --offline` em worktree limpa | FEITO em `5b283a1` (`dirty` false): 10 gates locais PASS (inclui sdist → wheel → venv); 1.586 testes, 1.583 aprovados, 3 pulados, 0 falhas; `INCOMPLETE` (código 3) só por `review:pty`, CI offline, holdout e revisão humana | repetir só se código mudar |
-| 2 | push da branch de integração | FEITO (gate de privacidade PASS, 11 commits, 0 achados); PR #9 draft | próximos pushes: `privacy_gate --base origin/evolution/integral-voznativa-v1` antes |
-| 3 | ledger: ordem temporal e conteúdo trocado sem sinal (AUDIT) | pronto | pares mínimos e controles antes de regra nova |
-| 4 | CP9 Observatory com dados v0.11/v0.12/candidata | pronto | estender `scripts/v0105_observatory.py` sem agregar braços incompatíveis |
-| 5 | V011-GAP-34 condensação | BLOCKED (precisa conjunto novo e juiz de outro fornecedor; Codex existe na extensão do VS Code) | campanha com regra fixada antes |
-| 6 | CP5/CP6/CP7/CP10 corpus novo, regional, voz, campanha ampla | DEFERRED | orçamento de campanha, material consentido, pessoas |
-| 7 | CI remoto final, merge, tag, release | BLOCKED (autorização específica) | — |
+| I-01 | auditoria retroativa da 1ª janela: oráculo, VN-B, VN-C, DOCX (CP1; VN-L10/L11) | DONE `d9e09fa` `c3450e3` `ebd25f5` | — |
+| I-02 | ordem temporal, conteúdo trocado, papéis (CP2.4; VN-L07) | DONE `3ca3c1d` (juiz qualificado: 0/44 falso aceite; sem regra lexical) | reabrir com falso aceite de um juiz em uso |
+| I-03 | qualificação do juiz como instrumento (CP10) | PARTIAL | rodar `scripts/v013_judge_qualification.py` com juiz de outro fornecedor (Codex na extensão do VS Code) antes de qualquer campanha |
+| I-04 | V011-GAP-34 contrato único de condensação (CP2.2) | READY | reproduzir o conflito "preserve frase a frase" num resumo; pares pedido/limite/sem autorização; só então mudar |
+| I-05 | Observatory com v0.11/v0.12/candidata (CP9; VN-L31) | READY | estender `scripts/v0105_observatory.py` sem agregar braços incompatíveis; teste no navegador |
+| I-06 | templates, texto acadêmico e científico (CP4; VN-L21–L23) | READY | pesquisa de fontes primárias e versão; capacidade aberta, sem catálogo fechado |
+| I-07 | corpus real ampliado e governança (CP5; VN-L17–L19) | READY | pesquisa de fontes e licença por operação; baixar só o autorizado |
+| I-08 | atlas regional, histórico, cultural (CP6; VN-L12–L15) | READY | fundação baseada em evidência; packs DRAFT/E0 sem falantes |
+| I-09 | Voice Profile v3 (CP7; VN-L20) | READY | comparar sem perfil / v2 / v3 enxuto em tarefas sintéticas; manter v2 se não houver ganho |
+| I-10 | integração, hosts, instalação, UX (CP9; VN-L02/L33) | READY | jornada com pacote instalado fora do checkout; Codex e Claude Code reais |
+| I-11 | campanha comparativa (CP10; VN-L27) | NOT_RUN | plano congelado antes; depende de I-03 |
+| I-12 | dogfoods Assertiva/Derivanta, qualificação final (CP11) | READY ao fim | por SHA congelado |
+| I-13 | CI remoto final, merge, tag, release (CP12) | BLOCKED | autorização específica |
+| I-14 | Q05, revisão humana cega, holdout independente | BLOCKED | mantenedor; pessoas reais |
 
 ## Evidência fora do Git
 
-`../v012-integral-evidence/`: `qualify-*.json`, `vnc/` (pares, sonda live, replay), `r9-*.json`, `privacy-*.json`, `mutate.py`, `v012-round-raw/` (cópia dos registros brutos da v0.12, antes só numa pasta temporária: Q03, conferência no Word, R9).
+`../v012-integral-evidence/`: `qualify-*.json`, `vnc/` e `vnc2/` (pares, sondas live, replay, `judge-haiku-v013.jsonl` e resumo), `r9-*.json`, `privacy-*.json`, `mutate.py`, `v012-round-raw/` (cópia dos registros brutos da v0.12, antes só numa pasta temporária: Q03, conferência no Word, R9).
 
 ## Bloqueios que dependem de terceiros
 
