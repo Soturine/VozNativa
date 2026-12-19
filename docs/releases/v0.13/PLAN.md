@@ -57,3 +57,20 @@ Critério de adoção: (1) nenhum caso congelado muda (`semantic:dev`, holdouts,
 ## Regra de decisão (congelada)
 
 Estável só se a regra da v0.11 for satisfeita (Q05 decidido pelo mantenedor, revisão humana cega e holdout independente reais) **e** D1–D6 PASS **e** os gates 1–9 da 1.0 do ROADMAP tiverem a evidência mínima. Caso contrário: release candidate ou branch não publicada, com o motivo. Nesta rodada, Q05 e os humanos dependem de terceiros: a 1.0 estável **não** é declarável.
+
+## GAP-34: experimento A/B do redator (pré-registro, fixado antes de qualquer execução)
+
+**Hipótese.** O redator recebe, num pedido de resumo, só "preservar" frase a frase; o juiz aplica o contrato de condensação (deixar de fora o que o pedido não precisa; o que fica não muda). Um bloco no prompt do redator só com "o que fica não muda" e licença para **deixar de fora**, sem licença para generalizar ou arredondar (a variante com essa licença foi rejeitada na v0.11, A-33), reduz erros críticos de fidelidade sem piorar o atendimento ao limite nem induzir cortes em pedidos que não pedem corte.
+
+**Conjunto.** `evals/v013/condensation_tasks.json`: 8 condensações com limite de palavras e 2 controles "sem cortar", textos inventados em domínios diferentes dos da v0.11, fatos anotados antes (`must`: o propósito do pedido precisa; `may`: pode sair, mas se fica não muda). Desenvolvimento interno, não holdout.
+
+**Braços.** A: prompt do produto hoje (`rewrite-prompt --mode ADAPT --attr pedido=...`). B: o mesmo com o bloco de `scripts/experiments/v013_condensation_ab.py`. Redator haiku (`claude -p`), 3 repetições, células intercaladas em ordem aleatória com semente fixa. Juiz: `codex exec` (outro fornecedor), cego ao braço, ordem aleatória, classifica cada fato (`kept_same`, `kept_changed`, `omitted`) e lista acréscimos; a criticidade é calculada pela anotação, não pelo juiz.
+
+**Crítico** = algum fato `kept_changed`, ou um `must` omitido, ou acréscimo sem suporte. Limite de palavras contado à parte (determinístico).
+
+**Qualificação do juiz (antes de ler os braços).** Âncoras fiéis e quebradas por tarefa de condensação: o juiz precisa pegar ≥ 7 de 8 quebradas e deixar limpas ≥ 6 de 8 fiéis; mais de 10% de respostas inválidas em qualquer etapa também torna o resultado `INCONCLUSIVE`.
+
+**Regra de decisão** (24 condensações e 6 controles por braço):
+- **ADOPT B** se críticos(B) ≤ críticos(A) − 3, e `must` omitidos(B) ≤ (A) + 2, e acima do limite(B) ≤ (A) + 2, e omissões nos controles(B) ≤ (A);
+- **REJECT** se críticos(B) ≥ críticos(A) + 2 ou omissões nos controles(B) > (A) + 1;
+- senão **NO_MEASURABLE_GAIN** (fica A, registrado). Sem nova rodada por resultado desfavorável; o conjunto vira desenvolvimento depois de lido.
