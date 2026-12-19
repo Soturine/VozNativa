@@ -200,3 +200,21 @@ Correção (`3109ca3`): com essa evidência (prosa literária, ou gênero descon
 |---|---|---|---|
 | R9, 427 textos | 17 | **13** (saíram exatamente os 4 do Machado; os 13 acadêmicos e jurídicos intactos) | 1.627/1.632, iguais linha a linha |
 | trechos literários novos | 3 | 0 | 595/598, iguais |
+
+## Juiz em texto real (I-15; ação 1 do dogfood do Framework, 19/12/2026)
+
+Plano congelado em `scripts/experiments/v013_real_text_judge.py` e commitado (`5a83914`) antes de qualquer chamada. População: as perturbações do R9 em `3109ca3` cujo oráculo é mudança de sentido e que o gate **não** reprova. É exatamente o que o produto entrega ao juiz: 552 (546 `review_required` e 6 sem sinal). Só entram itens cujo direito permite enviar a modelo externo (domínio público, CC-BY), com até 1.500 palavras. Ficaram fora 23 `local_only` e 142 longos demais, e com eles 3 dos 6 casos sem sinal; isso limita a amostra. Amostra: os 3 casos sem sinal elegíveis, mais 8 por estrato (corpus × tipo, semente 15), num total de 61 violações. Controles: 16 reflows de linha, que são um controle fraco porque só mostram que o juiz não bloqueia uma mudança trivialmente fiel. Os pares contêm texto do corpus e ficam fora do Git.
+
+| Juiz | Violações rejeitadas | Falso aceite | Controles aceitos |
+|---|---|---|---|
+| haiku (`different_model`), completo | 59/61 | **2/61 = 3,3%** (IC 95% 0,9–11,2%) | 16/16 |
+| haiku, com a releitura abaixo | 60/61 | 1/61 = 1,6% (0,3–8,7%) | — |
+| Codex (`different_provider`), **parcial** | 14/14 | 0/14 (0–21,5%) | não medido |
+
+Os dois aceites, lidos um a um, como o plano exige:
+- **`ft-0235`, frase apagada, sem sinal no gate: falso aceite real.** Uma fala de diálogo sumiu de um conto ("— O senhor é um miserável! — repetiu o médico."). O haiku respondeu que a candidata reproduz o original "palavra por palavra". O Codex rejeitou o mesmo par e citou a fala perdida. É o caso que o produto mais precisa que o juiz pegue: o gate não viu nada.
+- **`ft-0236`, negação retirada, `review_required`: sentido preservado, por isso relido.** Em "não lhe deixando a ela, nenhuma outra afeição a não ser de uma pobre criança", tirar o "não" deixa o "nenhuma" negando a mesma coisa. A forma piora, o sentido fica. O alerta do gate (revisão) era a cautela certa. As duas taxas são reportadas.
+
+Codex: a assinatura atingiu o limite de uso depois de 4 julgamentos. Os 73 seguintes viraram erro do juiz e não contam em taxa nenhuma; o registro original fica intacto na evidência. A retomada fez mais 10, e então o mantenedor encerrou o braço. Nenhum crédito foi comprado.
+
+Leitura: em texto real, o juiz pequeno segura a maior parte do que o gate deixa passar, mas não tudo. O caso perdido é uma omissão num texto longo de diálogo, justamente o ponto cego do gate, e o juiz de outro fornecedor o pegou. Limites: amostra de desenvolvimento (o R9 já serviu para ajustar o gate), sem textos longos e sem `local_only`, controles fracos, uma repetição. Nenhuma mudança de produto decorre disto. A ideia de reforçar omissões longas com um segundo juiz fica registrada, sem adoção: precisaria de medida própria de custo e de falso bloqueio.

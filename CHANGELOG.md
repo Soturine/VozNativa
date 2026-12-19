@@ -12,6 +12,7 @@ Integration branch `evolution/integral-voznativa-v1`: PR #7 (0.12.0rc1) plus PR 
 - `docx extract --other-parts`: reads, never edits, the text of headers, footers, notes and comments (`other_parts`, no comment author) and counts those parts as read only. An edited extract that changes them is refused. Default output unchanged.
 
 - Reciprocal dogfood record (`docs/releases/v0.13/DOGFOOD.md`): Derivanta Engine, Assertiva and the Derivanta Framework on the candidate, VozNativa on Assertiva's pt-BR report strings.
+- `scripts/experiments/v013_real_text_judge.py`: the judge on real-text violations the gate lets through (plan frozen before the calls). haiku: 2 false accepts in 61 (one a dialogue line deleted from a long story, which the gate also missed; the other arguably meaning-preserving), 16/16 controls accepted; Codex partial, 0/14.
 
 ### Fixed
 - **Judge that inventories only the easy claims** (VN-C): an `acceptable` answer to an alert about a passage the candidate lost (the omission's clause, a marker whose count fell) counts only when a claim of the judge's inventory quotes it; otherwise the candidate stays in review (never fails). A real judge on development pairs was not affected (0 of 9 accepted answers changed).
