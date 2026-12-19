@@ -420,8 +420,9 @@ def _call_budget(args, long_form: bool) -> dict:
     judge = args.judge_votes * JUDGE_TRIES if (args.judge_cmd or args.judge_api_url or args.judge_api_model) else 0
     if long_form:
         return {"max_provider_calls": args.max_calls, "counted": "generation + judge, all units (DF-01)"}
-    return {"max_provider_calls": args.attempts * (args.candidates + judge),
-            "counted": "attempts x (candidates + maximum judge calls per attempt)"}
+    # VN-B (integral round): the judge may read every eligible candidate of an attempt, one after another
+    return {"max_provider_calls": args.attempts * args.candidates * (1 + judge),
+            "counted": "attempts x candidates x (1 generation + maximum judge calls per candidate)"}
 
 
 def _providers(args):
