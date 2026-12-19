@@ -11,6 +11,8 @@ Integration branch `evolution/integral-voznativa-v1`: PR #7 (0.12.0rc1) plus PR 
 - `scripts/experiments/v013_drift_calibration.py`: Voice Drift measured leave-one-work-out across authors and genres; it separates genre well and author weakly (see `docs/releases/v0.13/AUDIT.md`). Voice Profile v3 not adopted.
 - `docx extract --other-parts`: reads, never edits, the text of headers, footers, notes and comments (`other_parts`, no comment author) and counts those parts as read only. An edited extract that changes them is refused. Default output unchanged.
 
+- Reciprocal dogfood record (`docs/releases/v0.13/DOGFOOD.md`): Derivanta Engine, Assertiva and the Derivanta Framework on the candidate, VozNativa on Assertiva's pt-BR report strings.
+
 ### Fixed
 - **Judge that inventories only the easy claims** (VN-C): an `acceptable` answer to an alert about a passage the candidate lost (the omission's clause, a marker whose count fell) counts only when a claim of the judge's inventory quotes it; otherwise the candidate stays in review (never fails). A real judge on development pairs was not affected (0 of 9 accepted answers changed).
 - **Same answer in every process**: ties in the local containment check followed the iteration order of a set of strings, so `sentence_not_carried` came and went with `PYTHONHASHSEED` on the same input (found replaying the 427-text campaign; present in 0.12.0rc1). Ties are broken by position; the campaign under two seeds gives identical rows.
@@ -22,6 +24,8 @@ Integration branch `evolution/integral-voznativa-v1`: PR #7 (0.12.0rc1) plus PR 
 - **A "não" removed from another clause than the n-word**: in "Se não tivesse X, por mais que tentasse, nada conseguiria" the "nada" counted as agreeing with the "não", so removing it kept the count and passed as info. Now a `negation_head_changed` for review. The 427-text campaign: 1625 -> 1627 of 1632, no new false alarm.
 - **Units written out**: "5 miligramas" for "5 mg" was a critical `span_missing` (the time units already matched their names; mass, length, volume and Celsius did not). Names and symbols now share a key; a change of magnitude ("miligramas" → "gramas") still fails.
 - **Data-bound content controls** are protected: Word can restore the bound value on open and silently undo an edit; `apply` refuses them.
+
+- **This round's queue was not registered as CI evidence**: `docs/releases/v0.13/EXECUTION_STATE.md`, which receives the final CI record, now is (the V011-GAP-30 lesson, found again by the Derivanta Engine and Framework dogfoods).
 
 ### Changed
 - `scripts/v013_judge_qualification.py` requires `--relation`, and its summary reports no acceptance rate when the relation accepts nothing by contract (`unknown`, `same_model`, `same_agent`); before, a run without the flag printed an acceptance rate of 0.0.

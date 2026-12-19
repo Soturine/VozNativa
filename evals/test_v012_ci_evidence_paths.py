@@ -25,6 +25,15 @@ class V012EvidencePaths(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertFalse(is_evidence(path))
 
+    def test_v013_queue_is_evidence_and_its_other_documents_are_not(self):
+        # found by the Derivanta Engine dogfood of the integral round: the v0.13 queue, which records the final CI,
+        # was not registered before that CI (the V011-GAP-30 lesson)
+        self.assertTrue(is_evidence("docs/releases/v0.13/EXECUTION_STATE.md"))
+        for path in ("docs/releases/v0.13/PLAN.md", "docs/releases/v0.13/AUDIT.md",
+                     "docs/releases/v0.13/TRACEABILITY.md"):
+            with self.subTest(path=path):
+                self.assertFalse(is_evidence(path))
+
 
 if __name__ == "__main__":
     unittest.main()
