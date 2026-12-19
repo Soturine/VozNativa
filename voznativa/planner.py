@@ -59,6 +59,10 @@ FINDING_OP = {
     "anaphora_run": "paragraph_rewrite", "connector_density": "paragraph_rewrite",
 }
 P1_FINDINGS = {"pt_pt_variant", "orality_in_formal", "treatment_mixed"}
+# Findings that measure a text against today's PT-BR norm. In literature or a period text they describe the
+# text's material (a character's address, a 19th-century "contacto", a narrator's "de ponta a ponta"), so
+# without a request they stay notes (integral round, CP6; v0.6.0 did this for PT-PT variants in literature).
+CONTEMPORARY_NORM = frozenset({"pt_pt_variant", "treatment_mixed", "promotional", "corporate_vague"})
 MEANING_CATEGORIES = {"negation", "modality", "commitment", "condition", "causality", "quantifier", "attribution"}
 _DEPENDENT_OPENER = re.compile(r"^(?:isso|isto|esse|essa|esses|essas|este|esta|ele|ela|eles|elas|por isso|portanto|"
                                r"assim|então|mas|porém|contudo|no entanto|além disso|também|daí|logo)\b", re.I)
@@ -155,6 +159,16 @@ def plan(text: str, context: dict, profile: dict | None = None, explicit: dict |
         from .community import apply_to_report
         report = apply_to_report(patterns_mod.detect(text, genre, channel, register), context, text)
     targets = transformation_targets(text, context, profile, explicit)
+    must_change = [t for t in targets if t["differs"]]
+    # Literary policy (v0.6.0): verse is not rewritten without an explicit
+    # request; literary prose found to need work is edited locally only.
+    # A requested destination (a target) is the user's explicit request.
+    from .longform import literary_policy
+    requested = bool(explicit) or bool(must_change) or mode in ("POLISH", "ADAPT")
+    literary = literary_policy(text, genre, explicit=requested,
+                               conservative=bool((context.get("protections") or {}).get("conservative")))
+    period_material = literary["policy"] in ("literary_prose", "conservative_unknown") and not requested
+    not_applied = set()
     sents = sentences(text)
     led = ledger_mod.build(text, protect)
     entries = {e.sentence.index: e for e in led.entries}
@@ -171,6 +185,9 @@ def plan(text: str, context: dict, profile: dict | None = None, explicit: dict |
         entry = entries.get(sent.index)
         reasons = list(grammar.get(sent.index, []))
         for f in findings_by_sentence[sent.index]:
+            if period_material and f["id"] in CONTEMPORARY_NORM:
+                not_applied.add(f["id"])
+                continue
             priority = "P1" if f["id"] in P1_FINDINGS else "P2" if f["strength"] == "strong" else "P3"
             if priority == "P3" and not act_on_weak:
                 continue  # weak and alone: noted by the detector, not acted on
@@ -218,7 +235,6 @@ def plan(text: str, context: dict, profile: dict | None = None, explicit: dict |
                            max((r["authority"] for r in members if r["authority"]), key=AUTHORITY_RANK.get,
                                default="permitted")})
 
-    must_change = [t for t in targets if t["differs"]]
     acted = [r for r in rows if r["op"] != "keep"]
     if must_change or (targets and not acted) or (mode == "ADAPT" and acted):
         scope, decision = "document", "transform"
@@ -229,12 +245,8 @@ def plan(text: str, context: dict, profile: dict | None = None, explicit: dict |
     else:
         scope, decision = "local", "edit"
 
-    # Literary policy (v0.6.0): verse is not rewritten without an explicit
-    # request; literary prose found to need work is edited locally only.
-    # A requested destination (a target) is the user's explicit request.
-    from .longform import literary_policy
-    literary = literary_policy(text, genre, explicit=bool(explicit) or bool(must_change) or mode in ("POLISH", "ADAPT"),
-                               conservative=bool((context.get("protections") or {}).get("conservative")))
+    if not_applied:
+        literary = dict(literary, not_applied=sorted(not_applied))
     if literary["policy"] == "verse" and literary["max_scope"] is None and decision == "edit":
         scope, decision = "none", "no_change"
         for r in rows:

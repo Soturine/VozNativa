@@ -196,3 +196,34 @@ class BestRatioEquivalence(unittest.TestCase):
         others = [unit[:k] for k in range(len(unit) - 6, len(unit))]
         self.assertEqual(_best_ratio(unit, others), 2 * (len(unit) - 1) / (2 * len(unit) - 1))
         self.assertEqual(_best_ratio(unit, list(reversed(others))), _best_ratio(unit, others))
+
+
+class PeriodAndLiteraryMaterial(unittest.TestCase):
+    """Integral round (CP6, fire trial on public-domain literature): findings that measure a text against
+    today's norm (a PT-PT variant, mixed forms of address, promotional or corporate wording) drove edit plans
+    on Machado's criticism ("contacto"), a Taunay story ("de ponta a ponta") and novel dialogue ("o senhor").
+    Since v0.6.0 a PT-PT variant is only a note in literature or pre-reform spelling; that check used its own
+    signal and missed texts the router already marked as literary or historical evidence."""
+
+    ESSAY = ("A peça estreou no teatro da corte em 1864 e teve uma recepção fria. O autor buscava o contacto "
+             "direto com a plateia, mas o público daquele tempo preferia o melodrama. Nas cenas finais, a heroína "
+             "renuncia ao casamento, e a crítica chamou a decisão de inverossímil.")
+
+    def context(self, conservative):
+        from voznativa.router import route
+        ctx = route(self.ESSAY)
+        ctx["protections"] = dict(ctx.get("protections") or {}, conservative=conservative)
+        return ctx
+
+    def test_literary_evidence_without_a_request_keeps_the_period_material(self):
+        p = plan(self.ESSAY, self.context(conservative=True))
+        self.assertEqual(p["decision"], "no_change")
+        self.assertIn("pt_pt_variant", p["literary"]["not_applied"])
+
+    def test_control_modern_text_still_gets_the_suggestion(self):
+        p = plan(self.ESSAY, self.context(conservative=False))
+        self.assertEqual(p["decision"], "edit")
+
+    def test_a_request_is_honoured(self):
+        p = plan(self.ESSAY, self.context(conservative=True), mode="POLISH")
+        self.assertIn("pt_pt_variant", [r["id"] for s in p["sentences"] for r in s["reasons"]])
