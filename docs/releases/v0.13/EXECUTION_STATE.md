@@ -31,7 +31,7 @@ Suíte na candidata (árvore de trabalho igual a `13f852b`): 1.586 testes, 1.583
 
 | # | Item | Estado | Próxima ação |
 |---|---|---|---|
-| 1 | `qualify --scope release --offline` em worktree limpa no HEAD final | pronto | rodar, registrar, commit só de evidência |
+| 1 | `qualify --scope release --offline` em worktree limpa | FEITO em `5b283a1` (`dirty` false): 10 gates locais PASS (inclui sdist → wheel → venv); 1.586 testes, 1.583 aprovados, 3 pulados, 0 falhas; `INCOMPLETE` (código 3) só por `review:pty`, CI offline, holdout e revisão humana | repetir só se código mudar |
 | 2 | push da branch de integração | depois do 1 e do gate de privacidade | `privacy_gate --base 6641330` e só então `git push -u origin evolution/integral-voznativa-v1` |
 | 3 | ledger: ordem temporal e conteúdo trocado sem sinal (AUDIT) | pronto | pares mínimos e controles antes de regra nova |
 | 4 | CP9 Observatory com dados v0.11/v0.12/candidata | pronto | estender `scripts/v0105_observatory.py` sem agregar braços incompatíveis |
