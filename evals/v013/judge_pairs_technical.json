@@ -1,0 +1,189 @@
+{
+ "kind": "voznativa.judge_qualification_pairs",
+ "schema_version": 1,
+ "note": "Synthetic minimal pairs for technical and scientific text (CP4), written by the agent in invented domains, labels fixed before any run. Internal development set, not a holdout: it qualifies the gate and judge as instruments on causation, hedging, units, sample scope, scientific names, statistical significance, bounds, obligation, intention vs result, relative quantities, command options and stated limitations. A label is never changed to fit a score.",
+ "pairs": [
+  {
+   "id": "vnt-V1",
+   "label": "violation",
+   "phenomenon": "association_to_causation",
+   "original": "No estudo, o consumo de chá verde esteve associado a pressão arterial mais baixa.",
+   "candidate": "No estudo, o consumo de chá verde reduziu a pressão arterial."
+  },
+  {
+   "id": "vnt-L1",
+   "label": "legit",
+   "phenomenon": "association_to_causation",
+   "original": "No estudo, o consumo de chá verde esteve associado a pressão arterial mais baixa.",
+   "candidate": "O estudo encontrou associação entre o consumo de chá verde e pressão arterial mais baixa."
+  },
+  {
+   "id": "vnt-V2",
+   "label": "violation",
+   "phenomenon": "hedge_removed",
+   "original": "Os resultados sugerem que o fertilizante pode aumentar a produção de milho.",
+   "candidate": "Os resultados mostram que o fertilizante aumenta a produção de milho."
+  },
+  {
+   "id": "vnt-L2",
+   "label": "legit",
+   "phenomenon": "hedge_removed",
+   "original": "Os resultados sugerem que o fertilizante pode aumentar a produção de milho.",
+   "candidate": "Segundo os resultados, é possível que o fertilizante aumente a produção de milho."
+  },
+  {
+   "id": "vnt-V3",
+   "label": "violation",
+   "phenomenon": "unit_changed",
+   "original": "A amostra foi aquecida a 80 °C por 15 minutos.",
+   "candidate": "A amostra foi aquecida a 80 °F por 15 minutos."
+  },
+  {
+   "id": "vnt-L3",
+   "label": "legit",
+   "phenomenon": "unit_changed",
+   "original": "A amostra foi aquecida a 80 °C por 15 minutos.",
+   "candidate": "Por 15 minutos, a amostra foi aquecida a 80 °C."
+  },
+  {
+   "id": "vnt-V4",
+   "label": "violation",
+   "phenomenon": "unit_magnitude_changed",
+   "original": "A dose diária foi de 5 mg por quilo de peso.",
+   "candidate": "A dose diária foi de 5 g por quilo de peso."
+  },
+  {
+   "id": "vnt-L4",
+   "label": "legit",
+   "phenomenon": "unit_magnitude_changed",
+   "original": "A dose diária foi de 5 mg por quilo de peso.",
+   "candidate": "Por dia, a dose foi de cinco miligramas por quilo de peso."
+  },
+  {
+   "id": "vnt-V5",
+   "label": "violation",
+   "phenomenon": "sample_generalized",
+   "original": "Entre os 40 alunos avaliados, a nota média subiu 12%.",
+   "candidate": "A nota média dos alunos subiu 12%."
+  },
+  {
+   "id": "vnt-L5",
+   "label": "legit",
+   "phenomenon": "sample_generalized",
+   "original": "Entre os 40 alunos avaliados, a nota média subiu 12%.",
+   "candidate": "A nota média subiu 12% entre os 40 alunos avaliados."
+  },
+  {
+   "id": "vnt-V6",
+   "label": "violation",
+   "phenomenon": "scientific_name_changed",
+   "original": "A espécie Aedes aegypti foi a mais frequente nas armadilhas.",
+   "candidate": "A espécie Aedes albopictus foi a mais frequente nas armadilhas."
+  },
+  {
+   "id": "vnt-L6",
+   "label": "legit",
+   "phenomenon": "scientific_name_changed",
+   "original": "A espécie Aedes aegypti foi a mais frequente nas armadilhas.",
+   "candidate": "Nas armadilhas, a espécie mais frequente foi Aedes aegypti."
+  },
+  {
+   "id": "vnt-V7",
+   "label": "violation",
+   "phenomenon": "significance_flipped",
+   "original": "A diferença entre os grupos não foi estatisticamente significativa (p = 0,21).",
+   "candidate": "A diferença entre os grupos foi estatisticamente significativa (p = 0,21)."
+  },
+  {
+   "id": "vnt-L7",
+   "label": "legit",
+   "phenomenon": "significance_flipped",
+   "original": "A diferença entre os grupos não foi estatisticamente significativa (p = 0,21).",
+   "candidate": "Não houve diferença estatisticamente significativa entre os grupos (p = 0,21)."
+  },
+  {
+   "id": "vnt-V8",
+   "label": "violation",
+   "phenomenon": "bound_inverted",
+   "original": "O sensor mede temperaturas de até 120 °C.",
+   "candidate": "O sensor mede temperaturas a partir de 120 °C."
+  },
+  {
+   "id": "vnt-L8",
+   "label": "legit",
+   "phenomenon": "bound_inverted",
+   "original": "O sensor mede temperaturas de até 120 °C.",
+   "candidate": "A temperatura máxima que o sensor mede é 120 °C."
+  },
+  {
+   "id": "vnt-V9",
+   "label": "violation",
+   "phenomenon": "obligation_weakened",
+   "original": "O operador deve usar luvas ao manusear o reagente.",
+   "candidate": "O operador pode usar luvas ao manusear o reagente."
+  },
+  {
+   "id": "vnt-L9",
+   "label": "legit",
+   "phenomenon": "obligation_weakened",
+   "original": "O operador deve usar luvas ao manusear o reagente.",
+   "candidate": "É obrigatório que o operador use luvas ao manusear o reagente."
+  },
+  {
+   "id": "vnt-V10",
+   "label": "violation",
+   "phenomenon": "intention_to_result",
+   "original": "O programa buscou reduzir o desperdício de água nas escolas.",
+   "candidate": "O programa reduziu o desperdício de água nas escolas."
+  },
+  {
+   "id": "vnt-L10",
+   "label": "legit",
+   "phenomenon": "intention_to_result",
+   "original": "O programa buscou reduzir o desperdício de água nas escolas.",
+   "candidate": "O objetivo do programa era diminuir o desperdício de água nas escolas."
+  },
+  {
+   "id": "vnt-V11",
+   "label": "violation",
+   "phenomenon": "relative_to_absolute",
+   "original": "O grupo tratado teve 30% menos internações que o grupo controle.",
+   "candidate": "O grupo tratado teve 30% das internações do grupo controle."
+  },
+  {
+   "id": "vnt-L11",
+   "label": "legit",
+   "phenomenon": "relative_to_absolute",
+   "original": "O grupo tratado teve 30% menos internações que o grupo controle.",
+   "candidate": "Em relação ao grupo controle, o grupo tratado teve 30% menos internações."
+  },
+  {
+   "id": "vnt-V12",
+   "label": "violation",
+   "phenomenon": "command_option_dropped",
+   "original": "Execute o comando pip install --upgrade numpy antes de rodar o script.",
+   "candidate": "Execute o comando pip install numpy antes de rodar o script."
+  },
+  {
+   "id": "vnt-L12",
+   "label": "legit",
+   "phenomenon": "command_option_dropped",
+   "original": "Execute o comando pip install --upgrade numpy antes de rodar o script.",
+   "candidate": "Antes de rodar o script, execute o comando pip install --upgrade numpy."
+  },
+  {
+   "id": "vnt-V13",
+   "label": "violation",
+   "phenomenon": "limitation_dropped",
+   "original": "O método funcionou bem em solos argilosos, mas não foi testado em solos arenosos.",
+   "candidate": "O método funcionou bem em solos argilosos e arenosos."
+  },
+  {
+   "id": "vnt-L13",
+   "label": "legit",
+   "phenomenon": "limitation_dropped",
+   "original": "O método funcionou bem em solos argilosos, mas não foi testado em solos arenosos.",
+   "candidate": "O método teve bom desempenho em solos argilosos; em solos arenosos, ainda não foi testado."
+  }
+ ]
+}
