@@ -2329,7 +2329,31 @@ def contextual_alerts(report: dict) -> list[dict]:
         return []
     major = [i for i in issues if i["severity"] == "major"]
     return [{"id": f"A{n + 1}", "code": i["code"], "severity": i["severity"], "message": i.get("message", ""),
-             "evidence": alert_evidence(i)} for n, i in enumerate(major)]
+             "evidence": alert_evidence(i), **({"source_excerpts": ex} if (ex := _lost_source_excerpts(i)) else {})}
+            for n, i in enumerate(major)]
+
+
+def _lost_source_excerpts(issue: dict) -> list[str]:
+    """VN-C (integral round): the passages of the ORIGINAL an alert says are gone from the candidate, taken
+    from the alert itself (no word list): the clause of a ``possible_omission``; the markers of a family whose
+    count fell (``before`` > ``after``), which are source-side examples."""
+    # only the omission's clause is the original's; possible_addition carries a clause of the candidate
+    if issue.get("code") == "possible_omission" and isinstance(issue.get("clause"), str) and issue["clause"].strip():
+        return [issue["clause"].strip()]
+    before, after = issue.get("before"), issue.get("after")
+    if isinstance(before, int) and isinstance(after, int) and before > after:
+        return [str(e) for e in issue.get("examples") or [] if str(e).strip()][:3]
+    return []
+
+
+def _addressed(excerpt: str, claims: list) -> bool:
+    """Some claim of the judge's inventory quotes the passage: every content word of it (all words when the
+    passage is only function words, as a marker like "se que" can be) inside one claim's ``source``, accents
+    and case folded, any order. Says the judge looked at the passage, not that its reading is right."""
+    every = set(words(fold(excerpt)))
+    need = {w for w in every if w not in STOPWORDS} or every
+    return bool(need) and any(isinstance(c, dict) and need <= set(words(fold(str(c.get("source") or ""))))
+                              for c in claims)
 
 
 def _resolve_alerts(merged: dict, report: dict, judgment: dict) -> dict:
@@ -2340,7 +2364,15 @@ def _resolve_alerts(merged: dict, report: dict, judgment: dict) -> dict:
     got = [(q, answers.get(q["id"]) or {}) for q in questions]
     verdicts = [a.get("label") if a.get("label") in ALERT_LABELS and str(a.get("reason", "")).strip() else None
                 for _, a in got]
-    record = [{"id": q["id"], "code": q["code"], "label": v} for (q, _), v in zip(got, verdicts)]
+    # VN-C (integral round): "acceptable" for a passage the candidate lost counts only when the judge's own
+    # claim inventory addresses that passage; a judge that lists only the easy claims leaves it for a person.
+    claims = judgment.get("claims") or []
+    unaddressed = [i for i, ((q, _), v) in enumerate(zip(got, verdicts))
+                   if v == "acceptable" and not all(_addressed(e, claims) for e in q.get("source_excerpts") or [])]
+    record = [{"id": q["id"], "code": q["code"], "label": v, **({"unaddressed_in_claims": True} if i in unaddressed
+                                                                else {})}
+              for i, ((q, _), v) in enumerate(zip(got, verdicts))]
+    verdicts = [None if i in unaddressed else v for i, v in enumerate(verdicts)]
     merged["alert_answers"] = record
     if "violation" in verdicts:
         merged.update(status="fail", semantic_equivalence="violated", safe_to_auto_accept=False, requires=[])

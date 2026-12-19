@@ -149,8 +149,14 @@ def _alert_block(questions: list[dict]) -> str:
              "violation: a candidata muda de fato sentido, fato, compromisso, condição ou quem fez o quê; "
              "contextual: depende do leitor ou do pedido; acceptable: paráfrase legítima. "
              "Responda todos; sem resposta, o alerta fica para uma pessoa."]
+    if any(q.get("source_excerpts") for q in questions):
+        # VN-C (integral round): checked in compare._resolve_alerts against the claim inventory
+        lines.append("Quando o alerta mostra um trecho do ORIGINAL que sumiu (trecho do original: ...), \"acceptable\" "
+                     "só vale se \"claims\" tiver a afirmação do ORIGINAL que contém esse trecho.")
     for q in questions:
-        lines.append(f'{q["id"]} [{q["code"]}] {q["message"][:200]} | {q["evidence"][:700]}')
+        lost = "; ".join(q.get("source_excerpts") or [])
+        lines.append(f'{q["id"]} [{q["code"]}] {q["message"][:200]} | {q["evidence"][:700]}'
+                     + (f" | trecho do original: {lost[:200]}" if lost else ""))
     return "\n".join(lines)
 
 
