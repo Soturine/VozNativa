@@ -37,10 +37,10 @@ Estados: READY, RUNNING, DONE, PARTIAL, BLOCKED, NOT_RUN, DEFERRED. Mandatos: pr
 |---|---|---|---|
 | I-01 | auditoria retroativa da 1ª janela: oráculo, VN-B, VN-C, DOCX (CP1; VN-L10/L11) | DONE `d9e09fa` `c3450e3` `ebd25f5` | — |
 | I-02 | ordem temporal, conteúdo trocado, papéis (CP2.4; VN-L07) | DONE `3ca3c1d` (juiz qualificado: 0/44 falso aceite; sem regra lexical) | reabrir com falso aceite de um juiz em uso |
-| I-03 | qualificação do juiz como instrumento (CP10) | PARTIAL | rodar `scripts/v013_judge_qualification.py` com juiz de outro fornecedor (Codex na extensão do VS Code) antes de qualquer campanha |
-| I-04 | V011-GAP-34 contrato único de condensação (CP2.2) | READY | reproduzir o conflito "preserve frase a frase" num resumo; pares pedido/limite/sem autorização; só então mudar |
-| I-05 | Observatory com v0.11/v0.12/candidata (CP9; VN-L31) | READY | estender `scripts/v0105_observatory.py` sem agregar braços incompatíveis; teste no navegador |
-| I-06 | templates, texto acadêmico e científico (CP4; VN-L21–L23) | READY | pesquisa de fontes primárias e versão; capacidade aberta, sem catálogo fechado |
+| I-03 | qualificação do juiz como instrumento (CP10) | DONE: haiku e Codex 0/44 falso aceite; Codex 31/34 legítimas; técnico 0/26 | `--relation` agora obrigatório (erro de método desta janela, ver AUDIT) |
+| I-04 | V011-GAP-34 contrato único de condensação (CP2.2) | DONE `INCONCLUSIVE` (juiz abaixo do piso nas âncoras fiéis; 2 de 3 âncoras erradas por autoria); produto inalterado | nova tentativa só com fatos atômicos e âncoras auditadas antes do congelamento |
+| I-05 | Observatory com v0.11/v0.12/candidata (CP9; VN-L31) | DONE `aa1ec94` (seção 11: R9 por versão, cartões por protocolo, gates da 1.0; QA no Edge PASS) | atualizar o cartão GAP-34 e o I-03 quando rodarem (`history`, `observatory_campaigns.json`) |
+| I-06 | templates, texto acadêmico e científico (CP4; VN-L21–L23) | PARTIAL: pares técnicos, unidade por extenso, pesquisa ABNT | registrar normas só com página oficial vista; hedge reescrito exige texto real (VN-A) |
 | I-07 | corpus real ampliado e governança (CP5; VN-L17–L19) | READY | pesquisa de fontes e licença por operação; baixar só o autorizado |
 | I-08 | atlas regional, histórico, cultural (CP6; VN-L12–L15) | READY | fundação baseada em evidência; packs DRAFT/E0 sem falantes |
 | I-09 | Voice Profile v3 (CP7; VN-L20) | READY | comparar sem perfil / v2 / v3 enxuto em tarefas sintéticas; manter v2 se não houver ganho |

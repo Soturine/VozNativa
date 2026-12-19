@@ -6,6 +6,7 @@ Integration branch `evolution/integral-voznativa-v1`: PR #7 (0.12.0rc1) plus PR 
 
 ### Added
 - `scripts/v013_judge_qualification.py` and `evals/v013/judge_pairs.json` (39 synthetic minimal pairs): the engine's fidelity judge measured, through the engine's own path, on labelled violations (dropped or inverted conditions and exceptions, time order, swapped content and roles) and legitimate paraphrases; false accepts and false blocks per phenomenon, judge errors apart. haiku: 0 of 44 violations accepted, 1 of 34 paraphrases rejected (development pairs, not a holdout).
+- `evals/v013/judge_pairs_technical.json` (26 pairs, technical and scientific text: causation, hedging, units, sample scope, scientific names, significance, bounds, obligation, intention vs result, relative quantities, command options, stated limitations). haiku: 0 of 26 violations accepted; the 4 paraphrases blocked were all blocked by the gate (see Fixed and `docs/releases/v0.13/AUDIT.md`). A judge of another vendor (Codex CLI) on the 39 pairs: 0 of 44 violations accepted, 31 of 34 paraphrases accepted.
 - `docx extract --other-parts`: reads, never edits, the text of headers, footers, notes and comments (`other_parts`, no comment author) and counts those parts as read only. An edited extract that changes them is refused. Default output unchanged.
 
 ### Fixed
@@ -15,9 +16,11 @@ Integration branch `evolution/integral-voznativa-v1`: PR #7 (0.12.0rc1) plus PR 
 - **A text the judge rejected is never judged again** (duplicate candidates, or the writer repeating itself in the next attempt): the rejection stands. Before, asking again could turn the rejection into an acceptance of the same text. Two older tests relied on that and now give the retry a different text.
 - **Invented citations in a judgment** (VN-C, second pass): a `preserved` claim that quotes, as candidate text, words the candidate does not contain is marked `candidate_quote_not_found` and does not count as having addressed a lost passage. Real judgments: 0 of 24 affected.
 - **`text_complete` was true with unread text** in four cases: WordprocessingML under another prefix or the default namespace (now refused with an action; Strict with `w:` is read and named in `conformance`), a UTF-16 header/note/comment part (now decoded by BOM or declaration; undecodable parts are unread), a header part with another name (parts are classified by declared content type), and chart, diagram or DrawingML/WordArt text (counted under any prefix). Metadata parts are listed and do not decide completeness.
+- **Units written out**: "5 miligramas" for "5 mg" was a critical `span_missing` (the time units already matched their names; mass, length, volume and Celsius did not). Names and symbols now share a key; a change of magnitude ("miligramas" → "gramas") still fails.
 - **Data-bound content controls** are protected: Word can restore the bound value on open and silently undo an edit; `apply` refuses them.
 
 ### Changed
+- `scripts/v013_judge_qualification.py` requires `--relation`, and its summary reports no acceptance rate when the relation accepts nothing by contract (`unknown`, `same_model`, `same_agent`); before, a run without the flag printed an acceptance rate of 0.0.
 - `rewrite --dry-run` budget: `max_provider_calls` is now attempts × candidates × (1 + judge calls), a true bound now that the judge may read every eligible candidate. Same value with one candidate.
 
 ## 0.12.0rc1 — release candidate (2026-12-14; not on PyPI, not tagged)

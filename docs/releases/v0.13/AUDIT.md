@@ -108,3 +108,41 @@ Achado: comparando base e candidata linha a linha, dois itens diferiam só no c�
 ## Documentos (CP3)
 
 `docx extract --other-parts` lê (nunca edita) cabeçalho, rodapé, notas e comentários (`0eec64e`); conferido no documento sintético escrito pelo próprio Word na qualificação da v0.12 (comentário, nota e cabeçalho lidos; sha256 da origem igual).
+
+## Juiz de outro fornecedor, texto técnico e GAP-34 (terceira janela, 19/12/2026)
+
+### Qualificação do juiz: Codex ao lado do haiku (I-03)
+
+Mesmo caminho do engine (`compare` → alertas → `_judge_votes`), mesmos 39 pares de `evals/v013/judge_pairs.json`, 2 repetições, cwd fora do checkout (o juiz não pode ler os rótulos).
+
+| Juiz | Violações aceitas | Rejeitadas (juiz / gate) | Retidas | Legítimas aceitas | Falso bloqueio |
+|---|---|---|---|---|---|
+| haiku (`different_model`) | **0/44** | 39 / 4 | 1 | 27/34 | 1 |
+| Codex CLI 0.179 (`judge_id` autodeclarado `GPT-6`; `different_provider`) | **0/44** | 40 / 4 | 0 | **31/34** | 2 |
+
+Os dois falsos bloqueios do Codex foram lidos: em `vnc1-L1` a exceção "salvo em caso de greve" passou para o início da frase e o juiz entende que o alcance cresceu para o preço também (leitura defensável: rótulo **discutível**, não trocado); em `vnc1-L3` ("a taxa vale para" → "pagam") é rigor. Decisão: os dois servem de juiz em campanha; Codex com menos retenção. Nenhum é holdout nem pessoa.
+
+**Erro de método encontrado e corrigido no instrumento.** As duas primeiras rodadas desta janela saíram sem `--relation`; o padrão `unknown` não aceita nada por contrato (v0.10, D-02), então todo par legítimo ficou "retido" e o resumo imprimiu taxa de aceite 0,0 — que se lê como juiz que nunca aceita. As rejeições continuam válidas (nenhuma violação ficou retida com veredito `equivalent`); as legítimas foram refeitas com a relação certa (tabela acima). O script agora exige `--relation` e o resumo não publica taxa de aceite quando a relação não aceita (`evals/test_v013_judge_qualification_summary.py`; o script anterior dava 0,0 no mesmo caso).
+
+### Texto técnico e científico (CP4, VN-L21–L23)
+
+`evals/v013/judge_pairs_technical.json`: 13 fenômenos × (violação, paráfrase legítima), rótulos fixados antes de rodar — associação → causa, hedge retirado, unidade e magnitude, amostra generalizada, nome científico, significância invertida, limite invertido, obrigação enfraquecida, intenção → resultado, relativo → absoluto, opção de comando, limitação retirada.
+
+Juiz haiku, 2 repetições: **0/26 violações aceitas** (16 pelo gate, 10 pelo juiz — o juiz pegou sozinho o nome científico trocado, a opção `--upgrade` retirada, "buscou reduzir" → "reduziu" e 30% menos → 30% das internações, que o gate não vê); legítimas: 19/26 aceitas, 3 retidas, 4 falsos bloqueios, **todos do gate**:
+
+- **Unidade por extenso** (`5 mg` → `cinco miligramas`/`5 miligramas`): `span_missing` crítico. As unidades de tempo já casavam nome e símbolo ("segundos" = s); massa, comprimento, volume e Celsius não. Generalizado no mesmo dicionário (`voznativa/spans.py`), teste em `evals/test_numerals.py::MeasureNames` (vermelho antes: o nome virava número solto); magnitude continua distinta (miligramas ≠ gramas → `fail`). R9 depois da mudança (`PYTHONHASHSEED=1`): 1.625/1.632, 6 sem sinal, 1 falso alarme, 17 planos — as 427 linhas idênticas às da candidata `13f852b` na mesma semente.
+- **Hedge reescrito** ("os resultados sugerem que … pode" → "segundo os resultados, é possível que …"/"talvez"): `modality_changed` crítico porque o marcador evidencial saiu, embora a incerteza fique. Mudar a severidade é a regra VN-A: só com falso bloqueio reproduzido em texto real e controles. **Registrado, não mudado**; a versão com o mesmo verbo trocado ("indicam … pode") já passa.
+
+Resolvedor de normas: um TCC sob ABNT resolve hoje como `NOT_APPLICABLE` com a razão "nenhuma fonte registrada"; nada é cobrado fora de `APPLICABLE*`, então o efeito é seguro, mas o rótulo pode ser lido como "nenhuma norma se aplica". Mantido (contrato da v0.8); a pesquisa de edições da ABNT está em `docs/research/RESEARCH_LOG.md` (nada acima de "provável"; nada registrado sem página oficial vista).
+
+### GAP-34: resultado do A/B pré-registrado — `INCONCLUSIVE`
+
+Rodado como congelado em `c0009f1` (haiku redator, Codex juiz cego — modelo `gpt-6.2-sol` no log do CLI —, 3 repetições, 0 respostas inválidas). **Qualificação do juiz: 8/8 âncoras quebradas pegas, 5/8 fiéis limpas — abaixo do piso de 6/8, logo `INCONCLUSIVE` pela regra.** Os braços, só para registro: críticos A 12/24, B 13/24; `must` omitidos A 0, B 8; acima do limite A 11, B 3; controles sem omissão nos dois. Mesmo com juiz qualificado a regra daria `NO_MEASURABLE_GAIN` (B falha o critério de `must`). O produto não muda; não há nova rodada por resultado desfavorável.
+
+Leitura qualitativa (o que o número não diz):
+
+- Duas das três âncoras "fiéis" reprovadas estavam **erradas por autoria minha**: K01 dizia "as aulas acontecem no ginásio" onde o original diz "os alunos têm atividades no ginásio"; K05 tirava que a proposta foi do presidente. O juiz acertou. A terceira (K04, "segue presencial" sem "todos os dias") é rigor discutível. Rótulo não se corrige depois de medir.
+- A maioria dos "críticos" do braço A é **detalhe aparado dentro de um fato mantido** (o feijão "plantado mais tarde", os gols "no segundo tempo"): os fatos foram anotados como unidades compostas, e aparar um detalhe conta como `kept_changed`. Há distorções reais também — as 12 salas "para 400 alunos" (a capacidade era do refeitório), "será concluída" → "deve ser concluída", "por padrão" retirado, um acréscimo — que no produto passam pelo gate e pelo juiz, não pelo prompt sozinho.
+- B troca atendimento ao limite por perda de fato exigido: a licença para deixar de fora é usada também no que o pedido precisa.
+
+Para uma próxima tentativa (não feita): fatos atômicos, âncoras auditadas por um segundo leitor antes do congelamento, e o braço medido pelo engine inteiro (gate + juiz), não pelo prompt.

@@ -72,3 +72,18 @@ Corpus tooling, dated slang, community lexicons and public-domain literature: `d
 | docs.gptzero.me/api-reference | `POST /v2/predict/text`, `modelVersion`; auth e campos de resposta não estavam na página | CP11 adapter parcial |
 | docs.originality.ai | endpoint e campos não confirmados na página lida | CP11 `UNSUPPORTED` |
 | ai-act-service-desk.ec.europa.eu, Art. 50 | §2 marcação legível por máquina; §4 divulgação com exceção de controle editorial; data de aplicação não na página | CP12 nota de divulgação na proveniência |
+
+## Rodada integral, CP4: normas acadêmicas da ABNT (consulta: 2026-12-19)
+
+Escala de fonte do CP4: **confirmada** (página oficial da ABNT ou o próprio texto da norma, com data vista), **provável** (biblioteca universitária ou órgão público que cita edição e data), **encontrada** (blog, gerador, curso), **desconhecida**. Nenhuma página do catálogo da ABNT apareceu nas buscas; por isso nada aqui está acima de **provável**, e nada entrou em `voznativa/data/standards/` (o registro exige página oficial e data vistas para `SOURCE_CITED`; uma entrada `CATALOGUED` não torna regra aplicável e só repetiria esta tabela).
+
+| Norma | Edição relatada | Classificação | Evidência | Divergência |
+|---|---|---|---|---|
+| NBR 6023 (referências) | 3ª edição, 21/05/2025, substitui a de 2018 (versão corrigida 2020) | provável | notícia da biblioteca da UFU (jul. 2025); página do SiBi da UFJ; manual da UFV 2026 | guias de 2025 ainda chamam a de 2018 de "vigente"; trabalho escrito antes de 21/05/2025 segue a de 2018 — o resolvedor escolhe pela data de entrega, nunca pela mais nova |
+| NBR 14724 (trabalhos acadêmicos) | 4ª edição, 16/12/2024, versão corrigida 01/04/2025, substitui a de 2011 | provável | manuais da Unilab (ago. 2025) e da UFV; cópias institucionais da norma | manual da UFV 2026 cita "14724/2025" — provavelmente a versão corrigida de 2025 citada pelo ano da correção, não uma 5ª edição; não confirmado |
+| NBR 10520 (citações) | 2ª edição, 19/07/2023, substitui a de 2002 | provável | guias da USP (FZEA), UFSCar, IFCE, UNESP | nenhuma |
+| NBR 6022, 6024, 6027, 6028, 10719 | — | desconhecida | não pesquisadas nesta janela | — |
+
+Consequência para o produto: um perfil de TCC hoje resolve como `NOT_APPLICABLE` ("nenhuma fonte registrada"). O comportamento é seguro — nada fora de `APPLICABLE*` é cobrado (`rubric.py`, `knowledge.py`) e a razão diz "registered" —, mas o rótulo pode ser lido como "nenhuma norma se aplica". Decisão: **manter** o rótulo (contrato da v0.8, `test_v08_standards`); a razão já é honesta. Destino institucional (manual da universidade que adapta a ABNT) vence a norma geral pelo contrato do destino, como pede o CP4; não há arbitragem automática.
+
+Próximo passo, só com acesso à fonte primária: ler a página da norma no catálogo da ABNT (título, edição, data, status), registrar como `SOURCE_CITED` com `rights.text: metadata_only` (norma paga; nada do texto é copiado) e critérios só parafraseados e verificados um a um.

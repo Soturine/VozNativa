@@ -34,7 +34,10 @@
 | VN-B: NO_CHANGE ao lado de edição; texto rejeitado rejulgado; candidata retida | FIXED (`d9e09fa`) | idem; vermelho no código anterior | seleção por qualidade editorial: não adotada (custo sem necessidade) |
 | VN-C: citação inventada da candidata | FIXED (`c3450e3`) | `evals/test_v013_judge_inventory.py` | leitura errada com citação real: só medida no juiz (I-03) |
 | DOCX `text_complete` com texto não lido (prefixo, UTF-16, nome de parte, gráfico/DrawingML); controle vinculado a dados | FIXED (`ebd25f5`) | `evals/test_v013_docx_coverage_honesty.py` | texto oculto extraído como normal |
-| Ordem temporal e conteúdo trocado sem sinal no gate | QUALIFIED (`3ca3c1d`): juiz real 0/44 falso aceite | `scripts/v013_judge_qualification.py`, `evals/v013/judge_pairs.json` | pares de desenvolvimento; juiz de outro fornecedor NOT_RUN |
+| Ordem temporal e conteúdo trocado sem sinal no gate | QUALIFIED (`3ca3c1d`): haiku e Codex, 0/44 falso aceite cada | `scripts/v013_judge_qualification.py`, `evals/v013/judge_pairs.json` | pares de desenvolvimento, não holdout |
+| Juiz de outro fornecedor (I-03) | QUALIFIED: Codex 0/44 falso aceite, 31/34 legítimas aceitas | [`AUDIT.md`](AUDIT.md) | `vnc1-L1` rótulo discutível (alcance da exceção) |
+| Texto técnico/científico na fidelidade (CP4) | PARTIAL: 0/26 violações aceitas; unidade por extenso FIXED; hedge reescrito bloqueado pelo gate | `evals/v013/judge_pairs_technical.json`; `evals/test_numerals.py::MeasureNames` | hedge: regra VN-A exige texto real; normas ABNT só "prováveis" (`docs/research/RESEARCH_LOG.md`) |
+| V011-GAP-34 condensação no redator | INCONCLUSIVE (juiz 5/8 âncoras fiéis limpas < 6/8); produto inalterado | [`AUDIT.md`](AUDIT.md), [`PLAN.md`](PLAN.md) | fatos atômicos e âncoras auditadas antes de congelar |
 
 ## Pacotes VN12, VN-E, VN-L/T, VO, gaps herdados
 
