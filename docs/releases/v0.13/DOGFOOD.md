@@ -21,7 +21,7 @@
 | Complexidade acima do limiar (`_negation_shape` 19, `_marker_replaces_a_word` 23, `_resolve_alerts` 24, `docx._package_report` 39, `cmd_docx` 17 e scripts) | 12 | Indicador de refatoração, não defeito. Não refatorado: mudaria código coberto pelo gate sem ganho medido |
 | Classes de teste "não referenciadas" (`Control`, `Encodings`, `NeverEdited`…) | 6 | **Falso positivo do Engine, já declarado como limite** (M4, F-M4-06): a ancestralidade sai do arquivo (base `Fixture` importada de outro módulo de teste) e o achado sai `UNKNOWN_DYNAMIC`, hipótese, nunca "provavelmente morto". Reproduzido com 3 arquivos inventados: a classe com base importada é marcada, a com base local não. Uma classe da mesma família (`Prefixes`) só escapou porque o nome aparece num comentário de outro arquivo |
 
-**Retorno ao Engine** (sem mudança no repositório, que tem trabalho de outra sessão): (1) a base importada está num arquivo que o próprio Engine leu; resolver a ancestralidade dentro dos arquivos analisados tiraria esses 6 sem perder o limite para bases realmente externas; (2) editar uma tabela repetida produz o par NOVO + AUSENTE em vez de algo como `UPDATED`, o que se aproxima da ideia aberta M2-I-004 do próprio Engine.
+**Retorno ao Engine** (issues [#11](https://github.com/Soturine/Derivanta-Engine/issues/11) e [#12](https://github.com/Soturine/Derivanta-Engine/issues/12), abertas com autorização do mantenedor; nenhuma mudança no repositório, que tem trabalho de outra sessão): (1) a base importada está num arquivo que o próprio Engine leu; resolver a ancestralidade dentro dos arquivos analisados tiraria esses 6 sem perder o limite para bases realmente externas; (2) editar uma tabela repetida produz o par NOVO + AUSENTE em vez de algo como `UPDATED`, o que se aproxima da ideia aberta M2-I-004 do próprio Engine.
 
 Os 6 falsos positivos foram **confirmados por execução** pela Assertiva (abaixo): a coleta nativa rodou essas classes.
 
@@ -47,7 +47,7 @@ Os testes contra o wheel ficaram `NOT_RUN` nas duas execuções, e a ferramenta 
 
 Convergência com o Engine: o achado informativo `TEST_CLASS_COLLECTION_UNKNOWN` lista as mesmas classes de base importada, e a coleta nativa as executou.
 
-**Retorno à Assertiva** (nenhuma mudança feita no repositório): (A1) limite de palavra no padrão `ENOTFOUND`; (A2) ligar o achado de falhas de topo à dependência declarada ausente que a própria seção de ambiente já conhece; (A3) usar no estágio de artefato o executor que o projeto declara (unittest), como a execução nativa já faz.
+**Retorno à Assertiva** (issues [#21](https://github.com/Soturine/Assertiva/issues/21), [#22](https://github.com/Soturine/Assertiva/issues/22) e [#23](https://github.com/Soturine/Assertiva/issues/23), abertas com autorização do mantenedor; nenhuma mudança no repositório): (A1) limite de palavra no padrão `ENOTFOUND`; (A2) ligar o achado de falhas de topo à dependência declarada ausente que a própria seção de ambiente já conhece; (A3) usar no estágio de artefato o executor que o projeto declara (unittest), como a execução nativa já faz.
 
 ## Derivanta Framework → VozNativa
 
