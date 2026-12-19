@@ -47,6 +47,15 @@ class LicenceFamilies(unittest.TestCase):
         self.assertNotEqual(decide(source("none_stated"), "PROCESS_LOCAL").reasons,
                             decide(source("unknown"), "PROCESS_LOCAL").reasons)
 
+    def test_public_domain_needs_its_basis(self):
+        # integral round (CP5): texts whose author died long ago are free, but "public domain" is a claim about a
+        # jurisdiction and a date, not a licence; without the stated basis nothing is presumed
+        ops = ("PROCESS_LOCAL", "EXPORT_SAMPLES", "PUBLISH_DERIVATIVES", "SEND_TO_EXTERNAL_MODEL", "TRAIN_MODEL")
+        based = source("public-domain")
+        based["license"]["public_domain_basis"] = "BR: author died 1899 (Lei 9.610/1998, art. 41); US: per host"
+        self.assertEqual({op: state(based, op) for op in ops}, dict.fromkeys(ops, "ALLOWED"))
+        self.assertEqual({state(source("public-domain"), op) for op in ops}, {"UNKNOWN"})
+
     def test_non_commercial_terms_deny_a_commercial_purpose(self):
         self.assertEqual(state(source("CC-BY-NC-4.0"), "PROCESS_LOCAL", purpose="commercial"), "DENIED")
         self.assertEqual(state(source("CC-BY-NC-4.0"), "PROCESS_LOCAL"), "ALLOWED")
