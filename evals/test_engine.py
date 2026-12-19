@@ -114,7 +114,7 @@ class Loop(unittest.TestCase):
         reject = json.dumps({"verdict": "not_equivalent", "claims": [
             {"source": "o banco estará em manutenção", "status": "omitted", "note": "o motivo sumiu"}]})
         accept = json.dumps({"verdict": "equivalent", "claims": [{"source": "x", "status": "preserved"}]})
-        writer = _declared(StaticProvider([CLEAN, CLEAN]), "writer-model")
+        writer = _declared(StaticProvider([CLEAN, CLEAN.replace("porque", "pois")]), "writer-model")  # integral round (VN-B): the retry brings another text; the same text, once rejected, is not judged again
         result = rewrite(SOURCE, context(), writer, judge_provider=_declared(StaticProvider([reject, accept, accept]), "judge-model"))
         self.assertEqual(result["outcome"], "accepted")
         self.assertIn("o juiz semântico apontou", writer.calls[1])
