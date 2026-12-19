@@ -8,10 +8,10 @@
 |---|---|
 | Missão | integral v0.12 → v0.13 → v0.14 → prontidão 1.0 (ordem do mantenedor, 19/12/2026) |
 | Base | `6641330` (PR #7, 0.12.0rc1); `main` `ac3b74e` |
-| Branch | `evolution/integral-voznativa-v1` (local; push só depois de gate de privacidade e suíte) |
+| Branch | `evolution/integral-voznativa-v1` (publicada; PR #9 draft) |
 | Host | Claude Code 2.1.317, VS Code, Windows 10, Python 3.12.6 |
 | Worktree limpa da base | `../v012-integral-base` (detached `16a1d69`), só leitura durante a suíte |
-| Efeitos externos | nenhum push, tag, release, PR ou comentário até este commit; 24 chamadas de juiz pela assinatura (`claude -p`, haiku), sem custo extra |
+| Efeitos externos | branch publicada (`7160406`, conferido com `git ls-remote`); PR #9 em draft para `main` (integradora; #7 e #8 continuam abertas); 24 chamadas de juiz pela assinatura (`claude -p`, haiku), sem custo extra; nenhuma tag, release, CI remoto ou merge |
 
 ## Checkpoints
 
@@ -32,7 +32,7 @@ Suíte na candidata (árvore de trabalho igual a `13f852b`): 1.586 testes, 1.583
 | # | Item | Estado | Próxima ação |
 |---|---|---|---|
 | 1 | `qualify --scope release --offline` em worktree limpa | FEITO em `5b283a1` (`dirty` false): 10 gates locais PASS (inclui sdist → wheel → venv); 1.586 testes, 1.583 aprovados, 3 pulados, 0 falhas; `INCOMPLETE` (código 3) só por `review:pty`, CI offline, holdout e revisão humana | repetir só se código mudar |
-| 2 | push da branch de integração | depois do 1 e do gate de privacidade | `privacy_gate --base 6641330` e só então `git push -u origin evolution/integral-voznativa-v1` |
+| 2 | push da branch de integração | FEITO (gate de privacidade PASS, 11 commits, 0 achados); PR #9 draft | próximos pushes: `privacy_gate --base origin/evolution/integral-voznativa-v1` antes |
 | 3 | ledger: ordem temporal e conteúdo trocado sem sinal (AUDIT) | pronto | pares mínimos e controles antes de regra nova |
 | 4 | CP9 Observatory com dados v0.11/v0.12/candidata | pronto | estender `scripts/v0105_observatory.py` sem agregar braços incompatíveis |
 | 5 | V011-GAP-34 condensação | BLOCKED (precisa conjunto novo e juiz de outro fornecedor; Codex existe na extensão do VS Code) | campanha com regra fixada antes |
