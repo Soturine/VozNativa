@@ -43,6 +43,7 @@
 | Dogfood recíproco (CP10) | EXECUTED: Engine `CLI_EXECUTED_STATIC`, Assertiva `AUDIT_EXECUTED`, Framework `REAL_HOST_EXECUTED`, VozNativa → Assertiva `CLI_EXECUTED` | [`DOGFOOD.md`](DOGFOOD.md) | issues Assertiva #21–#23, Engine #11–#12 |
 | Fila da v0.13 fora de `EVIDENCE_PATHS` (achado do Engine e do Framework) | FIXED | `evals/test_v012_ci_evidence_paths.py`; vermelho antes | registrar antes da CI final (I-13) |
 | Juiz em texto real (I-15) | MEASURED: haiku 2/61 falso aceite (IC 0,9–11,2%), Codex parcial 0/14 | [`AUDIT.md`](AUDIT.md); `scripts/experiments/v013_real_text_judge.py` | amostra sem textos longos e sem `local_only` |
+| Entregas da Skill sem `compare` (I-16) | MEASURED: 35/53 sem `compare`; mecanismo no host PROPOSED (I-17) | [`AUDIT.md`](AUDIT.md) | A/B ao vivo antes de adotar |
 | Voice Profile v3 (CP7) | NOT_ADOPTED: drift mede gênero mais que autor; v2 mantido | `scripts/experiments/v013_drift_calibration.py` | autor consentido; perfil por gênero/canal |
 | V011-GAP-34 condensação no redator | INCONCLUSIVE (juiz 5/8 âncoras fiéis limpas < 6/8); produto inalterado | [`AUDIT.md`](AUDIT.md), [`PLAN.md`](PLAN.md) | fatos atômicos e âncoras auditadas antes de congelar |
 

@@ -218,3 +218,20 @@ Os dois aceites, lidos um a um, como o plano exige:
 Codex: a assinatura atingiu o limite de uso depois de 4 julgamentos. Os 73 seguintes viraram erro do juiz e não contam em taxa nenhuma; o registro original fica intacto na evidência. A retomada fez mais 10, e então o mantenedor encerrou o braço. Nenhum crédito foi comprado.
 
 Leitura: em texto real, o juiz pequeno segura a maior parte do que o gate deixa passar, mas não tudo. O caso perdido é uma omissão num texto longo de diálogo, justamente o ponto cego do gate, e o juiz de outro fornecedor o pegou. Limites: amostra de desenvolvimento (o R9 já serviu para ajustar o gate), sem textos longos e sem `local_only`, controles fracos, uma repetição. Nenhuma mudança de produto decorre disto. A ideia de reforçar omissões longas com um segundo juiz fica registrada, sem adoção: precisaria de medida própria de custo e de falso bloqueio.
+
+## Entregas da Skill sem `compare` (I-16; ação 2 do dogfood do Framework)
+
+Medido nas 60 sessões reais da Skill já gravadas (holdout prospectivo da v0.10.5: 10 tarefas × 2 repetições × 3 versões da Skill, haiku no Claude Code), sem nenhuma chamada nova. Para cada sessão: se o texto entregue difere do original, se o agente rodou algum `compare` e se rodou no próprio `final.txt`. O gate de hoje foi recalculado sobre o par (original, entregue).
+
+| | Sessões | Entregas editadas | Sem nenhum `compare` | `compare` no texto final |
+|---|---|---|---|---|
+| Skill v0.10.0 | 20 | 19 | 17 | 2 |
+| Skill v0.10.5a | 20 | 18 | 11 | 4 |
+| Skill v0.10.5b | 20 | 16 | 7 | 2 |
+| **total** | 60 | 53 | **35 (66%)** | 8 |
+
+Por expectativa da tarefa: nas 24 sessões em que o esperado era não mudar nada (P03, P05, P09, P10), houve 18 entregas editadas, **todas sem `compare`**. Nas 24 que exigiam edição, 14 de 24 saíram sem `compare`.
+
+O `fail` do gate de hoje (17 entregas) **não** serve como medida de dano aqui. Ele se concentra em P01, P04 e P08, que pedem reduzir pela metade ou mudar o gênero do texto, e nessas tarefas a fidelidade frase a frase contra o original falha por construção. A exceção conhecida é o P08 (datas, prazos e condições), já registrado no V105-GAP-17: 3 das 6 entregas do P08 rodaram `compare`, viram `fail` e entregaram mesmo assim.
+
+Decisão: a medida confirma, do lado da entrega, o V105-GAP-01 (o fluxo antes de escrever aparecia em 9 de 20 sessões). Um mecanismo no host, como um hook que recuse encerrar com texto editado sem relatório `compare` do mesmo par, seria uma camada nova. Por isso **não é adotado sem uma campanha A/B ao vivo** que meça ganho e atrito (sessões barradas sem motivo) com o plano congelado antes. Proposta registrada como I-17.
