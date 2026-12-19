@@ -185,3 +185,18 @@ O conjunto literário deixa de ser inédito depois deste uso; uma próxima prova
 Leitura: o drift separa **gênero** bem e **autor** pouco; um gênero novo do mesmo autor parece "outra voz" em um quinto dos trechos. O traço que mais dispara no mesmo autor é reticências por 100 palavras (8 dos 22 traços sinalizados) — marca de edição tipográfica tanto quanto de estilo. O limiar 2,0 fica (é sinal de revisão; subir para 3,0 corta falso alarme e também metade da detecção de outro autor).
 
 **Decisão Voice Profile v3: não adotado; v2 mantido.** Nenhum ganho foi medido, não há corpus de autor contemporâneo consentido, e a medição mostra que um perfil v3 precisaria controlar gênero antes de acrescentar traços. Registrado como requisito para uma v3: perfil por gênero/canal e medir o efeito com autor consentido.
+
+### Texto de época e literário: o que o engine faz sem pedido (I-08, CP6)
+
+Mesmos 120 trechos literários, lidos agora pelo diagnóstico e pelo planejador (sem modelo):
+
+- **Ortografia anterior à reforma** ("mez", "occupavão", "elle"): 86 achados `historical_spelling`, todos `ACCEPTABLE_VARIANT`, ação "preservar", nenhuma edição sugerida. Comportamento certo; nada muda.
+- **`plural_agreement` em sintaxe literária**: 10 de 10 eram falsos — pronome oblíquo antes do verbo ("os unisse", "as doma"), "todos" objeto depois de preposição ("a todos tomava", "em todos incutia"), locução ("aos poucos fechou"). Nenhum virou plano de edição (status `CONTEXT_DEPENDENT`, nota). Uma correção geral precisaria tratar terminações verbais que também são de substantivo (-ia: família, notícia; -esse: interesse; -asse: classe) e esconderia erros reais ("muitas notícia"). **Mantido** e registrado como limite.
+- **Planos de edição sem pedido em literatura de domínio público**: 7 (4 no Machado do R9, 3 nos trechos novos), todos por achados que medem o texto pela norma de hoje — "contacto" (variante PT-PT, que no século XIX era a grafia brasileira), "rapariga", "poderosa" e "de ponta a ponta" (linguagem promocional e corporativa num narrador de 1880), "o senhor" num diálogo (tratamento "misturado" entre personagens). Desde a v0.6.0 a variante PT-PT já era só nota em literatura e ortografia antiga, mas a checagem usava sinal próprio e não via os textos que o roteador já marcava como "evidência literária ou histórica".
+
+Correção (`3109ca3`): com essa evidência (prosa literária, ou gênero desconhecido com pistas literárias) e **sem pedido** (sem atributo explícito, destino ou modo POLISH/ADAPT), os achados que medem pela norma de hoje (`pt_pt_variant`, `treatment_mixed`, `promotional`, `corporate_vague`) ficam como nota, listados em `plan.literary.not_applied`. Pedido explícito continua aplicando; texto moderno continua recebendo a sugestão (controles em `evals/test_planner.py::PeriodAndLiteraryMaterial`, vermelho antes).
+
+| Conjunto | Planos `edit` antes | depois | Desfechos do gate |
+|---|---|---|---|
+| R9, 427 textos | 17 | **13** (saíram exatamente os 4 do Machado; os 13 acadêmicos e jurídicos intactos) | 1.627/1.632, iguais linha a linha |
+| trechos literários novos | 3 | 0 | 595/598, iguais |

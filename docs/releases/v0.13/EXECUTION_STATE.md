@@ -42,7 +42,7 @@ Estados: READY, RUNNING, DONE, PARTIAL, BLOCKED, NOT_RUN, DEFERRED. Mandatos: pr
 | I-05 | Observatory com v0.11/v0.12/candidata (CP9; VN-L31) | DONE `aa1ec94` (seção 11: R9 por versão, cartões por protocolo, gates da 1.0; QA no Edge PASS) | atualizar o cartão GAP-34 e o I-03 quando rodarem (`history`, `observatory_campaigns.json`) |
 | I-06 | templates, texto acadêmico e científico (CP4; VN-L21–L23) | PARTIAL: pares técnicos, unidade por extenso, pesquisa ABNT | registrar normas só com página oficial vista; hedge reescrito exige texto real (VN-A) |
 | I-07 | corpus real ampliado e governança (CP5; VN-L17–L19) | PARTIAL `5686568`: 8 autores literários em domínio público (registro, política `public-domain`, R9 593/598) | autores contemporâneos com licença aberta, outros gêneros (jornalismo CC BY, divulgação científica), regiões; obras novas ainda não usadas como teste |
-| I-08 | atlas regional, histórico, cultural (CP6; VN-L12–L15) | READY | fundação baseada em evidência; packs DRAFT/E0 sem falantes |
+| I-08 | atlas regional, histórico, cultural (CP6; VN-L12–L15) | PARTIAL `3109ca3`: texto de época/literário não é editado pela norma de hoje sem pedido; ortografia antiga já preservada | regional: fontes com falantes (ALiB, VARSUL) ainda só catalogadas; packs seguem DRAFT/E0 |
 | I-09 | Voice Profile v3 (CP7; VN-L20) | DONE: não adotado, v2 mantido; drift medido (gênero bem, autor pouco) | v3 só com autor consentido e perfil por gênero/canal |
 | I-10 | integração, hosts, instalação, UX (CP9; VN-L02/L33) | PARTIAL: Skill no host real medida na Q03 da v0.12; pacote pelo `qualify` (I-12) | jornada nova só com pergunta nova |
 | I-11 | campanha comparativa (CP10; VN-L27) | NOT_RUN | plano congelado antes; depende de I-03 |
