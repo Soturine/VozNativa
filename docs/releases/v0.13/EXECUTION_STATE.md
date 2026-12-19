@@ -1,0 +1,62 @@
+# Estado de execução e retomada (rodada integral v0.12 → 1.0)
+
+> **Documento de retomada (HANDOFF).** Único estado durável da rodada; não há segundo arquivo de estado. Quem continuar: `git fetch origin`, `git switch evolution/integral-voznativa-v1`, conferir `git status` limpo e o HEAD abaixo, ler a "Fila" e retomar o primeiro item `pronto`. Não repetir CP aceito. Evidência bruta (logs, julgamentos, relatórios com caminhos locais) fica fora do Git, em `../v012-integral-evidence/` ao lado do checkout; aqui entram só agregados.
+
+## Identidade da rodada
+
+| Item | Valor |
+|---|---|
+| Missão | integral v0.12 → v0.13 → v0.14 → prontidão 1.0 (ordem do mantenedor, 19/12/2026) |
+| Base | `6641330` (PR #7, 0.12.0rc1); `main` `ac3b74e` |
+| Branch | `evolution/integral-voznativa-v1` (publicada; PR #9 draft) |
+| Host | Claude Code 2.1.317, VS Code, Windows 10, Python 3.12.6 |
+| Worktree limpa da base | `../v012-integral-base` (detached `16a1d69`), só leitura durante a suíte |
+| Efeitos externos | branch publicada (`7160406`, conferido com `git ls-remote`); PR #9 em draft para `main` (integradora; #7 e #8 continuam abertas); 24 chamadas de juiz pela assinatura (`claude -p`, haiku), sem custo extra; nenhuma tag, release, CI remoto ou merge |
+
+## Checkpoints
+
+| CP | Estado | Commit | Evidência |
+|---|---|---|---|
+| CP0 reconciliação, baseline | concluído | `16a1d69`, `7b1a279` | [`PLAN.md`](PLAN.md); baseline em [`AUDIT.md`](AUDIT.md) |
+| CP1 VN-B seleção | concluído (FIXED) | `85e4a0e` | `evals/test_v013_candidate_selection.py` |
+| CP1 VN-C juiz preguiçoso | concluído (FIXED; sonda live 24 chamadas) | `8f26c90` | `evals/test_v013_judge_inventory.py` |
+| CP1 VN-A inventário | concluído (MANTIDO) | — | [`AUDIT.md`](AUDIT.md) |
+| CP2 V105-GAP-23 | concluído (EXPLAINED) | — | [`AUDIT.md`](AUDIT.md) |
+| CP3 leitura de outras partes do DOCX | concluído (TESTED_LOCAL; Word real n=1) | `0eec64e` | `evals/test_v013_docx_other_parts.py` |
+| CP11 R9 na candidata + determinismo | concluído | `13f852b` | [`AUDIT.md`](AUDIT.md) |
+| CP1' segunda passagem da auditoria (oráculo, VN-B, VN-C, DOCX) | concluído | `d9e09fa`, `c3450e3`, `ebd25f5` | [`AUDIT.md`](AUDIT.md) "Segunda passagem" |
+| CP2.4 ordem temporal e conteúdo trocado | concluído (QUALIFIED pelo juiz; sem regra lexical) | `3ca3c1d` | `scripts/v013_judge_qualification.py`; [`AUDIT.md`](AUDIT.md) |
+
+Suíte na candidata (árvore de trabalho igual a `13f852b`): 1.586 testes, 1.583 aprovados, 3 pulados, 0 falhas; gates locais congelados PASS. Mutação dirigida dos guards novos: 6/6 mortos. Segunda passagem (árvore igual a `3ca3c1d`): 1.605 testes, 1.602 aprovados, 3 pulados, 0 falhas; mutação dirigida de 3 guards novos: 3 mortos, depois de um sobrevivente (entrega da candidata retida) revelar um teste fraco, reforçado.
+
+## Fila (por prioridade)
+
+Estados: READY, RUNNING, DONE, PARTIAL, BLOCKED, NOT_RUN, DEFERRED. Mandatos: prompt integral v0.12–v1.0 e mandato de continuidade (19/12/2026); IDs VN-L/VN-E nos registros de `docs/research/` e da v0.11/v0.12.
+
+| ID | Capacidade (CP do prompt) | Estado | Próxima ação / aceite |
+|---|---|---|---|
+| I-01 | auditoria retroativa da 1ª janela: oráculo, VN-B, VN-C, DOCX (CP1; VN-L10/L11) | DONE `d9e09fa` `c3450e3` `ebd25f5` | — |
+| I-02 | ordem temporal, conteúdo trocado, papéis (CP2.4; VN-L07) | DONE `3ca3c1d` (juiz qualificado: 0/44 falso aceite; sem regra lexical) | reabrir com falso aceite de um juiz em uso |
+| I-03 | qualificação do juiz como instrumento (CP10) | DONE: haiku e Codex 0/44 falso aceite; Codex 31/34 legítimas; técnico 0/26 | `--relation` agora obrigatório (erro de método desta janela, ver AUDIT) |
+| I-04 | V011-GAP-34 contrato único de condensação (CP2.2) | DONE `INCONCLUSIVE` (juiz abaixo do piso nas âncoras fiéis; 2 de 3 âncoras erradas por autoria); produto inalterado | nova tentativa só com fatos atômicos e âncoras auditadas antes do congelamento |
+| I-05 | Observatory com v0.11/v0.12/candidata (CP9; VN-L31) | DONE `aa1ec94` (seção 11: R9 por versão, cartões por protocolo, gates da 1.0; QA no Edge PASS) | atualizar o cartão GAP-34 e o I-03 quando rodarem (`history`, `observatory_campaigns.json`) |
+| I-06 | templates, texto acadêmico e científico (CP4; VN-L21–L23) | PARTIAL: pares técnicos, unidade por extenso, pesquisa ABNT | registrar normas só com página oficial vista; hedge reescrito exige texto real (VN-A) |
+| I-07 | corpus real ampliado e governança (CP5; VN-L17–L19) | PARTIAL `5686568`: 8 autores literários em domínio público (registro, política `public-domain`, R9 593/598) | autores contemporâneos com licença aberta, outros gêneros (jornalismo CC BY, divulgação científica), regiões; obras novas ainda não usadas como teste |
+| I-08 | atlas regional, histórico, cultural (CP6; VN-L12–L15) | PARTIAL `3109ca3`: texto de época/literário não é editado pela norma de hoje sem pedido; ortografia antiga já preservada | regional: fontes com falantes (ALiB, VARSUL) ainda só catalogadas; packs seguem DRAFT/E0 |
+| I-09 | Voice Profile v3 (CP7; VN-L20) | DONE: não adotado, v2 mantido; drift medido (gênero bem, autor pouco) | v3 só com autor consentido e perfil por gênero/canal |
+| I-10 | integração, hosts, instalação, UX (CP9; VN-L02/L33) | PARTIAL: Skill no host real medida na Q03 da v0.12; pacote pelo `qualify` (I-12) | jornada nova só com pergunta nova |
+| I-11 | campanha comparativa (CP10; VN-L27) | NOT_RUN | plano congelado antes; depende de I-03 |
+| I-15 | juiz em texto real: os casos "sem sinal" do R9 passados pelo juiz (ação 1 do Framework) | NOT_RUN | pares a partir das linhas do R9; `--relation` obrigatório |
+| I-12 | dogfoods Assertiva/Derivanta, qualificação final (CP11) | PARTIAL: dogfoods DONE ([`DOGFOOD.md`](DOGFOOD.md)): Engine `COMPARABLE` 273/20/1, triado; Assertiva suíte nativa PASS (2.318) e wheel PASS, testes contra o wheel NOT_RUN (só pytest no estágio de artefato); Framework (sessão real, Skill ativada) 5 ações; VozNativa → Assertiva 888 frases, 0 diagnósticos. Achado comum a Engine e Framework: fila da v0.13 fora de `EVIDENCE_PATHS`, corrigido. `qualify --scope release --offline` em `70aed90`: INCOMPLETE (exit 3; pty, CI, holdout, humano) | retorno às ferramentas aberto: Assertiva #21–#23, Engine #11–#12 (sem mudança nos repositórios) |
+| I-13 | CI remoto final, merge, tag, release (CP12) | BLOCKED | autorização específica |
+| I-14 | Q05, revisão humana cega, holdout independente | BLOCKED | mantenedor; pessoas reais |
+
+## Evidência fora do Git
+
+`../v012-integral-evidence/`: `qualify-*.json`, `vnc/` e `vnc2/` (pares, sondas live, replay, `judge-haiku-v013.jsonl` e resumo), `r9-*.json`, `privacy-*.json`, `mutate.py`, `v012-round-raw/` (cópia dos registros brutos da v0.12, antes só numa pasta temporária: Q03, conferência no Word, R9).
+
+## Bloqueios que dependem de terceiros
+
+- Q05 (exposição histórica, V011-GAP-28): decisão do mantenedor; nenhuma reescrita de histórico.
+- Revisão humana cega, holdout independente, falantes/especialistas regionais, corpus de voz consentido: pessoas reais.
+- CI remoto final, merge, tag, release: autorização específica.

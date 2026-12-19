@@ -49,10 +49,17 @@ UNITS = {
     "kb": "kb", "mb": "mb", "gb": "gb", "tb": "tb", "kib": "kib", "mib": "mib", "gib": "gib",
     "km": "km", "m": "m", "cm": "cm", "mm": "mm", "kg": "kg", "g": "g", "mg": "mg",
     "l": "l", "ml": "ml", "°c": "c", "ºc": "c", "graus": "deg",
+    # integral round (CP4): names of mass, length, volume and Celsius, like the time units above
+    "miligrama": "mg", "miligramas": "mg", "grama": "g", "gramas": "g", "quilograma": "kg", "quilogramas": "kg",
+    "quilo": "kg", "quilos": "kg", "quilometro": "km", "quilometros": "km", "metro": "m", "metros": "m",
+    "centimetro": "cm", "centimetros": "cm", "milimetro": "mm", "milimetros": "mm", "litro": "l", "litros": "l",
+    "mililitro": "ml", "mililitros": "ml", "graus celsius": "c", "grau celsius": "c",
     "req/s": "rps", "rps": "rps", "requisicoes por segundo": "rps", "requisicao por segundo": "rps",
     "x": "x", "vezes": "times", "pontos": "pt", "pp": "pp", "usuarios": "users",
 }
 _UNIT_ALT = (r"requisi[cç](?:ões|oes|ão|ao) por segundo|milissegundos?|segundos?|minutos?|horas?|"
+             r"miligramas?|quilogramas?|gramas?|quilos?|quil[oô]metros?|cent[ií]metros?|mil[ií]metros?|metros?|"
+             r"mililitros?|litros?|graus? celsius|"
              r"dias?|semanas?|m[eê]s|meses|anos?|req/s|rps|kib|mib|gib|kb|mb|gb|tb|km|cm|mm|kg|mg|ml|"
              r"[°º]c|graus|ms|seg|min|h|s|m|g|l|x|vezes|pontos|pp")
 

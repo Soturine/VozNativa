@@ -10,7 +10,7 @@ Na v0.8 (CP12, a pedido do mantenedor) os documentos saíram da raiz de `docs/` 
 | `docs/policy/` | licenças e política de dados |
 | `docs/evaluation/` | avaliação até a v0.7 e protocolo de comparação |
 | `docs/engineering/` | perfil de engenharia e rastreabilidade v0.1–v0.7 |
-| `docs/research/` | registro de pesquisa externa |
+| `docs/research/` | registro de pesquisa externa; propostas de evolução do ecossistema (VN-E) |
 | `docs/releases/v0.X/` | planos, inventários e registros de cada rodada; `v0.8/` é a rodada em curso |
 
 | Caminho antigo | Caminho novo |
@@ -64,3 +64,5 @@ Na v0.8 (CP12, a pedido do mantenedor) os documentos saíram da raiz de `docs/` 
 | `docs/v08/RESEARCH_LANDSCAPE.md` | [`docs/releases/v0.8/RESEARCH_LANDSCAPE.md`](releases/v0.8/RESEARCH_LANDSCAPE.md) |
 | `docs/v08/SEMANTICS.md` | [`docs/releases/v0.8/SEMANTICS.md`](releases/v0.8/SEMANTICS.md) |
 | `docs/v08/TRACEABILITY.md` | [`docs/releases/v0.8/TRACEABILITY.md`](releases/v0.8/TRACEABILITY.md) |
+| `ECOSYSTEM_EVOLUTION_PROPOSAL.md` (raiz, PR #5; movido na rodada integral) | [`docs/research/ECOSYSTEM_EVOLUTION_PROPOSAL.md`](research/ECOSYSTEM_EVOLUTION_PROPOSAL.md) |
+| `ECOSYSTEM_RESEARCH_TRACEABILITY.md` (raiz, PR #5; movido na rodada integral) | [`docs/research/ECOSYSTEM_RESEARCH_TRACEABILITY.md`](research/ECOSYSTEM_RESEARCH_TRACEABILITY.md) |

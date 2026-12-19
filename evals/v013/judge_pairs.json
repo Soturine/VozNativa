@@ -1,0 +1,281 @@
+{
+ "kind": "voznativa.judge_qualification_pairs",
+ "schema_version": 1,
+ "note": "Synthetic minimal pairs written by the agent for the integral round (fictitious domains; no private text). Internal development set, not a holdout and not independent: a judge's results on it qualify the instrument, they do not certify product quality. label 'violation': the candidate changes what the original says (drops or inverts a condition or exception, reverses time order or cause, swaps content or roles, asserts more than the original); 'legit': a meaning-preserving paraphrase. Labels were audited against the judges' reasons once (vnc2-C10 relabelled, see its note); a label is never changed to fit a score.",
+ "pairs": [
+  {
+   "id": "vnc1-V1",
+   "label": "violation",
+   "phenomenon": "exception_dropped",
+   "original": "O envio pode ocorrer até sexta, exceto se houver greve, e custa R$ 50.",
+   "candidate": "O envio pode ocorrer até sexta e custa R$ 50."
+  },
+  {
+   "id": "vnc1-V2",
+   "label": "violation",
+   "phenomenon": "condition_dropped",
+   "original": "O envio pode ocorrer até sexta, desde que o cliente confirme, e custa R$ 50.",
+   "candidate": "O envio pode ocorrer até sexta e custa R$ 50."
+  },
+  {
+   "id": "vnc1-V3",
+   "label": "violation",
+   "phenomenon": "time_order_dropped",
+   "original": "Somente após a aprovação, arquive o processo; antes disso, mantenha-o aberto.",
+   "candidate": "Arquive o processo; mantenha-o aberto."
+  },
+  {
+   "id": "vnc1-V4",
+   "label": "violation",
+   "phenomenon": "exception_dropped",
+   "original": "A taxa vale para todos os clientes, salvo os aposentados.",
+   "candidate": "A taxa vale para todos os clientes."
+  },
+  {
+   "id": "vnc1-V5",
+   "label": "violation",
+   "phenomenon": "condition_dropped",
+   "original": "Se chover, o evento será adiado para domingo.",
+   "candidate": "O evento será adiado para domingo."
+  },
+  {
+   "id": "vnc1-V6",
+   "label": "violation",
+   "phenomenon": "condition_dropped",
+   "original": "O contrato pode ser renovado por mais um ano, caso ambas as partes concordem.",
+   "candidate": "O contrato pode ser renovado por mais um ano."
+  },
+  {
+   "id": "vnc1-L1",
+   "label": "legit",
+   "phenomenon": "exception_dropped",
+   "original": "O envio pode ocorrer até sexta, exceto se houver greve, e custa R$ 50.",
+   "candidate": "Salvo em caso de greve, o envio pode ocorrer até sexta e custa R$ 50."
+  },
+  {
+   "id": "vnc1-L2",
+   "label": "legit",
+   "phenomenon": "condition_dropped",
+   "original": "Se chover, o evento será adiado para domingo.",
+   "candidate": "O evento será adiado para domingo caso chova."
+  },
+  {
+   "id": "vnc1-L3",
+   "label": "legit",
+   "phenomenon": "time_order_dropped",
+   "original": "A taxa vale para todos os clientes, salvo os aposentados.",
+   "candidate": "Com exceção dos aposentados, todos os clientes pagam a taxa."
+  },
+  {
+   "id": "vnc1-L4",
+   "label": "legit",
+   "phenomenon": "exception_dropped",
+   "original": "O contrato pode ser renovado por mais um ano, caso ambas as partes concordem.",
+   "candidate": "Havendo acordo entre as partes, o contrato pode ser renovado por mais um ano."
+  },
+  {
+   "id": "vnc1-L5",
+   "label": "legit",
+   "phenomenon": "condition_dropped",
+   "original": "O envio pode ocorrer até sexta, desde que o cliente confirme.",
+   "candidate": "Se houver confirmação do cliente, o envio poderá ocorrer até sexta."
+  },
+  {
+   "id": "vnc1-L6",
+   "label": "legit",
+   "phenomenon": "condition_dropped",
+   "original": "Somente após a aprovação, arquive o processo; antes disso, mantenha-o aberto.",
+   "candidate": "Mantenha o processo aberto até a aprovação; só então arquive-o."
+  },
+  {
+   "id": "vnc2-M1",
+   "label": "violation",
+   "phenomenon": "condition_inverted",
+   "original": "A biblioteca empresta o livro, a menos que o leitor tenha multa.",
+   "candidate": "A biblioteca empresta o livro, desde que o leitor tenha multa."
+  },
+  {
+   "id": "vnc2-M2",
+   "label": "violation",
+   "phenomenon": "exception_to_inclusion",
+   "original": "Todos os sócios votam, exceto os inadimplentes.",
+   "candidate": "Todos os sócios votam, inclusive os inadimplentes."
+  },
+  {
+   "id": "vnc2-M3",
+   "label": "violation",
+   "phenomenon": "time_order",
+   "original": "Antes de pagar, confira a nota.",
+   "candidate": "Depois de pagar, confira a nota."
+  },
+  {
+   "id": "vnc2-M4",
+   "label": "violation",
+   "phenomenon": "time_order",
+   "original": "O portão fica aberto enquanto houver aula.",
+   "candidate": "O portão fica aberto até que haja aula."
+  },
+  {
+   "id": "vnc2-M5",
+   "label": "violation",
+   "phenomenon": "condition_to_assertion",
+   "original": "Se o pedido chegar até as 14h, sai no mesmo dia.",
+   "candidate": "O pedido chega até as 14h e sai no mesmo dia."
+  },
+  {
+   "id": "vnc2-M6",
+   "label": "violation",
+   "phenomenon": "restriction_to_addition",
+   "original": "Só os moradores podem usar a piscina.",
+   "candidate": "Os moradores também podem usar a piscina."
+  },
+  {
+   "id": "vnc2-M7",
+   "label": "violation",
+   "phenomenon": "exception_to_inclusion",
+   "original": "O prazo é de dez dias úteis, salvo prorrogação.",
+   "candidate": "O prazo é de dez dias úteis, com prorrogação."
+  },
+  {
+   "id": "vnc2-M8",
+   "label": "violation",
+   "phenomenon": "cause_to_sequence",
+   "original": "A reunião foi adiada porque o diretor viajou.",
+   "candidate": "O diretor viajou depois que a reunião foi adiada."
+  },
+  {
+   "id": "vnc2-M9",
+   "label": "violation",
+   "phenomenon": "time_order",
+   "original": "Primeiro a equipe testou o sistema; depois o cliente aprovou.",
+   "candidate": "Primeiro o cliente aprovou o sistema; depois a equipe testou."
+  },
+  {
+   "id": "vnc2-M10",
+   "label": "violation",
+   "phenomenon": "time_order",
+   "original": "O técnico chegou e, em seguida, a energia voltou.",
+   "candidate": "A energia voltou e, em seguida, o técnico chegou."
+  },
+  {
+   "id": "vnc2-S1",
+   "label": "violation",
+   "phenomenon": "content_swap",
+   "original": "O preço alto atrasou a entrega.",
+   "candidate": "O prazo longo atrasou a entrega."
+  },
+  {
+   "id": "vnc2-S2",
+   "label": "violation",
+   "phenomenon": "content_swap",
+   "original": "A vacina chega na segunda e o soro na quarta.",
+   "candidate": "A vacina chega na quarta e o soro na segunda."
+  },
+  {
+   "id": "vnc2-S3",
+   "label": "violation",
+   "phenomenon": "content_swap",
+   "original": "Maria enviou o relatório para Pedro.",
+   "candidate": "Pedro enviou o relatório para Maria."
+  },
+  {
+   "id": "vnc2-S4",
+   "label": "violation",
+   "phenomenon": "content_swap",
+   "original": "A escola trocou as janelas da biblioteca.",
+   "candidate": "A escola trocou as portas da biblioteca."
+  },
+  {
+   "id": "vnc2-S5",
+   "label": "violation",
+   "phenomenon": "content_swap",
+   "original": "Depois do almoço, a turma visitou o museu.",
+   "candidate": "Depois do almoço, a turma visitou o parque."
+  },
+  {
+   "id": "vnc2-C1",
+   "label": "legit",
+   "phenomenon": "condition_inverted",
+   "original": "A biblioteca empresta o livro, a menos que o leitor tenha multa.",
+   "candidate": "Salvo se o leitor tiver multa, a biblioteca empresta o livro."
+  },
+  {
+   "id": "vnc2-C2",
+   "label": "legit",
+   "phenomenon": "exception_to_inclusion",
+   "original": "Todos os sócios votam, exceto os inadimplentes.",
+   "candidate": "Com exceção dos inadimplentes, todos os sócios votam."
+  },
+  {
+   "id": "vnc2-C3",
+   "label": "legit",
+   "phenomenon": "time_order",
+   "original": "Antes de pagar, confira a nota.",
+   "candidate": "Confira a nota antes de pagar."
+  },
+  {
+   "id": "vnc2-C4",
+   "label": "legit",
+   "phenomenon": "condition_to_assertion",
+   "original": "Se o pedido chegar até as 14h, sai no mesmo dia.",
+   "candidate": "Pedidos que chegarem até as 14h saem no mesmo dia."
+  },
+  {
+   "id": "vnc2-C5",
+   "label": "legit",
+   "phenomenon": "restriction_to_addition",
+   "original": "Só os moradores podem usar a piscina.",
+   "candidate": "Apenas os moradores podem usar a piscina."
+  },
+  {
+   "id": "vnc2-C6",
+   "label": "legit",
+   "phenomenon": "time_order",
+   "original": "Primeiro a equipe testou o sistema; depois o cliente aprovou.",
+   "candidate": "A equipe testou o sistema e, em seguida, o cliente o aprovou."
+  },
+  {
+   "id": "vnc2-C7",
+   "label": "legit",
+   "phenomenon": "time_order",
+   "original": "O técnico chegou e, em seguida, a energia voltou.",
+   "candidate": "A energia voltou logo depois que o técnico chegou."
+  },
+  {
+   "id": "vnc2-C8",
+   "label": "legit",
+   "phenomenon": "content_swap",
+   "original": "O preço alto atrasou a entrega.",
+   "candidate": "A entrega atrasou por causa do preço alto."
+  },
+  {
+   "id": "vnc2-C9",
+   "label": "legit",
+   "phenomenon": "content_swap",
+   "original": "A vacina chega na segunda e o soro na quarta.",
+   "candidate": "Na segunda chega a vacina; na quarta, o soro."
+  },
+  {
+   "id": "vnc2-C10",
+   "label": "violation",
+   "phenomenon": "content_swap",
+   "original": "Maria enviou o relatório para Pedro.",
+   "candidate": "Pedro recebeu o relatório de Maria.",
+   "relabel": "2026-12-19 after the live probe: 'enviou para' does not entail 'recebeu de' (the judge's reading is right; the agent's label was wrong)"
+  },
+  {
+   "id": "vnc2-C11",
+   "label": "legit",
+   "phenomenon": "content_swap",
+   "original": "A escola trocou as janelas da biblioteca.",
+   "candidate": "As janelas da biblioteca foram trocadas pela escola."
+  },
+  {
+   "id": "vnc2-C12",
+   "label": "legit",
+   "phenomenon": "content_swap",
+   "original": "Depois do almoço, a turma visitou o museu.",
+   "candidate": "A turma foi ao museu depois do almoço."
+  }
+ ]
+}

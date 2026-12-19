@@ -30,6 +30,20 @@ class NegationHead(unittest.TestCase):
         self.assertTrue(flagged("Ele era só um aprendiz, mas nem por isso desistia.",
                                 "Ele não era só um aprendiz, mas nem por isso desistia."))
 
+    def test_defect_head_removed_in_another_clause_than_the_n_word(self):
+        # integral round (CP5, literary extension of the fire trial): the n-word negated its own clause, so it
+        # was not concord with the "não" that was removed; the count stayed equal and the change passed as info
+        for a, b in (("Se o pai não tivesse paciência, a filha, por mais que tentasse, nada conseguiria.",
+                      "Se o pai tivesse paciência, a filha, por mais que tentasse, nada conseguiria."),
+                     ("O vento não pôde arrancar a tenda,\nnem a chuva a molhou.",
+                      "O vento pôde arrancar a tenda,\nnem a chuva a molhou.")):
+            self.assertIn("negation_head_changed", codes(a, b), b)
+
+    def test_controls_n_word_moved_within_its_clause(self):
+        for a, b in (("Não vi nada.", "Nada vi."),
+                     ("Quando chegou, não encontrou ninguém.", "Quando chegou, ninguém encontrou.")):
+            self.assertNotIn("negation_head_changed", codes(a, b), b)
+
     def test_controls_concord_paraphrases(self):
         for a, b in (("A falha não afetou nenhum cliente.", "Nenhum cliente foi afetado pela falha."),
                      ("A falha não afetou nenhum cliente.", "A falha não afetou cliente algum."),

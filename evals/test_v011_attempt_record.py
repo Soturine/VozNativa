@@ -50,7 +50,7 @@ class AttemptRecord(unittest.TestCase):
         reject = json.dumps({"verdict": "not_equivalent", "claims": [
             {"source": "o banco estará em manutenção", "status": "omitted", "note": "o motivo sumiu"}]})
         accept = json.dumps({"verdict": "equivalent", "claims": [{"source": "x", "status": "preserved"}]})
-        writer = declared(StaticProvider([CLEAN, CLEAN]), "writer-model")
+        writer = declared(StaticProvider([CLEAN, CLEAN.replace("porque", "pois")]), "writer-model")  # integral round (VN-B): the retry brings another text; the same text, once rejected, is not judged again
         judge = declared(StaticProvider([reject, accept, accept]), "judge-model")
         result = rewrite(SOURCE, ctx(), writer, judge_provider=judge)
         first = result["attempts"][0]

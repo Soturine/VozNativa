@@ -120,7 +120,7 @@ h3{font:600 1.08rem/1.3 var(--sans);margin:34px 0 12px}
 .st-PASS,.st-FIXED,.st-ok{color:var(--good)}
 .st-FAIL,.st-OPEN{color:var(--bad)}
 .st-PARTIAL,.st-INCONCLUSIVE,.st-PENDING,.st-ACCEPTED_RISK{color:var(--warn)}
-.st-NOT_RUN,.st-NO_MEASURABLE_GAIN,.st-REFUTED,.st-none{color:var(--muted)}
+.st-NOT_RUN,.st-NO_MEASURABLE_GAIN,.st-REFUTED,.st-NOT_APPLICABLE,.st-none{color:var(--muted)}
 .st-BLOCKED{color:var(--bad)}
 .st-NOT_RUN{border-style:dashed}
 .ev{display:inline-flex;align-items:center;gap:6px;margin-left:12px;vertical-align:middle;font:600 .66rem/1 var(--mono);letter-spacing:.04em;padding:5px 8px;border-radius:5px;border:1px solid var(--rule);color:var(--ink-2);background:var(--sheet)}
@@ -616,8 +616,20 @@ dialog kbd{font:500 .76rem var(--mono);border:1px solid var(--rule);border-botto
       </div>
     </section>
 
+    <section class="s" id="depois" data-title="Depois da v0.10.5">
+      <div class="sh"><span class="no">11</span><div><h2>Depois da v0.10.5: o que mudou e o que ainda falta</h2></div>
+        <p>As seções acima são a prova de fogo da v0.10.5. Aqui ficam as versões seguintes. Só a campanha offline tem o mesmo protocolo em todas as versões, por isso é a única tabela por versão; cada outra medição tem protocolo próprio e aparece num cartão separado, nunca somada. O que não rodou aparece como não rodado.</p></div>
+      <h3>Campanha offline por versão (mesmo protocolo)</h3>
+      <div class="panel reveal scroll-x"><table class="cmp" id="hist"></table></div>
+      <p class="note" id="hist-note"></p>
+      <h3>Outras medições (protocolos próprios)</h3>
+      <div class="tracks reveal" id="camps"></div>
+      <h3>Gates da 1.0</h3>
+      <div class="panel reveal scroll-x"><table class="gates" id="g10"></table></div>
+    </section>
+
     <section class="s" id="metodo" data-title="Método e reprodução">
-      <div class="sh"><span class="no">11</span><div><h2>Método, limites e reprodução</h2></div>
+      <div class="sh"><span class="no">12</span><div><h2>Método, limites e reprodução</h2></div>
         <p>Como os números foram feitos, o que não rodou e como gerar esta página de novo a partir do repositório.</p></div>
       <div class="two reveal">
         <div><ol class="method" id="method"></ol></div>
@@ -670,8 +682,8 @@ function fmt(n, d){ if (n == null || isNaN(n)) return "—"; return Number(n).to
 function pct(k, n, d){ return n ? fmt(100*k/n, d==null?1:d) + "%" : "—"; }
 function usd(n){ return n == null ? "—" : "US$ " + Number(n).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:n<0.1?3:2}); }
 var REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-var STATUS_GLYPH = {PASS:"✓",FIXED:"✓",FAIL:"✕",OPEN:"●",PARTIAL:"◐",PENDING:"○",NOT_RUN:"–",BLOCKED:"■",NO_MEASURABLE_GAIN:"=",INCONCLUSIVE:"?",REFUTED:"⊘",ACCEPTED_RISK:"!"};
-var STATUS_PT = {PASS:"Pass",FIXED:"Fixed",FAIL:"Fail",OPEN:"Open",PARTIAL:"Partial",PENDING:"Pendente",NOT_RUN:"Not run",BLOCKED:"Blocked",NO_MEASURABLE_GAIN:"Sem ganho medido",INCONCLUSIVE:"Inconclusivo",REFUTED:"Refutado",ACCEPTED_RISK:"Risco aceito"};
+var STATUS_GLYPH = {NOT_APPLICABLE:"·",PASS:"✓",FIXED:"✓",FAIL:"✕",OPEN:"●",PARTIAL:"◐",PENDING:"○",NOT_RUN:"–",BLOCKED:"■",NO_MEASURABLE_GAIN:"=",INCONCLUSIVE:"?",REFUTED:"⊘",ACCEPTED_RISK:"!"};
+var STATUS_PT = {NOT_APPLICABLE:"Não se aplica",PASS:"Pass",FIXED:"Fixed",FAIL:"Fail",OPEN:"Open",PARTIAL:"Partial",PENDING:"Pendente",NOT_RUN:"Not run",BLOCKED:"Blocked",NO_MEASURABLE_GAIN:"Sem ganho medido",INCONCLUSIVE:"Inconclusivo",REFUTED:"Refutado",ACCEPTED_RISK:"Risco aceito"};
 function chip(st){ st = st || "PENDING"; return '<span class="chip st-' + esc(st) + '"><i aria-hidden="true">' + (STATUS_GLYPH[st]||"○") + '</i>' + esc(STATUS_PT[st]||st) + '</span>'; }
 var toastT;
 function toast(msg){ var t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove("on"); }, 2200); }
@@ -1306,6 +1318,25 @@ var gapState = {status:{}, sev:{}, q:""};
   $("#gatelegend").innerHTML = present.map(function(s){ return chip(s) + ' <span class="num">' + cnt[s] + '</span>'; }).join("&ensp;");
   $("#gates").innerHTML = '<thead><tr><th>#</th><th>Critério e piso</th><th>Estado</th><th>Resultado</th></tr></thead><tbody>' +
     P.gates.map(function(g){ return '<tr><td>' + esc(g.id) + '</td><td>' + g.criterion + '<div class="floor">' + g.floor + '</div></td><td>' + chip(g.status) + '</td><td>' + (g.result || '<span style="color:var(--ink-3)">ainda não avaliado</span>') + '</td></tr>'; }).join("") + '</tbody>';
+})();
+
+/* ---------------- section: after v0.10.5 (integral round) ---------------- */
+(function(){
+  var A = P.after || {}, H = A.history;
+  if (!H || !H.offline || !H.offline.length){ $("#hist").innerHTML = '<tbody><tr><td>' + chip("NOT_RUN") + ' nenhuma campanha posterior registrada</td></tr></tbody>'; }
+  else {
+    $("#hist").innerHTML = '<thead><tr><th>Versão</th><th>Revisão</th><th class="r">Corretos</th><th class="r">IC 95%</th><th class="r" title="Mudança de sentido que o gate não sinalizou">Sem sinal</th><th class="r" title="Mudança benigna sinalizada">Falso alarme</th><th class="r" title="Itens com ERROR_CONFIRMED">Erro confirmado</th><th class="r" title="Planos de edição">Planos edit</th><th class="r" title="Tempo de CPU da campanha, em segundos">CPU s</th></tr></thead><tbody>' +
+      H.offline.map(function(r){ return '<tr><td>' + esc(r.version) + '<div class="floor">' + esc(r.measured_in) + '</div></td><td class="mono">' + esc(r.revision) + '</td><td class="r num">' + fmt(r.correct) + '/' + fmt(r.total) + '</td><td class="r num">' + (r.ci ? Math.round(r.ci[0]*1000)/10 + '–' + Math.round(r.ci[1]*1000)/10 + '%' : '—') + '</td><td class="r num">' + fmt(r.missed) + '</td><td class="r num">' + fmt(r.false_alarms) + '</td><td class="r num">' + fmt(r.confirmed_items) + '</td><td class="r num">' + fmt(r.edit_plans) + '</td><td class="r num">' + fmt(r.cpu_s, 0) + '</td></tr>'; }).join("") + '</tbody>';
+    $("#hist-note").textContent = H.protocol + ". " + H.cpu_note + ".";
+  }
+  var C = A.campaigns || [];
+  $("#camps").innerHTML = C.length ? C.map(function(c){ return '<article class="panel" style="padding:16px 18px"><div class="kicker">' + esc(c.version) + (c.revision ? ' · <span class="mono">' + esc(c.revision) + '</span>' : '') + '</div><h4>' + esc(c.title) + '</h4><div>' + chip(c.status) + '</div>' +
+      '<p>' + esc(c.result) + '</p>' + (c.protocol ? '<p class="note"><b>Protocolo:</b> ' + esc(c.protocol) + '</p>' : '') + (c.limits ? '<p class="note"><b>Limites:</b> ' + esc(c.limits) + '</p>' : '') + '<p class="note mono">' + esc(c.source || '') + '</p></article>'; }).join("")
+    : '<div class="panel">' + chip("NOT_RUN") + ' nenhuma medição posterior registrada</div>';
+  var G = A.gates || [];
+  $("#g10").innerHTML = G.length ? '<thead><tr><th>Gate</th><th>Estado</th><th>O que falta</th></tr></thead><tbody>' +
+    G.map(function(g){ var extra = g.state.replace(/^\s*(PASS|FAIL|PARTIAL|NOT_RUN|BLOCKED|N\/A)\b\s*/, ""); return '<tr><td>' + g.gate + '</td><td>' + chip(g.status) + (extra ? ' <span class="note">' + extra + '</span>' : '') + '</td><td>' + g.missing + '</td></tr>'; }).join("") + '</tbody>'
+    : '<tbody><tr><td>' + chip("PENDING") + ' matriz da 1.0 não encontrada</td></tr></tbody>';
 })();
 
 /* ---------------- section: method ---------------- */

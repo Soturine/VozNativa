@@ -1,0 +1,156 @@
+schema_version: 1
+kind: voznativa.corpus_source
+id: gutenberg-ptbr-dominio-publico
+name: Project Gutenberg, selection of Brazilian literature in the public domain
+maintainer: Project Gutenberg (transcriptions by volunteers; selection by VozNativa)
+urls:
+  official: https://www.gutenberg.org/ebooks/68635
+  official_kind: data_host
+identity_terms:
+- Portuguese
+- Public domain in the USA.
+modality: written
+genres:
+- literário
+regions:
+- BR
+period:
+  from: 1857
+  to: 1906
+  note: first editions of the twelve works (approximate); the transcriptions keep the orthography of the editions
+    used (pre-reform, e.g. "mez", "occupavão")
+license:
+  code: public-domain
+  per_document: false
+  public_domain_basis: 'BR: every author died before 1935, so the works are free since at most 2005 (Lei 9.610/1998,
+    art. 41: 70 years from 1 January after death); US: each ebook page reads "Public domain in the USA."'
+  evidence: 'twelve ebook pages read 2026-12-19: author with dates, title, language Portuguese, copyright status
+    "Public domain in the USA."; only the text between the START and END markers is used (the Project Gutenberg
+    licence header and footer, and the trademark, are not part of the corpus)'
+access:
+  type: open_download
+  note: twelve plain-text files, fetched one by one with a pause (no crawl; the catalogue came from the
+    machine-readable feed pg_catalog.csv)
+relations: []
+status: ACCESS_VERIFIED
+evidence_role: 'literary control beyond one author: eight Brazilian authors, twelve works (novel, short story, travel
+  account, children''s stories, verse, memoir), so author and genre can be told apart in Voice Drift (CP7) and the
+  offline campaign is not Machado alone (CP5)'
+notes:
+- 'Teixeira de Queiroz (A nossa Gente) was in the catalogue and left out: Portuguese author, PT-PT is not a PT-BR oracle'
+- 'several passages of one work are segments of one source, never independent samples'
+privacy:
+  personal_data: false
+  note: published literature of authors who died before 1935
+verification:
+  source:
+    date: '2026-12-19'
+    url: https://www.gutenberg.org/ebooks/68635
+    method: GET of the twelve ebook pages; author, title, language and copyright status read from the bibliographic
+      table
+    result: verified
+  access:
+    date: '2026-12-19'
+    method: GET of each plain-text file; START/END markers found once each; sha256 recorded per asset
+    result: data_read
+connector:
+  id: local-files
+  reader:
+    format: txt
+  assets:
+  - name: pg68635.txt
+    format: txt
+    url: https://www.gutenberg.org/cache/epub/68635/pg68635.txt
+    hosts:
+    - www.gutenberg.org
+    max_bytes: 1000000
+    sha256: 56e2179bc78ad6d6102148720c0b69ac4382a333ac7618eb476fe52bacd6a675
+    note: "Innocencia (Taunay, died 1899); 354350 bytes read 2026-12-19"
+  - name: pg62896.txt
+    format: txt
+    url: https://www.gutenberg.org/cache/epub/62896/pg62896.txt
+    hosts:
+    - www.gutenberg.org
+    max_bytes: 1000000
+    sha256: a92b8ddb6680507eec6ba082fa5ab4e80aa71d9ae26e15081fd07cb0074738e6
+    note: "Ao Entardecer (Taunay, died 1899); 229092 bytes read 2026-12-19"
+  - name: pg33611.txt
+    format: txt
+    url: https://www.gutenberg.org/cache/epub/33611/pg33611.txt
+    hosts:
+    - www.gutenberg.org
+    max_bytes: 1000000
+    sha256: 918444829248ceb78abe4a7273f6d6d48a759590f08dcd7ae72b9d3049c3e2d7
+    note: "Scenas de viagem (Taunay, died 1899); 267619 bytes read 2026-12-19"
+  - name: pg67594.txt
+    format: txt
+    url: https://www.gutenberg.org/cache/epub/67594/pg67594.txt
+    hosts:
+    - www.gutenberg.org
+    max_bytes: 1000000
+    sha256: 4e0a45822e4e468bfe51433582f41809f1d6d5317bf1014212acbe7ce5cfcc53
+    note: "A Intrusa (Júlia Lopes de Almeida, died 1934); 359898 bytes read 2026-12-19"
+  - name: pg69229.txt
+    format: txt
+    url: https://www.gutenberg.org/cache/epub/69229/pg69229.txt
+    hosts:
+    - www.gutenberg.org
+    max_bytes: 1000000
+    sha256: 61378dca26a39184a8b2d68b4378bc4fd878f5e577bdc2a8526eaa99614a271c
+    note: "A fallencia (Júlia Lopes de Almeida, died 1934); 471414 bytes read 2026-12-19"
+  - name: pg69239.txt
+    format: txt
+    url: https://www.gutenberg.org/cache/epub/69239/pg69239.txt
+    hosts:
+    - www.gutenberg.org
+    max_bytes: 1000000
+    sha256: 4c2f33a91acb2f55270804a7c394bc2dafc1833e3f84f4e22a81b15803cc6421
+    note: "Era uma vez... (Júlia Lopes de Almeida, died 1934); 59664 bytes read 2026-12-19"
+  - name: pg67535.txt
+    format: txt
+    url: https://www.gutenberg.org/cache/epub/67535/pg67535.txt
+    hosts:
+    - www.gutenberg.org
+    max_bytes: 1000000
+    sha256: 7898e07218e1431f00d6e6aa1d5ebe364bb6d770afaab865868a11df6da07350
+    note: "Triste Fim de Polycarpo Quaresma (Lima Barreto, died 1922); 434928 bytes read 2026-12-19"
+  - name: pg68541.txt
+    format: txt
+    url: https://www.gutenberg.org/cache/epub/68541/pg68541.txt
+    hosts:
+    - www.gutenberg.org
+    max_bytes: 1000000
+    sha256: 6823430573966358842c539f23d951dbc55c26eba9c484a6f6713c8dadf5efe1
+    note: "O Atheneu (Raul Pompeia, died 1895); 425029 bytes read 2026-12-19"
+  - name: pg69187.txt
+    format: txt
+    url: https://www.gutenberg.org/cache/epub/69187/pg69187.txt
+    hosts:
+    - www.gutenberg.org
+    max_bytes: 1000000
+    sha256: f17560b8cc8b260e61251090e62c6ed7794d1e1e57c5a573910bcbf726e169e5
+    note: "O Cortiço (Aluísio Azevedo, died 1913); 511843 bytes read 2026-12-19"
+  - name: pg74475.txt
+    format: txt
+    url: https://www.gutenberg.org/cache/epub/74475/pg74475.txt
+    hosts:
+    - www.gutenberg.org
+    max_bytes: 1000000
+    sha256: b6d2b54ed8fed44044d6c0a4c4f4306f38b7b0cb579e927aedfc3a12b1c444fc
+    note: "A escrava Isaura (Bernardo Guimarães, died 1884); 348122 bytes read 2026-12-19"
+  - name: pg74854.txt
+    format: txt
+    url: https://www.gutenberg.org/cache/epub/74854/pg74854.txt
+    hosts:
+    - www.gutenberg.org
+    max_bytes: 1000000
+    sha256: 968d5cc41a4498893bc375acc26bd20995c6ee4a6c8596aa888798f4185bf5d9
+    note: "Cantos (Gonçalves Dias, died 1864); 574538 bytes read 2026-12-19"
+  - name: pg76030.txt
+    format: txt
+    url: https://www.gutenberg.org/cache/epub/76030/pg76030.txt
+    hosts:
+    - www.gutenberg.org
+    max_bytes: 1000000
+    sha256: 386e741233a4bf0316d580db93b3003e8dc1813c730fe6f3dcf4bba001a4963f
+    note: "Minha formação (Joaquim Nabuco, died 1910); 439895 bytes read 2026-12-19"

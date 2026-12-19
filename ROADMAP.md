@@ -323,13 +323,19 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [x] metodologia permanente: capacidade antes de mecanismo (`docs/evaluation/METHODOLOGY.md`)
 - [ ] para a estável: campanha de ganho com 3 repetições (Q03), falsos alarmes do diagnóstico em corpus real (Q04), decisão sobre o histórico publicado (Q05), estados por requisito (Q01)
 
-## v0.12 — backlog classificado na qualificação da 0.11 (`docs/releases/v0.11/RELEASE_QUALIFICATION.md`)
-- [ ] correção de grafia de palavra modal sem bloqueio (V011-GAP-36), com suíte congelada nova
+## v0.12.0 — release candidate `0.12.0rc1` (`docs/releases/v0.12/`)
+- [x] reconciliação dos ramos e rastreabilidade (`docs/releases/v0.12/PLAN.md`, `TRACEABILITY.md`)
+- [x] correção de grafia de palavra modal sem bloqueio (V011-GAP-36): substituição no lugar é pergunta, inserção continua falha; `mod-006` intacto
+- [x] quebra de linha dentro do parágrafo não inicia frase (falsos alarmes benignos 3 → 1 na campanha offline de 427 textos)
+- [x] leitura com cobertura honesta (DOCX e PDF), riscos do pacote, recusa de pacote inseguro
+- [x] cópia DOCX verificada antes de existir, com hashes; conferência real no Word
+- [x] SKILL.md com um fluxo detalhado e seção de documentos
+- [x] Q03 medido com o protocolo congelado: ganho sobre o modelo sozinho, nenhum ganho mensurável sobre a v0.10.5
+- [ ] para a estável: Q05 (decisão sobre o histórico), revisão humana cega e holdout independente
 - [ ] redator e juiz com o mesmo contrato num pedido de resumo (V011-GAP-34; o bloco testado na 0.11 foi rejeitado)
 - [ ] simplificar sinais de baixa precisão medida (taxonomia de negação, listas de homógrafos) em vez de ampliar listas
-- [ ] Voice Profile v3 e piloto de voz (CP4, Q07); hosts (CP10); dogfoods recíprocos (CP11); Observatory com dados da 0.11 (o atual mostra a 0.10.5)
+- [ ] templates de documento, Voice Profile v3 e piloto de voz, Observatory com dados da 0.11/0.12 (adiados na 0.12)
 - [ ] avaliações de flexibilidade e ablações agente puro × Skill × engine com custo
-- [ ] revisão humana cega e holdout independente (dependem de pessoas reais)
 
 ## Research track — Optional Model / Adapter
 - [x] arquitetura e gates documentados

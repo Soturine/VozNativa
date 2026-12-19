@@ -57,5 +57,31 @@ class Durations(unittest.TestCase):
         self.assertEqual(keys("dura 18 horas"), ["quantity:64800:s"])
 
 
+class MeasureNames(unittest.TestCase):
+    """Integral round (CP4): time units already matched their names ("segundos" = s); mass, length,
+    volume and Celsius did not, so "5 miligramas" for "5 mg" was a critical span_missing."""
+
+    def test_a_unit_name_is_its_symbol(self):
+        for name, symbol in (("5 miligramas", "5 mg"), ("2 gramas", "2 g"), ("1 quilograma", "1 kg"),
+                             ("3 quilos", "3 kg"), ("10 quilômetros", "10 km"), ("4 metros", "4 m"),
+                             ("12 centímetros", "12 cm"), ("8 milímetros", "8 mm"), ("2 litros", "2 l"),
+                             ("250 mililitros", "250 ml"), ("80 graus Celsius", "80 °C")):
+            with self.subTest(name=name):
+                self.assertEqual(keys(name), keys(symbol))
+                self.assertTrue(keys(name)[0].startswith("quantity:"))
+
+    def test_magnitude_still_differs(self):
+        self.assertNotEqual(keys("5 miligramas"), keys("5 gramas"))
+        self.assertNotEqual(keys("4 metros"), keys("4 milímetros"))
+        self.assertEqual(compare("A dose foi de 5 mg por quilo.", "A dose foi de 5 miligramas por quilo.")["status"],
+                         "no_deterministic_issues")
+        self.assertEqual(compare("A dose foi de 5 mg por quilo.", "A dose foi de 5 gramas por quilo.")["status"],
+                         "fail")
+
+    def test_a_word_that_starts_like_a_unit_is_not_one(self):
+        self.assertEqual(keys("5 metas"), ["number:5"])
+        self.assertEqual(keys("3 litorais"), ["number:3"])
+
+
 if __name__ == "__main__":
     unittest.main()

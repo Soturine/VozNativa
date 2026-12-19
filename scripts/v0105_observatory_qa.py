@@ -134,7 +134,16 @@ def main(argv=None) -> int:
         expect("tracks", count("#tracks article") == 4, count("#tracks article"))
         expect("gates", count("#gates tbody tr") == 18, count("#gates tbody tr"))
         expect("method", count("#method li") == len(P["tracks"]["method"]))
-        expect("toc", count("#toc a") == count("main section.s") == 11)
+        expect("toc", count("#toc a") == count("main section.s") == 12)
+        # integral round (CP9): the section after v0.10.5 holds what its data holds, or says NOT_RUN
+        A = P.get("after") or {}
+        n_hist = len((A.get("history") or {}).get("offline") or [])
+        expect("after_offline_rows", count("#hist tbody tr") == max(n_hist, 1), count("#hist tbody tr"))
+        expect("after_offline_table_fits", page.locator("#hist").evaluate("(el) => el.scrollWidth <= el.parentElement.clientWidth + 1"))
+        expect("after_campaign_cards", count("#camps article") == len(A.get("campaigns") or []), count("#camps article"))
+        expect("after_gate_rows", count("#g10 tbody tr") == max(len(A.get("gates") or []), 1), count("#g10 tbody tr"))
+        expect("after_not_run_is_shown", (count("#camps .st-NOT_RUN") ==
+                                          sum(c["status"] == "NOT_RUN" for c in A.get("campaigns") or [])))
         has_pr = bool(D.get("prospective"))
         expect("prospective_rows", count("#pr-arms tbody tr") == (6 if has_pr else 1), count("#pr-arms tbody tr"))
         expect("ablation_rows", count("#pr-abl tbody tr") == (3 if has_pr and D["prospective"].get("ablation") else 1),
@@ -142,7 +151,8 @@ def main(argv=None) -> int:
         page.screenshot(path=str(shots / "desktop-light-top.png"))
         # section shots show every block: blocks below the fold of a section would still be waiting to reveal
         page.evaluate("document.querySelectorAll('.reveal').forEach(e => e.classList.add('in'))")
-        for sec in ("minuto", "corpus", "offline", "live", "prospectivo", "docs", "gaps", "trilhas", "criterios", "metodo"):
+        for sec in ("minuto", "corpus", "offline", "live", "prospectivo", "docs", "gaps", "trilhas", "criterios", "depois",
+                    "metodo"):
             page.locator("#" + sec).scroll_into_view_if_needed()
             page.wait_for_timeout(900)
             page.locator("#" + sec).screenshot(path=str(shots / f"desktop-{sec}.png"))
@@ -318,6 +328,7 @@ def main(argv=None) -> int:
         empty["data"]["perf_17600_cpu_min_s"] = None
         empty["data"]["prospective"] = None
         empty["data"]["headline"].pop("prospective", None)
+        empty["after"] = {"history": None, "campaigns": [], "gates": []}
         f = Path(tmp) / "empty.html"
         f.write_text(with_payload(html, empty), encoding="utf-8")
         ctx, page = open_page(f.as_uri(), viewport={"width": 1280, "height": 800})
@@ -325,7 +336,9 @@ def main(argv=None) -> int:
                  "desk": "nenhum texto publicável" in page.inner_text("#d-rows").lower(),
                  "comparator": "not run" in page.inner_text("#cmp").lower(),
                  "documents": "not run" in page.inner_text("#dossiers").lower(),
-                 "judge": "not run" in page.inner_text("#ficha").lower()}
+                 "judge": "not run" in page.inner_text("#ficha").lower(),
+                 "after_history": "not run" in page.inner_text("#hist").lower(),
+                 "after_campaigns": "not run" in page.inner_text("#camps").lower()}
         expect("empty_data_renders", all(parts.values()), parts)
         ctx.close()
         hostile = json.loads(json.dumps(P))
@@ -335,6 +348,11 @@ def main(argv=None) -> int:
         for t in hostile["data"]["texts"].values():
             t["original"] = HOSTILE + t["original"]
         hostile["tracks"]["tracks"][0]["findings"].append(HOSTILE)
+        if hostile.get("after", {}).get("campaigns"):
+            hostile["after"]["campaigns"][0]["title"] = HOSTILE
+            hostile["after"]["campaigns"][0]["result"] = HOSTILE
+        if (hostile.get("after", {}).get("history") or {}).get("offline"):
+            hostile["after"]["history"]["offline"][0]["version"] = HOSTILE
         f = Path(tmp) / "hostile.html"
         f.write_text(with_payload(html, hostile), encoding="utf-8")
         ctx, page = open_page(f.as_uri() + "#mesa?caso=%E0%A4%A&dir=%22%3E%3Cimg", viewport={"width": 1280, "height": 800})
