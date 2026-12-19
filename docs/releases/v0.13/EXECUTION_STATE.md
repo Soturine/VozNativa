@@ -46,7 +46,7 @@ Estados: READY, RUNNING, DONE, PARTIAL, BLOCKED, NOT_RUN, DEFERRED. Mandatos: pr
 | I-09 | Voice Profile v3 (CP7; VN-L20) | DONE: não adotado, v2 mantido; drift medido (gênero bem, autor pouco) | v3 só com autor consentido e perfil por gênero/canal |
 | I-10 | integração, hosts, instalação, UX (CP9; VN-L02/L33) | PARTIAL: Skill no host real medida na Q03 da v0.12; pacote pelo `qualify` (I-12) | jornada nova só com pergunta nova |
 | I-11 | campanha comparativa (CP10; VN-L27) | NOT_RUN | plano congelado antes; depende de I-03 |
-| I-12 | dogfoods Assertiva/Derivanta, qualificação final (CP11) | READY ao fim | por SHA congelado |
+| I-12 | dogfoods Assertiva/Derivanta, qualificação final (CP11) | PARTIAL: `qualify --scope release --offline` em `70aed90` — 10 gates locais e pacote PASS; `review:pty` NOT_RUN (Linux real), CI INCONCLUSIVE (offline), holdout/humano NOT_RUN → INCOMPLETE (exit 3) | dogfoods: Assertiva `audit --execute` e Derivanta Engine `inspect`/`compare` em clones (a pasta local do Engine tem trabalho não commitado de outra sessão: não tocar) |
 | I-13 | CI remoto final, merge, tag, release (CP12) | BLOCKED | autorização específica |
 | I-14 | Q05, revisão humana cega, holdout independente | BLOCKED | mantenedor; pessoas reais |
 
