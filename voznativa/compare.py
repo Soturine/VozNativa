@@ -264,9 +264,10 @@ _NEG_HEADS = frozenset({"nao", "nn"})
 _CLAUSE_BREAK = re.compile(r"[,;:—–()\[\]\n]|\s-\s")
 
 
-def _negation_shape(entry) -> tuple[int, int, list[int], bool]:
+def _negation_shape(entry) -> tuple[int, int, list[int], bool, bool]:
     """(heads, concord n-words, standalone n-words after something in their clause, a standalone n-word that
-    does not open the sentence)."""
+    does not open the sentence, an n-word labelled concord that sits in another clause than every head before
+    it)."""
     from .text import fold
     heads = sum(1 for m in entry.markers if m.category == "negation" and fold(m.phrase) in _NEG_HEADS)
     concord = sum(1 for m in entry.markers if m.category == "negation_concord")
@@ -279,7 +280,14 @@ def _negation_shape(entry) -> tuple[int, int, list[int], bool]:
                 late.append(m.start)
             if text[:m.start].strip(" \"'“«(—-"):
                 inner = True              # the sentence does not open with it ("Nunca vi" opens with it)
-    return heads, concord, late, inner
+    # integral round (CP5, literary fire trial): concord is labelled per sentence, so in "Se não tivesse X, por
+    # mais que tentasse, nada conseguiria" the "nada" counts as agreeing with a "não" of another clause; it
+    # negates its own clause, and removing that "não" kept the count equal
+    head_ends = [m.end for m in entry.markers if m.category == "negation" and fold(m.phrase) in _NEG_HEADS]
+    cross = any(m.category == "negation_concord" and head_ends and
+                all(_CLAUSE_BREAK.search(text[end:m.start]) for end in head_ends if end <= m.start)
+                for m in entry.markers)
+    return heads, concord, late, inner, cross
 
 
 # v0.11 (maintainer's contrast, "Não, espere." / "Não espere."): the same "não" is an answer when
@@ -313,12 +321,12 @@ def _negation_head_issues(src, out, alignment) -> list[dict]:
     for i, j, sim in alignment:
         if j is None or sim < ALIGN_MIN_SIMILARITY:
             continue
-        sh, sc, _, src_inner = _negation_shape(src.entries[i])
-        oh, oc, late, _ = _negation_shape(out.entries[j])
+        sh, sc, _, src_inner, src_cross = _negation_shape(src.entries[i])
+        oh, oc, late, _, _ = _negation_shape(out.entries[j])
         # added: the new head absorbs an n-word that negated on its own inside the sentence; when the n-word
         # opened the sentence ("Nunca vi isso" -> "Não vi isso nunca") it is the usual paraphrase
         added = oh > sh and oc > sc and src_inner
-        removed = oh < sh and oc < sc and late
+        removed = oh < sh and oc < sc and (late or src_cross)
         if added or removed:
             issues.append(_issue("negation_head_changed", "major",
                                  "a negation head ('não') was " + ("added" if added else "removed") +
