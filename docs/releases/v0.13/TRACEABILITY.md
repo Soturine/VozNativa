@@ -16,13 +16,24 @@
 
 | ID | Estado | Evidência | Próxima ação |
 |---|---|---|---|
-| VN-A falso bloqueio antes do juiz | OPEN (inventário) | — | fila #4 |
-| VN-B seleção lexicográfica | OPEN (reprodução) | — | fila #3 |
-| VN-C juiz que inventaria só o fácil | reproduzido (estático) | pares de dev; [`PLAN.md`](PLAN.md) | sonda live e critério |
+| VN-A falso bloqueio antes do juiz | MANTIDO (inventário; nenhum falso bloqueio `critical` reproduzido em texto real) | [`AUDIT.md`](AUDIT.md) | reabrir com falso bloqueio reproduzido |
+| VN-B seleção lexicográfica | FIXED (`85e4a0e`) | `evals/test_v013_candidate_selection.py`; mutação 2/2 | — |
+| VN-C juiz que inventaria só o fácil | FIXED (`8f26c90`); juiz real não afetado nos pares de desenvolvimento | `evals/test_v013_judge_inventory.py`; sonda live 24 chamadas; mutação 4/4 | medir em conjunto prospectivo com juiz de outro fornecedor |
+
+## Itens da missão tratados nesta janela
+
+| ID | Estado | Evidência | Destino |
+|---|---|---|---|
+| CP3 leitura de cabeçalho/rodapé/notas/comentários | IMPLEMENTED, TESTED_LOCAL (`0eec64e`) | `evals/test_v013_docx_other_parts.py`; documento escrito pelo Word (v0.12) | edição dessas partes: não suportada |
+| V105-GAP-23 (comportamento) | EXPLAINED: braço B5 sem juiz; 8/9 `edit_required` entregaram candidata | [`AUDIT.md`](AUDIT.md) | — |
+| Ledger: ordem temporal e conteúdo trocado sem sinal | OPEN (novo; "Depois"→"Antes", "preço"→"prazo") | [`AUDIT.md`](AUDIT.md) | backlog P1 (CP2.4) |
+| Evidência bruta da v0.12 em pasta temporária | FIXED (copiada para fora da pasta temporária) | `../v012-integral-evidence/v012-round-raw/` | — |
+| Gate 4 (falsos positivos): replay R9 | PASS sem regressão: 1.625/1.632, 1 falso alarme, 1 `ERROR_CONFIRMED` | [`AUDIT.md`](AUDIT.md) | falsos negativos restantes (6) seguem limite |
+| Não determinismo por `PYTHONHASHSEED` em `compare` | FIXED (`13f852b`) | `evals/test_v013_hashseed_determinism.py`; campanha sob 2 sementes idêntica | — |
 
 ## Pacotes VN12, VN-E, VN-L/T, VO, gaps herdados
 
-Sem mudança até agora: estados e destinos da matriz da v0.12.
+Sem mudança, salvo as linhas acima: estados e destinos da matriz da v0.12. VN12-06 (templates), VN12-07 (voz), VN12-08 (Observatory), CP5 (corpus novo), CP6 (regional), CP10 (campanha live ampla) continuam DEFERRED com destino; dependem de orçamento de campanha, material consentido ou pessoas.
 
 ## Gates da 1.0 (ROADMAP)
 
@@ -31,7 +42,7 @@ Sem mudança até agora: estados e destinos da matriz da v0.12.
 | 1 fidelidade separada de naturalidade | PARTIAL | holdout independente, revisão humana |
 | 2 consistência de voz | NOT_RUN | corpus consentido, avaliação humana |
 | 3 regionalidade | NOT_RUN | evidência revisada, falantes |
-| 4 falsos positivos | PARTIAL | replay R9 na candidata final |
+| 4 falsos positivos | PARTIAL | R9 sem regressão na candidata (`13f852b`); falta corpus novo e diversificado (CP5) |
 | 5 proveniência/licença | PARTIAL | Q05 (mantenedor) |
 | 6 regressões bloqueiam release | PARTIAL | qualificação e CI final na candidata |
 | 7 detector fora do objetivo | PASS (Q09) | reexecutar na candidata |

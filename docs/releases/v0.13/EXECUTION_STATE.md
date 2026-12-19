@@ -11,26 +11,37 @@
 | Branch | `evolution/integral-voznativa-v1` (local; push só depois de gate de privacidade e suíte) |
 | Host | Claude Code 2.1.317, VS Code, Windows 10, Python 3.12.6 |
 | Worktree limpa da base | `../v012-integral-base` (detached `16a1d69`), só leitura durante a suíte |
-| Efeitos externos | nenhum push, tag, release, PR ou comentário feito nesta rodada até agora |
+| Efeitos externos | nenhum push, tag, release, PR ou comentário até este commit; 24 chamadas de juiz pela assinatura (`claude -p`, haiku), sem custo extra |
 
 ## Checkpoints
 
 | CP | Estado | Commit | Evidência |
 |---|---|---|---|
-| CP0 reconciliação | em andamento | `16a1d69` (merge #8) | [`PLAN.md`](PLAN.md), [`TRACEABILITY.md`](TRACEABILITY.md) |
+| CP0 reconciliação, baseline | concluído | `16a1d69`, `7b1a279` | [`PLAN.md`](PLAN.md); baseline em [`AUDIT.md`](AUDIT.md) |
+| CP1 VN-B seleção | concluído (FIXED) | `85e4a0e` | `evals/test_v013_candidate_selection.py` |
+| CP1 VN-C juiz preguiçoso | concluído (FIXED; sonda live 24 chamadas) | `8f26c90` | `evals/test_v013_judge_inventory.py` |
+| CP1 VN-A inventário | concluído (MANTIDO) | — | [`AUDIT.md`](AUDIT.md) |
+| CP2 V105-GAP-23 | concluído (EXPLAINED) | — | [`AUDIT.md`](AUDIT.md) |
+| CP3 leitura de outras partes do DOCX | concluído (TESTED_LOCAL; Word real n=1) | `0eec64e` | `evals/test_v013_docx_other_parts.py` |
+| CP11 R9 na candidata + determinismo | concluído | `13f852b` | [`AUDIT.md`](AUDIT.md) |
+
+Suíte na candidata (árvore de trabalho igual a `13f852b`): 1.586 testes, 1.583 aprovados, 3 pulados, 0 falhas; gates locais congelados PASS. Mutação dirigida dos guards novos: 6/6 mortos.
 
 ## Fila (por prioridade)
 
 | # | Item | Estado | Próxima ação |
 |---|---|---|---|
-| 1 | baseline `qualify --scope release --offline` na base limpa | rodando | ler o relatório e registrar contagens |
-| 2 | VN-C: sonda live (haiku × 2) e controle estático | rodando | aplicar o critério do PLAN; implementar ou rejeitar |
-| 3 | VN-B: reproduzir com provider estático | pronto | — |
-| 4 | VN-A: inventário dos produtores de `critical` | pronto | — |
-| 5 | V105-GAP-23: motivo por tentativa / conservadorismo do engine | pronto | — |
-| 6 | CP3: leitura de cabeçalho, rodapé, notas, comentários do DOCX | pronto | — |
-| 7 | CP9: Observatory com dados v0.11/v0.12 | pronto | — |
-| 8 | CP11: suíte, pacote, privacidade, push da branch | depende de 2–7 | — |
+| 1 | `qualify --scope release --offline` em worktree limpa no HEAD final | pronto | rodar, registrar, commit só de evidência |
+| 2 | push da branch de integração | depois do 1 e do gate de privacidade | `privacy_gate --base 6641330` e só então `git push -u origin evolution/integral-voznativa-v1` |
+| 3 | ledger: ordem temporal e conteúdo trocado sem sinal (AUDIT) | pronto | pares mínimos e controles antes de regra nova |
+| 4 | CP9 Observatory com dados v0.11/v0.12/candidata | pronto | estender `scripts/v0105_observatory.py` sem agregar braços incompatíveis |
+| 5 | V011-GAP-34 condensação | BLOCKED (precisa conjunto novo e juiz de outro fornecedor; Codex existe na extensão do VS Code) | campanha com regra fixada antes |
+| 6 | CP5/CP6/CP7/CP10 corpus novo, regional, voz, campanha ampla | DEFERRED | orçamento de campanha, material consentido, pessoas |
+| 7 | CI remoto final, merge, tag, release | BLOCKED (autorização específica) | — |
+
+## Evidência fora do Git
+
+`../v012-integral-evidence/`: `qualify-*.json`, `vnc/` (pares, sonda live, replay), `r9-*.json`, `privacy-*.json`, `mutate.py`, `v012-round-raw/` (cópia dos registros brutos da v0.12, antes só numa pasta temporária: Q03, conferência no Word, R9).
 
 ## Bloqueios que dependem de terceiros
 

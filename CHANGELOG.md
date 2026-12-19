@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased (integral round from 0.12.0rc1; not tagged)
+
+Integration branch `evolution/integral-voznativa-v1`: PR #7 (0.12.0rc1) plus PR #8 (adaptive methodology). Plan, criteria and findings in `docs/releases/v0.13/`. Not stable: Q05 and real people (blind review, independent holdout) still decide.
+
+### Added
+- `docx extract --other-parts`: reads, never edits, the text of headers, footers, notes and comments (`other_parts`, no comment author) and counts those parts as read only. An edited extract that changes them is refused. Default output unchanged.
+
+### Fixed
+- **Judge that inventories only the easy claims** (VN-C): an `acceptable` answer to an alert about a passage the candidate lost (the omission's clause, a marker whose count fell) counts only when a claim of the judge's inventory quotes it; otherwise the candidate stays in review (never fails). A real judge on development pairs was not affected (0 of 9 accepted answers changed).
+- **Same answer in every process**: ties in the local containment check followed the iteration order of a set of strings, so `sentence_not_carried` came and went with `PYTHONHASHSEED` on the same input (found replaying the 427-text campaign; present in 0.12.0rc1). Ties are broken by position; the campaign under two seeds gives identical rows.
+- **Candidate selection** (VN-B): with `--candidates > 1`, when the judge rejects the top-ranked candidate the next eligible one of the same attempt is judged before generating again (no extra generation call).
+
+### Changed
+- `rewrite --dry-run` budget: `max_provider_calls` is now attempts × candidates × (1 + judge calls), a true bound now that the judge may read every eligible candidate. Same value with one candidate.
+
 ## 0.12.0rc1 — release candidate (2026-12-14; not on PyPI, not tagged)
 
 Release candidate, not stable: the frozen v0.11 rule still blocks a stable release (the historical privacy exposure, Q05, awaits a maintainer decision; blind human review and an independent holdout stay `NOT_RUN`). The three-repetition editorial gain campaign Q03 was run with the frozen protocol and a blind judge of another vendor: the Skill gains over the model alone; **no measurable gain over v0.10.5**, and fidelity not worse. Plan, criteria D1–D6 and the qualification are in `docs/releases/v0.12/`.
