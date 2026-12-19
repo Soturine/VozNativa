@@ -85,6 +85,40 @@ class DerivedMetrics(unittest.TestCase):
                          {"gain": [], "loss": [], "tie": []})               # never judged: left out
 
 
+class AfterV0105(unittest.TestCase):
+    """Integral round (CP9): later versions sit in one table only for the offline campaign, whose protocol is the
+    same; the figures come from the same ``_offline`` summary the v0.10.5 section uses."""
+
+    def report(self, outcomes):
+        rows = [{"family": "academico", "confirmed_types": ["x"] if n == 0 else [], "plan": "edit" if n == 0 else
+                 "no_change", "routed_genre": "unknown",
+                 "metamorphic": [{"kind": k, "expected": e, "correct": c} for k, e, c in outs]}
+                for n, outs in enumerate(outcomes)]
+        return {"cpu_s": 1.5, "rows": rows}
+
+    def test_offline_line_separates_misses_from_false_alarms(self):
+        line = obs.offline_line(obs._offline(self.report([
+            [("negation_removed", "flag", False), ("rewrapped", "clean", True)],
+            [("negation_removed", "flag", True), ("rewrapped", "clean", False), ("unicode_nfd", "clean", True)]])))
+        self.assertEqual((line["correct"], line["total"]), (3, 5))
+        self.assertEqual((line["missed"], line["false_alarms"]), (1, 1))
+        self.assertEqual((line["confirmed_items"], line["edit_plans"], line["items"]), (1, 1, 2))
+        self.assertTrue(line["ci"][0] < 0.6 < line["ci"][1])
+
+    def test_gates_of_10_come_from_the_matrix_with_not_applicable(self):
+        gates = obs._gates_10()
+        self.assertEqual(len(gates), 9)
+        self.assertEqual(gates[-1]["status"], "NOT_APPLICABLE")
+        self.assertTrue(all(g["status"] in {"PASS", "PARTIAL", "NOT_RUN", "NOT_APPLICABLE", "FAIL", "BLOCKED"}
+                            for g in gates))
+
+    def test_history_in_the_repository_has_no_local_path_and_same_protocol(self):
+        history = json.loads(obs.HISTORY.read_text(encoding="utf-8"))
+        text = json.dumps(history)
+        self.assertNotRegex(text, r"[A-Za-z]:\\\\|/Users/|AppData")
+        self.assertTrue(all(r["total"] == history["offline"][0]["total"] for r in history["offline"]))
+
+
 class PayloadEscaping(unittest.TestCase):
     def test_payload_cannot_close_its_script_tag(self):
         template = obs.TEMPLATE_PATH.read_text(encoding="utf-8")
