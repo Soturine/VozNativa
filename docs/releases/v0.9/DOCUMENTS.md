@@ -24,6 +24,8 @@ Os dois dogfoods da v0.8.1 converteram DOCX e PDF **fora** do produto. A v0.9 tr
 
 **Não suportado** (relatado, nunca alterado em silêncio): texto em cabeçalho, rodapé, nota de rodapé, comentário e caixa de texto; parágrafo com formatação mista ou elementos acima; controle de alterações (não implementado: só faria sentido com integridade completa das marcas de revisão). **Renderização no Word ou LibreOffice: NOT_RUN** (nenhum dos dois nesta máquina); a validação foi estrutural e por uma segunda biblioteca de leitura. O contêiner ZIP não é idêntico byte a byte (compressão e datas são regravadas); a igualdade é provada parte por parte.
 
+*Atualização (rodada integral, 19/12/2026):* `voznativa docx extract --other-parts` **lê** o texto de cabeçalho, rodapé, notas e comentários (`other_parts`, sem autor do comentário) e conta essas partes como lidas, só leitura; a edição deles continua não suportada e um extrato editado que os altera é recusado. Estado atual da leitura: [`../v0.13/EXECUTION_STATE.md`](../v0.13/EXECUTION_STATE.md).
+
 ## PDF (`voznativa pdf`, dependência opcional `pypdf`)
 
 | Operação | O que faz | O que não faz |

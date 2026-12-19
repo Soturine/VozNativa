@@ -48,6 +48,11 @@ v0.12 (VN12-03/04, docs/releases/v0.12/PLAN.md D1-D6):
   before it gets its final name with an atomic rename; any failure removes
   the partial file. The report carries the sha256 of the source and of the
   delivered file.
+
+Integral round (CP3): ``extract(other_parts=True)`` also reads, never edits,
+the text of headers, footers, notes, comments and building blocks into
+``other_parts`` (no comment author), and counts those parts as read only. An
+edited extract that changes them is refused by the CLI.
 """
 from __future__ import annotations
 
@@ -263,8 +268,48 @@ def _analyse(xml_p: str) -> dict:
             "first_rpr": next(iter(sorted(formats))) if len(formats) == 1 else ""}
 
 
-def extract(path: str | Path) -> dict:
-    """The intermediate representation of a DOCX (no file is written)."""
+_PART_KIND = (("header", "header"), ("footer", "footer"), ("footnotes", "footnote"), ("endnotes", "endnote"),
+              ("comments", "comment"), ("glossary/document", "glossary"))
+
+
+def _other_parts(path: Path) -> tuple[list[dict], dict[str, str]]:
+    """Integral round (CP3): the text of headers, footers, notes, comments and building blocks, one read-only
+    element per paragraph with text. Only ``w:t`` text is taken (no author, date or id of a comment); a part
+    that declares a DTD or is too large is not parsed and is returned with the reason."""
+    elements, refused = [], {}
+    with _open_package(path) as z:
+        for name in sorted(n for n in z.namelist() if _TEXT_PARTS.match(n)):
+            if z.getinfo(name).file_size > MAX_DOCUMENT_BYTES:
+                refused[name] = f"larger than {MAX_DOCUMENT_BYTES} bytes uncompressed (not parsed)"
+                continue
+            xml = z.read(name).decode("utf-8", "replace")
+            if re.search(r"<!DOCTYPE|<!ENTITY", xml, re.I):
+                refused[name] = "declares a DTD or entities (refused, not parsed)"
+                continue
+            stem = name.removeprefix("word/").removesuffix(".xml")
+            kind = next(k for prefix, k in _PART_KIND if stem.startswith(prefix))
+            texts = [unescape("".join(t.group(1) or "" for t in _TEXT.finditer(xml_p)), {"&quot;": '"', "&apos;": "'"})
+                     for xml_p in re.findall(r"<w:p[\s>].*?</w:p>", xml, re.S)]
+            for n, text in enumerate(t for t in texts if t.strip()):
+                elements.append({"id": f"{stem}:p{n}", "part": name, "kind": kind, "text": text, "editable": False,
+                                 "protected_reasons": ["outside the body: read only"]})
+    return elements, refused
+
+
+def _read_other_parts(coverage: dict, refused: dict[str, str]) -> dict:
+    """Coverage after ``_other_parts``: the parts it read are read (read only); a refused part stays unread,
+    with its reason. The other limits (tracked deletions, text boxes, visual content) are unchanged."""
+    parts = [dict(p, read=p["part"] not in refused, read_only=p["part"] not in refused)
+             if p["part"] != DOCUMENT else p for p in coverage["parts"]]
+    kept = [n for n in coverage["not_read"] if not n.startswith("word/")]
+    not_read = [f"{name}: {why}" for name, why in sorted(refused.items())] + kept
+    return dict(coverage, parts=parts, not_read=not_read,
+                text_complete=not any(n for n in not_read if not n.startswith("images")))
+
+
+def extract(path: str | Path, other_parts: bool = False) -> dict:
+    """The intermediate representation of a DOCX (no file is written). ``other_parts`` adds the read-only text
+    of headers, footers, notes and comments (``other_parts``) and counts those parts as read."""
     path = Path(path)
     raw = path.read_bytes()
     xml, names = _read_document(path)
@@ -282,8 +327,13 @@ def extract(path: str | Path) -> dict:
                          "editable": not reasons, "protected_reasons": sorted(set(reasons)),
                          "sha256": _sha(xml_p)})
     coverage, risks = _package_report(path, xml)
+    extra = {}
+    if other_parts:
+        read_only, refused = _other_parts(path)
+        coverage = _read_other_parts(coverage, refused)
+        extra = {"other_parts": read_only}
     return {"kind": "voznativa.document_ir", "schema_version": SCHEMA_VERSION,
-            "coverage": coverage, "risks": risks,
+            "coverage": coverage, "risks": risks, **extra,
             "source": {"format": "docx", "file": path.name, "sha256": hashlib.sha256(raw).hexdigest()},
             "parts": sorted(names), "edited_part": DOCUMENT,
             "untouched_parts": sorted(n for n in names if n != DOCUMENT),
