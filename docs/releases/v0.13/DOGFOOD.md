@@ -66,3 +66,35 @@ Conta como achado do Framework: a Skill foi ativada e guiou a auditoria.
 ## VozNativa → Assertiva
 
 As 888 frases pt-BR do catálogo de relatórios da Assertiva (`assertiva/report_i18n.py`), cada uma diagnosticada e planejada: **0 diagnósticos e 0 planos de edição**. Para não ler um resultado limpo como prova, as frases de 4 ou mais palavras foram agrupadas em 9 textos (951 palavras) e passaram pela campanha offline do R9: 30 de 30 perturbações classificadas certo (negação acrescentada e retirada, frase apagada, Unicode decomposto). Num dos textos, o plano sugere variar a abertura de frases: é efeito da colagem, já que várias frases independentes começam com o marcador `{n}`, lido como a palavra "n". Duas notas `UNCERTAIN` de mudança de tempo verbal vêm da mesma colagem e não levam a edição. Nada a corrigir na Assertiva por este lado.
+
+## Segunda rodada: a Skill da Assertiva audita o VozNativa (20/12/2026)
+
+**Correção da primeira rodada.** A tabela acima registrou a Assertiva em `2618d95` como "`main`, 0.10.1". Na verdade, `2618d95` é uma revisão antiga, de 01/11/2026. Naquele dia a `main` da Assertiva estava em `d5acaed` (1.2.0, de 30/11/2026). As conclusões A1–A3 valiam para a revisão testada, não para a `main`. Conferidas de novo contra `d5acaed`:
+
+- A1 (#21) se reproduz;
+- A2 (#22) estava resolvida em parte;
+- A3 (#23) já estava corrigida desde `161d705` (13/11/2026). A #23 foi fechada com essa explicação.
+
+**Como rodou.** O VozNativa é agent-led, e o dogfood seguiu a mesma linha: uma sessão real do Claude Code (Sonnet, 12 turnos, US$ 0,94), com a Skill da Assertiva (`d5acaed`) instalada numa pasta que continha um clone do VozNativa em `cb86dfa`. O pedido era de usuário: o que o verde prova sobre a jornada do agente. O engine `assertiva` estava no PATH, e havia um venv com as dependências declaradas. A sessão leu o `SKILL.md`, a CI, o `pyproject.toml`, os scripts da Skill e 8 dos 158 arquivos de teste. Depois rodou `assertiva audit --execute` (código 0): 2.339 invocações, 2.336 aprovadas, 3 puladas (symlink e shell POSIX no Windows), 0 falhas, código importado da árvore-fonte (`SOURCE_TREE`).
+
+**O que ela concluiu.** O verde protege o engine lido do checkout e a coerência entre o `SKILL.md` e a CLI. Não protege a Skill **instalada**: nenhum teste instala a Skill e roda o CLI de lá. Ela também deu um caso concreto: o `SKILL.md` manda o agente ler `docs/evidence/REGIONAL_EVIDENCE.md` num pedido regional, e o instalador não copia esse arquivo.
+
+| Achado da sessão | Triagem | Ação |
+|---|---|---|
+| Skill instalada nunca testada; referência quebrada no `SKILL.md` | **Confirmado e ampliado**: 7 referências quebradas na cópia instalada (1 no `SKILL.md`, 6 em `references/`) | corrigido: o instalador copia os 4 documentos citados, e `evals/test_installed_skill.py` confere, numa instalação real fora do repositório, todo caminho citado e que o CLI roda da cópia instalada (vermelho antes), `3c3fb88` |
+| Nenhuma medida automática de que o agente segue a Skill | Confirmado; já medido fora da CI por sessões gravadas (Q03, I-16, I-17) | nada novo |
+| `rewrite` com modelo real fora da CI; oráculos do próprio mantenedor; CI só manual | Confirmado e já declarado (`TRACEABILITY.md`) | nada novo; CI e holdout dependem do mantenedor e de pessoas |
+| Wheel não verificada (o venv da sessão não tinha `setuptools`) | Ambiente da auditoria, não defeito do pacote; a Assertiva atribuiu ao ambiente com recomendação | nada a corrigir no VozNativa |
+
+**Retorno à Assertiva**, corrigido no repositório dela com autorização do mantenedor, na [PR #25](https://github.com/Soturine/Assertiva/pull/25) (branch `fix/dogfood-voznativa-20261220`, sem merge):
+
+- **#21**: o código `ENOTFOUND`, sem limite de palavra, casava dentro de "FileNotFoundError" e atribuía um erro de produto ao ambiente. Corrigido com teste vermelho antes.
+- **#22**: com um interpretador sem PyYAML, a auditoria real do VozNativa dava 61 erros de coleta e 482 falhas sem causa. Havia três causas:
+  1. corrigir a #21 tirava o acerto acidental de um módulo de terceiros ausente; agora esse caso é ambiente quando o módulo não aparece entre os caminhos do projeto;
+  2. o adaptador unittest não registrava a causa dos erros de carga, como o pytest registra;
+  3. o traceback de carga era cortado nos primeiros 1.000 caracteres, e em 21 de 61 casos a linha da causa caía fora.
+
+  Corrigido, e as falhas ganharam a mesma atribuição com a contagem exata. Na mesma auditoria real, os achados agora dizem "all 61 collection errors are third-party modules missing from the interpreter (yaml)" e "449 of 482 failing invocations say a third-party module is missing … read the remaining 33 after that".
+- A sessão também observou que `ARTIFACT_QUALIFICATION_FAILED` fica `high` mesmo com causa de ambiente. A recomendação já diz isso, e o agente leu certo. Fica como observação, sem mudança, seguindo a política da Assertiva para erros de coleta.
+
+Limite: a sessão usou a instalação editável da Assertiva que estava sendo corrigida em paralelo. A execução nativa dos testes do VozNativa não depende disso, mas a classificação de falhas daquela sessão pode misturar revisões. As conclusões acima sobre a Assertiva vêm das auditorias de confirmação, rodadas depois de cada mudança.
