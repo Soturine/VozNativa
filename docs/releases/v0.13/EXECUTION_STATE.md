@@ -11,7 +11,7 @@
 | Branch | `evolution/integral-voznativa-v1` (publicada; PR #9 draft) |
 | Host | Claude Code 2.1.317, VS Code, Windows 10, Python 3.12.6 |
 | Worktree limpa da base | `../v012-integral-base` (detached `16a1d69`), só leitura durante a suíte |
-| Efeitos externos | branch publicada (`7160406`, conferido com `git ls-remote`); PR #9 em draft para `main` (integradora; #7 e #8 continuam abertas); 24 chamadas de juiz pela assinatura (`claude -p`, haiku), sem custo extra; nenhuma tag, release, CI remoto ou merge |
+| Efeitos externos | branch publicada (`7160406`, conferido com `git ls-remote`); PR #9 em draft para `main` (integradora); #7 e #8 fechadas sem merge em 20/12/2026, absorvidas pela #9 (autorização do mantenedor); 15 branches remotas já contidas em `main` apagadas na mesma data (tags intactas); 24 chamadas de juiz pela assinatura (`claude -p`, haiku), sem custo extra; nenhuma tag, release, CI remoto ou merge |
 
 ## Checkpoints
 
