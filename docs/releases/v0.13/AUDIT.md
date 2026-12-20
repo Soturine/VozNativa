@@ -290,3 +290,7 @@ Desvio da regra congelada, registrado: ela aceitava uma mudança só "se o recal
 
 R9 com a mudança: 427 textos 1.627/1.632, notícias 557/557, literário 595/598, linhas iguais às anteriores. Suíte: 1.630 testes.
 
+## Roteador em jornalismo (I-20)
+
+O roteador devolve `unknown` em 97 das 120 notícias. A fila só aceitava mexer nele com efeito medido: um plano ou um alerta que mudasse quando o gênero fosse reconhecido. Medida, sem mudar código: para cada uma das 97, `diagnose` e `plan` com o gênero roteado e com `genre="news"` declarado. Nenhum plano mudou (decisão e ação por frase). Três itens ganharam um diagnóstico: dois `tense_switch` como `unresolved_ambiguity` e um `ter_existential` como `style_preference`, nenhum que o agente corrigiria sem pedido. **NOT_ADOPTED**: um roteador melhor para notícias não mudaria o que o agente faz. O V105-GAP-18 continua `ACCEPTED_RISK` e reabre se o planner passar a depender do gênero.
+
