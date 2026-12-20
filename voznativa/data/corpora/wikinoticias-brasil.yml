@@ -1,0 +1,60 @@
+schema_version: 1
+kind: voznativa.corpus_source
+id: wikinoticias-brasil
+name: Wikinotícias (Portuguese Wikinews), news about Brazil written by its contributors
+maintainer: Wikinotícias contributors (Wikimedia Foundation project, read-only since May 2026)
+urls:
+  official: https://pt.wikinews.org/wiki/Wikinot%C3%ADcias:Direitos_de_autor
+  official_kind: project_site
+identity_terms:
+- Wikinotícias
+- Creative Commons Attribution 4.0
+modality: written
+genres:
+- jornalístico
+regions:
+- BR
+period:
+  from: 2005
+  to: 2026
+  note: the project announced its end and stopped accepting edits on 4 May 2026; each item names the revision read
+license:
+  code: CC-BY-4.0
+  per_document: false
+  evidence: 'copyright page and main page footer read 2026-12-19: "Conteúdo disponibilizado nos termos da Creative
+    Commons Attribution 4.0, salvo indicação em contrário"; the copyright page requires replicators to follow CC BY
+    4.0 and accepts imported text only under CC BY, public domain or another free licence. Pages that mark text
+    imported from another source (templates Agência Brasil, Contrib-ABr, Agência Senado, Câmara dos
+    Deputados, ACN, Brasil 61, IPEA, Tradução) are left out, so the "salvo indicação em contrário" cases do not
+    enter; images are not used'
+access:
+  type: open_query
+  note: MediaWiki API (category listing, plain-text extracts, revision ids), one request at a time with a pause and
+    Retry-After honoured; no crawl of article pages
+relations: []
+status: ACCESS_VERIFIED
+evidence_role: 'contemporary journalism, the genre the offline campaign lacked (its texts were literature, law,
+  scientific abstracts, reviews and treebanks); a set never used to tune the gate, measured with the code frozen'
+notes:
+- 'Agência Brasil itself was checked first and left out: its portal terms say "Reprodução autorizada mediante
+  indicação da fonte" next to "Todos os direitos reservados" and a personal, non-commercial use clause; no licence
+  is stated for the text'
+- 'pages also in Categoria:Portugal are left out: PT-PT is not a PT-BR oracle'
+- 'contributors are volunteers; spelling and style vary, which is part of what the corpus measures'
+- 'residual risk: a page may reproduce agency text without marking it with a template (one item about a bill reads
+  like a Câmara release); until each item is checked, items are processed locally only and are not sent to external
+  models, even though the licence would allow it'
+privacy:
+  personal_data: false
+  note: published news about public events; quotes of public figures appear as published
+verification:
+  source:
+    date: '2026-12-19'
+    url: https://pt.wikinews.org/wiki/Wikinot%C3%ADcias:Direitos_de_autor
+    method: GET of the copyright page and the main page; licence sentences and footer read
+    result: verified
+  access:
+    date: '2026-12-19'
+    method: MediaWiki API queries (categorymembers; categories, templates and revisions in batches; one plain-text extract per page); revision id and
+      sha256 of each item recorded in evals/v013/NEWS_MANIFEST.json
+    result: data_read

@@ -27,7 +27,7 @@
 | CP3 leitura de cabeçalho/rodapé/notas/comentários | IMPLEMENTED, TESTED_LOCAL (`0eec64e`) | `evals/test_v013_docx_other_parts.py`; documento escrito pelo Word (v0.12) | edição dessas partes: não suportada |
 | V105-GAP-23 (comportamento) | EXPLAINED: braço B5 sem juiz; 8/9 `edit_required` entregaram candidata | [`AUDIT.md`](AUDIT.md) | — |
 | Ledger: ordem temporal e conteúdo trocado sem sinal | OPEN (novo; "Depois"→"Antes", "preço"→"prazo") | [`AUDIT.md`](AUDIT.md) | backlog P1 (CP2.4) |
-| Evidência bruta da v0.12 em pasta temporária | FIXED (copiada para fora da pasta temporária) | `../v012-integral-evidence/v012-round-raw/` | — |
+| Evidência bruta da v0.12 em pasta temporária | FIXED (copiada para fora da pasta temporária); a cópia foi removida na limpeza de disco de 19/12/2026 | `../v012-integral-evidence/v012-round-raw/` (removida) | só os agregados nos documentos da v0.12 |
 | Gate 4 (falsos positivos): replay R9 | PASS sem regressão: 1.625/1.632, 1 falso alarme, 1 `ERROR_CONFIRMED` | [`AUDIT.md`](AUDIT.md) | falsos negativos restantes (6) seguem limite |
 | Não determinismo por `PYTHONHASHSEED` em `compare` | FIXED (`13f852b`) | `evals/test_v013_hashseed_determinism.py`; campanha sob 2 sementes idêntica | — |
 | Oráculo de seleção aceitava paráfrase não equivalente | FIXED (`d9e09fa`) | `evals/test_v013_candidate_selection.py` | testes v0.11 congelados mantidos (protocolo, não equivalência) |
@@ -44,6 +44,7 @@
 | Fila da v0.13 fora de `EVIDENCE_PATHS` (achado do Engine e do Framework) | FIXED | `evals/test_v012_ci_evidence_paths.py`; vermelho antes | registrar antes da CI final (I-13) |
 | Juiz em texto real (I-15) | MEASURED: haiku 2/61 falso aceite (IC 0,9–11,2%), Codex parcial 0/14 | [`AUDIT.md`](AUDIT.md); `scripts/experiments/v013_real_text_judge.py` | amostra sem textos longos e sem `local_only` |
 | Entregas da Skill sem `compare` (I-16) | MEASURED: 35/53 sem `compare`; mecanismo no host PROPOSED (I-17) | [`AUDIT.md`](AUDIT.md) | A/B ao vivo antes de adotar |
+| Jornalismo contemporâneo (I-07) | MEASURED: 120 notícias CC BY 4.0, R9 557/557 com o código congelado; falso positivo de palavra repetida diante de nome próprio FIXED | [`AUDIT.md`](AUDIT.md); `scripts/v013_build_news_corpus.py`; `evals/v013/NEWS_MANIFEST.json` | itens não conferidos um a um: só processamento local |
 | Voice Profile v3 (CP7) | NOT_ADOPTED: drift mede gênero mais que autor; v2 mantido | `scripts/experiments/v013_drift_calibration.py` | autor consentido; perfil por gênero/canal |
 | V011-GAP-34 condensação no redator | INCONCLUSIVE (juiz 5/8 âncoras fiéis limpas < 6/8); produto inalterado | [`AUDIT.md`](AUDIT.md), [`PLAN.md`](PLAN.md) | fatos atômicos e âncoras auditadas antes de congelar |
 
@@ -58,7 +59,7 @@ Sem mudança, salvo as linhas acima: estados e destinos da matriz da v0.12. VN12
 | 1 fidelidade separada de naturalidade | PARTIAL | holdout independente, revisão humana |
 | 2 consistência de voz | NOT_RUN | corpus consentido, avaliação humana |
 | 3 regionalidade | NOT_RUN | evidência revisada, falantes |
-| 4 falsos positivos | PARTIAL | R9 sem regressão na candidata (`13f852b`); falta corpus novo e diversificado (CP5) |
+| 4 falsos positivos | PARTIAL | R9 sem regressão na candidata (`13f852b`); corpora novos de literatura (593/598) e jornalismo (557/557, 1 falso positivo corrigido); faltam divulgação científica e regiões (CP5) |
 | 5 proveniência/licença | PARTIAL | Q05 (mantenedor) |
 | 6 regressões bloqueiam release | PARTIAL | qualificação e CI final na candidata |
 | 7 detector fora do objetivo | PASS (Q09) | reexecutar na candidata |

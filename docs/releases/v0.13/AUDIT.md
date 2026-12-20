@@ -235,3 +235,26 @@ Por expectativa da tarefa: nas 24 sessões em que o esperado era não mudar nada
 O `fail` do gate de hoje (17 entregas) **não** serve como medida de dano aqui. Ele se concentra em P01, P04 e P08, que pedem reduzir pela metade ou mudar o gênero do texto, e nessas tarefas a fidelidade frase a frase contra o original falha por construção. A exceção conhecida é o P08 (datas, prazos e condições), já registrado no V105-GAP-17: 3 das 6 entregas do P08 rodaram `compare` e foram entregues mesmo assim, e o gate de hoje as reprova. O que o gate da época respondeu a cada uma só está provado para o caso do V105-GAP-17.
 
 Decisão: a medida confirma, do lado da entrega, o V105-GAP-01 (o fluxo antes de escrever aparecia em 9 de 20 sessões). Um mecanismo no host, como um hook que recuse encerrar com texto editado sem relatório `compare` do mesmo par, seria uma camada nova. Por isso **não é adotado sem uma campanha A/B ao vivo** que meça ganho e atrito (sessões barradas sem motivo) com o plano congelado antes. Proposta registrada como I-17.
+
+## Jornalismo contemporâneo: corpus de notícias e palavra repetida diante de nome próprio (I-07)
+
+### Fonte
+
+A prova de fogo e o corpus literário não tinham jornalismo. Primeiro foi conferida a Agência Brasil: os termos do portal dizem "Reprodução autorizada mediante indicação da fonte", mas também "Todos os direitos reservados" e trazem uma cláusula de uso pessoal e não comercial. Como nenhuma licença é declarada para o texto, a fonte **ficou de fora**. Entrou o Wikinotícias (fonte `wikinoticias-brasil`, em `ACCESS_VERIFIED`). O rodapé e a página de direitos de autor declaram CC BY 4.0 "salvo indicação em contrário". As páginas que marcam texto importado por predefinição (Agência Brasil, Contrib-ABr, Agência Senado, Câmara dos Deputados e outras) e as que também estão em Categoria:Portugal (PT-PT) não entram. O projeto parou de aceitar edições em maio de 2026, e cada item registra a revisão lida.
+
+`scripts/v013_build_news_corpus.py` faz uma consulta por vez à API do MediaWiki, com pausa e respeitando o Retry-After. Saíram 120 notícias sorteadas (semente 7) de 11.893 páginas da Categoria:Brasil; foram puladas 4 de Portugal, 107 com texto de outra origem e 10 curtas. São 32.433 palavras: 91 itens médios e 29 curtos. O texto fica fora do repositório, e `evals/v013/NEWS_MANIFEST.json` guarda revisão e sha256 sem texto. **Risco residual**: uma página pode reproduzir texto de agência sem a predefinição (há um item sobre projeto de lei com cara de release da Câmara). Até cada item ser conferido, o corpus é processado só localmente e não vai para modelos externos.
+
+### R9 com o código congelado
+
+Protocolo R9 sem mudança, código de `2f24e97`: **557/557** perturbações classificadas corretamente. Houve 5 diagnósticos `ERROR_CONFIRMED`. Quatro são erros reais do texto publicado: "as informaçõe", "a a", "como como" e "o o". O quinto é falso positivo: em "… são São Paulo …" o verbo e o início do nome eram tratados como palavra repetida, e a correção automática apagaria o verbo. Houve também 12 planos de edição, todos sugestões defensáveis no PT-BR (PT-PT "está a ser", "Pra", "elo de ligação"). O roteador respondeu `unknown` em 97 dos 120 itens: notícia não é um gênero que ele reconhece. Isso é informação, não defeito medido.
+
+### Correção
+
+A regra de palavra repetida já não marcava par de maiúsculas ("São São") nem rótulo de uma letra. Agora também não marca uma palavra minúscula seguida da mesma palavra com maiúscula no meio da frase, que é a palavra e o começo de um nome ("são São Luís", "é É Pequeno"). A ordem inversa ("Mas mas") e o par minúsculo ("são são") continuam sendo erro. O teste ficou vermelho antes da mudança.
+
+| Conjunto | Antes | Depois | Linhas que mudaram |
+|---|---|---|---|
+| notícias (desenvolvimento: o defeito foi achado nele) | 557/557, 5 `ERROR_CONFIRMED` | 557/557, 4 `ERROR_CONFIRMED` | só o item do "são São Paulo" |
+| R9, 427 textos (não usado para escrever a regra) | 1.627/1.632 | **1.627/1.632** | nenhuma: as 427 linhas são idênticas, fora o tempo de CPU |
+
+O corpus de notícias deixa de ser inédito depois deste uso.

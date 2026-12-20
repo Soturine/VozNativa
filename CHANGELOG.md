@@ -13,6 +13,7 @@ Integration branch `evolution/integral-voznativa-v1`: PR #7 (0.12.0rc1) plus PR 
 
 - Reciprocal dogfood record (`docs/releases/v0.13/DOGFOOD.md`): Derivanta Engine, Assertiva and the Derivanta Framework on the candidate, VozNativa on Assertiva's pt-BR report strings.
 - `scripts/experiments/v013_real_text_judge.py`: the judge on real-text violations the gate lets through (plan frozen before the calls). haiku: 2 false accepts in 61 (one a dialogue line deleted from a long story, which the gate also missed; the other arguably meaning-preserving), 16/16 controls accepted; Codex partial, 0/14.
+- Corpus source `wikinoticias-brasil` (Portuguese Wikinews, CC BY 4.0; pages marking text imported from news agencies and PT-PT pages left out) and `scripts/v013_build_news_corpus.py` (120 news items kept outside the repository; manifest with revision ids, no text). Agência Brasil was checked and left out: its terms state no licence for the text. The R9 protocol with the code frozen: 557/557.
 
 ### Fixed
 - **Judge that inventories only the easy claims** (VN-C): an `acceptable` answer to an alert about a passage the candidate lost (the omission's clause, a marker whose count fell) counts only when a claim of the judge's inventory quotes it; otherwise the candidate stays in review (never fails). A real judge on development pairs was not affected (0 of 9 accepted answers changed).
@@ -26,6 +27,7 @@ Integration branch `evolution/integral-voznativa-v1`: PR #7 (0.12.0rc1) plus PR 
 - **Units written out**: "5 miligramas" for "5 mg" was a critical `span_missing` (the time units already matched their names; mass, length, volume and Celsius did not). Names and symbols now share a key; a change of magnitude ("miligramas" → "gramas") still fails.
 - **Data-bound content controls** are protected: Word can restore the bound value on open and silently undo an edit; `apply` refuses them.
 
+- **A word before a proper name that starts the same was a repeated word**: in "… são São Paulo …" the verb was flagged and its automatic fix would delete it. A lower-case word followed by the same word capitalised mid-sentence is no longer flagged; "Mas mas" and "são são" still are. Found on the news corpus.
 - **This round's queue was not registered as CI evidence**: `docs/releases/v0.13/EXECUTION_STATE.md`, which receives the final CI record, now is (the V011-GAP-30 lesson, found again by the Derivanta Engine and Framework dogfoods).
 
 ### Changed
