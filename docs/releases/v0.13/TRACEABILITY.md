@@ -49,6 +49,8 @@
 | Jornalismo contemporâneo (I-07) | MEASURED: 120 notícias CC BY 4.0, R9 557/557 com o código congelado; falso positivo de palavra repetida diante de nome próprio FIXED | [`AUDIT.md`](AUDIT.md); `scripts/v013_build_news_corpus.py`; `evals/v013/NEWS_MANIFEST.json` | itens não conferidos um a um: só processamento local |
 | Erros gramaticais injetados (I-18) | IMPROVED: falsos alarmes de `plural_agreement` em texto publicado 90 → 30, 6 → 5, 11 → 2; recall igual na conferência (desvio da regra congelada registrado) | [`AUDIT.md`](AUDIT.md); `scripts/experiments/v013_injected_errors.py`; `evals/test_v010_plural_real_text.py` | verbo após clítico; "nós" fora da lista fechada |
 | Roteador em jornalismo (I-20) | NOT_ADOPTED: com `news` declarado, 0 planos mudam em 97 notícias `unknown`; 3 diagnósticos leves a mais | [`AUDIT.md`](AUDIT.md) | reabrir se o planner depender do gênero |
+| Hedge retirado em texto científico real (I-06, VN-A) | MEASURED: 100/100 discussões, 159/160 nos 427 textos, por `modality_changed` | [`AUDIT.md`](AUDIT.md); `scripts/experiments/v013_hedge_removal.py` | só três padrões; edições do planner em discussões sem juízo |
+| Ano de citação com letra ("1992a") trocado passava | FIXED: R9 discussões 643 → 644/644, demais corpora idênticos | `evals/test_numerals.py::CitationYearWithLetter`; `scripts/v013_build_science_corpus.py` | — |
 | Voice Profile v3 (CP7) | NOT_ADOPTED: drift mede gênero mais que autor; v2 mantido | `scripts/experiments/v013_drift_calibration.py` | autor consentido; perfil por gênero/canal |
 | V011-GAP-34 condensação no redator | INCONCLUSIVE (juiz 5/8 âncoras fiéis limpas < 6/8); produto inalterado | [`AUDIT.md`](AUDIT.md), [`PLAN.md`](PLAN.md) | fatos atômicos e âncoras auditadas antes de congelar |
 

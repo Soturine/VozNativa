@@ -294,3 +294,21 @@ R9 com a mudança: 427 textos 1.627/1.632, notícias 557/557, literário 595/598
 
 O roteador devolve `unknown` em 97 das 120 notícias. A fila só aceitava mexer nele com efeito medido: um plano ou um alerta que mudasse quando o gênero fosse reconhecido. Medida, sem mudar código: para cada uma das 97, `diagnose` e `plan` com o gênero roteado e com `genre="news"` declarado. Nenhum plano mudou (decisão e ação por frase). Três itens ganharam um diagnóstico: dois `tense_switch` como `unresolved_ambiguity` e um `ter_existential` como `style_preference`, nenhum que o agente corrigiria sem pedido. **NOT_ADOPTED**: um roteador melhor para notícias não mudaria o que o agente faz. O V105-GAP-18 continua `ACCEPTED_RISK` e reabre se o planner passar a depender do gênero.
 
+## Argumentação científica: discussões do SciELO e hedge retirado (I-06, I-07)
+
+Até aqui, o texto científico da campanha offline era resumo, que relata resultado e quase não argumenta. As cautelas, os limites e as comparações que uma edição cuidadosa precisa manter ficam na discussão. O corpus novo (`scripts/v013_build_science_corpus.py`) tem 120 discussões de artigos do SciELO Brasil processados em 2024, escritos originalmente em português. A licença foi conferida em cada página: só CC BY. Ficaram fora 524 traduções ou originais em outra língua, 45 artigos de outro tipo, 3 com outra licença, 102 sem discussão ou conclusão de pelo menos 150 palavras e 1 página que não abriu. O registro está em `voznativa/data/corpora/scielo-brasil-cc-by.yml`. O manifesto (`evals/v013/SCIENCE_MANIFEST.json`) traz pid, DOI e sha256, nunca texto. Os textos ficam fora do repositório e só são processados localmente.
+
+Hedge retirado, com plano congelado em `5f202df` antes da primeira medida (`scripts/experiments/v013_hedge_removal.py`). Em cada item, um por vez: verbo reforçado ("sugerem" → "demonstram", "indica" → "comprova"), advérbio de cautela apagado ("provavelmente", "talvez"…) ou modal apagado ("pode ser" → "é").
+
+| Corpus | Verbo reforçado | Advérbio apagado | Modal apagado |
+|---|---|---|---|
+| Discussões, desenvolvimento (ímpares) | 15/15 | 11/11 | 32/32 |
+| Discussões, conferência (pares) | 12/12 | 6/6 | 24/24 |
+| 427 textos | 10/11 | 94/94 | 55/55 |
+
+Todas as pegas vêm de `modality_changed`, o sinal certo, e não de ruído vizinho. A única falta é um "sugeriu-lhe a idéia" num conto, que quer dizer "propôs" e não é cautela epistêmica: a falha é do oráculo, não do gate. A dívida VN-A ("hedge reescrito só testado em frase inventada") fica paga para estes três padrões. A regra congelada não pedia mudança.
+
+Achado lateral do R9 no corpus novo: 643/644. A perturbação de número trocou o ano de "Cunha, 1992a" para "1999a", e nada notou. Um ano colado à letra que separa duas obras do mesmo autor e ano não era lido como span, e trocá-lo cita outra obra. Corrigido com teste vermelho antes (`evals/test_numerals.py::CitationYearWithLetter`). R9: discussões 644/644; 427 textos 1.627/1.632, notícias 557/557 e literário 595/598, com linhas idênticas às anteriores. Com isso, o corpus de discussões passa a ser de desenvolvimento.
+
+Limites: os itens não têm quebra de linha simples, então a perturbação benigna "rewrapped" não se aplica; só a NFD mede falso alarme. Para itens sem pedido, o planner proporia edição em 37 das 120 discussões (conector empilhado, gerúndio no fim, cadeia nominal). Não se mediu se essas edições ajudam: isso exige leitura humana ou juiz qualificado.
+

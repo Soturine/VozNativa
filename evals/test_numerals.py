@@ -129,3 +129,20 @@ class OneAndHalfHours(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CitationYearWithLetter(unittest.TestCase):
+    """v0.13 I-07 (science corpus, R9): an author-date citation tells apart two works of the same year with a letter
+    ("Prado, 1998a"); changing the year or the letter cites another work, and the year glued to its letter was not
+    read at all. Sentences invented."""
+
+    BASE = "A poda tardia reduziu a colheita (Prado, 1998a, p. 13). Outros estudos confirmam o efeito (Lima, 2015b)."
+
+    def test_defect_changed_year_or_letter_is_caught(self):
+        for old, new in (("1998a", "1999a"), ("1998a", "1998b"), ("2015b", "2015")):
+            self.assertNotEqual(compare(self.BASE, self.BASE.replace(old, new))["status"],
+                                "no_deterministic_issues", new)
+
+    def test_control_same_citations_reflowed(self):
+        self.assertEqual(compare(self.BASE, self.BASE.replace(". Outros", ".\nOutros"))["status"],
+                         "no_deterministic_issues")

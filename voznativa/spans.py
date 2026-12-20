@@ -169,6 +169,9 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
     # v0.10.5 (fire trial, real text): letters glued to digits name a thing ("L1", "PETR4", "#petr4",
     # "@usuario10"); changing the digit changed the referent and nothing noticed it.
     ("identifier", re.compile(r"(?<![\w.@#])(?:[@#][\w.]*\d\w*|[A-Za-z]{1,20}\d{1,4}[A-Za-z]?)(?![\w])")),
+    # v0.13 (science corpus): an author-date citation tells two works of one year apart by a letter ("Prado,
+    # 1998a"); year and letter name the work, and a year glued to its letter was not read at all
+    ("identifier", re.compile(r"(?<![\w.,])(?:1[5-9]|20)\d{2}[a-h](?![\w])")),
     ("quantity", re.compile(
         rf"(?<![\w.,])(?:{_NUM})(?:\s+(?:{_MULT_ALT})\b)?\s?(?:{_UNIT_ALT})(?![\w/])", re.I)),
     # v0.10.5: the old spelling of the ordinal ("a 7a companhia", "o 1o lugar", Gutenberg texts)
