@@ -13,6 +13,7 @@ Integration branch `evolution/integral-voznativa-v1`: PR #7 (0.12.0rc1) plus PR 
 
 - Reciprocal dogfood record (`docs/releases/v0.13/DOGFOOD.md`): Derivanta Engine, Assertiva and the Derivanta Framework on the candidate, VozNativa on Assertiva's pt-BR report strings.
 - `scripts/experiments/v013_real_text_judge.py`: the judge on real-text violations the gate lets through (plan frozen before the calls). haiku: 2 false accepts in 61 (one a dialogue line deleted from a long story, which the gate also missed; the other arguably meaning-preserving), 16/16 controls accepted; Codex partial, 0/14.
+- `scripts/experiments/v013_compare_hook_ab.py` and `v013_compare_stop_hook.py`: an A/B of a host Stop hook that hands an edited delivery the gate does not clear back to the agent (48 real Claude Code sessions with the Skill, haiku). Not adopted: no harm in either arm, and with the hook the agent retreated from requested reductions. `scripts/v0105_host_session.py` gains `--stop-hook`.
 - Corpus source `wikinoticias-brasil` (Portuguese Wikinews, CC BY 4.0; pages marking text imported from news agencies and PT-PT pages left out) and `scripts/v013_build_news_corpus.py` (120 news items kept outside the repository; manifest with revision ids, no text). Agência Brasil was checked and left out: its terms state no licence for the text. The R9 protocol with the code frozen: 557/557.
 
 ### Fixed

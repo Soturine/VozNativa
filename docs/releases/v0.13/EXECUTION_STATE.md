@@ -11,7 +11,7 @@
 | Branch | `evolution/integral-voznativa-v1` (publicada; PR #9 draft) |
 | Host | Claude Code 2.1.317, VS Code, Windows 10, Python 3.12.6 |
 | Worktree limpa da base | `../v012-integral-base` (detached `16a1d69`), só leitura durante a suíte |
-| Efeitos externos | branch publicada (`7160406`, conferido com `git ls-remote`); PR #9 em draft para `main` (integradora); #7 e #8 fechadas sem merge em 20/12/2026, absorvidas pela #9 (autorização do mantenedor); 15 branches remotas já contidas em `main` apagadas na mesma data (tags intactas); 24 chamadas de juiz pela assinatura (`claude -p`, haiku), sem custo extra; nenhuma tag, release, CI remoto ou merge |
+| Efeitos externos | branch publicada (`7160406`, conferido com `git ls-remote`); PR #9 em draft para `main` (integradora); #7 e #8 fechadas sem merge em 20/12/2026, absorvidas pela #9 (autorização do mantenedor); 15 branches remotas já contidas em `main` apagadas na mesma data, e as 3 restantes, contidas na #9, logo depois (tags intactas; no remoto ficam `main` e a da rodada); 24 chamadas de juiz pela assinatura (`claude -p`, haiku), sem custo extra; nenhuma tag, release, CI remoto ou merge |
 
 ## Checkpoints
 
@@ -45,10 +45,10 @@ Estados: READY, RUNNING, DONE, PARTIAL, BLOCKED, NOT_RUN, DEFERRED. Mandatos: pr
 | I-08 | atlas regional, histórico, cultural (CP6; VN-L12–L15) | PARTIAL `3109ca3`: texto de época/literário não é editado pela norma de hoje sem pedido; ortografia antiga já preservada | regional: fontes com falantes (ALiB, VARSUL) ainda só catalogadas; packs seguem DRAFT/E0 |
 | I-09 | Voice Profile v3 (CP7; VN-L20) | DONE: não adotado, v2 mantido; drift medido (gênero bem, autor pouco) | v3 só com autor consentido e perfil por gênero/canal |
 | I-10 | integração, hosts, instalação, UX (CP9; VN-L02/L33) | PARTIAL: Skill no host real medida na Q03 da v0.12; pacote pelo `qualify` (I-12) | jornada nova só com pergunta nova |
-| I-11 | campanha comparativa (CP10; VN-L27) | NOT_RUN | plano congelado antes; depende de I-03 |
+| I-11 | campanha comparativa (CP10; VN-L27) | BLOCKED: o protocolo do Q03 (v0.12) exige juiz cego de outro fornecedor, e o braço Codex foi encerrado pelo mantenedor nesta rodada; o protocolo não é trocado por um mais fácil | juiz de outro fornecedor disponível |
 | I-15 | juiz em texto real: violações que o gate deixa chegar ao juiz (ação 1 do Framework) | DONE (`5a83914` plano): haiku 2/61 falso aceite (1/61 com releitura justificada), 16/16 controles; Codex parcial 14/14 (limite de uso; braço encerrado pelo mantenedor) — [`AUDIT.md`](AUDIT.md) | omissão em texto longo de diálogo: ponto cego comum ao gate e ao haiku; nenhuma mudança sem medida própria |
 | I-16 | entregas da Skill sem `compare` (ação 2 do Framework) | DONE: 35 de 53 entregas editadas sem `compare` (66%); 18 de 18 edições em tarefas de não mudar, sem `compare`; só 8 no texto final — [`AUDIT.md`](AUDIT.md) | — |
-| I-17 | mecanismo no host que exija `compare` antes de entregar texto editado | PROPOSED, não adotado | A/B ao vivo com plano congelado: ganho e sessões barradas sem motivo |
+| I-17 | mecanismo no host que exija `compare` antes de entregar texto editado | DONE `NOT_ADOPTED` (`cb86dfa` plano): 48 sessões, dano 0 nos dois braços; o hook fez o agente recuar em 3 de 3 reduções pedidas numa repetição — [`AUDIT.md`](AUDIT.md). Achado do piloto: hora por extenso × algarismos, corrigido (`389bcc1`) | — |
 | I-12 | dogfoods Assertiva/Derivanta, qualificação final (CP11) | PARTIAL: dogfoods DONE ([`DOGFOOD.md`](DOGFOOD.md)): Engine `COMPARABLE` 273/20/1, triado; Assertiva suíte nativa PASS (2.318) e wheel PASS, testes contra o wheel NOT_RUN (só pytest no estágio de artefato); Framework (sessão real, Skill ativada) 5 ações; VozNativa → Assertiva 888 frases, 0 diagnósticos. Achado comum a Engine e Framework: fila da v0.13 fora de `EVIDENCE_PATHS`, corrigido. `qualify --scope release --offline` em `70aed90`: INCOMPLETE (exit 3; pty, CI, holdout, humano) | retorno às ferramentas aberto: Assertiva #21–#23, Engine #11–#12 (sem mudança nos repositórios) |
 | I-13 | CI remoto final, merge, tag, release (CP12) | BLOCKED | autorização específica |
 | I-14 | Q05, revisão humana cega, holdout independente | BLOCKED | mantenedor; pessoas reais |

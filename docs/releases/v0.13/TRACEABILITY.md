@@ -44,6 +44,7 @@
 | Fila da v0.13 fora de `EVIDENCE_PATHS` (achado do Engine e do Framework) | FIXED | `evals/test_v012_ci_evidence_paths.py`; vermelho antes | registrar antes da CI final (I-13) |
 | Juiz em texto real (I-15) | MEASURED: haiku 2/61 falso aceite (IC 0,9–11,2%), Codex parcial 0/14 | [`AUDIT.md`](AUDIT.md); `scripts/experiments/v013_real_text_judge.py` | amostra sem textos longos e sem `local_only` |
 | Entregas da Skill sem `compare` (I-16) | MEASURED: 35/53 sem `compare`; mecanismo no host PROPOSED (I-17) | [`AUDIT.md`](AUDIT.md) | A/B ao vivo antes de adotar |
+| Hook no host que exige `compare` (I-17) | NOT_ADOPTED: dano 0 nos dois braços, atrito em reduções pedidas | [`AUDIT.md`](AUDIT.md); `scripts/experiments/v013_compare_hook_ab.py` | sem juízo de qualidade; só haiku |
 | Jornalismo contemporâneo (I-07) | MEASURED: 120 notícias CC BY 4.0, R9 557/557 com o código congelado; falso positivo de palavra repetida diante de nome próprio FIXED | [`AUDIT.md`](AUDIT.md); `scripts/v013_build_news_corpus.py`; `evals/v013/NEWS_MANIFEST.json` | itens não conferidos um a um: só processamento local |
 | Voice Profile v3 (CP7) | NOT_ADOPTED: drift mede gênero mais que autor; v2 mantido | `scripts/experiments/v013_drift_calibration.py` | autor consentido; perfil por gênero/canal |
 | V011-GAP-34 condensação no redator | INCONCLUSIVE (juiz 5/8 âncoras fiéis limpas < 6/8); produto inalterado | [`AUDIT.md`](AUDIT.md), [`PLAN.md`](PLAN.md) | fatos atômicos e âncoras auditadas antes de congelar |

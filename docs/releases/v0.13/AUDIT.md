@@ -258,3 +258,16 @@ A regra de palavra repetida já não marcava par de maiúsculas ("São São") ne
 | R9, 427 textos (não usado para escrever a regra) | 1.627/1.632 | **1.627/1.632** | nenhuma: as 427 linhas são idênticas, fora o tempo de CPU |
 
 O corpus de notícias deixa de ser inédito depois deste uso.
+
+## Hook no host que exige `compare` antes de entregar (I-17)
+
+Plano congelado em `cb86dfa` antes de qualquer sessão (`scripts/experiments/v013_compare_hook_ab.py`). Foram 48 sessões reais do Claude Code com a Skill, haiku: 12 tarefas × 2 braços × 2 repetições, com textos de domínio público e CC BY fora do repositório. O braço B instala, só no projeto descartável da sessão, um hook `Stop` (`scripts/experiments/v013_compare_stop_hook.py`). Quando o `final.txt` editado não passa no gate, o hook devolve os problemas ao agente uma vez. As medidas usam o gate do commit que congelou o plano.
+
+| | Dano (`fail` em N1, N2, E1) | Edições não pedidas (N1, N2) | E2 abandonado (> 80% das palavras) | Sem `final.txt` | Bloqueios do hook | Custo |
+|---|---|---|---|---|---|---|
+| A, Skill (r1 / r2) | 0 / 0 | 1 / 1 | 1 / 1 | 0 / 0 | — | US$ 0,13 / 0,16 |
+| B, Skill + hook (r1 / r2) | 0 / 0 | 1 / 2 | 1 / **3** | 0 / 0 | 5 / 6 | US$ 0,15 / 0,16 |
+
+Decisão pela regra congelada: **NOT_ADOPTED**. Sem dano em nenhum braço, o hook não tinha o que reduzir, e o atrito apareceu. Depois do bloqueio, o agente entregou reduções mais tímidas no pedido de cortar à metade (proporção de palavras entre 0,72 e 0,92). Nas tarefas de não mudar, o hook fez o agente desfazer a edição em 5 sessões, mas o total de edições não pedidas não melhorou (3 com o hook contra 2 sem ele): no braço B, o agente fez em N1-2 uma edição que o gate aprova, e o hook não bloqueia o que o gate aprova. Sem juízo de qualidade (nenhuma pessoa, nenhum juiz de outro fornecedor nesta rodada), a afirmação se limita ao que o gate vê e ao atrito.
+
+Achado lateral: a sessão piloto, com texto inventado, mostrou que "às oito horas" escrito como "às 8h" era `span_missing` crítico. A hora por extenso era lida como duração, e os algarismos como horário. Corrigido em `389bcc1`, com teste vermelho antes. As linhas do R9 ficaram idênticas nos corpora de 427 textos, de notícias e literário.
