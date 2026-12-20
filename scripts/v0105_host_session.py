@@ -32,6 +32,13 @@ def run(args) -> dict:
         raise FileExistsError("o diretório da sessão precisa estar vazio")
     skill = install_skill(Path(args.skill_src), project, "claude") if not args.no_skill else None
     (project / "texto.txt").write_text(Path(args.text).read_text(encoding="utf-8"), encoding="utf-8")
+    if getattr(args, "stop_hook", None):
+        # I-17: a Stop hook in this throwaway project only (never a user's or global configuration)
+        hooks = project / ".claude" / "hooks"
+        hooks.mkdir(parents=True, exist_ok=True)
+        (hooks / "stop.py").write_bytes(Path(args.stop_hook).read_bytes())
+        settings = {"hooks": {"Stop": [{"hooks": [{"type": "command", "command": "python .claude/hooks/stop.py"}]}]}}
+        (project / ".claude" / "settings.json").write_text(json.dumps(settings), encoding="utf-8")
     request = args.request + ("\n\nUse a skill voznativa." if args.explicit else "")
     request += "\n\nO texto está em texto.txt. Grave a versão final em final.txt (igual ao original se não houver o que mudar)."
     env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDE_CODE_", "CLAUDECODE"))}
@@ -95,6 +102,8 @@ def run(args) -> dict:
         "final_written": out_file.exists(),
         "final_text": out_file.read_text(encoding="utf-8") if out_file.exists() else None,
         "stderr_tail": done.stderr.decode("utf-8", "replace")[-600:],
+        "hook_log": [json.loads(line) for line in (project / ".claude" / "hook-log.jsonl").read_text(
+            encoding="utf-8").splitlines()] if (project / ".claude" / "hook-log.jsonl").exists() else None,
     }
 
 
@@ -121,6 +130,7 @@ def main(argv=None) -> int:
     ap.add_argument("--max-turns", type=int, default=30)
     ap.add_argument("--timeout", type=int, default=900)
     ap.add_argument("--max-budget-usd", type=float)
+    ap.add_argument("--stop-hook", help="Stop hook script installed in the session project only (I-17)")
     args = ap.parse_args(argv)
     record = run(args)
     Path(args.out).write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
