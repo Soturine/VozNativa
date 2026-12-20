@@ -335,6 +335,11 @@ _UNIT_AFTER = re.compile(rf"\s+({_UNIT_ALT})(?![\w/])", re.I)
 # v0.11: "e meio" / "e meia" after a value adds half of its last unit ("2 milhões e meio", "2 horas e meia");
 # it used to be left out of the span, so cutting it read as the same value. "meio ambiente" is a noun.
 _HALF_AFTER = re.compile(r"\s+e\s+mei[oa]\b(?!\s+ambiente)", re.I)
+# integral round: an hour in words is a clock time like its digits ("às oito horas" = "às 8h"): with "horas" only
+# after às/das/pelas (else "leva oito horas" is a duration), with "da manhã/tarde/noite" always
+_CLOCK_BEFORE = re.compile(r"(?:^|\W)(?:[àa]s|das|pelas)\s+$", re.I)
+_CLOCK_AFTER = re.compile(r"(?P<h>\s+horas?)?(?P<half>\s+e\s+meia\b)?"
+                          r"(?:\s+da\s+(?P<part>manh[ãa]|tarde|noite|madrugada)\b)?", re.I)
 
 
 def _plus_half(raw: str) -> str:
@@ -352,6 +357,15 @@ def _numeral_spans(text: str, occupied: _Occupied) -> list[Span]:
             continue
         number = numerals.as_text(value)
         rest = text[end:]
+        clock = _CLOCK_AFTER.match(rest) if value == value.to_integral_value() and 0 <= value <= 23 else None
+        if clock and (clock.group("part") or (clock.group("h") and _CLOCK_BEFORE.search(text[max(0, start - 8):start]))):
+            hour, part = int(value), fold(clock.group("part") or "")
+            hour = 0 if part == "noite" and hour == 12 else hour + 12 if part in {"tarde", "noite"} and hour < 12 else hour
+            end += clock.end()
+            occupied.add(start, end)
+            out.append(Span("time", text[start:end], start, end, f"time:{hour:02d}:{30 if clock.group('half') else 0:02d}",
+                            _anchors(text, start, end)))
+            continue
         currency = _CURRENCY_AFTER.match(rest)
         unit = _UNIT_AFTER.match(rest)
         if currency:

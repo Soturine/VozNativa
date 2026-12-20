@@ -27,6 +27,7 @@ Integration branch `evolution/integral-voznativa-v1`: PR #7 (0.12.0rc1) plus PR 
 - **Units written out**: "5 miligramas" for "5 mg" was a critical `span_missing` (the time units already matched their names; mass, length, volume and Celsius did not). Names and symbols now share a key; a change of magnitude ("miligramas" → "gramas") still fails.
 - **Data-bound content controls** are protected: Word can restore the bound value on open and silently undo an edit; `apply` refuses them.
 
+- **An hour in words was not the same clock time as its digits**: "às oito horas" for "às 8h" (or "às três da tarde" for "às 15h") was a critical `span_missing` plus `span_added`; digits after às/das/pelas were a clock time, the same hour in words a duration. Now an hour in words with "horas" after às/das/pelas, or with "da manhã/tarde/noite", is a clock time; a different hour still fails and "leva oito horas" is still a duration. Found piloting the I-17 hook; R9 rows identical on the 427-text, news and literary corpora.
 - **A word before a proper name that starts the same was a repeated word**: in "… são São Paulo …" the verb was flagged and its automatic fix would delete it. A lower-case word followed by the same word capitalised mid-sentence is no longer flagged; "Mas mas" and "são são" still are. Found on the news corpus.
 - **This round's queue was not registered as CI evidence**: `docs/releases/v0.13/EXECUTION_STATE.md`, which receives the final CI record, now is (the V011-GAP-30 lesson, found again by the Derivanta Engine and Framework dogfoods).
 

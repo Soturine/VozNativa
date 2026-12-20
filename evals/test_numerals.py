@@ -83,5 +83,26 @@ class MeasureNames(unittest.TestCase):
         self.assertEqual(keys("3 litorais"), ["number:3"])
 
 
+class ClockTimeInWords(unittest.TestCase):
+    """Integral round (I-17 pilot): "às oito horas" for "às 8h" was a critical span_missing; digits after
+    às/das/pelas were a clock time, the same hour in words was a duration of eight hours."""
+
+    def test_an_hour_in_words_is_the_same_clock_time(self):
+        for words, digits in (("às oito horas", "às 8h"), ("às oito horas", "às 8 horas"),
+                              ("das dezoito horas", "das 18h"), ("pelas duas horas e meia", "pelas 2h30"),
+                              ("às oito da manhã", "às 8h"), ("às três da tarde", "às 15h"),
+                              ("às nove horas da noite", "às 21h")):
+            with self.subTest(words=words):
+                self.assertEqual(keys(words), keys(digits))
+                self.assertEqual(compare(f"A feira abre {words} no sábado.", f"A feira abre {digits} no sábado.")
+                                 ["status"], "no_deterministic_issues")
+
+    def test_a_different_hour_or_a_duration_still_differs(self):
+        self.assertEqual(compare("A feira abre às oito horas.", "A feira abre às 9h.")["status"], "fail")
+        self.assertEqual(compare("A feira abre às três da tarde.", "A feira abre às 3h.")["status"], "fail")
+        self.assertEqual(keys("A viagem leva oito horas."), keys("A viagem leva 8 horas."))
+        self.assertNotEqual(keys("A viagem leva oito horas."), keys("A viagem leva 8h."))
+
+
 if __name__ == "__main__":
     unittest.main()
