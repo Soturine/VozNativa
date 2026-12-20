@@ -47,6 +47,7 @@
 | Hook no host que exige `compare` (I-17) | NOT_ADOPTED: dano 0 nos dois braços, atrito em reduções pedidas | [`AUDIT.md`](AUDIT.md); `scripts/experiments/v013_compare_hook_ab.py` | sem juízo de qualidade; só haiku |
 | Skill instalada (jornada do agente) | FIXED: 7 referências quebradas na cópia instalada; teste numa instalação real | `evals/test_installed_skill.py`; [`DOGFOOD.md`](DOGFOOD.md) | — |
 | Jornalismo contemporâneo (I-07) | MEASURED: 120 notícias CC BY 4.0, R9 557/557 com o código congelado; falso positivo de palavra repetida diante de nome próprio FIXED | [`AUDIT.md`](AUDIT.md); `scripts/v013_build_news_corpus.py`; `evals/v013/NEWS_MANIFEST.json` | itens não conferidos um a um: só processamento local |
+| Erros gramaticais injetados (I-18) | IMPROVED: falsos alarmes de `plural_agreement` em texto publicado 90 → 30, 6 → 5, 11 → 2; recall igual na conferência (desvio da regra congelada registrado) | [`AUDIT.md`](AUDIT.md); `scripts/experiments/v013_injected_errors.py`; `evals/test_v010_plural_real_text.py` | verbo após clítico; "nós" fora da lista fechada |
 | Voice Profile v3 (CP7) | NOT_ADOPTED: drift mede gênero mais que autor; v2 mantido | `scripts/experiments/v013_drift_calibration.py` | autor consentido; perfil por gênero/canal |
 | V011-GAP-34 condensação no redator | INCONCLUSIVE (juiz 5/8 âncoras fiéis limpas < 6/8); produto inalterado | [`AUDIT.md`](AUDIT.md), [`PLAN.md`](PLAN.md) | fatos atômicos e âncoras auditadas antes de congelar |
 

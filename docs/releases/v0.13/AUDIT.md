@@ -271,3 +271,22 @@ Plano congelado em `cb86dfa` antes de qualquer sessão (`scripts/experiments/v01
 Decisão pela regra congelada: **NOT_ADOPTED**. Sem dano em nenhum braço, o hook não tinha o que reduzir, e o atrito apareceu. Depois do bloqueio, o agente entregou reduções mais tímidas no pedido de cortar à metade (proporção de palavras entre 0,72 e 0,92). Nas tarefas de não mudar, o hook fez o agente desfazer a edição em 5 sessões, mas o total de edições não pedidas não melhorou (3 com o hook contra 2 sem ele): no braço B, o agente fez em N1-2 uma edição que o gate aprova, e o hook não bloqueia o que o gate aprova. Sem juízo de qualidade (nenhuma pessoa, nenhum juiz de outro fornecedor nesta rodada), a afirmação se limita ao que o gate vê e ao atrito.
 
 Achado lateral: a sessão piloto, com texto inventado, mostrou que "às oito horas" escrito como "às 8h" era `span_missing` crítico. A hora por extenso era lida como duração, e os algarismos como horário. Corrigido em `389bcc1`, com teste vermelho antes. As linhas do R9 ficaram idênticas nos corpora de 427 textos, de notícias e literário.
+
+## Erros gramaticais injetados em texto real (I-18)
+
+Plano congelado em `b505fee` antes da primeira medida (`scripts/experiments/v013_injected_errors.py`, semente 18). Oito tipos de deslize são injetados um por vez em frases dos três corpora (fora do repositório), até 40 por tipo e corpus: concordância com "nós", concordância de plural, crase, "haver" existencial, "fazer" impessoal, palavra repetida, "daqui há" e "seje". O oráculo é o diagnóstico marcar o tipo injetado sobre o trecho mudado. O corpus de 427 textos é de desenvolvimento; notícias e literário são a conferência. Também se contam os sinais desses tipos nos textos como publicados, lidos um a um.
+
+| Corpus | Plural: recall antes → depois | Sinais em texto publicado (todos os tipos) antes → depois |
+|---|---|---|
+| 427 textos (desenvolvimento) | 32/40 → 33/40 | 90 → 30 |
+| Notícias (conferência) | 35/40 → 35/40 | 6 → 5 |
+| Literário (conferência) | 39/40 → 39/40 | 11 → 2 |
+
+Os outros tipos não mudaram. Crase, "haver", "daqui há" e "seje" foram pegos em todas as injeções. A palavra repetida foi pega em 33/40, 40/40 e 22/40: no literário, a repetição sai como `repetition` (licença literária) e não conta como pega. Isso é decisão de produto, não falha. "Nós" foi pego em 5/7, 5/8 e 4/4, pela lista fechada da decisão A-06. Uma regra geral de "nós" ficou para depois, porque exige separar verbo de advérbio sem dicionário.
+
+O que mudou em `plural_agreement`: a palavra seguinte decide a classe. Não sinaliza diante de infinitivo ("para os apreciar"), de palavra funcional ("Todos lhe", "seus cinqüenta", "aquella") ou de subjuntivo, mais-que-perfeito, gerúndio e advérbio em -mente quando o determinante é pronome ("as trouxesse", "Outras simplesmente"). Depois de "que", um sufixo nominal (-ência, -ância, -dade, -agem, -ismo) devolve o "os/as" a artigo ("que as aparência" é sinalizado). Uma versão intermediária tratava todo -o final como substantivo: subiu o recall das notícias para 37/40, mas trouxe falsos alarmes novos ("os amo", "os tenho", "os ouço"; no literário, "os tratão"). Pela regra congelada, foi rejeitada. A primeira pessoa termina em -o, e `evals/test_v010_plural_real_text.py::WordClassOfTheNextWord` agora a guarda.
+
+Desvio da regra congelada, registrado: ela aceitava uma mudança só "se o recall sobe também nos corpora de conferência". Foi escrita para mudanças que buscam recall. Esta reduz falsos alarmes: os sinais depois da mudança são subconjunto estrito dos de antes nos três corpora, e o recall de conferência ficou igual, não subiu. A mudança foi aceita por isso, e a decisão fica aqui para quem quiser revertê-la. Os sinais restantes são, em quase todos os casos, verbo depois de clítico ("os trouxe", "as emprega"), em que só a terminação do verbo separaria verbo de substantivo, e dois deslizes reais nas notícias ("as informaçõe", "dos mensalão"). Ficam como limite conhecido. Não houve lista nova para fazê-los passar.
+
+R9 com a mudança: 427 textos 1.627/1.632, notícias 557/557, literário 595/598, linhas iguais às anteriores. Suíte: 1.630 testes.
+
