@@ -1,0 +1,144 @@
+{
+ "kind": "voznativa.observatory_history",
+ "schema_version": 1,
+ "protocol": "R9: scripts/v0105_offline_campaign.py, 427 textos públicos fora do repositório, 8 perturbações com resposta conhecida; protocolo e oráculo iguais em todas as linhas",
+ "cpu_note": "CPU da mesma máquina em sessões diferentes: indicativo, não benchmark",
+ "offline": [
+  {
+   "version": "0.10.0",
+   "revision": "e274379",
+   "measured_in": "campanha da v0.10.5",
+   "correct": 1576,
+   "total": 1632,
+   "ci": [
+    0.9557,
+    0.9735
+   ],
+   "missed": 46,
+   "false_alarms": 10,
+   "confirmed_items": 2,
+   "edit_plans": 18,
+   "items": 427,
+   "cpu_s": 372.9
+  },
+  {
+   "version": "0.10.5",
+   "revision": "52395e1",
+   "measured_in": "rodada da v0.12",
+   "correct": 1624,
+   "total": 1632,
+   "ci": [
+    0.9904,
+    0.9975
+   ],
+   "missed": 7,
+   "false_alarms": 1,
+   "confirmed_items": 2,
+   "edit_plans": 18,
+   "items": 427,
+   "cpu_s": 425.5
+  },
+  {
+   "version": "0.11.0rc1",
+   "revision": "ac3b74e",
+   "measured_in": "rodada da v0.12",
+   "correct": 1623,
+   "total": 1632,
+   "ci": [
+    0.9896,
+    0.9971
+   ],
+   "missed": 6,
+   "false_alarms": 3,
+   "confirmed_items": 1,
+   "edit_plans": 17,
+   "items": 427,
+   "cpu_s": 577.6
+  },
+  {
+   "version": "0.12.0rc1",
+   "revision": "a6c90fc",
+   "measured_in": "rodada da v0.12",
+   "correct": 1625,
+   "total": 1632,
+   "ci": [
+    0.9912,
+    0.9979
+   ],
+   "missed": 6,
+   "false_alarms": 1,
+   "confirmed_items": 1,
+   "edit_plans": 17,
+   "items": 427,
+   "cpu_s": 386.9
+  },
+  {
+   "version": "base integral (#7 + #8)",
+   "revision": "16a1d69",
+   "measured_in": "rodada integral",
+   "correct": 1625,
+   "total": 1632,
+   "ci": [
+    0.9912,
+    0.9979
+   ],
+   "missed": 6,
+   "false_alarms": 1,
+   "confirmed_items": 1,
+   "edit_plans": 17,
+   "items": 427,
+   "cpu_s": 475.8
+  },
+  {
+   "version": "candidata integral",
+   "revision": "13f852b",
+   "measured_in": "rodada integral",
+   "correct": 1625,
+   "total": 1632,
+   "ci": [
+    0.9912,
+    0.9979
+   ],
+   "missed": 6,
+   "false_alarms": 1,
+   "confirmed_items": 1,
+   "edit_plans": 17,
+   "items": 427,
+   "cpu_s": 505.4
+  },
+  {
+   "version": "candidata integral (unidades, negação)",
+   "revision": "7dcaa67",
+   "measured_in": "rodada integral",
+   "correct": 1627,
+   "total": 1632,
+   "ci": [
+    0.9928,
+    0.9987
+   ],
+   "missed": 4,
+   "false_alarms": 1,
+   "confirmed_items": 1,
+   "edit_plans": 17,
+   "items": 427,
+   "cpu_s": 576.7
+  },
+  {
+   "version": "candidata integral (texto de época)",
+   "revision": "3109ca3",
+   "measured_in": "rodada integral",
+   "correct": 1627,
+   "total": 1632,
+   "ci": [
+    0.9928,
+    0.9987
+   ],
+   "missed": 4,
+   "false_alarms": 1,
+   "confirmed_items": 1,
+   "edit_plans": 13,
+   "items": 427,
+   "cpu_s": 530.5
+  }
+ ]
+}

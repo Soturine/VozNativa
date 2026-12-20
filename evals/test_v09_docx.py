@@ -202,6 +202,12 @@ class Check(Fixture):
         self.assertEqual(report["status"], "FAIL")
         self.assertIn("XML outside the paragraphs changed", report["problems"])
 
+    def test_an_edit_cannot_introduce_run_formatting(self):
+        start = '<w:t xml:space="preserve">É importante destacar'
+        report = self.tamper(start, "<w:rPr><w:b/></w:rPr>" + start)
+        self.assertEqual(report["status"], "FAIL")
+        self.assertIn("p2 formatting or structure changed", report["problems"])
+
 
 class TextBridge(Fixture):
 

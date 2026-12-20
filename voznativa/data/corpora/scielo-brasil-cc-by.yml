@@ -1,0 +1,55 @@
+schema_version: 1
+kind: voznativa.corpus_source
+id: scielo-brasil-cc-by
+name: SciELO Brasil, discussions of research articles written in Portuguese and published under CC BY
+maintainer: SciELO (FAPESP, BIREME/OPAS/OMS, FapUnifesp); each article belongs to its authors and journal
+urls:
+  official: https://www.scielo.org/en/about-scielo/open-access-statement/
+  official_kind: project_site
+identity_terms:
+- SciELO
+- CC-BY
+modality: written
+genres:
+- acadêmico
+- científico
+regions:
+- BR
+period:
+  from: 2024
+  to: 2024
+  note: articles processed by SciELO in 2024 (ArticleMeta processing date)
+license:
+  code: CC-BY-4.0
+  per_document: true
+  evidence: 'open access statement read 2026-12-20: "The CC-BY license is adopted by SciELO indexing criteria as the
+    standard OA attribution since 2015", "Journals indexed before 2015 may keep their original license"; so the
+    licence is checked on each article page, and only a page that links a single CC BY licence (by/x.y) is kept;
+    BY-NC, BY-NC-ND and pages without a licence are left out. The version is recorded per item'
+access:
+  type: open_query
+  note: ArticleMeta API (identifiers and metadata) and one article page per kept candidate, one request at a time
+    with a pause and Retry-After honoured; robots.txt read 2026-12-20 (only /admin disallowed)
+relations: []
+status: ACCESS_VERIFIED
+evidence_role: 'scientific argument (hedges, limits, comparisons with other studies) for the offline campaign, whose
+  scientific text so far was abstracts; Portuguese originals only, translations left out'
+notes:
+- 'an item is the discussion section (or the conclusion when there is none), cut at a paragraph boundary near 600
+  words; captions and table cells (paragraphs under eight words) are left out'
+- 'health and human sciences dominate SciELO Brasil; the sample follows the collection, not a quota per area'
+- 'items are processed locally only until they are checked; the licence would allow sending them to an external model'
+privacy:
+  personal_data: false
+  note: published research; participants appear only as the articles report them (aggregates, anonymised quotes)
+verification:
+  source:
+    date: '2026-12-20'
+    url: https://www.scielo.org/en/about-scielo/open-access-statement/
+    method: GET of the open access statement; licence sentences read
+    result: verified
+  access:
+    date: '2026-12-20'
+    method: ArticleMeta identifiers for 2024, one metadata record per candidate, one article page per candidate kept
+      so far; pid, DOI, licence version and sha256 of each item recorded in evals/v013/SCIENCE_MANIFEST.json
+    result: data_read

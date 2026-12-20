@@ -99,16 +99,21 @@ class Contract(unittest.TestCase):
 
 
 class EnginePath(unittest.TestCase):
-    def _judge_reply(self, label):
+    # integral round (VN-C): the reply inventories every claim of the original, as the judge prompt asks; a
+    # reply that lists only the first claim is the lazy judge of test_only_the_easy_claim_stays_in_review
+    FULL = [{"source": "o cliente não aceitou a proposta", "status": "preserved"},
+            {"source": "porque o preço estava alto", "status": "preserved"},
+            {"source": "pediu outra reunião", "status": "preserved"}]
+
+    def _judge_reply(self, label, claims=FULL):
         r = report_with_alerts()
         body = {"kind": "llm", "judge_id": "unit", "verdict": "equivalent",
-                "claims": [{"source": "o cliente não aceitou a proposta", "status": "preserved"}],
-                "added_claims": [], "alerts": labels(r, label)}
+                "claims": claims, "added_claims": [], "alerts": labels(r, label)}
         return json.dumps(body, ensure_ascii=False)
 
-    def _run(self, label, votes=2):
+    def _run(self, label, votes=2, claims=FULL):
         provider = StaticProvider([PARAPHRASE])
-        judge_provider = StaticProvider([self._judge_reply(label)] * votes)
+        judge_provider = StaticProvider([self._judge_reply(label, claims)] * votes)
         with mock.patch.object(engine, "_generator_relation", return_value="different_provider"):
             return engine.rewrite(ORIGINAL, route(ORIGINAL, genre="corporate"), provider, attempts=1,
                                   judge_provider=judge_provider, judge_votes=votes, force=True)
@@ -116,6 +121,12 @@ class EnginePath(unittest.TestCase):
     def test_engine_asks_and_accepts_when_every_vote_resolves_every_alert(self):
         result = self._run("acceptable")
         self.assertEqual(result["outcome"], "accepted")
+        self.assertEqual(result["text"], PARAPHRASE)
+
+    def test_only_the_easy_claim_stays_in_review(self):
+        # VN-C: "acceptable" for the lost "porque" with no claim about the cause is not an answer
+        result = self._run("acceptable", claims=self.FULL[:1])
+        self.assertEqual(result["outcome"], "needs_review")
         self.assertEqual(result["text"], PARAPHRASE)
 
     def test_engine_keeps_review_when_the_judge_finds_it_contextual(self):

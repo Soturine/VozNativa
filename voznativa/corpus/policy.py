@@ -186,6 +186,11 @@ def decide(entry: dict, operation: str, purpose: str = "noncommercial_research",
     if code == "per_document_local":
         decision = Decision(operation, "ALLOWED", ["local use of documents whose licences are each recorded"],
                             ["keep the per-document licence with every derived record"])
+    elif code == "public-domain":
+        # integral round (CP5): a claim about a jurisdiction and a date, not a licence; it holds only with its basis
+        basis = entry["license"].get("public_domain_basis")
+        decision = Decision(operation, "ALLOWED", [f"public domain: {basis}"]) if basis else \
+            Decision(operation, "UNKNOWN", ["public domain claimed without license.public_domain_basis"])
     else:
         decision = _license_decision(code, operation, purpose, destination)
     decision.evidence = evidence + decision.evidence

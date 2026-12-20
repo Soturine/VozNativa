@@ -12,6 +12,9 @@ HOST_DIRS = {"codex": ".agents", "claude": ".claude", "gemini": ".gemini"}
 SKILL_PARTS = (
     "SKILL.md", "LICENSE", "agents", "assets", "references", "voznativa",
     "scripts/_bootstrap.py", "scripts/voznativa_cli.py", "docs/engineering/TRACEABILITY.md",
+    # documents SKILL.md and references/ send the agent to (evals/test_installed_skill.py checks every cited path)
+    "docs/evidence/REGIONAL_EVIDENCE.md", "docs/evidence/CORPUS_AND_EVIDENCE_STRATEGY.md", "docs/policy/LICENSING.md",
+    "docs/architecture/adr/ADR-0001-regional-evidence-packs.md",
 )
 
 

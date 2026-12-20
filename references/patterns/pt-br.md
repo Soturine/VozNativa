@@ -122,7 +122,7 @@ O sistema não deve produzir "AI score".
 
 ## Biblioteca v2 (v0.4.0): como o detector decide
 
-O catálogo executável está em `voznativa/data/patterns_pt_br.yml`; cada padrão traz `rationale` (por que soa a fórmula), `legitimate` (quando manter) e `sources`. Casos positivos e falsos positivos em `evals/patterns/cases.jsonl`; um teste exige os dois para todo padrão.
+O catálogo executável está em `voznativa/data/patterns_pt_br.yml`; cada padrão traz `rationale` (por que soa a fórmula), `legitimate` (quando manter) e `sources`. Casos positivos e falsos positivos ficam no repositório do VozNativa (evals/patterns/cases.jsonl, fora da Skill instalada); um teste exige os dois para todo padrão.
 
 Ocorrência lexical isolada não é prova. O detector combina:
 

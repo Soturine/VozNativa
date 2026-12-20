@@ -135,5 +135,25 @@ class DriftAgainstProfile(unittest.TestCase):
         self.assertTrue(drift(chat, profile=docs_profile())["drift"])
 
 
+
+class ChatWordsKeepTheirCase(unittest.TestCase):
+    """v0.11 debt (A-34): abbreviations and contractions were counted after ``fold``, so "RS" (the state) counted as
+    "rs" (laughter) and "plano Pro" as the contraction "pro"."""
+
+    def test_a_capitalised_word_mid_sentence_is_not_chat_and_a_lower_case_one_is(self):
+        from voznativa import features
+        self.assertEqual(features.vector("Moro no RS desde 2010 e assinei o plano Pro.")["abbreviation_per_100w"], 0)
+        self.assertEqual(features.vector("Moro no RS desde 2010 e assinei o plano Pro.")["contraction_per_100w"], 0)
+        self.assertGreater(features.vector("kkk rs, vc viu?")["abbreviation_per_100w"], 0)
+        # a contraction that opens a sentence keeps its capital and is still a contraction
+        self.assertEqual(features.chat_tokens("Pra mim tá bom. O RS venceu."), ["pra", "mim", "ta", "bom", "o", "venceu"])
+
+    def test_the_profile_does_not_store_a_state_abbreviation_as_chat(self):
+        profile = build([{"text": "Moro no RS desde 2010. O RS tem frio no inverno e calor no verão.", "channel": "x"},
+                         {"text": "No RS a feira abre cedo. Quem chega tarde no RS encontra pouca coisa.", "channel": "x"}])
+        self.assertEqual(profile["lexicon"]["abbreviations"], [])
+        self.assertEqual(profile["style"]["abbreviation_per_100w"]["mean"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

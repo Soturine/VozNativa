@@ -31,12 +31,17 @@ import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
 
-GENERATOR_VERSION = "2"
+GENERATOR_VERSION = "3"
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "evals" / "v0105" / "observatory_data.json"
 OUT = ROOT / "docs" / "observatory" / "index.html"
 REL = ROOT / "docs" / "releases" / "v0.10.5"
 TEMPLATE_PATH = Path(__file__).resolve().parent / "observatory_template.html"
+# integral round (CP9): what came after v0.10.5. The offline campaign is the only measurement with the same
+# protocol in every version; every other campaign has its own protocol and is shown apart, never summed.
+HISTORY = ROOT / "evals" / "v013" / "observatory_history.json"
+CAMPAIGNS = ROOT / "evals" / "v013" / "observatory_campaigns.json"
+TRACE = ROOT / "docs" / "releases" / "v0.13" / "TRACEABILITY.md"
 import sys as _sys
 _sys.path.insert(0, str(Path(__file__).resolve().parent))
 from v0105_live_arms import ABLATION, ARMS  # noqa: E402  (one owner for the arm list; Derivanta Engine duplication)
@@ -448,6 +453,49 @@ def build_data(work: Path, items_path: Path) -> dict:
 
 # --------------------------------------------------------------------------- render
 
+def offline_line(summary: dict) -> dict:
+    """The comparable figures of one offline run (an ``_offline`` summary): correct metamorphic outcomes with
+    their 95% interval, meaning changes without a signal, benign false alarms, items with ERROR_CONFIRMED and
+    edit plans. Same definitions for every version, so the rows can sit in one table."""
+    kinds = summary["kinds"].values()
+    correct, total = sum(k["correct"] for k in kinds), sum(k["total"] for k in kinds)
+    return {"correct": correct, "total": total, "ci": wilson(correct, total),
+            "missed": sum(k["total"] - k["correct"] for k in kinds if k["expected"] == "flag"),
+            "false_alarms": sum(k["total"] - k["correct"] for k in kinds if k["expected"] == "clean"),
+            "confirmed_items": summary["confirmed_items"], "edit_plans": summary["plans"].get("edit", 0),
+            "items": summary["items"], "cpu_s": summary["cpu_s"]}
+
+
+def build_history(runs: list[tuple[str, str, str, Path]]) -> dict:
+    """``runs``: (version, revision, measured in, offline report outside the repository). Only aggregates are
+    kept; the reports' rows carry ids and measures, never text. v0.10.0 comes from the v0.10.5 campaign data
+    already in the repository."""
+    rows = []
+    base = json.loads(DATA.read_text(encoding="utf-8"))["offline"].get("v0.10.0")
+    if base:
+        rows.append({"version": "0.10.0", "revision": "e274379", "measured_in": "campanha da v0.10.5",
+                     **offline_line(base)})
+    for version, revision, measured_in, path in runs:
+        rep = json.loads(path.read_text(encoding="utf-8"))
+        rows.append({"version": version, "revision": revision, "measured_in": measured_in,
+                     **offline_line(_offline(rep))})
+    return {"kind": "voznativa.observatory_history", "schema_version": 1,
+            "protocol": "R9: scripts/v0105_offline_campaign.py, 427 textos públicos fora do repositório, "
+                        "8 perturbações com resposta conhecida; protocolo e oráculo iguais em todas as linhas",
+            "cpu_note": "CPU da mesma máquina em sessões diferentes: indicativo, não benchmark",
+            "offline": rows}
+
+
+def _gates_10() -> list[dict]:
+    """The v1.0 gates and their current state, read from the round's traceability matrix."""
+    rows = []
+    for r in _md_table(TRACE, "Gate | Estado atual"):
+        if len(r) >= 3 and re.match(r"\d+\s", r[0]):
+            status = "NOT_APPLICABLE" if re.match(r"N/?A\b", r[1]) else _status(r[1])
+            rows.append({"gate": _inline(r[0]), "state": _inline(r[1]), "missing": _inline(r[2]), "status": status})
+    return rows
+
+
 def _md_table(path: Path, header_startswith: str | None = None) -> list[list[str]]:
     rows, on = [], header_startswith is None
     for line in path.read_text(encoding="utf-8").splitlines():
@@ -499,7 +547,10 @@ def payload() -> dict:
     tracks = json.loads((ROOT / "evals" / "v0105" / "tracks.json").read_text(encoding="utf-8"))
     pilot = ROOT / "evals" / "v0105" / "online_pilot.json"
     online = json.loads(pilot.read_text(encoding="utf-8")) if pilot.is_file() else None
-    return {"data": data, "gaps": gaps, "gates": gates, "tracks": tracks, "online": online,
+    history = json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.is_file() else None
+    campaigns = json.loads(CAMPAIGNS.read_text(encoding="utf-8"))["campaigns"] if CAMPAIGNS.is_file() else []
+    after = {"history": history, "campaigns": campaigns, "gates": _gates_10() if TRACE.is_file() else []}
+    return {"data": data, "gaps": gaps, "gates": gates, "tracks": tracks, "online": online, "after": after,
             "labels": {"arm": ARM_LABEL, "kind": KIND_LABEL, "family": FAMILY_LABEL, "version": VERSION_NAME,
                        "bands": list(BANDS)},
             "provenance": {"generator": f"scripts/v0105_observatory.py v{GENERATOR_VERSION}",
@@ -521,7 +572,16 @@ def main(argv=None) -> int:
     d.add_argument("--work", required=True)
     d.add_argument("--items", required=True)
     sub.add_parser("render")
+    h = sub.add_parser("history", help="aggregate offline runs of later versions (integral round)")
+    h.add_argument("--run", action="append", default=[], metavar="VERSION=REVISION=MEASURED_IN=REPORT",
+                   help="one offline report outside the repository; repeat in version order")
     args = ap.parse_args(argv)
+    if args.cmd == "history":
+        runs = [(v, r, m, Path(f).expanduser()) for v, r, m, f in (x.split("=", 3) for x in args.run)]
+        HISTORY.parent.mkdir(parents=True, exist_ok=True)
+        HISTORY.write_text(json.dumps(build_history(runs), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(HISTORY)
+        return 0
     if args.cmd == "data":
         DATA.write_text(json.dumps(build_data(Path(args.work), Path(args.items).expanduser()), ensure_ascii=False,
                                    indent=1) + "\n", encoding="utf-8")

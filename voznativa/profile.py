@@ -70,17 +70,20 @@ def build(samples: list[dict]) -> dict:
     style = features.summarize(vectors)
 
     per_sample_tokens = [Counter(fold(w) for w in words(t)) for t in texts]
+    # chat words keep their case (A-34): "RS" in capitals is the state, not laughter
+    per_sample_chat = [Counter(features.chat_tokens(t)) for t in texts]
     abbreviations, foreign, contractions = Counter(), Counter(), Counter()
     support_abbr, support_foreign, support_contr = Counter(), Counter(), Counter()
     folded_contractions = {fold(c) for c in features.CONTRACTIONS}
-    for tokens in per_sample_tokens:
+    for tokens, chat in zip(per_sample_tokens, per_sample_chat):
         for token, count in tokens.items():
-            if token in features.CHAT_ABBREVIATIONS:
-                abbreviations[token] += count
-                support_abbr[token] += 1
             if token in community:
                 foreign[token] += count
                 support_foreign[token] += 1
+        for token, count in chat.items():
+            if token in features.CHAT_ABBREVIATIONS:
+                abbreviations[token] += count
+                support_abbr[token] += 1
             if token in folded_contractions:
                 contractions[token] += count
                 support_contr[token] += 1

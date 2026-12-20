@@ -399,7 +399,7 @@ def _rewrite(text: str, context: dict, provider: Provider, profile: dict | None 
         provider.style = provider.style_from_contract(contract_mod.compact(voice_contract))
     selection = select(context, budget_words=budget_words)
     history, feedback = [], None
-    final, judge_rejections = None, 0
+    final, judge_rejections, judge_rejected = None, 0, {}
     for attempt in range(1, attempts + 1):
         if hasattr(provider, "humanize"):  # system-level providers take the source text, not our prompt
             raws = [provider.humanize(text) for _ in range(candidates)]
@@ -408,7 +408,7 @@ def _rewrite(text: str, context: dict, provider: Provider, profile: dict | None 
                                   protect=protect, findings=before, project=project, targets=targets,
                                   plan=the_plan, document=document)
             raws = provider.generate(prompt, candidates)
-        reports, best = [], None
+        reports, eligible = [], []
         for raw in raws:
             candidate, no_change = parse_candidate(raw, text)
             report = validate_candidate(text, candidate, context, profile, facts, project, protect,
@@ -428,50 +428,87 @@ def _rewrite(text: str, context: dict, provider: Provider, profile: dict | None 
                 # the plan (kept what should stay, added no new formula) wins.
                 rank = (STATUS_RANK.get(report["status"], 5), report["summary"]["major"],
                         fit["introduced_strong"] if fit else 0, len(fit["unplanned_edits"]) if fit else 0)
-                if best is None or rank < best[0]:
-                    best = (rank, candidate, report, no_change, entry)
+                eligible.append((rank, len(eligible), candidate, report, no_change, entry))
         for other in history[len(history) - len(raws):]:
             # v0.11 CP6 (V105-GAP-23): who decided each attempt; the chosen one is settled below.
             other["decision"] = ("rejected_deterministic" if other["status"] == "fail" else "not_selected")
-        if best is None:
+        if not eligible:
             feedback = _feedback(reports)
             continue
-        _, candidate, report, no_change, entry = best
-        entry["decision"] = "selected"
-        if no_change and must_change and attempt < attempts:
-            # The request names a destination the source does not meet; ask once
-            # more instead of taking NO_CHANGE at face value.
-            feedback = ["você respondeu NO_CHANGE, mas o pedido muda o destino do texto: " +
-                        "; ".join(f"{t['target']} = {t['value']} (o original parece {t['source']})"
-                                  for t in must_change) +
-                        ". Reescreva para esse destino, ou repita NO_CHANGE se ele já é atendido."]
-            entry["no_change_rejected"] = True
-            entry["decision"] = "no_change_rejected"
+        # VN-B (integral round): the ranking orders the eligible candidates; when the judge rejects one, the
+        # next eligible candidate of the same attempt is judged before the writer is asked again. When the
+        # request names a destination the source does not meet, a NO_CHANGE answer comes after every real
+        # edit (it ranks "identical", first, otherwise, and a valid edit beside it was thrown away).
+        eligible.sort(key=lambda e: (bool(e[4] and must_change), *e[:2]))
+        chosen, fallback = None, None
+        for k, (_, _, candidate, report, no_change, entry) in enumerate(eligible):
+            entry["decision"] = "selected"
+            if no_change and must_change and attempt < attempts:
+                # The request names a destination the source does not meet; ask once
+                # more instead of taking NO_CHANGE at face value.
+                feedback = ["você respondeu NO_CHANGE, mas o pedido muda o destino do texto: " +
+                            "; ".join(f"{t['target']} = {t['value']} (o original parece {t['source']})"
+                                      for t in must_change) +
+                            ". Reescreva para esse destino, ou repita NO_CHANGE se ele já é atendido."]
+                entry["no_change_rejected"] = True
+                entry["decision"] = "no_change_rejected"
+                break
+            # v0.11 audit A-02: only major alerts (no critical) go to the judge as contextual questions instead
+            # of leaving the candidate for review unread; create mode keeps its grounding judge only.
+            questions = (contextual_alerts(report) if not no_change and judge_provider is not None
+                         and context["task"] != "create" else [])
+            if questions:
+                report = dict(report, contextual_alerts=questions)
+                entry["contextual_alerts"] = [q["code"] for q in questions]
+            if not no_change and judge_provider is not None and (report["status"] == "no_deterministic_issues"
+                                                                 or questions):
+                digest = content_hash(candidate)
+                if digest in judge_rejected:
+                    # A text the judge already rejected is not asked again (a duplicate candidate, or the writer
+                    # repeating itself): asking until a vote passes would be shopping for a lenient judge.
+                    report = judge_rejected[digest]
+                    entry["judge_reused"] = True
+                else:
+                    sources = authorized_sources(text, facts, project) if context["task"] == "create" else None
+                    report = _judge_votes(judge_provider, text, candidate, report, judge_votes, sources,
+                                          relation=_generator_relation(provider, judge_provider),
+                                          request=judge_request)
+                    if report["status"] == "fail":
+                        judge_rejected[digest] = report
+                entry["judge"] = report["status"]
+                if report["status"] in {"fail", "review_required"} and (report.get("evidence") or {}).get("judgments"):
+                    entry["judge_reasons"] = [line[:200] for line in _judge_feedback(report)[:5]]
+                if report["status"] == "review_required" and k + 1 < len(eligible):
+                    # The judge left this one in review: read the next eligible candidate (already in the
+                    # declared budget); if none is accepted, the first one left in review is delivered.
+                    fallback = fallback or (candidate, report, no_change, entry)
+                    entry["decision"] = "judge_review_next"
+                    continue
+                if report["status"] == "review_required" and fallback:
+                    entry["decision"] = "not_selected"
+                    break  # the better-ranked candidate left in review wins
+                if report["status"] == "fail":
+                    entry["decision"] = "rejected_judge"
+                    if k + 1 < len(eligible):
+                        continue
+                    if fallback:
+                        break
+                if report["status"] == "fail" and attempt < attempts:
+                    # The judge found a meaning change: retry with what it saw instead of
+                    # giving up on the first rejection (benchmark ptbr-bench-v1, 2026-10-20).
+                    judge_rejections += 1
+                    feedback = _judge_feedback(report)
+                    break
+            chosen = (candidate, report, no_change)
+            break
+        if chosen is None and fallback:
+            # a candidate the judge left in review is delivered for review rather than discarded
+            *picked, fallback_entry = fallback
+            chosen = tuple(picked)
+            fallback_entry["decision"] = "selected"
+        if chosen is None:
             continue
-        # v0.11 audit A-02: only major alerts (no critical) go to the judge as contextual questions instead
-        # of leaving the candidate for review unread; create mode keeps its grounding judge only.
-        questions = (contextual_alerts(report) if not no_change and judge_provider is not None
-                     and context["task"] != "create" else [])
-        if questions:
-            report = dict(report, contextual_alerts=questions)
-            entry["contextual_alerts"] = [q["code"] for q in questions]
-        if not no_change and judge_provider is not None and (report["status"] == "no_deterministic_issues"
-                                                             or questions):
-            sources = authorized_sources(text, facts, project) if context["task"] == "create" else None
-            report = _judge_votes(judge_provider, text, candidate, report, judge_votes, sources,
-                                  relation=_generator_relation(provider, judge_provider), request=judge_request)
-            entry["judge"] = report["status"]
-            if report["status"] in {"fail", "review_required"} and (report.get("evidence") or {}).get("judgments"):
-                entry["judge_reasons"] = [line[:200] for line in _judge_feedback(report)[:5]]
-            if report["status"] == "fail":
-                entry["decision"] = "rejected_judge"
-            if report["status"] == "fail" and attempt < attempts:
-                # The judge found a meaning change: retry with what it saw instead of
-                # giving up on the first rejection (benchmark ptbr-bench-v1, 2026-10-20).
-                judge_rejections += 1
-                feedback = _judge_feedback(report)
-                continue
-        final = (candidate, report, no_change)
+        final = chosen
         break
     def quality(final: str) -> dict | None:
         if before is None:

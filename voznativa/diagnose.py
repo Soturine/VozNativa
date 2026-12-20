@@ -203,7 +203,10 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
         # ("os lotes C, E e G", "o lote A a ser enviado") differ in case; auto_fix
         # deleted the conjunction.
         label = len(word) == 1 and m.group(1) != second
-        if word in LEGIT_REPEATS or symbol or label or (m.group(1)[:1].isupper() and second[:1].isupper()):
+        # integral round: a lower-case word before a capital mid-sentence is a word and the start of a name
+        # ("são São Paulo", "é É Pequeno"); the other order ("Mas mas") is still a slip
+        name_follows = m.group(1)[:1].islower() and second[:1].isupper()
+        if word in LEGIT_REPEATS or symbol or label or name_follows or (m.group(1)[:1].isupper() and second[:1].isupper()):
             # reduplicated names ("Dee Dee", "Boutros Boutros-Ghali"), grammatical pairs, symbols ("x x")
             continue
         if artistic:
@@ -316,6 +319,20 @@ _NOT_A_NOUN = frozenset(
     # v0.10 CP7: adverbs after a determiner in edited text ("dos cerca de 60", "às quase", "as então")
     "cerca quase então apenas só somente ainda sempre também".split())
 _NUMBER_WORDS = re.compile(r"\d")
+# integral round (I-18, published texts of three corpora): what follows a plural determiner and is not a noun, by word
+# class, never by a list of nouns or verbs. A closed class (pronouns, demonstratives, contractions, a few adverbs) by
+# list; verb forms and adverbs by ending; "os"/"as" before an infinitive are the object pronoun ("para os apreciar").
+_FUNCTION_WORDS = frozenset(
+    "lhe lhes lho lha lhos lhas me te se nos vos o a lo la esse essa esses essas isso este esta isto aquele aquela "
+    "aqueles aquelas aquilo naquele naquela neste nesta nesse nessa daquele daquela deste desta desse dessa della dellas "
+    "delle delles nella nellas nelle aquelle aquella aquelles aquellas assim tão tanto pela pelo pelas pelos dentre "
+    "entre mui muito muita ainda já dous cincoenta".split())
+_INFINITIVE = re.compile(r"(?:ar|er|ir|or|êr|ôr)$")
+_VERB_OR_ADVERB_END = re.compile(r"(?:sse|ssem|ára|êra|íra|aria|eria|iria|ariam|eriam|iriam|avão|ião|ndo|mente)$")
+# after "que", "não", "ele"... a following word that cannot be a verb makes "os"/"as" an article again ("que as
+# aparência"): a nominal suffix only. A final -o is not one: the first person singular ends in -o ("que os amo", "os
+# tenho"), and reading it as a noun made correct text an error (I-18, measured)
+_NOMINAL_END = re.compile(r"(?:ência|ância|dade|agem|ismo)$")
 _ANGLICISM_END = re.compile(r"(?:ware|ing|er|ion|ment|ness|ity|ow|ay|ey|ck|sh|th)$")
 _FAZER_TIME = re.compile(
     r"\b(fazem|faziam|fizeram|farão)\s+((?:\d+|um|uma|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|vinte|"
@@ -369,7 +386,7 @@ def _looks_plural_verb(word: str) -> bool:
 
 
 def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool = False) -> list[dict]:
-    from .text import sentences
+    from .text import fold, sentences
     out = []
 
     def add(kind, start, end, found, message, fix=None):
@@ -403,11 +420,21 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                 previous = tokens[k - 1].group(0).lower() if k else None
                 verb_next = _VERB_ENDING.search(tokens[k + 1].group(0).lower()) or \
                     _looks_plural_verb(tokens[k + 1].group(0).lower())
-                if k and previous not in _PREP_BEFORE_ARTICLE and (previous in _CLITIC_ATTRACTORS or verb_next):
+                nominal = bool(_NOMINAL_END.search(tokens[k + 1].group(0).lower()))
+                verb_next = verb_next and not nominal       # "aparência" ends in -ia without being an imperfect
+                attracted = previous in _CLITIC_ATTRACTORS and not nominal
+                if k and previous not in _PREP_BEFORE_ARTICLE and (attracted or verb_next):
                     continue
+                if _INFINITIVE.search(tokens[k + 1].group(0).lower()):
+                    continue        # the object pronoun before an infinitive ("para os apreciar", "as unir")
             elif low not in _PLURAL_DETERMINERS:
                 continue
             word = noun.lower()
+            if word in _FUNCTION_WORDS or fold(word) in _NOT_A_NOUN:
+                continue        # "todos lhe", "todas naquela", "seus cinqüenta", "os della"
+            if (low in _SENTENCE_START_ONLY or low in _PRONOUN_DETERMINERS) and (
+                    _VERB_OR_ADVERB_END.search(word) or (low in _PRONOUN_DETERMINERS and _VERB_ENDING.search(word))):
+                continue        # a verb, a gerund or an adverb: "as trouxesse", "todos merecia", "outras simplesmente"
             if low not in _SENTENCE_START_ONLY and (_looks_plural_verb(word) or word in _VERB_FORMS):
                 continue        # the determiner is a pronoun subject: "outros tenham", "esses foram"
             if low in _PRONOUN_DETERMINERS and (word.endswith("ndo") or (

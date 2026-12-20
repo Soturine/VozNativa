@@ -52,3 +52,11 @@ CI remoto: `workflow_dispatch` no fechamento. A primeira execução (run 4811622
 - Juiz de modelo é modelo; nenhum resultado desta rodada foi revisado por pessoas.
 - Os conjuntos prospectivos são internos (mesmo autor das tarefas e do código).
 - Correção de grafia de palavra modal pode ser recusada (bloqueio conservador, nunca aceitação silenciosa).
+
+## Errata (VN12-CP0, 14/12/2026)
+
+Acrescentada na v0.12 sem alterar o texto acima nem os resultados; reconciliação em [`../v0.12/PLAN.md`](../v0.12/PLAN.md).
+
+- **Q11:** o Assertiva rodou também com execução (`audit --execute`, cobertura medida) numa revisão intermediária da rodada (CP11 em [`EXECUTION_STATE.md`](EXECUTION_STATE.md); issue Assertiva#18). "Estático" na tabela descreve o que existia na revisão final: nenhuma das ferramentas foi reexecutada nela.
+- **Q12:** o piso congelado é `compare` em 17.600 palavras (1,02×, dentro); em 8.800 palavras foi 1,17×, acima de 1,15×, e não decide o critério.
+- **V011-GAP-36:** o registro de gaps dava o item como FIXED; a mudança foi revertida em `c9b729c` (texto da limitação acima correto). Estado ativo corrigido para OPEN.

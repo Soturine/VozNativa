@@ -14,10 +14,30 @@ from voznativa import cli
 SKILL = (ROOT / "SKILL.md").read_text(encoding="utf-8")
 
 
-def subparsers():
-    parser = cli.build_parser()
-    action = next(a for a in parser._actions if a.__class__.__name__ == "_SubParsersAction")
-    return action.choices
+def subparsers(parser=None):
+    parser = parser or cli.build_parser()
+    action = next((a for a in parser._actions if a.__class__.__name__ == "_SubParsersAction"), None)
+    return action.choices if action else {}
+
+
+def all_parsers(parser=None):
+    """Every parser, nested ones included (``docx apply``, ``pdf extract``)."""
+    out = []
+    for p in subparsers(parser).values():
+        out.append(p)
+        out += all_parsers(p)
+    return out
+
+
+def parser_for(commands, words):
+    """The deepest parser named by the leading words of a documented command (v0.12: nested subcommands)."""
+    current = commands[words[0]]
+    for word in words[1:]:
+        nested = subparsers(current)
+        if word not in nested:
+            break
+        current = nested[word]
+    return current
 
 
 class SkillMatchesCli(unittest.TestCase):
@@ -26,12 +46,12 @@ class SkillMatchesCli(unittest.TestCase):
         for line in re.findall(r"\$VN ([^`|\n]+)", SKILL):
             name = line.split()[0]
             self.assertIn(name, commands, f"SKILL.md documents unknown command: {name}")
-            known = {opt for a in commands[name]._actions for opt in a.option_strings}
+            known = {opt for a in parser_for(commands, line.split())._actions for opt in a.option_strings}
             for flag in re.findall(r"(?<![\w-])(--[a-z][\w-]*)", line):
                 self.assertIn(flag, known, f"SKILL.md documents unknown flag {flag} for {name}")
 
     def test_every_flag_mentioned_anywhere_exists(self):
-        known = {opt for p in subparsers().values() for a in p._actions for opt in a.option_strings}
+        known = {opt for p in all_parsers() for a in p._actions for opt in a.option_strings}
         mentioned = set(re.findall(r"`(--[a-z][\w-]*)", SKILL)) | set(re.findall(r"\s(--[a-z][\w-]*)", SKILL))
         self.assertGreater(len(mentioned), 8)
         self.assertEqual(mentioned - known, set())

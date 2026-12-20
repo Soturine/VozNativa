@@ -49,10 +49,17 @@ UNITS = {
     "kb": "kb", "mb": "mb", "gb": "gb", "tb": "tb", "kib": "kib", "mib": "mib", "gib": "gib",
     "km": "km", "m": "m", "cm": "cm", "mm": "mm", "kg": "kg", "g": "g", "mg": "mg",
     "l": "l", "ml": "ml", "°c": "c", "ºc": "c", "graus": "deg",
+    # integral round (CP4): names of mass, length, volume and Celsius, like the time units above
+    "miligrama": "mg", "miligramas": "mg", "grama": "g", "gramas": "g", "quilograma": "kg", "quilogramas": "kg",
+    "quilo": "kg", "quilos": "kg", "quilometro": "km", "quilometros": "km", "metro": "m", "metros": "m",
+    "centimetro": "cm", "centimetros": "cm", "milimetro": "mm", "milimetros": "mm", "litro": "l", "litros": "l",
+    "mililitro": "ml", "mililitros": "ml", "graus celsius": "c", "grau celsius": "c",
     "req/s": "rps", "rps": "rps", "requisicoes por segundo": "rps", "requisicao por segundo": "rps",
     "x": "x", "vezes": "times", "pontos": "pt", "pp": "pp", "usuarios": "users",
 }
 _UNIT_ALT = (r"requisi[cç](?:ões|oes|ão|ao) por segundo|milissegundos?|segundos?|minutos?|horas?|"
+             r"miligramas?|quilogramas?|gramas?|quilos?|quil[oô]metros?|cent[ií]metros?|mil[ií]metros?|metros?|"
+             r"mililitros?|litros?|graus? celsius|"
              r"dias?|semanas?|m[eê]s|meses|anos?|req/s|rps|kib|mib|gib|kb|mb|gb|tb|km|cm|mm|kg|mg|ml|"
              r"[°º]c|graus|ms|seg|min|h|s|m|g|l|x|vezes|pontos|pp")
 
@@ -162,6 +169,9 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
     # v0.10.5 (fire trial, real text): letters glued to digits name a thing ("L1", "PETR4", "#petr4",
     # "@usuario10"); changing the digit changed the referent and nothing noticed it.
     ("identifier", re.compile(r"(?<![\w.@#])(?:[@#][\w.]*\d\w*|[A-Za-z]{1,20}\d{1,4}[A-Za-z]?)(?![\w])")),
+    # v0.13 (science corpus): an author-date citation tells two works of one year apart by a letter ("Prado,
+    # 1998a"); year and letter name the work, and a year glued to its letter was not read at all
+    ("identifier", re.compile(r"(?<![\w.,])(?:1[5-9]|20)\d{2}[a-h](?![\w])")),
     ("quantity", re.compile(
         rf"(?<![\w.,])(?:{_NUM})(?:\s+(?:{_MULT_ALT})\b)?\s?(?:{_UNIT_ALT})(?![\w/])", re.I)),
     # v0.10.5: the old spelling of the ordinal ("a 7a companhia", "o 1o lugar", Gutenberg texts)
@@ -328,6 +338,14 @@ _UNIT_AFTER = re.compile(rf"\s+({_UNIT_ALT})(?![\w/])", re.I)
 # v0.11: "e meio" / "e meia" after a value adds half of its last unit ("2 milhões e meio", "2 horas e meia");
 # it used to be left out of the span, so cutting it read as the same value. "meio ambiente" is a noun.
 _HALF_AFTER = re.compile(r"\s+e\s+mei[oa]\b(?!\s+ambiente)", re.I)
+# integral round: an hour in words is a clock time like its digits ("às oito horas" = "às 8h"): with "horas" only
+# after às/das/pelas (else "leva oito horas" is a duration), with "da manhã/tarde/noite" always
+_CLOCK_BEFORE = re.compile(r"(?:^|\W)(?:[àa]s|à|das?|pelas?)\s+$", re.I)  # "à uma", "da uma", "pela uma"
+# v0.11 debt: a lone "um"/"uma" is an article for ``numerals``; before a unit ("uma hora", "um quilo") or as the hour
+# after à/da/pela ("à uma e meia") it is the number one
+_ONE = re.compile(rf"\b(?P<one>um|uma)\b(?=\s+(?:{_UNIT_ALT})(?![\w/]))|(?<!\w)(?:à|da|pela)\s+(?P<hour>uma)\b", re.I)
+_CLOCK_AFTER = re.compile(r"(?P<h>\s+horas?)?(?P<half>\s+e\s+meia\b)?"
+                          r"(?:\s+da\s+(?P<part>manh[ãa]|tarde|noite|madrugada)\b)?", re.I)
 
 
 def _plus_half(raw: str) -> str:
@@ -340,11 +358,28 @@ def _plus_half(raw: str) -> str:
 def _numeral_spans(text: str, occupied: _Occupied) -> list[Span]:
     """Number words ("vinte e três", "mil e quinhentos reais", "meia hora")."""
     out = []
-    for start, end, value in numerals.find(text):
+    found = numerals.find(text)
+    taken = [(s, e) for s, e, _ in found]
+    ones = [(m.start(g), m.end(g)) for m in _ONE.finditer(text) for g in ("one", "hour") if m.group(g)]
+    found += [(s0, e0, Decimal(1)) for s0, e0 in ones if not any(s <= s0 < e for s, e in taken)]
+    for start, end, value in sorted(found):
         if occupied.overlaps(start, end):
             continue
         number = numerals.as_text(value)
         rest = text[end:]
+        # "duas e meia" arrives as 2.5: the half is already in the value
+        inner_half = value % 1 == Decimal("0.5") and fold(text[start:end]).endswith("meia")
+        whole = value == value.to_integral_value() or inner_half
+        clock = _CLOCK_AFTER.match(rest) if whole and 0 <= value < 24 else None
+        after_preposition = bool(_CLOCK_BEFORE.search(text[max(0, start - 8):start]))
+        if clock and (clock.group("part") or ((clock.group("h") or clock.group("half") or inner_half) and after_preposition)):
+            hour, part = int(value), fold(clock.group("part") or "")
+            hour = 0 if part == "noite" and hour == 12 else hour + 12 if part in {"tarde", "noite"} and hour < 12 else hour
+            end += clock.end()
+            occupied.add(start, end)
+            out.append(Span("time", text[start:end], start, end, f"time:{hour:02d}:{30 if clock.group('half') or inner_half else 0:02d}",
+                            _anchors(text, start, end)))
+            continue
         currency = _CURRENCY_AFTER.match(rest)
         unit = _UNIT_AFTER.match(rest)
         if currency:

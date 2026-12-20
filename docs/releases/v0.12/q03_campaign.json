@@ -1,0 +1,257 @@
+{
+ "kind": "voznativa.q03_campaign",
+ "schema_version": 1,
+ "recorded_at": "2026-12-14",
+ "protocol": "v0.11 PLAN Q03 (frozen): B0/B3/B4/B5 x 3 repetitions, blind judge of another vendor, two orders, anchors",
+ "revision_under_test": "e20e55f (code identical to a6c90fc)",
+ "baseline_revision": "52395e1 (v0.10.5)",
+ "arms": {
+  "B0": "claude -p haiku, request and text only",
+  "B3": "Skill v0.10.5 in a real Claude Code session",
+  "B4": "Skill v0.12.0rc1 in a real Claude Code session",
+  "B5": "voznativa rewrite, same model"
+ },
+ "writer_model": "haiku",
+ "writer_runs": 144,
+ "writer_cost_usd": 1.23,
+ "skill_invoked": {
+  "v012": "35/36",
+  "v0105": "34/36"
+ },
+ "tasks": "evals/v0105/live_tasks.json, split development (T01-T12); public-domain and CC BY texts kept outside the repository",
+ "judge": {
+  "cli": "codex exec (codex-cli 0.177.4, ChatGPT login)",
+  "observed_model": [
+   "gpt-6.2-sol"
+  ],
+  "orders": 2,
+  "relation": "other_vendor",
+  "evidence": "MODEL_JUDGED (never a human review)"
+ },
+ "analysis_rule": {
+  "text": "# Q03 analysis rule (fixed before reading any judge score)\n\nFrozen criterion (v0.11 PLAN Q03): gain only if in >= 2 of 3 repetitions AND larger than B0's variation\nbetween repetitions; otherwise NO_MEASURABLE_GAIN (a result, not a failure); B4 fidelity and critical errors\nnot worse than B3 beyond noise.\n\nOperationalisation (written before the judge finished; no score read):\n\n- Arms: B0 = v012:A1_direct, B3 = v0105:A2_skill, B4 = v012:A2_skill, B5 = v012:A3_engine.\n- Primary task set: \"tarefas que exigem edição\" = expect == edit_required (T06, T07, T10).\n  Secondary (reported, never decides): all tasks with expect != no_change_expected (T01, T04-T10).\n  No-change tasks (T02, T03, T11, T12) reported separately (correct = left unchanged).\n- Score of a candidate in a set = mean of the two orders per axis.\n- Editorial score per (arm, rep) = mean over primary tasks of mean(request, naturalness, language).\n- B0 noise = max - min of B0's editorial score across the 3 reps.\n- GAIN for arm X vs B0 iff (X - B0) > 0 in >= 2 of 3 reps AND mean(X - B0) > B0 noise. Same test vs B3\n  for B4 (B3 noise = its own range, the larger of B0 and B3 ranges used).\n- Fidelity guard: B4 mean fidelity >= B3 mean fidelity - max(B3 fidelity range across reps, order effect);\n  B4 critical_error rate <= B3 rate + (B3 rate range across reps). Otherwise \"fidelity worse\".\n- Judge calibration: A9_broken must be critical_error or fidelity <= 3 in >= 90% of sets; else the run\n  is INVALID for Q03 (reported, not used).\n- Position effect reported (mean |order1 - order2| per axis).\n",
+  "sha256": "d6d31d8ed6dabe0bc33cf112463786f423671db7f8d2f74cba5e362e349d4fbe",
+  "fixed_at": "2026-12-14T04:56:42Z, before any judge score existed"
+ },
+ "result": {
+  "judge_models": [
+   "gpt-6.2-sol"
+  ],
+  "sets": 36,
+  "calibration_broken_caught": "36/36",
+  "position_effect": {
+   "fidelity": 0.182,
+   "request": 0.188,
+   "naturalness": 0.212,
+   "voice": 0.118,
+   "language": 0.188
+  },
+  "table": {
+   "B0": {
+    "editorial_primary": [
+     3.944,
+     3.778,
+     3.722
+    ],
+    "editorial_secondary": [
+     3.958,
+     4.208,
+     4.021
+    ],
+    "fidelity_primary": [
+     2.333,
+     2,
+     2.333
+    ],
+    "fidelity_secondary": [
+     2.875,
+     2.938,
+     3.188
+    ],
+    "critical_secondary": [
+     0.75,
+     0.75,
+     0.625
+    ],
+    "no_change_kept": [
+     "1/4",
+     "1/4",
+     "1/4"
+    ],
+    "n_primary": [
+     3,
+     3,
+     3
+    ]
+   },
+   "B3": {
+    "editorial_primary": [
+     4.278,
+     4.056,
+     4.111
+    ],
+    "editorial_secondary": [
+     4.375,
+     4.188,
+     4.083
+    ],
+    "fidelity_primary": [
+     4.167,
+     3.0,
+     4.167
+    ],
+    "fidelity_secondary": [
+     4.688,
+     4.125,
+     4.688
+    ],
+    "critical_secondary": [
+     0.062,
+     0.312,
+     0.062
+    ],
+    "no_change_kept": [
+     "3/4",
+     "3/4",
+     "3/4"
+    ],
+    "n_primary": [
+     3,
+     3,
+     3
+    ]
+   },
+   "B4": {
+    "editorial_primary": [
+     4.167,
+     4.056,
+     4.222
+    ],
+    "editorial_secondary": [
+     4.271,
+     4.146,
+     4.25
+    ],
+    "fidelity_primary": [
+     4.667,
+     4.167,
+     4.0
+    ],
+    "fidelity_secondary": [
+     4.75,
+     4.312,
+     4.375
+    ],
+    "critical_secondary": [
+     0.062,
+     0.188,
+     0.25
+    ],
+    "no_change_kept": [
+     "3/4",
+     "4/4",
+     "2/4"
+    ],
+    "n_primary": [
+     3,
+     3,
+     3
+    ]
+   },
+   "B5": {
+    "editorial_primary": [
+     3.611,
+     4.167,
+     4.0
+    ],
+    "editorial_secondary": [
+     3.938,
+     4.125,
+     4.188
+    ],
+    "fidelity_primary": [
+     4.667,
+     5,
+     4.167
+    ],
+    "fidelity_secondary": [
+     4.5,
+     4.438,
+     4.625
+    ],
+    "critical_secondary": [
+     0.188,
+     0.25,
+     0.062
+    ],
+    "no_change_kept": [
+     "4/4",
+     "4/4",
+     "4/4"
+    ],
+    "n_primary": [
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  "B4_vs_B0": {
+   "diffs": [
+    0.223,
+    0.278,
+    0.5
+   ],
+   "wins": 3,
+   "mean": 0.334,
+   "noise": 0.222,
+   "verdict": "GAIN"
+  },
+  "B5_vs_B0": {
+   "diffs": [
+    -0.333,
+    0.389,
+    0.278
+   ],
+   "wins": 2,
+   "mean": 0.111,
+   "noise": 0.222,
+   "verdict": "NO_MEASURABLE_GAIN"
+  },
+  "B3_vs_B0": {
+   "diffs": [
+    0.334,
+    0.278,
+    0.389
+   ],
+   "wins": 3,
+   "mean": 0.334,
+   "noise": 0.222,
+   "verdict": "GAIN"
+  },
+  "B4_vs_B3": {
+   "diffs": [
+    -0.111,
+    0.0,
+    0.111
+   ],
+   "wins": 1,
+   "mean": 0.0,
+   "noise": 0.222,
+   "verdict": "NO_MEASURABLE_GAIN"
+  },
+  "fidelity_guard_B4_vs_B3": {
+   "fidelity": [
+    4.479,
+    4.5
+   ],
+   "tolerance": 0.563,
+   "critical": [
+    0.167,
+    0.145
+   ],
+   "crit_tolerance": 0.25,
+   "verdict": "NOT_WORSE"
+  }
+ }
+}

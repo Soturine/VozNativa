@@ -161,7 +161,9 @@ class DryRun(unittest.TestCase):
         code, out, err = e.cli("rewrite", "texto.txt", "--dry-run", "--attempts", "2",
                                "--candidates", "2", "--judge-cmd", e.cmd, "--judge-votes", "3")
         self.assertEqual(code, 0, err)
-        self.assertEqual(json.loads(out)["budget"]["max_provider_calls"], 16)
+        # integral round (VN-B): the judge may read each eligible candidate of an attempt, so the bound is
+        # attempts x candidates x (1 + votes x tries) = 2 x 2 x 7; it was 2 x (2 + 6) = 16, too low now
+        self.assertEqual(json.loads(out)["budget"]["max_provider_calls"], 28)
 
     def test_dry_run_starts_no_provider_even_when_configured(self):
         e = Env()

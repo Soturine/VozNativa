@@ -1,0 +1,89 @@
+{
+ "kind": "voznativa.word_check",
+ "instrument": "scripts/v012_word_check.py",
+ "documents": {
+  "original": "original.docx",
+  "copy": "copy.docx"
+ },
+ "word_version": "16.0",
+ "voznativa_extract": {
+  "summary": {
+   "paragraphs": 10,
+   "editable": 6,
+   "protected": 4
+  },
+  "text_complete": false,
+  "body": {
+   "tables": 1,
+   "tracked_insertions": 1,
+   "tracked_deletions": 1,
+   "comment_anchors": 1,
+   "note_references": 1,
+   "sections": 1
+  },
+  "unread_parts": [
+   "word/comments.xml",
+   "word/endnotes.xml",
+   "word/footer1.xml",
+   "word/footer2.xml",
+   "word/footer3.xml",
+   "word/footnotes.xml",
+   "word/header1.xml",
+   "word/header2.xml",
+   "word/header3.xml"
+  ],
+  "protected_reasons": [
+   "comment",
+   "footnote reference",
+   "mixed formatting",
+   "no text",
+   "tracked change"
+  ]
+ },
+ "edited": [
+  "p1"
+ ],
+ "voznativa_verified": "PASS",
+ "source_intact": true,
+ "observed": {
+  "original": {
+   "opened": true,
+   "error": null,
+   "paragraphs": 12,
+   "revisions": 2,
+   "comments": 1,
+   "footnotes": 1,
+   "tables": 1,
+   "pages": 1
+  },
+  "copy": {
+   "opened": true,
+   "error": null,
+   "paragraphs": 12,
+   "revisions": 2,
+   "comments": 1,
+   "footnotes": 1,
+   "tables": 1,
+   "pages": 1
+  }
+ },
+ "render_pages": {
+  "original": 1,
+  "copy": 1
+ },
+ "checks": {
+  "original_opens": true,
+  "copy_opens_without_repair": true,
+  "same_paragraphs": true,
+  "same_revisions": true,
+  "same_comments": true,
+  "same_footnotes": true,
+  "same_tables": true,
+  "same_pages": true,
+  "edit_read_back_by_word": true,
+  "other_paragraphs_identical": true,
+  "render_pages_equal": true,
+  "source_intact": true
+ },
+ "status": "PASS"
+}

@@ -264,9 +264,10 @@ _NEG_HEADS = frozenset({"nao", "nn"})
 _CLAUSE_BREAK = re.compile(r"[,;:—–()\[\]\n]|\s-\s")
 
 
-def _negation_shape(entry) -> tuple[int, int, list[int], bool]:
+def _negation_shape(entry) -> tuple[int, int, list[int], bool, bool]:
     """(heads, concord n-words, standalone n-words after something in their clause, a standalone n-word that
-    does not open the sentence)."""
+    does not open the sentence, an n-word labelled concord that sits in another clause than every head before
+    it)."""
     from .text import fold
     heads = sum(1 for m in entry.markers if m.category == "negation" and fold(m.phrase) in _NEG_HEADS)
     concord = sum(1 for m in entry.markers if m.category == "negation_concord")
@@ -279,7 +280,14 @@ def _negation_shape(entry) -> tuple[int, int, list[int], bool]:
                 late.append(m.start)
             if text[:m.start].strip(" \"'“«(—-"):
                 inner = True              # the sentence does not open with it ("Nunca vi" opens with it)
-    return heads, concord, late, inner
+    # integral round (CP5, literary fire trial): concord is labelled per sentence, so in "Se não tivesse X, por
+    # mais que tentasse, nada conseguiria" the "nada" counts as agreeing with a "não" of another clause; it
+    # negates its own clause, and removing that "não" kept the count equal
+    head_ends = [m.end for m in entry.markers if m.category == "negation" and fold(m.phrase) in _NEG_HEADS]
+    cross = any(m.category == "negation_concord" and head_ends and
+                all(_CLAUSE_BREAK.search(text[end:m.start]) for end in head_ends if end <= m.start)
+                for m in entry.markers)
+    return heads, concord, late, inner, cross
 
 
 # v0.11 (maintainer's contrast, "Não, espere." / "Não espere."): the same "não" is an answer when
@@ -313,12 +321,12 @@ def _negation_head_issues(src, out, alignment) -> list[dict]:
     for i, j, sim in alignment:
         if j is None or sim < ALIGN_MIN_SIMILARITY:
             continue
-        sh, sc, _, src_inner = _negation_shape(src.entries[i])
-        oh, oc, late, _ = _negation_shape(out.entries[j])
+        sh, sc, _, src_inner, src_cross = _negation_shape(src.entries[i])
+        oh, oc, late, _, _ = _negation_shape(out.entries[j])
         # added: the new head absorbs an n-word that negated on its own inside the sentence; when the n-word
         # opened the sentence ("Nunca vi isso" -> "Não vi isso nunca") it is the usual paraphrase
         added = oh > sh and oc > sc and src_inner
-        removed = oh < sh and oc < sc and late
+        removed = oh < sh and oc < sc and (late or src_cross)
         if added or removed:
             issues.append(_issue("negation_head_changed", "major",
                                  "a negation head ('não') was " + ("added" if added else "removed") +
@@ -1270,6 +1278,54 @@ def _privative_offsets(src, out, alignment) -> dict[tuple[int, int], int]:
     return offsets
 
 
+_TOKEN = re.compile(r"\w+", re.UNICODE)
+
+
+def _marker_replaces_a_word(src_entry, out_entry, label: str) -> bool:
+    """V011-GAP-36 (v0.12): every new occurrence of ``label`` in the candidate sentence stands exactly where one
+    source word stood, and that word was not itself a marker: a respelling or a word swap ("concerteza" ->
+    "com certeza"), as opposed to an insertion where no source word stood ("suporta" -> "provavelmente
+    suporta", frozen case mod-006). Token alignment only: no list, no distance threshold. A replacement can
+    still add modality ("vai" -> "deve"), so it is never accepted here; it becomes a question."""
+    from difflib import SequenceMatcher
+    s_tok = [(m.group(0).lower(), m.start(), m.end()) for m in _TOKEN.finditer(src_entry.sentence.text)]
+    c_tok = [(m.group(0).lower(), m.start(), m.end()) for m in _TOKEN.finditer(out_entry.sentence.text)]
+    s_marked = {k for k, (_, a, b) in enumerate(s_tok) if any(mk.start < b and a < mk.end for mk in src_entry.markers)}
+    ops = SequenceMatcher(None, [t for t, _, _ in s_tok], [t for t, _, _ in c_tok], autojunk=False).get_opcodes()
+    new = 0
+    for mk in out_entry.markers:
+        if mk.label != label:
+            continue
+        idx = [k for k, (_, a, b) in enumerate(c_tok) if a < mk.end and mk.start < b]
+        op = next((o for o in ops if idx and o[3] <= idx[0] < o[4]), None)
+        if op is None:
+            return False
+        tag, i1, i2, j1, j2 = op
+        if tag == "equal":
+            continue
+        if tag != "replace" or i2 - i1 != 1 or list(range(j1, j2)) != idx or i1 in s_marked:
+            return False
+        new += 1
+    return new > 0
+
+
+def _added_marker_only_replaces_words(src, out, alignment, label: str, delta: int) -> bool:
+    """Every aligned sentence that gains ``label`` gains it by replacement, and those gains are the whole
+    increase (a gain in a sentence no source aligns to keeps the alert critical)."""
+    gained = 0
+    for i, j, sim in alignment:
+        if j is None or sim < ALIGN_MIN_SIMILARITY:
+            continue
+        local = (_bucket(out.entries[j].signal_counts()).get(label, 0)
+                 - _bucket(src.entries[i].signal_counts()).get(label, 0))
+        if local <= 0:
+            continue
+        if not _marker_replaces_a_word(src.entries[i], out.entries[j], label):
+            return False
+        gained += local
+    return gained == delta
+
+
 def _signal_issues(src, out, alignment) -> list[dict]:
     issues = []
     before, after = _bucket(src.signal_counts()), _bucket(out.signal_counts())
@@ -1318,6 +1374,10 @@ def _signal_issues(src, out, alignment) -> list[dict]:
             severity = "major"
         direction = "added" if delta > 0 else "removed"
         extra = {}
+        if (severity == "critical" and category == "modality" and delta > 0
+                and _added_marker_only_replaces_words(src, out, alignment, label, delta)):
+            severity = "major"              # a question for the judge or a person, never an acceptance
+            extra["rewording"] = "word_replaced_by_marker"
         if severity == "critical" and label == "negation" and located_pair:
             i, j, local_delta = located_pair
             rewording = _negation_rewording(src.entries[i], out.entries[j], delta, local_delta)
@@ -1976,7 +2036,9 @@ def _local_containment(stems: set, out, index: dict) -> float:
         for j in index.get(stem, ()):
             counts[j] = counts.get(j, 0) + 1
     best = 0.0
-    for j in sorted(counts, key=counts.get, reverse=True)[:3]:
+    # integral round: ties broken by position. They followed the iteration order of a set of strings, which
+    # changes with PYTHONHASHSEED, so sentence_not_carried came and went between runs of the same input
+    for j in sorted(counts, key=lambda j: (-counts[j], j))[:3]:
         for k in (j - 1, j, j + 1):
             window = set(out.entries[j].stems)
             if 0 <= k < len(out.entries) and k != j:
@@ -2277,7 +2339,32 @@ def contextual_alerts(report: dict) -> list[dict]:
         return []
     major = [i for i in issues if i["severity"] == "major"]
     return [{"id": f"A{n + 1}", "code": i["code"], "severity": i["severity"], "message": i.get("message", ""),
-             "evidence": alert_evidence(i)} for n, i in enumerate(major)]
+             "evidence": alert_evidence(i), **({"source_excerpts": ex} if (ex := _lost_source_excerpts(i)) else {})}
+            for n, i in enumerate(major)]
+
+
+def _lost_source_excerpts(issue: dict) -> list[str]:
+    """VN-C (integral round): the passages of the ORIGINAL an alert says are gone from the candidate, taken
+    from the alert itself (no word list): the clause of a ``possible_omission``; the markers of a family whose
+    count fell (``before`` > ``after``), which are source-side examples."""
+    # only the omission's clause is the original's; possible_addition carries a clause of the candidate
+    if issue.get("code") == "possible_omission" and isinstance(issue.get("clause"), str) and issue["clause"].strip():
+        return [issue["clause"].strip()]
+    before, after = issue.get("before"), issue.get("after")
+    if isinstance(before, int) and isinstance(after, int) and before > after:
+        return [str(e) for e in issue.get("examples") or [] if str(e).strip()][:3]
+    return []
+
+
+def _addressed(excerpt: str, claims: list) -> bool:
+    """Some claim of the judge's inventory quotes the passage: every content word of it (all words when the
+    passage is only function words, as a marker like "se que" can be) inside one claim's ``source``, accents
+    and case folded, any order. Says the judge looked at the passage, not that its reading is right."""
+    every = set(words(fold(excerpt)))
+    need = {w for w in every if w not in STOPWORDS} or every
+    # a claim whose quote of the candidate is not in the candidate (judge.validate marks it) addresses nothing
+    return bool(need) and any(isinstance(c, dict) and not c.get("candidate_quote_not_found")
+                              and need <= set(words(fold(str(c.get("source") or "")))) for c in claims)
 
 
 def _resolve_alerts(merged: dict, report: dict, judgment: dict) -> dict:
@@ -2288,7 +2375,15 @@ def _resolve_alerts(merged: dict, report: dict, judgment: dict) -> dict:
     got = [(q, answers.get(q["id"]) or {}) for q in questions]
     verdicts = [a.get("label") if a.get("label") in ALERT_LABELS and str(a.get("reason", "")).strip() else None
                 for _, a in got]
-    record = [{"id": q["id"], "code": q["code"], "label": v} for (q, _), v in zip(got, verdicts)]
+    # VN-C (integral round): "acceptable" for a passage the candidate lost counts only when the judge's own
+    # claim inventory addresses that passage; a judge that lists only the easy claims leaves it for a person.
+    claims = judgment.get("claims") or []
+    unaddressed = [i for i, ((q, _), v) in enumerate(zip(got, verdicts))
+                   if v == "acceptable" and not all(_addressed(e, claims) for e in q.get("source_excerpts") or [])]
+    record = [{"id": q["id"], "code": q["code"], "label": v, **({"unaddressed_in_claims": True} if i in unaddressed
+                                                                else {})}
+              for i, ((q, _), v) in enumerate(zip(got, verdicts))]
+    verdicts = [None if i in unaddressed else v for i, v in enumerate(verdicts)]
     merged["alert_answers"] = record
     if "violation" in verdicts:
         merged.update(status="fail", semantic_equivalence="violated", safe_to_auto_accept=False, requires=[])

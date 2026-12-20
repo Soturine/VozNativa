@@ -25,11 +25,12 @@ def state(entry, op, **kw):
     return decide(entry, op, **kw).state
 
 
+OPS = ("PROCESS_LOCAL", "EXPORT_SAMPLES", "PUBLISH_DERIVATIVES", "SEND_TO_EXTERNAL_MODEL", "TRAIN_MODEL")
+
+
 class LicenceFamilies(unittest.TestCase):
     def test_the_families_differ_where_they_should(self):
-        rows = {code: {op: state(source(code), op) for op in ("PROCESS_LOCAL", "EXPORT_SAMPLES",
-                                                                "PUBLISH_DERIVATIVES", "SEND_TO_EXTERNAL_MODEL",
-                                                                "TRAIN_MODEL")}
+        rows = {code: {op: state(source(code), op) for op in OPS}
                 for code in ("CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "CC-BY-NC-4.0", "CC-BY-ND-4.0", "none_stated",
                              "unknown", "research_only")}
         self.assertEqual(rows["CC0-1.0"], dict.fromkeys(rows["CC0-1.0"], "ALLOWED"))
@@ -46,6 +47,14 @@ class LicenceFamilies(unittest.TestCase):
         # the two undecidable codes share the state but say different things
         self.assertNotEqual(decide(source("none_stated"), "PROCESS_LOCAL").reasons,
                             decide(source("unknown"), "PROCESS_LOCAL").reasons)
+
+    def test_public_domain_needs_its_basis(self):
+        # integral round (CP5): texts whose author died long ago are free, but "public domain" is a claim about a
+        # jurisdiction and a date, not a licence; without the stated basis nothing is presumed
+        based = source("public-domain")
+        based["license"]["public_domain_basis"] = "BR: author died 1899 (Lei 9.610/1998, art. 41); US: per host"
+        self.assertEqual({op: state(based, op) for op in OPS}, dict.fromkeys(OPS, "ALLOWED"))
+        self.assertEqual({state(source("public-domain"), op) for op in OPS}, {"UNKNOWN"})
 
     def test_non_commercial_terms_deny_a_commercial_purpose(self):
         self.assertEqual(state(source("CC-BY-NC-4.0"), "PROCESS_LOCAL", purpose="commercial"), "DENIED")

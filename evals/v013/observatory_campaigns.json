@@ -1,0 +1,117 @@
+{
+ "kind": "voznativa.observatory_campaigns",
+ "schema_version": 1,
+ "note": "Measurements after v0.10.5 that have their own protocol: one card each, never summed with each other or with the offline table. Every number is copied from the document in 'source'; status uses the repository's enums (NOT_RUN when nothing ran).",
+ "campaigns": [
+  {
+   "id": "q03-v012",
+   "title": "Ganho editorial (Q03)",
+   "version": "0.12.0rc1",
+   "revision": "a6c90fc",
+   "status": "NO_MEASURABLE_GAIN",
+   "result": "Skill sobre o modelo sozinho: +0,33 em 3 de 3 repetições (ruído 0,22), ganho. Skill 0.12 sobre Skill 0.10.5: 0,00, sem ganho medido. Engine sobre o modelo sozinho: sem ganho medido. Fidelidade não piorou.",
+   "protocol": "12 tarefas de desenvolvimento × 3 repetições, redator haiku, juiz cego de outro fornecedor (codex) em duas ordens, âncora quebrada pega 36/36; US$ 1,23 de redator",
+   "limits": "só 3 tarefas exigem edição; o juiz é um modelo, não revisão humana",
+   "source": "docs/releases/v0.12/QUALIFICATION.md"
+  },
+  {
+   "id": "word-v012",
+   "title": "Cópia de DOCX aberta no Word real",
+   "version": "0.12.0rc1",
+   "revision": "a6c90fc",
+   "status": "PASS",
+   "result": "Word escreveu o original; original e cópia abrem sem reparo; contagens, releitura e PDF conferidos. Na rodada integral, o mesmo documento confirmou a leitura de cabeçalho, nota e comentário (--other-parts).",
+   "protocol": "scripts/v012_word_check.py, documento sintético",
+   "limits": "um documento (n = 1); Windows; LibreOffice e macOS não rodados",
+   "source": "docs/releases/v0.12/QUALIFICATION.md; docs/releases/v0.13/AUDIT.md"
+  },
+  {
+   "id": "judge-qual-v013",
+   "title": "Qualificação do juiz de fidelidade",
+   "version": "rodada integral",
+   "revision": "aa1ec94",
+   "status": "PASS",
+   "result": "Mesmo caminho do engine, 39 pares, 2 repetições. haiku: violações aceitas 0 de 44, paráfrases legítimas 27 de 34 aceitas. Codex (outro fornecedor): violações aceitas 0 de 44, legítimas 31 de 34 aceitas, 2 bloqueadas. Os dois pegam ordem temporal invertida, condição invertida e conteúdo trocado que o gate não sinaliza.",
+   "protocol": "scripts/v013_judge_qualification.py, pares sintéticos rotulados, mesmo caminho do engine (gate, alertas, juiz)",
+   "limits": "pares escritos pelo agente (desenvolvimento, não holdout); um rótulo discutível (alcance da exceção em vnc1-L1); nenhum juiz substitui revisão humana",
+   "source": "docs/releases/v0.13/AUDIT.md"
+  },
+  {
+   "id": "gap34-v013",
+   "title": "Contrato de condensação no redator (GAP-34)",
+   "version": "rodada integral",
+   "revision": "c0009f1",
+   "status": "INCONCLUSIVE",
+   "result": "Juiz abaixo do piso pré-registrado: 8 de 8 âncoras quebradas pegas, 5 de 8 fiéis limpas (mínimo 6). Pela regra, inconclusivo; o redator do produto não muda. Na leitura, 2 das 3 âncoras reprovadas estavam erradas por autoria, e a maioria dos críticos era detalhe aparado de fato composto.",
+   "protocol": "8 condensações e 2 controles novos, redator haiku, 3 repetições intercaladas, juiz codex cego por fato, qualificado por âncoras",
+   "limits": "conjunto interno de desenvolvimento; fatos anotados como unidades compostas; braço medido pelo prompt, não pelo engine inteiro",
+   "source": "docs/releases/v0.13/AUDIT.md"
+  },
+  {
+   "id": "technical-v013",
+   "title": "Fidelidade em texto técnico e científico",
+   "version": "rodada integral",
+   "revision": "aa1ec94",
+   "status": "PARTIAL",
+   "result": "13 fenômenos (causa, hedge, unidade, amostra, nome científico, significância, limite, obrigação, intenção, relativo, opção de comando, limitação): violações aceitas 0 de 26. Paráfrases: 19 de 26 aceitas; os 4 bloqueios vieram do gate — unidade por extenso (corrigida depois) e hedge reescrito (registrado, exige texto real).",
+   "protocol": "scripts/v013_judge_qualification.py, evals/v013/judge_pairs_technical.json, juiz haiku, 2 repetições",
+   "limits": "pares sintéticos do agente; nenhum texto técnico real; normas acadêmicas não registradas (fonte primária não vista)",
+   "source": "docs/releases/v0.13/AUDIT.md"
+  },
+  {
+   "id": "r9-literary-v013",
+   "title": "Prova de fogo em mais oito autores (R9, corpus literário novo)",
+   "version": "rodada integral",
+   "revision": "7dcaa67",
+   "status": "PASS",
+   "result": "120 trechos de 12 obras em domínio público (romance, conto, relato de viagem, conto infantil, verso, memórias): 593 de 598 desfechos corretos na candidata anterior; achou 2 negações retiradas sem sinal, corrigidas na regra geral (595 de 598 depois). No corpus de 427 textos, que não serviu para escrever a regra, 1.625 → 1.627.",
+   "protocol": "scripts/v0105_offline_campaign.py sem mudança; scripts/v013_build_literary_corpus.py; fonte gutenberg-ptbr-dominio-publico",
+   "limits": "o conjunto literário virou desenvolvimento depois de usado; trechos de uma obra não são amostras independentes; ortografia anterior à reforma",
+   "source": "docs/releases/v0.13/AUDIT.md"
+  },
+  {
+   "id": "drift-v013",
+   "title": "Voice Drift: autor ou gênero?",
+   "version": "rodada integral",
+   "revision": "7dcaa67",
+   "status": "PARTIAL",
+   "result": "Limiar 2,0, obra inédita do mesmo autor e gênero já visto: 5,9% dos trechos sinalizados. Outro autor no mesmo gênero (romance): 31,9%. Outro gênero do mesmo autor: 20,6%. Acadêmico e jurídico contra perfil literário: 59% e 70%. O drift separa gênero bem e autor pouco.",
+   "protocol": "scripts/experiments/v013_drift_calibration.py, deixa-uma-obra-de-fora nos 3 autores com mais de uma obra; 8 autores de prosa em domínio público",
+   "limits": "literatura dos séculos XIX e XX; sinal de revisão, não identidade nem autoria; sem autor contemporâneo consentido",
+   "source": "docs/releases/v0.13/AUDIT.md"
+  },
+  {
+   "id": "human-review",
+   "title": "Revisão humana cega",
+   "version": "todas",
+   "revision": "",
+   "status": "NOT_RUN",
+   "result": "Nenhuma pessoa independente avaliou saídas às cegas. Um juiz de modelo não substitui essa revisão.",
+   "protocol": "",
+   "limits": "depende de pessoas reais",
+   "source": "docs/releases/v0.13/EXECUTION_STATE.md"
+  },
+  {
+   "id": "independent-holdout",
+   "title": "Holdout independente",
+   "version": "todas",
+   "revision": "",
+   "status": "NOT_RUN",
+   "result": "Não há conjunto escrito por terceiros e mantido fora do desenvolvimento. Os conjuntos internos são prospectivos e escritos pelo próprio agente.",
+   "protocol": "",
+   "limits": "depende de pessoas reais",
+   "source": "docs/releases/v0.13/EXECUTION_STATE.md"
+  },
+  {
+   "id": "ci-candidate",
+   "title": "CI remoto na candidata",
+   "version": "rodada integral",
+   "revision": "",
+   "status": "NOT_RUN",
+   "result": "O CI remoto só roda uma vez, no fim, com autorização específica. A última rodada foi a da 0.12.0rc1 (8/8).",
+   "protocol": "",
+   "limits": "inclui o teste de PTY em Linux real",
+   "source": "docs/releases/v0.13/EXECUTION_STATE.md"
+  }
+ ]
+}
