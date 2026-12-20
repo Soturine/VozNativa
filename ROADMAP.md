@@ -337,6 +337,15 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] templates de documento, Voice Profile v3 e piloto de voz, Observatory com dados da 0.11/0.12 (adiados na 0.12)
 - [ ] avaliações de flexibilidade e ablações agente puro × Skill × engine com custo
 
+## v0.13.0 — release candidate `0.13.0rc1` (`docs/releases/v0.13/`)
+- [x] fidelidade e juiz: VN-C (inventário cita o trecho perdido), VN-B, citação inventada no julgamento, rejeição não rejulgada; juiz qualificado em pares sintéticos (0 falso aceite em violações)
+- [x] determinismo do `compare` sob `PYTHONHASHSEED`; DOCX `--other-parts` e `text_complete` honesto
+- [x] leitura: negação entre orações, unidades e horas por extenso, "uma hora e meia", ano de citação com letra, palavras de chat com caixa, concordância de plural pela classe da palavra seguinte
+- [x] Skill instalada com todos os documentos que cita, testada numa instalação real
+- [x] corpora novos fora do repositório: literatura em domínio público, notícias (CC BY 4.0), discussões científicas (CC BY por artigo); R9 nos quatro
+- [x] medidos e não adotados: Voice Profile v3, hook `Stop` exigindo `compare`, roteador de notícias
+- [ ] para a estável: Q05, revisão humana cega, holdout independente; normas ABNT conferidas no catálogo oficial
+
 ## Research track — Optional Model / Adapter
 - [x] arquitetura e gates documentados
 - [ ] candidate generation + reranking

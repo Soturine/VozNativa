@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased (integral round from 0.12.0rc1; not tagged)
+## 0.13.0rc1 — release candidate (2026-12-20; not on PyPI)
 
-Integration branch `evolution/integral-voznativa-v1`: PR #7 (0.12.0rc1) plus PR #8 (adaptive methodology). Plan, criteria and findings in `docs/releases/v0.13/`. Not stable: Q05 and real people (blind review, independent holdout) still decide.
+Release candidate, not stable. Integral round from 0.12.0rc1 (which was never tagged), merged into `main` as PR #9: PR #7 (0.12.0rc1) plus PR #8 (adaptive methodology). Final CI #136, 8/8. Plan, criteria and findings in `docs/releases/v0.13/`. Not stable: Q05 and real people (blind review, independent holdout) still decide.
 
 ### Added
 - `scripts/v013_judge_qualification.py` and `evals/v013/judge_pairs.json` (39 synthetic minimal pairs): the engine's fidelity judge measured, through the engine's own path, on labelled violations (dropped or inverted conditions and exceptions, time order, swapped content and roles) and legitimate paraphrases; false accepts and false blocks per phenomenon, judge errors apart. haiku: 0 of 44 violations accepted, 1 of 34 paraphrases rejected (development pairs, not a holdout).
