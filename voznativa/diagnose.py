@@ -203,7 +203,10 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
         # ("os lotes C, E e G", "o lote A a ser enviado") differ in case; auto_fix
         # deleted the conjunction.
         label = len(word) == 1 and m.group(1) != second
-        if word in LEGIT_REPEATS or symbol or label or (m.group(1)[:1].isupper() and second[:1].isupper()):
+        # integral round: a lower-case word before a capital mid-sentence is a word and the start of a name
+        # ("são São Paulo", "é É Pequeno"); the other order ("Mas mas") is still a slip
+        name_follows = m.group(1)[:1].islower() and second[:1].isupper()
+        if word in LEGIT_REPEATS or symbol or label or name_follows or (m.group(1)[:1].isupper() and second[:1].isupper()):
             # reduplicated names ("Dee Dee", "Boutros Boutros-Ghali"), grammatical pairs, symbols ("x x")
             continue
         if artistic:

@@ -25,6 +25,18 @@ class ErrorClasses(unittest.TestCase):
         found = classes("O relatório foi enviado para o o cliente ontem.")
         self.assertIn(("formal_error", "repeated_word"), found)
 
+    def test_a_word_before_a_proper_name_that_starts_the_same_is_not_repeated(self):
+        # integral round, news corpus: "os destinos são São Paulo..." was an ERROR_CONFIRMED with auto_fix that
+        # would delete the verb; the capital starts a name, mid-sentence
+        for text in ("As escalas do cruzeiro são São Luís, Fortaleza e Natal.",
+                     "O ponto de partida da trilha é É Pequeno, um povoado do interior."):
+            with self.subTest(text=text):
+                self.assertNotIn(("formal_error", "repeated_word"), classes(text))
+        # controls: the capital first (sentence start) or the same case stay a slip; one-letter pairs are DF-06's
+        for text in ("Mas mas a feira abre às oito horas.", "As vendas são são maiores no verão."):
+            with self.subTest(text=text):
+                self.assertIn(("formal_error", "repeated_word"), classes(text))
+
     def test_reduplication_that_is_portuguese_is_not_an_error(self):
         self.assertEqual(classes("Ele chegou bem bem cedo e saiu logo logo depois."), set())
 
