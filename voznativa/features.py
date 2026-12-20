@@ -19,6 +19,25 @@ CHAT_ABBREVIATIONS = frozenset({
 CONTRACTIONS = frozenset({"pra", "pro", "pros", "pras", "tá", "tô", "tamo", "né", "cê", "num", "numa", "dum", "duma"})
 FIRST_PERSON = frozenset({"eu", "meu", "minha", "meus", "minhas", "comigo", "nós", "nosso", "nossa", "a gente"})
 
+_TOKEN = re.compile(r"\w+", re.UNICODE)
+_SENTENCE_END = ".!?:\n—\"“«"
+
+
+def chat_tokens(text: str) -> list[str]:
+    """Folded words written as chat words can be: lower case, or capitalised only where a sentence starts.
+
+    Abbreviations and contractions are counted from these (v0.11 debt A-34): after ``fold`` alone "RS" (the state)
+    counted as "rs" (laughter) and "plano Pro" as the contraction "pro"."""
+    out = []
+    for m in _TOKEN.finditer(text):
+        word = m.group(0)
+        before = text[:m.start()].rstrip()
+        opens = not before or before[-1] in _SENTENCE_END
+        if word.islower() or (opens and word[:1].isupper() and (len(word) == 1 or word[1:].islower())):
+            out.append(fold(word))
+    return out
+
+
 FEATURES = [
     "sentence_words_mean", "sentence_words_stdev", "comma_per_100w", "semicolon_per_100w",
     "colon_per_100w", "em_dash_per_100w", "ellipsis_per_100w", "question_per_sentence",
@@ -37,6 +56,7 @@ def vector(text: str) -> dict[str, float]:
     lines = [ln for ln in text.splitlines() if ln.strip()]
     sents = [s for s in sentences(text) if s.kind == "prose"]
     folded_contractions = {fold(c) for c in CONTRACTIONS}
+    chat = chat_tokens(text)
     return {
         "sentence_words_mean": a["sentence_words_mean"],
         "sentence_words_stdev": a["sentence_words_stdev"],
@@ -53,8 +73,8 @@ def vector(text: str) -> dict[str, float]:
         "mente_per_100w": per_100(a["mente_count"], n_words),
         "metadiscourse_per_100w": per_100(a["metadiscourse_count"], n_words),
         "connector_per_100w": per_100(sum(a["connector_counts"].values()), n_words),
-        "abbreviation_per_100w": per_100(sum(t in CHAT_ABBREVIATIONS for t in tokens), n_words),
-        "contraction_per_100w": per_100(sum(t in folded_contractions for t in tokens), n_words),
+        "abbreviation_per_100w": per_100(sum(t in CHAT_ABBREVIATIONS for t in chat), n_words),
+        "contraction_per_100w": per_100(sum(t in folded_contractions for t in chat), n_words),
         "first_person_per_100w": per_100(sum(t in {fold(w) for w in FIRST_PERSON} for t in tokens)
                                          + len(re.findall(r"\ba gente\b", low)), n_words),
         "lowercase_start_ratio": round(sum(1 for s in sents if s.text[:1].islower()) / max(1, len(sents)), 3),

@@ -337,7 +337,10 @@ _UNIT_AFTER = re.compile(rf"\s+({_UNIT_ALT})(?![\w/])", re.I)
 _HALF_AFTER = re.compile(r"\s+e\s+mei[oa]\b(?!\s+ambiente)", re.I)
 # integral round: an hour in words is a clock time like its digits ("às oito horas" = "às 8h"): with "horas" only
 # after às/das/pelas (else "leva oito horas" is a duration), with "da manhã/tarde/noite" always
-_CLOCK_BEFORE = re.compile(r"(?:^|\W)(?:[àa]s|das|pelas)\s+$", re.I)
+_CLOCK_BEFORE = re.compile(r"(?:^|\W)(?:[àa]s|à|das?|pelas?)\s+$", re.I)  # "à uma", "da uma", "pela uma"
+# v0.11 debt: a lone "um"/"uma" is an article for ``numerals``; before a unit ("uma hora", "um quilo") or as the hour
+# after à/da/pela ("à uma e meia") it is the number one
+_ONE = re.compile(rf"\b(?P<one>um|uma)\b(?=\s+(?:{_UNIT_ALT})(?![\w/]))|(?<!\w)(?:à|da|pela)\s+(?P<hour>uma)\b", re.I)
 _CLOCK_AFTER = re.compile(r"(?P<h>\s+horas?)?(?P<half>\s+e\s+meia\b)?"
                           r"(?:\s+da\s+(?P<part>manh[ãa]|tarde|noite|madrugada)\b)?", re.I)
 
@@ -352,18 +355,26 @@ def _plus_half(raw: str) -> str:
 def _numeral_spans(text: str, occupied: _Occupied) -> list[Span]:
     """Number words ("vinte e três", "mil e quinhentos reais", "meia hora")."""
     out = []
-    for start, end, value in numerals.find(text):
+    found = numerals.find(text)
+    taken = [(s, e) for s, e, _ in found]
+    ones = [(m.start(g), m.end(g)) for m in _ONE.finditer(text) for g in ("one", "hour") if m.group(g)]
+    found += [(s0, e0, Decimal(1)) for s0, e0 in ones if not any(s <= s0 < e for s, e in taken)]
+    for start, end, value in sorted(found):
         if occupied.overlaps(start, end):
             continue
         number = numerals.as_text(value)
         rest = text[end:]
-        clock = _CLOCK_AFTER.match(rest) if value == value.to_integral_value() and 0 <= value <= 23 else None
-        if clock and (clock.group("part") or (clock.group("h") and _CLOCK_BEFORE.search(text[max(0, start - 8):start]))):
+        # "duas e meia" arrives as 2.5: the half is already in the value
+        inner_half = value % 1 == Decimal("0.5") and fold(text[start:end]).endswith("meia")
+        whole = value == value.to_integral_value() or inner_half
+        clock = _CLOCK_AFTER.match(rest) if whole and 0 <= value < 24 else None
+        after_preposition = bool(_CLOCK_BEFORE.search(text[max(0, start - 8):start]))
+        if clock and (clock.group("part") or ((clock.group("h") or clock.group("half") or inner_half) and after_preposition)):
             hour, part = int(value), fold(clock.group("part") or "")
             hour = 0 if part == "noite" and hour == 12 else hour + 12 if part in {"tarde", "noite"} and hour < 12 else hour
             end += clock.end()
             occupied.add(start, end)
-            out.append(Span("time", text[start:end], start, end, f"time:{hour:02d}:{30 if clock.group('half') else 0:02d}",
+            out.append(Span("time", text[start:end], start, end, f"time:{hour:02d}:{30 if clock.group('half') or inner_half else 0:02d}",
                             _anchors(text, start, end)))
             continue
         currency = _CURRENCY_AFTER.match(rest)

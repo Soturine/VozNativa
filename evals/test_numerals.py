@@ -104,5 +104,28 @@ class ClockTimeInWords(unittest.TestCase):
         self.assertNotEqual(keys("A viagem leva oito horas."), keys("A viagem leva 8h."))
 
 
+
+class OneAndHalfHours(unittest.TestCase):
+    """v0.11 technical debt: "uma hora e meia" produced no span (a lone "uma" is skipped as an article) and "às duas e
+    meia" was the number 2.5, so "1,5 hora" or "às 2h30" in a rewrite read as added or missing information."""
+
+    def test_one_before_a_unit_is_a_quantity(self):
+        self.assertEqual(keys("A reunião dura uma hora e meia."), keys("A reunião dura 1,5 hora."))
+        self.assertEqual(keys("A reunião dura uma hora."), keys("A reunião dura 60 minutos."))
+        self.assertEqual(keys("Comprei um quilo de feijão."), keys("Comprei 1 kg de feijão."))
+        self.assertEqual(compare("A reunião dura uma hora e meia.", "A reunião dura 90 minutos.")["status"],
+                         "no_deterministic_issues")
+        # an article stays an article, also after a word that ends like a preposition ("ainda uma", found by R9)
+        self.assertEqual(keys("Comprei uma casa."), [])
+        self.assertEqual(keys("Resta porém ainda uma dificuldade."), [])
+
+    def test_a_half_hour_in_words_after_a_preposition_is_a_clock_time(self):
+        for words, digits in (("às duas e meia", "às 2h30"), ("à uma e meia", "à 1h30"), ("à uma hora", "à 1h")):
+            with self.subTest(words=words):
+                self.assertEqual(keys(f"O ônibus sai {words}."), keys(f"O ônibus sai {digits}."))
+        self.assertEqual(compare("O ônibus sai às duas e meia.", "O ônibus sai às 3h30.")["status"], "fail")
+        # a distance of one hour is a duration, not a clock time
+        self.assertEqual(keys("A cidade fica a uma hora daqui."), keys("A cidade fica a 60 minutos daqui."))
+
 if __name__ == "__main__":
     unittest.main()
