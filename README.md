@@ -190,7 +190,7 @@ A pasta instalada deve se chamar `voznativa`. O procedimento que o agente segue 
 
 ## CLI
 
-`voznativa --help` lista os 39 subcomandos. Os mais usados:
+`voznativa --help` lista os 40 subcomandos. Os mais usados:
 
 | Comando | Para quê |
 |---|---|
@@ -209,6 +209,7 @@ A pasta instalada deve se chamar `voznativa`. O procedimento que o agente segue 
 | `integrity TEXTO` | auditoria de caracteres; exit 2 quando há algo suspeito |
 | `corpus list \| permissions \| prepare \| evaluate` | Corpus Registry e política de dados |
 | `review` / `blind-*` | revisão humana assinada e revisão cega pareada |
+| `genres resolve "GÊNERO" \| list` | catálogo aberto de gêneros: o que preservar, o que é legítimo e o que uma edição quebra, para qualquer gênero nomeado em texto livre (híbrido traz mais de uma convenção; gênero novo, caminho genérico); referência, nunca regra (v0.14) |
 | `atlas query \| suggest \| coverage \| places \| orthography` | atlas linguístico: variação atestada por lugar, época e modalidade, com fonte e amostra; abstém-se onde a evidência não chega; marcas ortográficas datadas como sinais (v0.14) |
 | `standards list \| resolve` / `rubric TEXTO --document-profile P` | qual edição de norma, edital ou cartilha vale para o documento na data dele; critérios objetivos checados só onde verificados, nunca nota ([normas](docs/releases/v0.8/DOCUMENT_STANDARDS.md)) |
 | `evaluate DATASET` | avaliação com splits, eixos separados, proveniência e verificação do registro ([protocolo](docs/releases/v0.8/EVAL_PROTOCOL.md)) |

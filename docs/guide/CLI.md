@@ -7,12 +7,12 @@ Códigos de saída do `compare` (e do `rewrite` com `--judgment`): 0 `identical`
 ## `voznativa`
 
 ```text
-usage: voznativa [-h] [--version] {doctor,docx,packs,knowledge,pdf,config,demo,rubric,standards,atlas,evaluate,ledger,compare,review,blind-tasks,blind-review,blind-summary,judge-prompt,plan,integrity,diagnose,patterns,analyze,audit,region,regional,drift,eval,benchmark,route,context,refs,project,ground,profile,corpus,contract,rewrite-prompt,rewrite} ...
+usage: voznativa [-h] [--version] {doctor,docx,packs,knowledge,pdf,config,demo,rubric,standards,genres,atlas,evaluate,ledger,compare,review,blind-tasks,blind-review,blind-summary,judge-prompt,plan,integrity,diagnose,patterns,analyze,audit,region,regional,drift,eval,benchmark,route,context,refs,project,ground,profile,corpus,contract,rewrite-prompt,rewrite} ...
 
 VozNativa PT-BR voice engine
 
 positional arguments:
-  {doctor,docx,packs,knowledge,pdf,config,demo,rubric,standards,atlas,evaluate,ledger,compare,review,blind-tasks,blind-review,blind-summary,judge-prompt,plan,integrity,diagnose,patterns,analyze,audit,region,regional,drift,eval,benchmark,route,context,refs,project,ground,profile,corpus,contract,rewrite-prompt,rewrite}
+  {doctor,docx,packs,knowledge,pdf,config,demo,rubric,standards,genres,atlas,evaluate,ledger,compare,review,blind-tasks,blind-review,blind-summary,judge-prompt,plan,integrity,diagnose,patterns,analyze,audit,region,regional,drift,eval,benchmark,route,context,refs,project,ground,profile,corpus,contract,rewrite-prompt,rewrite}
     doctor              check the installation (no network, reads no text); exit 1 when something
                         will not work
     docx                Word documents: extract the editable paragraphs, apply edits to a new
@@ -31,6 +31,8 @@ positional arguments:
                         where verified, subjective ones listed for judgment; never a score
     standards           Standards Registry: registered editais, manuals, norms and rubrics, and
                         which edition applies to a document (never the latest by default)
+    genres              open genre catalogue: conventions (what to keep, what is legitimate, what
+                        an edit breaks) for any genre named in free text; reference, never a rule
     atlas               linguistic atlas: attested variation by place, period and modality, with
                         sources; abstains where the evidence does not reach; dated spelling
                         markers
@@ -656,6 +658,42 @@ options:
                    authenticity
   --replay RUN     re-execute a recorded run with the code and inputs of its revision; exit 0
                    REPRODUCED, 1 DIFFERENT, 3 NOT_REPLAYABLE
+```
+
+## `voznativa genres`
+
+```text
+usage: voznativa genres [-h] {resolve,list} ...
+
+positional arguments:
+  {resolve,list}
+    resolve       catalogue entries a free-text genre resembles (several for a hybrid, none for a
+                  new one, with the generic path); exit 2 when unknown
+    list          catalogue entries by family
+
+options:
+  -h, --help      show this help message and exit
+```
+
+### `voznativa genres list`
+
+```text
+usage: voznativa genres list [-h]
+
+options:
+  -h, --help  show this help message and exit
+```
+
+### `voznativa genres resolve`
+
+```text
+usage: voznativa genres resolve [-h] genre
+
+positional arguments:
+  genre       e.g. "crônica de humor para newsletter"
+
+options:
+  -h, --help  show this help message and exit
 ```
 
 ## `voznativa ground`

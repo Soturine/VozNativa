@@ -1,0 +1,216 @@
+# Open genre catalogue (v0.14, B3). Reference material for the agent, never a gate and never a closed list:
+# any genre the user names is accepted as free text; the catalogue retrieves the entries that resemble it
+# (several for a hybrid, none for something new, with a generic path). Statements were written for the project
+# from general editorial practice; they are E1 (authored), not norms, and a destination's own guide wins.
+# Fields: names (aliases, matched without accents), keep (what an edit must preserve), legitimate (features
+# that look like errors and are not), risks (edits that damage the genre), fidelity (facts that matter most).
+schema_version: 1
+kind: voznativa.genre_catalogue
+evidence_level: E1
+generic:
+  keep: [“o que o texto afirma, nega, condiciona e atribui”, “a voz e o registro do autor, salvo pedido”]
+  risks: [“impor convenções de outro gênero”, “trocar escolha expressiva por forma 'correta' sem pedido”]
+  note: "gênero não reconhecido: declare a hipótese, preserve fatos e voz, e pergunte quando a convenção mudar a decisão"
+entries:
+  # ---------------------------------------------------------------- literário
+  - id: romance
+    family: literario
+    names: [romance, novela, romance histórico, romance policial, suspense, thriller, fantasia, ficção científica,
+            romance regionalista, romance realista, romance de formação, ficção]
+    keep: [voz do narrador e de cada personagem, ponto de vista, ritmo e extensão dos parágrafos, ambiguidade deliberada]
+    legitimate: [oralidade e variedade na fala de personagem, frase fragmentada, repetição expressiva, narrador não confiável, fluxo de consciência]
+    risks: [uniformizar as falas, explicar o que o texto sugere, modernizar grafia de época sem pedido]
+    fidelity: [quem faz o quê a quem, ordem dos acontecimentos, o que cada personagem sabe]
+  - id: conto
+    family: literario
+    names: [conto, conto curto, microconto, minicontos, narrativa curta]
+    keep: [economia e final, voz, efeito de surpresa ou suspensão]
+    legitimate: [elipse, final aberto, repetição]
+    risks: [acrescentar explicação, fechar o que o final deixa aberto]
+    fidelity: [acontecimentos e falas]
+  - id: cronica
+    family: literario
+    names: [crônica, cronica, crônica de humor, crônica lírica, crônica jornalística, crônica argumentativa]
+    keep: [tom pessoal e conversa com o leitor, humor ou lirismo, referência ao cotidiano]
+    legitimate: [primeira pessoa, coloquialismo, digressão]
+    risks: [transformar em notícia ou ensaio impessoal, cortar a digressão que faz o efeito]
+    fidelity: [fatos citados do cotidiano, datas e nomes]
+  - id: poesia
+    family: literario
+    names: [poema, poesia, soneto, versos livres, haicai, cordel, trova, quadra, letra de música, canção]
+    keep: [quebra de verso e estrofe, métrica e rima quando houver, sonoridade, pontuação expressiva]
+    legitimate: [inversão sintática, licença poética, ausência de pontuação, repetição, neologismo]
+    risks: [reescrever verso como prosa, “corrigir” concordância poética, perder rima ou métrica]
+    fidelity: [imagens e referências; nada de verso novo sem pedido]
+  - id: teatro
+    family: literario
+    names: [teatro, peça, dramaturgia, roteiro, roteiro de cinema, roteiro de vídeo, roteiro de podcast, diálogo de jogo, esquete]
+    keep: [rubricas, nomes de personagem e marcação de fala, cabeçalhos de cena, ritmo das réplicas]
+    legitimate: [fala oral com hesitação, interrupção, frase incompleta]
+    risks: [fundir réplicas, apagar rubrica, mudar quem fala]
+    fidelity: [quem diz cada fala, ordem das cenas]
+  - id: escrita-de-si
+    family: literario
+    names: [diário, memória, memórias, autobiografia, relato de viagem, carta pessoal, ficção epistolar, carta]
+    keep: [primeira pessoa, datas e lugares, saudação e despedida, intimidade do tom]
+    legitimate: [registro informal, grafia de época, abreviação pessoal]
+    risks: [formalizar a intimidade, modernizar data ou grafia de época]
+    fidelity: [datas, lugares, pessoas mencionadas]
+  - id: narrativa-tradicional
+    family: literario
+    names: [fábula, lenda, mito, causo, conto popular, conto de fadas]
+    keep: [fórmulas de abertura e fecho, moral quando houver, oralidade]
+    legitimate: [repetição ritual, fórmula tradicional]
+    risks: [apagar a fórmula, trocar a variedade de quem conta]
+    fidelity: [sequência dos episódios]
+  # ---------------------------------------------------------------- jornalístico
+  - id: noticia
+    family: jornalistico
+    names: [notícia, noticia, nota, matéria, reportagem, lead, manchete, notícia factual, jornalismo]
+    keep: [atribuição de cada informação à fonte, citação literal entre aspas, números e datas, separação entre fato e avaliação]
+    legitimate: [pirâmide invertida, verbos de dizer variados (“afirmou” / “disse”), frases curtas]
+    risks: [acrescentar adjetivo avaliativo ao fato, trocar o verbo de atribuição por um que julgue (“admitiu”), tirar a fonte]
+    fidelity: [quem disse, o quê, quando, quanto, onde]
+  - id: opiniao
+    family: jornalistico
+    names: [artigo de opinião, editorial, coluna, opinião, resenha, crítica, ensaio jornalístico, carta do leitor]
+    keep: [tese e argumentos do autor, ironia, juízos explícitos assumidos pelo autor]
+    legitimate: [primeira pessoa, adjetivação avaliativa, pergunta retórica]
+    risks: [neutralizar a opinião, inverter a tese, transformar ironia em literalidade]
+    fidelity: [fatos usados como argumento, citações]
+  - id: entrevista
+    family: jornalistico
+    names: [entrevista, pingue-pongue, perfil, depoimento jornalístico]
+    keep: [quem pergunta e quem responde, palavras do entrevistado entre aspas, marcas de oralidade autorizadas]
+    legitimate: [fala coloquial do entrevistado]
+    risks: [pôr palavras na boca do entrevistado, condensar resposta mudando sentido]
+    fidelity: [atribuição de cada fala]
+  - id: checagem
+    family: jornalistico
+    names: [fact-check, checagem, checagem de fatos, verificação]
+    keep: [afirmação checada literal, veredito e sua escala, fontes da checagem]
+    legitimate: [repetição da afirmação falsa para refutá-la]
+    risks: [suavizar o veredito, omitir a fonte]
+    fidelity: [afirmação, veredito, evidência]
+  - id: divulgacao
+    family: jornalistico
+    names: [divulgação científica, divulgação, texto para leigos, explicador, explainer]
+    keep: [grau de certeza do estudo, limites declarados, analogias que não mudam o achado]
+    legitimate: [linguagem acessível, analogia, pergunta ao leitor]
+    risks: [transformar associação em causa, apagar “pode”, generalizar a amostra]
+    fidelity: [achado, população, magnitude, incerteza]
+  # ---------------------------------------------------------------- acadêmico e ensino
+  - id: artigo-cientifico
+    family: academico
+    names: [artigo científico, artigo original, paper, artigo acadêmico, comunicação científica, relato de caso, revisão sistemática, revisão narrativa, estado da arte]
+    keep: [hedge e grau de certeza, citações autor-data e referências, números com unidade e precisão, estrutura das seções]
+    legitimate: [voz passiva, impessoalidade, termos técnicos repetidos]
+    risks: [trocar associação por causa, apagar limitação, mudar ano ou letra de citação, arredondar resultado]
+    fidelity: [resultado, método, amostra, significância, autoria de cada afirmação]
+  - id: resumo-academico
+    family: academico
+    names: [resumo, abstract, resumo expandido, resumo simples, palavras-chave]
+    keep: [objetivo, método, resultado e conclusão, limite de palavras do destino]
+    legitimate: [frases densas, siglas definidas]
+    risks: [acrescentar resultado que o trabalho não tem]
+    fidelity: [números e conclusões]
+  - id: trabalho-academico
+    family: academico
+    names: [monografia, tcc, trabalho de conclusão de curso, dissertação, tese, projeto de pesquisa, pré-projeto, capítulo, relatório de pesquisa, relatório experimental, pôster]
+    keep: [estrutura exigida pelo destino, citações e referências, títulos de seção, numeração de figuras e tabelas]
+    legitimate: [formalidade, impessoalidade]
+    risks: [aplicar norma presumida (ABNT) sem confirmar edição e destino, mudar referência cruzada]
+    fidelity: [dados, autoria das ideias, referências]
+  - id: redacao-escolar
+    family: ensino
+    names: [redação, redação do enem, redação escolar, dissertação argumentativa, texto dissertativo-argumentativo, vestibular]
+    keep: [tese, proposta de intervenção quando exigida, estrutura em parágrafos]
+    legitimate: [conectivos argumentativos, repertório sociocultural]
+    risks: [trocar a tese, criar repertório falso]
+    fidelity: [dados e citações usados como repertório]
+  - id: material-didatico
+    family: ensino
+    names: [livro didático, material didático, aula, apostila, exercício, lista de exercícios, gabarito, plano de aula, material de apoio]
+    keep: [enunciado e resposta coerentes, progressão, nível do público]
+    legitimate: [repetição didática, perguntas ao aluno]
+    risks: [mudar enunciado sem mudar gabarito, simplificar a ponto de errar]
+    fidelity: [respostas, definições, números]
+  # ---------------------------------------------------------------- profissional e técnico
+  - id: correspondencia
+    family: profissional
+    names: [e-mail, email, e-mail profissional, ofício, memorando, carta comercial, correspondência, comunicado, circular, aviso]
+    keep: [destinatário e tratamento, pedido e prazo, responsável, compromissos assumidos, saudação e assinatura]
+    legitimate: [fórmulas de cortesia do destino, tratamento formal (“Vossa Senhoria”)]
+    risks: [transformar pedido em ordem ou vice-versa, apagar prazo, mudar quem assume o compromisso]
+    fidelity: [datas, valores, responsáveis, pedidos]
+  - id: ata-relatorio
+    family: profissional
+    names: [ata, relatório, relatório técnico, relatório gerencial, parecer técnico, laudo, auditoria, nota técnica]
+    keep: [deliberações e quem as tomou, números, conclusões e ressalvas]
+    legitimate: [linguagem técnica, listas, voz passiva]
+    risks: [transformar ressalva em conclusão, decidir pelo perito, condensar deliberação]
+    fidelity: [quem decidiu, o quê, valores, prazos]
+  - id: proposta-requisito
+    family: profissional
+    names: [proposta, proposta comercial, requisição, requisito, especificação, caso de teste, critério de aceite, user story, plano de projeto]
+    keep: [ids de requisito, modalidade normativa (“deve” / “pode”), critérios mensuráveis]
+    legitimate: [repetição de termos definidos]
+    risks: [trocar “deve” por “pode”, fundir requisitos, perder id]
+    fidelity: [ids, valores, condições, exceções]
+  - id: documentacao-tecnica
+    family: tecnico
+    names: [readme, documentação, manual, tutorial, guia, api, runbook, release notes, changelog, issue, pull request, mensagem de erro, log]
+    keep: [comandos, caminhos, nomes de opção e de função, versões, blocos de código, ordem dos passos]
+    legitimate: [imperativo, anglicismos do domínio, frases curtas]
+    risks: [traduzir nome de opção, mudar comando, reordenar passos]
+    fidelity: [comandos, versões, valores, avisos]
+  - id: juridico-administrativo
+    family: juridico
+    names: [lei, decreto, contrato, termo, edital, regulamento, petição, parecer jurídico, procuração, estatuto, portaria]
+    keep: [modalidade normativa, condições e exceções, numeração de artigos, definições, prazos]
+    legitimate: [repetição deliberada de termos, períodos longos, fórmulas fixas]
+    risks: [substituir termo definido por sinônimo, apagar “salvo”, simular parecer]
+    fidelity: [obrigações, prazos, partes, exceções]
+  - id: saude-financas
+    family: tecnico
+    names: [bula, orientação de saúde, prontuário, laudo médico, relatório financeiro, demonstrativo, orientação financeira]
+    keep: [doses, unidades, valores, contraindicações e alertas]
+    legitimate: [termos técnicos]
+    risks: [arredondar dose ou valor, suavizar alerta, dar conselho que o texto não dá]
+    fidelity: [números, unidades, alertas]
+  # ---------------------------------------------------------------- cotidiano, digital e oral
+  - id: mensagem-curta
+    family: cotidiano
+    names: [whatsapp, mensagem, chat, sms, mensagem curta, mensagem de texto, recado, telegram]
+    keep: [tom e intimidade, abreviações do autor, emojis quando houver]
+    legitimate: [abreviação (vc / pq), pontuação expressiva, oralidade, gíria do autor]
+    risks: [formalizar sem pedido, acrescentar gíria, perder o pedido ou o horário]
+    fidelity: [horários, pedidos, combinados]
+  - id: redes-sociais
+    family: cotidiano
+    names: [post, postagem, rede social, linkedin, instagram, twitter, tweet, thread, legenda, comentário, fórum, blog, review, avaliação de produto]
+    keep: [voz do autor, opinião assumida, hashtags e menções]
+    legitimate: [primeira pessoa, informalidade, humor]
+    risks: [inventar história pessoal, transformar opinião em fato, acrescentar chamada genérica]
+    fidelity: [fatos mencionados, menções]
+  - id: publicidade
+    family: cotidiano
+    names: [anúncio, publicidade, propaganda, descrição de produto, anúncio cultural, convite, cartaz, slogan]
+    keep: [oferta e condições, preço e prazo, nome do produto]
+    legitimate: [frase nominal, imperativo, jogo de palavras]
+    risks: [prometer o que o anúncio não promete, apagar condição da oferta]
+    fidelity: [preço, prazo, condições]
+  - id: fala-transcrita
+    family: oral
+    names: [transcrição, depoimento, entrevista transcrita, fala, discurso, palestra, conversa, relato oral, programa de rádio, podcast]
+    keep: [quem fala, ordem dos turnos, marcas de oralidade quando a transcrição as registra, hesitação relevante]
+    legitimate: [repetição, frase interrompida, marcadores (“né” / “aí” / “tipo”), concordância variável da fala]
+    risks: [apagar turno, normalizar a fala como se fosse escrita sem pedido, atribuir fala a outro]
+    fidelity: [atribuição de cada fala, conteúdo de cada turno]
+  - id: pedido-formal-informal
+    family: cotidiano
+    names: [pedido, requerimento, reclamação, solicitação, carta de reclamação, pedido de desculpas, agradecimento]
+    keep: [o que se pede, a quem, prazo, tom de cortesia]
+    legitimate: [fórmulas de cortesia]
+    risks: [endurecer ou amolecer o pedido sem pedido, apagar prazo]
+    fidelity: [pedido, prazo, dados de contato]

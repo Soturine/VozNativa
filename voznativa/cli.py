@@ -985,6 +985,16 @@ def build_parser() -> argparse.ArgumentParser:
     q.add_argument("--event-year", type=int)
     q.set_defaults(func=cmd_standards)
 
+    p = sub.add_parser("genres", help="open genre catalogue: conventions (what to keep, what is legitimate, what "
+                                      "an edit breaks) for any genre named in free text; reference, never a rule")
+    sg = p.add_subparsers(dest="genres_command", required=True)
+    q = sg.add_parser("resolve", help="catalogue entries a free-text genre resembles (several for a hybrid, none "
+                                      "for a new one, with the generic path); exit 2 when unknown")
+    q.add_argument("genre", help='e.g. "crônica de humor para newsletter"')
+    q.set_defaults(func=cmd_genres)
+    q = sg.add_parser("list", help="catalogue entries by family")
+    q.set_defaults(func=cmd_genres)
+
     p = sub.add_parser("atlas", help="linguistic atlas: attested variation by place, period and modality, with "
                                      "sources; abstains where the evidence does not reach; dated spelling markers")
     sa = p.add_subparsers(dest="atlas_command", required=True)
@@ -1319,6 +1329,18 @@ def cmd_rubric(args):
     report = evaluate(_read(args.text), json.loads(_read(args.document_profile)))
     _emit(report)
     return 1 if report["counts"]["NOT_MET"] else 0
+
+
+def cmd_genres(args):
+    from . import genres
+    if args.genres_command == "list":
+        data = genres.catalogue()
+        _emit({"kind": "voznativa.genre_catalogue_list", "evidence_level": data["evidence_level"],
+               "entries": [{"id": e["id"], "family": e["family"], "names": e["names"]} for e in data["entries"]]})
+        return 0
+    result = genres.resolve(args.genre)
+    _emit(result)
+    return 0 if result["matches"] else 2
 
 
 def cmd_atlas(args):
