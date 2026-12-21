@@ -30,11 +30,32 @@ Os da [v0.14](../v0.14/EXECUTION_STATE.md#estados). `FRESH_HOLDOUT`: medido num 
 | H1 | — | revisão humana cega (critérios 1–3 da 1.0) | BLOCKED (pessoas) | pacote pronto em `../v012-integral-evidence/v014-c2/` |
 | H2 | — | holdout independente | BLOCKED (pessoas) | precisa de textos escolhidos fora da equipe; o F4 não o substitui |
 | H3 | — | B4 condensação; B9 Codex e Gemini | BLOCKED (medição; hosts) | herdado da v0.14 |
-| H4 | — | issues externas: Engine #11/#12, Assertiva #18 | BLOCKED (mantenedores) | conferir estado no fechamento |
-| E1 | P0 | qualificação final, CI manual, merge; candidata se houver mudança de produto | DONE | PR #14; CI manual #139 (50925876890) em `47c9710`, 8/8; merge, tag `v0.15.0rc1` e pré-lançamento no fechamento |
+| H4 | — | issues externas: Engine #11/#12, Assertiva #18 | DONE | as três fechadas pelos mantenedores em 21/12/2026 |
+| E1 | P0 | qualificação final, CI manual, merge; candidata se houver mudança de produto | DONE | PR #14; CI manual #139 (50925876890) em `47c9710`, 8/8; merge `c86acb4`; tag `v0.15.0rc1` e pré-lançamento |
+
+## Encerramento (21/12/2026)
+
+Rodada encerrada dentro do mandato autônomo. Resultado: candidata `0.15.0rc1`, não a 1.0 estável.
+
+| Item | Estado final |
+|---|---|
+| Merge | PR #14 → `main` `c86acb4`; diferença para a cabeça conferida pela CI manual #139 (8/8, `47c9710`) só em caminhos de evidência (`ci_evidence`: PASS, `evidence_only`) |
+| Tag e release | tag anotada `v0.15.0rc1` em `c86acb4`; [pre-release](https://github.com/Soturine/VozNativa/releases/tag/v0.15.0rc1); Latest continua `v0.10.0`; sem PyPI |
+| Branches e PRs | branch da rodada apagada (remota e local); só `main` no GitHub; worktree congelada `../v015-frozen` removida |
+| Ponto qualificado | a tag `v0.15.0rc1`. Depois dela a `main` recebe só este registro; a próxima release precisa de CI própria |
+| Fora do escopo, intocado | worktrees antigas em `../v0105-work/` e a da ferramenta Kilo; evidência em `../v012-integral-evidence/` |
+
+Pendências herdadas pela próxima rodada:
+
+1. **Revisão humana cega** e **holdout independente** (H1, H2): continuam dependendo de pessoas de fora da equipe.
+2. **Falsos alarmes do F1 em texto publicado**, registrados sem correção pela regra congelada: sintagma inglês depois de artigo, símbolo químico "Na na", latim "os loci", "impactos diversos sobre", clítico + verbo. Corrigir em desenvolvimento e conferir num conjunto novo.
+3. **Plural nas notícias novas** (29/40, abaixo do intervalo de desenvolvimento): entender a queda antes de prometer a taxa.
+4. **Motivos do planner que mais erram no F3** (cadeia nominal 22/27, tríade 10/12, promocional 6/6, oralidade "TB" 10/10, anglicismo "log" 3/3, pt_pt 3/3): o total ficou abaixo do limiar, mas cada motivo pode ser corrigido sozinho.
+5. **B4** (condensação) e **B9** (Codex e Gemini): herdados sem mudança.
 
 ## Log
 
 - 21/12/2026: F0. Rodada aberta a partir de `main` `d6dddd4`. Limpeza de `%TEMP%` autorizada pelo mantenedor: 4,8 GB liberados; ferramentas do rascunho copiadas para `../v012-integral-evidence/tools/`.
 - 21/12/2026: F4 e F1 no código congelado (cópia de trabalho em `8c673a3`). F2 em desenvolvimento, mudança `5bd7601`, conferência uma vez. F3 lido. F5 `fbc0822`. Falta do F4 corrigida (`e207048`). Campanha final nos seis corpora sem linha perdida; suíte 1768. Evidência selada em `../v012-integral-evidence/v015-*`.
 - 21/12/2026: E1. PR #14 aberta; CI manual #139 em `47c9710`, 8/8; registrada em `evals/qualification/external.json`. Issues externas Engine #11 e #12 e Assertiva #18 fechadas pelos mantenedores em 21/12.
+- 21/12/2026: merge `c86acb4` (PR #14); tag `v0.15.0rc1` e pre-release; branch e worktree congelada removidas; seção "Encerramento" registrada.
