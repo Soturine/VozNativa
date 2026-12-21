@@ -14,6 +14,7 @@
 | `evaluate` dá `INVALID` | especificação errada, arquivo congelado alterado, independência sem evidência, caminho fora do repositório | leia `problems` no JSON |
 | `--replay` dá `NOT_REPLAYABLE` | o run foi gravado com a árvore suja ou sem a especificação | grave runs com a árvore limpa |
 | `standards resolve` dá `UNKNOWN` | nenhuma edição registrada valia naquela data, ou a fonte só está catalogada | registre a edição certa com a fonte oficial; a mais recente nunca é presumida |
+| `standards resolve` dá `NOT_FOUND` | o registro não tem fonte para esse tipo de documento, autoridade ou série (antes da 0.14 isso saía como `NOT_APPLICABLE`) | não é prova de que nenhuma norma vale: procure o guia oficial do destino ou peça ao usuário a norma e a edição |
 | `voznativa doctor` com FAIL | a categoria na linha diz o tipo: `package`/`package_data`/`dependency` (instalação), `config`, `provider_not_found`, `permission` | siga a dica de cada linha; para instalação, `python -m pip install .` de novo num venv limpo |
 | `'cmd' is refused in a project file` (exit 64) | um `.voznativa.toml` do projeto tentou escolher o comando do provider | é proteção: um repositório não decide o que roda na sua máquina. Ponha `cmd` no arquivo do usuário (`voznativa config` mostra o caminho) ou passe `--cmd` |
 | `unknown key` / `wrong type` / `invalid TOML` (exit 64) | erro no arquivo de configuração | corrija a chave indicada; `voznativa config` lista as chaves válidas |

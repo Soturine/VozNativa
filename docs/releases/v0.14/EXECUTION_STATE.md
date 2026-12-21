@@ -26,7 +26,7 @@ Prioridade: P0 integridade e fidelidade; P1 capacidade de produto; P2 incrementa
 | A1 | P0 | contrato do harness de qualificação do juiz: manifesto, hash por par, instrumento único por arquivo, retomada segura, INCOMPLETE/INVALID/PROVIDER_ERROR, exit code honesto, rótulos refeitos visíveis, intervalo | TESTED_LOCAL | 12 testes vermelhos antes, verdes depois — [AUDIT](AUDIT.md#a1--o-harness-de-qualificação-do-juiz-só-declara-sucesso-do-que-mediu) |
 | A2 | P0 | omissão de fala em diálogo longo (I-15 ft-0235): reproduzir com texto sintético análogo em vários gêneros, medir verificação local de cobertura por unidade | READY | §1.1.2 |
 | A3 | P0 | política de evidência durável fora do checkout; LOSS separado de medição nova | IMPLEMENTED | [EVIDENCE_POLICY](EVIDENCE_POLICY.md); `scripts/evidence_seal.py` (6 testes); 9 pastas da rodada anterior seladas |
-| A4 | P0 | Standards Registry: "sem fonte registrada" não é "não se aplica" | READY | §1.1.4 |
+| A4 | P0 | Standards Registry: "sem fonte registrada" não é "não se aplica" | TESTED_LOCAL | `NOT_FOUND` novo; `NOT_APPLICABLE` só com fonte registrada para outro ano; 5 testes vermelhos antes; migração no CHANGELOG e no guia de problemas — [AUDIT](AUDIT.md#a4--sem-fonte-registrada-não-é-não-se-aplica) |
 | A5 | P1 | discrepâncias de docs (índice, trace da v0.13, EXECUTION_STATE antigo) | READY | §1.1.5 |
 | A6 | P0 | aderência do agente ao `compare` antes de entregar (I-16: 35/53 sem `compare`) sem o hook rejeitado | READY | §1.1.6; sessões reais pela assinatura |
 | A7 | P1 | diagnóstico: critério e conjunto de conferência novos congelados antes de testar; hedge reescrito legítimo; 37/120 planos científicos | READY | §1.1.7 |

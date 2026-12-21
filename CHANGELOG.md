@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased (v0.14 round)
+
+Work in progress on `evolution/v014-linguistic-intelligence`; queue and states in `docs/releases/v0.14/EXECUTION_STATE.md`.
+
+### Changed
+- `standards resolve`: a document type, authority or series with no registered source is now `NOT_FOUND`, not `NOT_APPLICABLE`; the registry's silence is not evidence that no norm applies. `NOT_APPLICABLE` stays for a source registered for the document type that governs another event year. Callers that treated `NOT_APPLICABLE` as "nothing to check" should treat `NOT_FOUND` as "unknown: find the destination's guide or ask". Exit code unchanged (2).
+- `scripts/v013_judge_qualification.py`: records carry the instrument and the pair sha256; one instrument per file; provider errors retried within `--max-attempts`; the summary states `COMPLETE` / `INCOMPLETE` / `PROVIDER_ERROR` / `INVALID` / `LEGACY_UNVERIFIED` with 95% intervals; exit 0 only for a complete run without false accepts (3 when not measured).
+
+### Added
+- `scripts/evidence_seal.py` and `docs/releases/v0.14/EVIDENCE_POLICY.md`: a hash manifest for evidence folders outside the checkout; `check` reports `OK` / `CHANGED` / `LOSS`.
+
 ## 0.13.0rc1 — release candidate (2026-12-20; not on PyPI)
 
 Release candidate, not stable. Integral round from 0.12.0rc1 (which was never tagged), merged into `main` as PR #9: PR #7 (0.12.0rc1) plus PR #8 (adaptive methodology). Final CI #136, 8/8. Plan, criteria and findings in `docs/releases/v0.13/`. Not stable: Q05 and real people (blind review, independent holdout) still decide.

@@ -40,7 +40,10 @@ VERIFICATION = ("CATALOGUED", "SOURCE_CITED", "VERIFIED", "STALE", "CONFLICTED",
 APPLICABLE_FROM = ("SOURCE_CITED", "VERIFIED")
 TEXT_RIGHTS = ("metadata_only", "paraphrase_only", "open_licence", "unknown")
 CRITERION_KINDS = ("objective", "subjective")
-DECISIONS = ("APPLICABLE", "APPLICABLE_UNVERIFIED", "UNKNOWN", "CONFLICTED", "STALE", "BLOCKED", "NOT_APPLICABLE")
+# NOT_FOUND (v0.14): no registered source for the document, which says nothing about its obligations;
+# NOT_APPLICABLE: a source registered for the document type governs another event year.
+DECISIONS = ("APPLICABLE", "APPLICABLE_UNVERIFIED", "UNKNOWN", "CONFLICTED", "STALE", "BLOCKED", "NOT_APPLICABLE",
+             "NOT_FOUND")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,80}$")
 REQUIRED = ("schema_version", "kind", "id", "authority", "series", "category", "title", "urls", "edition",
             "published", "validity", "applies_to", "rights", "verification", "criteria")
@@ -178,23 +181,29 @@ def resolve(profile: dict, entries: tuple[dict, ...] | None = None, today: date 
         return {"decision": "UNKNOWN", "selected": [], "reason": "submission_date is required to pick an edition",
                 "candidates": []}
     doc_type = profile.get("document_type")
-    candidates = []
-    for e in entries:
-        applies = e["applies_to"]
-        if doc_type not in applies["document_types"]:
-            continue
-        if profile.get("authority") and e["authority"] != profile["authority"]:
-            continue
-        if profile.get("series") and e["series"] != profile["series"]:
-            continue
-        if profile.get("event_year") is not None and applies.get("event_year") not in (None, profile["event_year"]):
-            continue
-        candidates.append(e)
-    trail = [{"id": e["id"], "edition": e["edition"], "validity": e["validity"],
-              "verification": e["verification"]["status"]} for e in candidates]
+    for_type = [e for e in entries if doc_type in e["applies_to"]["document_types"]
+                and (not profile.get("authority") or e["authority"] == profile["authority"])
+                and (not profile.get("series") or e["series"] == profile["series"])]
+    candidates = [e for e in for_type if profile.get("event_year") is None
+                  or e["applies_to"].get("event_year") in (None, profile["event_year"])]
+
+    def _trail(found):
+        return [{"id": e["id"], "edition": e["edition"], "validity": e["validity"],
+                 "verification": e["verification"]["status"], "event_year": e["applies_to"].get("event_year")}
+                for e in found]
+
+    trail = _trail(candidates)
+    if not for_type:
+        # v0.14 (A4): the registry's silence is not an answer about the document's obligations
+        return {"decision": "NOT_FOUND", "selected": [], "candidates": [],
+                "reason": "no registered source for this document type, authority and series; that is not "
+                          "evidence that no norm applies: look for the destination's official guide or ask the "
+                          "user for the norm and edition"}
     if not candidates:
-        return {"decision": "NOT_APPLICABLE", "selected": [], "candidates": [],
-                "reason": "no registered source governs this document type for this authority, series and year"}
+        years = sorted({e["applies_to"].get("event_year") for e in for_type})
+        return {"decision": "NOT_APPLICABLE", "selected": [], "candidates": _trail(for_type),
+                "reason": f"the registered sources for this document type govern event year(s) {years}, not "
+                          f"{profile['event_year']}; other norms may still apply"}
     valid = [e for e in candidates if _valid_on(e, day)]
     if not valid:
         return {"decision": "UNKNOWN", "selected": [], "candidates": trail,
