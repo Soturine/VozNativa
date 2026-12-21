@@ -31,9 +31,10 @@ Os da [v0.14](../v0.14/EXECUTION_STATE.md#estados). `FRESH_HOLDOUT`: medido num 
 | H2 | — | holdout independente | BLOCKED (pessoas) | precisa de textos escolhidos fora da equipe; o F4 não o substitui |
 | H3 | — | B4 condensação; B9 Codex e Gemini | BLOCKED (medição; hosts) | herdado da v0.14 |
 | H4 | — | issues externas: Engine #11/#12, Assertiva #18 | BLOCKED (mantenedores) | conferir estado no fechamento |
-| E1 | P0 | qualificação final, CI manual, merge; candidata se houver mudança de produto | READY | depois de F1–F5 |
+| E1 | P0 | qualificação final, CI manual, merge; candidata se houver mudança de produto | DONE | PR #14; CI manual #139 (50925876890) em `47c9710`, 8/8; merge, tag `v0.15.0rc1` e pré-lançamento no fechamento |
 
 ## Log
 
 - 21/12/2026: F0. Rodada aberta a partir de `main` `d6dddd4`. Limpeza de `%TEMP%` autorizada pelo mantenedor: 4,8 GB liberados; ferramentas do rascunho copiadas para `../v012-integral-evidence/tools/`.
 - 21/12/2026: F4 e F1 no código congelado (cópia de trabalho em `8c673a3`). F2 em desenvolvimento, mudança `5bd7601`, conferência uma vez. F3 lido. F5 `fbc0822`. Falta do F4 corrigida (`e207048`). Campanha final nos seis corpora sem linha perdida; suíte 1768. Evidência selada em `../v012-integral-evidence/v015-*`.
+- 21/12/2026: E1. PR #14 aberta; CI manual #139 em `47c9710`, 8/8; registrada em `evals/qualification/external.json`. Issues externas Engine #11 e #12 e Assertiva #18 fechadas pelos mantenedores em 21/12.
