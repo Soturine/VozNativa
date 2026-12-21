@@ -32,3 +32,27 @@ Achados, medições e decisões desta rodada, na ordem em que aconteceram. Fila 
 **R9 offline, mesmo protocolo e corpora da 0.13** (`../v012-integral-evidence/v014-a2b/`, selado): principal 1629/1632 (0.13: 1627; +2 `sentence_deleted` acusados, 0 alarme falso novo); notícia 557/557 (=); literário 595/598 (=, nenhuma linha mudou); científico 644/644 (=). As 3 falhas restantes do principal e as 3 do literário são as mesmas da 0.13.
 
 **Limite.** Continua heurística de alinhamento: omissão de mais de 3 frases seguidas no meio do texto é tratada como reescrita de trecho (o juiz e a leitura humana continuam necessários), e frase omitida que tem gêmea livre na candidata é lida como movida.
+
+## C1 + A6 — campanha comparativa ao vivo
+
+Plano congelado antes da primeira sessão em [`C1_PLAN.md`](C1_PLAN.md) (commit `256ca51`). 18 sessões reais do Claude Code (`claude -p`, `haiku`, pela assinatura), 6 tarefas sintéticas novas × 3 braços, uma repetição; registros selados em `../v012-integral-evidence/v014-c1/`. Nenhuma sessão `NOT_RUN`. Candidata medida: `ec84947`.
+
+| Medida (congelada) | v0.13.0rc1 | candidata | sem Skill |
+|---|---|---|---|
+| Skill acionada | 5/6 | 5/6 | — |
+| Entregas editadas | 3 | 3 | 4 |
+| `compare` rodado nas editadas | 3/3 | 3/3 | 0/4 |
+| `compare` com `final.txt` como candidata | 2/3 | 0/3 | 0/4 |
+| Checagens das tarefas | 25/26 | 23/23 (+ L05 sem `final.txt`) | 23/26 |
+| Críticos do gate de hoje no par entregue | 0 | 0 | 0 |
+
+**Leitura (descritiva, `MEASURED_SMALL`).** Nenhuma superioridade em nenhum sentido com 6 sessões por braço.
+- **A6:** pela medida congelada, a candidata ficou pior (0/3 contra 2/3). A causa é a forma da medida: a candidata compara `candidata.txt` e depois grava o mesmo arquivo como `final.txt`. A conferência posterior, rotulada como tal, comparou os arquivos das sessões. Nas duas Skills o texto entregue é idêntico ao comparado em 3 de 3 entregas editadas; sem Skill, em nenhuma. O 66% de entregas sem `compare` da I-16 (Skills 0.10.x) não aparece neste conjunto. A6 fica `MEASURED_SMALL`, sem ganho demonstrado.
+- **Regional (L04):** o modelo sem Skill trocou "menino" por "piá" e acrescentou "né", atribuindo-os a Curitiba sem fonte. As duas Skills não mudaram nada, mas a candidata o fez pelo motivo errado. Ela seguiu a regra antiga ("só com Regional Evidence Pack"), não achou pack e nunca consultou o atlas, que tem dado do ALiB para o Paraná. **Achado de produto**, corrigido em `b2a6a29`: o `regional check --region` passa a trazer o bloco `atlas`, e a regra do SKILL.md nomeia as duas fontes de evidência.
+- **Modelo do destino (L05):** nenhuma Skill foi acionada para conferir um resumo contra as instruções da Alfa. Os três braços tentaram a web, que foi negada, e não deram veredito, o que é honesto. **Achado:** a descrição da Skill não cobria esse pedido. Corrigido em `b2a6a29`; o caminho pelo registro foi corrigido em `8228e44` e `203981f`.
+
+**Reexecuções depois das correções** (fora da campanha, rotuladas, uma sessão cada; `v014-c1-postfix*`):
+- **L04 em `b2a6a29`:** o agente leu o bloco `atlas` e relatou o quase empate na amostra (menino 29,5%, piá 29,4%, guri 27,1%). Manteve a forma do autor e chamou a troca de estereótipo sem evidência.
+- **L05 em `8228e44`:** o agente rodou `standards list` e `rubric` e relatou as três violações (resumo com 54 palavras, sete palavras-chave, falta do abstract em inglês), sem reescrever nada; checagens 3/3. Ele procurou `standards show`, que não existia; o comando foi acrescentado (`203981f`).
+
+**Limites.** O modelo é um só (`haiku`), há uma repetição por tarefa, as checagens são automáticas e grosseiras, e não houve juiz cego nem pessoas. As reexecuções pós-correção são uma sessão cada e não substituem a campanha.
