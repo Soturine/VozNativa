@@ -111,7 +111,7 @@ def resolve(context: dict, profile: dict | None = None, explicit: dict | None = 
     genre_spec = d["genres"].get(genre, d["genres"]["unknown"])
     register = (explicit or {}).get("register") or context["register"]["value"] or d["pt_br_default"]["register"]
     features: dict[str, dict] = {}
-    trace, warnings, conflicts = [], [], []
+    trace, warnings, conflicts, voice_conflicts = [], [], [], []
 
     def apply(layer: str, values: dict, conf=None):
         for key, value in values.items():
@@ -152,9 +152,46 @@ def resolve(context: dict, profile: dict | None = None, explicit: dict | None = 
         else:
             apply("author_profile", _profile_layer(profile, profile["style"], "author_profile"))
             channel = context["channel"]["value"]
+            strata = profile.get("strata") or {}
+            target = {"channel": channel, "genre": genre,
+                      "purpose": (context.get("purpose") or {}).get("value"),
+                      "period": context["targets"].get("epoch")}
+            matched = set()
+            # broadest first, so the most specific matching stratum is applied last and wins
+            for dim in ("period", "purpose", "genre"):
+                cell = (strata.get(dim) or {}).get(str(target[dim])) if target[dim] else None
+                if cell:
+                    matched.add(dim)
+                    apply(f"author_{dim}_profile", _profile_layer(profile, cell["style"], f"author_{dim}_profile:"
+                                                                  f"{target[dim]}"))
             if channel in profile.get("channels", {}):
+                matched.add("channel")
                 apply("author_channel_profile",
                       _profile_layer(profile, profile["channels"][channel], f"author_channel_profile:{channel}"))
+            # A feature that changes between the author's contexts is not forced on a destination with no
+            # samples of its own: the voice there is unknown, so the source text decides.
+            for dim, cells in strata.items():
+                if dim in matched or len(cells) < 2:
+                    continue
+                layers = {value: _profile_layer(profile, cell["style"], dim) for value, cell in cells.items()}
+                for feature in {f for layer in layers.values() for f in layer}:
+                    values = {value: layer[feature]["value"] for value, layer in layers.items() if feature in layer}
+                    # only where the general average would decide: a matched stratum already speaks for the target
+                    if len(set(values.values())) > 1 and features.get(feature, {}).get("source") == "author_profile":
+                        shown = ", ".join(f"{k}={v}" for k, v in sorted(values.items()))
+                        features[feature] = {"value": "follow_source", "confidence": None,
+                                             "source": f"voice varies by {dim} ({shown}); no samples for "
+                                                       f"{target.get(dim) or 'this destination'}"}
+                        voice_conflicts.append({"feature": feature, "dimension": dim, "values": values,
+                                                "target": target.get(dim)})
+            for feature in (profile.get("overrides") or {}).get("disabled", []):
+                if feature in features and features[feature]["source"].startswith("author"):
+                    features[feature] = {"value": "follow_source", "source": "disabled by the author",
+                                         "confidence": None}
+            subject = profile.get("subject", "author")
+            if subject != "author":
+                warnings.append(f"the profile describes {subject}, not the author's own voice; use it only for "
+                                "that voice")
 
     # Unresolved "per_author" preferences fall back to the source style.
     for key, entry in features.items():
@@ -209,7 +246,9 @@ def resolve(context: dict, profile: dict | None = None, explicit: dict | None = 
         "community": {"status": community["status"], "pack": community["pack"], "keep": community["keep"],
                       "withdraw_findings_for": community["withdraw_findings_for"], "reasons": community["reasons"]},
         "profile": {"used": bool(profile) and maturity != "explicit_only", "maturity": maturity,
-                    "id": (profile or {}).get("profile", {}).get("id")},
+                    "id": (profile or {}).get("profile", {}).get("id"),
+                    "subject": (profile or {}).get("subject", "author") if profile else None,
+                    "voice_conflicts": voice_conflicts},
         "do_not": DO_NOT,
         "conflicts": conflicts,
         "warnings": warnings,

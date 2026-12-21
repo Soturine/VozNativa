@@ -8,6 +8,15 @@ message never becomes "a habit".
 
 It does not, and must not, infer identity: age, gender, region, class,
 personality or any other attribute.
+
+Context (v0.14, CP4), without a new schema version: a sample may say its
+channel, genre, purpose and period, and the profile keeps style statistics per
+stratum with at least two samples, so the contract can use the author's voice
+for the destination instead of an average that fits no channel. Quotations
+(lines starting with ">" and quoted passages of seven words or more) are not
+the author's writing and are left out of the statistics. A profile may describe
+a character rather than the author (``subject``), and the person can switch any
+feature off (``overrides.disabled``): the contract then follows the source text.
 """
 from __future__ import annotations
 
@@ -56,10 +65,32 @@ def _habit(feature_id: str, value, evidence: int, support: int, samples: int, sc
             "scope": scope}
 
 
-def build(samples: list[dict]) -> dict:
-    """``samples``: [{"text": ..., "channel": optional, "date": optional}]."""
+STRATA = ("channel", "genre", "purpose", "period")
+_QUOTE_LINE = re.compile(r"^\s*>.*$", re.M)
+_QUOTED = re.compile(r"[“\"]([^”\"\n]+)[”\"]")
+
+
+def strip_quotations(text: str) -> tuple[str, int]:
+    """Remove what the author quoted (not their writing); return the text and the words removed."""
+    removed = sum(len(m.group(0).split()) for m in _QUOTE_LINE.finditer(text))
+    text = _QUOTE_LINE.sub("", text)
+
+    def drop(m):
+        nonlocal removed
+        if len(m.group(1).split()) >= 7:
+            removed += len(m.group(1).split())
+            return "“…”"
+        return m.group(0)
+    return _QUOTED.sub(drop, text), removed
+
+
+def build(samples: list[dict], subject: str = "author", disabled: list[str] | None = None) -> dict:
+    """``samples``: [{"text": ..., "channel"/"genre"/"purpose"/"period"/"date": optional}]."""
     if not samples:
         raise ValueError("at least one authorized sample is required")
+    cleaned = [strip_quotations(s["text"]) for s in samples]
+    quoted_words = sum(r for _, r in cleaned)
+    samples = [dict(s, text=t) for s, (t, _) in zip(samples, cleaned)]
     texts = [s["text"] for s in samples]
     n = len(texts)
     channels = Counter(s.get("channel") or "unspecified" for s in samples)
@@ -149,13 +180,16 @@ def build(samples: list[dict]) -> dict:
         "source": {
             "type": "samples", "sample_count": n, "total_words": total_words, "channels": dict(channels),
             "sample_sha256": [hashlib.sha256(t.encode()).hexdigest() for t in texts],
-            "date_range": _dates(samples),
+            "date_range": _dates(samples), "excluded_quoted_words": quoted_words,
         },
+        "subject": subject,
+        "overrides": {"disabled": sorted(set(disabled or []))},
         "maturity": maturity(n, total_words, channels),
         "style": style,
         "channels": {ch: features.summarize([features.vector(s["text"]) for s in samples
                                              if (s.get("channel") or "unspecified") == ch])
                      for ch in channels if channels[ch] >= 2},
+        "strata": _strata(samples),
         "habits": habits,
         # v1-compatible summary (lists only; detail lives in habits)
         "lexicon": {
@@ -173,6 +207,20 @@ def build(samples: list[dict]) -> dict:
             "Absence of a habit in few samples is not evidence that the author avoids it.",
         ],
     }
+
+
+def _strata(samples: list[dict]) -> dict:
+    """Style statistics per declared context value with at least two samples."""
+    out = {}
+    for dim in STRATA:
+        groups = Counter(str(s[dim]) for s in samples if s.get(dim))
+        cells = {value: {"samples": count,
+                         "style": features.summarize([features.vector(s["text"]) for s in samples
+                                                      if str(s.get(dim) or "") == value])}
+                 for value, count in groups.items() if count >= 2}
+        if cells:
+            out[dim] = cells
+    return out
 
 
 def _dates(samples: list[dict]) -> dict:
@@ -198,4 +246,14 @@ def validate(profile: dict) -> list[str]:
     for habit in profile.get("habits", []):
         if not 0 <= habit.get("confidence", -1) <= 1:
             errors.append(f"habit {habit.get('id')} has invalid confidence")
+    if not isinstance(profile.get("subject", "author"), str):
+        errors.append("subject must be a string ('author' or 'character:<label>')")
+    disabled = (profile.get("overrides") or {}).get("disabled", [])
+    if not isinstance(disabled, list) or not all(isinstance(x, str) for x in disabled):
+        errors.append("overrides.disabled must be a list of feature names")
+    for dim, cells in (profile.get("strata") or {}).items():
+        if dim not in STRATA:
+            errors.append(f"unknown stratum {dim}")
+        elif any(set(features.FEATURES) - set(c.get("style", {})) for c in cells.values()):
+            errors.append(f"stratum {dim} lacks style features")
     return errors

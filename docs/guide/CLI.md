@@ -1025,15 +1025,24 @@ options:
 ## `voznativa profile`
 
 ```text
-usage: voznativa profile [-h] [--channel CHANNEL] [--date DATE] samples [samples ...]
+usage: voznativa profile [-h] [--channel CHANNEL] [--date DATE] [--genre GENRE] [--purpose PURPOSE] [--period PERIOD] [--manifest MANIFEST] [--subject SUBJECT] [--disable FEATURE] [samples ...]
 
 positional arguments:
   samples
 
 options:
-  -h, --help         show this help message and exit
-  --channel CHANNEL  channel of these samples (whatsapp, github_docs, email...)
-  --date DATE        ISO date of the samples
+  -h, --help           show this help message and exit
+  --channel CHANNEL    channel of these samples (whatsapp, github_docs, email...)
+  --date DATE          ISO date of the samples
+  --genre GENRE        genre of these samples (free text)
+  --purpose PURPOSE    purpose of these samples (free text: pedir, informar, convencer...)
+  --period PERIOD      period the samples were written in (e.g. 2019, anos 2000)
+  --manifest MANIFEST  JSON list of {path, channel, genre, purpose, period, date}: samples from
+                       several contexts, one entry each; paths relative to the manifest
+  --subject SUBJECT    whose voice: 'author' (default) or 'character:<label>' for a character the
+                       author writes
+  --disable FEATURE    a contract feature the author does not want applied (em_dash, emoji...);
+                       repeatable
 ```
 
 ## `voznativa project`

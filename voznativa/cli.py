@@ -319,8 +319,16 @@ def cmd_ground(args):
 
 def cmd_profile(args):
     from .profile import build
-    samples = [{"text": _read(path), "channel": args.channel, "date": args.date} for path in args.samples]
-    _emit(build(samples))
+    samples = [{"text": _read(path), "channel": args.channel, "date": args.date, "genre": args.genre,
+                "purpose": args.purpose, "period": args.period} for path in args.samples]
+    if args.manifest:
+        base = Path(args.manifest).expanduser().resolve().parent
+        for item in json.loads(_read(args.manifest)):
+            samples.append({"text": _read(str(base / item["path"])),
+                            **{k: item.get(k) for k in ("channel", "genre", "purpose", "period", "date")}})
+    if not samples:
+        raise ValueError("give sample files or --manifest")
+    _emit(build(samples, subject=args.subject, disabled=args.disable))
 
 
 def cmd_contract(args):
@@ -1202,9 +1210,18 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_ground)
 
     p = sub.add_parser("profile", help="build a Voice Profile v2 from authorized samples (no raw text stored)")
-    p.add_argument("samples", nargs="+")
+    p.add_argument("samples", nargs="*")
     p.add_argument("--channel", help="channel of these samples (whatsapp, github_docs, email...)")
     p.add_argument("--date", help="ISO date of the samples")
+    p.add_argument("--genre", help="genre of these samples (free text)")
+    p.add_argument("--purpose", help="purpose of these samples (free text: pedir, informar, convencer...)")
+    p.add_argument("--period", help="period the samples were written in (e.g. 2019, anos 2000)")
+    p.add_argument("--manifest", help="JSON list of {path, channel, genre, purpose, period, date}: samples from "
+                                      "several contexts, one entry each; paths relative to the manifest")
+    p.add_argument("--subject", default="author",
+                   help="whose voice: 'author' (default) or 'character:<label>' for a character the author writes")
+    p.add_argument("--disable", action="append", default=[], metavar="FEATURE",
+                   help="a contract feature the author does not want applied (em_dash, emoji...); repeatable")
     p.set_defaults(func=cmd_profile)
 
     from .corpus.cli import register as register_corpus
