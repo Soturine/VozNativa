@@ -93,6 +93,8 @@ def validate_entry(entry: dict) -> list[str]:
         problems.append("applies_to.document_types must be a non-empty list")
     if applies.get("event_year") is not None and not isinstance(applies.get("event_year"), int):
         problems.append("applies_to.event_year must be an integer or null")
+    if not isinstance(applies.get("requires_authority", False), bool):
+        problems.append("applies_to.requires_authority must be true or false")
     rights = entry["rights"] or {}
     if rights.get("text") not in TEXT_RIGHTS:
         problems.append(f"rights.text must be one of {TEXT_RIGHTS}")
@@ -207,9 +209,16 @@ def _resolve(profile: dict, entries: tuple[dict, ...] | None = None, today: date
         return {"decision": "UNKNOWN", "selected": [], "reason": "submission_date is required to pick an edition",
                 "candidates": []}
     doc_type = profile.get("document_type")
-    for_type = [e for e in entries if doc_type in e["applies_to"]["document_types"]
-                and (not profile.get("authority") or e["authority"] == profile["authority"])
-                and (not profile.get("series") or e["series"] == profile["series"])]
+    of_type = [e for e in entries if doc_type in e["applies_to"]["document_types"]
+               and (not profile.get("series") or e["series"] == profile["series"])]
+    # a destination's own rules (one journal's guidelines) govern only documents sent there: without the
+    # authority named they are listed as possible destinations, never applied to every document of the type
+    if profile.get("authority"):
+        for_type = [e for e in of_type if e["authority"] == profile["authority"]]
+        destinations = []
+    else:
+        for_type = [e for e in of_type if not e["applies_to"].get("requires_authority")]
+        destinations = sorted({e["authority"] for e in of_type if e["applies_to"].get("requires_authority")})
     candidates = [e for e in for_type if profile.get("event_year") is None
                   or e["applies_to"].get("event_year") in (None, profile["event_year"])]
 
@@ -219,6 +228,11 @@ def _resolve(profile: dict, entries: tuple[dict, ...] | None = None, today: date
                 for e in found]
 
     trail = _trail(candidates)
+    if not for_type and destinations:
+        return {"decision": "NOT_FOUND", "selected": [], "candidates": [], "destinations": destinations,
+                "reason": "guidelines are registered only for specific destinations of this document type ("
+                          + "; ".join(destinations) + "); name the destination with authority to apply one, or "
+                          "find the official guide of the actual destination"}
     if not for_type:
         # v0.14 (A4): the registry's silence is not an answer about the document's obligations
         return {"decision": "NOT_FOUND", "selected": [], "candidates": [],

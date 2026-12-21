@@ -37,6 +37,13 @@ class JournalTemplate(unittest.TestCase):
         self.assertEqual(result["undated_sources"], ["alfa-instrucoes-autores"])
         self.assertIn("must be rechecked", result["reason"])
 
+    def test_one_journal_does_not_govern_every_article(self):
+        result = standards.resolve({"document_type": "artigo-cientifico", "submission_date": PROFILE["submission_date"]})
+        self.assertEqual((result["decision"], result["selected"]), ("NOT_FOUND", []))
+        self.assertEqual(result["destinations"], ["Alfa: Revista de Linguística (UNESP)"])
+        report = rubric.evaluate(manuscript(), {k: v for k, v in PROFILE.items() if k != "authority"})
+        self.assertEqual(report["criteria"], [])
+
     def test_an_earlier_submission_is_not_governed_by_a_page_read_later(self):
         result = standards.resolve(dict(PROFILE, submission_date="2020-01-10"))
         self.assertEqual(result["decision"], "UNKNOWN")

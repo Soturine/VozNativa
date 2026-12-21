@@ -17,6 +17,7 @@ validity:
     be rechecked on the official page before a submission
 applies_to:
   document_types: [artigo-cientifico, artigo]
+  requires_authority: true
   event: null
   event_year: null
 rights:
