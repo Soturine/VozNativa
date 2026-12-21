@@ -22,11 +22,11 @@ Os da [v0.14](../v0.14/EXECUTION_STATE.md#estados). `FRESH_HOLDOUT`: medido num 
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | F0 | P0 | abertura: fila, caminho de evidência da CI, branch | DONE | este documento; `docs/releases/v0.15/EXECUTION_STATE.md` em `EVIDENCE_PATHS` com teste |
-| F1 | P0 | A7, parte 1: conjunto de conferência novo do diagnóstico, congelado antes de testar | READY | corpora novos por regra mecânica (notícias seguintes do mesmo sorteio da 0.13, sem as 120 usadas; discussões do SciELO processadas em 2023); plano em `PLAN_F1_F2.md` commitado antes da primeira medida; erros injetados e sinais em texto publicado, lidos um a um |
-| F2 | P0 | A7, parte 2: cautela reescrita de forma legítima (mesma força epistêmica) não pode reprovar o texto | READY | plano congelado junto do F1; desenvolvimento nas discussões de 2024, conferência nas de 2023; regra de aceite: falso `fail` cai na conferência, recall da 0.13 (cautela retirada) igual, R9 sem perder linha |
-| F3 | P1 | A7, parte 3: edições que o planner propõe em 37 das 120 discussões, lidas com rubrica fixada antes | READY | leitura descritiva por modelo, não humana; sem afirmação de qualidade; muda produto só se achar dano confirmado |
-| F4 | P0 | R9 nos corpora novos (falso alarme do `compare` em texto nunca visto) | READY | `FRESH_HOLDOUT`; código congelado na abertura da medida |
-| F5 | P1 | atlas: cobertura além de um referente e do Centro-Sul | READY | só fonte primária verificada, com licença, números como impressos; sem fonte assim, `NOT_FOUND` registrado |
+| F1 | P0 | A7, parte 1: conjunto de conferência novo do diagnóstico, congelado antes de testar | DONE (medido); limites registrados | corpora `b329dc8`, plano `8c673a3`; crase, "seje", repetição e "haver" confirmados em texto novo; plural nas notícias novas 29/40, abaixo do intervalo; 19 sinais em texto publicado lidos (5 reais, 14 falsos); padrões novos registrados sem correção — [AUDIT](AUDIT.md#f1--diagnóstico-em-erros-injetados-e-em-texto-publicado-código-congelado) |
+| F2 | P0 | A7, parte 2: cautela reescrita de forma legítima (mesma força epistêmica) não pode reprovar o texto | TESTED_LOCAL | falso `fail` 29/29 → 0 no desenvolvimento e 15/18 → 0/18 na conferência; cautela retirada da 0.13 sem mudança; a suíte barrou a primeira versão ("preciso" → "quero"); regra só na modalidade evidencial (`5bd7601`) |
+| F3 | P1 | A7, parte 3: edições que o planner propõe em 37 das 120 discussões, lidas com rubrica fixada antes | MEASURED_SMALL | 136 frases: 17 justificadas, 67 discutíveis, 38 injustificadas, 14 com risco de sentido; 38% abaixo do limiar, sem mudança; motivos que mais erram registrados |
+| F4 | P0 | R9 nos corpora novos (falso alarme do `compare` em texto nunca visto) | FRESH_HOLDOUT | 566/566 e 625/626 no código congelado; a falta ("2D" → "9D") corrigida com teste vermelho (`e207048`), e as discussões de 2023 viram desenvolvimento; final 566/566 e 626/626 |
+| F5 | P1 | atlas: cobertura além de um referente e do Centro-Sul | TESTED_LOCAL | ALiB QSL 101 nas 25 capitais e nas cinco regiões (Sanches; Razky 2021, CC BY 4.0); capital como nível próprio; `regional check` lê o referente novo (`fbc0822`) |
 | H1 | — | revisão humana cega (critérios 1–3 da 1.0) | BLOCKED (pessoas) | pacote pronto em `../v012-integral-evidence/v014-c2/` |
 | H2 | — | holdout independente | BLOCKED (pessoas) | precisa de textos escolhidos fora da equipe; o F4 não o substitui |
 | H3 | — | B4 condensação; B9 Codex e Gemini | BLOCKED (medição; hosts) | herdado da v0.14 |
@@ -36,3 +36,4 @@ Os da [v0.14](../v0.14/EXECUTION_STATE.md#estados). `FRESH_HOLDOUT`: medido num 
 ## Log
 
 - 21/12/2026: F0. Rodada aberta a partir de `main` `d6dddd4`. Limpeza de `%TEMP%` autorizada pelo mantenedor: 4,8 GB liberados; ferramentas do rascunho copiadas para `../v012-integral-evidence/tools/`.
+- 21/12/2026: F4 e F1 no código congelado (cópia de trabalho em `8c673a3`). F2 em desenvolvimento, mudança `5bd7601`, conferência uma vez. F3 lido. F5 `fbc0822`. Falta do F4 corrigida (`e207048`). Campanha final nos seis corpora sem linha perdida; suíte 1768. Evidência selada em `../v012-integral-evidence/v015-*`.

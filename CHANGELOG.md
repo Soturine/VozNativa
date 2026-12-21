@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.15.0rc1 — release candidate (2026-12-21; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0 (Q05 was resolved by the maintainer: the historical exposure is an accepted risk). Queue in `docs/releases/v0.15/EXECUTION_STATE.md`; plan frozen before the measures in `docs/releases/v0.15/PLAN_F1_F2.md`; results in `docs/releases/v0.15/AUDIT.md`.
+
+### Changed
+- `compare`: a one-word evidential hedge replaced one-for-one by a word the lexicon does not classify ("sugerem que" -> "apontam que", "parecem ser" -> "aparentam ser") is now `modality_changed` `major` with `rewording: marker_replaced_by_word` (a question for the agent), not `critical`. Measured on real scientific discussions: 29/29 false failures in development and 15/18 in a fresh conference set, 0 after. Deletion, a collapsed phrase ("pode ser" -> "é"), a swap to a certainty marker and every other modality label still fail. A stronger unclassified word ("sugerem" -> "mostram") is also a question: the engine cannot rank it, the agent decides.
+- `atlas`: `capital` is a granularity of its own (data collected in a state capital speak for that city): exact for the capital, finer inside its state or region, unrelated to other places. `coverage` reports `states_with_capital_only`.
+
+### Added
+- Atlas: second verified attestation set, ALiB QSL 101 in the 25 capitals of the ALiB network, all five regions (Sanches; Razky 2021, DELTA 37(2), CC BY 4.0): region shares and occurrences by capital as printed in the article's tables; not reviewed by speakers.
+- `scripts/v015_build_fresh_corpora.py`: fresh conference corpora chosen by rule before any text is read (120 Wikinotícias pages not used before; 120 SciELO discussions processed in 2023). Manifests in `evals/v015/`; text stays under `~/.voznativa`.
+- `scripts/experiments/v015_fresh_conference.py`, `v015_legit_hedge.py`, `v015_planner_reading.py`: the F1, F2 and F3 measures of the round.
+
+### Fixed
+- `spans`: a number with letters glued after it ("2D", "4K", "1080p") is read as an identifier; "imagens 2D" -> "9D" passed with no alert (found by the offline campaign on the fresh 2023 discussions). Quantities and ordinals keep their reading ("10kg", "7a").
+
+### Measured, no product change
+- Diagnosis on injected slips in fresh text: crase, "seje", repeated word and "haver" confirmed; plural agreement in the fresh news 29/40, below the development interval (recorded as a limit). New false-alarm patterns in published text (an English noun phrase after a Portuguese article, a chemical symbol read as a repeated word, a Latin plural) recorded, not fixed: no third set to check a fix on.
+- Planner edits proposed unprompted in scientific discussions (136 sentences, model reading with a frozen rubric): 38% unjustified or meaning-risky, under the frozen threshold; nominal chain, formulaic triad and promotional findings misfire most (technical terms, proper names, the author's own evaluation).
+
 ## 0.14.0rc1 — release candidate (2026-12-21; not on PyPI)
 
 Release candidate, not stable: Q05 (maintainer decision on the history), blind human review and an independent holdout remain for 1.0. Queue and states in `docs/releases/v0.14/EXECUTION_STATE.md`; every historical promise in `docs/releases/v0.14/PROMISE_MATRIX.md`.

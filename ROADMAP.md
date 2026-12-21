@@ -356,6 +356,15 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [x] Q05: risco do histórico aceito (opção 1, decisão do mantenedor em 21/12/2026)
 - [ ] para a estável: revisão humana cega, holdout independente; conjunto de conferência novo do diagnóstico (A7, v0.15)
 
+## v0.15.0 — release candidate `0.15.0rc1` (`docs/releases/v0.15/`)
+- [x] conjunto de conferência novo, congelado antes de testar (notícias e discussões científicas nunca usadas): campanha offline 566/566 e 625/626; a falta real ("2D" → "9D") corrigida
+- [x] diagnóstico em erros injetados em texto novo (A7): crase, "seje", palavra repetida e "haver" confirmados; plural nas notícias novas abaixo do desenvolvimento, registrado como limite
+- [x] cautela reescrita de forma legítima não reprova mais o texto (evidencial trocado por palavra fora do léxico vira pergunta); cautela retirada continua reprovando
+- [x] edições do planner em discussões científicas lidas com rubrica congelada (38% ruins, abaixo do limiar; motivos que mais erram registrados)
+- [x] atlas: segundo referente, as cinco regiões e as 25 capitais do ALiB, com a capital como nível próprio
+- [ ] para a estável: revisão humana cega, holdout independente
+- [ ] próxima rodada: falsos alarmes novos do diagnóstico (expressão estrangeira depois de artigo, símbolo químico, plural latino) e os motivos do planner que mais erram em texto científico, cada um com conjunto próprio
+
 ## Research track — Optional Model / Adapter
 - [x] arquitetura e gates documentados
 - [ ] candidate generation + reranking
