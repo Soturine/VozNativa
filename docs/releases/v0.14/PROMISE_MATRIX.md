@@ -12,7 +12,7 @@ Estados: `PASS`, `TESTED_LOCAL` (implementado e testado nesta máquina; CI final
 | 2 consistência de voz | PARTIAL | voz por contexto, conflito não forçado (`b4f177e`) | corpus consentido de autor e avaliação humana |
 | 3 regionalidade | PARTIAL | atlas com ALiB verificado, abstenção e ambiguidade; agente usa o atlas pelo `regional check` (`b2a6a29`, reexecução L04) | revisão por falantes; cobertura além de um referente e do Centro-Sul |
 | 4 falsos positivos | PARTIAL | R9: 1629/1632, 557/557, 595/598, 644/644 | regiões fora do corpus; holdout independente |
-| 5 proveniência/licença | BLOCKED (Q05) | [`Q05_AUDIT.md`](Q05_AUDIT.md): árvore e tags novas limpas | decisão do mantenedor: opção 1 (aceitar) ou 2 (reescrita planejada) |
+| 5 proveniência/licença | ACCEPTED_RISK (Q05) | [`Q05_AUDIT.md`](Q05_AUDIT.md): árvore e tags novas limpas; opção 1, decisão do mantenedor em 21/12/2026 | a primeira estável limpa passa a ser a Latest |
 | 6 regressões bloqueiam release | PARTIAL → PASS na CI final | suíte completa local; Assertiva achou uma regressão que a suíte focal não pegou, corrigida antes do merge | CI manual final verde na candidata |
 | 7 detector fora do objetivo | PASS (herdado, Q09) | nenhum detector no produto; SKILL proíbe | — |
 | 8 skill-only × system-level | MEASURED_SMALL | C1: 18 sessões, 3 braços | campanha maior com juiz cego de outro fornecedor |
@@ -20,7 +20,7 @@ Estados: `PASS`, `TESTED_LOCAL` (implementado e testado nesta máquina; CI final
 
 ## Fila da v0.14
 
-As 22 linhas (A1–A8, B1–B9, C1–C2, D1, E1–E2), com estado, evidência e commit, estão em [`EXECUTION_STATE.md`](EXECUTION_STATE.md). Resumo: TESTED_LOCAL A1, A2, A4, B1, B2, B5, B6 (capacidade), B7, B8; IMPLEMENTED/DONE A3, A5, B3; MEASURED_SMALL A6, C1; PARTIAL B9; DONE D1, E1; BLOCKED A8 (Q05), B4 (medição), C2 (pessoas); DEFERRED A7 (v0.15: conjunto de conferência novo, congelado antes do teste).
+As 22 linhas (A1–A8, B1–B9, C1–C2, D1, E1–E2), com estado, evidência e commit, estão em [`EXECUTION_STATE.md`](EXECUTION_STATE.md). Resumo: TESTED_LOCAL A1, A2, A4, B1, B2, B5, B6 (capacidade), B7, B8; IMPLEMENTED/DONE A3, A5, B3; MEASURED_SMALL A6, C1; PARTIAL B9; DONE D1, E1; ACCEPTED_RISK A8 (Q05, opção 1); BLOCKED B4 (medição), C2 (pessoas); DEFERRED A7 (v0.15: conjunto de conferência novo, congelado antes do teste).
 
 ## Pacotes da v0.12 (VN12, VN-E, VN-L, VO) e gaps herdados
 
@@ -42,7 +42,7 @@ As 22 linhas (A1–A8, B1–B9, C1–C2, D1, E1–E2), com estado, evidência e 
 | E06 | identidade e ativação | PARTIAL | PARTIAL | Claude Code medido na C1; Skill passou a disparar para normas do destino (`b2a6a29`); Codex/Gemini `NOT_RUN` |
 | E07 | metamórfico/diferencial | rodada | PASS | R9 em cada mudança do `compare` desta rodada (`v014-a2b`, `v014-b2`, `v014-a2c`, selados) |
 | E08 | durabilidade/custo | PASS herdado | PASS | política de evidência e selo (`1e70bbb`) |
-| E09 | governança de corpus | PARTIAL | PARTIAL | Q05 pendente |
+| E09 | governança de corpus | PARTIAL | PARTIAL | Q05 `ACCEPTED_RISK` (opção 1); corpus privado continua fora do repositório |
 | E10 | ecossistema | DEFERRED | PASS (rodada) | dogfood Engine e Assertiva nesta rodada, com dois achados reais corrigidos (D1) |
 | L01, L35 | reconciliação e documentação | rodada | PASS | índice e trace da 0.13 reconciliados (`a1680f5`) |
 | L02 | Skill agent-led | PARTIAL | PARTIAL | C1; regra regional reconciliada; caminho de normas |
@@ -97,7 +97,7 @@ As 22 linhas (A1–A8, B1–B9, C1–C2, D1, E1–E2), com estado, evidência e 
 | I-11 | BLOCKED (juiz cego) | MEASURED_SMALL (sem juiz cego) | C1 |
 | I-12 | PARTIAL | DONE (D1) | Engine e Assertiva rodaram na candidata; achados corrigidos |
 | I-13 | DONE (0.13) | E2 desta rodada | — |
-| I-14 | BLOCKED | BLOCKED | Q05, revisão humana cega, holdout independente: dependem do mantenedor e de pessoas |
+| I-14 | BLOCKED | BLOCKED | Q05 resolvido (`ACCEPTED_RISK`); revisão humana cega e holdout independente dependem de pessoas |
 | I-15 | DONE | DONE; fala omitida em diálogo corrigida (A2) | `763609a` |
 | I-16 | DONE (medido) | MEASURED_SMALL (A6) | — |
 | I-17 | NOT_ADOPTED | NOT_ADOPTED | o hook não volta |
@@ -109,6 +109,6 @@ As 22 linhas (A1–A8, B1–B9, C1–C2, D1, E1–E2), com estado, evidência e 
 
 ## Decisões que ficam com o mantenedor ou com pessoas
 
-1. **Q05** (gate 5): aceitar o risco do histórico (opção 1, recomendada) ou planejar a reescrita (opção 2). Sem isso não há 1.0 estável.
+1. **Q05** (gate 5): resolvido, opção 1 (risco do histórico aceito), decisão do mantenedor em 21/12/2026.
 2. **Revisão humana cega e holdout independente** (gates 1–3): o pacote está em C2; a execução depende de pessoas.
 3. **Juiz cego de outro fornecedor na campanha** (gate 8): depende de liberar o Codex ou outro host.

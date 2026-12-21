@@ -1,4 +1,4 @@
-# Q05 — exposição histórica: auditoria redigida e decisão pendente (v0.14, A8)
+# Q05 — exposição histórica: auditoria redigida e risco aceito (v0.14, A8)
 
 Continuação de [v0.11/PRIVACY_EXPOSURE.md](../v0.11/PRIVACY_EXPOSURE.md). Este documento, como aquele, não repete o nome nem o caminho expostos, e não publica hash de material privado.
 
@@ -19,7 +19,11 @@ Limite da verificação: a lista de termos desta máquina não contém o primeir
 - A opção 2 de lá (corrigir os outros ramos remotos) deixou de existir: não há outros ramos.
 - A release marcada como **Latest** no GitHub ainda é a `v0.10.0`, uma das quatro cujo arquivo-fonte gerado contém os 12 arquivos. Enquanto nenhuma release mais nova for estável, quem baixa "a última versão" recebe esse arquivo.
 
-## Opções (nenhuma executada)
+## Decisão (21/12/2026)
+
+O mantenedor escolheu a **opção 1**: aceitar o histórico como está. Q05 = `ACCEPTED_RISK`. Nada foi reescrito, nenhum force push, nenhuma tag ou release antiga alterada ou apagada. Compromisso que fica: a primeira release estável limpa passa a ser a Latest no lugar da `v0.10.0`. A reescrita (opção 2) só volta como operação planejada à parte, com autorização específica.
+
+## Opções consideradas
 
 1. **Aceitar o histórico como está** (risco aceito, registrado): sensibilidade baixa a média, o nome já é público como autor; o caminho revela a pasta de perfil e a ferramenta, não credencial nem documento. O Q05 passa a `ACCEPTED_RISK` por decisão do mantenedor. A primeira release estável limpa tira a `v0.10.0` de Latest.
 2. **Reescrever o histórico** (`git filter-repo` só nas ocorrências), force push da `main`, recriar as 6 tags e releases e pedir ao suporte do GitHub a limpeza de caches e referências de PR. Remove do repositório, não de clones e forks. Quebra todo SHA citado em documentos, manifestos e relatórios de CI. Operação própria, fora de uma release, e exige autorização específica: proibida nesta ordem.
@@ -29,6 +33,4 @@ Recomendação técnica: opção 1 agora, com a próxima release estável limpa 
 
 ## Efeito sobre a release
 
-A estável 1.0 continua bloqueada pelo Q05 até a decisão. Uma candidata (pre-release) não depende dela.
-
-**Decisão única pedida ao mantenedor:** aceitar o histórico como está (opção 1, Q05 = `ACCEPTED_RISK`) ou planejar a reescrita (opção 2) como operação separada.
+O Q05 deixa de bloquear a 1.0 estável. A 1.0 continua dependendo da revisão humana cega e do holdout independente.

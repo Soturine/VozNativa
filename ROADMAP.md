@@ -353,7 +353,8 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [x] segundo modelo de documento (instruções de periódico) por configuração; `NOT_FOUND` distinto de `NOT_APPLICABLE`
 - [x] omissão em diálogo repetitivo (alinhamento em ordem); harness do juiz com instrumento e hash por par; selo de evidência
 - [x] Context Studio no Observatory; campanha ao vivo com três braços (C1) e pacote de revisão cega (C2); dogfood Engine e Assertiva
-- [ ] para a estável: Q05, revisão humana cega, holdout independente; conjunto de conferência novo do diagnóstico (A7, v0.15)
+- [x] Q05: risco do histórico aceito (opção 1, decisão do mantenedor em 21/12/2026)
+- [ ] para a estável: revisão humana cega, holdout independente; conjunto de conferência novo do diagnóstico (A7, v0.15)
 
 ## Research track — Optional Model / Adapter
 - [x] arquitetura e gates documentados
