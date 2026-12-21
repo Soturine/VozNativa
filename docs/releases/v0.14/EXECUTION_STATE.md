@@ -1,6 +1,8 @@
 # Estado de execução e retomada — v0.14 → 1.0 (mandato final de 21/12/2026)
 
-> **Documento de retomada (HANDOFF).** Único estado durável desta rodada. Quem continuar: `git fetch origin`, `git switch evolution/v014-linguistic-intelligence`, `git status` limpo, ler a "Fila" e retomar o primeiro item `READY`. Não repetir item `DONE`. A fila da rodada anterior ([v0.13](../v0.13/EXECUTION_STATE.md)) fica como registro histórico; o que ela deixou aberto entrou aqui. Evidência bruta fica fora do Git, conforme a [política de evidência](EVIDENCE_POLICY.md).
+> **Rodada encerrada em 21/12/2026** (ver "Encerramento"). A branch da rodada foi integrada e apagada; este documento fica como registro. Quem abrir a próxima rodada parte da `main` e herda as pendências listadas em "Encerramento".
+>
+> **Documento de retomada (HANDOFF, durante a rodada).** Único estado durável desta rodada. Quem continuar: `git fetch origin`, `git switch evolution/v014-linguistic-intelligence`, `git status` limpo, ler a "Fila" e retomar o primeiro item `READY`. Não repetir item `DONE`. A fila da rodada anterior ([v0.13](../v0.13/EXECUTION_STATE.md)) fica como registro histórico; o que ela deixou aberto entrou aqui. Evidência bruta fica fora do Git, conforme a [política de evidência](EVIDENCE_POLICY.md).
 
 ## Identidade da rodada
 
@@ -46,7 +48,32 @@ Prioridade: P0 integridade e fidelidade; P1 capacidade de produto; P2 incrementa
 | E1 | P0 | matriz de promessas históricas → implementação → evidência → commit → estado | DONE | [PROMISE_MATRIX](PROMISE_MATRIX.md): gates da 1.0, pacotes da v0.12, itens da 0.13 e a fila desta rodada; nenhuma linha apagada |
 | E2 | P0 | qualificação final, CI manual, merge, candidata publicada | DONE | merge `24af006` (PR #13, árvore idêntica à cabeça conferida; `ci_evidence` PASS #138 `evidence_only` em `main`); tag `v0.14.0rc1` anotada; [pre-release](https://github.com/Soturine/VozNativa/releases/tag/v0.14.0rc1), Latest continua `v0.10.0`; branch da rodada apagada (0 à frente, sem PR aberta); sem PyPI. Antes: suíte completa local 1743 passed, 3 skipped; CI manual [#138](https://github.com/Soturine/VozNativa/actions/runs/50749644303) em `46f0c8a`, `workflow_dispatch`, 8/8; PR [#13](https://github.com/Soturine/VozNativa/pull/13); 2ª execução da Assertiva em `00d3978` (código igual ao da release): suíte nativa PASS (2545 invocações); artefato construído, instalado e importado com só as dependências declaradas; a suíte contra o artefato instalado falha só em `test_installed_skill.setUpClass`, que instala a Skill a partir do checkout por desenho (mesma observação da 0.13, sem mudança para não invalidar a CI); merge, tag `v0.14.0rc1` e pre-release a seguir |
 
+## Encerramento (21/12/2026)
+
+Rodada encerrada pelo mantenedor. Resultado: candidata `0.14.0rc1`, não a 1.0 estável.
+
+| Item | Estado final |
+|---|---|
+| Merge | PR #13 → `main` `24af006`; árvore idêntica à cabeça conferida pela CI manual #138 (8/8) |
+| Tag e release | tag anotada `v0.14.0rc1` em `24af006`; [pre-release](https://github.com/Soturine/VozNativa/releases/tag/v0.14.0rc1) com nota de atualização sobre o Q05; Latest continua `v0.10.0`; sem PyPI |
+| Q05 | `ACCEPTED_RISK`: opção 1, decisão do mantenedor em 21/12/2026 (`7ce13b9`); nada reescrito |
+| Branches e PRs | branch da rodada apagada (remota e local); só `main` no GitHub; nenhuma PR aberta; worktrees temporárias da C1 removidas |
+| Ponto qualificado | a tag `v0.14.0rc1`. Depois dela a `main` recebeu só documentação (`e5bc04d`, `7ce13b9` e este registro); a próxima release precisa de CI própria |
+| Fora do escopo, intocado | worktrees antigas em `../v0105-work/` e a da ferramenta Kilo (rodadas anteriores; sem limpeza ampla); evidência em `../v012-integral-evidence/` |
+
+Pendências herdadas pela próxima rodada:
+
+1. **Revisão humana cega** (critérios 1–3 da 1.0): pacote de 17 pares pronto em `../v012-integral-evidence/v014-c2/` ([C2_HUMAN_REVIEW](C2_HUMAN_REVIEW.md)); falta quem revise.
+2. **Holdout independente**: textos não vistos por ninguém da equipe; roda com `scripts/v014_live_campaign.py --tasks`.
+3. **A7** (v0.15): conjunto de conferência novo do diagnóstico, congelado antes do teste.
+4. **B4**: condensação continua bloqueada pela falta de medida; **B9**: Codex e Gemini `NOT_RUN`.
+5. **Latest**: a primeira release estável limpa passa a ser a Latest no lugar da `v0.10.0` (compromisso da opção 1 do Q05).
+6. **Issues externas**: Derivanta Engine #11 e #12 e Assertiva #18 abertas, aguardando os mantenedores.
+
 ## Log
 
 - 21/12/2026: CP0. `main` `0c7a5d6` conferida (sem PR nem issue aberta). Branch criada. Inventário: ROADMAP com ~90 itens `[ ]`/`[~]`; matriz VN-L01–L35; packs regionais: 1 piloto (Norte, mandioca); comunidade: 4 rascunhos E0; normas: Enem.
 - 21/12/2026: A1 (harness do juiz) e A3 (política e selo de evidência). Seladas as 9 subpastas restantes de `../v012-integral-evidence/` (i06, i17, i18, r9-*); `assertiva-dogfood` fica fora do selo (clone e venvs que mudam sozinhos). Julgamentos da I-03/I-15: LOSS / NOT_REPRODUCIBLE.
+- 21/12/2026: E2. Merge `24af006` (PR #13); tag `v0.14.0rc1` e pre-release; branch da rodada apagada (`e5bc04d`).
+- 21/12/2026: Q05 decidido pelo mantenedor: opção 1, risco do histórico aceito (`7ce13b9`); nota de atualização no pre-release.
+- 21/12/2026: rodada encerrada pelo mantenedor; seção "Encerramento" registrada.
