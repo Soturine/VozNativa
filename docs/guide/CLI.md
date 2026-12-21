@@ -1373,15 +1373,16 @@ options:
 ## `voznativa standards`
 
 ```text
-usage: voznativa standards [-h] {list,resolve} ...
+usage: voznativa standards [-h] {list,show,resolve} ...
 
 positional arguments:
-  {list,resolve}
-    list          registered sources with edition, validity and verification
-    resolve       which source applies to a document on its submission date
+  {list,show,resolve}
+    list               registered sources with edition, validity and verification
+    show               one registered source with its criteria and how each is checked
+    resolve            which source applies to a document on its submission date
 
 options:
-  -h, --help      show this help message and exit
+  -h, --help           show this help message and exit
 ```
 
 ### `voznativa standards list`
@@ -1406,4 +1407,16 @@ options:
   --authority AUTHORITY
   --series SERIES
   --event-year EVENT_YEAR
+```
+
+### `voznativa standards show`
+
+```text
+usage: voznativa standards show [-h] id
+
+positional arguments:
+  id
+
+options:
+  -h, --help  show this help message and exit
 ```

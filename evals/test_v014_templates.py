@@ -111,3 +111,18 @@ class RubricWithoutProfileFile(unittest.TestCase):
         got = {c["criterion"]: c["status"] for c in json.loads(out.stdout)["criteria"]}
         for criterion in ("resumo-150-200-palavras", "ate-cinco-palavras-chave", "titulo-resumo-palavras-chave-em-ingles"):
             self.assertEqual(got[criterion], "NOT_MET")
+
+
+class StandardsListAndShow(unittest.TestCase):
+    def test_list_names_document_types_and_show_prints_criteria(self):
+        import json, subprocess, sys
+        from pathlib import Path
+        run = lambda *a: subprocess.run([sys.executable, "-X", "utf8", "-m", "voznativa", "standards", *a],
+                                        capture_output=True, text=True, encoding="utf-8",
+                                        cwd=Path(__file__).resolve().parents[1])
+        listed = {s["id"]: s for s in json.loads(run("list").stdout)["sources"]}
+        self.assertIn("artigo-cientifico", listed["alfa-instrucoes-autores"]["document_types"])
+        self.assertTrue(listed["alfa-instrucoes-autores"]["requires_authority"])
+        shown = json.loads(run("show", "alfa-instrucoes-autores").stdout)
+        self.assertEqual(len(shown["criteria"]), 9)
+        self.assertNotEqual(run("show", "nao-existe").returncode, 0)

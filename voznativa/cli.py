@@ -994,6 +994,9 @@ def build_parser() -> argparse.ArgumentParser:
     ss = p.add_subparsers(dest="standards_command", required=True)
     q = ss.add_parser("list", help="registered sources with edition, validity and verification")
     q.set_defaults(func=cmd_standards)
+    q = ss.add_parser("show", help="one registered source with its criteria and how each is checked")
+    q.add_argument("id")
+    q.set_defaults(func=cmd_standards)
     q = ss.add_parser("resolve", help="which source applies to a document on its submission date")
     q.add_argument("--document-type", required=True)
     q.add_argument("--submission-date", required=True, help="YYYY-MM-DD")
@@ -1416,8 +1419,16 @@ def cmd_standards(args):
     if args.standards_command == "list":
         _emit({"kind": "voznativa.standards_list", "sources": [
             {k: e[k] for k in ("id", "authority", "series", "category", "edition", "published", "validity")}
-            | {"verification": e["verification"]["status"], "criteria": len(e["criteria"])}
+            | {"document_types": e["applies_to"]["document_types"],
+               "requires_authority": bool(e["applies_to"].get("requires_authority")),
+               "verification": e["verification"]["status"], "criteria": len(e["criteria"])}
             for e in standards.load()]})
+        return 0
+    if args.standards_command == "show":
+        entry = next((e for e in standards.load() if e["id"] == args.id), None)
+        if entry is None:
+            raise ValueError(f"no registered source {args.id!r} (see standards list)")
+        _emit(dict(entry, kind="voznativa.standards_entry"))
         return 0
     profile = {"document_type": args.document_type, "submission_date": args.submission_date,
                **{k: v for k, v in (("authority", args.authority), ("series", args.series),
