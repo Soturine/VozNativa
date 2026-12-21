@@ -86,7 +86,7 @@ As 888 frases pt-BR do catálogo de relatórios da Assertiva (`assertiva/report_
 | `rewrite` com modelo real fora da CI; oráculos do próprio mantenedor; CI só manual | Confirmado e já declarado (`TRACEABILITY.md`) | nada novo; CI e holdout dependem do mantenedor e de pessoas |
 | Wheel não verificada (o venv da sessão não tinha `setuptools`) | Ambiente da auditoria, não defeito do pacote; a Assertiva atribuiu ao ambiente com recomendação | nada a corrigir no VozNativa |
 
-**Retorno à Assertiva**, corrigido no repositório dela com autorização do mantenedor, na [PR #25](https://github.com/Soturine/Assertiva/pull/25) (branch `fix/dogfood-voznativa-20261220`, sem merge):
+**Retorno à Assertiva**, corrigido no repositório dela com autorização do mantenedor, na [PR #25](https://github.com/Soturine/Assertiva/pull/25) (branch `fix/dogfood-voznativa-20261220`), com merge em `main` em 20/12/2026 (`92f52b9`), autorizado pelo mantenedor. A `main` dela tinha recebido a PR #26 no meio tempo; o conflito no CHANGELOG foi resolvido por um merge da `main` na branch (`a89f352`), mantidos os dois lados, sem force push:
 
 - **#21**: o código `ENOTFOUND`, sem limite de palavra, casava dentro de "FileNotFoundError" e atribuía um erro de produto ao ambiente. Corrigido com teste vermelho antes.
 - **#22**: com um interpretador sem PyYAML, a auditoria real do VozNativa dava 61 erros de coleta e 482 falhas sem causa. Havia três causas:
