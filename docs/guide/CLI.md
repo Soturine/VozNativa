@@ -1353,7 +1353,7 @@ options:
 ## `voznativa rubric`
 
 ```text
-usage: voznativa rubric [-h] --document-profile DOCUMENT_PROFILE text
+usage: voznativa rubric [-h] [--document-profile DOCUMENT_PROFILE] [--document-type DOCUMENT_TYPE] [--authority AUTHORITY] [--submission-date SUBMISSION_DATE] text
 
 positional arguments:
   text
@@ -1362,6 +1362,12 @@ options:
   -h, --help            show this help message and exit
   --document-profile DOCUMENT_PROFILE
                         JSON file: document_type, submission_date, authority/series, event_year
+  --document-type DOCUMENT_TYPE
+                        instead of a profile file: the document type (see standards list)
+  --authority AUTHORITY
+                        the destination (journal, exam board) as standards list names it
+  --submission-date SUBMISSION_DATE
+                        ISO date the document is for (default: today)
 ```
 
 ## `voznativa standards`

@@ -94,3 +94,20 @@ class TemplateByConfiguration(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RubricWithoutProfileFile(unittest.TestCase):
+    """v0.14 (C1 finding): an agent can audit against a registered destination without writing a JSON file."""
+
+    def test_document_type_and_authority_flags(self):
+        import json, subprocess, sys, tempfile
+        from pathlib import Path
+        path = Path(tempfile.mkdtemp(), "m.txt")
+        path.write_text(manuscript(abstract_words=120, keywords=7, english=False), encoding="utf-8")
+        out = subprocess.run([sys.executable, "-X", "utf8", "-m", "voznativa", "rubric", str(path), "--document-type",
+                              "artigo-cientifico", "--authority", PROFILE["authority"]], capture_output=True, text=True,
+                             encoding="utf-8", cwd=Path(__file__).resolve().parents[1])
+        self.assertEqual(out.returncode, 1, out.stderr)
+        got = {c["criterion"]: c["status"] for c in json.loads(out.stdout)["criteria"]}
+        for criterion in ("resumo-150-200-palavras", "ate-cinco-palavras-chave", "titulo-resumo-palavras-chave-em-ingles"):
+            self.assertEqual(got[criterion], "NOT_MET")

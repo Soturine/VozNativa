@@ -984,7 +984,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("rubric", help="criteria of the standard that applies to a document: objective checks only where verified, subjective ones listed for judgment; never a score")
     p.add_argument("text")
-    p.add_argument("--document-profile", required=True, help="JSON file: document_type, submission_date, authority/series, event_year")
+    p.add_argument("--document-profile", help="JSON file: document_type, submission_date, authority/series, event_year")
+    p.add_argument("--document-type", help="instead of a profile file: the document type (see standards list)")
+    p.add_argument("--authority", help="the destination (journal, exam board) as standards list names it")
+    p.add_argument("--submission-date", help="ISO date the document is for (default: today)")
     p.set_defaults(func=cmd_rubric)
 
     p = sub.add_parser("standards", help="Standards Registry: registered editais, manuals, norms and rubrics, and which edition applies to a document (never the latest by default)")
@@ -1349,7 +1352,16 @@ def _explain(error: Exception) -> str:
 
 def cmd_rubric(args):
     from .rubric import evaluate
-    report = evaluate(_read(args.text), json.loads(_read(args.document_profile)))
+    if args.document_profile:
+        profile = json.loads(_read(args.document_profile))
+    elif args.document_type:
+        from datetime import date
+        profile = {"document_type": args.document_type, "authority": args.authority,
+                   "submission_date": args.submission_date or date.today().isoformat()}
+        profile = {k: v for k, v in profile.items() if v}
+    else:
+        raise ValueError("rubric needs --document-profile or --document-type (see standards list)")
+    report = evaluate(_read(args.text), profile)
     _emit(report)
     return 1 if report["counts"]["NOT_MET"] else 0
 
