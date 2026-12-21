@@ -1,0 +1,52 @@
+# Estado de execução e retomada — v0.14 → 1.0 (mandato final de 21/12/2026)
+
+> **Documento de retomada (HANDOFF).** Único estado durável desta rodada. Quem continuar: `git fetch origin`, `git switch evolution/v014-linguistic-intelligence`, `git status` limpo, ler a "Fila" e retomar o primeiro item `READY`. Não repetir item `DONE`. A fila da rodada anterior ([v0.13](../v0.13/EXECUTION_STATE.md)) fica como registro histórico; o que ela deixou aberto entrou aqui. Evidência bruta fica fora do Git, conforme a [política de evidência](EVIDENCE_POLICY.md).
+
+## Identidade da rodada
+
+| Item | Valor |
+|---|---|
+| Mandato | final v0.13.0rc1 → v0.14 → 1.0 ou candidata honesta (mantenedor, 21/12/2026), com mandato complementar: reconciliar toda promessa desde a origem e entregar o viável |
+| Base | `main` `0c7a5d6` (tag `v0.13.0rc1` em `8b7a396`; depois só registros) |
+| Branch | `evolution/v014-linguistic-intelligence` |
+| Autorizado | branch, PR, CI manual final, merge e push na `main`; publicar candidata (tag anotada + pre-release) se a estável não passar; apagar branches integradas desta missão |
+| Não autorizado | PyPI, force push, reescrita de histórico, API paga, conta alternativa, outros repositórios além de issues/PRs rastreadas |
+| Disco | 18,6 GB livres no início; nada pesado sem necessidade |
+
+## Estados
+
+`IMPLEMENTED` (código, sem medição além dos testes) · `TESTED_LOCAL` · `TESTED_LIVE` (host/modelo real) · `QUALIFIED` (critério congelado atingido) · `PARTIAL` · `FAIL` · `INCONCLUSIVE` · `BLOCKED` (causa e retomada) · `DEFERRED` · `NOT_ADOPTED` (medido, sem ganho; condição de reabertura) · `NOT_APPLICABLE`. Experimento negativo concluído não é capacidade entregue.
+
+## Fila
+
+Prioridade: P0 integridade e fidelidade; P1 capacidade de produto; P2 incremental. Itens seguem a ordem do mandato (§1.1, CP1–CP10).
+
+| ID | Prio | Item | Estado | Evidência / retomada |
+|---|---|---|---|---|
+| A1 | P0 | contrato do harness de qualificação do juiz: manifesto, hash por par, instrumento único por arquivo, retomada segura, INCOMPLETE/INVALID/PROVIDER_ERROR, exit code honesto, rótulos refeitos visíveis, intervalo | TESTED_LOCAL | 12 testes vermelhos antes, verdes depois — [AUDIT](AUDIT.md#a1--o-harness-de-qualificação-do-juiz-só-declara-sucesso-do-que-mediu) |
+| A2 | P0 | omissão de fala em diálogo longo (I-15 ft-0235): reproduzir com texto sintético análogo em vários gêneros, medir verificação local de cobertura por unidade | READY | §1.1.2 |
+| A3 | P0 | política de evidência durável fora do checkout; LOSS separado de medição nova | IMPLEMENTED | [EVIDENCE_POLICY](EVIDENCE_POLICY.md); `scripts/evidence_seal.py` (6 testes); 9 pastas da rodada anterior seladas |
+| A4 | P0 | Standards Registry: "sem fonte registrada" não é "não se aplica" | READY | §1.1.4 |
+| A5 | P1 | discrepâncias de docs (índice, trace da v0.13, EXECUTION_STATE antigo) | READY | §1.1.5 |
+| A6 | P0 | aderência do agente ao `compare` antes de entregar (I-16: 35/53 sem `compare`) sem o hook rejeitado | READY | §1.1.6; sessões reais pela assinatura |
+| A7 | P1 | diagnóstico: critério e conjunto de conferência novos congelados antes de testar; hedge reescrito legítimo; 37/120 planos científicos | READY | §1.1.7 |
+| A8 | P0 | Q05: auditoria redigida de escopo e plano de remediação; decisão única do mantenedor | READY | §1.1.8 |
+| B1 | P1 | atlas: contrato único de atestação e consulta (região, localidade, época, comunidade, modalidade), dados de fonte verificada, abstenção | READY | CP2 |
+| B2 | P1 | épocas e filologia: época narrada/escrita/publicada, períodos ortográficos, anacronismo com evidência datada | READY | CP2.3 |
+| B3 | P1 | gêneros e subgêneros abertos: convenções recuperadas por pertinência; subgênero que muda decisão medido | READY | CP3 |
+| B4 | P1 | condensação: uma semântica de tarefa para redator, planner e juiz (GAP-34/26) | READY | CP1 |
+| B5 | P1 | templates e normas: estados FOUND/PROBABLE/CONFLICTED/UNKNOWN, segundo template, descoberta por configuração | READY | CP5 |
+| B6 | P1 | voz: perfil por canal/gênero/época com confiança e conflito | READY | CP4 |
+| B7 | P1 | knowledge: fonte desconhecida, contraditória, maliciosa, local-only, stale | READY | CP6 |
+| B8 | P1 | Context Studio no Observatory ligado ao contrato real | READY | CP7 |
+| B9 | P1 | hosts, instalação limpa, matriz de capacidades | READY | CP7 |
+| C1 | P0 | campanha comparativa final (v0.13.0rc1 × candidata × modelo sem Skill) com pedidos novos | READY | CP8 |
+| C2 | P1 | pacote de revisão humana cega e holdout independente pronto para execução | READY | CP8; execução depende de pessoas |
+| D1 | P1 | dogfood Assertiva/Derivanta numa rodada; Engine #11/#12 e Assertiva #18 conferidas | READY | CP9 |
+| E1 | P0 | matriz de promessas históricas → implementação → evidência → commit → estado | READY | CP10; mandato complementar |
+| E2 | P0 | qualificação final, CI manual, merge, candidata publicada | READY | CP9–CP10 |
+
+## Log
+
+- 21/12/2026: CP0. `main` `0c7a5d6` conferida (sem PR nem issue aberta). Branch criada. Inventário: ROADMAP com ~90 itens `[ ]`/`[~]`; matriz VN-L01–L35; packs regionais: 1 piloto (Norte, mandioca); comunidade: 4 rascunhos E0; normas: Enem.
+- 21/12/2026: A1 (harness do juiz) e A3 (política e selo de evidência). Seladas as 9 subpastas restantes de `../v012-integral-evidence/` (i06, i17, i18, r9-*); `assertiva-dogfood` fica fora do selo (clone e venvs que mudam sozinhos). Julgamentos da I-03/I-15: LOSS / NOT_REPRODUCIBLE.
