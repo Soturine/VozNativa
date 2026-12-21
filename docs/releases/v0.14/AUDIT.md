@@ -56,3 +56,20 @@ Plano congelado antes da primeira sessão em [`C1_PLAN.md`](C1_PLAN.md) (commit 
 - **L05 em `8228e44`:** o agente rodou `standards list` e `rubric` e relatou as três violações (resumo com 54 palavras, sete palavras-chave, falta do abstract em inglês), sem reescrever nada; checagens 3/3. Ele procurou `standards show`, que não existia; o comando foi acrescentado (`203981f`).
 
 **Limites.** O modelo é um só (`haiku`), há uma repetição por tarefa, as checagens são automáticas e grosseiras, e não houve juiz cego nem pessoas. As reexecuções pós-correção são uma sessão cada e não substituem a campanha.
+
+## D1 — dogfood: Derivanta Engine e Assertiva sobre a candidata
+
+Clones próprios dos dois repositórios (Engine `6f4c50a`, Assertiva `52f553c`) e venvs próprios em `../v012-integral-evidence/v014-dogfood/`. As pastas locais do mantenedor não foram tocadas, e nada mudou nos dois repositórios.
+
+**Engine** (`inspect --maintainability` na mesma pasta física, na 0.13.0rc1 e na candidata `ec84947`; `compare`: `COMPARABLE`, 293 persistentes, 13 novos, 1 ausente).
+- Duas duplicações de tabela introduzidas nesta rodada, as duas reais: `atlas.EVIDENCE` repetia `temporal.EVIDENCE`, e o manifesto do `profile` repetia `profile.STRATA`. Corrigidas com um dono só (`37e4972`).
+- Os outros 11 achados novos são notas de complexidade (INFO) em funções novas, mantidas.
+- Comparar duas pastas diferentes dá `DIFFERENT_TARGET`, que é correto.
+
+**Assertiva** (`audit --execute`, suíte nativa completa com o interpretador do projeto, na candidata `37e4972`).
+- `NATIVE_TESTS_FAILING`: **regressão real da A2**, que a suíte focal não pegou. `test_v011_short_sentence_dropped::test_control_a_paraphrase_of_the_neighbours_is_not_reported`: quando a candidata parafraseia as duas vizinhas, uma frase curta ausente passava a ser acusada como omissão. Para frase curta demais para ser achada pelas palavras, a única evidência válida é a das vizinhas mantidas palavra por palavra (V011-GAP-27). Corrigida antes do merge (`_aligned_drops` informa se a sequência está entre vizinhas literais). R9 rodado de novo (`v014-a2c`), idêntico.
+- `ARTIFACT_QUALIFICATION_FAILED`: ambiente. O venv do projeto não tinha `setuptools`, e o isolamento de build está desligado nesta máquina. O wheel foi conferido à parte num venv limpo (B9). A segunda execução foi feita com `setuptools` no venv.
+
+**Issues de retorno conferidas:** Engine [#11](https://github.com/Soturine/Derivanta-Engine/issues/11) e [#12](https://github.com/Soturine/Derivanta-Engine/issues/12), Assertiva [#18](https://github.com/Soturine/Assertiva/issues/18). As três continuam abertas e não foram mexidas nesta rodada.
+
+**Lição.** A suíte completa precisa rodar antes de cada commit que muda o `compare`, não só no fim. Aqui, quem pegou a regressão foi o dogfood.

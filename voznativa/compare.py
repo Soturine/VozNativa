@@ -2099,13 +2099,14 @@ def _similarity(a: set, b: set) -> float:
     return len(a & b) / len(a | b) if a and b else 0.0
 
 
-def _aligned_drops(src, out) -> set[int]:
+def _aligned_drops(src, out) -> dict[int, bool]:
     """v0.14 (A2; I-15 ``ft-0235``): source units with no counterpart in the candidate, found by aligning the
     two texts in order rather than by looking for their words anywhere. A dropped repetition of an earlier line
     used to pass: its text and its words were still in the other copy. A unit counts as dropped when it, or a
     run of at most ``MAX_DROPPED_RUN`` units, is unmatched while the matched units around it are adjacent in the
     candidate (or the run reaches an end of the text: truncation). A unit moved elsewhere, or merged into a
-    neighbouring candidate sentence, is not dropped."""
+    neighbouring candidate sentence, is not dropped. The value says whether the run sits between two neighbours kept
+    word for word: the only evidence that counts for a sentence too short to be found by its words (V011-GAP-27)."""
     from difflib import SequenceMatcher
     a = [_flat(e.sentence.text) for e in src.entries]
     b = [_flat(e.sentence.text) for e in out.entries]
@@ -2123,7 +2124,7 @@ def _aligned_drops(src, out) -> set[int]:
                     j = best + 1
     used = set(matched.values())
     free = [j for j in range(len(b)) if j not in used]
-    drops: set[int] = set()
+    drops: dict[int, bool] = {}
     i = 0
     while i < len(a):
         if i in matched:
@@ -2147,7 +2148,7 @@ def _aligned_drops(src, out) -> set[int]:
                              before if i > 0 and a[i - 1] != b[before] else None} - {None}
                 if sa[u] and any(len(sa[u] & sb[j]) / len(sa[u]) >= MERGED_MIN_CONTAINMENT for j in rewritten):
                     continue
-                drops.add(u)
+                drops[u] = (i > 0 and k + 1 < len(a) and a[i - 1] == b[before] and a[k + 1] == b[after])
         i = k + 1
     return drops
 
@@ -2195,8 +2196,9 @@ def _coverage_issues(src, out) -> list[dict]:
         stems = set(entry.stems)
         if len(stems) < MIN_STEMS_FOR_COVERAGE:
             # v0.11 (V011-GAP-27): the structural check rests on the neighbours, not on content words, so a
-            # short sentence ("Leia com calma.") removed between two kept sentences is still seen.
-            if n in drops:
+            # short sentence ("Leia com calma.") removed between two kept sentences is still seen; between neighbours
+            # the candidate paraphrased, a short sentence's absence is not evidence of a drop
+            if drops.get(n):
                 issues.append(_issue("sentence_dropped", "major",
                                      "the sentences before and after it are kept word for word and are now "
                                      "adjacent: this sentence was removed", sentence=entry.sentence.text))

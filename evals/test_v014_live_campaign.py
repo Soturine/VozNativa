@@ -46,5 +46,19 @@ class Score(unittest.TestCase):
         self.assertEqual((arm["sessions"], arm["not_run"], arm["checks_passed"]), (2, 1, 1))
 
 
+class BlindPackage(unittest.TestCase):
+    def test_report_feeds_blind_tasks_without_naming_arms_to_the_reviewer(self):
+        from voznativa.blind import build_tasks
+        task = TASKS["L02-proofread"]
+        rows = [{"task": task["id"], "arm": arm, "record": {"final_text": task["text"].replace("Houveram", text)}}
+                for arm, text in (("v013", "Houve"), ("cand", "Ocorreram"), ("none", "Houve"))]
+        report = camp.blind_report(rows, [task])
+        built = build_tasks(report, seed=14)
+        # four arms counting the original (B0) make 6 pairs; v013 and none delivered the same text, so 5
+        self.assertEqual(len(built["tasks"]), 5)
+        self.assertTrue(all(t["original"] == task["text"] for t in built["tasks"]))
+        self.assertTrue(all(set(t["a"]) == {"arm", "text"} for t in built["tasks"]))
+
+
 if __name__ == "__main__":
     unittest.main()

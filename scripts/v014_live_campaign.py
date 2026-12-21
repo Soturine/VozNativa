@@ -80,6 +80,17 @@ def summarize(rows: list[dict]) -> dict:
     return {"arms": by_arm, "reading": "MEASURED_SMALL: 6 sessions per arm, descriptive only (C1_PLAN.md)"}
 
 
+def blind_report(rows: list[dict], tasks: list[dict]) -> dict:
+    """C2: the sessions in the format ``voznativa blind-tasks`` reads (the original as arm B0-original)."""
+    out = [{"id": t["id"], "arm": "B0-original", "output": t["text"]} for t in tasks]
+    for r in rows:
+        final = (r.get("record") or {}).get("final_text")
+        if final is not None:
+            out.append({"id": r["task"], "arm": r["arm"], "output": final})
+    return {"kind": "voznativa.live_campaign_blind_report", "rows": out,
+            "note": "synthetic texts of the C1 campaign; arm names decode the blind tasks, never shown to reviewers"}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--v013-src")
@@ -90,10 +101,12 @@ def main(argv=None) -> int:
     ap.add_argument("--arms", default=",".join(ARMS))
     ap.add_argument("--model", default="haiku")
     ap.add_argument("--summarize", action="store_true")
+    ap.add_argument("--tasks", default=str(TASKS), help="frozen task file (an independent holdout uses its own)")
+    ap.add_argument("--blind-report", help="also write the sessions as a blind-tasks report (C2)")
     args = ap.parse_args(argv)
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    tasks = json.loads(TASKS.read_text(encoding="utf-8"))["tasks"]
+    tasks = json.loads(Path(args.tasks).read_text(encoding="utf-8"))["tasks"]
     if not args.summarize:
         from v0105_host_session import run
         sys.path.insert(0, str(ROOT))
@@ -126,6 +139,10 @@ def main(argv=None) -> int:
     rows = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(out.glob("L*__*.json"))]
     summary = summarize(rows)
     (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
+    if args.blind_report:
+        Path(args.blind_report).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.blind_report).write_text(json.dumps(blind_report(rows, tasks), ensure_ascii=False, indent=1),
+                                           encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False))
     return 0
 
