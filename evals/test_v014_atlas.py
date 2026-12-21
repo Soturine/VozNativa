@@ -109,8 +109,11 @@ class EvidenceIsNotExclusivity(unittest.TestCase):
 
     def test_coverage_names_states_without_evidence(self):
         cov = atlas.coverage()
-        self.assertIn("PE", cov["states_without_evidence"])
+        # v0.15: PE gained capital data (Recife, F5); TO is still outside every source
+        self.assertIn("TO", cov["states_without_evidence"])
         self.assertNotIn("RS", cov["states_without_evidence"])
+        self.assertIn("PE", cov["states_with_capital_only"])
+        self.assertNotIn("RS", cov["states_with_capital_only"])
 
 
 class Validation(unittest.TestCase):

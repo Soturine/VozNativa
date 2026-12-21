@@ -161,6 +161,8 @@ def validate_set(data: dict) -> list[str]:
             problems.append(f"attestations[{n}]: unknown macro region {loc['macro_region']}")
         if not (loc.get("state") or loc.get("macro_region")):
             problems.append(f"attestations[{n}] needs a state or macro region")
+        if loc.get("capital") and not loc.get("state"):
+            problems.append(f"attestations[{n}]: a capital needs its state")
         share = a.get("share")
         if share is not None and not 0 <= float(share) <= 1:
             problems.append(f"attestations[{n}]: share must be between 0 and 1")
@@ -168,6 +170,10 @@ def validate_set(data: dict) -> list[str]:
 
 
 def _granularity(loc: dict) -> str:
+    """v0.15 (F5): ``capital`` is data collected in the state capital only (the ALiB capitals network); it
+    speaks for that city, not for the state."""
+    if loc.get("capital"):
+        return "capital"
     return "named_region" if loc.get("place") else "state" if loc.get("state") else "macro_region"
 
 
@@ -256,6 +262,13 @@ def _place_match(a: dict, place: dict | None) -> str | None:
         return None
     if a["granularity"] == "country":
         return "coarser"
+    if a["granularity"] == "capital":
+        # a city: exact for that capital, finer inside its state or region, unrelated to other places
+        if place["granularity"] == "capital":
+            return "exact" if loc.get("state") == place["state"] else None
+        if place["granularity"] in ("state", "macro_region"):
+            return "finer" if loc.get("state") in place["states"] else None
+        return None
     if place["granularity"] == "macro_region":
         if loc.get("macro_region") == place["macro_region"]:
             return "exact"
@@ -379,21 +392,26 @@ def in_text(text: str, place: str | None, directory: Path | None = None) -> list
 def coverage(directory: Path | None = None) -> dict:
     """Per state and macro region: how many attestations and referents the atlas holds (unknown elsewhere)."""
     data = places(directory)
-    by_state = {uf: {"attestations": 0, "referents": set()} for uf in data["states"]}
+    by_state = {uf: {"attestations": 0, "referents": set(), "capital_only": True} for uf in data["states"]}
     by_macro = {m: {"attestations": 0, "referents": set()} for m in data["macro_regions"]}
     for a in attestations(directory):
         loc = a["locality"]
         if loc.get("state"):
             by_state[loc["state"]]["attestations"] += 1
             by_state[loc["state"]]["referents"].add(a["referent_id"])
+            if a["granularity"] != "capital":
+                by_state[loc["state"]]["capital_only"] = False
         elif loc.get("macro_region"):
             by_macro[loc["macro_region"]]["attestations"] += 1
             by_macro[loc["macro_region"]]["referents"].add(a["referent_id"])
     fmt = lambda d: {k: {"attestations": v["attestations"], "referents": sorted(v["referents"])} for k, v in d.items()}
     states_without = sorted(uf for uf, v in by_state.items() if not v["attestations"])
+    capital_only = sorted(uf for uf, v in by_state.items() if v["attestations"] and v["capital_only"])
     return {"kind": "voznativa.atlas_coverage", "schema_version": SCHEMA_VERSION, "states": fmt(by_state),
             "macro_regions": fmt(by_macro), "states_without_evidence": states_without,
-            "note": "a state without evidence is unknown to the atlas, not a place without variation"}
+            "states_with_capital_only": capital_only,
+            "note": "a state without evidence is unknown to the atlas, not a place without variation; a state with "
+                    "capital-only evidence is unknown outside its capital"}
 
 
 # ---------------------------------------------------------------- orthography (epochs)
