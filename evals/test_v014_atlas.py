@@ -189,3 +189,33 @@ class CommandLine(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class InTextAndRegionalCheck(unittest.TestCase):
+    """v0.14 (C1 finding): the agent asked for Curitiba used `regional check`, saw no pack and never reached the
+    atlas. The attested forms the text already uses are now read for the requested place."""
+    TEXT = "O menino da vizinha chegou da escola às cinco."
+
+    def test_clear_option_ambiguity_and_no_place(self):
+        by_place = {p: atlas.in_text(self.TEXT, p)[0] for p in ("RS", "curitiba")}
+        self.assertEqual((by_place["RS"]["status"], by_place["RS"]["form"]), ("option", "guri"))
+        self.assertIn("cite the source", by_place["RS"]["decision"])
+        self.assertEqual(by_place["curitiba"]["status"], "ambiguous")
+        self.assertIn("keep the author's form", by_place["curitiba"]["decision"])
+        self.assertEqual(atlas.in_text(self.TEXT, None)[0]["status"], "abstain")
+
+    def test_text_without_attested_forms_says_nothing(self):
+        self.assertEqual(atlas.in_text("A reunião foi adiada para quinta.", "RS"), [])
+
+    def test_regional_check_carries_the_atlas_block(self):
+        import json, subprocess, sys, tempfile
+        from pathlib import Path
+        path = Path(tempfile.mkdtemp(), "t.txt")
+        path.write_text(self.TEXT, encoding="utf-8")
+        out = subprocess.run([sys.executable, "-X", "utf8", "-m", "voznativa", "regional", "check", str(path),
+                              "--region", "RS"], capture_output=True, text=True, encoding="utf-8",
+                             cwd=Path(__file__).resolve().parents[1])
+        self.assertEqual(out.returncode, 0, out.stderr)
+        block = json.loads(out.stdout)["atlas"]
+        self.assertEqual(block["referents"][0]["form"], "guri")
+        self.assertIn("not exclusive", block["note"])

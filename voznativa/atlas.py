@@ -341,6 +341,41 @@ def suggest(referent: str, place: str | None, period=None, directory: Path | Non
     return out
 
 
+def in_text(text: str, place: str | None, directory: Path | None = None) -> list[dict]:
+    """v0.14: the attested forms the text already uses, and what the atlas says about each referent in the requested
+    place. Only referents with geographic data (a share) are read; the author's form is kept unless the request asks
+    for the place's form and the atlas has a clear option with its source."""
+    found: dict[str, set] = {}
+    names: dict[str, str] = {}
+    folded = fold(text)
+    for a in attestations(directory):
+        if a["share"] is None:
+            continue
+        if re.search(r"(?<!\w)" + re.escape(fold(a["form"])) + r"(?!\w)", folded):
+            found.setdefault(a["referent_id"], set()).add(a["form"])
+            names[a["referent_id"]] = a["referent"]
+    out = []
+    for ref in sorted(found):
+        s = suggest(ref, place, directory=directory)
+        here = {e["form"] for e in s["evidence"]}
+        author = sorted(found[ref])
+        if s["status"] == "option" and s["form"] in found[ref]:
+            decision = "keep: the author's form is the most frequent attested form here"
+        elif s["status"] == "option":
+            decision = (f"option {s['form']!r} if the request asks for the place's form: cite the source and the "
+                        "sample share; " + ("the author's form is attested here too" if set(author) & here
+                                             else "the author's form has no share here"))
+        elif s["status"] == "ambiguous":
+            decision = "keep the author's form: the sample shows no clear preference here"
+        else:
+            decision = "keep the author's form: no usable evidence for this place"
+        out.append({"referent_id": ref, "referent": names[ref], "author_forms": author, "status": s["status"],
+                    "form": s["form"], "decision": decision, "reasons": s["reasons"][-2:],
+                    "evidence": [{"form": e["form"], "share": e["share"], "locality": e["locality"],
+                                  "source": e["source"]["citation"].split(".")[0]} for e in s["evidence"]]})
+    return out
+
+
 def coverage(directory: Path | None = None) -> dict:
     """Per state and macro region: how many attestations and referents the atlas holds (unknown elsewhere)."""
     data = places(directory)

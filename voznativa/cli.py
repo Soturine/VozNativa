@@ -177,7 +177,12 @@ def cmd_regional(args):
     profile = json.loads(_read(args.profile)) if args.profile else None
     context = route(text, genre=args.genre, channel=args.channel, region=args.region,
                     region_strength=args.region_strength)
-    _emit(activate(context, text, profile))
+    result = activate(context, text, profile)
+    if args.region:
+        # v0.14: the atlas speaks for attested forms the packs do not cover (option, ambiguous or abstain)
+        from .atlas import NON_EXCLUSIVE, in_text
+        result["atlas"] = {"place": args.region, "referents": in_text(text, args.region), "note": NON_EXCLUSIVE}
+    _emit(result)
     return 0
 
 
