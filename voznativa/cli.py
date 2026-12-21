@@ -322,10 +322,11 @@ def cmd_profile(args):
     samples = [{"text": _read(path), "channel": args.channel, "date": args.date, "genre": args.genre,
                 "purpose": args.purpose, "period": args.period} for path in args.samples]
     if args.manifest:
+        from .profile import STRATA
         base = Path(args.manifest).expanduser().resolve().parent
         for item in json.loads(_read(args.manifest)):
             samples.append({"text": _read(str(base / item["path"])),
-                            **{k: item.get(k) for k in ("channel", "genre", "purpose", "period", "date")}})
+                            **{k: item.get(k) for k in (*STRATA, "date")}})
     if not samples:
         raise ValueError("give sample files or --manifest")
     _emit(build(samples, subject=args.subject, disabled=args.disable))

@@ -30,7 +30,7 @@ from .text import fold
 
 SCHEMA_VERSION = 1
 DATA = Path(__file__).resolve().parent / "data" / "atlas"
-EVIDENCE = ("E0", "E1", "E2", "E3", "E4")
+from .temporal import EVIDENCE  # noqa: E402  (one owner for the evidence ladder)
 SUGGEST_MIN_EVIDENCE = "E2"
 VERIFICATION = ("VERBATIM_TEXT", "VERIFIED", "SOURCE_CITED", "PROBABLE", "SUMMARY_ONLY", "UNVERIFIED")
 NON_EXCLUSIVE = ("shares describe the answers of a sample; a form attested in one place is not exclusive to it, "
