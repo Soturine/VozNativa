@@ -985,6 +985,34 @@ def build_parser() -> argparse.ArgumentParser:
     q.add_argument("--event-year", type=int)
     q.set_defaults(func=cmd_standards)
 
+    p = sub.add_parser("atlas", help="linguistic atlas: attested variation by place, period and modality, with "
+                                     "sources; abstains where the evidence does not reach; dated spelling markers")
+    sa = p.add_subparsers(dest="atlas_command", required=True)
+    q = sa.add_parser("query", help="attestations for a form or referent in a place and period, and what the atlas "
+                                    "cannot say")
+    q.add_argument("--form")
+    q.add_argument("--referent", help="referent id or words of its description")
+    q.add_argument("--place", help="state (UF), capital, state name, macro region, named region, or a smaller place "
+                                   "with its state ('Petrolina, PE')")
+    q.add_argument("--period", help="year, range (1920-1960) or 'século XIX'")
+    q.add_argument("--modality", choices=("spoken", "written"))
+    q.set_defaults(func=cmd_atlas)
+    q = sa.add_parser("suggest", help="most frequent attested form for a referent in an explicitly requested place "
+                                      "(E2+ evidence): an option, never a rule; exit 2 when it abstains")
+    q.add_argument("--referent", required=True)
+    q.add_argument("--place", required=True)
+    q.add_argument("--period")
+    q.set_defaults(func=cmd_atlas)
+    q = sa.add_parser("coverage", help="attestations per state and macro region; where the atlas knows nothing")
+    q.set_defaults(func=cmd_atlas)
+    q = sa.add_parser("places", help="places the atlas can address")
+    q.set_defaults(func=cmd_atlas)
+    q = sa.add_parser("orthography", help="dated Brazilian spelling markers in a text; with --year, those outside "
+                                          "the regime in force that year (signals, never errors)")
+    q.add_argument("text", help="file path or '-' for stdin")
+    q.add_argument("--year", type=int)
+    q.set_defaults(func=cmd_atlas)
+
     p = sub.add_parser("evaluate", help="evaluation core: a dataset spec with splits, axes, provenance and "
                                         "integrity (eval runs a single legacy suite); exit 0 COMPLETE, 1 INVALID or "
                                         "INCOMPLETE")
@@ -1291,6 +1319,39 @@ def cmd_rubric(args):
     report = evaluate(_read(args.text), json.loads(_read(args.document_profile)))
     _emit(report)
     return 1 if report["counts"]["NOT_MET"] else 0
+
+
+def cmd_atlas(args):
+    from . import atlas
+    command = args.atlas_command
+    try:
+        if command == "query":
+            result = atlas.query(form=args.form, referent=args.referent, place=args.place, period=args.period,
+                                 modality=args.modality)
+            _emit(result)
+            return 0 if result["attestations"] else 2
+        if command == "suggest":
+            result = atlas.suggest(args.referent, args.place, args.period)
+            _emit(result)
+            return 0 if result["status"] == "option" else 2
+    except ValueError as error:
+        print(f"voznativa atlas: {error}", file=sys.stderr)
+        return 64
+    if command == "coverage":
+        _emit(atlas.coverage())
+        return 0
+    if command == "places":
+        _emit(dict(atlas.places(), kind="voznativa.atlas_places"))
+        return 0
+    text = _read(args.text)
+    if args.year is None:
+        _emit(dict(atlas.orthography_window(text), kind="voznativa.atlas_orthography"))
+        return 0
+    found = atlas.anachronisms(text, args.year)
+    _emit({"kind": "voznativa.atlas_anachronisms", "year": args.year, "signals": found,
+           "note": "signals for the agent: a modernized edition, a quotation, European Portuguese or a name are "
+                   "legitimate; nothing is corrected automatically"})
+    return 0
 
 
 def cmd_standards(args):

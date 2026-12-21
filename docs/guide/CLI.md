@@ -7,12 +7,12 @@ Códigos de saída do `compare` (e do `rewrite` com `--judgment`): 0 `identical`
 ## `voznativa`
 
 ```text
-usage: voznativa [-h] [--version] {doctor,docx,packs,knowledge,pdf,config,demo,rubric,standards,evaluate,ledger,compare,review,blind-tasks,blind-review,blind-summary,judge-prompt,plan,integrity,diagnose,patterns,analyze,audit,region,regional,drift,eval,benchmark,route,context,refs,project,ground,profile,corpus,contract,rewrite-prompt,rewrite} ...
+usage: voznativa [-h] [--version] {doctor,docx,packs,knowledge,pdf,config,demo,rubric,standards,atlas,evaluate,ledger,compare,review,blind-tasks,blind-review,blind-summary,judge-prompt,plan,integrity,diagnose,patterns,analyze,audit,region,regional,drift,eval,benchmark,route,context,refs,project,ground,profile,corpus,contract,rewrite-prompt,rewrite} ...
 
 VozNativa PT-BR voice engine
 
 positional arguments:
-  {doctor,docx,packs,knowledge,pdf,config,demo,rubric,standards,evaluate,ledger,compare,review,blind-tasks,blind-review,blind-summary,judge-prompt,plan,integrity,diagnose,patterns,analyze,audit,region,regional,drift,eval,benchmark,route,context,refs,project,ground,profile,corpus,contract,rewrite-prompt,rewrite}
+  {doctor,docx,packs,knowledge,pdf,config,demo,rubric,standards,atlas,evaluate,ledger,compare,review,blind-tasks,blind-review,blind-summary,judge-prompt,plan,integrity,diagnose,patterns,analyze,audit,region,regional,drift,eval,benchmark,route,context,refs,project,ground,profile,corpus,contract,rewrite-prompt,rewrite}
     doctor              check the installation (no network, reads no text); exit 1 when something
                         will not work
     docx                Word documents: extract the editable paragraphs, apply edits to a new
@@ -31,6 +31,9 @@ positional arguments:
                         where verified, subjective ones listed for judgment; never a score
     standards           Standards Registry: registered editais, manuals, norms and rubrics, and
                         which edition applies to a document (never the latest by default)
+    atlas               linguistic atlas: attested variation by place, period and modality, with
+                        sources; abstains where the evidence does not reach; dated spelling
+                        markers
     evaluate            evaluation core: a dataset spec with splits, axes, provenance and
                         integrity (eval runs a single legacy suite); exit 0 COMPLETE, 1 INVALID or
                         INCOMPLETE
@@ -82,6 +85,84 @@ positional arguments:
 
 options:
   -h, --help  show this help message and exit
+```
+
+## `voznativa atlas`
+
+```text
+usage: voznativa atlas [-h] {query,suggest,coverage,places,orthography} ...
+
+positional arguments:
+  {query,suggest,coverage,places,orthography}
+    query               attestations for a form or referent in a place and period, and what the
+                        atlas cannot say
+    suggest             most frequent attested form for a referent in an explicitly requested
+                        place (E2+ evidence): an option, never a rule; exit 2 when it abstains
+    coverage            attestations per state and macro region; where the atlas knows nothing
+    places              places the atlas can address
+    orthography         dated Brazilian spelling markers in a text; with --year, those outside the
+                        regime in force that year (signals, never errors)
+
+options:
+  -h, --help            show this help message and exit
+```
+
+### `voznativa atlas coverage`
+
+```text
+usage: voznativa atlas coverage [-h]
+
+options:
+  -h, --help  show this help message and exit
+```
+
+### `voznativa atlas orthography`
+
+```text
+usage: voznativa atlas orthography [-h] [--year YEAR] text
+
+positional arguments:
+  text         file path or '-' for stdin
+
+options:
+  -h, --help   show this help message and exit
+  --year YEAR
+```
+
+### `voznativa atlas places`
+
+```text
+usage: voznativa atlas places [-h]
+
+options:
+  -h, --help  show this help message and exit
+```
+
+### `voznativa atlas query`
+
+```text
+usage: voznativa atlas query [-h] [--form FORM] [--referent REFERENT] [--place PLACE] [--period PERIOD] [--modality {spoken,written}]
+
+options:
+  -h, --help            show this help message and exit
+  --form FORM
+  --referent REFERENT   referent id or words of its description
+  --place PLACE         state (UF), capital, state name, macro region, named region, or a smaller
+                        place with its state ('Petrolina, PE')
+  --period PERIOD       year, range (1920-1960) or 'século XIX'
+  --modality {spoken,written}
+```
+
+### `voznativa atlas suggest`
+
+```text
+usage: voznativa atlas suggest [-h] --referent REFERENT --place PLACE [--period PERIOD]
+
+options:
+  -h, --help           show this help message and exit
+  --referent REFERENT
+  --place PLACE
+  --period PERIOD
 ```
 
 ## `voznativa audit`

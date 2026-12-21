@@ -1,0 +1,70 @@
+# Brazilian spelling regimes as dated evidence (v0.14, B2). Each marker says in which years a spelling was
+# the norm in Brazil, with the official source and how it was verified (2026-12-21). A marker outside its
+# window is a signal for the agent, never an error by itself: a modernized edition, a European Portuguese
+# text, a quotation, a proper name or a deliberate archaism are all legitimate. Markers are listed words or
+# narrow patterns; nothing here guesses the date of a text from its words alone.
+schema_version: 1
+kind: voznativa.orthography_regimes
+sources:
+  formulario-1943:
+    citation: "ACADEMIA BRASILEIRA DE LETRAS. Formulário Ortográfico (bases aprovadas em 29 de janeiro de 1942); Convenção Ortográfica Brasil-Portugal de 29 de dezembro de 1943, citada na Lei nº 5.765/1971"
+    url: "https://www.academia.org.br/nossa-lingua/formulario-ortografico"
+    verification: VERBATIM_TEXT
+    seen: "item 15: 'o ph é substituído por f' (farmácia, teatro); item 9: 'O y, que é substituído pelo i'"
+  lei-5765-1971:
+    citation: "BRASIL. Lei nº 5.765, de 18 de dezembro de 1971"
+    url: "https://www.planalto.gov.br/ccivil_03/leis/l5765.htm"
+    verification: VERBATIM_TEXT
+    seen: "art. 1º: abolido o circunflexo diferencial na letra e e na letra o (exceto pôde) e o acento da sílaba subtônica dos derivados em -mente ou iniciados por z"
+  decreto-6583-2008:
+    citation: "BRASIL. Decreto nº 6.583, de 29 de setembro de 2008 (promulga o Acordo Ortográfico de 1990; efeitos a partir de 1º de janeiro de 2009), com a redação do Decreto nº 7.875, de 27 de dezembro de 2012 (coexistência das duas normas até 31 de dezembro de 2015)"
+    url: "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/decreto/d6583.htm"
+    verification: VERBATIM_TEXT
+    seen: "Base IX 3º (ideia, heroico), 7º (creem, deem, leem, veem), 8º (voo), 9º (para, pelo, polo)"
+  acordo-1990-trema:
+    citation: "Acordo Ortográfico de 1990, Base XIV (trema), anexo ao Decreto nº 6.583/2008"
+    url: "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/decreto/d6583.htm"
+    verification: PROBABLE
+    seen: "a Base XIV não foi lida textualmente nesta rodada (página truncada); registrado como provável"
+markers:
+  - id: etymological-ph-th-y
+    regime: "grafia etimológica anterior ao Formulário de 1943"
+    valid_until: 1942
+    source: formulario-1943
+    # words written with ph, th, rh or y that the Formulário respells; a list, so names and foreign words
+    # (Sophia, Philips, thriller) are never caught
+    words: [pharmacia, pharmacias, pharmaceutico, theatro, theatros, theatral, lyrio, lyrios, lyrico, lyrica,
+            physica, physico, philosophia, philosopho, orthographia, geographia, photographia, telegrapho,
+            telephone, telephonico, rheumatismo, rhythmo, symptoma, systema, mysterio, mysterioso, hygiene,
+            hymno, typo, estylo, martyr, sciencia, scientifico, commercio, commercial, assumpto, prompto,
+            escripta, escripto, escriptorio, auctor, auctoridade, sancto, sancta]
+  - id: differential-circumflex
+    regime: "acento diferencial e de sílaba subtônica, abolido pela Lei nº 5.765/1971"
+    valid_from: 1943
+    valid_until: 1971
+    source: lei-5765-1971
+    words: [êle, êles, êste, êstes, êsse, êsses, aquêle, aquêles, dêle, dêles, nêle, nêles,
+            sôbre, fôrça, fôrças, côr, côres, gôsto, êrro, êrros, mêdo, tôda, tôdas, almôço, môça, môço, pôsto,
+            colhêr, govêrno, cêrca, sêlo, bôlo, pêso, acôrdo]
+    patterns: ["\\b\\w*[àèìòù]\\w*mente\\b", "\\b\\w*[àèìòù]\\w*zinh[oa]s?\\b"]
+  - id: acordo-1990-old
+    regime: "norma de 1943/1971, substituída pelo Acordo de 1990 (efeitos em 2009, coexistência até 2015)"
+    valid_until: 2015
+    source: decreto-6583-2008
+    words: [idéia, idéias, européia, européias, assembléia, assembléias, platéia, platéias, geléia, estréia,
+            colméia, epopéia, odisséia, panacéia, heróico, heróica, heróicos, heróicas, jóia, jóias, bóia,
+            bóias, paranóia, clarabóia, vôo, vôos, enjôo, enjôos, perdôo, abençôo, magôo, lêem, vêem, crêem,
+            dêem, relêem, prevêem, pára, pêlo, pêlos, pólo, pólos]
+  - id: acordo-1990-trema
+    regime: "trema em gu/qu, suprimido pelo Acordo de 1990"
+    valid_until: 2015
+    source: acordo-1990-trema
+    patterns: ["\\b\\w*[gq]ü[eiéí]\\w*\\b"]
+  - id: acordo-1990-new
+    regime: "grafia do Acordo de 1990 (Brasil, a partir de 2009)"
+    valid_from: 2009
+    source: decreto-6583-2008
+    note: "a mesma grafia é a norma de Portugal há mais tempo: num texto anterior a 2009 pode ser português europeu"
+    words: [ideia, ideias, europeia, europeias, assembleia, assembleias, plateia, plateias, geleia, estreia,
+            colmeia, epopeia, odisseia, panaceia, heroico, heroica, heroicos, heroicas, joia, joias, boia, boias,
+            paranoia, claraboia, voo, voos, enjoo, enjoos, leem, veem, creem, deem, releem, preveem]
