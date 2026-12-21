@@ -1,0 +1,79 @@
+# Attestation set (v0.14, B1). Numbers read from the article's own text on 2026-12-21; values printed only in
+# figures (images) were not used. Facts and figures are cited; no text of the article or of the atlas is copied.
+schema_version: 1
+kind: voznativa.attestation_set
+id: alib-qsl132-romano-seabra-2014
+source:
+  id: romano-seabra-2014
+  citation: "ROMANO, Valter Pereira; SEABRA, Rodrigo Duarte. Menino, guri ou piá? Um estudo diatópico nas regiões Centro-Oeste, Sudeste e Sul a partir dos dados do Projeto Atlas Linguístico do Brasil. Alfa: Revista de Linguística, São José do Rio Preto, v. 58, n. 2, dez. 2014."
+  url: "https://www.scielo.br/j/alfa/a/TcCD6snwgfPc5x39KhpQ87z/?format=html&lang=pt"
+  doi: "10.1590/1981-5794-1405-9"
+  licence: "CC-BY-3.0 (the article); the ALiB data themselves are not redistributed here"
+  accessed: "2026-12-21"
+  verification: VERBATIM_TEXT
+study:
+  question: "ALiB, Questionário Semântico-Lexical, pergunta 132"
+  referent: "criança do sexo masculino de 5 a 10 anos"
+  referent_id: crianca-masculina-5-10
+  function: lexical
+  modality: spoken
+  genre_channel: "inquérito dialetal semidirigido (respostas a questionário), não fala espontânea nem escrita"
+  period: {kind: published, from: 2014, to: 2014, note: "datas de coleta não informadas no texto lido; a rede do ALiB coletou a partir de 2001"}
+  population: "135 localidades do Centro-Oeste, Sudeste e Sul; quatro informantes por localidade, ensino fundamental, faixas 18-30 e 50-65 anos; nas capitais, também informantes de nível superior; 527 informantes; 960 registros"
+  limitations:
+    - "seis localidades de MG e cinco do RJ ainda não concluídas; Osório e Santa Cruz do Sul ausentes"
+    - "três mesorregiões de MG e uma do RS sem cobertura"
+    - "variantes de uma única ocorrência excluídas (mocinho, bambino, bichinho)"
+    - "variáveis sociais não analisadas: o foco é a distribuição diatópica"
+    - "percentuais por estado dependem de redes com números de localidades diferentes (SP 38, ES 5)"
+evidence_level: E2
+review_status: not_reviewed_by_speakers
+rights: {facts_and_counts: cite, text: not_copied}
+# share: proportion of the answers in that place (as printed); count: number of answers when printed.
+attestations:
+  # Sul (329 registros)
+  - {form: piá, locality: {state: PR}, share: 0.2941, count: 45, note: "forma mais produtiva no PR"}
+  - {form: menino, locality: {state: PR}, share: 0.2614}
+  - {form: moleque, locality: {state: PR}, share: 0.1765}
+  - {form: guri, locality: {state: PR}, share: 0.1699, count: 26}
+  - {form: garoto, locality: {state: PR}, share: 0.0915}
+  - {form: menino, locality: {state: SC}, share: 0.3973, note: "forma mais produtiva em SC"}
+  - {form: guri, locality: {state: SC}, share: 0.1918, count: 14}
+  - {form: piá, locality: {state: SC}, share: 0.137, count: 10}
+  - {form: moleque, locality: {state: SC}, share: 0.1233}
+  - {form: garoto, locality: {state: SC}, share: 0.0822}
+  - {form: guri, locality: {state: RS}, share: 0.4757, count: 49, note: "forma majoritária no RS"}
+  - {form: menino, locality: {state: RS}, share: 0.2718}
+  - {form: piá, locality: {state: RS}, share: 0.1553, count: 16}
+  - {form: garoto, locality: {state: RS}, share: 0.0485}
+  # Sudeste (455 registros)
+  - {form: menino, locality: {state: RJ}, share: 0.6364}
+  - {form: menino, locality: {state: ES}, share: 0.60}
+  - {form: menino, locality: {state: MG}, share: 0.5259}
+  - {form: garoto, locality: {state: MG}, share: 0.1897}
+  - {form: garoto, locality: {state: RJ}, share: 0.1818}
+  - {form: garoto, locality: {state: ES}, share: 0.16}
+  - {form: garoto, locality: {state: SP}, share: 0.1281}
+  - {form: moleque, locality: {state: RJ}, share: 0.1212}
+  - {form: guri, locality: {state: SP}, share: 0.0463}
+  - {form: guri, locality: {state: ES}, share: 0.04}
+  - {form: guri, locality: {state: MG}, share: 0.0345}
+  - {form: guri, locality: {state: RJ}, share: 0.0, note: "não ocorreu nas localidades do RJ da amostra (não quer dizer que não exista)"}
+  - {form: piá, locality: {state: SP, place: vale-do-ribeira}, localities: 4, note: "no Sudeste, só em quatro localidades paulistas do Vale do Ribeira"}
+  # Centro-Oeste (176 registros)
+  - {form: menino, locality: {state: GO}, share: 0.5273}
+  - {form: moleque, locality: {state: GO}, share: 0.2364}
+  - {form: guri, locality: {state: GO}, share: 0.0545}
+  - {form: guri, locality: {state: MT}, share: 0.3623}
+  - {form: guri, locality: {state: MS}, share: 0.3462}
+  # Regiões (percentuais por região, como impressos)
+  - {form: menino, locality: {macro_region: sudeste}, share: 0.4813}
+  - {form: menino, locality: {macro_region: centro-oeste}, share: 0.4148}
+  - {form: menino, locality: {macro_region: sul}, share: 0.2948}
+  - {form: guri, locality: {macro_region: sul}, share: 0.2705}
+  - {form: guri, locality: {macro_region: centro-oeste}, share: 0.2614}
+  - {form: piá, locality: {macro_region: sul}, share: 0.2158}
+  - {form: moleque, locality: {macro_region: sudeste}, share: 0.2527}
+  - {form: moleque, locality: {macro_region: centro-oeste}, share: 0.1591}
+  - {form: garoto, locality: {macro_region: sudeste}, share: 0.1495}
+  - {form: garoto, locality: {macro_region: centro-oeste}, share: 0.0852}

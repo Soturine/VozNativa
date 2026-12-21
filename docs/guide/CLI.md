@@ -7,12 +7,12 @@ Códigos de saída do `compare` (e do `rewrite` com `--judgment`): 0 `identical`
 ## `voznativa`
 
 ```text
-usage: voznativa [-h] [--version] {doctor,docx,packs,knowledge,pdf,config,demo,rubric,standards,evaluate,ledger,compare,review,blind-tasks,blind-review,blind-summary,judge-prompt,plan,integrity,diagnose,patterns,analyze,audit,region,regional,drift,eval,benchmark,route,context,refs,project,ground,profile,corpus,contract,rewrite-prompt,rewrite} ...
+usage: voznativa [-h] [--version] {doctor,docx,packs,knowledge,pdf,config,demo,rubric,standards,genres,atlas,evaluate,ledger,compare,review,blind-tasks,blind-review,blind-summary,judge-prompt,plan,integrity,diagnose,patterns,analyze,audit,region,regional,drift,eval,benchmark,route,context,refs,project,ground,profile,corpus,contract,rewrite-prompt,rewrite} ...
 
 VozNativa PT-BR voice engine
 
 positional arguments:
-  {doctor,docx,packs,knowledge,pdf,config,demo,rubric,standards,evaluate,ledger,compare,review,blind-tasks,blind-review,blind-summary,judge-prompt,plan,integrity,diagnose,patterns,analyze,audit,region,regional,drift,eval,benchmark,route,context,refs,project,ground,profile,corpus,contract,rewrite-prompt,rewrite}
+  {doctor,docx,packs,knowledge,pdf,config,demo,rubric,standards,genres,atlas,evaluate,ledger,compare,review,blind-tasks,blind-review,blind-summary,judge-prompt,plan,integrity,diagnose,patterns,analyze,audit,region,regional,drift,eval,benchmark,route,context,refs,project,ground,profile,corpus,contract,rewrite-prompt,rewrite}
     doctor              check the installation (no network, reads no text); exit 1 when something
                         will not work
     docx                Word documents: extract the editable paragraphs, apply edits to a new
@@ -31,6 +31,11 @@ positional arguments:
                         where verified, subjective ones listed for judgment; never a score
     standards           Standards Registry: registered editais, manuals, norms and rubrics, and
                         which edition applies to a document (never the latest by default)
+    genres              open genre catalogue: conventions (what to keep, what is legitimate, what
+                        an edit breaks) for any genre named in free text; reference, never a rule
+    atlas               linguistic atlas: attested variation by place, period and modality, with
+                        sources; abstains where the evidence does not reach; dated spelling
+                        markers
     evaluate            evaluation core: a dataset spec with splits, axes, provenance and
                         integrity (eval runs a single legacy suite); exit 0 COMPLETE, 1 INVALID or
                         INCOMPLETE
@@ -82,6 +87,84 @@ positional arguments:
 
 options:
   -h, --help  show this help message and exit
+```
+
+## `voznativa atlas`
+
+```text
+usage: voznativa atlas [-h] {query,suggest,coverage,places,orthography} ...
+
+positional arguments:
+  {query,suggest,coverage,places,orthography}
+    query               attestations for a form or referent in a place and period, and what the
+                        atlas cannot say
+    suggest             most frequent attested form for a referent in an explicitly requested
+                        place (E2+ evidence): an option, never a rule; exit 2 when it abstains
+    coverage            attestations per state and macro region; where the atlas knows nothing
+    places              places the atlas can address
+    orthography         dated Brazilian spelling markers in a text; with --year, those outside the
+                        regime in force that year (signals, never errors)
+
+options:
+  -h, --help            show this help message and exit
+```
+
+### `voznativa atlas coverage`
+
+```text
+usage: voznativa atlas coverage [-h]
+
+options:
+  -h, --help  show this help message and exit
+```
+
+### `voznativa atlas orthography`
+
+```text
+usage: voznativa atlas orthography [-h] [--year YEAR] text
+
+positional arguments:
+  text         file path or '-' for stdin
+
+options:
+  -h, --help   show this help message and exit
+  --year YEAR
+```
+
+### `voznativa atlas places`
+
+```text
+usage: voznativa atlas places [-h]
+
+options:
+  -h, --help  show this help message and exit
+```
+
+### `voznativa atlas query`
+
+```text
+usage: voznativa atlas query [-h] [--form FORM] [--referent REFERENT] [--place PLACE] [--period PERIOD] [--modality {spoken,written}]
+
+options:
+  -h, --help            show this help message and exit
+  --form FORM
+  --referent REFERENT   referent id or words of its description
+  --place PLACE         state (UF), capital, state name, macro region, named region, or a smaller
+                        place with its state ('Petrolina, PE')
+  --period PERIOD       year, range (1920-1960) or 'século XIX'
+  --modality {spoken,written}
+```
+
+### `voznativa atlas suggest`
+
+```text
+usage: voznativa atlas suggest [-h] --referent REFERENT --place PLACE [--period PERIOD]
+
+options:
+  -h, --help           show this help message and exit
+  --referent REFERENT
+  --place PLACE
+  --period PERIOD
 ```
 
 ## `voznativa audit`
@@ -577,6 +660,42 @@ options:
                    REPRODUCED, 1 DIFFERENT, 3 NOT_REPLAYABLE
 ```
 
+## `voznativa genres`
+
+```text
+usage: voznativa genres [-h] {resolve,list} ...
+
+positional arguments:
+  {resolve,list}
+    resolve       catalogue entries a free-text genre resembles (several for a hybrid, none for a
+                  new one, with the generic path); exit 2 when unknown
+    list          catalogue entries by family
+
+options:
+  -h, --help      show this help message and exit
+```
+
+### `voznativa genres list`
+
+```text
+usage: voznativa genres list [-h]
+
+options:
+  -h, --help  show this help message and exit
+```
+
+### `voznativa genres resolve`
+
+```text
+usage: voznativa genres resolve [-h] genre
+
+positional arguments:
+  genre       e.g. "crônica de humor para newsletter"
+
+options:
+  -h, --help  show this help message and exit
+```
+
 ## `voznativa ground`
 
 ```text
@@ -906,15 +1025,24 @@ options:
 ## `voznativa profile`
 
 ```text
-usage: voznativa profile [-h] [--channel CHANNEL] [--date DATE] samples [samples ...]
+usage: voznativa profile [-h] [--channel CHANNEL] [--date DATE] [--genre GENRE] [--purpose PURPOSE] [--period PERIOD] [--manifest MANIFEST] [--subject SUBJECT] [--disable FEATURE] [samples ...]
 
 positional arguments:
   samples
 
 options:
-  -h, --help         show this help message and exit
-  --channel CHANNEL  channel of these samples (whatsapp, github_docs, email...)
-  --date DATE        ISO date of the samples
+  -h, --help           show this help message and exit
+  --channel CHANNEL    channel of these samples (whatsapp, github_docs, email...)
+  --date DATE          ISO date of the samples
+  --genre GENRE        genre of these samples (free text)
+  --purpose PURPOSE    purpose of these samples (free text: pedir, informar, convencer...)
+  --period PERIOD      period the samples were written in (e.g. 2019, anos 2000)
+  --manifest MANIFEST  JSON list of {path, channel, genre, purpose, period, date}: samples from
+                       several contexts, one entry each; paths relative to the manifest
+  --subject SUBJECT    whose voice: 'author' (default) or 'character:<label>' for a character the
+                       author writes
+  --disable FEATURE    a contract feature the author does not want applied (em_dash, emoji...);
+                       repeatable
 ```
 
 ## `voznativa project`
@@ -1225,7 +1353,7 @@ options:
 ## `voznativa rubric`
 
 ```text
-usage: voznativa rubric [-h] --document-profile DOCUMENT_PROFILE text
+usage: voznativa rubric [-h] [--document-profile DOCUMENT_PROFILE] [--document-type DOCUMENT_TYPE] [--authority AUTHORITY] [--submission-date SUBMISSION_DATE] text
 
 positional arguments:
   text
@@ -1234,20 +1362,27 @@ options:
   -h, --help            show this help message and exit
   --document-profile DOCUMENT_PROFILE
                         JSON file: document_type, submission_date, authority/series, event_year
+  --document-type DOCUMENT_TYPE
+                        instead of a profile file: the document type (see standards list)
+  --authority AUTHORITY
+                        the destination (journal, exam board) as standards list names it
+  --submission-date SUBMISSION_DATE
+                        ISO date the document is for (default: today)
 ```
 
 ## `voznativa standards`
 
 ```text
-usage: voznativa standards [-h] {list,resolve} ...
+usage: voznativa standards [-h] {list,show,resolve} ...
 
 positional arguments:
-  {list,resolve}
-    list          registered sources with edition, validity and verification
-    resolve       which source applies to a document on its submission date
+  {list,show,resolve}
+    list               registered sources with edition, validity and verification
+    show               one registered source with its criteria and how each is checked
+    resolve            which source applies to a document on its submission date
 
 options:
-  -h, --help      show this help message and exit
+  -h, --help           show this help message and exit
 ```
 
 ### `voznativa standards list`
@@ -1272,4 +1407,16 @@ options:
   --authority AUTHORITY
   --series SERIES
   --event-year EVENT_YEAR
+```
+
+### `voznativa standards show`
+
+```text
+usage: voznativa standards show [-h] id
+
+positional arguments:
+  id
+
+options:
+  -h, --help  show this help message and exit
 ```

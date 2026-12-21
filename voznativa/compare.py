@@ -104,6 +104,7 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = (), omis
     issues += _length_issues(original, candidate)
     issues += _structure_issues(src, out)
     issues += _regional_referent_issues(original, candidate)
+    issues += _spelling_regime_issues(original, candidate)
     issues = _discourse_issues(original, candidate, issues)
     if omission_allowed and len(candidate.split()) < len(original.split()):
         issues = _omission_under_request(_precision_reduced(issues, original, candidate))
@@ -1081,6 +1082,44 @@ def _regional_referent_issues(original: str, candidate: str) -> list[dict]:
                    text=s["from"], replacement=s["to"], pack=s["pack"]) for s in referent_swaps(original, candidate)]
 
 
+def _spelling_key(word: str) -> str:
+    """One key for the spellings of a word across regimes: 'Pharmacia', 'idéia', 'freqüente' -> their modern forms."""
+    w = fold(word).lower()
+    for old, new in (("ph", "f"), ("th", "t"), ("y", "i")):
+        w = w.replace(old, new)
+    return re.sub(r"(.)\1", r"\1", w)
+
+
+def _spelling_regime_issues(original: str, candidate: str) -> list[dict]:
+    """v0.14 (B2): the candidate changed the spelling of a period (dated markers of the atlas) without the gate
+    knowing whether that was asked. Info: modernizing is a legitimate request ("atualize a ortografia") and so
+    is keeping a period's spelling; the agent checks the request, never the gate."""
+    from .atlas import orthography
+
+    def old_forms(text):
+        return {w for h in orthography(text) if h["valid_until"] is not None for w in h["words"]}
+
+    def keys(text):
+        return {_spelling_key(t) for t in re.findall(r"[^\W\d_]+", text)}
+
+    before, after = old_forms(original), old_forms(candidate)
+    if not before and not after:
+        return []
+    low_before, low_after = {w.lower() for w in before}, {w.lower() for w in after}
+    modernized = sorted({w for w in before if w.lower() not in low_after and _spelling_key(w) in keys(candidate)})
+    archaized = sorted({w for w in after if w.lower() not in low_before and _spelling_key(w) in keys(original)})
+    issues = []
+    if modernized:
+        issues.append(_issue("spelling_modernized", "info",
+                             f"period spelling modernized ({', '.join(modernized[:6])}): keep it unless the request "
+                             "asks to update the spelling; quotations and titles keep theirs", words=modernized))
+    if archaized:
+        issues.append(_issue("spelling_archaized", "info",
+                             f"older spelling introduced ({', '.join(archaized[:6])}): only for a requested period "
+                             "stylization, and call it stylization", words=archaized))
+    return issues
+
+
 def _align(src, out) -> list[tuple[int, int | None, float]]:
     """Best candidate sentence for each source sentence by content-stem
     Jaccard. Ties (v0.8, V08-GAP-13) go to the candidate sentence nearest
@@ -2051,16 +2090,67 @@ def _norm_sentence(text: str) -> str:
     return " ".join(text.lower().split())
 
 
-def _dropped_between_kept(entry, src, adjacent: set, kept: set) -> bool:
-    """v0.10.5 (V105-GAP-06): a sentence removed by a light edit. Its neighbours survive word for word and
-    become adjacent in the candidate. A paraphrase changes the neighbours too, so it is not reported."""
-    i = src.entries.index(entry) if src.entries[entry.sentence.index:entry.sentence.index + 1] != [entry]         else entry.sentence.index
-    if i == 0 or i + 1 >= len(src.entries) or len(entry.sentence.text.split()) < 3:
-        return False
-    if _norm_sentence(entry.sentence.text) in kept:
-        return False
-    pair = (_norm_sentence(src.entries[i - 1].sentence.text), _norm_sentence(src.entries[i + 1].sentence.text))
-    return pair in adjacent
+ALIGN_MIN_SIMILARITY = 0.5     # v0.14: stems shared (Jaccard) for an edited sentence to count as the same unit
+MERGED_MIN_CONTAINMENT = 0.7   # share of a unit's stems a neighbouring candidate sentence carries when merged
+MAX_DROPPED_RUN = 3            # longer gaps are a rewrite or a cut the coverage checks speak for
+
+
+def _similarity(a: set, b: set) -> float:
+    return len(a & b) / len(a | b) if a and b else 0.0
+
+
+def _aligned_drops(src, out) -> dict[int, bool]:
+    """v0.14 (A2; I-15 ``ft-0235``): source units with no counterpart in the candidate, found by aligning the
+    two texts in order rather than by looking for their words anywhere. A dropped repetition of an earlier line
+    used to pass: its text and its words were still in the other copy. A unit counts as dropped when it, or a
+    run of at most ``MAX_DROPPED_RUN`` units, is unmatched while the matched units around it are adjacent in the
+    candidate (or the run reaches an end of the text: truncation). A unit moved elsewhere, or merged into a
+    neighbouring candidate sentence, is not dropped. The value says whether the run sits between two neighbours kept
+    word for word: the only evidence that counts for a sentence too short to be found by its words (V011-GAP-27)."""
+    from difflib import SequenceMatcher
+    a = [_flat(e.sentence.text) for e in src.entries]
+    b = [_flat(e.sentence.text) for e in out.entries]
+    sa, sb = [set(e.stems) for e in src.entries], [set(e.stems) for e in out.entries]
+    matched: dict[int, int] = {}
+    for tag, i1, i2, j1, j2 in SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if tag == "equal":
+            matched.update({i1 + k: j1 + k for k in range(i2 - i1)})
+        elif tag == "replace":   # edited units: an in-order, one-to-one match by shared stems
+            j = j1
+            for i in range(i1, i2):
+                best = max(range(j, j2), key=lambda c: _similarity(sa[i], sb[c]), default=None)
+                if best is not None and _similarity(sa[i], sb[best]) >= ALIGN_MIN_SIMILARITY:
+                    matched[i] = best
+                    j = best + 1
+    used = set(matched.values())
+    free = [j for j in range(len(b)) if j not in used]
+    drops: dict[int, bool] = {}
+    i = 0
+    while i < len(a):
+        if i in matched:
+            i += 1
+            continue
+        k = i
+        while k + 1 < len(a) and k + 1 not in matched:
+            k += 1
+        before = matched[i - 1] if i > 0 else -1
+        after = matched[k + 1] if k + 1 < len(a) else len(b)
+        if k - i + 1 <= MAX_DROPPED_RUN and after == before + 1 and (i > 0 or k + 1 < len(a)):
+            for u in range(i, k + 1):
+                if len(a[u].split()) < 3:
+                    continue
+                if any(a[u] == b[j] or _similarity(sa[u], sb[j]) >= ALIGN_MIN_SIMILARITY for j in free):
+                    continue     # moved
+                # merged into a neighbour: only a neighbour the candidate rewrote can have absorbed it; one kept
+                # word for word did not (R9 news-0060: "no segundo e terceiro blocos..." deleted next to "no
+                # primeiro bloco...", same words, nothing merged)
+                rewritten = {after if k + 1 < len(a) and a[k + 1] != b[after] else None,
+                             before if i > 0 and a[i - 1] != b[before] else None} - {None}
+                if sa[u] and any(len(sa[u] & sb[j]) / len(sa[u]) >= MERGED_MIN_CONTAINMENT for j in rewritten):
+                    continue
+                drops[u] = (i > 0 and k + 1 < len(a) and a[i - 1] == b[before] and a[k + 1] == b[after])
+        i = k + 1
+    return drops
 
 
 _INNER_SPLIT = re.compile(r"(?<=[.!?…])\s+")
@@ -2073,7 +2163,7 @@ def _flat(text: str) -> str:
 
 
 def _dropped_inside_units(src, candidate_flat: str) -> list[str]:
-    """v0.11 (V011-GAP-27): the structural evidence of ``_dropped_between_kept`` at the level of the sentences
+    """v0.11 (V011-GAP-27): the structural evidence of ``_aligned_drops`` at the level of the sentences
     inside the ledger units (a dialogue turn is one unit, so a sentence removed inside it, or at its edge, was
     invisible): a sentence of 3+ words is gone while the sentences before and after it now stand together word for
     word in the candidate. A paraphrase or a punctuation edit keeps the sentence between them, so it is not
@@ -2084,7 +2174,7 @@ def _dropped_inside_units(src, candidate_flat: str) -> list[str]:
     dropped = []
     for k in range(1, len(parts) - 1):
         if parts[k] in whole or len(parts[k].split()) < 3 or parts[k] in candidate_flat:
-            continue                          # whole units are the job of _dropped_between_kept
+            continue                          # whole units are the job of _aligned_drops
         if parts[k - 1] + " " + parts[k + 1] in candidate_flat:
             dropped.append(raw[k])
     return dropped
@@ -2101,14 +2191,14 @@ def _coverage_issues(src, out) -> list[dict]:
     for j, entry in enumerate(out.entries):
         for stem in set(entry.stems):
             index.setdefault(stem, []).append(j)
-    norm = [_norm_sentence(e.sentence.text) for e in out.entries]
-    kept, adjacent = set(norm), {(norm[k], norm[k + 1]) for k in range(len(norm) - 1)}
-    for entry in src.entries:
+    drops = _aligned_drops(src, out)
+    for n, entry in enumerate(src.entries):
         stems = set(entry.stems)
         if len(stems) < MIN_STEMS_FOR_COVERAGE:
             # v0.11 (V011-GAP-27): the structural check rests on the neighbours, not on content words, so a
-            # short sentence ("Leia com calma.") removed between two kept sentences is still seen.
-            if _dropped_between_kept(entry, src, adjacent, kept):
+            # short sentence ("Leia com calma.") removed between two kept sentences is still seen; between neighbours
+            # the candidate paraphrased, a short sentence's absence is not evidence of a drop
+            if drops.get(n):
                 issues.append(_issue("sentence_dropped", "major",
                                      "the sentences before and after it are kept word for word and are now "
                                      "adjacent: this sentence was removed", sentence=entry.sentence.text))
@@ -2118,7 +2208,7 @@ def _coverage_issues(src, out) -> list[dict]:
             issues.append(_issue("possible_omission", "major",
                                  "most content words of a source sentence are absent",
                                  sentence=entry.sentence.text, coverage=round(coverage, 3)))
-        elif _dropped_between_kept(entry, src, adjacent, kept):
+        elif n in drops:
             issues.append(_issue("sentence_dropped", "major",
                                  "the sentences before and after it are kept word for word and are now adjacent: "
                                  "this sentence was removed", sentence=entry.sentence.text))

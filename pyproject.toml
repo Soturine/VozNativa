@@ -28,7 +28,7 @@ packages = ["voznativa", "voznativa.corpus"]
 
 [tool.setuptools.package-data]
 voznativa = ["data/*.json", "data/*.yml", "data/*.html", "data/regional_packs/*.yml", "data/corpora/*.yml", "data/slang/*.yml",
-             "data/community_packs/*.yml", "data/standards/*.yml"]
+             "data/community_packs/*.yml", "data/standards/*.yml", "data/atlas/*.yml", "data/atlas/attestations/*.yml"]
 
 [tool.setuptools.dynamic]
 version = { attr = "voznativa.__version__" }

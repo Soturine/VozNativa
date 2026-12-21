@@ -1,6 +1,8 @@
 # Rastreabilidade cumulativa (rodada integral)
 
-> Estado **atual** por ID, na candidata `evolution/integral-voznativa-v1`. Linhas sem mudança nesta rodada apontam para a matriz da v0.12 ([`../v0.12/TRACEABILITY.md`](../v0.12/TRACEABILITY.md)), que continua sendo o registro dos estados daquela versão; nenhuma linha antiga é apagada. Estados: PASS, PARTIAL, FAIL, NOT_RUN, BLOCKED, DEFERRED, REJECTED, N/A, OPEN, FIXED.
+> **Registro histórico da 0.13.0rc1** (integrada em `main` pela PR #9, tag `v0.13.0rc1`). O estado atual por ID está na rodada v0.14 ([`../v0.14/EXECUTION_STATE.md`](../v0.14/EXECUTION_STATE.md)). Leitura desta tabela: quando um tema aparece em duas linhas, a de baixo é a mais recente (por exemplo, "ordem temporal e conteúdo trocado" abriu como OPEN e foi coberto pelo juiz qualificado, QUALIFIED, na linha seguinte); as linhas "sem mudança" do fim refletem o fechamento da rodada, não a v0.14.
+>
+> Texto original do cabeçalho: estado por ID, na candidata `evolution/integral-voznativa-v1`. Linhas sem mudança nesta rodada apontam para a matriz da v0.12 ([`../v0.12/TRACEABILITY.md`](../v0.12/TRACEABILITY.md)), que continua sendo o registro dos estados daquela versão; nenhuma linha antiga é apagada. Estados: PASS, PARTIAL, FAIL, NOT_RUN, BLOCKED, DEFERRED, REJECTED, N/A, OPEN, FIXED.
 
 ## Origens (PRs e branches)
 

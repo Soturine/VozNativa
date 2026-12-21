@@ -1,0 +1,86 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: alfa-instrucoes-autores
+authority: "Alfa: Revista de Linguística (UNESP)"
+series: alfa-instrucoes-autores
+category: diretriz
+title: "Alfa: Revista de Linguística — Instruções para os autores"
+urls:
+  official: https://www.scielo.br/journal/alfa/about/#instructions
+edition: "página sem data, lida em 2026-12-21"
+published: 2026-12-21
+validity:
+  from: 2026-12-21
+  until: null
+  note: >-
+    the guidelines carry no date or version; they are valid from the day they were read, never before, and must
+    be rechecked on the official page before a submission
+applies_to:
+  document_types: [artigo-cientifico, artigo]
+  requires_authority: true
+  event: null
+  event_year: null
+rights:
+  text: paraphrase_only
+  note: the page states CC BY 4.0 for the journal's content; criteria below are paraphrased, not copied
+verification:
+  status: SOURCE_CITED
+  dated_by: access
+  checked_at: 2026-12-21
+  evidence: >-
+    SciELO page "INSTRUÇÕES PARA OS AUTORES" read on 2026-12-21: abstract of at least 150 and at most 200 words;
+    at most five keywords separated by semicolons; English title, abstract and keywords for articles not in
+    English; ABNT author-date citations, never idem/ibidem; references by ABNT NBR 6023:2018 (corrected version
+    2, Errata 2 of 24/09/2020); body text with 1.5 spacing; identification replaced by XXXX for double-blind
+    review; at most three authors. No page date or version shown.
+  sha256: null
+criteria:
+  - id: resumo-150-200-palavras
+    kind: objective
+    verification: SOURCE_CITED
+    statement: the abstract (RESUMO) has at least 150 and at most 200 words
+    source: official page, paraphrased
+    check: {type: labelled_block_words, label: RESUMO, min: 150, max: 200}
+  - id: ate-cinco-palavras-chave
+    kind: objective
+    verification: SOURCE_CITED
+    statement: at most five keywords, separated by semicolons
+    source: official page, paraphrased
+    check: {type: labelled_list_count, label: PALAVRAS-CHAVE, separator: ";", max: 5}
+  - id: titulo-resumo-palavras-chave-em-ingles
+    kind: objective
+    verification: SOURCE_CITED
+    statement: an article not written in English carries the abstract and keywords in English too
+    source: official page, paraphrased
+    check: {type: required_labels, labels: [RESUMO, PALAVRAS-CHAVE, ABSTRACT, KEYWORDS]}
+  - id: sem-idem-ibidem
+    kind: objective
+    verification: SOURCE_CITED
+    statement: citations never use idem or ibidem
+    source: official page, paraphrased
+    check: {type: forbidden_terms, terms: [idem, ibidem, ibid.]}
+  - id: citacao-autor-data-abnt
+    kind: subjective
+    verification: SOURCE_CITED
+    statement: citations follow the ABNT author-date system, with the page as "p." when quoted
+    source: official page, paraphrased
+  - id: referencias-nbr-6023-2018
+    kind: subjective
+    verification: SOURCE_CITED
+    statement: references follow ABNT NBR 6023:2018 (corrected version 2), as named by the journal; the norm's text was not read here
+    source: official page, paraphrased
+  - id: espacamento-1-5
+    kind: objective
+    verification: SOURCE_CITED
+    statement: "body text with 1.5 line spacing (a layout property, not checkable on plain text)"
+    source: official page, paraphrased
+  - id: anonimizacao-xxxx
+    kind: subjective
+    verification: SOURCE_CITED
+    statement: identifying information and self-citations replaced by XXXX for double-blind review
+    source: official page, paraphrased
+  - id: ate-tres-autores
+    kind: subjective
+    verification: SOURCE_CITED
+    statement: at most three authors, all holding a doctorate
+    source: official page, paraphrased

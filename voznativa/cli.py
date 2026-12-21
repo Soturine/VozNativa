@@ -177,7 +177,12 @@ def cmd_regional(args):
     profile = json.loads(_read(args.profile)) if args.profile else None
     context = route(text, genre=args.genre, channel=args.channel, region=args.region,
                     region_strength=args.region_strength)
-    _emit(activate(context, text, profile))
+    result = activate(context, text, profile)
+    if args.region:
+        # v0.14: the atlas speaks for attested forms the packs do not cover (option, ambiguous or abstain)
+        from .atlas import NON_EXCLUSIVE, in_text
+        result["atlas"] = {"place": args.region, "referents": in_text(text, args.region), "note": NON_EXCLUSIVE}
+    _emit(result)
     return 0
 
 
@@ -319,8 +324,17 @@ def cmd_ground(args):
 
 def cmd_profile(args):
     from .profile import build
-    samples = [{"text": _read(path), "channel": args.channel, "date": args.date} for path in args.samples]
-    _emit(build(samples))
+    samples = [{"text": _read(path), "channel": args.channel, "date": args.date, "genre": args.genre,
+                "purpose": args.purpose, "period": args.period} for path in args.samples]
+    if args.manifest:
+        from .profile import STRATA
+        base = Path(args.manifest).expanduser().resolve().parent
+        for item in json.loads(_read(args.manifest)):
+            samples.append({"text": _read(str(base / item["path"])),
+                            **{k: item.get(k) for k in (*STRATA, "date")}})
+    if not samples:
+        raise ValueError("give sample files or --manifest")
+    _emit(build(samples, subject=args.subject, disabled=args.disable))
 
 
 def cmd_contract(args):
@@ -970,12 +984,18 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("rubric", help="criteria of the standard that applies to a document: objective checks only where verified, subjective ones listed for judgment; never a score")
     p.add_argument("text")
-    p.add_argument("--document-profile", required=True, help="JSON file: document_type, submission_date, authority/series, event_year")
+    p.add_argument("--document-profile", help="JSON file: document_type, submission_date, authority/series, event_year")
+    p.add_argument("--document-type", help="instead of a profile file: the document type (see standards list)")
+    p.add_argument("--authority", help="the destination (journal, exam board) as standards list names it")
+    p.add_argument("--submission-date", help="ISO date the document is for (default: today)")
     p.set_defaults(func=cmd_rubric)
 
     p = sub.add_parser("standards", help="Standards Registry: registered editais, manuals, norms and rubrics, and which edition applies to a document (never the latest by default)")
     ss = p.add_subparsers(dest="standards_command", required=True)
     q = ss.add_parser("list", help="registered sources with edition, validity and verification")
+    q.set_defaults(func=cmd_standards)
+    q = ss.add_parser("show", help="one registered source with its criteria and how each is checked")
+    q.add_argument("id")
     q.set_defaults(func=cmd_standards)
     q = ss.add_parser("resolve", help="which source applies to a document on its submission date")
     q.add_argument("--document-type", required=True)
@@ -984,6 +1004,44 @@ def build_parser() -> argparse.ArgumentParser:
     q.add_argument("--series")
     q.add_argument("--event-year", type=int)
     q.set_defaults(func=cmd_standards)
+
+    p = sub.add_parser("genres", help="open genre catalogue: conventions (what to keep, what is legitimate, what "
+                                      "an edit breaks) for any genre named in free text; reference, never a rule")
+    sg = p.add_subparsers(dest="genres_command", required=True)
+    q = sg.add_parser("resolve", help="catalogue entries a free-text genre resembles (several for a hybrid, none "
+                                      "for a new one, with the generic path); exit 2 when unknown")
+    q.add_argument("genre", help='e.g. "crônica de humor para newsletter"')
+    q.set_defaults(func=cmd_genres)
+    q = sg.add_parser("list", help="catalogue entries by family")
+    q.set_defaults(func=cmd_genres)
+
+    p = sub.add_parser("atlas", help="linguistic atlas: attested variation by place, period and modality, with "
+                                     "sources; abstains where the evidence does not reach; dated spelling markers")
+    sa = p.add_subparsers(dest="atlas_command", required=True)
+    q = sa.add_parser("query", help="attestations for a form or referent in a place and period, and what the atlas "
+                                    "cannot say")
+    q.add_argument("--form")
+    q.add_argument("--referent", help="referent id or words of its description")
+    q.add_argument("--place", help="state (UF), capital, state name, macro region, named region, or a smaller place "
+                                   "with its state ('Petrolina, PE')")
+    q.add_argument("--period", help="year, range (1920-1960) or 'século XIX'")
+    q.add_argument("--modality", choices=("spoken", "written"))
+    q.set_defaults(func=cmd_atlas)
+    q = sa.add_parser("suggest", help="most frequent attested form for a referent in an explicitly requested place "
+                                      "(E2+ evidence): an option, never a rule; exit 2 when it abstains")
+    q.add_argument("--referent", required=True)
+    q.add_argument("--place", required=True)
+    q.add_argument("--period")
+    q.set_defaults(func=cmd_atlas)
+    q = sa.add_parser("coverage", help="attestations per state and macro region; where the atlas knows nothing")
+    q.set_defaults(func=cmd_atlas)
+    q = sa.add_parser("places", help="places the atlas can address")
+    q.set_defaults(func=cmd_atlas)
+    q = sa.add_parser("orthography", help="dated Brazilian spelling markers in a text; with --year, those outside "
+                                          "the regime in force that year (signals, never errors)")
+    q.add_argument("text", help="file path or '-' for stdin")
+    q.add_argument("--year", type=int)
+    q.set_defaults(func=cmd_atlas)
 
     p = sub.add_parser("evaluate", help="evaluation core: a dataset spec with splits, axes, provenance and "
                                         "integrity (eval runs a single legacy suite); exit 0 COMPLETE, 1 INVALID or "
@@ -1164,9 +1222,18 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_ground)
 
     p = sub.add_parser("profile", help="build a Voice Profile v2 from authorized samples (no raw text stored)")
-    p.add_argument("samples", nargs="+")
+    p.add_argument("samples", nargs="*")
     p.add_argument("--channel", help="channel of these samples (whatsapp, github_docs, email...)")
     p.add_argument("--date", help="ISO date of the samples")
+    p.add_argument("--genre", help="genre of these samples (free text)")
+    p.add_argument("--purpose", help="purpose of these samples (free text: pedir, informar, convencer...)")
+    p.add_argument("--period", help="period the samples were written in (e.g. 2019, anos 2000)")
+    p.add_argument("--manifest", help="JSON list of {path, channel, genre, purpose, period, date}: samples from "
+                                      "several contexts, one entry each; paths relative to the manifest")
+    p.add_argument("--subject", default="author",
+                   help="whose voice: 'author' (default) or 'character:<label>' for a character the author writes")
+    p.add_argument("--disable", action="append", default=[], metavar="FEATURE",
+                   help="a contract feature the author does not want applied (em_dash, emoji...); repeatable")
     p.set_defaults(func=cmd_profile)
 
     from .corpus.cli import register as register_corpus
@@ -1288,9 +1355,63 @@ def _explain(error: Exception) -> str:
 
 def cmd_rubric(args):
     from .rubric import evaluate
-    report = evaluate(_read(args.text), json.loads(_read(args.document_profile)))
+    if args.document_profile:
+        profile = json.loads(_read(args.document_profile))
+    elif args.document_type:
+        from datetime import date
+        profile = {"document_type": args.document_type, "authority": args.authority,
+                   "submission_date": args.submission_date or date.today().isoformat()}
+        profile = {k: v for k, v in profile.items() if v}
+    else:
+        raise ValueError("rubric needs --document-profile or --document-type (see standards list)")
+    report = evaluate(_read(args.text), profile)
     _emit(report)
     return 1 if report["counts"]["NOT_MET"] else 0
+
+
+def cmd_genres(args):
+    from . import genres
+    if args.genres_command == "list":
+        data = genres.catalogue()
+        _emit({"kind": "voznativa.genre_catalogue_list", "evidence_level": data["evidence_level"],
+               "entries": [{"id": e["id"], "family": e["family"], "names": e["names"]} for e in data["entries"]]})
+        return 0
+    result = genres.resolve(args.genre)
+    _emit(result)
+    return 0 if result["matches"] else 2
+
+
+def cmd_atlas(args):
+    from . import atlas
+    command = args.atlas_command
+    try:
+        if command == "query":
+            result = atlas.query(form=args.form, referent=args.referent, place=args.place, period=args.period,
+                                 modality=args.modality)
+            _emit(result)
+            return 0 if result["attestations"] else 2
+        if command == "suggest":
+            result = atlas.suggest(args.referent, args.place, args.period)
+            _emit(result)
+            return 0 if result["status"] == "option" else 2
+    except ValueError as error:
+        print(f"voznativa atlas: {error}", file=sys.stderr)
+        return 64
+    if command == "coverage":
+        _emit(atlas.coverage())
+        return 0
+    if command == "places":
+        _emit(dict(atlas.places(), kind="voznativa.atlas_places"))
+        return 0
+    text = _read(args.text)
+    if args.year is None:
+        _emit(dict(atlas.orthography_window(text), kind="voznativa.atlas_orthography"))
+        return 0
+    found = atlas.anachronisms(text, args.year)
+    _emit({"kind": "voznativa.atlas_anachronisms", "year": args.year, "signals": found,
+           "note": "signals for the agent: a modernized edition, a quotation, European Portuguese or a name are "
+                   "legitimate; nothing is corrected automatically"})
+    return 0
 
 
 def cmd_standards(args):
@@ -1298,8 +1419,16 @@ def cmd_standards(args):
     if args.standards_command == "list":
         _emit({"kind": "voznativa.standards_list", "sources": [
             {k: e[k] for k in ("id", "authority", "series", "category", "edition", "published", "validity")}
-            | {"verification": e["verification"]["status"], "criteria": len(e["criteria"])}
+            | {"document_types": e["applies_to"]["document_types"],
+               "requires_authority": bool(e["applies_to"].get("requires_authority")),
+               "verification": e["verification"]["status"], "criteria": len(e["criteria"])}
             for e in standards.load()]})
+        return 0
+    if args.standards_command == "show":
+        entry = next((e for e in standards.load() if e["id"] == args.id), None)
+        if entry is None:
+            raise ValueError(f"no registered source {args.id!r} (see standards list)")
+        _emit(dict(entry, kind="voznativa.standards_entry"))
         return 0
     profile = {"document_type": args.document_type, "submission_date": args.submission_date,
                **{k: v for k, v in (("authority", args.authority), ("series", args.series),

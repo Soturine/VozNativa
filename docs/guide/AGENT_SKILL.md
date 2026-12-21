@@ -54,6 +54,8 @@ O HTML abre no navegador e funciona offline. Tem comparação lado a lado, foco 
 
 ## Validação desta versão
 
+**v0.14 (21/12/2026, Windows 10, Python 3.12):** pacote construído a partir de `git archive` da revisão (fora da árvore de trabalho) e instalado num ambiente virtual novo, rodado de uma pasta vazia: `doctor` OK sem rede; `atlas suggest`, `atlas orthography`, `genres resolve` e `standards resolve` responderam com os dados do pacote (atlas, gêneros e o segundo template estão no wheel). O teste achou e corrigiu um excesso: as instruções de um periódico eram aplicadas a qualquer artigo sem destino declarado. Hosts nesta máquina: Claude Code presente; Codex só como extensão do VS Code (sem CLI no PATH); Gemini CLI ausente, sessão live `NOT_RUN`. macOS e Linux: `NOT_RUN` (sem máquina); o CI roda Linux em Python 3.11–3.13.
+
 **v0.9 (CP2):** uma sessão real do Claude Code (não esta sessão de desenvolvimento) recebeu um pedido em linguagem natural, carregou a Skill do projeto e conduziu dois textos sintéticos pela CLI: um reescrito (três fórmulas cortadas, `compare` exit 3, juízo próprio `same_agent` registrado como `AGENT_OBSERVED`), outro respondido NO_CHANGE com `patterns` e `diagnose` limpos. Custo observado: US$ 0,21. O agente pulou o passo `rewrite-prompt` e escreveu a candidata guiado pelos achados de `patterns`; nenhuma candidata foi reprovada nessa sessão, então o caminho de rejeição do modo agent-led continua provado só pelo piloto da v0.8 e pelos testes do engine.
 
 **v0.8:**

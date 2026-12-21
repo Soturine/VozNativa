@@ -98,6 +98,16 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of 0.12.0rc1 (PR #7), single dispatch authorized at the close; later commits only add evidence paths"
+      },
+      {
+        "run": 138,
+        "id": 50749644303,
+        "head_sha": "46f0c8a8d7efda3cbe621121974212aa905cb1c4",
+        "branch": "evolution/v014-linguistic-intelligence",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of 0.14.0rc1 (PR #13), single dispatch at the close; later commits only add evidence paths"
       }
     ],
     "history": [

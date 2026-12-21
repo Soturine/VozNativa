@@ -98,6 +98,11 @@ class HistoricalReplay(unittest.TestCase):
                 for status in standards.VERIFICATION}      # every declared status maps to a decision
         seen.add(standards.resolve(profile("2018-05-01"), MANUALS)["decision"])
         seen.add(standards.resolve(profile("2026-01-01", document_type="dissertacao"), MANUALS)["decision"])
+        # v0.14 (A4): an unregistered type is NOT_FOUND; NOT_APPLICABLE needs a source for another event year
+        edital = (entry("edital-2026", "2026", "2026-03-01", None, series="edital", event_year=2026,
+                        document_types=("artigo",)),)
+        seen.add(standards.resolve({"document_type": "artigo", "submission_date": "2026-08-01", "event_year": 2024},
+                                   edital)["decision"])
         overlap = MANUALS + (entry("manual-2025b", "2025b", "2025-03-01", None),)
         seen.add(standards.resolve(profile("2025-08-01"), overlap)["decision"])
         self.assertEqual(seen, set(standards.DECISIONS))
