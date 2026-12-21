@@ -45,6 +45,13 @@ CRITERION_KINDS = ("objective", "subjective")
 DECISIONS = ("APPLICABLE", "APPLICABLE_UNVERIFIED", "UNKNOWN", "CONFLICTED", "STALE", "BLOCKED", "NOT_APPLICABLE",
              "NOT_FOUND")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,80}$")
+# v0.14 (B5): an official page with no date of its own (journal guidelines) is dated by the day it was read
+# ("access"): valid from then on, never before, and the resolver says the criteria must be rechecked.
+DATED_BY = ("publication", "access")
+# v0.14 (B5): the same decision in the vocabulary of template discovery
+DISCOVERY = {"APPLICABLE": "CONFIRMED", "APPLICABLE_UNVERIFIED": "FOUND", "UNKNOWN": "PROBABLE",
+             "NOT_FOUND": "NOT_FOUND", "CONFLICTED": "CONFLICTED", "STALE": "UNKNOWN", "BLOCKED": "UNKNOWN",
+             "NOT_APPLICABLE": "NOT_APPLICABLE"}
 REQUIRED = ("schema_version", "kind", "id", "authority", "series", "category", "title", "urls", "edition",
             "published", "validity", "applies_to", "rights", "verification", "criteria")
 
@@ -100,6 +107,10 @@ def validate_entry(entry: dict) -> list[str]:
             problems.append(f"{status} needs verification.checked_at")
         if not ver.get("evidence"):
             problems.append(f"{status} needs verification.evidence (what was seen, where)")
+    if ver.get("dated_by", "publication") not in DATED_BY:
+        problems.append(f"verification.dated_by must be one of {DATED_BY}")
+    if ver.get("dated_by") == "access" and _date(entry["published"]) != _date((entry["validity"] or {}).get("from")):
+        problems.append("a page dated by access is valid from the day it was read: validity.from must equal published")
     if status == "VERIFIED" and not re.fullmatch(r"[0-9a-f]{64}", str(ver.get("sha256") or "")):
         problems.append("VERIFIED needs the sha256 of the official file")
     if not isinstance(entry["criteria"], list):
@@ -171,6 +182,21 @@ def _valid_on(entry: dict, day: date) -> bool:
 
 
 def resolve(profile: dict, entries: tuple[dict, ...] | None = None, today: date | None = None) -> dict:
+    """See ``_resolve``; adds ``discovery`` (the decision in template-discovery terms: CONFIRMED, FOUND,
+    PROBABLE, NOT_FOUND, CONFLICTED, NOT_APPLICABLE, UNKNOWN) and the recheck note of undated pages."""
+    entries = load() if entries is None else entries
+    result = _resolve(profile, entries, today)
+    result["discovery"] = DISCOVERY[result["decision"]]
+    by_id = {e["id"]: e for e in entries}
+    undated = [i for i in result.get("edition_found", []) if (by_id[i]["verification"].get("dated_by") == "access")]
+    if undated:
+        result["undated_sources"] = undated
+        result["reason"] += ("; the official page has no date of its own: its criteria are as read on "
+                             + ", ".join(str(by_id[i]["published"]) for i in undated) + " and must be rechecked")
+    return result
+
+
+def _resolve(profile: dict, entries: tuple[dict, ...] | None = None, today: date | None = None) -> dict:
     """Which registered sources apply to a document described by ``profile``:
     ``authority`` and ``series`` (or ``institution``), ``document_type``,
     ``event_year`` (optional) and ``submission_date`` (ISO; required - the

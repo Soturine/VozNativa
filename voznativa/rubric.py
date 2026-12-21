@@ -17,7 +17,9 @@ No total, no weight and no grade are computed: an official score belongs to
 the official evaluators. Each result names its source, edition and validity.
 
 Checks: ``word_range`` {min, max}, ``line_range`` {min, max} (non-empty
-lines), ``required_sections`` [heading texts, case-insensitive].
+lines), ``required_sections`` [heading texts, case-insensitive]; v0.14: ``labelled_block_words``
+{label, min, max}, ``labelled_list_count`` {label, separator, min, max}, ``required_labels`` [labels],
+``forbidden_terms`` [terms].
 """
 from __future__ import annotations
 
@@ -45,7 +47,41 @@ def _check(check: dict, text: str) -> tuple[bool, dict]:
         missing = [s for s in check.get("sections", []) if s.casefold() not in found]
         present = {s: found[s.casefold()] for s in check.get("sections", []) if s.casefold() in found}
         return not missing, {"missing": missing, "present_at": present}
+    if kind == "labelled_block_words":
+        block = _labelled_block(text, check["label"])
+        if block is None:
+            return False, {"label": check["label"], "found": False}
+        n = len(block.split())
+        ok = (check.get("min") is None or n >= check["min"]) and (check.get("max") is None or n <= check["max"])
+        return ok, {"label": check["label"], "words": n, "min": check.get("min"), "max": check.get("max")}
+    if kind == "labelled_list_count":
+        block = _labelled_block(text, check["label"])
+        if block is None:
+            return False, {"label": check["label"], "found": False}
+        items = [x.strip(" .") for x in re.split(check.get("separator", ";"), block) if x.strip(" .")]
+        ok = (check.get("min") is None or len(items) >= check["min"]) and \
+             (check.get("max") is None or len(items) <= check["max"])
+        return ok, {"label": check["label"], "items": len(items), "min": check.get("min"), "max": check.get("max")}
+    if kind == "required_labels":
+        missing = [lab for lab in check["labels"] if _labelled_block(text, lab) is None]
+        return not missing, {"missing": missing}
+    if kind == "forbidden_terms":
+        hits = sorted({m.group(0) for t in check["terms"]
+                       for m in re.finditer(r"(?<!\w)" + re.escape(t) + r"(?!\w)", text, re.IGNORECASE)})
+        return not hits, {"found": hits}
     raise ValueError(f"unknown check type {kind!r}")
+
+
+def _labelled_block(text: str, label: str) -> str | None:
+    """v0.14 (B5): the text after a line that starts with ``label`` ("RESUMO:", "Palavras-chave:"), up to the
+    next blank line; the label line's own text after the colon counts. None when the label is absent."""
+    pattern = re.compile(r"(?im)^\s*(?:\*\*|#+\s*)?" + re.escape(label) + r"\s*(?:\*\*)?\s*[:.\-–]?\s*(.*)$")
+    m = pattern.search(text)
+    if not m:
+        return None
+    rest = text[m.end():]
+    end = re.search(r"\n\s*\n", rest)
+    return (m.group(1) + " " + (rest[:end.start()] if end else rest)).strip()
 
 
 def evaluate(text: str, profile: dict, entries: tuple[dict, ...] | None = None) -> dict:
