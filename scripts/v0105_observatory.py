@@ -530,6 +530,78 @@ def _git_head() -> str | None:
         return None
 
 
+def context_studio(today: str | None = None) -> dict:
+    """v0.14 (B8): what the package knows, by dimension, read from the same data the CLI uses (atlas, spelling
+    regimes, genres, standards, knowledge sources, voice strata). Counts, sources and states only: no text."""
+    from datetime import date
+    if str(ROOT) not in _sys.path:
+        _sys.path.insert(0, str(ROOT))
+    from voznativa import atlas, genres, knowledge, standards
+    from voznativa.profile import STRATA
+    day = today or date.today().isoformat()
+    cov = atlas.coverage()
+    places = atlas.places()
+    macro_of = {uf: m for m, spec in places["macro_regions"].items() for uf in spec["states"]}
+    rows = atlas.attestations()
+    referents = {}
+    for a in rows:
+        ref = referents.setdefault(a["referent_id"], {"id": a["referent_id"], "referent": a["referent"],
+                                                      "sets": set(), "cells": {}})
+        ref["sets"].add(a["set"])
+        where = a["locality"].get("state") or a["locality"].get("macro_region") or a["locality"].get("named_region")
+        if where and a.get("share") is not None:
+            ref["cells"].setdefault(where, []).append({"form": a["form"], "share": a["share"], "count": a.get("count"),
+                                                       "evidence": a.get("evidence_level"), "modality": a["modality"]})
+    for ref in referents.values():
+        ref["sets"] = sorted(ref["sets"])
+        for cell in ref["cells"].values():
+            cell.sort(key=lambda c: -c["share"])
+    sets = {}
+    for a in rows:
+        src = a.get("source") or {}
+        sets.setdefault(a["set"], {"id": a["set"], "citation": src.get("citation") or src.get("title"),
+                                   "licence": src.get("licence"), "evidence": a.get("evidence_level"),
+                                   "review": a.get("review_status"), "attestations": 0})["attestations"] += 1
+    import yaml
+    ortho = yaml.safe_load((atlas.DATA / "orthography.yml").read_text(encoding="utf-8"))
+    regimes = [{"id": m["id"], "regime": m["regime"], "from": m.get("valid_from"), "until": m.get("valid_until"),
+                "verification": m.get("verification") or ortho["sources"][m["source"]].get("verification"),
+                "source": ortho["sources"][m["source"]].get("citation") or m["source"]} for m in ortho["markers"]]
+    catalogue = genres.catalogue()["entries"]
+    std = []
+    for e in standards.load():
+        prof = {"document_type": e["applies_to"]["document_types"][0], "submission_date": day,
+                "authority": e["authority"]}
+        r = standards.resolve(prof)
+        std.append({"id": e["id"], "authority": e["authority"], "category": e.get("category"),
+                    "document_types": e["applies_to"]["document_types"], "edition": e["edition"],
+                    "requires_authority": bool(e["applies_to"].get("requires_authority")),
+                    "dated_by": e["verification"].get("dated_by", "publication"),
+                    "verification": e["verification"]["status"], "decision_today": r["decision"],
+                    "discovery_today": r.get("discovery"), "criteria": len(e.get("criteria") or []),
+                    "checked": sum(1 for c in e.get("criteria") or [] if c.get("check"))})
+    registry, errors = knowledge.load()
+    fresh = {}
+    for src in registry["sources"].values():
+        state = knowledge.freshness(src, date.fromisoformat(day))
+        fresh[state] = fresh.get(state, 0) + 1
+    return {"generated_for": day,
+            "atlas": {"states": [{"uf": uf, "name": places["states"][uf]["name"],
+                                  "macro": macro_of.get(uf),
+                                  "attestations": cov["states"][uf]["attestations"],
+                                  "referents": cov["states"][uf]["referents"]} for uf in sorted(places["states"])],
+                      "states_without_evidence": cov["states_without_evidence"], "note": cov["note"],
+                      "referents": sorted(referents.values(), key=lambda r: -len(r["cells"])),
+                      "sets": sorted(sets.values(), key=lambda x: x["id"])},
+            "regimes": regimes,
+            "genres": {"count": len(catalogue), "families": sorted({g["family"] for g in catalogue}),
+                       "entries": [{"id": g["id"], "family": g["family"], "name": g["names"][0]} for g in catalogue]},
+            "standards": std,
+            "knowledge": {"entries": len(registry["entries"]), "sources": len(registry["sources"]),
+                          "freshness": fresh, "registry_errors": len(errors)},
+            "voice": {"strata": list(STRATA), "stored": "statistics per declared context; never text"}}
+
+
 def payload() -> dict:
     raw = DATA.read_text(encoding="utf-8")
     data = json.loads(raw)
@@ -551,6 +623,7 @@ def payload() -> dict:
     campaigns = json.loads(CAMPAIGNS.read_text(encoding="utf-8"))["campaigns"] if CAMPAIGNS.is_file() else []
     after = {"history": history, "campaigns": campaigns, "gates": _gates_10() if TRACE.is_file() else []}
     return {"data": data, "gaps": gaps, "gates": gates, "tracks": tracks, "online": online, "after": after,
+            "context": context_studio(),
             "labels": {"arm": ARM_LABEL, "kind": KIND_LABEL, "family": FAMILY_LABEL, "version": VERSION_NAME,
                        "bands": list(BANDS)},
             "provenance": {"generator": f"scripts/v0105_observatory.py v{GENERATOR_VERSION}",

@@ -134,7 +134,21 @@ def main(argv=None) -> int:
         expect("tracks", count("#tracks article") == 4, count("#tracks article"))
         expect("gates", count("#gates tbody tr") == 18, count("#gates tbody tr"))
         expect("method", count("#method li") == len(P["tracks"]["method"]))
-        expect("toc", count("#toc a") == count("main section.s") == 12)
+        expect("toc", count("#toc a") == count("main section.s") == 13)
+        # v0.14 (B8): the Context Studio holds what the package data holds, and the referent picker changes the table
+        CX = P.get("context")
+        if CX:
+            expect("context_states", count("#cx-uf .uf") == len(CX["atlas"]["states"]) == 27, count("#cx-uf .uf"))
+            expect("context_states_without", count("#cx-uf .uf.n0") == len(CX["atlas"]["states_without_evidence"]))
+            expect("context_referents", count("#cx-ref option") == len(CX["atlas"]["referents"]))
+            first = len(CX["atlas"]["referents"][0]["cells"])
+            expect("context_cells", count("#cx-cells tbody tr") == max(first, 1), count("#cx-cells tbody tr"))
+            page.select_option("#cx-ref", "1")
+            second = len(CX["atlas"]["referents"][1]["cells"])
+            expect("context_picker", count("#cx-cells tbody tr") == max(second, 1), count("#cx-cells tbody tr"))
+            expect("context_sets", count("#cx-sets tbody tr") == len(CX["atlas"]["sets"]))
+            expect("context_regimes", count("#cx-reg tbody tr") == len(CX["regimes"]))
+            expect("context_standards", count("#cx-std tbody tr") == len(CX["standards"]))
         # integral round (CP9): the section after v0.10.5 holds what its data holds, or says NOT_RUN
         A = P.get("after") or {}
         n_hist = len((A.get("history") or {}).get("offline") or [])

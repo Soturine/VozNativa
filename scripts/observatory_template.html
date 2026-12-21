@@ -432,6 +432,13 @@ dialog kbd{font:500 .76rem var(--mono);border:1px solid var(--rule);border-botto
   .page{scroll-behavior:auto}
 }
 @media print{.rail,.mobilebar,.tools,.btnrow,.seg{display:none}.frame{display:block}.reveal{opacity:1;transform:none}}
+/* ---------- context studio (v0.14) ---------- */
+.ufgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin:12px 0}
+.uf{border:1px solid var(--rule);border-radius:6px;padding:6px 8px;font-size:.78rem;line-height:1.25;background:var(--sheet)}
+.uf b{font:600 .95rem var(--mono);display:block}
+.uf.n0{color:var(--ink-3);border-style:dashed}
+.uf.n1{box-shadow:inset 3px 0 0 var(--warn)}
+.uf.n3{box-shadow:inset 3px 0 0 var(--good)}
 </style>
 </head>
 <body>
@@ -628,8 +635,27 @@ dialog kbd{font:500 .76rem var(--mono);border:1px solid var(--rule);border-botto
       <div class="panel reveal scroll-x"><table class="gates" id="g10"></table></div>
     </section>
 
+    <section class="s" id="contexto" data-title="Context Studio">
+      <div class="sh"><span class="no">12</span><div><h2>Context Studio: o que o pacote sabe, por dimensão</h2></div>
+        <p>Lido dos mesmos dados que a CLI usa (<span class="mono">atlas</span>, <span class="mono">genres</span>, <span class="mono">standards</span>, <span class="mono">knowledge</span>), no momento em que a página foi gerada. Onde não há evidência, aparece sem evidência: é desconhecido, não ausência de variação. Nenhum texto de usuário entra aqui.</p></div>
+      <dl class="facts reveal" id="cx-facts"></dl>
+      <h3>Atlas: atestações por estado</h3>
+      <div class="ufgrid reveal" id="cx-uf" role="list" aria-label="Estados e número de atestações"></div>
+      <p class="note" id="cx-uf-note"></p>
+      <div class="panel reveal">
+        <div class="panel-h"><label class="fld">Referente<select id="cx-ref"></select></label></div>
+        <div class="scroll-x"><table class="cmp" id="cx-cells"></table></div>
+      </div>
+      <h3>Conjuntos de atestação</h3>
+      <div class="panel reveal scroll-x"><table class="cmp" id="cx-sets"></table></div>
+      <h3>Épocas: regimes ortográficos datados</h3>
+      <div class="panel reveal scroll-x"><table class="cmp" id="cx-reg"></table></div>
+      <h3>Normas e modelos de documento</h3>
+      <div class="panel reveal scroll-x"><table class="cmp" id="cx-std"></table></div>
+    </section>
+
     <section class="s" id="metodo" data-title="Método e reprodução">
-      <div class="sh"><span class="no">12</span><div><h2>Método, limites e reprodução</h2></div>
+      <div class="sh"><span class="no">13</span><div><h2>Método, limites e reprodução</h2></div>
         <p>Como os números foram feitos, o que não rodou e como gerar esta página de novo a partir do repositório.</p></div>
       <div class="two reveal">
         <div><ol class="method" id="method"></ol></div>
@@ -1337,6 +1363,38 @@ var gapState = {status:{}, sev:{}, q:""};
   $("#g10").innerHTML = G.length ? '<thead><tr><th>Gate</th><th>Estado</th><th>O que falta</th></tr></thead><tbody>' +
     G.map(function(g){ var extra = g.state.replace(/^\s*(PASS|FAIL|PARTIAL|NOT_RUN|BLOCKED|N\/A)\b\s*/, ""); return '<tr><td>' + g.gate + '</td><td>' + chip(g.status) + (extra ? ' <span class="note">' + extra + '</span>' : '') + '</td><td>' + g.missing + '</td></tr>'; }).join("") + '</tbody>'
     : '<tbody><tr><td>' + chip("PENDING") + ' matriz da 1.0 não encontrada</td></tr></tbody>';
+})();
+
+/* ---------------- section: context studio (v0.14) ---------------- */
+(function(){
+  var C = P.context; if (!C) { $("#contexto").hidden = true; return; }
+  var A = C.atlas, pct = function(x){ return (Math.round(x * 1000) / 10).toLocaleString("pt-BR") + "%"; };
+  var withEv = A.states.length - A.states_without_evidence.length;
+  var fr = C.knowledge.freshness, frs = Object.keys(fr).sort().map(function(k){ return fr[k] + " " + k; }).join(", ");
+  $("#cx-facts").innerHTML = [["Estados com atestação", withEv + " de " + A.states.length, "os outros: sem evidência"],
+    ["Referentes no atlas", A.referents.length, A.sets.length + " conjuntos de fonte"],
+    ["Regimes ortográficos", C.regimes.length, "datados por lei ou formulário"],
+    ["Gêneros no catálogo", C.genres.count, C.genres.families.length + " famílias; aberto a gênero novo"],
+    ["Normas registradas", C.standards.length, C.standards.filter(function(s){ return s.checked; }).length + " com critérios checados"],
+    ["Fontes de conhecimento", C.knowledge.sources, frs],
+    ["Voz por contexto", C.voice.strata.length + " estratos", C.voice.strata.join(", ")]].map(function(f){
+      return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "<small>" + esc(f[2]) + "</small></dd></div>"; }).join("");
+  $("#cx-uf").innerHTML = A.states.map(function(s){ var n = s.attestations, cls = n === 0 ? "n0" : n < 3 ? "n1" : "n3";
+    return '<div class="uf ' + cls + '" role="listitem"><b>' + esc(s.uf) + '</b>' + esc(s.name) + '<br>' + (n ? n + " atestaç" + (n > 1 ? "ões" : "ão") : "sem evidência") + '</div>'; }).join("");
+  $("#cx-uf-note").textContent = A.note + ". Gerado para " + C.generated_for + ".";
+  var sel = $("#cx-ref");
+  sel.innerHTML = A.referents.map(function(r, i){ return '<option value="' + i + '">' + esc(r.referent) + " (" + Object.keys(r.cells).length + " lugares)</option>"; }).join("");
+  function cells(){ var r = A.referents[+sel.value]; var keys = Object.keys(r.cells).sort();
+    $("#cx-cells").innerHTML = '<caption class="sr">Formas atestadas por lugar</caption><thead><tr><th scope="col">Lugar</th><th scope="col">Formas (participação na amostra)</th><th scope="col">Evidência</th><th scope="col">Modalidade</th></tr></thead><tbody>' +
+      (keys.length ? keys.map(function(k){ var c = r.cells[k]; return "<tr><th scope=\"row\">" + esc(k) + "</th><td>" + c.map(function(x){ return esc(x.form) + " " + pct(x.share) + (x.count != null ? " (" + x.count + ")" : ""); }).join(" · ") + "</td><td>" + esc(c[0].evidence || "—") + "</td><td>" + esc(c[0].modality || "—") + "</td></tr>"; }).join("")
+        : '<tr><td colspan="4">Sem participação por lugar neste referente: atestação sem recorte geográfico.</td></tr>') + "</tbody>"; }
+  sel.addEventListener("change", cells); cells();
+  $("#cx-sets").innerHTML = '<thead><tr><th scope="col">Conjunto</th><th scope="col">Fonte</th><th scope="col">Evidência</th><th scope="col">Revisão</th><th scope="col">Atestações</th></tr></thead><tbody>' +
+    A.sets.map(function(s){ return "<tr><th scope=\"row\" class=\"mono\">" + esc(s.id) + "</th><td>" + esc(s.citation || "—") + "</td><td>" + esc(s.evidence || "—") + "</td><td>" + esc(s.review || "—") + "</td><td class=\"num\">" + s.attestations + "</td></tr>"; }).join("") + "</tbody>";
+  $("#cx-reg").innerHTML = '<thead><tr><th scope="col">Regime</th><th scope="col">Vigência</th><th scope="col">Verificação</th><th scope="col">Fonte</th></tr></thead><tbody>' +
+    C.regimes.map(function(r){ return "<tr><th scope=\"row\">" + esc(r.regime) + "</th><td>" + esc((r.from || "…") + "–" + (r.until || "…")) + "</td><td>" + esc(r.verification || "—") + "</td><td>" + esc(r.source) + "</td></tr>"; }).join("") + "</tbody>";
+  $("#cx-std").innerHTML = '<thead><tr><th scope="col">Fonte</th><th scope="col">Autoridade</th><th scope="col">Tipos</th><th scope="col">Datada por</th><th scope="col">Hoje</th><th scope="col">Critérios</th></tr></thead><tbody>' +
+    C.standards.map(function(s){ return "<tr><th scope=\"row\" class=\"mono\">" + esc(s.id) + "</th><td>" + esc(s.authority) + (s.requires_authority ? "<br><small>só com o destino declarado</small>" : "") + "</td><td>" + esc(s.document_types.join(", ")) + "</td><td>" + esc(s.dated_by === "access" ? "data de leitura" : "publicação") + "</td><td>" + esc(s.decision_today + (s.discovery_today ? " · " + s.discovery_today : "")) + "</td><td>" + s.checked + " checados de " + s.criteria + "</td></tr>"; }).join("") + "</tbody>";
 })();
 
 /* ---------------- section: method ---------------- */
