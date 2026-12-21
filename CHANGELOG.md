@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased (v0.14 round)
+## 0.14.0rc1 — release candidate (2026-12-21; not on PyPI)
 
-Work in progress on `evolution/v014-linguistic-intelligence`; queue and states in `docs/releases/v0.14/EXECUTION_STATE.md`.
+Release candidate, not stable: Q05 (maintainer decision on the history), blind human review and an independent holdout remain for 1.0. Queue and states in `docs/releases/v0.14/EXECUTION_STATE.md`; every historical promise in `docs/releases/v0.14/PROMISE_MATRIX.md`.
 
 ### Changed
 - `standards resolve`: a document type, authority or series with no registered source is now `NOT_FOUND`, not `NOT_APPLICABLE`; the registry's silence is not evidence that no norm applies. `NOT_APPLICABLE` stays for a source registered for the document type that governs another event year. Callers that treated `NOT_APPLICABLE` as "nothing to check" should treat `NOT_FOUND` as "unknown: find the destination's guide or ask". Exit code unchanged (2).

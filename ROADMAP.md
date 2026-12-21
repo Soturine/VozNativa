@@ -346,6 +346,15 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [x] medidos e não adotados: Voice Profile v3, hook `Stop` exigindo `compare`, roteador de notícias
 - [ ] para a estável: Q05, revisão humana cega, holdout independente; normas ABNT conferidas no catálogo oficial
 
+## v0.14.0 — release candidate `0.14.0rc1` (`docs/releases/v0.14/`)
+- [x] atlas de variação (lugar, época, modalidade) com fonte verificada, `option`/`ambiguous`/`abstain`, lido pelo `regional check`
+- [x] grafias datadas por lei e sinal de grafia modernizada ou arcaizada no `compare` (info)
+- [x] gêneros abertos por semelhança; voz por contexto com conflito não forçado; confiança declarada nas fontes de conhecimento
+- [x] segundo modelo de documento (instruções de periódico) por configuração; `NOT_FOUND` distinto de `NOT_APPLICABLE`
+- [x] omissão em diálogo repetitivo (alinhamento em ordem); harness do juiz com instrumento e hash por par; selo de evidência
+- [x] Context Studio no Observatory; campanha ao vivo com três braços (C1) e pacote de revisão cega (C2); dogfood Engine e Assertiva
+- [ ] para a estável: Q05, revisão humana cega, holdout independente; conjunto de conferência novo do diagnóstico (A7, v0.15)
+
 ## Research track — Optional Model / Adapter
 - [x] arquitetura e gates documentados
 - [ ] candidate generation + reranking
