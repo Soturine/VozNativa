@@ -67,6 +67,15 @@ Grave textos em arquivos UTF-8 e passe o caminho. No PowerShell 5.1, não use pi
    - **Original devolvido após uma candidata reprovada ou pendente:** compare a candidata com as mesmas flags da avaliação e acrescente `--kept-original --html-out revisao.html --delivery-reason "motivo específico"`. O relatório mostra qual versão foi devolvida.
    - **Privacidade:** o HTML inclui o texto de partida e a candidata. Salve junto da entrega local, em pasta privada se o material for privado. Evite anexar tentativas intermediárias que não façam parte da entrega.
 
+## Região, época, gênero e normas (v0.14)
+
+Consulte a evidência antes de decidir; o que a ferramenta não sabe, diga que não sabe.
+
+- **Gênero livre.** `$VN genres resolve "crônica de humor para newsletter"` devolve o que preservar, o que parece erro e é legítimo, o que uma edição quebra e os fatos que mais importam. Híbrido traz mais de uma convenção: siga a fidelidade mais estrita entre elas. Gênero novo (`unknown`): declare a hipótese, preserve fatos e voz, pergunte se a convenção mudar a decisão. É referência, nunca regra; o guia do destino e o pedido vencem.
+- **Região pedida.** Só quando a pessoa pede uma região: `$VN atlas suggest --referent <referente> --place "<lugar>"` (UF, capital, região, ou "Petrolina, PE") ou `$VN atlas query --form <forma> --place "<lugar>"`. `option` traz a forma mais frequente na amostra citada, com fonte, modalidade e nível de evidência: é opção, não regra, e a forma do autor vence. `ambiguous` (percentuais próximos) e `abstain` (sem evidência, lugar desconhecido, outra época) significam não regionalizar e dizer por quê. Percentual de amostra não é exclusividade; forma ausente da amostra é desconhecida, não inexistente.
+- **Época.** Texto datado ou pedido de época: `$VN atlas orthography texto.txt --year <ano>` lista grafias fora da norma em vigor naquele ano, com a fonte. É sinal, não erro: edição modernizada, citação, português europeu, nome próprio e estilização são legítimos. Não modernize grafia de época sem pedido; não declare reconstrução histórica exata sem fonte, e chame de estilização o que for estilização.
+- **Normas e modelos de documento.** `$VN standards resolve --document-type <tipo> --submission-date AAAA-MM-DD [--authority …]` e `$VN rubric texto.txt --document-profile perfil.json`. `NOT_FOUND` quer dizer que o registro não tem a fonte, não que nenhuma norma vale: procure o guia oficial do destino ou peça a norma e a edição à pessoa. `FOUND`/`APPLICABLE_UNVERIFIED` checa só critérios mecânicos citados da página oficial; página sem data vale a partir do dia em que foi lida e precisa ser conferida de novo. Critério subjetivo é listado para julgamento, nunca vira nota.
+
 ## Outros modos
 
 - **audit:** `$VN audit texto.txt [--original original.txt] [--profile perfil.json]`. Contagens descritivas, nunca score de autoria. Aponte trechos e explique; não reescreva sem pedido.
