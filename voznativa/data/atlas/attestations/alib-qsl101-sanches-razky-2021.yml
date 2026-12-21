@@ -1,0 +1,117 @@
+# Attestation set (v0.15, F5). Numbers read from the article's own HTML tables and text on 2026-12-21 (Tabela 01 by
+# region as printed; Tabela 02 occurrences by capital as printed); values printed only in figures (maps, charts)
+# were not used. Facts and figures are cited; no text of the article or of the atlas is copied.
+schema_version: 1
+kind: voznativa.attestation_set
+id: alib-qsl101-sanches-razky-2021
+source:
+  id: sanches-razky-2021
+  citation: "SANCHES, Romário Duarte; RAZKY, Abdelhak. Análise geossociolinguística das designações para fanhoso nas capitais brasileiras. DELTA: Documentação de Estudos em Lingüística Teórica e Aplicada, v. 37, n. 2, 2021."
+  url: "https://www.scielo.br/j/delta/a/4NH4NzT46FHNHLXXh8c68Kt/?format=html&lang=pt"
+  doi: "10.1590/1678-460X202143836"
+  licence: "CC-BY-4.0 (the article); the ALiB data themselves are not redistributed here"
+  accessed: "2026-12-21"
+  verification: VERBATIM_TEXT
+study:
+  question: "ALiB, Questionário Semântico-Lexical, pergunta 101 (campo corpo humano)"
+  referent: "pessoa que parece falar pelo nariz"
+  referent_id: pessoa-fala-pelo-nariz
+  function: lexical
+  modality: spoken
+  genre_channel: "inquérito dialetal semidirigido (respostas a questionário), não fala espontânea nem escrita"
+  period: {kind: published, from: 2021, to: 2021, note: "datas de coleta não informadas no texto lido; a rede de capitais do ALiB foi coletada antes da publicação"}
+  population: "25 capitais (rede do ALiB, sem Brasília e Palmas); oito informantes por capital: quatro homens e quatro mulheres, 18-30 e 50-65 anos, ensino fundamental e superior; 200 informantes; um informante pode dar mais de uma resposta"
+  limitations:
+    - "só capitais: os dados não falam pelo interior dos estados"
+    - "oito informantes por capital: o share de uma capital é de poucas respostas e muda muito com uma resposta"
+    - "share por capital calculado aqui (ocorrências / soma das ocorrências da capital); por região, como impresso"
+    - "Brasília e Palmas fora da rede de capitais"
+    - "variantes menos frequentes agrupadas como 'outras' (fonhengo, anho, anasalado, nasal...)"
+    - "no texto, fanhoso(a) e fanho(a) aparecem com e sem feminino; aqui, só a forma masculina como lema"
+evidence_level: E2
+review_status: not_reviewed_by_speakers
+rights: {facts_and_counts: cite, text: not_copied}
+# share: proportion of the answers in that place; count/total: occurrences as printed (Tabela 02).
+attestations:
+  # Regiões: Tabela 01 (percentuais por região, como impressos; capitais da região somadas)
+  - {form: fanhoso, locality: {macro_region: norte}, share: 0.47}
+  - {form: fanho, locality: {macro_region: norte}, share: 0.32}
+  - {form: fonhém, locality: {macro_region: norte}, share: 0.0, note: "0% nas capitais da região: não quer dizer que não exista"}
+  - {form: fom-fom, locality: {macro_region: norte}, share: 0.17}
+  - {form: fanhoso, locality: {macro_region: nordeste}, share: 0.3}
+  - {form: fanho, locality: {macro_region: nordeste}, share: 0.31}
+  - {form: fonhém, locality: {macro_region: nordeste}, share: 0.19}
+  - {form: fom-fom, locality: {macro_region: nordeste}, share: 0.06}
+  - {form: fanhoso, locality: {macro_region: centro-oeste}, share: 0.65}
+  - {form: fanho, locality: {macro_region: centro-oeste}, share: 0.23}
+  - {form: fonhém, locality: {macro_region: centro-oeste}, share: 0.04}
+  - {form: fom-fom, locality: {macro_region: centro-oeste}, share: 0.0, note: "0% nas capitais da região: não quer dizer que não exista"}
+  - {form: fanhoso, locality: {macro_region: sudeste}, share: 0.44}
+  - {form: fanho, locality: {macro_region: sudeste}, share: 0.28}
+  - {form: fonhém, locality: {macro_region: sudeste}, share: 0.0, note: "0% nas capitais da região: não quer dizer que não exista"}
+  - {form: fom-fom, locality: {macro_region: sudeste}, share: 0.0, note: "0% nas capitais da região: não quer dizer que não exista"}
+  - {form: fanhoso, locality: {macro_region: sul}, share: 0.09}
+  - {form: fanho, locality: {macro_region: sul}, share: 0.79}
+  - {form: fonhém, locality: {macro_region: sul}, share: 0.04}
+  - {form: fom-fom, locality: {macro_region: sul}, share: 0.0, note: "0% nas capitais da região: não quer dizer que não exista"}
+  # Capitais: Tabela 02 (ocorrências como impressas; share calculado = ocorrências da forma / soma das
+  # ocorrências da capital, incluindo 'outras' e 'sem resposta'; oito informantes por capital)
+  - {form: fanhoso, locality: {state: AM, capital: true}, count: 3, total: 9, share: 0.3333}
+  - {form: fanho, locality: {state: AM, capital: true}, count: 2, total: 9, share: 0.2222}
+  - {form: fom-fom, locality: {state: AM, capital: true}, count: 3, total: 9, share: 0.3333}
+  - {form: fanhoso, locality: {state: AC, capital: true}, count: 4, total: 9, share: 0.4444}
+  - {form: fanho, locality: {state: AC, capital: true}, count: 4, total: 9, share: 0.4444}
+  - {form: fom-fom, locality: {state: AC, capital: true}, count: 1, total: 9, share: 0.1111}
+  - {form: fanhoso, locality: {state: RO, capital: true}, count: 5, total: 10, share: 0.5}
+  - {form: fanho, locality: {state: RO, capital: true}, count: 4, total: 10, share: 0.4}
+  - {form: fom-fom, locality: {state: RO, capital: true}, count: 1, total: 10, share: 0.1}
+  - {form: fanhoso, locality: {state: RR, capital: true}, count: 6, total: 9, share: 0.6667}
+  - {form: fanho, locality: {state: RR, capital: true}, count: 2, total: 9, share: 0.2222}
+  - {form: fom-fom, locality: {state: RR, capital: true}, count: 1, total: 9, share: 0.1111}
+  - {form: fanhoso, locality: {state: AP, capital: true}, count: 2, total: 8, share: 0.25}
+  - {form: fanho, locality: {state: AP, capital: true}, count: 3, total: 8, share: 0.375}
+  - {form: fom-fom, locality: {state: AP, capital: true}, count: 2, total: 8, share: 0.25}
+  - {form: fanhoso, locality: {state: PA, capital: true}, count: 5, total: 8, share: 0.625}
+  - {form: fanho, locality: {state: PA, capital: true}, count: 2, total: 8, share: 0.25}
+  - {form: fom-fom, locality: {state: PA, capital: true}, count: 1, total: 8, share: 0.125}
+  - {form: fanhoso, locality: {state: CE, capital: true}, count: 5, total: 8, share: 0.625}
+  - {form: fanho, locality: {state: CE, capital: true}, count: 1, total: 8, share: 0.125}
+  - {form: fom-fom, locality: {state: CE, capital: true}, count: 2, total: 8, share: 0.25}
+  - {form: fanhoso, locality: {state: RN, capital: true}, count: 3, total: 7, share: 0.4286}
+  - {form: fanho, locality: {state: RN, capital: true}, count: 2, total: 7, share: 0.2857}
+  - {form: fanhoso, locality: {state: PI, capital: true}, count: 1, total: 8, share: 0.125}
+  - {form: fanho, locality: {state: PI, capital: true}, count: 4, total: 8, share: 0.5}
+  - {form: fonhém, locality: {state: PI, capital: true}, count: 1, total: 8, share: 0.125}
+  - {form: fanho, locality: {state: MA, capital: true}, count: 7, total: 9, share: 0.7778}
+  - {form: fom-fom, locality: {state: MA, capital: true}, count: 2, total: 9, share: 0.2222}
+  - {form: fanhoso, locality: {state: PE, capital: true}, count: 5, total: 8, share: 0.625}
+  - {form: fanho, locality: {state: PE, capital: true}, count: 2, total: 8, share: 0.25}
+  - {form: fanhoso, locality: {state: PB, capital: true}, count: 4, total: 8, share: 0.5}
+  - {form: fanho, locality: {state: PB, capital: true}, count: 3, total: 8, share: 0.375}
+  - {form: fonhém, locality: {state: PB, capital: true}, count: 1, total: 8, share: 0.125}
+  - {form: fanhoso, locality: {state: AL, capital: true}, count: 1, total: 7, share: 0.1429}
+  - {form: fonhém, locality: {state: AL, capital: true}, count: 6, total: 7, share: 0.8571}
+  - {form: fanhoso, locality: {state: SE, capital: true}, count: 1, total: 8, share: 0.125}
+  - {form: fonhém, locality: {state: SE, capital: true}, count: 5, total: 8, share: 0.625}
+  - {form: fanhoso, locality: {state: BA, capital: true}, count: 1, total: 7, share: 0.1429}
+  - {form: fanho, locality: {state: BA, capital: true}, count: 3, total: 7, share: 0.4286}
+  - {form: fanhoso, locality: {state: MT, capital: true}, count: 4, total: 9, share: 0.4444}
+  - {form: fanho, locality: {state: MT, capital: true}, count: 3, total: 9, share: 0.3333}
+  - {form: fanhoso, locality: {state: MS, capital: true}, count: 6, total: 9, share: 0.6667}
+  - {form: fanho, locality: {state: MS, capital: true}, count: 2, total: 9, share: 0.2222}
+  - {form: fanhoso, locality: {state: GO, capital: true}, count: 7, total: 9, share: 0.7778}
+  - {form: fanho, locality: {state: GO, capital: true}, count: 1, total: 9, share: 0.1111}
+  - {form: fonhém, locality: {state: GO, capital: true}, count: 1, total: 9, share: 0.1111}
+  - {form: fanhoso, locality: {state: MG, capital: true}, count: 4, total: 8, share: 0.5}
+  - {form: fanho, locality: {state: MG, capital: true}, count: 1, total: 8, share: 0.125}
+  - {form: fanhoso, locality: {state: ES, capital: true}, count: 4, total: 10, share: 0.4}
+  - {form: fanho, locality: {state: ES, capital: true}, count: 4, total: 10, share: 0.4}
+  - {form: fanhoso, locality: {state: RJ, capital: true}, count: 4, total: 8, share: 0.5}
+  - {form: fanho, locality: {state: RJ, capital: true}, count: 1, total: 8, share: 0.125}
+  - {form: fanhoso, locality: {state: SP, capital: true}, count: 5, total: 13, share: 0.3846}
+  - {form: fanho, locality: {state: SP, capital: true}, count: 5, total: 13, share: 0.3846}
+  - {form: fanhoso, locality: {state: PR, capital: true}, count: 2, total: 8, share: 0.25}
+  - {form: fanho, locality: {state: PR, capital: true}, count: 6, total: 8, share: 0.75}
+  - {form: fanho, locality: {state: SC, capital: true}, count: 6, total: 8, share: 0.75}
+  - {form: fonhém, locality: {state: SC, capital: true}, count: 1, total: 8, share: 0.125}
+  - {form: fanho, locality: {state: RS, capital: true}, count: 7, total: 8, share: 0.875}

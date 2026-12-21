@@ -42,5 +42,12 @@ class V012EvidencePaths(unittest.TestCase):
                 self.assertFalse(is_evidence(path))
 
 
+    def test_v015_queue_is_evidence_and_its_other_documents_are_not(self):
+        self.assertTrue(is_evidence("docs/releases/v0.15/EXECUTION_STATE.md"))
+        for path in ("docs/releases/v0.15/AUDIT.md", "docs/releases/v0.15/PLAN_F1_F2.md"):
+            with self.subTest(path=path):
+                self.assertFalse(is_evidence(path))
+
+
 if __name__ == "__main__":
     unittest.main()

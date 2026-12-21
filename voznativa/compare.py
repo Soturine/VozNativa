@@ -1365,6 +1365,63 @@ def _added_marker_only_replaces_words(src, out, alignment, label: str, delta: in
     return gained == delta
 
 
+# v0.15 (F2): the labels whose one-word replacement becomes a question. Only the evidential hedge, where the
+# measured false failures were ("sugerem" -> "apontam", "parecem" -> "aparentam"); necessity ("preciso" ->
+# "quero") or possibility ("pode" -> "consegue") replaced by another word still changes the claim and fails.
+EVIDENTIAL_REWORDING = frozenset({"modality.evidential"})
+
+
+def _marker_replaced_by_a_word(src_entry, out_entry, label: str) -> bool:
+    """v0.15 (F2): every lost occurrence of ``label`` in the source sentence is a one-word marker whose place in the
+    candidate holds exactly one word that is not a marker of the same category ("sugerem que" -> "apontam que", "parecem ser" ->
+    "aparentam ser"). The mirror of ``_marker_replaces_a_word``. A deletion ("provavelmente" dropped), a phrase
+    collapsed ("pode ser" -> "é") or a swap to another marker ("sugerem" -> "demonstram") does not qualify. Token
+    alignment only: no list. The replacement word may be weaker, equal or stronger, so this is never an acceptance;
+    it becomes a question."""
+    from difflib import SequenceMatcher
+    s_tok = [(m.group(0).lower(), m.start(), m.end()) for m in _TOKEN.finditer(src_entry.sentence.text)]
+    c_tok = [(m.group(0).lower(), m.start(), m.end()) for m in _TOKEN.finditer(out_entry.sentence.text)]
+    category = label.split(".")[0]  # a word that is a marker of another category (attribution) may stand there
+    c_marked = {k for k, (_, a, b) in enumerate(c_tok)
+                if any(mk.start < b and a < mk.end and mk.category == category for mk in out_entry.markers)}
+    ops = SequenceMatcher(None, [t for t, _, _ in s_tok], [t for t, _, _ in c_tok], autojunk=False).get_opcodes()
+    lost = 0
+    for mk in src_entry.markers:
+        if mk.label != label:
+            continue
+        idx = [k for k, (_, a, b) in enumerate(s_tok) if a < mk.end and mk.start < b]
+        if len(idx) != 1:
+            return False
+        op = next((o for o in ops if o[1] <= idx[0] < o[2]), None)
+        if op is None:
+            return False
+        tag, i1, i2, j1, j2 = op
+        if tag == "equal":
+            continue
+        if tag != "replace" or i2 - i1 != 1 or j2 - j1 != 1 or j1 in c_marked:
+            return False
+        lost += 1
+    return lost > 0
+
+
+def _removed_marker_only_replaced_by_words(src, out, alignment, label: str, delta: int) -> bool:
+    """Every aligned sentence that loses ``label`` loses it to a one-word replacement (see
+    ``_marker_replaced_by_a_word``), and those losses are the whole decrease (a marker lost from a sentence no
+    candidate aligns to keeps the alert critical)."""
+    lost = 0
+    for i, j, sim in alignment:
+        if j is None or sim < ALIGN_MIN_SIMILARITY:
+            continue
+        local = (_bucket(src.entries[i].signal_counts()).get(label, 0)
+                 - _bucket(out.entries[j].signal_counts()).get(label, 0))
+        if local <= 0:
+            continue
+        if not _marker_replaced_by_a_word(src.entries[i], out.entries[j], label):
+            return False
+        lost += local
+    return lost == -delta
+
+
 def _signal_issues(src, out, alignment) -> list[dict]:
     issues = []
     before, after = _bucket(src.signal_counts()), _bucket(out.signal_counts())
@@ -1417,6 +1474,10 @@ def _signal_issues(src, out, alignment) -> list[dict]:
                 and _added_marker_only_replaces_words(src, out, alignment, label, delta)):
             severity = "major"              # a question for the judge or a person, never an acceptance
             extra["rewording"] = "word_replaced_by_marker"
+        if (severity == "critical" and label in EVIDENTIAL_REWORDING and delta < 0
+                and _removed_marker_only_replaced_by_words(src, out, alignment, label, delta)):
+            severity = "major"              # v0.15 F2: the same question, from the other side
+            extra["rewording"] = "marker_replaced_by_word"
         if severity == "critical" and label == "negation" and located_pair:
             i, j, local_delta = located_pair
             rewording = _negation_rewording(src.entries[i], out.entries[j], delta, local_delta)

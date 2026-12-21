@@ -176,6 +176,10 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
         rf"(?<![\w.,])(?:{_NUM})(?:\s+(?:{_MULT_ALT})\b)?\s?(?:{_UNIT_ALT})(?![\w/])", re.I)),
     # v0.10.5: the old spelling of the ordinal ("a 7a companhia", "o 1o lugar", Gutenberg texts)
     ("ordinal", re.compile(r"\b\d+[ºª°]|\b\d{1,3}(?:a|o|as|os)\b(?=\s)")),
+    # v0.15 F4 (fresh science discussions): the mirror of "L1": letters glued after a number name a thing
+    # ("imagens 2D e 3D", "4K", "1080p"); "2D" -> "9D" passed with no alert. Placed after quantities and ordinals,
+    # which keep their own reading where they overlap (the first pattern wins).
+    ("identifier", re.compile(r"(?<![\w.,])\d{1,4}[A-Za-z]{1,3}(?![\w])")),
     ("number", re.compile(rf"(?<![\w.,])(?:{_NUM})(?:\s+(?:{_MULT_ALT})\b)?(?![\w])", re.I)),
     ("number", re.compile(r"\b(?:dobro|metade|triplo)\b", re.I)),
     # Multiplier verbs state a value ("a receita triplicou" = x3; ho-007).

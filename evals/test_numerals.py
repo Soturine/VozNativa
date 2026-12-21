@@ -131,6 +131,29 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class NumberGluedToLetters(unittest.TestCase):
+    """v0.15 F4 (fresh SciELO 2023 discussions, R9): "imagens 2D e 3D" -> "imagens 9D e 3D" passed with no alert. A
+    number with letters glued after it names a thing ("2D", "4K", "1080p"), the mirror of "L1"; changing the number
+    changes the referent. Sentences invented."""
+
+    BASE = "O laboratório gerou imagens 2D e 3D do casco e gravou o ensaio em 4K a 1080p."
+
+    def test_defect_changed_number_is_caught(self):
+        for old, new in (("2D", "9D"), ("3D", "4D"), ("4K", "8K"), ("1080p", "720p")):
+            self.assertNotEqual(compare(self.BASE, self.BASE.replace(old, new))["status"],
+                                "no_deterministic_issues", new)
+
+    def test_control_same_text_reflowed(self):
+        self.assertEqual(compare(self.BASE, self.BASE.replace(" e gravou", "\ne gravou"))["status"],
+                         "no_deterministic_issues")
+
+    def test_control_old_ordinal_spelling_still_an_ordinal(self):
+        self.assertEqual([x.type for x in extract("a 7a companhia chegou")], ["ordinal"])
+
+    def test_control_quantity_with_unit_stays_a_quantity(self):
+        self.assertEqual([x.type for x in extract("o casco pesa 10kg")], ["quantity"])
+
+
 class CitationYearWithLetter(unittest.TestCase):
     """v0.13 I-07 (science corpus, R9): an author-date citation tells apart two works of the same year with a letter
     ("Prado, 1998a"); changing the year or the letter cites another work, and the year glued to its letter was not

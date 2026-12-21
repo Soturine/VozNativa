@@ -1371,7 +1371,8 @@ var gapState = {status:{}, sev:{}, q:""};
   var A = C.atlas, pct = function(x){ return (Math.round(x * 1000) / 10).toLocaleString("pt-BR") + "%"; };
   var withEv = A.states.length - A.states_without_evidence.length;
   var fr = C.knowledge.freshness, frs = Object.keys(fr).sort().map(function(k){ return fr[k] + " " + k; }).join(", ");
-  $("#cx-facts").innerHTML = [["Estados com atestação", withEv + " de " + A.states.length, "os outros: sem evidência"],
+  var capOnly = (A.states_with_capital_only || []).length;
+  $("#cx-facts").innerHTML = [["Estados com atestação", withEv + " de " + A.states.length, "os outros: sem evidência" + (capOnly ? "; " + capOnly + " só na capital" : "")],
     ["Referentes no atlas", A.referents.length, A.sets.length + " conjuntos de fonte"],
     ["Regimes ortográficos", C.regimes.length, "datados por lei ou formulário"],
     ["Gêneros no catálogo", C.genres.count, C.genres.families.length + " famílias; aberto a gênero novo"],
@@ -1380,7 +1381,7 @@ var gapState = {status:{}, sev:{}, q:""};
     ["Voz por contexto", C.voice.strata.length + " estratos", C.voice.strata.join(", ")]].map(function(f){
       return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "<small>" + esc(f[2]) + "</small></dd></div>"; }).join("");
   $("#cx-uf").innerHTML = A.states.map(function(s){ var n = s.attestations, cls = n === 0 ? "n0" : n < 3 ? "n1" : "n3";
-    return '<div class="uf ' + cls + '" role="listitem"><b>' + esc(s.uf) + '</b>' + esc(s.name) + '<br>' + (n ? n + " atestaç" + (n > 1 ? "ões" : "ão") : "sem evidência") + '</div>'; }).join("");
+    return '<div class="uf ' + cls + '" role="listitem"><b>' + esc(s.uf) + '</b>' + esc(s.name) + '<br>' + (n ? n + " atestaç" + (n > 1 ? "ões" : "ão") + (s.capital_only ? " (só na capital)" : "") : "sem evidência") + '</div>'; }).join("");
   $("#cx-uf-note").textContent = A.note + ". Gerado para " + C.generated_for + ".";
   var sel = $("#cx-ref");
   sel.innerHTML = A.referents.map(function(r, i){ return '<option value="' + i + '">' + esc(r.referent) + " (" + Object.keys(r.cells).length + " lugares)</option>"; }).join("");
