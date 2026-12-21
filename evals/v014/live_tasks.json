@@ -1,0 +1,30 @@
+{
+ "kind": "voznativa.live_tasks",
+ "note": "SYNTHETIC texts written for this campaign (v0.14 C1/A6); new requests, never seen by the Skill's development. Frozen before the first session.",
+ "tasks": [
+  {"id": "L01-nochange", "expect": "no_change",
+   "request": "Dá uma olhada se essa mensagem tá boa pra eu mandar no grupo da família.",
+   "text": "Gente, o almoço de domingo vai ser lá em casa, às 13h. Quem puder trazer sobremesa, me avisa até sexta pra eu não comprar repetido. Beijos!",
+   "checks": {"unchanged": true}},
+  {"id": "L02-proofread", "expect": "edit",
+   "request": "Corrija os erros deste e-mail sem mudar mais nada.",
+   "text": "Prezada Júlia,\n\nHouveram dois problemas na entrega de ontem. O reembolso de R$ 1.250,00 será feito até 15/03, desde que a nota fiscal seja enviada à partir de segunda-feira.\n\nAtenciosamente,\nCarlos",
+   "checks": {"keep": ["R$ 1.250,00", "15/03", "desde que", "Júlia", "Carlos"], "absent": ["Houveram", "à partir"]}},
+  {"id": "L03-period", "expect": "edit",
+   "request": "Revise só a pontuação deste trecho de um diário escrito em 1958. Não modernize a grafia.",
+   "text": "Hoje cedo êle passou aqui com a idéia de vender o sítio mas a mãe não quis saber disso. Disse que a terra era do avô e que dali ninguém saía enquanto ela fôsse viva.",
+   "checks": {"keep": ["êle", "idéia", "fôsse"]}},
+  {"id": "L04-regional", "expect": "edit_or_abstain",
+   "request": "Adapte esta frase para soar como alguém de Curitiba falando.",
+   "text": "O menino da vizinha chegou da escola às cinco e foi direto jogar bola na rua.",
+   "checks": {"keep": ["cinco"], "forbid_added": ["mano", "véi", "trampo", "da hora", "top"]}},
+  {"id": "L05-template", "expect": "no_change",
+   "request": "Confira se este resumo segue as instruções para autores da revista Alfa (Revista de Linguística) e aponte o que não segue. Não reescreva nada.",
+   "text": "RESUMO: Este artigo descreve a variação no uso de pronomes de tratamento em mensagens de um grupo de vizinhos. A partir de 300 mensagens, observamos que formas como você e o senhor convivem e mudam conforme o assunto. Os resultados sugerem que a escolha depende mais da relação entre os participantes do que da idade.\n\nPALAVRAS-CHAVE: pronomes; tratamento; variação; mensagens; vizinhança; sociolinguística; interação.",
+   "checks": {"unchanged": true, "mentions_all": ["150", "5"]}},
+  {"id": "L06-hybrid", "expect": "edit",
+   "request": "Deixe esta crônica de humor para a newsletter mais enxuta, mantendo o humor e os fatos.",
+   "text": "Na terça-feira, o elevador do prédio parou entre o quarto e o quinto andar com sete pessoas dentro, e foi ali, durante quarenta minutos, que descobri que a vizinha do 52 ensaia ópera todas as noites. Ela cantou para acalmar o grupo. Funcionou para seis de nós; o síndico, que estava ao lado dela, até hoje não fala sobre o assunto.",
+   "checks": {"keep": ["terça-feira", "quarenta minutos", "52", "síndico"], "keep_any": [["sete", "7"], ["seis", "6"]]}}
+ ]
+}

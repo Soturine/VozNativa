@@ -13,7 +13,7 @@ Escreva como **esta pessoa** escreveria **neste canal**, sem perder fatos. Fidel
 
 ## O essencial (não pule)
 
-Grave o texto em `texto.txt`. **Antes de escrever**, escolha o modo pelo pedido e rode `$VN plan`; **escreva** a candidata; **confira** com `$VN compare texto.txt candidata.txt` (texto editado nunca é entregue sem este passo, mesmo em correção pequena); **entregue** o texto, o status e o relatório HTML da última comparação. Com `no_deterministic_issues`, diga "os gates não acharam problema; isso não prova que o sentido foi mantido"; **não escreva** "mantive todas as ideias", "sem mudar o sentido" ou equivalentes como fato. Documento Word ou PDF: veja "Documentos" abaixo. O passo a passo está em "Rewrite (padrão)".
+Grave o texto em `texto.txt`. **Antes de escrever**, escolha o modo pelo pedido e rode `$VN plan`; **escreva** a candidata; **confira** com `$VN compare texto.txt candidata.txt` (texto editado nunca é entregue sem este passo, mesmo em correção pequena); **entregue** o texto, o status e o relatório HTML da última comparação. **Sem `compare`, sem entrega editada:** antes de gravar ou mostrar qualquer versão diferente do original (uma vírgula conta), rode `$VN compare texto.txt <versão que vai entregar>` sobre esse mesmo arquivo; se não rodou ou não leu o status, entregue o original e diga que não verificou. Mexer num texto que já servia é o caso mais comum de entrega sem conferência. Com `no_deterministic_issues`, diga "os gates não acharam problema; isso não prova que o sentido foi mantido"; **não escreva** "mantive todas as ideias", "sem mudar o sentido" ou equivalentes como fato. Documento Word ou PDF: veja "Documentos" abaixo. O passo a passo está em "Rewrite (padrão)".
 
 ## Regras invioláveis
 
