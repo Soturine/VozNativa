@@ -2063,6 +2063,68 @@ def _dropped_between_kept(entry, src, adjacent: set, kept: set) -> bool:
     return pair in adjacent
 
 
+ALIGN_MIN_SIMILARITY = 0.5     # v0.14: stems shared (Jaccard) for an edited sentence to count as the same unit
+MERGED_MIN_CONTAINMENT = 0.7   # share of a unit's stems a neighbouring candidate sentence carries when merged
+MAX_DROPPED_RUN = 3            # longer gaps are a rewrite or a cut the coverage checks speak for
+
+
+def _similarity(a: set, b: set) -> float:
+    return len(a & b) / len(a | b) if a and b else 0.0
+
+
+def _aligned_drops(src, out) -> set[int]:
+    """v0.14 (A2; I-15 ``ft-0235``): source units with no counterpart in the candidate, found by aligning the
+    two texts in order rather than by looking for their words anywhere. A dropped repetition of an earlier line
+    used to pass: its text and its words were still in the other copy. A unit counts as dropped when it, or a
+    run of at most ``MAX_DROPPED_RUN`` units, is unmatched while the matched units around it are adjacent in the
+    candidate (or the run reaches an end of the text: truncation). A unit moved elsewhere, or merged into a
+    neighbouring candidate sentence, is not dropped."""
+    from difflib import SequenceMatcher
+    a = [_flat(e.sentence.text) for e in src.entries]
+    b = [_flat(e.sentence.text) for e in out.entries]
+    sa, sb = [set(e.stems) for e in src.entries], [set(e.stems) for e in out.entries]
+    matched: dict[int, int] = {}
+    for tag, i1, i2, j1, j2 in SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if tag == "equal":
+            matched.update({i1 + k: j1 + k for k in range(i2 - i1)})
+        elif tag == "replace":   # edited units: an in-order, one-to-one match by shared stems
+            j = j1
+            for i in range(i1, i2):
+                best = max(range(j, j2), key=lambda c: _similarity(sa[i], sb[c]), default=None)
+                if best is not None and _similarity(sa[i], sb[best]) >= ALIGN_MIN_SIMILARITY:
+                    matched[i] = best
+                    j = best + 1
+    used = set(matched.values())
+    free = [j for j in range(len(b)) if j not in used]
+    drops: set[int] = set()
+    i = 0
+    while i < len(a):
+        if i in matched:
+            i += 1
+            continue
+        k = i
+        while k + 1 < len(a) and k + 1 not in matched:
+            k += 1
+        before = matched[i - 1] if i > 0 else -1
+        after = matched[k + 1] if k + 1 < len(a) else len(b)
+        if k - i + 1 <= MAX_DROPPED_RUN and after == before + 1 and (i > 0 or k + 1 < len(a)):
+            for u in range(i, k + 1):
+                if len(a[u].split()) < 3:
+                    continue
+                if any(a[u] == b[j] or _similarity(sa[u], sb[j]) >= ALIGN_MIN_SIMILARITY for j in free):
+                    continue     # moved
+                # merged into a neighbour: only a neighbour the candidate rewrote can have absorbed it; one kept
+                # word for word did not (R9 news-0060: "no segundo e terceiro blocos..." deleted next to "no
+                # primeiro bloco...", same words, nothing merged)
+                rewritten = {after if k + 1 < len(a) and a[k + 1] != b[after] else None,
+                             before if i > 0 and a[i - 1] != b[before] else None} - {None}
+                if sa[u] and any(len(sa[u] & sb[j]) / len(sa[u]) >= MERGED_MIN_CONTAINMENT for j in rewritten):
+                    continue
+                drops.add(u)
+        i = k + 1
+    return drops
+
+
 _INNER_SPLIT = re.compile(r"(?<=[.!?…])\s+")
 _DIALOGUE_DASH = re.compile(r"(?:(?<=\s)|^)[-–—]+(?=\s|$)")
 
@@ -2101,14 +2163,13 @@ def _coverage_issues(src, out) -> list[dict]:
     for j, entry in enumerate(out.entries):
         for stem in set(entry.stems):
             index.setdefault(stem, []).append(j)
-    norm = [_norm_sentence(e.sentence.text) for e in out.entries]
-    kept, adjacent = set(norm), {(norm[k], norm[k + 1]) for k in range(len(norm) - 1)}
-    for entry in src.entries:
+    drops = _aligned_drops(src, out)
+    for n, entry in enumerate(src.entries):
         stems = set(entry.stems)
         if len(stems) < MIN_STEMS_FOR_COVERAGE:
             # v0.11 (V011-GAP-27): the structural check rests on the neighbours, not on content words, so a
             # short sentence ("Leia com calma.") removed between two kept sentences is still seen.
-            if _dropped_between_kept(entry, src, adjacent, kept):
+            if n in drops:
                 issues.append(_issue("sentence_dropped", "major",
                                      "the sentences before and after it are kept word for word and are now "
                                      "adjacent: this sentence was removed", sentence=entry.sentence.text))
@@ -2118,7 +2179,7 @@ def _coverage_issues(src, out) -> list[dict]:
             issues.append(_issue("possible_omission", "major",
                                  "most content words of a source sentence are absent",
                                  sentence=entry.sentence.text, coverage=round(coverage, 3)))
-        elif _dropped_between_kept(entry, src, adjacent, kept):
+        elif n in drops:
             issues.append(_issue("sentence_dropped", "major",
                                  "the sentences before and after it are kept word for word and are now adjacent: "
                                  "this sentence was removed", sentence=entry.sentence.text))
