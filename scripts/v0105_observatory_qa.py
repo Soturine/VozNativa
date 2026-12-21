@@ -140,6 +140,9 @@ def main(argv=None) -> int:
         if CX:
             expect("context_states", count("#cx-uf .uf") == len(CX["atlas"]["states"]) == 27, count("#cx-uf .uf"))
             expect("context_states_without", count("#cx-uf .uf.n0") == len(CX["atlas"]["states_without_evidence"]))
+            # v0.15: a state with capital-only evidence says so on its tile
+            expect("context_capital_only", page.locator("#cx-uf .uf", has_text="só na capital").count()
+                   == len(CX["atlas"].get("states_with_capital_only", [])))
             expect("context_referents", count("#cx-ref option") == len(CX["atlas"]["referents"]))
             first = len(CX["atlas"]["referents"][0]["cells"])
             expect("context_cells", count("#cx-cells tbody tr") == max(first, 1), count("#cx-cells tbody tr"))

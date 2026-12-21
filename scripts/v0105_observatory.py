@@ -549,6 +549,8 @@ def context_studio(today: str | None = None) -> dict:
                                                       "sets": set(), "cells": {}})
         ref["sets"].add(a["set"])
         where = a["locality"].get("state") or a["locality"].get("macro_region") or a["locality"].get("named_region")
+        if a["granularity"] == "capital":  # v0.15: capital data speak for the city, not for the state
+            where = f"{places['states'][a['locality']['state']]['capital']} (capital, {a['locality']['state']})"
         if where and a.get("share") is not None:
             ref["cells"].setdefault(where, []).append({"form": a["form"], "share": a["share"], "count": a.get("count"),
                                                        "evidence": a.get("evidence_level"), "modality": a["modality"]})
@@ -589,8 +591,10 @@ def context_studio(today: str | None = None) -> dict:
             "atlas": {"states": [{"uf": uf, "name": places["states"][uf]["name"],
                                   "macro": macro_of.get(uf),
                                   "attestations": cov["states"][uf]["attestations"],
-                                  "referents": cov["states"][uf]["referents"]} for uf in sorted(places["states"])],
-                      "states_without_evidence": cov["states_without_evidence"], "note": cov["note"],
+                                  "referents": cov["states"][uf]["referents"],
+                                  "capital_only": uf in cov["states_with_capital_only"]} for uf in sorted(places["states"])],
+                      "states_without_evidence": cov["states_without_evidence"],
+                      "states_with_capital_only": cov["states_with_capital_only"], "note": cov["note"],
                       "referents": sorted(referents.values(), key=lambda r: -len(r["cells"])),
                       "sets": sorted(sets.values(), key=lambda x: x["id"])},
             "regimes": regimes,
