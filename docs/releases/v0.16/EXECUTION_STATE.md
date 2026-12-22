@@ -30,9 +30,10 @@ Os da [v0.15](../v0.15/EXECUTION_STATE.md#estados), incluindo `FRESH_HOLDOUT`.
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | herdado |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o G1 não o substitui |
 | H3 | — | B4 condensação; B9 Codex e Gemini; clítico + verbo em -a/-e ("os acompanha") | BLOCKED (medição; hosts; léxico) | sem léxico verbal, separar "os acompanha" de "os trabalho" seria uma lista de verbos |
-| E1 | P0 | qualificação final, CI manual, merge; candidata se houver mudança de produto | READY | depois de G6 |
+| E1 | P0 | qualificação final, CI manual, merge; candidata se houver mudança de produto | DONE | PR #15; CI manual #140 (50941952180) em `1fcd3b7`, 8/8; merge, tag `v0.16.0rc1` e pré-lançamento no fechamento |
 
 ## Log
 
 - 21/12/2026: G0. Rodada aberta a partir de `main` `df39c7e`.
 - 21/12/2026: G1–G6. Terceiro conjunto por regra; plano congelado; G3–G5 no desenvolvimento (suíte 1788, R9 idêntico nos seis corpora); conferência única com os cinco critérios aprovados. Evidência em `../v012-integral-evidence/v016-*`.
+- 21/12/2026: E1. PR #15 aberta; CI manual #140 em `1fcd3b7`, 8/8; registrada em `evals/qualification/external.json`.
