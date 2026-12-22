@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.18.0rc1 — release candidate (2026-12-22; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.18/EXECUTION_STATE.md`; plan frozen before the measures in `docs/releases/v0.18/PLAN.md`; results in `docs/releases/v0.18/AUDIT.md`.
+
+### Fixed
+- `diagnose`, plural agreement after a determiner: a determiner written all in capitals before a word that is not is an acronym ("SUAS alterou"); an adverb in -mente with a stem of four letters or more ("dos aproximadamente") and an adverb of place ("todos acima") are not nouns. The stem rule also applies after "os"/"as", so a short-stem noun is flagged again ("as semente"). A rule for compounds written without hyphen ("os conta próprias") was tried and reverted: spelling does not give the gender, and it hid injected errors in development.
+- `formulaic_triad`: an item is vague when it carries an evaluative adjective of the catalog or a noun of quality of the same family (new `evaluative_nouns`); an abstract suffix (-ção, -dade, -mento) no longer counts by itself. Unprompted planner edits judged unjustified or meaning-risky in scientific discussions: 21.8% -> 16.7%, 23.0% -> 14.3% and 23.2% -> 12.7% in development, 28.7% -> 22.4% in the conference set (model reading, descriptive); one justified edit lost in development (empty metadiscourse left alone), none in the conference set.
+
+### Added
+- `scripts/v018_build_conference_corpora.py`: a fifth conference set chosen by rule before any text is read (120 Wikinotícias pages and 120 SciELO discussions of 2020, none used before). Manifests in `evals/v018/`.
+- `scripts/experiments/v018_conference.py`: the v0.17 measures with every `nominal_chain` and `formulaic_triad` finding per corpus.
+
+### Measured
+- One conference on the fifth set, frozen code against new: all six criteria pass. Injected slips identical; one published-text false alarm fewer ("esses acima"), no real slip lost; offline campaign with no row lost on twelve corpora. New false-alarm patterns (a clitic after a comma, English without k/w/y in both words, an adverb of time, inclusive spelling with a slash, repetition inside a quotation) recorded, not fixed.
+
 ## 0.17.0rc1 — release candidate (2026-12-22; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.17/EXECUTION_STATE.md`; plan frozen before the measures in `docs/releases/v0.17/PLAN.md`; results in `docs/releases/v0.17/AUDIT.md`.
