@@ -36,10 +36,41 @@ Os mesmos da [v0.15](../v0.15/EXECUTION_STATE.md#estados), incluindo `FRESH_HOLD
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | herdado |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o L1 não o substitui |
 | H3 | — | herdados sem mudança: B4 condensação; B9 Codex e Gemini; clítico + verbo fora da coordenação ("e as reúne"); composto sem hífen ("os conta próprias"); P3 com pista fraca sozinha (`sci-0048`) | BLOCKED (medição; hosts; léxico) | herdado |
-| E1 | P0 | qualificação final, CI manual e merge; candidata se houver mudança de produto | READY | PR #18; CI manual #143 (51175982067) em `759eb62`, 8/8; falta o merge |
+| E1 | P0 | qualificação final, CI manual e merge; candidata se houver mudança de produto | DONE | PR #18; CI manual #143 (51175982067) em `759eb62`, 8/8; merge `903e125`; tag `v0.19.0rc1` e pré-lançamento |
+
+## Encerramento (22/12/2026)
+
+Rodada encerrada dentro do mandato autônomo. Resultado: candidata `0.19.0rc1`, não a 1.0 estável.
+
+| Item | Estado final |
+|---|---|
+| Merge | PR #18 → `main` `903e125`; a diferença para a cabeça conferida pela CI manual #143 (8/8, `759eb62`) está só em caminhos de evidência (`ci_evidence`: PASS, `evidence_only`) |
+| Tag e release | tag anotada `v0.19.0rc1` em `903e125`; [pre-release](https://github.com/Soturine/VozNativa/releases/tag/v0.19.0rc1); Latest continua `v0.10.0`; sem PyPI |
+| Branches e PRs | branch da rodada apagada (remota e local); só `main` no GitHub; nenhuma PR aberta; worktree congelada `../v019-frozen` removida |
+| Ponto qualificado | a tag `v0.19.0rc1`; depois dela, a `main` recebe só este registro |
+| Conjuntos | o sexto conjunto (`news-sixth`, `science-2019`) foi lido na conferência e passa a ser desenvolvimento; uma próxima conferência precisa de um sétimo conjunto (Wikinotícias depois de 720 páginas; SciELO de 2018) |
+
+Pendências herdadas:
+
+1. **Revisão humana cega** e **holdout independente** (H1, H2). Dependem de pessoas de fora da equipe; nenhuma rodada autônoma as resolve, e são o que separa a candidata da 1.0.
+2. **Padrão novo da conferência**, registrado sem correção: pronome antes de particípio ("tendo alguns assinalado").
+3. **Conferido só no desenvolvimento**, porque o sexto conjunto não tem o padrão:
+   - o clítico antes de -em;
+   - "a todos" como objeto;
+   - a barra inclusiva;
+   - a série de repetições.
+
+   O composto inglês e o advérbio de tempo foram conferidos nos dois conjuntos.
+4. **Herdados sem mudança:**
+   - composto sem hífen ("os conta próprias");
+   - P3 com uma pista fraca sozinha (`sci-0048`);
+   - clítico + verbo fora da coordenação ("e as reúne");
+   - B4 (condensação);
+   - B9 (Codex e Gemini).
 
 ## Log
 
 - 22/12/2026: L0. Rodada aberta a partir de `main` `afc5dd5`.
 - 22/12/2026: L1–L5. Sexto conjunto por regra; plano congelado; L3 e L4 no desenvolvimento (suíte 1826, R9 idêntico nos doze corpora); conferência única com os seis critérios aprovados. Evidência em `../v012-integral-evidence/v019-*`.
 - 22/12/2026: E1. PR #18 aberta; CI manual #143 em `759eb62`, 8/8; registrada em `evals/qualification/external.json`.
+- 22/12/2026: merge `903e125` (PR #18); tag `v0.19.0rc1` e pre-release; branch e worktree congelada removidas; seção "Encerramento" registrada.
