@@ -363,7 +363,16 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [x] edições do planner em discussões científicas lidas com rubrica congelada (38% ruins, abaixo do limiar; motivos que mais erram registrados)
 - [x] atlas: segundo referente, as cinco regiões e as 25 capitais do ALiB, com a capital como nível próprio
 - [ ] para a estável: revisão humana cega, holdout independente
-- [ ] próxima rodada: falsos alarmes novos do diagnóstico (expressão estrangeira depois de artigo, símbolo químico, plural latino) e os motivos do planner que mais erram em texto científico, cada um com conjunto próprio
+- [x] próxima rodada: falsos alarmes novos do diagnóstico (expressão estrangeira depois de artigo, símbolo químico, plural latino) e os motivos do planner que mais erram em texto científico, cada um com conjunto próprio (v0.16)
+
+## v0.16.0 — release candidate `0.16.0rc1` (`docs/releases/v0.16/`)
+- [x] terceiro conjunto de conferência, escolhido por regra antes de qualquer leitura (notícias e discussões científicas de 2022)
+- [x] diagnóstico: falsos alarmes por classe de palavra e grafia (preposição, grafia estrangeira, plural latino, símbolo); plural em -ia acentuado
+- [x] gênero: citação acadêmica com espaços, vários autores ou narrativa; as isenções acadêmicas do planner chegam às discussões científicas
+- [x] planner: sigla em maiúsculas não é chat; estrangeirismo em fórmula ou nome não é troca
+- [x] conferência única, congelado contra novo: nenhum critério falhou
+- [ ] para a estável: revisão humana cega, holdout independente
+- [ ] próxima rodada: sigla com caixa mista, inglês sem k/w/y, clítico + verbo (precisa de léxico verbal), cadeia nominal em texto científico sem citação
 
 ## Research track — Optional Model / Adapter
 - [x] arquitetura e gates documentados

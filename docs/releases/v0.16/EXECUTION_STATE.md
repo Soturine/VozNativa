@@ -21,12 +21,12 @@ Os da [v0.15](../v0.15/EXECUTION_STATE.md#estados), incluindo `FRESH_HOLDOUT`.
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | G0 | P0 | abertura: fila, caminho de evidência da CI, branch | DONE | este documento; `docs/releases/v0.16/EXECUTION_STATE.md` em `EVIDENCE_PATHS` com teste |
-| G1 | P0 | terceiro conjunto de conferência (notícias e ciência de 2022), escolhido por regra antes de qualquer correção | READY | os corpora de 2023 e as notícias novas da v0.15 viram desenvolvimento |
-| G2 | P0 | plano congelado antes da primeira medida no conjunto novo | READY | depois do G1 |
-| G3 | P0 | diagnóstico: falsos alarmes do F1 por classe de palavra (preposição, grafia estrangeira, plural latino, símbolo) e o plural em -ia acentuado | READY | desenvolvimento nos seis corpora conhecidos |
-| G4 | P0 | gênero: a citação acadêmica com espaços ou narrativa (`( Autor, 1999 )`, `Autor (1999)`) não é lida; 73 de 120 discussões caem em `unknown` e perdem as isenções acadêmicas | READY | causa da maior parte das edições ruins do F3 |
-| G5 | P1 | planner: sigla em maiúsculas não é abreviação de chat ("TB"); estrangeirismo dentro de fórmula ou de nome em inglês | READY | F3 da v0.15 |
-| G6 | P0 | conferência única no conjunto novo: código congelado contra o novo | READY | depois de G3–G5 |
+| G1 | P0 | terceiro conjunto de conferência (notícias e ciência de 2022), escolhido por regra antes de qualquer correção | DONE | regra `d6241d6`, manifestos `0d570dd`; 120 + 120 itens, sem sobreposição com conjuntos anteriores |
+| G2 | P0 | plano congelado antes da primeira medida no conjunto novo | DONE | [PLAN](PLAN.md), `bbf12ba` (= código congelado) |
+| G3 | P0 | diagnóstico: falsos alarmes do F1 por classe de palavra (preposição, grafia estrangeira, plural latino, símbolo) e o plural em -ia acentuado | FRESH_HOLDOUT | `5ce89e0`; 10 falsos alarmes a menos no desenvolvimento, um deslize real a mais; conferência: nenhum real perdido, falsos 7 → 6 |
+| G4 | P0 | gênero: a citação acadêmica com espaços ou narrativa (`( Autor, 1999 )`, `Autor (1999)`) não é lida; 73 de 120 discussões caem em `unknown` e perdem as isenções acadêmicas | FRESH_HOLDOUT | `a8555a7`; `academic` 40 → 62 e 38 → 59 no desenvolvimento, 36 → 53 na conferência; desvio registrado (ft-0062, resumo acadêmico de verdade) |
+| G5 | P1 | planner: sigla em maiúsculas não é abreviação de chat ("TB"); estrangeirismo dentro de fórmula ou de nome em inglês | FRESH_HOLDOUT | `762a580`; com o G4, edições ruins não pedidas 38% → 32% (desenvolvimento) e 36,2% → 33,7% (conferência) |
+| G6 | P0 | conferência única no conjunto novo: código congelado contra o novo | DONE | os cinco critérios passam; R9 578/578 e 633/633; [AUDIT](AUDIT.md#g6--conferência-única-código-congelado-bbf12ba-contra-o-novo-0d570dd) |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | herdado |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o G1 não o substitui |
 | H3 | — | B4 condensação; B9 Codex e Gemini; clítico + verbo em -a/-e ("os acompanha") | BLOCKED (medição; hosts; léxico) | sem léxico verbal, separar "os acompanha" de "os trabalho" seria uma lista de verbos |
@@ -35,3 +35,4 @@ Os da [v0.15](../v0.15/EXECUTION_STATE.md#estados), incluindo `FRESH_HOLDOUT`.
 ## Log
 
 - 21/12/2026: G0. Rodada aberta a partir de `main` `df39c7e`.
+- 21/12/2026: G1–G6. Terceiro conjunto por regra; plano congelado; G3–G5 no desenvolvimento (suíte 1788, R9 idêntico nos seis corpora); conferência única com os cinco critérios aprovados. Evidência em `../v012-integral-evidence/v016-*`.

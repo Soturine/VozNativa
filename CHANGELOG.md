@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.16.0rc1 — release candidate (2026-12-21; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.16/EXECUTION_STATE.md`; plan frozen before the measures in `docs/releases/v0.16/PLAN.md`; results in `docs/releases/v0.16/AUDIT.md`.
+
+### Fixed
+- `diagnose`: what follows a plural determiner is read by word class and spelling, never by a list of nouns. A preposition ("impactos diversos sobre", "os até"), a foreign spelling with k, w, y or "th" ("as fake news", "dos think tanks"), a Latin plural ("os loci") and a capital symbol before the same word ("Al/Na na") are no longer agreement or repetition errors. A word with a written accent before its final unstressed diphthong ("família", "prévia") is a noun, not the imperfect, so "que as prévia" is now flagged.
+- Genre inference: academic citations written with spaces inside the parentheses ("( Autor, 1999 )", as SciELO text comes), with several authors joined by ";" or "&", with a page or "cf.", or in narrative form ("Segundo Autor (2019)", "Autor (2019) mostra") are read. Scientific discussions inferred as `academic`: 40 -> 62 and 38 -> 59 of 120 in development, 36 -> 53 in the conference set; news unchanged. The academic exemptions of the planner now reach them.
+- Planner findings: a chat abbreviation written all in capitals is an acronym ("TB", tuberculose); a foreign term before a parenthesis or after an operator is a function in a formula ("log(peso)", "y = log x"); a capitalised term inside a run of capitalised words is part of a name ("Interferon-Gamma Release Assay"). A version after a term ("release 2.4") still counts.
+
+### Added
+- `scripts/v016_build_conference_corpora.py`: a third conference set chosen by rule before any text is read (120 Wikinotícias pages and 120 SciELO discussions of 2022, none used before). Manifests in `evals/v016/`.
+- `scripts/experiments/v016_conference.py`: injected slips, published-text signals, inferred genre and unprompted planner edits, measured with the code of the checkout it runs from (frozen and new).
+
+### Measured
+- One conference on the third set, frozen code against new: no injected type lower (plural in science 32 -> 34/40); published-text signals 4 real slips kept, false alarms 7 -> 6 in science; unprompted planner edits judged unjustified or meaning-risky 36.2% -> 33.7% (model reading, descriptive), no justified edit lost. New false-alarm patterns (a mixed-case acronym "as eSF", English without k/w/y "dos serial killers", clitic before a verb) recorded, not fixed.
+
 ## 0.15.0rc1 — release candidate (2026-12-21; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0 (Q05 was resolved by the maintainer: the historical exposure is an accepted risk). Queue in `docs/releases/v0.15/EXECUTION_STATE.md`; plan frozen before the measures in `docs/releases/v0.15/PLAN_F1_F2.md`; results in `docs/releases/v0.15/AUDIT.md`.
