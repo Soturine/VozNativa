@@ -181,7 +181,8 @@ def cmd_regional(args):
     if args.region:
         # v0.14: the atlas speaks for attested forms the packs do not cover (option, ambiguous or abstain)
         from .atlas import NON_EXCLUSIVE, in_text
-        result["atlas"] = {"place": args.region, "referents": in_text(text, args.region), "note": NON_EXCLUSIVE}
+        result["atlas"] = {"place": args.region, "period": args.period,
+                           "referents": in_text(text, args.region, period=args.period), "note": NON_EXCLUSIVE}
     _emit(result)
     return 0
 
@@ -1166,6 +1167,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--genre")
     p.add_argument("--channel")
     p.add_argument("--profile", help="Voice Profile JSON: forms the author uses win over the pack")
+    p.add_argument("--period", help="period the text is set in or written for (1950, 1920-1960, 'século XIX'): "
+                   "atlas evidence outside it gives no option")
     p.set_defaults(func=cmd_regional)
 
     p = sub.add_parser("drift", help="voice drift across windows or against a profile")
