@@ -29,10 +29,31 @@ Os da [v0.15](../v0.15/EXECUTION_STATE.md#estados), incluindo `FRESH_HOLDOUT`.
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | herdado |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o K1 não o substitui |
 | H3 | — | B4 condensação; B9 Codex e Gemini; clítico + verbo em -a/-e fora da coordenação ("ele os acompanha") | BLOCKED (medição; hosts; léxico) | herdado |
-| E1 | P0 | qualificação final, CI manual, merge; candidata se houver mudança de produto | IN_PROGRESS | PR #16; CI manual #141 (50999437917) em `8056f47`, 8/8 |
+| E1 | P0 | qualificação final, CI manual, merge; candidata se houver mudança de produto | DONE | PR #16; CI manual #141 (50999437917) em `8056f47`, 8/8; merge `2e3331a`; tag `v0.17.0rc1` e pré-lançamento |
+
+## Encerramento (22/12/2026)
+
+Rodada encerrada dentro do mandato autônomo. Resultado: candidata `0.17.0rc1`, não a 1.0 estável.
+
+| Item | Estado final |
+|---|---|
+| Merge | PR #16 → `main` `2e3331a`; diferença para a cabeça conferida pela CI manual #141 (8/8, `8056f47`) só em caminhos de evidência (`ci_evidence`: PASS, `evidence_only`) |
+| Tag e release | tag anotada `v0.17.0rc1` em `2e3331a`; [pre-release](https://github.com/Soturine/VozNativa/releases/tag/v0.17.0rc1); Latest continua `v0.10.0`; sem PyPI |
+| Branches e PRs | branch da rodada apagada (remota e local); só `main` no GitHub; nenhuma PR aberta; worktree congelada `../v017-frozen` removida |
+| Ponto qualificado | a tag `v0.17.0rc1`; depois dela a `main` recebe só este registro |
+| Conjuntos | o quarto conjunto (`news-fourth`, `science-2021`) foi lido na conferência e passa a ser desenvolvimento; uma próxima conferência precisa de um quinto conjunto (Wikinotícias depois de 480 páginas; SciELO de 2020) |
+
+Pendências herdadas:
+
+1. **Revisão humana cega** e **holdout independente** (H1, H2): dependem de pessoas de fora da equipe. Nenhuma rodada autônoma as resolve; são o que separa a candidata da 1.0.
+2. **Padrões novos da conferência**, registrados sem correção: sigla toda em maiúsculas igual a um determinante ("SUAS alterou", quatro vezes num texto); advérbio depois de determinante ("dos aproximadamente", "todos acima"); termo composto sem hífen ("os conta próprias").
+3. **O K3 foi conferido só no desenvolvimento**: o quarto conjunto não tem nenhum dos quatro padrões.
+4. **Planner**: o motivo que mais erra agora é a tríade sobre lista real em texto científico.
+5. **Clítico + verbo fora da coordenação** ("e as reúne"), **B4** (condensação) e **B9** (Codex e Gemini): herdados sem mudança.
 
 ## Log
 
 - 22/12/2026: K0. Rodada aberta a partir de `main` `a0bad14`.
 - 22/12/2026: K1–K5. Quarto conjunto por regra; plano congelado; K3 e K4 no desenvolvimento (suíte 1802, R9 idêntico nos oito corpora); conferência única com os seis critérios aprovados. Evidência em `../v012-integral-evidence/v017-*`.
 - 22/12/2026: E1. PR #16 aberta; CI manual #141 em `8056f47`, 8/8; registrada em `evals/qualification/external.json`.
+- 22/12/2026: merge `2e3331a` (PR #16); tag `v0.17.0rc1` e pre-release; branch e worktree congelada removidas; seção "Encerramento" registrada.
