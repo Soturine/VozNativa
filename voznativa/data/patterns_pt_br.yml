@@ -253,11 +253,13 @@ patterns:
     detector: triad
     escalate: 2
     evaluative: [robusto, robusta, eficiente, escalável, ágil, moderno, moderna, inovador, inovadora, seguro, segura, simples, intuitivo, intuitiva, completo, completa, sustentável, estratégico, estratégica, dinâmico, dinâmica, eficaz, confiável, transparente, colaborativo, colaborativa]
+    # v0.18 K4: the nouns of quality of the same family; an abstract suffix alone (-ção, -dade) no longer counts
+    evaluative_nouns: [eficiência, eficácia, agilidade, inovação, robustez, escalabilidade, modernidade, segurança, simplicidade, praticidade, sustentabilidade, excelência, qualidade, transparência, confiabilidade, credibilidade, flexibilidade, produtividade, competitividade, versatilidade, dinamismo, comprometimento, integridade, resiliência, protagonismo, engajamento, seriedade, competência]
     exempt: [legal, literary]
     weak_in: [academic]
     suggestion: "fique com o item que o texto sustenta com fato; tríade de abstratos soa como slogan"
-    rationale: "três abstratos ou adjetivos avaliativos em série ('eficiência, agilidade e inovação'), sobretudo repetido"
-    legitimate: "lista real anunciada por dois-pontos; itens concretos; princípios nomeados em lei"
+    rationale: "três palavras avaliativas em série, adjetivos ou substantivos de qualidade ('eficiência, agilidade e inovação'), sobretudo repetido"
+    legitimate: "lista real anunciada por dois-pontos; itens concretos; termos técnicos sem palavra avaliativa; princípios nomeados em lei"
     sources: [vozn_refs]
 
   - id: anaphora_run
