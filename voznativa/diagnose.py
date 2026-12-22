@@ -206,7 +206,11 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
         # integral round: a lower-case word before a capital mid-sentence is a word and the start of a name
         # ("são São Paulo", "é É Pequeno"); the other order ("Mas mas") is still a slip
         name_follows = m.group(1)[:1].islower() and second[:1].isupper()
-        if word in LEGIT_REPEATS or symbol or label or name_follows or (m.group(1)[:1].isupper() and second[:1].isupper()):
+        # v0.16 G3 (F1 of v0.15, published text): a capital mid-sentence before the same word in lower case is a
+        # symbol or a name ("a razão Al/Na na pasta"); at the start of a sentence it is still a slip ("Mas mas")
+        symbol_before = m.group(1)[:1].isupper() and second[:1].islower() and _mid_sentence(text, m.start())
+        if (word in LEGIT_REPEATS or symbol or label or name_follows or symbol_before
+                or (m.group(1)[:1].isupper() and second[:1].isupper())):
             # reduplicated names ("Dee Dee", "Boutros Boutros-Ghali"), grammatical pairs, symbols ("x x")
             continue
         if artistic:
@@ -333,6 +337,15 @@ _VERB_OR_ADVERB_END = re.compile(r"(?:sse|ssem|ára|êra|íra|aria|eria|iria|ari
 # aparência"): a nominal suffix only. A final -o is not one: the first person singular ends in -o ("que os amo", "os
 # tenho"), and reading it as a noun made correct text an error (I-18, measured)
 _NOMINAL_END = re.compile(r"(?:ência|ância|dade|agem|ismo)$")
+# v0.16 G3 (F1 of v0.15, published text of the fresh conference set): by spelling, a word no Portuguese singular
+# noun is. Letters and a digraph no native word has (k, w, y, "th": "as fake news", "dos think tanks", "aos advocacy")
+# and the Latin plurals of scientific prose ("os loci"): a closed class of foreign plurals, not a list of nouns.
+_FOREIGN_SPELLING = re.compile(r"[kwy]|th")
+_LATIN_PLURAL = frozenset("loci foci stimuli alumni nuclei radii fungi bacilli taxa genera corpora strata".split())
+# A paroxytone ending in an unstressed diphthong carries a written accent before it ("família", "prévia", "início",
+# "água"); the imperfect in -ia never does ("fazia", "copia"). Such a word is a noun or an adjective, so "as prévia"
+# after "que" is an article again (an F1 miss of v0.15: the -ia of the imperfect hid it).
+_ACCENTED_DIPHTHONG = re.compile(r"[áéíóúâêô][^áéíóúâêôãõ]*[iu][aeo]$")
 _ANGLICISM_END = re.compile(r"(?:ware|ing|er|ion|ment|ness|ity|ow|ay|ey|ck|sh|th)$")
 _FAZER_TIME = re.compile(
     r"\b(fazem|faziam|fizeram|farão)\s+((?:\d+|um|uma|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|vinte|"
@@ -375,6 +388,19 @@ _NOS_SUBJECT = re.compile(
     r"anda|andou|sai|saiu|acha|achou|ganha|ganhou|perde|perdeu|joga|jogou|leva|levou|manda|mandou|passa|passou)\b"
     r"(?!\s+que\b)", re.I)
 _PREPOSITIONS = frozenset("a para pra entre de por com sem sobre contra perante até após ante desde trás".split())
+_PREPOSITION_NOT_NOUN = _PREPOSITIONS | {"durante", "mediante", "exceto"}
+
+
+def _mid_sentence(text: str, i: int) -> bool:
+    before = text[:i]
+    stripped = before.rstrip()
+    if not stripped or "\n" in before[len(stripped):]:
+        return False
+    return stripped[-1] not in ".!?…:;\"“”«»—–(["
+
+
+def _nominal(word: str) -> bool:
+    return bool(_NOMINAL_END.search(word) or _ACCENTED_DIPHTHONG.search(word))
 
 
 def _looks_plural_verb(word: str) -> bool:
@@ -420,7 +446,7 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                 previous = tokens[k - 1].group(0).lower() if k else None
                 verb_next = _VERB_ENDING.search(tokens[k + 1].group(0).lower()) or \
                     _looks_plural_verb(tokens[k + 1].group(0).lower())
-                nominal = bool(_NOMINAL_END.search(tokens[k + 1].group(0).lower()))
+                nominal = _nominal(tokens[k + 1].group(0).lower())
                 verb_next = verb_next and not nominal       # "aparência" ends in -ia without being an imperfect
                 attracted = previous in _CLITIC_ATTRACTORS and not nominal
                 if k and previous not in _PREP_BEFORE_ARTICLE and (attracted or verb_next):
@@ -432,8 +458,11 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
             word = noun.lower()
             if word in _FUNCTION_WORDS or fold(word) in _NOT_A_NOUN:
                 continue        # "todos lhe", "todas naquela", "seus cinqüenta", "os della"
+            if word in _PREPOSITION_NOT_NOUN or word in _LATIN_PLURAL or _FOREIGN_SPELLING.search(word):
+                continue        # v0.16 G3: "impactos diversos sobre", "os até então", "as fake news", "os loci"
             if (low in _SENTENCE_START_ONLY or low in _PRONOUN_DETERMINERS) and (
-                    _VERB_OR_ADVERB_END.search(word) or (low in _PRONOUN_DETERMINERS and _VERB_ENDING.search(word))):
+                    _VERB_OR_ADVERB_END.search(word)
+                    or (low in _PRONOUN_DETERMINERS and _VERB_ENDING.search(word) and not _nominal(word))):
                 continue        # a verb, a gerund or an adverb: "as trouxesse", "todos merecia", "outras simplesmente"
             if low not in _SENTENCE_START_ONLY and (_looks_plural_verb(word) or word in _VERB_FORMS):
                 continue        # the determiner is a pronoun subject: "outros tenham", "esses foram"
