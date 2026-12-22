@@ -162,7 +162,10 @@ patterns:
     family: nominalização
     strength: weak
     scope: anywhere
-    regex: '\b\w+(?:ção|mento)\s+d[aoe]s?\s+\w+(?:ção|mento)\b'
+    # v0.17 K4 (G6 of v0.16): "N de N" without an article is a compound noun ("instrumento de avaliação"); only
+    # "N do/da/dos/das N" is a chain. A chain repeated in the text is a term of that text, not a style choice.
+    regex: '\b\w+(?:ção|mento)\s+d[ao]s?\s+\w+(?:ção|mento)\b'
+    repeated_is_term: true
     exempt: [legal, academic, technical]
     suggestion: "desfaça a cadeia de substantivos abstratos com um verbo"
     rationale: "cadeia de abstratos ('implementação da validação') esconde quem faz o quê"
