@@ -138,6 +138,16 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of 0.17.0rc1 (PR #16), single dispatch at the close; later commits only add evidence paths"
+      },
+      {
+        "run": 142,
+        "id": 51063445659,
+        "head_sha": "d55e722dc2ad6c501e6b51e09d0bd48cd97df3bc",
+        "branch": "evolution/v018-acronyms-adverbs-triads",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of 0.18.0rc1 (PR #17), single dispatch at the close; later commits only add evidence paths"
       }
     ],
     "history": [
