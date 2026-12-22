@@ -28,8 +28,8 @@ Os da [v0.15](../v0.15/EXECUTION_STATE.md#estados), incluindo `FRESH_HOLDOUT`.
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | M0 | P0 | abertura: fila, caminho de evidência da CI e branch | DONE | este documento; `docs/releases/v0.20/EXECUTION_STATE.md` em `EVIDENCE_PATHS`, com teste |
-| M1 | P0 | sétimo conjunto de conferência, escolhido por regra antes de qualquer correção: notícias depois das 720 páginas já usadas e ciência de 2018 | READY | — |
-| M2 | P0 | plano congelado antes da primeira medida no conjunto novo | READY | — |
+| M1 | P0 | sétimo conjunto de conferência, escolhido por regra antes de qualquer correção: notícias depois das 720 páginas já usadas e ciência de 2018 | PARTIAL | regra `476c853`; notícias baixadas (120); SciELO 2018 em andamento |
+| M2 | P0 | plano congelado antes da primeira medida no conjunto novo | DONE | [PLAN](PLAN.md), `49d6cd8` (= código congelado) |
 | M3 | P0 | diagnóstico de concordância: pronome antes de particípio, no tempo composto ("tendo alguns assinalado") | TESTED_LOCAL | `79a66f8`; desenvolvimento em catorze corpora: só o falso alarme visado some, nenhum erro injetado perdido, R9 idêntico; falta a conferência (M4) |
 | M4 | P0 | conferência única no conjunto novo: código congelado contra o novo | BLOCKED (download) | o download do SciELO 2018 está lento; roda quando terminar. As mudanças do atlas (A*) não entram nas medidas da conferência (diagnóstico, gênero, planner) |
 | A1 | P0 | atlas: `in_text` sem período (texto de 1850 recebia opção de inquérito de 2014) e sem aviso de sentido | TESTED_LOCAL | `4e5e879`; `regional check --period`; `sense_checked`, `other_senses`, `evidence_period` |
