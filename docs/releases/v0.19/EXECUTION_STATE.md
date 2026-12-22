@@ -1,0 +1,43 @@
+# v0.19: fila de execução
+
+> **Documento de retomada (HANDOFF).** É o único estado durável desta rodada. Para continuar:
+>
+> 1. `git fetch origin`;
+> 2. `git switch evolution/v019-clitics-adverbs-repeats`;
+> 3. confirmar que o `git status` está limpo;
+> 4. ler a "Fila" e retomar o primeiro item `READY`, sem repetir item `DONE`.
+>
+> A rodada parte do "Encerramento" da [v0.18](../v0.18/EXECUTION_STATE.md#encerramento-22122026). A evidência bruta fica fora do Git, como manda a [política de evidência](../v0.14/EVIDENCE_POLICY.md).
+
+## Identidade da rodada
+
+| Item | Valor |
+|---|---|
+| Mandato | o mesmo da v0.18: rodadas autônomas, sem parar para perguntar; valem as autorizações e proibições da v0.14. O pedido desta rodada é tratar os padrões novos que a conferência da v0.18 registrou |
+| Base | `main` `afc5dd5` (tag `v0.18.0rc1` em `473b7c1`; depois dela, só o registro do encerramento) |
+| Branch | `evolution/v019-clitics-adverbs-repeats` |
+| Autorizado | branch, PR, CI manual final, merge e push na `main`; candidata (tag anotada + pre-release) se houver mudança de produto qualificada; apagar as branches integradas desta rodada |
+| Não autorizado | PyPI, force push, reescrita de histórico, 1.0 estável sem revisão humana cega e holdout independente, API paga, conta alternativa, outros repositórios |
+
+## Estados
+
+Os mesmos da [v0.15](../v0.15/EXECUTION_STATE.md#estados), incluindo `FRESH_HOLDOUT`.
+
+## Fila
+
+| ID | Pri. | Item | Estado | Evidência / retomada |
+|---|---|---|---|---|
+| L0 | P0 | abertura: fila, caminho de evidência da CI, branch | DONE | este documento; `docs/releases/v0.19/EXECUTION_STATE.md` em `EVIDENCE_PATHS`, com teste |
+| L1 | P0 | sexto conjunto de conferência: notícias depois das 600 páginas já usadas e ciência de 2019, escolhido por regra antes de qualquer correção | READY | — |
+| L2 | P0 | plano congelado antes da primeira medida no conjunto novo | READY | — |
+| L3 | P0 | diagnóstico de concordância. Casos: clítico antes de verbo em -em ("as doses, as utilizem"); modificador de composto inglês sem k, w ou y ("as big techs"); advérbio de tempo depois de determinante ("Esses agora"); "todos" como objeto depois de "a" ("a todos trouxe"); final inclusivo com barra e a preposição "sob" ("estagiárias/os sob") | READY | — |
+| L4 | P1 | repetição: uma série de três ou mais palavras iguais ("teste teste teste") é deliberada, não deslize | READY | — |
+| L5 | P0 | conferência única no conjunto novo: código congelado contra o novo | READY | — |
+| H1 | — | revisão humana cega | BLOCKED (pessoas) | herdado |
+| H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o L1 não o substitui |
+| H3 | — | herdados sem mudança: B4 condensação; B9 Codex e Gemini; clítico + verbo fora da coordenação ("e as reúne"); composto sem hífen ("os conta próprias"); P3 com pista fraca sozinha (`sci-0048`) | BLOCKED (medição; hosts; léxico) | herdado |
+| E1 | P0 | qualificação final, CI manual e merge; candidata se houver mudança de produto | READY | — |
+
+## Log
+
+- 22/12/2026: L0. Rodada aberta a partir de `main` `afc5dd5`.
