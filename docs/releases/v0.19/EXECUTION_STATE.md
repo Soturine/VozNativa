@@ -28,16 +28,17 @@ Os mesmos da [v0.15](../v0.15/EXECUTION_STATE.md#estados), incluindo `FRESH_HOLD
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | L0 | P0 | abertura: fila, caminho de evidência da CI, branch | DONE | este documento; `docs/releases/v0.19/EXECUTION_STATE.md` em `EVIDENCE_PATHS`, com teste |
-| L1 | P0 | sexto conjunto de conferência: notícias depois das 600 páginas já usadas e ciência de 2019, escolhido por regra antes de qualquer correção | READY | — |
-| L2 | P0 | plano congelado antes da primeira medida no conjunto novo | READY | — |
-| L3 | P0 | diagnóstico de concordância. Casos: clítico antes de verbo em -em ("as doses, as utilizem"); modificador de composto inglês sem k, w ou y ("as big techs"); advérbio de tempo depois de determinante ("Esses agora"); "todos" como objeto depois de "a" ("a todos trouxe"); final inclusivo com barra e a preposição "sob" ("estagiárias/os sob") | READY | — |
-| L4 | P1 | repetição: uma série de três ou mais palavras iguais ("teste teste teste") é deliberada, não deslize | READY | — |
-| L5 | P0 | conferência única no conjunto novo: código congelado contra o novo | READY | — |
+| L1 | P0 | sexto conjunto de conferência: notícias depois das 600 páginas já usadas e ciência de 2019, escolhido por regra antes de qualquer correção | DONE | regra `2309eba`, manifestos `d93c0d8`; 120 + 120 itens, sem sobreposição com conjuntos anteriores |
+| L2 | P0 | plano congelado antes da primeira medida no conjunto novo | DONE | [PLAN](PLAN.md), `78cb2eb` (= código congelado) |
+| L3 | P0 | diagnóstico de concordância. Casos: clítico antes de verbo em -em ("as doses, as utilizem"); modificador de composto inglês sem k, w ou y ("as big techs"); advérbio de tempo depois de determinante ("Esses agora"); "todos" como objeto depois de "a" ("a todos trouxe"); final inclusivo com barra e a preposição "sob" ("estagiárias/os sob") | FRESH_HOLDOUT | `361d32b`; todos os casos somem no desenvolvimento, sem erro injetado perdido; na conferência saem "das big techs" e "Muitos agora"; o clítico, "a todos" e a barra só puderam ser conferidos no desenvolvimento (o sexto conjunto não tem o padrão) |
+| L4 | P1 | repetição: uma série de três ou mais palavras iguais ("teste teste teste") é deliberada, não deslize | QUALIFIED | `361d32b`; critério do plano atingido no desenvolvimento ("teste teste" quatro vezes); o sexto conjunto não tem série; nenhuma repetição real perdida |
+| L5 | P0 | conferência única no conjunto novo: código congelado contra o novo | DONE | os seis critérios passam; falsos alarmes 3 → 1, nenhum deslize real perdido; R9 572/572 e 648/648; [AUDIT](AUDIT.md#l5--conferência-única-código-congelado-78cb2eb-contra-o-novo-d93c0d8) |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | herdado |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o L1 não o substitui |
 | H3 | — | herdados sem mudança: B4 condensação; B9 Codex e Gemini; clítico + verbo fora da coordenação ("e as reúne"); composto sem hífen ("os conta próprias"); P3 com pista fraca sozinha (`sci-0048`) | BLOCKED (medição; hosts; léxico) | herdado |
-| E1 | P0 | qualificação final, CI manual e merge; candidata se houver mudança de produto | READY | — |
+| E1 | P0 | qualificação final, CI manual e merge; candidata se houver mudança de produto | READY | versão `0.19.0rc1` no commit de release; falta a CI manual |
 
 ## Log
 
 - 22/12/2026: L0. Rodada aberta a partir de `main` `afc5dd5`.
+- 22/12/2026: L1–L5. Sexto conjunto por regra; plano congelado; L3 e L4 no desenvolvimento (suíte 1826, R9 idêntico nos doze corpora); conferência única com os seis critérios aprovados. Evidência em `../v012-integral-evidence/v019-*`.

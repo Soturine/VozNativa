@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.19.0rc1 — release candidate (2026-12-22; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.19/EXECUTION_STATE.md`; plan frozen before the measures in `docs/releases/v0.19/PLAN.md`; results in `docs/releases/v0.19/AUDIT.md`.
+
+### Fixed
+- `diagnose`, plural agreement after a determiner, by spelling, position or closed class: "os"/"as" before a word in -em, not after a preposition, is the clitic ("as doses, as utilizem"; -gem, the listed nouns in -em, nominal suffixes and short words stay nouns); the modifier of a foreign compound whose plural has a consonant other than "n" before the final "s" ("as big techs"); adverbs of time ("Esses agora"; "tarde" and "logo" stay out); "todos"/"todas" right after "a" or "para" is the object pronoun ("a todos trouxe"); an ending glued by a slash is inclusive spelling ("estagiárias/os"); "sob" is a preposition.
+- `diagnose`, repetition: a run of three or more of the same word ("teste teste teste") is deliberate and no longer flagged; a doubled word is still a formal error.
+
+### Added
+- `scripts/v019_build_conference_corpora.py`: a sixth conference set chosen by rule before any text is read (120 Wikinotícias pages and 120 SciELO discussions of 2019, none used before). Manifests in `evals/v019/`.
+- `scripts/experiments/v019_conference.py`: the v0.18 measures without the pattern dump (the catalog does not change).
+
+### Measured
+- Development, twelve corpora: no injected type falls; the nine targeted false alarms and seven more of the same shapes go; no new signal; offline campaign identical to v0.18.
+- One conference on the sixth set, frozen code against new: all six criteria pass. Injected slips identical; published-text false alarms 3 -> 1, all seven real slips kept; offline campaign 572/572 and 648/648. The clitic, "a todos", slash and run rules were confirmed in development only: the sixth set has none of them. New pattern recorded, not fixed: a pronoun before a participle ("tendo alguns assinalado").
+
 ## 0.18.0rc1 — release candidate (2026-12-22; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.18/EXECUTION_STATE.md`; plan frozen before the measures in `docs/releases/v0.18/PLAN.md`; results in `docs/releases/v0.18/AUDIT.md`.
