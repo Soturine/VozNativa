@@ -92,14 +92,19 @@ def _guarded(pattern: dict, match_text: str, sentence_text: str) -> bool:
 
 # --- Structural detectors (not expressible as one regex) ---------------------------
 
-ABSTRACT = re.compile(r"\w+(?:ção|ções|dade|dades|ência|ências|ância|âncias|mento|mentos|ismo|ismos|ura|uras)$", re.I)
+def _singular(word: str) -> str:
+    if word.endswith("oes"):
+        return word[:-3] + "ao"
+    return word[:-1] if word.endswith("s") else word
 
 
 def _triads(pattern: dict, prose: list) -> list[tuple]:
-    """"X, Y e Z" where at least two items are abstract nouns or evaluative
-    adjectives from the catalog list. A colon right before announces a real
-    list, which is not a formula."""
-    evaluative = {fold(str(w)) for w in pattern.get("evaluative", [])}
+    """"X, Y e Z" where at least two items carry an evaluative word of the
+    catalog: an adjective ("seguro") or a noun of quality ("eficiência"). An
+    abstract suffix alone does not count (v0.18 K4): in scientific prose almost
+    every triad of -ção/-dade nouns is a real list of terms. A colon right
+    before announces a real list, which is not a formula."""
+    evaluative = {fold(str(w)) for w in pattern.get("evaluative", []) + pattern.get("evaluative_nouns", [])}
     item = r"[A-Za-zÀ-ÿ-]+(?: [A-Za-zÀ-ÿ-]+)?"
     rx = re.compile(rf"(?<![:\w])\s*({item}), ({item}) e ({item})\b", re.I)
     hits = []
@@ -108,8 +113,8 @@ def _triads(pattern: dict, prose: list) -> list[tuple]:
             prefix = sent.text[:m.start()].rstrip()
             if prefix.endswith(":"):
                 continue
-            heads = [g.split()[-1] for g in m.groups()]
-            vague = sum(bool(ABSTRACT.match(h)) or fold(h) in evaluative for h in heads)
+            vague = sum(any(fold(w) in evaluative or _singular(fold(w)) in evaluative for w in g.split())
+                        for g in m.groups())
             if vague >= 2:
                 hits.append((m.group(0).strip(), sent.start + m.start(), sent.start + m.end(), sent))
     return hits

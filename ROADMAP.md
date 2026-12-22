@@ -380,7 +380,16 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [x] planner: "N de N" sem artigo é composto; cadeia repetida no texto é termo
 - [x] conferência única, congelado contra novo: nenhum critério falhou
 - [ ] para a estável: revisão humana cega, holdout independente
-- [ ] próxima rodada: sigla em maiúsculas igual a determinante ("SUAS"), advérbio depois de determinante, tríade sobre lista real em texto científico
+- [x] próxima rodada: sigla em maiúsculas igual a determinante ("SUAS"), advérbio depois de determinante, tríade sobre lista real em texto científico (v0.18)
+
+## v0.18.0 — release candidate `0.18.0rc1` (`docs/releases/v0.18/`)
+- [x] quinto conjunto de conferência, escolhido por regra antes de qualquer leitura (notícias e discussões científicas de 2020)
+- [x] diagnóstico: sigla em maiúsculas igual a determinante, advérbio em -mente e de lugar
+- [x] composto sem hífen: tentado e revertido (escondia erros injetados)
+- [x] planner: tríade só com palavra avaliativa; o sufixo abstrato não conta sozinho
+- [x] conferência única, congelado contra novo: nenhum critério falhou
+- [ ] para a estável: revisão humana cega, holdout independente
+- [ ] próxima rodada: clítico depois de vírgula, inglês sem k/w/y nas duas palavras, advérbio de tempo, escrita inclusiva com barra
 
 ## Research track — Optional Model / Adapter
 - [x] arquitetura e gates documentados
