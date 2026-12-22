@@ -29,9 +29,10 @@ Os da [v0.15](../v0.15/EXECUTION_STATE.md#estados), incluindo `FRESH_HOLDOUT`.
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | herdado |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o K1 não o substitui |
 | H3 | — | B4 condensação; B9 Codex e Gemini; clítico + verbo em -a/-e fora da coordenação ("ele os acompanha") | BLOCKED (medição; hosts; léxico) | herdado |
-| E1 | P0 | qualificação final, CI manual, merge; candidata se houver mudança de produto | READY | — |
+| E1 | P0 | qualificação final, CI manual, merge; candidata se houver mudança de produto | IN_PROGRESS | PR #16; CI manual #141 (50999437917) em `8056f47`, 8/8 |
 
 ## Log
 
 - 22/12/2026: K0. Rodada aberta a partir de `main` `a0bad14`.
 - 22/12/2026: K1–K5. Quarto conjunto por regra; plano congelado; K3 e K4 no desenvolvimento (suíte 1802, R9 idêntico nos oito corpora); conferência única com os seis critérios aprovados. Evidência em `../v012-integral-evidence/v017-*`.
+- 22/12/2026: E1. PR #16 aberta; CI manual #141 em `8056f47`, 8/8; registrada em `evals/qualification/external.json`.
