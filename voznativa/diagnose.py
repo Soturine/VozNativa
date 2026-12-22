@@ -319,6 +319,13 @@ _NOUN_IN_EM = frozenset("homem ordem jovem nuvem refém armazém desdém vintém
                         "ninguém bem trem".split())
 _PRONOUN_DETERMINERS = frozenset("todos todas muitos muitas poucos poucas outros outras alguns algumas vários "
                                  "várias diversos diversas esses essas estes estas aqueles aquelas tais".split())
+# v0.20 M3 (v0.19 conference, "tendo alguns assinalado"): in a compound tense with the subject after the auxiliary,
+# the pronoun sits between a form of ter/haver (a closed list) and a masculine singular participle. Without the
+# auxiliary the ending says nothing: many nouns end in -ado or -ido ("alguns resultado" stays an error).
+_TER_HAVER = frozenset("ter tendo tido tem têm tinha tinham tive teve tivemos tiveram tiver tiverem tivesse tivessem "
+                       "tenha tenham terá terão teria teriam terem haver havendo havia haviam há hão houve houveram "
+                       "houver houverem houvesse houvessem haja hajam haverá haverão haveria haveriam haverem".split())
+_MASCULINE_PARTICIPLE = re.compile(r"(?:ado|ido|ito|eito|osto|erto)$")
 _NOUN_IN_AO = frozenset("mão irmão cidadão órgão órfão cão pão chão grão mamão limão sertão alemão "
                         "cristão pagão capitão escrivão".split())
 _PREP_BEFORE_ARTICLE = frozenset("de em para com por sobre entre sem até após contra perante todos todas".split())
@@ -504,6 +511,10 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
             elif (low in {"todos", "todas"} and k and tokens[k - 1].group(0).lower() in {"a", "para"}
                     and not s.text[tokens[k - 1].end():tokens[k].start()].strip()):
                 continue        # v0.19 L3: the object pronoun ("que tanto emocionaram a todos trouxe")
+            elif (low in _PRONOUN_DETERMINERS and k and tokens[k - 1].group(0).lower() in _TER_HAVER
+                    and _MASCULINE_PARTICIPLE.search(noun.lower())
+                    and not s.text[tokens[k - 1].end():tokens[k].start()].strip()):
+                continue        # v0.20 M3: the subject of a compound tense ("tendo alguns assinalado")
             word = noun.lower()
             if word in _FUNCTION_WORDS or fold(word) in _NOT_A_NOUN:
                 continue        # "todos lhe", "todas naquela", "seus cinqüenta", "os della"
