@@ -389,7 +389,15 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [x] planner: tríade só com palavra avaliativa; o sufixo abstrato não conta sozinho
 - [x] conferência única, congelado contra novo: nenhum critério falhou
 - [ ] para a estável: revisão humana cega, holdout independente
-- [ ] próxima rodada: clítico depois de vírgula, inglês sem k/w/y nas duas palavras, advérbio de tempo, escrita inclusiva com barra
+- [x] próxima rodada: clítico depois de vírgula, inglês sem k/w/y nas duas palavras, advérbio de tempo, escrita inclusiva com barra (v0.19)
+
+## v0.19.0 — release candidate `0.19.0rc1` (`docs/releases/v0.19/`)
+- [x] sexto conjunto de conferência, escolhido por regra antes de qualquer leitura (notícias e discussões científicas de 2019)
+- [x] diagnóstico: clítico antes de -em, composto inglês, advérbio de tempo, "a todos" objeto, barra inclusiva e "sob"
+- [x] repetição: série de três ou mais é deliberada
+- [x] conferência única, congelado contra novo: nenhum critério falhou
+- [ ] para a estável: revisão humana cega, holdout independente
+- [ ] próxima rodada: pronome antes de particípio ("tendo alguns assinalado")
 
 ## Research track — Optional Model / Adapter
 - [x] arquitetura e gates documentados

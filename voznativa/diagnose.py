@@ -209,7 +209,12 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
         # v0.16 G3 (F1 of v0.15, published text): a capital mid-sentence before the same word in lower case is a
         # symbol or a name ("a razão Al/Na na pasta"); at the start of a sentence it is still a slip ("Mas mas")
         symbol_before = m.group(1)[:1].isupper() and second[:1].islower() and _mid_sentence(text, m.start())
-        if (word in LEGIT_REPEATS or symbol or label or name_follows or symbol_before
+        # v0.19 L4 (v0.18 conference, a quoted test message "teste teste teste"): a run of three or more is deliberate
+        # (a test, a chant, an onomatopoeia); the doubled word is the slip
+        same = re.escape(m.group(1))
+        run = (re.match(r"[ \t]+" + same + r"\b", text[m.end():], re.I)
+               or re.search(r"(?<![\w-])" + same + r"[ \t]+$", text[:m.start()], re.I))
+        if (word in LEGIT_REPEATS or symbol or label or name_follows or symbol_before or run
                 or (m.group(1)[:1].isupper() and second[:1].isupper())):
             # reduplicated names ("Dee Dee", "Boutros Boutros-Ghali"), grammatical pairs, symbols ("x x")
             continue
@@ -326,7 +331,10 @@ _NOT_A_NOUN = frozenset(
     # v0.10 CP7: adverbs after a determiner in edited text ("dos cerca de 60", "às quase", "as então")
     "cerca quase então apenas só somente ainda sempre também "
     # v0.18 K3: the closed class of adverbs of place ("todos acima", "todos ali")
-    "acima abaixo adiante atrás aqui ali lá cá além aquém dentro fora perto longe".split())
+    "acima abaixo adiante atrás aqui ali lá cá além aquém dentro fora perto longe "
+    # v0.19 L3: the closed class of adverbs of time ("Esses agora terão", "todos hoje"); "tarde" and "logo" are
+    # nouns too ("as tarde", "os logo") and stay out
+    "agora hoje ontem amanhã outrora nunca jamais cedo enfim".split())
 _NUMBER_WORDS = re.compile(r"\d")
 # integral round (I-18, published texts of three corpora): what follows a plural determiner and is not a noun, by word
 # class, never by a list of nouns or verbs. A closed class (pronouns, demonstratives, contractions, a few adverbs) by
@@ -349,6 +357,9 @@ _NOMINAL_END = re.compile(r"(?:ência|ância|dade|agem|ismo)$")
 # noun is. Letters and a digraph no native word has (k, w, y, "th": "as fake news", "dos think tanks", "aos advocacy")
 # and the Latin plurals of scientific prose ("os loci"): a closed class of foreign plurals, not a list of nouns.
 _FOREIGN_SPELLING = re.compile(r"[kwy]|th")
+# v0.19 L3 (v0.18 conference, "as big techs"): a plural with a consonant other than "n" before the final "s" is one
+# no Portuguese word has ("techs", "foods", "chips"); after it, the word before is the modifier of a foreign compound
+_FOREIGN_PLURAL = re.compile(r"[^\Waeiouáéíóúâêôãõàns]s$")
 _LATIN_PLURAL = frozenset("loci foci stimuli alumni nuclei radii fungi bacilli taxa genera corpora strata".split())
 # A paroxytone ending in an unstressed diphthong carries a written accent before it ("família", "prévia", "início",
 # "água"); the imperfect in -ia never does ("fazia", "copia"). Such a word is a noun or an adjective, so "as prévia"
@@ -396,7 +407,7 @@ _NOS_SUBJECT = re.compile(
     r"anda|andou|sai|saiu|acha|achou|ganha|ganhou|perde|perdeu|joga|jogou|leva|levou|manda|mandou|passa|passou)\b"
     r"(?!\s+que\b)", re.I)
 _PREPOSITIONS = frozenset("a para pra entre de por com sem sobre contra perante até após ante desde trás".split())
-_PREPOSITION_NOT_NOUN = _PREPOSITIONS | {"durante", "mediante", "exceto"}
+_PREPOSITION_NOT_NOUN = _PREPOSITIONS | {"durante", "mediante", "exceto", "sob"}     # v0.19 L3: "estagiárias/os sob"
 # v0.17 K3 (G6 of v0.16, "que os oprime e os explora"): after "e"/"ou"/"nem", an "os"/"as" whose clause began with the
 # same pronoun three or four words before is that pronoun again, before a third-person singular verb (-a, -e). A
 # plural verb right after the word, with no punctuation between, makes it a subject noun phrase instead ("os chamou e
@@ -411,6 +422,13 @@ def _mid_sentence(text: str, i: int) -> bool:
     if not stripped or "\n" in before[len(stripped):]:
         return False
     return stripped[-1] not in ".!?…:;\"“”«»—–(["
+
+
+def _verb_in_em(word: str) -> bool:
+    """v0.19 L3 (v0.18 conference, "ao receberem as doses, as utilizem"): the present subjunctive of -ar verbs and the
+    present of -er/-ir verbs end in -em; the nouns in -gem and those of ``_NOUN_IN_EM`` do not count."""
+    return (len(word) >= 5 and word.endswith("em") and not word.endswith("gem") and word not in _NOUN_IN_EM
+            and not _nominal(word))
 
 
 def _nominal(word: str) -> bool:
@@ -457,12 +475,14 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
             low = det.lower()
             if len(det) > 1 and det.isupper() and not noun.isupper():
                 continue        # v0.18 K3: an acronym spelled like a determiner ("SUAS alterou")
+            if tokens[k].start() and s.text[tokens[k].start() - 1] == "/":
+                continue        # v0.19 L3: an inclusive ending glued by a slash ("estagiárias/os sob"), not an article
             if low in _SENTENCE_START_ONLY:
                 # "os"/"as" are also clitic pronouns: before a verb ("eu as levei", "a diretora as
                 # recebeu") or after a word that attracts the pronoun ("ele", "que", "não").
                 previous = tokens[k - 1].group(0).lower() if k else None
                 verb_next = _VERB_ENDING.search(tokens[k + 1].group(0).lower()) or \
-                    _looks_plural_verb(tokens[k + 1].group(0).lower())
+                    _looks_plural_verb(tokens[k + 1].group(0).lower()) or _verb_in_em(tokens[k + 1].group(0).lower())
                 nominal = _nominal(tokens[k + 1].group(0).lower())
                 verb_next = verb_next and not nominal       # "aparência" ends in -ia without being an imperfect
                 attracted = previous in _CLITIC_ATTRACTORS and not nominal
@@ -481,12 +501,16 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                     continue        # v0.17 K3: the coordinated pronoun ("que os oprime e os explora")
             elif low not in _PLURAL_DETERMINERS:
                 continue
+            elif (low in {"todos", "todas"} and k and tokens[k - 1].group(0).lower() in {"a", "para"}
+                    and not s.text[tokens[k - 1].end():tokens[k].start()].strip()):
+                continue        # v0.19 L3: the object pronoun ("que tanto emocionaram a todos trouxe")
             word = noun.lower()
             if word in _FUNCTION_WORDS or fold(word) in _NOT_A_NOUN:
                 continue        # "todos lhe", "todas naquela", "seus cinqüenta", "os della"
             if word in _PREPOSITION_NOT_NOUN or word in _LATIN_PLURAL or _FOREIGN_SPELLING.search(word):
                 continue        # v0.16 G3: "impactos diversos sobre", "os até então", "as fake news", "os loci"
-            if k + 2 < len(tokens) and _FOREIGN_SPELLING.search(tokens[k + 2].group(0).lower()) and \
+            if k + 2 < len(tokens) and (_FOREIGN_SPELLING.search(tokens[k + 2].group(0).lower())
+                                        or _FOREIGN_PLURAL.search(tokens[k + 2].group(0).lower())) and \
                     not s.text[tokens[k + 1].end():tokens[k + 2].start()].strip():
                 continue        # v0.17 K3: the modifier of a foreign compound ("dos serial killers", "os smart watches")
             if _ADVERB_IN_MENTE.match(word):
