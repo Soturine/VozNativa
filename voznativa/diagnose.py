@@ -403,10 +403,6 @@ _PREPOSITION_NOT_NOUN = _PREPOSITIONS | {"durante", "mediante", "exceto"}
 # as menina vieram"); after a comma it starts the next clause ("que os oprime e os explora, incorporam").
 _COORDINATORS = frozenset({"e", "ou", "nem"})
 _THIRD_SINGULAR_END = re.compile(r"[ae]$")
-# v0.18 K3: a singular word, then a plural word of the other gender with no punctuation between: the plural mark sits on
-# the second element of a compound written without its hyphen ("os conta próprias", "os guarda costas")
-_MASCULINE_PLURAL_DET = re.compile(r"(?:os|us)$")
-_FEMININE_PLURAL_DET = re.compile(r"(?:as|às)$")
 
 
 def _mid_sentence(text: str, i: int) -> bool:
@@ -419,18 +415,6 @@ def _mid_sentence(text: str, i: int) -> bool:
 
 def _nominal(word: str) -> bool:
     return bool(_NOMINAL_END.search(word) or _ACCENTED_DIPHTHONG.search(word))
-
-
-def _compound_without_hyphen(det: str, following: str) -> bool:
-    from .text import fold
-    if following in _PLURAL_DETERMINERS or following in _FUNCTION_WORDS or fold(following) in _NOT_A_NOUN or \
-            following in {"os", "as", "nos", "nas", "aos", "às"}:
-        return False
-    if _MASCULINE_PLURAL_DET.search(det):
-        return following.endswith("as") and len(following) > 3
-    if _FEMININE_PLURAL_DET.search(det):
-        return following.endswith("os") and len(following) > 3
-    return False
 
 
 def _looks_plural_verb(word: str) -> bool:
@@ -507,9 +491,6 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                 continue        # v0.17 K3: the modifier of a foreign compound ("dos serial killers", "os smart watches")
             if _ADVERB_IN_MENTE.match(word):
                 continue        # v0.18 K3: "dos aproximadamente", "as simplesmente"
-            if k + 2 < len(tokens) and _compound_without_hyphen(low, tokens[k + 2].group(0).lower()) and \
-                    not s.text[tokens[k + 1].end():tokens[k + 2].start()].strip():
-                continue        # v0.18 K3: "os conta próprias"
             if (low in _SENTENCE_START_ONLY or low in _PRONOUN_DETERMINERS) and (
                     _VERB_OR_ADVERB_END.search(word)
                     or (low in _PRONOUN_DETERMINERS and _VERB_ENDING.search(word) and not _nominal(word))):
