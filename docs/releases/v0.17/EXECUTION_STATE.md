@@ -1,0 +1,36 @@
+# Estado de execução e retomada — v0.17 (aberta em 22/12/2026)
+
+> **Documento de retomada (HANDOFF).** Único estado durável desta rodada. Quem continuar: `git fetch origin`, `git switch evolution/v017-clitics-and-compounds`, `git status` limpo, ler a "Fila" e retomar o primeiro item `READY`. Não repetir item `DONE`. A rodada parte do "Encerramento" da [v0.16](../v0.16/EXECUTION_STATE.md#encerramento-21122026). Evidência bruta fica fora do Git, conforme a [política de evidência](../v0.14/EVIDENCE_POLICY.md).
+
+## Identidade da rodada
+
+| Item | Valor |
+|---|---|
+| Mandato | o mesmo da v0.16: rodadas autônomas, sem parar para perguntar; valem as autorizações e proibições da v0.14; o pedido desta rodada é tratar os padrões que a v0.16 deixou registrados |
+| Base | `main` `a0bad14` (tag `v0.16.0rc1` em `ca4290d`; depois só o registro do encerramento) |
+| Branch | `evolution/v017-clitics-and-compounds` |
+| Autorizado | branch, PR, CI manual final, merge e push na `main`; candidata (tag anotada + pre-release) se houver mudança de produto qualificada; apagar branches integradas desta rodada |
+| Não autorizado | PyPI, force push, reescrita de histórico, 1.0 estável sem revisão humana cega e holdout independente, API paga, conta alternativa, outros repositórios |
+
+## Estados
+
+Os da [v0.15](../v0.15/EXECUTION_STATE.md#estados), incluindo `FRESH_HOLDOUT`.
+
+## Fila
+
+| ID | Pri. | Item | Estado | Evidência / retomada |
+|---|---|---|---|---|
+| K0 | P0 | abertura: fila, caminho de evidência da CI, branch | DONE | este documento; `docs/releases/v0.17/EXECUTION_STATE.md` em `EVIDENCE_PATHS` com teste |
+| K1 | P0 | quarto conjunto de conferência (notícias e ciência de 2021), escolhido por regra antes de qualquer correção | READY | — |
+| K2 | P0 | plano congelado antes da primeira medida no conjunto novo | READY | — |
+| K3 | P0 | diagnóstico: sigla com caixa mista ("as eSF"); termo inglês composto ("dos serial killers"); clítico + verbo pelo imperfeito em -ía ("os instruía") e pela coordenação ("os oprime e os explora") | READY | os casos vêm da conferência da v0.16 (agora desenvolvimento) |
+| K4 | P1 | planner: cadeia nominal em texto científico longo que o roteador deixa em `unknown` | READY | 17 de 22 propostas `unjustified` na conferência da v0.16 |
+| K5 | P0 | conferência única no conjunto novo: código congelado contra o novo | READY | — |
+| H1 | — | revisão humana cega | BLOCKED (pessoas) | herdado |
+| H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o K1 não o substitui |
+| H3 | — | B4 condensação; B9 Codex e Gemini; clítico + verbo em -a/-e fora da coordenação ("ele os acompanha") | BLOCKED (medição; hosts; léxico) | herdado |
+| E1 | P0 | qualificação final, CI manual, merge; candidata se houver mudança de produto | READY | — |
+
+## Log
+
+- 22/12/2026: K0. Rodada aberta a partir de `main` `a0bad14`.
