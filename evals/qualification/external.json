@@ -148,6 +148,16 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of 0.18.0rc1 (PR #17), single dispatch at the close; later commits only add evidence paths"
+      },
+      {
+        "run": 143,
+        "id": 51175982067,
+        "head_sha": "759eb62d2bc699a2e57be7206539437ea660dfdb",
+        "branch": "evolution/v019-clitics-adverbs-repeats",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of 0.19.0rc1 (PR #18), single dispatch at the close; later commits only add evidence paths"
       }
     ],
     "history": [

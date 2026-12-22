@@ -36,9 +36,10 @@ Os mesmos da [v0.15](../v0.15/EXECUTION_STATE.md#estados), incluindo `FRESH_HOLD
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | herdado |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o L1 não o substitui |
 | H3 | — | herdados sem mudança: B4 condensação; B9 Codex e Gemini; clítico + verbo fora da coordenação ("e as reúne"); composto sem hífen ("os conta próprias"); P3 com pista fraca sozinha (`sci-0048`) | BLOCKED (medição; hosts; léxico) | herdado |
-| E1 | P0 | qualificação final, CI manual e merge; candidata se houver mudança de produto | READY | versão `0.19.0rc1` no commit de release; falta a CI manual |
+| E1 | P0 | qualificação final, CI manual e merge; candidata se houver mudança de produto | READY | PR #18; CI manual #143 (51175982067) em `759eb62`, 8/8; falta o merge |
 
 ## Log
 
 - 22/12/2026: L0. Rodada aberta a partir de `main` `afc5dd5`.
 - 22/12/2026: L1–L5. Sexto conjunto por regra; plano congelado; L3 e L4 no desenvolvimento (suíte 1826, R9 idêntico nos doze corpora); conferência única com os seis critérios aprovados. Evidência em `../v012-integral-evidence/v019-*`.
+- 22/12/2026: E1. PR #18 aberta; CI manual #143 em `759eb62`, 8/8; registrada em `evals/qualification/external.json`.
