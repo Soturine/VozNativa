@@ -136,6 +136,31 @@ def _source(path: str, kind: str, channel: str | None = None) -> dict:
     return entry
 
 
+def _canonical_genre(genre: str, d: dict) -> dict:
+    """v0.20 G1: an explicit genre in the person's words ("romance histórico") keeps its words as ``value``; when
+    the genre catalogue resolves it to a single entry with an internal equivalent, ``canonical`` carries that
+    internal genre ("literary") so the decision points read the family. Hybrid, ambiguous or unknown genres, and
+    entries with no equivalent (personal writing, teaching material), get no ``canonical``."""
+    if genre in d["genres"]:
+        return {}
+    from .genres import resolve
+    r = resolve(genre)
+    if r["status"] != "matched":
+        return {"catalogue": {"status": r["status"], "ids": [m["id"] for m in r["matches"]]}} if r["matches"] else {}
+    entry = r["matches"][0]
+    out = {"catalogue": {"status": "matched", "id": entry["id"], "family": entry["family"], "why": entry["why"]}}
+    if entry.get("router_genre") in d["genres"]:
+        out["canonical"] = entry["router_genre"]
+    return out
+
+
+def genre_value(context: dict | None) -> str:
+    """The genre the decision points compare with internal values: ``canonical`` when an explicit genre in free
+    words resolved to one (v0.20 G1), else the value as given."""
+    g = (context or {}).get("genre") or {}
+    return g.get("canonical") or g.get("value") or "unknown"
+
+
 def route(text: str, task: str = "rewrite", genre: str | None = None, channel: str | None = None,
           register: str | None = None, audience: str | None = None, region: str | None = None,
           region_strength: float = 0.0, community: str | None = None, slang_strength: float = 0.0,
@@ -154,6 +179,11 @@ def route(text: str, task: str = "rewrite", genre: str | None = None, channel: s
     genre_info = ({"value": genre, "source": "explicit", "confidence": "explicit"} if genre
                   else infer_genre(text) if text.strip() else
                   {"value": "unknown", "source": "inferred", "confidence": "low", "reason": "empty text"})
+    if genre:
+        genre_info.update(_canonical_genre(genre, d))
+    # v0.20 G1: the register default still comes from the genre as given, not from ``canonical``: deriving a formal
+    # register from "artigo científico" turned latent formal-register alarms into planned edits (quoted transcribed
+    # speech, "pro tempore", a metalinguistic "tu"), measured on the development corpora
     default_register = d["default_register"].get(genre_info["value"])
     register_info = ({"value": register, "source": "explicit"} if register
                      else {"value": default_register, "source": "genre_default" if default_register else "unknown"})

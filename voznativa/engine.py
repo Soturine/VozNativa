@@ -32,7 +32,7 @@ from .paths import home
 from .providers import Provider, ProviderError
 from .references import select
 from .review import content_hash
-from .router import explicit_channel, transformation_targets
+from .router import explicit_channel, genre_value, transformation_targets
 from .text import fence
 
 NO_CHANGE = "NO_CHANGE"
@@ -130,7 +130,7 @@ def build_prompt(text: str, context: dict, voice_contract: dict, selection: dict
         if block:
             sections.append(block)
     if not create:
-        block = _ptbr_block(text, context["genre"]["value"])
+        block = _ptbr_block(text, genre_value(context))
         if block:
             sections.append(block)
         # v0.10 CP3: only the registry entries this text calls for, as reference material
@@ -253,7 +253,7 @@ def _temporal_and_community_issues(original: str, candidate: str, context: dict)
                                   + ", ".join(f"{a['form']} ({a['id']})" for a in added)})
     # Density and the author's slang count the slang sense only (v0.7.0 CP6):
     # "mano" = irmão in a novel is neither stuffing nor slang the author lost.
-    genre = (context.get("genre") or {}).get("value")
+    genre = genre_value(context)
     before, after = temporal.observe_slang(original, genre=genre), temporal.observe_slang(candidate, genre=genre)
     stuffed = stuffing.compare("slang", [h["text"] for h in before], [h["text"] for h in after],
                                len(original.split()), len(candidate.split()))
@@ -309,7 +309,7 @@ def validate_candidate(original: str, candidate: str, context: dict, profile: di
                           "message": "candidate style drifts from the author profile"})
     if context["task"] != "create":
         from .ptbr import candidate_issues
-        extra += candidate_issues(original, candidate, context["genre"]["value"],
+        extra += candidate_issues(original, candidate, genre_value(context),
                                   context["flags"].get("register_explicit", False))
     if extra:
         report = dict(report, issues=report["issues"] + extra)
@@ -329,7 +329,7 @@ def skill_prompt(text: str, context: dict, profile: dict | None = None, explicit
     the CLI in v0.8 so the benchmark arm B3 sends exactly this prompt."""
     from .community import apply_to_report
     from .router import transformation_targets
-    findings = (apply_to_report(patterns_mod.detect(text, context["genre"]["value"], explicit_channel(context),
+    findings = (apply_to_report(patterns_mod.detect(text, genre_value(context), explicit_channel(context),
                                                     context["register"]["value"]), context, text)
                 if context["task"] != "create" else None)
     targets = transformation_targets(text, context, profile, explicit) if context["task"] != "create" else None
@@ -365,7 +365,7 @@ def _rewrite(text: str, context: dict, provider: Provider, profile: dict | None 
             protect: list[str] | tuple = (), force: bool = False, judge_votes: int = 2,
             document: dict | None = None, mode: str | None = None) -> dict:
     voice_contract = contract_mod.resolve(context, profile, explicit, text)
-    genre = context["genre"]["value"]
+    genre = genre_value(context)
     channel = explicit_channel(context)
     register = context["register"]["value"]
     from .community import apply_to_report

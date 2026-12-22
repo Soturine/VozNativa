@@ -176,7 +176,8 @@ def _d(cls, kind, severity, confidence, start, end, text, message, impact, actio
 
 def _artistic(context: dict | None, text: str) -> bool:
     from .longform import literary_policy
-    genre = ((context or {}).get("genre") or {}).get("value", "unknown")
+    from .router import genre_value
+    genre = genre_value(context)
     conservative = bool(((context or {}).get("protections") or {}).get("conservative"))
     return literary_policy(text, genre, conservative=conservative)["policy"] != "default"
 
@@ -341,7 +342,9 @@ _NOT_A_NOUN = frozenset(
     "acima abaixo adiante atrás aqui ali lá cá além aquém dentro fora perto longe "
     # v0.19 L3: the closed class of adverbs of time ("Esses agora terão", "todos hoje"); "tarde" and "logo" are
     # nouns too ("as tarde", "os logo") and stay out
-    "agora hoje ontem amanhã outrora nunca jamais cedo enfim".split())
+    "agora hoje ontem amanhã outrora nunca jamais cedo enfim "
+    # v0.20: the intensifier before an adverb or adjective ("outras bastante tardiamente"); plural "bastantes" agrees
+    "bastante".split())
 _NUMBER_WORDS = re.compile(r"\d")
 # integral round (I-18, published texts of three corpora): what follows a plural determiner and is not a noun, by word
 # class, never by a list of nouns or verbs. A closed class (pronouns, demonstratives, contractions, a few adverbs) by
@@ -367,7 +370,8 @@ _FOREIGN_SPELLING = re.compile(r"[kwy]|th")
 # v0.19 L3 (v0.18 conference, "as big techs"): a plural with a consonant other than "n" before the final "s" is one
 # no Portuguese word has ("techs", "foods", "chips"); after it, the word before is the modifier of a foreign compound
 _FOREIGN_PLURAL = re.compile(r"[^\Waeiouáéíóúâêôãõàns]s$")
-_LATIN_PLURAL = frozenset("loci foci stimuli alumni nuclei radii fungi bacilli taxa genera corpora strata".split())
+_LATIN_PLURAL = frozenset("loci foci stimuli alumni nuclei radii fungi bacilli taxa genera corpora strata "
+                          "amici".split())       # v0.20: "os amici curiae" (law abstracts)
 # A paroxytone ending in an unstressed diphthong carries a written accent before it ("família", "prévia", "início",
 # "água"); the imperfect in -ia never does ("fazia", "copia"). Such a word is a noun or an adjective, so "as prévia"
 # after "que" is an article again (an F1 miss of v0.15: the -ia of the imperfect hid it).
@@ -647,8 +651,8 @@ def _grounding(text: str, facts: list[str] | None, context: dict | None) -> dict
     mismatch; a value absent from every source is no_evidence (never false)."""
     if not facts:
         return {"status": "not_requested", "diagnostics": []}
-    genre = ((context or {}).get("genre") or {}).get("value")
-    if genre == "literary":
+    from .router import genre_value
+    if genre_value(context) == "literary":
         return {"status": "skipped_fiction", "diagnostics": []}
     from .spans import HARD_TYPES, extract
     source_spans = [s for f in facts for s in extract(f) if s.type in HARD_TYPES]
