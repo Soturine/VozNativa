@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.17.0rc1 — release candidate (2026-12-22; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.17/EXECUTION_STATE.md`; plan frozen before the measures in `docs/releases/v0.17/PLAN.md`; results in `docs/releases/v0.17/AUDIT.md`.
+
+### Fixed
+- `diagnose`, plural agreement after a determiner, by spelling and position, never by a list of words: a capital inside the word is an acronym or a brand ("as eSF", "os iPhone"); a word followed by one with a foreign spelling is the modifier of a foreign compound ("dos serial killers"); the imperfect with an accented hiatus (-ía, -íam) is a verb ("os instruía"); after "e", "ou" or "nem", an "os"/"as" whose pair three or four words before was read as a pronoun is that pronoun again ("que os oprime e os explora"), unless a plural verb follows directly. Accepted silent miss: "as baía".
+- `nominal_chain`: a bare "N de N" is a compound noun ("instrumento de avaliação"), so only "N do/da/dos/das N" counts; a chain repeated in the same text is a term of that text and no longer a finding. Unprompted planner edits judged unjustified or meaning-risky in scientific discussions: 31.3% -> 21.8% and 33.7% -> 23.0% in development, 34.4% -> 23.2% in the conference set (model reading, descriptive); no justified edit lost.
+
+### Added
+- `scripts/v017_build_conference_corpora.py`: a fourth conference set chosen by rule before any text is read (120 Wikinotícias pages and 120 SciELO discussions of 2021, none used before). Manifests in `evals/v017/`.
+- `scripts/experiments/v017_conference.py`: the v0.16 measures plus every `nominal_chain` finding per corpus.
+
+### Measured
+- One conference on the fourth set, frozen code against new: all six criteria pass. Injected slips and published-text signals identical (the four diagnosis patterns do not occur there); offline campaign with no row lost on ten corpora. New false-alarm patterns (an all-caps acronym equal to a determiner "SUAS", an adverb after a determiner, a compound without hyphen) recorded, not fixed.
+
 ## 0.16.0rc1 — release candidate (2026-12-21; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.16/EXECUTION_STATE.md`; plan frozen before the measures in `docs/releases/v0.16/PLAN.md`; results in `docs/releases/v0.16/AUDIT.md`.

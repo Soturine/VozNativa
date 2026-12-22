@@ -298,7 +298,10 @@ _SENTENCE_START_ONLY = frozenset({"os", "as"})        # elsewhere they may be cl
 _CLITIC_ATTRACTORS = frozenset(
     "eu tu ele ela nós vós eles elas você vocês que não nunca jamais já se quem também só ainda sempre ninguém "
     "alguém tudo isso isto aquilo me te lhe nos vos lhes onde quando como porque".split())
-_VERB_ENDING = re.compile(r"(?:ou|eu|iu|aram|eram|iram|ava|avam|ia|iam|ará|erá|irá|arão|erão|irão|ei|amos|emos|imos)$")
+# v0.17 K3: the imperfect with an accented hiatus (-ía, -íam: "os instruía", "as atraía") is a verb as much as -ia is.
+# "baía" shares the ending, so "as baía" is no longer flagged: an accepted silent miss (docs/releases/v0.17/PLAN.md).
+_VERB_ENDING = re.compile(r"(?:ou|eu|iu|aram|eram|iram|ava|avam|ia|iam|ía|íam|ará|erá|irá|arão|erão|irão|ei|amos|emos|"
+                          r"imos)$")
 # v0.10 CP7 (V010-GAP-15, real text: UD Portuguese-GSD test, 10 of 11 ERROR_CONFIRMED were false):
 # a plural determiner that is a pronoun ("Outras estão", "muitos acharam", "esses foram", "outros
 # tenham") or a clitic ("os ajudam") before a third-person plural verb or a form of ser/estar/ir.
@@ -389,6 +392,12 @@ _NOS_SUBJECT = re.compile(
     r"(?!\s+que\b)", re.I)
 _PREPOSITIONS = frozenset("a para pra entre de por com sem sobre contra perante até após ante desde trás".split())
 _PREPOSITION_NOT_NOUN = _PREPOSITIONS | {"durante", "mediante", "exceto"}
+# v0.17 K3 (G6 of v0.16, "que os oprime e os explora"): after "e"/"ou"/"nem", an "os"/"as" whose clause began with the
+# same pronoun three or four words before is that pronoun again, before a third-person singular verb (-a, -e). A
+# plural verb right after the word, with no punctuation between, makes it a subject noun phrase instead ("os chamou e
+# as menina vieram"); after a comma it starts the next clause ("que os oprime e os explora, incorporam").
+_COORDINATORS = frozenset({"e", "ou", "nem"})
+_THIRD_SINGULAR_END = re.compile(r"[ae]$")
 
 
 def _mid_sentence(text: str, i: int) -> bool:
@@ -437,6 +446,7 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
         if s.kind != "prose":
             continue
         tokens = list(re.finditer(r"[^\W\d_]+(?:-[^\W\d_]+)*|\d+", s.text))
+        clitic_at = set()       # positions of "os"/"as" read as a pronoun in this sentence
         for k in range(len(tokens) - 1):
             det, noun = tokens[k].group(0), tokens[k + 1].group(0)
             low = det.lower()
@@ -450,9 +460,18 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                 verb_next = verb_next and not nominal       # "aparência" ends in -ia without being an imperfect
                 attracted = previous in _CLITIC_ATTRACTORS and not nominal
                 if k and previous not in _PREP_BEFORE_ARTICLE and (attracted or verb_next):
+                    clitic_at.add(k)
                     continue
                 if _INFINITIVE.search(tokens[k + 1].group(0).lower()):
+                    clitic_at.add(k)
                     continue        # the object pronoun before an infinitive ("para os apreciar", "as unir")
+                after = (tokens[k + 2].group(0).lower() if k + 2 < len(tokens)
+                         and not s.text[tokens[k + 1].end():tokens[k + 2].start()].strip() else "")
+                if (previous in _COORDINATORS and clitic_at & {k - 3, k - 4} and not nominal
+                        and _THIRD_SINGULAR_END.search(tokens[k + 1].group(0).lower())
+                        and not _looks_plural_verb(after)):
+                    clitic_at.add(k)
+                    continue        # v0.17 K3: the coordinated pronoun ("que os oprime e os explora")
             elif low not in _PLURAL_DETERMINERS:
                 continue
             word = noun.lower()
@@ -460,6 +479,9 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                 continue        # "todos lhe", "todas naquela", "seus cinqüenta", "os della"
             if word in _PREPOSITION_NOT_NOUN or word in _LATIN_PLURAL or _FOREIGN_SPELLING.search(word):
                 continue        # v0.16 G3: "impactos diversos sobre", "os até então", "as fake news", "os loci"
+            if k + 2 < len(tokens) and _FOREIGN_SPELLING.search(tokens[k + 2].group(0).lower()) and \
+                    not s.text[tokens[k + 1].end():tokens[k + 2].start()].strip():
+                continue        # v0.17 K3: the modifier of a foreign compound ("dos serial killers", "os smart watches")
             if (low in _SENTENCE_START_ONLY or low in _PRONOUN_DETERMINERS) and (
                     _VERB_OR_ADVERB_END.search(word)
                     or (low in _PRONOUN_DETERMINERS and _VERB_ENDING.search(word) and not _nominal(word))):
@@ -471,7 +493,8 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                 continue        # "Muitos aprendem", "todos desliguem", "muitas sendo" (GSD dev, v0.10 CP7)
             if re.match(r"\s*-", s.text[tokens[k + 1].end():]):
                 continue        # hyphenated compound split by spaces ("rubro - negros")
-            if (not noun.isalpha() or noun[:1].isupper() or len(word) < 3 or word in _NOT_A_NOUN
+            # v0.17 K3: a capital anywhere (not only the first letter) is a name, an acronym or a brand ("as eSF")
+            if (not noun.isalpha() or not noun.islower() or len(word) < 3 or word in _NOT_A_NOUN
                     or word.endswith(("s", "x", "z")) or _NUMBER_WORDS.search(word) or _ANGLICISM_END.search(word)
                     or s.text[tokens[k].end():tokens[k + 1].start()].strip()):
                 continue

@@ -128,6 +128,16 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of 0.16.0rc1 (PR #15), single dispatch at the close; later commits only add evidence paths"
+      },
+      {
+        "run": 141,
+        "id": 50999437917,
+        "head_sha": "8056f47e4afbbd6ea5a6fb2ea4bab3a8ab29fbd8",
+        "branch": "evolution/v017-clitics-and-compounds",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of 0.17.0rc1 (PR #16), single dispatch at the close; later commits only add evidence paths"
       }
     ],
     "history": [

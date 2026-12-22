@@ -198,6 +198,11 @@ def detect(text: str, genre: str = "unknown", channel: str | None = None, regist
                     for m in rx.finditer(sent.text):
                         add(m.group(0), sent.start + m.start(), sent.start + m.end(), sent)
 
+        if pattern.get("repeated_is_term"):
+            # v0.17 K4: the same match twice or more in the text is a term of that text; rewriting one occurrence
+            # would break the consistency the plan asks for ("hibridização do pensamento" four times).
+            seen = Counter(fold(hit[0]) for hit in found)
+            found = [hit for hit in found if seen[fold(hit[0])] < 2]
         # A genre that makes the pattern weak (weak_in) caps repetition there; a
         # form listed in strong_if_match is strong in any genre that is not exempt
         # ("a nível de" is wrong in an e-mail as much as in a chat).
