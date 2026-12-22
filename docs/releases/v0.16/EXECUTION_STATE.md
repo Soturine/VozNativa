@@ -30,10 +30,31 @@ Os da [v0.15](../v0.15/EXECUTION_STATE.md#estados), incluindo `FRESH_HOLDOUT`.
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | herdado |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o G1 não o substitui |
 | H3 | — | B4 condensação; B9 Codex e Gemini; clítico + verbo em -a/-e ("os acompanha") | BLOCKED (medição; hosts; léxico) | sem léxico verbal, separar "os acompanha" de "os trabalho" seria uma lista de verbos |
-| E1 | P0 | qualificação final, CI manual, merge; candidata se houver mudança de produto | DONE | PR #15; CI manual #140 (50941952180) em `1fcd3b7`, 8/8; merge, tag `v0.16.0rc1` e pré-lançamento no fechamento |
+| E1 | P0 | qualificação final, CI manual, merge; candidata se houver mudança de produto | DONE | PR #15; CI manual #140 (50941952180) em `1fcd3b7`, 8/8; merge `ca4290d`; tag `v0.16.0rc1` e pré-lançamento |
+
+## Encerramento (21/12/2026)
+
+Rodada encerrada dentro do mandato autônomo. Resultado: candidata `0.16.0rc1`, não a 1.0 estável.
+
+| Item | Estado final |
+|---|---|
+| Merge | PR #15 → `main` `ca4290d`; diferença para a cabeça conferida pela CI manual #140 (8/8, `1fcd3b7`) só em caminhos de evidência (`ci_evidence`: PASS, `evidence_only`) |
+| Tag e release | tag anotada `v0.16.0rc1` em `ca4290d`; [pre-release](https://github.com/Soturine/VozNativa/releases/tag/v0.16.0rc1); Latest continua `v0.10.0`; sem PyPI |
+| Branches e PRs | branch da rodada apagada (remota e local); só `main` no GitHub; nenhuma PR aberta; worktree congelada `../v016-frozen` removida |
+| Ponto qualificado | a tag `v0.16.0rc1`; depois dela a `main` recebe só este registro |
+| Conjuntos | o terceiro conjunto (`news-third`, `science-2022`) foi lido na conferência e passa a ser desenvolvimento; uma próxima conferência precisa de um quarto conjunto |
+
+Pendências herdadas:
+
+1. **Revisão humana cega** e **holdout independente** (H1, H2): dependem de pessoas de fora da equipe. Nenhuma rodada autônoma as resolve; são o que separa a candidata da 1.0.
+2. **Padrões novos da conferência**, registrados sem correção: sigla com caixa mista ("as eSF") e inglês sem k, w ou y ("dos serial killers").
+3. **Clítico + verbo** ("os explora", "os instruía"): precisa de um léxico verbal.
+4. **Cadeia nominal em texto científico sem citação legível**: decidir se o planner deve abster-se em texto longo de gênero `unknown`.
+5. **B4** (condensação) e **B9** (Codex e Gemini): herdados sem mudança.
 
 ## Log
 
 - 21/12/2026: G0. Rodada aberta a partir de `main` `df39c7e`.
 - 21/12/2026: G1–G6. Terceiro conjunto por regra; plano congelado; G3–G5 no desenvolvimento (suíte 1788, R9 idêntico nos seis corpora); conferência única com os cinco critérios aprovados. Evidência em `../v012-integral-evidence/v016-*`.
 - 21/12/2026: E1. PR #15 aberta; CI manual #140 em `1fcd3b7`, 8/8; registrada em `evals/qualification/external.json`.
+- 21/12/2026: merge `ca4290d` (PR #15); tag `v0.16.0rc1` e pre-release; branch e worktree congelada removidas; seção "Encerramento" registrada.
