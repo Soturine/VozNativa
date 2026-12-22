@@ -118,6 +118,16 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of 0.15.0rc1 (PR #14), single dispatch at the close; later commits only add evidence paths"
+      },
+      {
+        "run": 140,
+        "id": 50941952180,
+        "head_sha": "1fcd3b7a63cbeafc5ac5dacf887b2b13a642ba4b",
+        "branch": "evolution/v016-diagnosis-precision",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of 0.16.0rc1 (PR #15), single dispatch at the close; later commits only add evidence paths"
       }
     ],
     "history": [

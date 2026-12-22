@@ -4,7 +4,8 @@
     "level": "E0",
     "basis": "Surface cues chosen by the VozNativa authors to route references. They are not a genre classifier; explicit hints always win and low-margin results return 'unknown'.",
     "calibration": "checked only against evals/router/cases.jsonl",
-    "v0.7.0": "CP5 (G1): inference runs on unwrap_for_inference(text); '--'/'–' dialogue openings followed by a capital count as literary (CLI flags are lower-case)"
+    "v0.7.0": "CP5 (G1): inference runs on unwrap_for_inference(text); '--'/'–' dialogue openings followed by a capital count as literary (CLI flags are lower-case)",
+    "v0.16": "G4: academic citations with spaces inside the parentheses ('( Autor, 1999 )', as SciELO text comes), ABNT or APA with several authors ('(SILVA; SOUZA, 2019)', '( Silva & Souza, 2019 )'), a page or 'cf.' and narrative ('Segundo Autor (2019)', 'Autor (2019) mostra'); measured on six development corpora, docs/releases/v0.16/AUDIT.md"
   },
   "min_score": 2.0,
   "min_margin": 1.0,
@@ -29,7 +30,8 @@
     },
     "academic": {
       "regex": [
-        "\\([A-ZÀ-Ý][\\wÀ-ÿ]+(?: et al\\.)?,? \\d{4}\\)",
+        "\\(\\s*(?:cf\\.\\s*|ver\\s+)?[A-ZÀ-Ý][\\wÀ-ÿ'-]+(?:\\s*[;,&]\\s*[A-ZÀ-Ý][\\wÀ-ÿ'-]+|\\s+e\\s+[A-ZÀ-Ý][\\wÀ-ÿ'-]+)*(?: et al\\.?)?,?\\s+\\d{4}[a-z]?\\s*[);,:]",
+        "\\b(?:[Ss]egundo|[Cc]onforme|[Dd]e acordo com|[Pp]ara)\\s+[A-ZÀ-Ý][\\wÀ-ÿ'-]+(?:\\s+et al\\.?|\\s+(?:e|&)\\s+[A-ZÀ-Ý][\\wÀ-ÿ'-]+)?\\s*\\(\\s*\\d{4}[a-z]?\\s*\\)|\\b[A-ZÀ-Ý][\\wÀ-ÿ'-]+(?:\\s+et al\\.?|\\s+(?:e|&)\\s+[A-ZÀ-Ý][\\wÀ-ÿ'-]+)?\\s*\\(\\s*\\d{4}[a-z]?\\s*\\),?\\s+(?:aponta|apontam|mostra|mostram|observa|observam|observou|observaram|afirma|afirmam|destaca|destacam|sugere|sugerem|discute|discutem|defende|defendem|argumenta|argumentam|propõe|propõem|identific[a-z]+|encontr[a-z]+|verific[a-z]+|demonstr[a-z]+|relat[a-z]+|analis[a-z]+)\\b",
         "\\bet al\\.",
         "\\b(?:hip[oó]tese|metodologia|amostra|participantes|resultados indicam|revis[aã]o de literatura|objetivo deste (?:trabalho|estudo)|p ?[<=] ?0[,.]\\d+|intervalo de confian[cç]a)\\b"
       ],

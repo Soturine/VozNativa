@@ -130,6 +130,24 @@ DOMAIN_EVIDENCE_TERMS = 3
 DOMAIN_EVIDENCE_DOMAINS = frozenset({"tech"})
 
 
+# v0.16 G5 (F3 of v0.15: 3 of 3 proposals wrong): a term before a parenthesis or after an operator or a number is a
+# function in a formula ("log(peso)", "y = log x"); a number after it is not enough ("release 2.4"). A capitalised term inside a run of capitalised words is a word of a name
+# ("Interferon-Gamma Release Assay"). Neither is a word to replace.
+_CAPITALISED = re.compile(r"[A-ZÀ-Ý][\w-]{2,}$")      # "Gamma", not the article "O" of a sentence start
+
+
+def _in_formula(text: str, start: int, end: int) -> bool:
+    after, before = text[end:].lstrip(" "), text[:start].rstrip(" ")
+    return after[:1] == "(" or before[-1:] in set("=+*/×(") or before[-1:].isdigit()
+
+
+def _in_name(text: str, start: int, end: int) -> bool:
+    if not text[start:start + 1].isupper():
+        return False
+    before, after = text[:start].rstrip(" ").split(), text[end:].lstrip(" ").split()
+    return bool((before and _CAPITALISED.match(before[-1])) or (after and _CAPITALISED.match(after[0].rstrip(".,;:"))))
+
+
 def foreign_terms(text: str, genre: str) -> dict:
     """Foreign terms at home in the genre's domains or out of them.
 
@@ -141,7 +159,10 @@ def foreign_terms(text: str, genre: str) -> dict:
     d = data()
     home = set(d["foreign_terms"]["genre_domains"].get(genre, d["foreign_terms"]["genre_domains"]["unknown"]))
     hits = []
-    for hit in d["_terms_rx"].finditer(_unquoted(text)):
+    plain = _unquoted(text)
+    for hit in d["_terms_rx"].finditer(plain):
+        if _in_formula(plain, hit.start(), hit.end()) or _in_name(plain, hit.start(), hit.end()):
+            continue
         domain, pt = d["_terms"][hit.group(1).lower()]
         hits.append({"text": hit.group(1), "start": hit.start(), "end": hit.end(), "domain": domain, "pt": pt})
     by_domain: dict[str, set] = {}
@@ -229,6 +250,8 @@ def findings(text: str, genre: str = "unknown", channel: str | None = None, regi
 
     if not casual and register:
         for m in data()["_orality"]["chat"].finditer(plain):
+            if m.group(0).isupper():
+                continue    # v0.16 G5: in capitals it is an acronym ("TB", tuberculose), not chat (F3: 10 of 10 wrong)
             out.append(_finding("orality_in_formal", "oralidade fora do registro", "strong", m.group(0),
                                 m.start(), m.end(), sents, "abreviação de chat: escreva a palavra inteira"))
         if register in d["orality"]["formal_registers"]:
