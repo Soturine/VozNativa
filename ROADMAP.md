@@ -372,7 +372,15 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [x] planner: sigla em maiúsculas não é chat; estrangeirismo em fórmula ou nome não é troca
 - [x] conferência única, congelado contra novo: nenhum critério falhou
 - [ ] para a estável: revisão humana cega, holdout independente
-- [ ] próxima rodada: sigla com caixa mista, inglês sem k/w/y, clítico + verbo (precisa de léxico verbal), cadeia nominal em texto científico sem citação
+- [x] próxima rodada: sigla com caixa mista, inglês sem k/w/y, clítico + verbo (precisa de léxico verbal), cadeia nominal em texto científico sem citação (v0.17; clítico só pelo -ía e pela coordenação)
+
+## v0.17.0 — release candidate `0.17.0rc1` (`docs/releases/v0.17/`)
+- [x] quarto conjunto de conferência, escolhido por regra antes de qualquer leitura (notícias e discussões científicas de 2021)
+- [x] diagnóstico: sigla com caixa mista, termo estrangeiro composto, imperfeito em -ía, clítico coordenado
+- [x] planner: "N de N" sem artigo é composto; cadeia repetida no texto é termo
+- [x] conferência única, congelado contra novo: nenhum critério falhou
+- [ ] para a estável: revisão humana cega, holdout independente
+- [ ] próxima rodada: sigla em maiúsculas igual a determinante ("SUAS"), advérbio depois de determinante, tríade sobre lista real em texto científico
 
 ## Research track — Optional Model / Adapter
 - [x] arquitetura e gates documentados

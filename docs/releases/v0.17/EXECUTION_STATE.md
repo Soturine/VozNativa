@@ -21,11 +21,11 @@ Os da [v0.15](../v0.15/EXECUTION_STATE.md#estados), incluindo `FRESH_HOLDOUT`.
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | K0 | P0 | abertura: fila, caminho de evidência da CI, branch | DONE | este documento; `docs/releases/v0.17/EXECUTION_STATE.md` em `EVIDENCE_PATHS` com teste |
-| K1 | P0 | quarto conjunto de conferência (notícias e ciência de 2021), escolhido por regra antes de qualquer correção | READY | — |
-| K2 | P0 | plano congelado antes da primeira medida no conjunto novo | READY | — |
-| K3 | P0 | diagnóstico: sigla com caixa mista ("as eSF"); termo inglês composto ("dos serial killers"); clítico + verbo pelo imperfeito em -ía ("os instruía") e pela coordenação ("os oprime e os explora") | READY | os casos vêm da conferência da v0.16 (agora desenvolvimento) |
-| K4 | P1 | planner: cadeia nominal em texto científico longo que o roteador deixa em `unknown` | READY | 17 de 22 propostas `unjustified` na conferência da v0.16 |
-| K5 | P0 | conferência única no conjunto novo: código congelado contra o novo | READY | — |
+| K1 | P0 | quarto conjunto de conferência (notícias e ciência de 2021), escolhido por regra antes de qualquer correção | DONE | regra `1ce2513`, manifestos `c22c96e`; 120 + 120 itens, sem sobreposição com conjuntos anteriores |
+| K2 | P0 | plano congelado antes da primeira medida no conjunto novo | DONE | [PLAN](PLAN.md), `96c14d7` (= código congelado) |
+| K3 | P0 | diagnóstico: sigla com caixa mista ("as eSF"); termo inglês composto ("dos serial killers"); clítico + verbo pelo imperfeito em -ía ("os instruía") e pela coordenação ("os oprime e os explora") | FRESH_HOLDOUT | `f076467`; os sete falsos alarmes da v0.16 somem no desenvolvimento; na conferência os sinais são idênticos (o padrão não aparece lá); acerto perdido aceito: "as baía" |
+| K4 | P1 | planner: cadeia nominal em texto científico longo que o roteador deixa em `unknown` | FRESH_HOLDOUT | `7e58c7b`; "N de N" sem artigo é composto, cadeia repetida é termo; edições ruins não pedidas 34,4% → 23,2% na conferência, nenhuma `justified` perdida |
+| K5 | P0 | conferência única no conjunto novo: código congelado contra o novo | DONE | os seis critérios passam; R9 568/568 e 640/640; [AUDIT](AUDIT.md#k5--conferência-única-código-congelado-96c14d7-contra-o-novo-c22c96e) |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | herdado |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o K1 não o substitui |
 | H3 | — | B4 condensação; B9 Codex e Gemini; clítico + verbo em -a/-e fora da coordenação ("ele os acompanha") | BLOCKED (medição; hosts; léxico) | herdado |
@@ -34,3 +34,4 @@ Os da [v0.15](../v0.15/EXECUTION_STATE.md#estados), incluindo `FRESH_HOLDOUT`.
 ## Log
 
 - 22/12/2026: K0. Rodada aberta a partir de `main` `a0bad14`.
+- 22/12/2026: K1–K5. Quarto conjunto por regra; plano congelado; K3 e K4 no desenvolvimento (suíte 1802, R9 idêntico nos oito corpora); conferência única com os seis critérios aprovados. Evidência em `../v012-integral-evidence/v017-*`.
