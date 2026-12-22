@@ -151,7 +151,7 @@ options:
   --referent REFERENT   referent id or words of its description
   --place PLACE         state (UF), capital, state name, macro region, named region, or a smaller
                         place with its state ('Petrolina, PE')
-  --period PERIOD       year, range (1920-1960) or 'século XIX'
+  --period PERIOD       year, range (1920-1960), 'século XIX' or 'atual'
   --modality {spoken,written}
 ```
 
@@ -1131,8 +1131,8 @@ options:
   --genre GENRE
   --channel CHANNEL
   --profile PROFILE     Voice Profile JSON: forms the author uses win over the pack
-  --period PERIOD       period the text is set in or written for (1950, 1920-1960, 'século XIX'):
-                        atlas evidence outside it gives no option
+  --period PERIOD       period the text is set in or written for (1950, 1920-1960, 'século XIX',
+                        'atual' for today): atlas evidence outside it gives no option
 ```
 
 ## `voznativa review`

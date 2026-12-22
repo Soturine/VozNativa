@@ -89,13 +89,26 @@ def _state(uf: str, raw: str, granularity: str, data: dict, **extra) -> dict:
 
 # ---------------------------------------------------------------- periods
 
+CONTEMPORARY_WINDOW = 25        # years: "atual" is an open interval, not the current year alone
+STALE_AFTER = 10                 # years: older evidence for "atual" is named as not re-verified
+_CONTEMPORARY = frozenset({"atual", "hoje", "contemporaneo", "contemporanea", "current", "present", "presente",
+                           "agora", "dias atuais", "hoje em dia"})
+
+
 def resolve_period(value) -> dict | None:
-    """``1950`` / ``"1950"`` / ``"1920-1960"`` / ``"século XIX"`` -> ``{"from": y, "to": y}``."""
+    """``1950`` / ``"1950"`` / ``"1920-1960"`` / ``"século XIX"`` -> ``{"from": y, "to": y}``.
+
+    v0.20 (live test Q1): ``"atual"``/``"hoje"``/``"contemporâneo"``/``"current"`` is an open interval of the last
+    ``CONTEMPORARY_WINDOW`` years with ``contemporary`` True. A bare current year stays a single year."""
     if value is None or value == "":
         return None
     if isinstance(value, int):
         return {"from": value, "to": value}
     raw = str(value).strip()
+    if fold(raw) in _CONTEMPORARY:
+        from datetime import date
+        year = date.today().year
+        return {"from": year - CONTEMPORARY_WINDOW, "to": year, "input": raw, "contemporary": True}
     m = re.fullmatch(r"(\d{3,4})\s*(?:-|–|a|até)\s*(\d{3,4})", raw)
     if m:
         a, b = int(m.group(1)), int(m.group(2))
@@ -107,7 +120,7 @@ def resolve_period(value) -> dict | None:
         n = _roman(m.group(1))
         if n:
             return {"from": (n - 1) * 100 + 1, "to": n * 100, "input": raw}
-    raise ValueError(f"period {raw!r}: use a year, a range (1920-1960) or 'século XIX'")
+    raise ValueError(f"period {raw!r}: use a year, a range (1920-1960), 'século XIX' or 'atual'")
 
 
 def _roman(s: str) -> int | None:
@@ -340,6 +353,11 @@ def suggest(referent: str, place: str | None, period=None, directory: Path | Non
     if not usable:
         out["reasons"].append(f"no E2+ attestation with a share for this referent in {place}")
         return out
+    when = result["request"]["period"]
+    if when and when.get("contemporary"):
+        latest = max((a["period"].get("to") or a["period"].get("from") or 0) for a in usable)
+        if latest and when["to"] - latest > STALE_AFTER:
+            out["reasons"].append(f"evidence up to {latest}: contemporary use is not re-verified after it")
     best_rank = min({"exact": 0, "coarser": 1}[a["place_match"]] for a in usable)
     pool = [a for a in usable if {"exact": 0, "coarser": 1}[a["place_match"]] == best_rank]
     pool.sort(key=lambda a: -a["share"])
