@@ -324,7 +324,9 @@ _NOT_A_NOUN = frozenset(
     "e ou nem mas de a o em por para com sem se não já ainda mais menos muito pouco bem mal quem onde quando como "
     "dele dela deles delas nele nela isso isto aquilo outro outra tal "
     # v0.10 CP7: adverbs after a determiner in edited text ("dos cerca de 60", "às quase", "as então")
-    "cerca quase então apenas só somente ainda sempre também".split())
+    "cerca quase então apenas só somente ainda sempre também "
+    # v0.18 K3: the closed class of adverbs of place ("todos acima", "todos ali")
+    "acima abaixo adiante atrás aqui ali lá cá além aquém dentro fora perto longe".split())
 _NUMBER_WORDS = re.compile(r"\d")
 # integral round (I-18, published texts of three corpora): what follows a plural determiner and is not a noun, by word
 # class, never by a list of nouns or verbs. A closed class (pronouns, demonstratives, contractions, a few adverbs) by
@@ -335,7 +337,10 @@ _FUNCTION_WORDS = frozenset(
     "delle delles nella nellas nelle aquelle aquella aquelles aquellas assim tão tanto pela pelo pelas pelos dentre "
     "entre mui muito muita ainda já dous cincoenta".split())
 _INFINITIVE = re.compile(r"(?:ar|er|ir|or|êr|ôr)$")
-_VERB_OR_ADVERB_END = re.compile(r"(?:sse|ssem|ára|êra|íra|aria|eria|iria|ariam|eriam|iriam|avão|ião|ndo|mente)$")
+_VERB_OR_ADVERB_END = re.compile(r"(?:sse|ssem|ára|êra|íra|aria|eria|iria|ariam|eriam|iriam|avão|ião|ndo)$")
+# v0.18 K3: an adverb in -mente after any plural determiner ("dos aproximadamente"); a stem of four letters or more,
+# so a noun with a short stem stays a noun ("as semente", "das semente")
+_ADVERB_IN_MENTE = re.compile(r"^\w{4,}mente$")
 # after "que", "não", "ele"... a following word that cannot be a verb makes "os"/"as" an article again ("que as
 # aparência"): a nominal suffix only. A final -o is not one: the first person singular ends in -o ("que os amo", "os
 # tenho"), and reading it as a noun made correct text an error (I-18, measured)
@@ -398,6 +403,10 @@ _PREPOSITION_NOT_NOUN = _PREPOSITIONS | {"durante", "mediante", "exceto"}
 # as menina vieram"); after a comma it starts the next clause ("que os oprime e os explora, incorporam").
 _COORDINATORS = frozenset({"e", "ou", "nem"})
 _THIRD_SINGULAR_END = re.compile(r"[ae]$")
+# v0.18 K3: a singular word, then a plural word of the other gender with no punctuation between: the plural mark sits on
+# the second element of a compound written without its hyphen ("os conta próprias", "os guarda costas")
+_MASCULINE_PLURAL_DET = re.compile(r"(?:os|us)$")
+_FEMININE_PLURAL_DET = re.compile(r"(?:as|às)$")
 
 
 def _mid_sentence(text: str, i: int) -> bool:
@@ -410,6 +419,18 @@ def _mid_sentence(text: str, i: int) -> bool:
 
 def _nominal(word: str) -> bool:
     return bool(_NOMINAL_END.search(word) or _ACCENTED_DIPHTHONG.search(word))
+
+
+def _compound_without_hyphen(det: str, following: str) -> bool:
+    from .text import fold
+    if following in _PLURAL_DETERMINERS or following in _FUNCTION_WORDS or fold(following) in _NOT_A_NOUN or \
+            following in {"os", "as", "nos", "nas", "aos", "às"}:
+        return False
+    if _MASCULINE_PLURAL_DET.search(det):
+        return following.endswith("as") and len(following) > 3
+    if _FEMININE_PLURAL_DET.search(det):
+        return following.endswith("os") and len(following) > 3
+    return False
 
 
 def _looks_plural_verb(word: str) -> bool:
@@ -450,6 +471,8 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
         for k in range(len(tokens) - 1):
             det, noun = tokens[k].group(0), tokens[k + 1].group(0)
             low = det.lower()
+            if len(det) > 1 and det.isupper() and not noun.isupper():
+                continue        # v0.18 K3: an acronym spelled like a determiner ("SUAS alterou")
             if low in _SENTENCE_START_ONLY:
                 # "os"/"as" are also clitic pronouns: before a verb ("eu as levei", "a diretora as
                 # recebeu") or after a word that attracts the pronoun ("ele", "que", "não").
@@ -482,6 +505,11 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
             if k + 2 < len(tokens) and _FOREIGN_SPELLING.search(tokens[k + 2].group(0).lower()) and \
                     not s.text[tokens[k + 1].end():tokens[k + 2].start()].strip():
                 continue        # v0.17 K3: the modifier of a foreign compound ("dos serial killers", "os smart watches")
+            if _ADVERB_IN_MENTE.match(word):
+                continue        # v0.18 K3: "dos aproximadamente", "as simplesmente"
+            if k + 2 < len(tokens) and _compound_without_hyphen(low, tokens[k + 2].group(0).lower()) and \
+                    not s.text[tokens[k + 1].end():tokens[k + 2].start()].strip():
+                continue        # v0.18 K3: "os conta próprias"
             if (low in _SENTENCE_START_ONLY or low in _PRONOUN_DETERMINERS) and (
                     _VERB_OR_ADVERB_END.search(word)
                     or (low in _PRONOUN_DETERMINERS and _VERB_ENDING.search(word) and not _nominal(word))):
