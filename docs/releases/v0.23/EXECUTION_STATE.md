@@ -39,19 +39,20 @@ Vale a regra de parada da v0.22: só vira correção o padrão com três ou mais
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | T0 | P0 | abertura: fila, caminho de evidência da CI e branch | DONE | este documento |
-| T1 | P0 | décimo conjunto, por regra antes de qualquer texto: notícias e ciência como antes, mais dois estratos dirigidos (futebol, e artigos com nome científico repetido), para que a conferência tenha os casos | IN_PROGRESS | regra em `4197fbd`; coleta em andamento |
+| T1 | P0 | décimo conjunto, por regra antes de qualquer texto: notícias e ciência como antes, mais dois estratos dirigidos (futebol, e artigos com nome científico repetido), para que a conferência tenha os casos | DONE | regra em `4197fbd`; manifestos em `6e4974d`, `20f5fd2`, `0072286` e `01ce304`. `species` parou em 3 dos 20 artigos, no limite fixado |
 | T2 | P0 | plano congelado antes da primeira medida | DONE | [PLAN.md](PLAN.md), `d9aab7e` |
-| T3 | P0 | nome científico repetido ("Coturnix coturnix"): a correção automática não pode apagar metade do nome | DONE (código) | `dc501b0`; falta medir os corpora de desenvolvimento |
-| T4 | P0 | placar, escala e medida escritos "1x0", "6x1", "10x15" | DONE (código) | idem |
-| T5 | P1 | clítico depois de nome divino, antes de subjuntivo de desejo ("Deus os abençoe") | DONE (código) | idem |
-| T6 | P0 | conferência única: código congelado contra o novo | READY | — |
+| T3 | P0 | nome científico repetido ("Coturnix coturnix"): a correção automática não pode apagar metade do nome | DONE | `dc501b0`; confirmado na conferência ([AUDIT.md](AUDIT.md)) |
+| T4 | P0 | placar, escala e medida escritos "1x0", "6x1", "10x15" | DONE | idem |
+| T5 | P1 | clítico depois de nome divino, antes de subjuntivo de desejo ("Deus os abençoe") | DONE | idem |
+| T6 | P0 | conferência única: código congelado contra o novo | DONE | `d9aab7e` contra `dc501b0`; nenhum critério falhou; [AUDIT.md](AUDIT.md) |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | herdado |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
 | H3 | — | herdados sem mudança: B4 condensação; B9 Codex e Gemini; composto sem hífen com substantivo; P3 do planner com uma pista fraca sozinha; fontes licenciadas de conversa, comunidades digitais e regionalidade entre 1889 e 1994 | BLOCKED (medição; hosts; léxico; fonte) | herdado |
-| E1 | P0 | qualificação final, CI manual e merge | READY | — |
+| E1 | P0 | qualificação final, CI manual e merge | IN_PROGRESS | versão `0.23.0rc1` preparada; faltam CI, merge, tag e pre-release |
 
 ## Log
 
 - 23/12/2026: T0. Rodada aberta a partir de `main` `a30e665`, a pedido do mantenedor.
 - 23/12/2026: T2 a T5. Plano congelado em `d9aab7e`; as três correções em `dc501b0`, com teste vermelho antes; suíte 1914 passed.
 - 23/12/2026: o mantenedor autorizou encerrar a rodada depois da CI e publicar a tag e a pre-release.
+- 23/12/2026: T1 e T6. Conferência única nos quatro conjuntos: nenhum critério falhou, e nenhuma correção veio depois. O achado mais sério fica registrado: a correção automática tira a crase certa de "relacionadas à escolar".
