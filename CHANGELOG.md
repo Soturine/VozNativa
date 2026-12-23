@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.20.0rc1 — release candidate (2026-12-22; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. This round groups the consolidation mandate (atlas and periods, genres, a historical corpus stratum, a live test of the Skill, diagnosis) instead of one version per grammatical case. Queue in `docs/releases/v0.20/EXECUTION_STATE.md`; plan frozen before the measures in `docs/releases/v0.20/PLAN.md`; results in `docs/releases/v0.20/AUDIT.md`; promise matrix delta in `docs/releases/v0.20/PROMISE_MATRIX.md`.
+
+### Fixed
+- `atlas.in_text` and `regional check`: the period counts (`--period`; evidence outside it abstains). `--period atual` (also "hoje", "contemporâneo", "current") is the last 25 years and says when the evidence is older than 10 years; a bare year stays a year. Each item says `sense_checked: false`, lists `other_senses` and, without a period, `evidence_period`. A capital or "Porto Alegre, RS" reaches the evidence packs through its state. A `summary` separates the packs' status from the atlas's (a live agent read the packs' "abstain" as the whole answer).
+- Router: an explicit catalogue genre in the person's words ("é um romance", "artigo científico") keeps its family (`router_genre`) in diagnosis, planner and engine; the default register still comes from the value given.
+- `diagnose`, plural agreement: a pronoun before a masculine participle after "ter"/"haver" ("tendo alguns assinalado"); after "todos"/"todas", an "os"/"as" of the other gender is the clitic ("todos as observem"); a prefix written apart before a plural ("seus pseudo Irmãos"); "amici" and "bastante" in the closed classes.
+- `diagnose`, existential "haver": "se houveram" is the pronominal verb (behave).
+- `diagnose`, repetition: a word before a hyphenated compound that starts with it is not a repetition ("e e-mails"; the auto-fix deleted the conjunction).
+- PT-PT markers: "partilha" after an article is the noun, standard in PT-BR.
+
+### Added
+- Atlas: ALiB QSL 85 ("libélula", Aguilera & Silva, *Alfa* 2021, CC BY 4.0), 225 interior localities, presence by state. Attestations 121 -> 178; states without evidence 2 -> 1 (DF); states with capital-only evidence 15 -> 4.
+- `scripts/v020_build_conference_corpora.py` (seventh conference set: 120 Wikinotícias pages, 120 SciELO 2018 articles) and `scripts/v020_build_history_corpus.py` (dated speeches and letters by Brazilian authors, 1800-1980, Wikisource; 28 speeches kept). Manifests in `evals/v020/`.
+- `scripts/experiments/v020_conference.py`.
+
+### Measured
+- One conference on the seventh set, frozen code against new: all six criteria pass; injected slips, published signals (7 real, 2 false alarms), genres, planner and offline campaign identical. The participle rule was confirmed in development only (the set has no case). The "e e-mails" fix came after the conference and is recorded as not conferred.
+- Development, sixteen corpora and the historical stratum: injected slips identical by type; offline campaign identical except one planner edit that becomes no change (the noun "partilha").
+- Explicit genre on 787 texts: planned literary edits 85 -> 0, academic 133 -> 75, journalistic unchanged; no plan moves from no change to edit; 8 auto-fixes in 19th-century fiction become literary license.
+- Live test (Claude Code, haiku, 13 sessions): without the Skill, "guri"/"gurizada" with no source, even for 1850; with it, 1850 abstains and the regionalist story keeps its speech; after the fix, "today in Porto Alegre" gives "guri" with source, scale and age of the sample.
+- Not done: regional evidence dated before 1994 (no verifiable licensed source); human review and an independent holdout.
+
 ## 0.19.0rc1 — release candidate (2026-12-22; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.19/EXECUTION_STATE.md`; plan frozen before the measures in `docs/releases/v0.19/PLAN.md`; results in `docs/releases/v0.19/AUDIT.md`.
