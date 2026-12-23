@@ -46,7 +46,7 @@ Os da [v0.15](../v0.15/EXECUTION_STATE.md#estados), incluindo `FRESH_HOLDOUT`, e
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | herdado |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o P1 não o substitui |
 | H3 | — | herdados sem mudança: B4 condensação; B9 Codex e Gemini; composto sem hífen com substantivo ("os conta próprias"); P3 do planner com uma pista fraca sozinha (`sci-0048`) | BLOCKED (medição; hosts; léxico) | herdado |
-| E1 | P0 | qualificação final, CI manual e merge; candidata se houver mudança de produto | IN_PROGRESS | PR #26 → `main` `ecdb9a1`; CI manual #147 (8/8, `c2153b5`); tag e pre-release aguardam a confirmação do mantenedor |
+| E1 | P0 | qualificação final, CI manual e merge; candidata se houver mudança de produto | DONE | PR #26 → `main` `ecdb9a1`; CI manual #147 (8/8, `c2153b5`); tag `v0.22.0rc1` e pre-release |
 
 ## Encerramento (23/12/2026)
 
@@ -55,7 +55,7 @@ Trabalho encerrado e integrado. Resultado: candidata `0.22.0rc1`, não a 1.0 est
 | Item | Estado |
 |---|---|
 | Merge | PR #26 → `main` `ecdb9a1`; a diferença para a cabeça conferida pela CI manual #147 (8/8, `c2153b5`) está só em caminhos de evidência |
-| Tag e release | **não criadas**: aguardam a confirmação do mantenedor. O ponto a marcar é `ecdb9a1`; Latest continua `v0.10.0`; sem PyPI |
+| Tag e release | tag anotada `v0.22.0rc1` em `ecdb9a1`, a pedido do mantenedor; [pre-release](https://github.com/Soturine/VozNativa/releases/tag/v0.22.0rc1); Latest continua `v0.10.0`; sem PyPI |
 | PRs de outra sessão | #20 a #25 integrados e cobertos por CI completa |
 | Branches e PRs | branch da rodada apagada (remota e local); as quatro worktrees da rodada removidas; nenhum PR aberto |
 | Conjuntos | o nono conjunto e os dois estratos de fala passam a ser desenvolvimento; uma próxima conferência precisa de conjunto novo |
@@ -80,3 +80,4 @@ Pendências herdadas:
 - 23/12/2026: P5. Conferência única: nenhum critério falhou, e nenhuma correção veio depois. Dois achados ficam registrados: nome científico depois de parêntese e placar.
 - 23/12/2026: CI manual #147 em `c2153b5`, 8/8; registrada em `evals/qualification/external.json`.
 - 23/12/2026: merge `ecdb9a1` (PR #26); branch e worktrees removidas; seção "Encerramento" registrada.
+- 23/12/2026: tag `v0.22.0rc1` e pre-release publicadas, com a confirmação do mantenedor.
