@@ -168,6 +168,26 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of 0.20.0rc1 (PR #19), single dispatch at the close; later commits only add evidence paths"
+      },
+      {
+        "run": 145,
+        "id": 51250415429,
+        "head_sha": "78bd613e5776d6fc7572bb0068ed41025ddb8db7",
+        "branch": "evolution/v021-clitic-verbs",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "CI of 0.21.0rc1 (PR #22) before main moved; superseded by run 146"
+      },
+      {
+        "run": 146,
+        "id": 51252096821,
+        "head_sha": "ed6c56c26391890221e7778f8f66311d51c0dddf",
+        "branch": "evolution/v021-clitic-verbs",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of 0.21.0rc1 (PR #22) after merging main (PR #20, #21, #23: redact.py changed the product); later commits only add evidence paths"
       }
     ],
     "history": [
