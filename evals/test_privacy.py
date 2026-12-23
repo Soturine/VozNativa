@@ -160,6 +160,23 @@ class RedactionHelpers(unittest.TestCase):
         for keep in ("vence em 18/10/2026", "https://example.org/a/b", "e/ou"):
             self.assertEqual(strip_paths(keep), keep)
 
+    def test_a_folder_may_start_with_any_character(self):
+        from voznativa.redact import strip_paths
+        for path in (r"C:\Users\ana\2026-cliente\model.py", "C:/Users/ana/2026-cliente/model.py",
+                     "/home/ana/2026-cliente/model.py", r"C:\Users\ana\Área\model.py", "/home/ana/Área/model.py",
+                     r"C:\2026\ana\model.py", "/2026/ana/model.py", "/Área/ana/model.py",
+                     r"\\servidor\2026\ana\model.py", r"C:\Users\ana\(novo)\-x\@y\model.py"):
+            with self.subTest(path=path):
+                self.assertEqual(strip_paths(path), "<path>/model.py")
+                self.assertEqual(strip_paths(f"erro em {path}: falhou"), "erro em <path>/model.py: falhou")
+
+    def test_dates_fractions_and_links_are_not_paths(self):
+        from voznativa.redact import strip_paths
+        for keep in ("10/12/2026", "de 1/2/2026 a 3/4/2026", "dia /10/2026", "3/4 de xícara", "24/7", "e/ou",
+                     "razão 16:9/4", "às 10:30/11:30", "https://example.org/2026/12/a", "docs/2026/nota.md"):
+            with self.subTest(keep=keep):
+                self.assertEqual(strip_paths(keep), keep)
+
     def test_short_texts_are_not_reversible_by_plain_hash(self):
         a, b = shield("sim", b"k1"), shield("sim", b"k2")
         self.assertNotEqual(a["hmac_sha256"], b["hmac_sha256"])
