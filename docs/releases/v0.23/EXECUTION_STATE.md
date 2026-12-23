@@ -16,8 +16,7 @@
 | Mandato | o mesmo da v0.22: encerramento finito, no máximo duas tentativas por hipótese. Aberta a pedido explícito do mantenedor em 23/12/2026 ("pode abrir a v0.23 com os padrões novos") |
 | Base | `main` `a30e665` (tag `v0.22.0rc1` em `ecdb9a1`; depois dela, só o registro do encerramento) |
 | Branch | `evolution/v023-names-scores` |
-| Autorizado | branch, PR, CI manual final, merge e push na `main`; apagar a branch e as worktrees desta rodada |
-| Perguntar antes | tag e pre-release |
+| Autorizado | branch, PR, CI manual final, merge e push na `main`; apagar a branch e as worktrees desta rodada; tag `v0.23.0rc1` e pre-release depois da CI verde e do merge ("pode publicar também a tag e a pre-release", 23/12/2026) |
 | Não autorizado | PyPI, force push, reescrita de histórico, 1.0 estável sem revisão humana cega e holdout independente, API paga, conta alternativa, outros repositórios |
 
 ## Estados
@@ -40,11 +39,11 @@ Vale a regra de parada da v0.22: só vira correção o padrão com três ou mais
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | T0 | P0 | abertura: fila, caminho de evidência da CI e branch | DONE | este documento |
-| T1 | P0 | décimo conjunto, por regra antes de qualquer texto: notícias e ciência como antes, mais dois estratos dirigidos (futebol, e artigos com nome científico repetido), para que a conferência tenha os casos | READY | — |
-| T2 | P0 | plano congelado antes da primeira medida | READY | — |
-| T3 | P0 | nome científico repetido ("Coturnix coturnix"): a correção automática não pode apagar metade do nome | READY | — |
-| T4 | P0 | placar, escala e medida escritos "1x0", "6x1", "10x15" | READY | — |
-| T5 | P1 | clítico depois de nome divino, antes de subjuntivo de desejo ("Deus os abençoe") | READY | — |
+| T1 | P0 | décimo conjunto, por regra antes de qualquer texto: notícias e ciência como antes, mais dois estratos dirigidos (futebol, e artigos com nome científico repetido), para que a conferência tenha os casos | IN_PROGRESS | regra em `4197fbd`; coleta em andamento |
+| T2 | P0 | plano congelado antes da primeira medida | DONE | [PLAN.md](PLAN.md), `d9aab7e` |
+| T3 | P0 | nome científico repetido ("Coturnix coturnix"): a correção automática não pode apagar metade do nome | DONE (código) | `dc501b0`; falta medir os corpora de desenvolvimento |
+| T4 | P0 | placar, escala e medida escritos "1x0", "6x1", "10x15" | DONE (código) | idem |
+| T5 | P1 | clítico depois de nome divino, antes de subjuntivo de desejo ("Deus os abençoe") | DONE (código) | idem |
 | T6 | P0 | conferência única: código congelado contra o novo | READY | — |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | herdado |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
@@ -54,3 +53,5 @@ Vale a regra de parada da v0.22: só vira correção o padrão com três ou mais
 ## Log
 
 - 23/12/2026: T0. Rodada aberta a partir de `main` `a30e665`, a pedido do mantenedor.
+- 23/12/2026: T2 a T5. Plano congelado em `d9aab7e`; as três correções em `dc501b0`, com teste vermelho antes; suíte 1914 passed.
+- 23/12/2026: o mantenedor autorizou encerrar a rodada depois da CI e publicar a tag e a pre-release.
