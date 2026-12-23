@@ -46,7 +46,30 @@ Os da [v0.15](../v0.15/EXECUTION_STATE.md#estados), incluindo `FRESH_HOLDOUT`, e
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | herdado |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o P1 não o substitui |
 | H3 | — | herdados sem mudança: B4 condensação; B9 Codex e Gemini; composto sem hífen com substantivo ("os conta próprias"); P3 do planner com uma pista fraca sozinha (`sci-0048`) | BLOCKED (medição; hosts; léxico) | herdado |
-| E1 | P0 | qualificação final, CI manual e merge; candidata se houver mudança de produto | IN_PROGRESS | PR #26; CI manual #147 (8/8, `c2153b5`); tag e pre-release aguardam a confirmação do mantenedor |
+| E1 | P0 | qualificação final, CI manual e merge; candidata se houver mudança de produto | IN_PROGRESS | PR #26 → `main` `ecdb9a1`; CI manual #147 (8/8, `c2153b5`); tag e pre-release aguardam a confirmação do mantenedor |
+
+## Encerramento (23/12/2026)
+
+Trabalho encerrado e integrado. Resultado: candidata `0.22.0rc1`, não a 1.0 estável.
+
+| Item | Estado |
+|---|---|
+| Merge | PR #26 → `main` `ecdb9a1`; a diferença para a cabeça conferida pela CI manual #147 (8/8, `c2153b5`) está só em caminhos de evidência |
+| Tag e release | **não criadas**: aguardam a confirmação do mantenedor. O ponto a marcar é `ecdb9a1`; Latest continua `v0.10.0`; sem PyPI |
+| PRs de outra sessão | #20 a #25 integrados e cobertos por CI completa |
+| Branches e PRs | branch da rodada apagada (remota e local); as quatro worktrees da rodada removidas; nenhum PR aberto |
+| Conjuntos | o nono conjunto e os dois estratos de fala passam a ser desenvolvimento; uma próxima conferência precisa de conjunto novo |
+| Próxima rodada | não aberta |
+
+Pendências herdadas:
+
+1. **Revisão humana cega** e **holdout independente** (H1, H2): dependem de pessoas e separam a candidata da 1.0.
+2. **Achados da conferência**, sem correção:
+   - nome científico depois de parêntese ("(Coturnix coturnix)"), com correção automática que apagaria metade do nome. É o mais sério;
+   - placar trocado ("1x0") passa sem aviso.
+3. **Conferido só no desenvolvimento:** P3 e P4, porque o nono conjunto não tem os casos.
+4. **Falta fonte licenciada:** conversa espontânea, comunidades digitais e regionalidade entre 1889 e 1994.
+5. **Herdados sem mudança:** B4; B9; composto sem hífen com substantivo; P3 do planner com uma pista fraca sozinha.
 
 ## Log
 
@@ -56,3 +79,4 @@ Os da [v0.15](../v0.15/EXECUTION_STATE.md#estados), incluindo `FRESH_HOLDOUT`, e
 - 23/12/2026: S1 a C1. Fontes lidas, 109 registros de 1889, estrato de fala medido, um furo de fidelidade corrigido (hora com minutos) e um gênero novo.
 - 23/12/2026: P5. Conferência única: nenhum critério falhou, e nenhuma correção veio depois. Dois achados ficam registrados: nome científico depois de parêntese e placar.
 - 23/12/2026: CI manual #147 em `c2153b5`, 8/8; registrada em `evals/qualification/external.json`.
+- 23/12/2026: merge `ecdb9a1` (PR #26); branch e worktrees removidas; seção "Encerramento" registrada.
