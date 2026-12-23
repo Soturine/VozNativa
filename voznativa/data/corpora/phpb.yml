@@ -33,8 +33,11 @@ status: SOURCE_VERIFIED
 evidence_role: diachronic; not a source for present-day regionality
 notes:
 - 'asking to be cited is not a licence: no text is copied into the product without one'
-- 'some editions are also shown in the CorpusHub viewer (https://www.corpushub.app), which the PHPP page describes as
-  respecting copyright restrictions; its terms could not be read'
+- 'PHPB Hub (https://hub.phpb.net), the project''s consultation platform: read 2026-12-23. Its robots.txt allows
+  search and reference use, refuses AI training and lists the AI crawlers it does not admit; reading stopped there and
+  nothing of the Hub is used'
+- 'the terms of service of the project site (https://phpb.net/termos/) ask that authorship, citation and licences be
+  respected and say that the linked environments may have rules of their own; no open licence is stated'
 verification:
   source:
     date: '2026-11-05'
