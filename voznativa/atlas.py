@@ -35,8 +35,7 @@ SUGGEST_MIN_EVIDENCE = "E2"
 VERIFICATION = ("VERBATIM_TEXT", "VERIFIED", "SOURCE_CITED", "PROBABLE", "SUMMARY_ONLY", "UNVERIFIED")
 NON_EXCLUSIVE = ("shares describe the answers of a sample; a form attested in one place is not exclusive to it, "
                  "and a form not attested in a sample is unknown there, not absent")
-SET_REQUIRED = ("schema_version", "kind", "id", "source", "study", "evidence_level", "review_status", "rights",
-                "attestations")
+SET_REQUIRED = ("schema_version", "kind", "id", "source", "study", "evidence_level", "review_status", "rights")
 
 
 # ---------------------------------------------------------------- places
@@ -89,6 +88,7 @@ def _state(uf: str, raw: str, granularity: str, data: dict, **extra) -> dict:
 
 # ---------------------------------------------------------------- periods
 
+HISTORICAL_AGE = 100            # years: evidence older than this is read only for a request about such a period
 CONTEMPORARY_WINDOW = 25        # years: "atual" is an open interval, not the current year alone
 STALE_AFTER = 10                 # years: older evidence for "atual" is named as not re-verified
 _CONTEMPORARY = frozenset({"atual", "hoje", "contemporaneo", "contemporanea", "current", "present", "presente",
@@ -144,10 +144,31 @@ def _overlaps(period: dict | None, a_from, a_to) -> bool | None:
     return lo <= period["to"] and period["from"] <= hi
 
 
+def _historical(year) -> bool:
+    from datetime import date
+    return year is not None and year < date.today().year - HISTORICAL_AGE
+
+
 # ---------------------------------------------------------------- attestations
+
+def _rows(data: dict) -> list[dict]:
+    """The attestations of a set. A study of one referent lists them under ``attestations``; a source with many
+    referents (a dictionary, v0.22) groups them under ``referents``: each with its own id, sense and forms, one row
+    per form and state."""
+    rows = list(data.get("attestations") or [])
+    for ref in data.get("referents") or []:
+        for f in ref.get("forms") or []:
+            for state in f.get("states") or [None]:
+                rows.append({"form": f.get("form"), "locality": {"state": state} if state else {},
+                             "note": f.get("note"), "entry": f.get("entry"), "referent": ref.get("referent"),
+                             "referent_id": ref.get("id"), "other_senses": ref.get("other_senses", [])})
+    return rows
+
 
 def validate_set(data: dict) -> list[str]:
     problems = [f"missing {k}" for k in SET_REQUIRED if k not in data]
+    if not data.get("attestations") and not data.get("referents"):
+        problems.append("missing attestations (or referents)")
     if problems:
         return problems
     if data["kind"] != "voznativa.attestation_set" or data["schema_version"] != SCHEMA_VERSION:
@@ -164,7 +185,11 @@ def validate_set(data: dict) -> list[str]:
         if not st.get(k):
             problems.append(f"study needs {k}")
     states = set(places()["states"])
-    for n, a in enumerate(data["attestations"]):
+    for ref in data.get("referents") or []:
+        for k in ("id", "referent", "forms"):
+            if not ref.get(k):
+                problems.append(f"referents[{ref.get('id')}] needs {k}")
+    for n, a in enumerate(_rows(data)):
         loc = a.get("locality") or {}
         if not a.get("form"):
             problems.append(f"attestations[{n}] needs a form")
@@ -199,20 +224,20 @@ def _load(directory: str) -> tuple[dict, ...]:
         if problems:
             raise ValueError(f"{path.name}: invalid attestation set: {problems}")
         st, src = data["study"], data["source"]
-        for a in data["attestations"]:
+        for a in _rows(data):
             loc = dict(a["locality"])
             out.append({"kind": "voznativa.attestation", "schema_version": SCHEMA_VERSION,
-                        "set": data["id"], "form": a["form"], "referent": st["referent"],
-                        "referent_id": st["referent_id"], "function": st.get("function", "lexical"),
+                        "set": data["id"], "form": a["form"], "referent": a.get("referent") or st["referent"],
+                        "referent_id": a.get("referent_id") or st["referent_id"], "function": st.get("function", "lexical"),
                         "locality": loc, "granularity": _granularity(loc), "period": st["period"],
                         "modality": st["modality"], "genre_channel": st.get("genre_channel"),
                         "population": st["population"], "share": a.get("share"), "count": a.get("count"),
-                        "localities": a.get("localities"), "note": a.get("note"),
+                        "localities": a.get("localities"), "note": a.get("note"), "entry": a.get("entry"),
                         "source": {"citation": src["citation"], "url": src["url"], "doi": src.get("doi"),
                                    "licence": src.get("licence")},
                         "verification": src["verification"], "evidence_level": data["evidence_level"],
                         "review_status": data["review_status"], "limitations": st.get("limitations", []),
-                        "other_senses": list(st.get("other_senses", []))})
+                        "other_senses": list(a.get("other_senses") or st.get("other_senses", []))})
     return tuple(out)
 
 
@@ -384,13 +409,22 @@ def in_text(text: str, place: str | None, directory: Path | None = None, period=
 
     v0.20: ``period`` is the period the text is set in or written for; evidence outside it gives no option. Without
     it, each item says when its evidence is from. A form is matched on the surface only (``sense_checked`` False),
-    and a form with other common senses is named in ``other_senses``."""
+    and a form with other common senses is named in ``other_senses``.
+
+    v0.22: evidence more than ``HISTORICAL_AGE`` years old is read only when the requested period is that old too, so
+    a present-day text is never read through an 1889 dictionary. Such an item gives the sense recorded then
+    (``referent``) and ``recorded_here``: the forms the source records in the place, each with its date. It is
+    presence, never an option."""
+    when, where = resolve_period(period), resolve_place(place, directory)
+    old_request = bool(when) and _historical(when["to"])
+    historical: set[str] = set()
+    pool = [a for a in attestations(directory) if old_request or not _historical(a["period"].get("to"))]
     found: dict[str, set] = {}
     names: dict[str, str] = {}
     spans: dict[str, list] = {}
     senses: dict[str, set] = {}
     folded = fold(text)
-    for a in attestations(directory):
+    for a in pool:
         if a["granularity"] == "country" or (a["share"] is None and a["set"] == "slang-attestations"):
             continue        # the dated slang lexicon has no place; ``temporal`` reads it
         if re.search(r"(?<!\w)" + re.escape(fold(a["form"])) + r"(?!\w)", folded):
@@ -399,6 +433,8 @@ def in_text(text: str, place: str | None, directory: Path | None = None, period=
             spans.setdefault(a["referent_id"], []).append((a["period"].get("from"), a["period"].get("to")))
             senses.setdefault(a["referent_id"], set()).update(
                 f for f in a.get("other_senses", []) if fold(f) == fold(a["form"]))
+            if _historical(a["period"].get("to")):
+                historical.add(a["referent_id"])
     out = []
     for ref in sorted(found):
         s = suggest(ref, place, period=period, directory=directory)
@@ -420,9 +456,24 @@ def in_text(text: str, place: str | None, directory: Path | None = None, period=
             decision = "keep the author's form: the sample shows no clear preference here"
         else:
             decision = "keep the author's form: no usable evidence for this place and period"
+        recorded = []
+        if ref in historical:
+            rows = {(a["form"], a["locality"].get("state"), a["period"]["from"], a["period"]["to"]) for a in pool
+                    if a["referent_id"] == ref and _place_match(a, where)}
+            recorded = [{"form": f, "state": uf, "from": lo, "to": hi, "in_period": bool(_overlaps(when, lo, hi))}
+                        for f, uf, lo, hi in sorted(rows, key=str)]
+            span = f"{evidence_period['from']}" if evidence_period["from"] == evidence_period["to"] else \
+                f"{evidence_period['from']}-{evidence_period['to']}"
+            decision = (f"keep the author's form; this referent is the sense recorded in {span}: check that the "
+                        "sentence uses it")
+            if recorded:
+                decision += (f". Recorded here: {sorted({r['form'] for r in recorded})} (presence only, no frequency"
+                             + ("" if any(r["in_period"] for r in recorded) else f"; {span}, not the period asked")
+                             + "): name it only if the request asks for the place's word of that time")
         if senses[ref]:
             decision += f"; {sorted(senses[ref])} also name other things: check the sense first"
-        out.append({"referent_id": ref, "referent": names[ref], "author_forms": author, "status": s["status"],
+        extra = {"recorded_here": recorded} if ref in historical else {}
+        out.append({"referent_id": ref, "referent": names[ref], **extra, "author_forms": author, "status": s["status"],
                     "form": s["form"], "decision": decision, "reasons": s["reasons"][-3:],
                     "evidence_period": evidence_period, "period": resolve_period(period),
                     "match": SURFACE_MATCH, "sense_checked": False, "other_senses": sorted(senses[ref]),
@@ -436,8 +487,16 @@ def coverage(directory: Path | None = None) -> dict:
     data = places(directory)
     by_state = {uf: {"attestations": 0, "referents": set(), "capital_only": True} for uf in data["states"]}
     by_macro = {m: {"attestations": 0, "referents": set()} for m in data["macro_regions"]}
+    past: dict[str, dict] = {}
     for a in attestations(directory):
         loc = a["locality"]
+        if _historical(a["period"].get("to")) and loc.get("state"):
+            # v0.22: a record of 1889 says nothing about the state today, so it is counted apart
+            h = past.setdefault(loc["state"], {"attestations": 0, "referents": set(), "periods": set()})
+            h["attestations"] += 1
+            h["referents"].add(a["referent_id"])
+            h["periods"].add((a["period"]["from"], a["period"]["to"]))
+            continue
         if loc.get("state"):
             by_state[loc["state"]]["attestations"] += 1
             by_state[loc["state"]]["referents"].add(a["referent_id"])
@@ -450,10 +509,14 @@ def coverage(directory: Path | None = None) -> dict:
     states_without = sorted(uf for uf, v in by_state.items() if not v["attestations"])
     capital_only = sorted(uf for uf, v in by_state.items() if v["attestations"] and v["capital_only"])
     return {"kind": "voznativa.atlas_coverage", "schema_version": SCHEMA_VERSION, "states": fmt(by_state),
-            "macro_regions": fmt(by_macro), "states_without_evidence": states_without,
+            "macro_regions": fmt(by_macro),
+            "historical": {uf: {"attestations": h["attestations"], "referents": sorted(h["referents"]),
+                                "periods": [list(p) for p in sorted(h["periods"])]} for uf, h in sorted(past.items())},
+            "states_without_evidence": states_without,
             "states_with_capital_only": capital_only,
             "note": "a state without evidence is unknown to the atlas, not a place without variation; a state with "
-                    "capital-only evidence is unknown outside its capital"}
+                    "capital-only evidence is unknown outside its capital; ``historical`` counts dated records apart: "
+                    "they do not cover the present"}
 
 
 # ---------------------------------------------------------------- orthography (epochs)

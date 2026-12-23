@@ -1,0 +1,249 @@
+# Attestation set (v0.22, A3): regional vocabulary recorded in 1889. The first set of the atlas older than 1994.
+# Read on 2026-12-23 from two independent scans of the same edition, and an entry is here only when both readings
+# agree on the headword's sense and on its province label:
+# - Bibliothèque Sainte-Geneviève, https://archive.org/details/DELTA53514FA (Public Domain Mark 1.0);
+# - New York Public Library, https://archive.org/details/diccionariodevo00rohagoog (no known copyright).
+# The author died in 1894, so the work is in the public domain in Brazil (70 years after death). The senses below are
+# written by this project in present-day Portuguese; the text of the dictionary is not copied. ``entry`` is the headword
+# where the record was read, in the spelling of the source.
+#
+# What a record says: a lexicographer noted this form, with this sense, for this province, in 1889. It says nothing
+# about frequency, exclusivity or present use: share and count are null, and ``suggest`` abstains by design.
+# Left out: plants and animals, entries read in one scan only, entries labelled just "northern/southern provinces", and
+# terms that name people by race.
+schema_version: 1
+kind: voznativa.attestation_set
+id: beaurepaire-rohan-1889
+source:
+  id: beaurepaire-rohan-1889
+  citation: "BEAUREPAIRE-ROHAN, Visconde de. Diccionario de vocabulos brazileiros. Rio de Janeiro: Imprensa Nacional, 1889."
+  url: "https://archive.org/details/DELTA53514FA"
+  licence: "public domain (the author died in 1894; the scan carries the Public Domain Mark 1.0)"
+  accessed: "2026-12-23"
+  verification: VERBATIM_TEXT
+study:
+  question: "dicionário de brasileirismos; a província vem entre parênteses depois da palavra de entrada"
+  referent: "vocabulário regional registrado em 1889 (um sentido por referente)"
+  referent_id: vocabulario-regional-1889
+  function: lexical
+  modality: written
+  genre_channel: "registro lexicográfico: o autor compilou de obras anteriores e de informantes que nomeia no prólogo"
+  period: {kind: published, from: 1889, to: 1889, note: "o uso registrado pode ser anterior; o dicionário não data cada vocábulo"}
+  population: "vocábulos que o autor e seus informantes atribuíram a uma ou mais províncias; sem amostra e sem contagem"
+  limitations:
+    - "registro de um lexicógrafo, não amostra: não há frequência"
+    - "a marca de província não é exclusividade: a forma podia existir em outras"
+    - "as províncias de 1889 são lidas como os estados de hoje com o mesmo nome; Goiás incluía o Tocantins, Mato Grosso incluía o Mato Grosso do Sul, e Pará e Amazonas incluíam territórios que hoje são outros estados"
+    - "vários nomes de pessoa desta lista eram ou são depreciativos: preserve o do autor e não acrescente"
+evidence_level: E1
+review_status: not_reviewed_by_speakers
+rights: {facts_and_counts: cite, text: not_copied}
+referents:
+  # ------------------------------------------------ the same referent under different names
+  - id: habitante-do-campo
+    referent: "pessoa que mora no campo, vista da cidade"
+    other_senses: [casaca, baiano, guasca, curau]
+    forms:
+      - {form: caipira, states: [SP], entry: Caipira}
+      - {form: roceiro, states: [RJ, MT, PA], entry: Caipira}
+      - {form: tapiocano, states: [RJ], entry: Caipira, note: "Campos dos Goytacazes"}
+      - {form: babaquara, states: [RJ], entry: Caipira, note: "Campos dos Goytacazes"}
+      - {form: muxuango, states: [RJ], entry: Caipira, note: "Campos dos Goytacazes"}
+      - {form: matuto, states: [MG, PE, PB, RN, AL], entry: Caipira}
+      - {form: casaca, states: [PI], entry: Caipira}
+      - {form: baiano, states: [PI], entry: Caipira}
+      - {form: guasca, states: [RS], entry: Caipira}
+      - {form: curau, states: [SE], entry: Caipira}
+      - {form: tabaréu, states: [BA, SE, MA, PA], entry: Caipira}
+  - id: quinta-perto-da-cidade
+    referent: "pequena propriedade nas vizinhanças de cidade ou vila"
+    other_senses: [roça, rocinha, sítio]
+    forms:
+      - {form: chácara, states: [RJ], entry: Chácara, note: "e províncias meridionais"}
+      - {form: roça, states: [BA], entry: Chácara}
+      - {form: rocinha, states: [PA], entry: Chácara}
+      - {form: sítio, states: [PE], entry: Chácara}
+  - id: fruta-annona-squamosa
+    referent: "fruta da Annona squamosa"
+    other_senses: [ata, pinha]
+    forms:
+      - {form: ata, states: [CE, MA, PA], entry: Ata}
+      - {form: fruta-do-conde, states: [RJ], entry: Ata}
+      - {form: pinha, states: [BA, PE], entry: Ata}
+  - id: mandioca-mansa
+    referent: "mandioca de mesa, que se come cozida ou assada"
+    forms:
+      - {form: macaxeira, states: [PE, PB, RN, CE, PI, MA, PA], entry: Aipim, note: "o verbete diz 'em Pernambuco e daí até o Pará'; os estados do litoral entre os dois são leitura deste projeto. 'Aipim' vem só como das províncias meridionais"}
+  - id: trabalho-em-ajuda-mutua
+    referent: "ajuda que pequenos agricultores se prestam em plantio, colheita ou roçado"
+    forms:
+      - {form: muxirom, states: [SP, PR], entry: Muxirom}
+      - {form: putirom, states: [PA], entry: Putirom}
+  - id: arrebentar-estalar
+    referent: "arrebentar, estalar"
+    forms:
+      - {form: papocar, states: [CE], entry: Pipocar}
+      - {form: popocar, states: [PA], entry: Pipocar}
+  - id: deposito-antigo-de-conchas
+    referent: "monte antigo de cascas de ostras e outras conchas no litoral, com restos humanos e utensílios"
+    other_senses: [ostreira]
+    forms:
+      - {form: sambaqui, states: [PR, SC], entry: Sambaqui}
+      - {form: ostreira, states: [SP, ES], entry: Ostreira}
+  - id: coisa-ou-pessoa-ruim
+    referent: "ruim, sem préstimo"
+    forms:
+      - {form: aiva, states: [SP, PR], entry: Aiva}
+      - {form: funca, states: [SP], entry: Funca}
+      - {form: punga, states: [MG, RS], entry: Punga}
+  - id: dificuldade-embaraco
+    referent: "dificuldade, embaraço"
+    forms:
+      - {form: imbondo, states: [SP, RJ], entry: Imbondo}
+      - {form: embondo, states: [RJ], entry: Embondo}
+  - id: pedaco-pequeno
+    referent: "pedaço, bocado"
+    other_senses: [taco, tico]
+    forms:
+      - {form: taco, states: [BA, PE, RN], entry: Táco}
+      - {form: tico, states: [RJ], entry: Táco, note: "a mínima parte"}
+  - id: preguicoso-maltrajado
+    referent: "pessoa preguiçosa ou que anda malvestida"
+    forms:
+      - {form: samango, states: [SE], entry: Samango}
+      - {form: sulamba, states: [SE], entry: Samango}
+  # ------------------------------------------------ informal vocabulary: people and situations
+  - id: valentao
+    referent: "valentão"
+    other_senses: [dunga]
+    forms: [{form: dunga, states: [PE], entry: Dunga}]
+  - id: esperto-diligente
+    referent: "esperto, diligente, sabido"
+    forms: [{form: baquara, states: [PE], entry: Baquára}]
+  - id: tolo-que-se-deixa-enganar
+    referent: "tolo, que se deixa enganar"
+    forms: [{form: chapetão, states: [RS], entry: Chapetão}]
+  - id: sem-sorte-na-caca-ou-pesca
+    referent: "infeliz, em especial quem volta da caça ou da pesca sem nada; também indolente"
+    forms: [{form: panema, states: [PA], entry: Panêma}]
+  - id: elegante-bonito
+    referent: "elegante, bonito (de pessoa ou coisa)"
+    other_senses: [candeia]
+    forms: [{form: candeia, states: [PE, PB, RN], entry: Candêa}]
+  - id: avarento
+    referent: "avarento"
+    forms: [{form: mingolas, states: [SE], entry: Mingólas}]
+  - id: filho-de-portugues-nascido-no-brasil
+    referent: "filho de português nascido no Brasil"
+    forms: [{form: mazombo, states: [PE], entry: Mazombo, note: "termo injurioso; o autor já o dá como caído em desuso"}]
+  - id: pessoa-sem-prestimo-entre-estudantes
+    referent: "entre estudantes de direito, pessoa sem préstimo; no uso geral da época, homem de ínfima condição"
+    other_senses: [cafajeste]
+    forms: [{form: cafajeste, states: [PE, SP], entry: Cafajeste, note: "comunidade: estudantes das faculdades de direito"}]
+  - id: homonimo-de-prenome
+    referent: "quem tem o mesmo prenome que outra pessoa; xará"
+    forms: [{form: tocaio, states: [RS], entry: Tocaio}]
+  - id: negocio-ilicito
+    referent: "fraude; compra e venda de coisa furtada"
+    forms: [{form: muamba, states: [CE], entry: Muamba, note: "e outras províncias do Norte"}]
+  - id: briga-desordem
+    referent: "briga forte, desordem"
+    other_senses: [pipoco]
+    forms: [{form: pipoco, states: [PE, PB, RN], entry: Pipoco}]
+  - id: empresa-arriscada
+    referent: "empresa arriscada"
+    forms: [{form: capilossada, states: [PB, RN], entry: Capilossada}]
+  - id: surra
+    referent: "surra"
+    forms: [{form: fubeca, states: [MG], entry: Fubéca}]
+  - id: repreensao-em-publico
+    referent: "repreensão dada em público a uma criança"
+    forms: [{form: carão, states: [SE], entry: Carão}]
+  # ------------------------------------------------ the sense of 1889 is not the usual sense today
+  - id: contrabandista-de-diamantes
+    referent: "quem catava diamantes às escondidas em distrito proibido"
+    other_senses: [garimpeiro]
+    forms: [{form: garimpeiro, states: [MG], entry: Garimpeiro, note: "o autor já o dá como nome de outros tempos"}]
+  - id: homem-armado-que-ostenta-valentia
+    referent: "homem que carrega armas em excesso e ostenta valentia"
+    other_senses: [cangaceiro]
+    forms: [{form: cangaceiro, states: [CE], entry: Cangaceiro}]
+  - id: gado-que-foge-para-o-mato
+    referent: "gado que foge para o mato e vive solto"
+    other_senses: [chimarrão]
+    forms: [{form: chimarrão, states: [RS], entry: Chimarrão, note: "o verbete também registra o mate sem açúcar"}]
+  - id: trabalhador-de-estancia
+    referent: "homem contratado para o serviço do campo em fazenda de criação"
+    other_senses: [peão]
+    forms: [{form: peão, states: [RS], entry: Peão, note: "em outras províncias, domador de cavalos"}]
+  - id: jogo-atletico-de-origem-africana
+    referent: "jogo atlético trazido pelos africanos; também quem o pratica"
+    other_senses: [capoeira]
+    forms: [{form: capoeira, states: [RJ], entry: Capoeira}]
+  - id: cerimonia-clandestina-de-escravizados
+    referent: "reunião clandestina de escravizados com cerimônia religiosa, descrita com hostilidade pelo autor"
+    forms: [{form: canjerê, states: [MG], entry: Canjerê}]
+  # ------------------------------------------------ land, work, food, objects
+  - id: fazenda-de-gado
+    referent: "fazenda de criação de gado"
+    other_senses: [estância]
+    forms: [{form: estância, states: [RS], entry: Estancia}]
+  - id: lombada-extensa-de-campo
+    referent: "lombada extensa coberta de pasto"
+    forms: [{form: coxilha, states: [RS], entry: Coxilha}]
+  - id: subida-ingreme
+    referent: "ladeira, subida íngreme"
+    forms: [{form: repecho, states: [RS], entry: Repecho}]
+  - id: terreno-muito-acidentado
+    referent: "terreno muito acidentado, de subidas e descidas íngremes"
+    forms: [{form: ingurunga, states: [BA], entry: Ingurunga}]
+  - id: rio-pequeno-navegavel
+    referent: "rio pequeno ou riacho navegável; canal estreito entre ilhas"
+    forms: [{form: igarapé, states: [PA], entry: Igarapé}]
+  - id: mata-alagada
+    referent: "pântano coberto de mata"
+    forms: [{form: igapó, states: [PA], entry: Igapó}]
+  - id: braco-estreito-de-rio-grande
+    referent: "braço estreito de um rio grande, entre ilhas"
+    forms: [{form: paranamirim, states: [AM], entry: Paranamirim}]
+  - id: vento-sudoeste-frio
+    referent: "vento do sudoeste, seco e muito frio, no inverno depois da chuva"
+    forms: [{form: minuano, states: [RS], entry: Minuano}]
+  - id: cavalo-bom
+    referent: "cavalo bom"
+    other_senses: [pingo]
+    forms: [{form: pingo, states: [RS], entry: Pingo}]
+  - id: animal-bravio
+    referent: "bravio, falando de animal; por extensão, pessoa áspera"
+    forms: [{form: chucro, states: [RS], entry: Chucro}]
+  - id: bolsa-de-couro-na-cinta
+    referent: "bolsa de couro presa à cinta, para dinheiro e objetos pequenos"
+    forms: [{form: guaiaca, states: [RS], entry: Guayaca}]
+  - id: alongar
+    referent: "alongar, tornar mais comprido"
+    forms: [{form: encompridar, states: [RS], entry: Encompridar}]
+  - id: carne-assada-na-brasa
+    referent: "pedaço de carne assada na brasa"
+    forms: [{form: churrasco, states: [RS], entry: Churrasco}]
+  - id: chifre
+    referent: "chifre"
+    other_senses: [binga]
+    forms: [{form: binga, states: [BA], entry: Binga, note: "sertão da Bahia"}]
+  - id: bordado-de-crivo
+    referent: "trabalho de agulha, o crivo"
+    forms: [{form: lavarinto, states: [CE], entry: Lavarinto, note: "e outras províncias do Norte"}]
+  - id: brincadeira-de-cabra-cega
+    referent: "brincadeira de cabra-cega"
+    forms: [{form: batepandé, states: [SE], entry: Batepandé}]
+  - id: brinquedo-de-bater-com-a-palma
+    referent: "brinquedo leve, de palha de milho, que se bate com a palma da mão"
+    forms: [{form: peteca, states: [SP], entry: Peteca}]
+  - id: bolinho-de-feijao-frito-no-dende
+    referent: "bolinho de massa de feijão frito em azeite de dendê"
+    forms: [{form: acarajé, states: [BA, RJ], entry: Acarajé}]
+  - id: massa-de-feijao-em-folha
+    referent: "massa de feijão cozida e temperada, envolta em folha de bananeira"
+    forms: [{form: abará, states: [BA, RJ], entry: Abará}]
+  - id: bolo-de-arroz-ou-milho-em-folha
+    referent: "bolo de arroz ou de milho moído, envolto em folha de bananeira"
+    forms: [{form: acaçá, states: [BA, RJ], entry: Acassá}]

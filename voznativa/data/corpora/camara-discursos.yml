@@ -1,0 +1,51 @@
+schema_version: 1
+kind: voznativa.corpus_source
+id: camara-discursos
+name: Câmara dos Deputados, floor speeches transcribed by the stenographers (Dados Abertos)
+maintainer: Câmara dos Deputados
+urls:
+  official: https://dadosabertos.camara.leg.br/
+  official_kind: data_host
+identity_terms:
+- Dados Abertos
+- Câmara dos Deputados
+modality: spoken_transcribed
+genres:
+- discurso parlamentar
+regions:
+- BR
+period:
+  from: 2023
+  to: 2024
+  note: the two samples of v0.22; the service holds other years
+license:
+  code: public-domain
+  per_document: false
+  evidence: 'terms read 2026-12-23 (https://www2.camara.leg.br/termo-de-uso-e-politica-de-privacidade, item 29): "Todas
+    as informações publicadas no Portal da Câmara são de domínio público, gratuitas e podem ser reproduzidas desde que
+    citada a fonte ''Câmara dos Deputados'' e a autoria da informação, quando houver. Trechos de textos [...] devem ser
+    citados entre aspas"'
+access:
+  type: open_query
+  note: public API without a key; one query per person and year, three at a time
+relations: []
+status: ACCESS_VERIFIED
+evidence_role: 'spoken Portuguese as stenographers write it down: false alarms and injected slips outside news and
+  science. Not evidence of regional speech: the state is the one that elected the person'
+notes:
+- only speeches marked "Sem revisão do orador" are read; texts handed in writing are left out
+- stenographers edit lightly (hesitations and false starts are mostly gone), so this is not a phonetic record
+privacy:
+  personal_data: true
+  note: public acts of elected people; texts stay outside the repository, and the manifests carry the numeric id of the
+    public record, never a name or a party
+verification:
+  source:
+    date: '2026-12-23'
+    url: https://dadosabertos.camara.leg.br/
+    method: GET of the API page and of the terms of use; licence sentence read
+    result: verified
+  access:
+    date: '2026-12-23'
+    method: list of people of the 57th legislature and one speech per person; sha256 per item in evals/v022/
+    result: data_read

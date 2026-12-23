@@ -232,6 +232,16 @@ entries:
     legitimate: [repetição, frase interrompida, marcadores (“né” / “aí” / “tipo”), concordância variável da fala]
     risks: [apagar turno, normalizar a fala como se fosse escrita sem pedido, atribuir fala a outro]
     fidelity: [atribuição de cada fala, conteúdo de cada turno]
+  # v0.22 G1: written after reading 200 floor speeches of the Câmara dos Deputados (2023 and 2024, evals/v022/): 85 open
+  # or resume with a vocative to the chair, 16 end asking for the record, and some address two audiences at once.
+  - id: discurso-de-plenario
+    family: oral
+    names: [discurso parlamentar, discurso de plenário, discurso em plenário, pronunciamento, pronunciamento parlamentar,
+            fala em plenário, discurso em sessão solene, discurso de tribuna]
+    keep: [a quem cada frase se dirige, vocativo e forma de tratamento de cada destinatário, saudação e agradecimento, pedido de registro ou divulgação da fala]
+    legitimate: [dois tratamentos na mesma fala quando os destinatários são dois (“V.Exa.” a quem preside e “os senhores” ou “vocês” ao público), repetição do vocativo, repetição e anáfora de ênfase, bênção e despedida formulares]
+    risks: [unificar tratamentos de destinatários diferentes, cortar o vocativo como se fosse repetição, transformar fala em nota escrita, suavizar crítica ou acusação]
+    fidelity: [número e ano da proposição, valores, horários, cargos e nomes, posição declarada e voto]
   - id: pedido-formal-informal
     family: cotidiano
     names: [pedido, requerimento, reclamação, solicitação, carta de reclamação, pedido de desculpas, agradecimento]

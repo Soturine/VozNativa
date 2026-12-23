@@ -1,0 +1,925 @@
+{
+ "kind": "voznativa.corpus_manifest",
+ "source": "camara-discursos",
+ "license": "public domain, source cited",
+ "role": "development",
+ "attribution": "Câmara dos Deputados, Dados Abertos (https://dadosabertos.camara.leg.br)",
+ "selection": {
+  "rule": "scripts/v022_build_speech_corpora.py",
+  "seed": 23,
+  "target": 100,
+  "per_state": 8,
+  "min_words": 120,
+  "max_words": 400,
+  "people": 325,
+  "kept": 100,
+  "skipped": {
+   "no_spoken_speech": 91,
+   "state_full": 67
+  },
+  "states": 25,
+  "words": 29515
+ },
+ "items": [
+  {
+   "id": "o24-0001",
+   "speaker_id": 204486,
+   "when": "2024-03-13T20:40",
+   "elected_by": "CE",
+   "words": 395,
+   "band": "medio",
+   "sha256": "4de552262051519f5564e74d17f81ef246c13c6e76f1b3f6470aefc36e1c8c8d"
+  },
+  {
+   "id": "o24-0002",
+   "speaker_id": 136811,
+   "when": "2024-02-21T14:40",
+   "elected_by": "RS",
+   "words": 390,
+   "band": "medio",
+   "sha256": "b9d7c1aa5031d9673fc5a2d7ae2657494322630124192dc40ff858d8892cd697"
+  },
+  {
+   "id": "o24-0003",
+   "speaker_id": 220564,
+   "when": "2024-03-20T15:32",
+   "elected_by": "SE",
+   "words": 345,
+   "band": "medio",
+   "sha256": "c1e7b5dd4f8678d2e416288141c6a8170862c712d2839357c95c24871313a5e7"
+  },
+  {
+   "id": "o24-0004",
+   "speaker_id": 160541,
+   "when": "2024-02-05T15:52",
+   "elected_by": "AL",
+   "words": 397,
+   "band": "medio",
+   "sha256": "8ff894d278247ff1d6a26e79b4365654edfa9ed00557977011346435f23fb709"
+  },
+  {
+   "id": "o24-0005",
+   "speaker_id": 220534,
+   "when": "2024-02-21T20:04",
+   "elected_by": "DF",
+   "words": 174,
+   "band": "medio",
+   "sha256": "5df2356b9974a8c9ddc822eddb42f0f2748daaee31dca7c00d69600d38babf9a"
+  },
+  {
+   "id": "o24-0006",
+   "speaker_id": 228941,
+   "when": "2024-06-11T17:44",
+   "elected_by": "SP",
+   "words": 347,
+   "band": "medio",
+   "sha256": "4f43e51f38a204e2a699b76d2589c3c21304d4fccf0eaaddcd74f6dc4805ce7c"
+  },
+  {
+   "id": "o24-0007",
+   "speaker_id": 141480,
+   "when": "2024-03-13T15:16",
+   "elected_by": "TO",
+   "words": 394,
+   "band": "medio",
+   "sha256": "19c38598a241118c143c6e9fd431d13401f53565924985d3a07cab23da9e2c0a"
+  },
+  {
+   "id": "o24-0008",
+   "speaker_id": 220555,
+   "when": "2024-02-21T17:08",
+   "elected_by": "RS",
+   "words": 385,
+   "band": "medio",
+   "sha256": "f1abe2d89b380f8969e45848c4c8a964ead43bb2b19ace7a4184730a24262618"
+  },
+  {
+   "id": "o24-0009",
+   "speaker_id": 220644,
+   "when": "2024-02-21T16:24",
+   "elected_by": "SP",
+   "words": 311,
+   "band": "medio",
+   "sha256": "964efa0b1fd4f052939d257e13cfa4d56ea91851a1373acfae4428279ed8b6e1"
+  },
+  {
+   "id": "o24-0010",
+   "speaker_id": 141470,
+   "when": "2024-02-27T19:34",
+   "elected_by": "CE",
+   "words": 122,
+   "band": "curto",
+   "sha256": "780417ece666a4b2cb84b2f9e8ad14a7bee468d8944c581c3fd4f2f4eb4676b9"
+  },
+  {
+   "id": "o24-0011",
+   "speaker_id": 220714,
+   "when": "2024-03-12T17:04",
+   "elected_by": "AM",
+   "words": 173,
+   "band": "medio",
+   "sha256": "fb7f997bff8305b7189bec4583c60b1331dea902a24dc0fe371566b36c91e6f2"
+  },
+  {
+   "id": "o24-0012",
+   "speaker_id": 220545,
+   "when": "2024-04-16T18:28",
+   "elected_by": "TO",
+   "words": 154,
+   "band": "medio",
+   "sha256": "55b747db9bf18bb7dc715e2d273427312f1729a79778099a429214d31422f4b2"
+  },
+  {
+   "id": "o24-0013",
+   "speaker_id": 220591,
+   "when": "2024-03-19T17:04",
+   "elected_by": "AC",
+   "words": 202,
+   "band": "medio",
+   "sha256": "b4297860e2fc46e54b219daeaaab3e1996e93532c65993d57373c7d20e474b30"
+  },
+  {
+   "id": "o24-0014",
+   "speaker_id": 220704,
+   "when": "2024-03-19T15:04",
+   "elected_by": "PR",
+   "words": 321,
+   "band": "medio",
+   "sha256": "372898f615aef95367d6a1d7cb1abc9091ced0795dd96b047400a203a7eb0907"
+  },
+  {
+   "id": "o24-0015",
+   "speaker_id": 220615,
+   "when": "2024-02-21T14:32",
+   "elected_by": "RJ",
+   "words": 399,
+   "band": "medio",
+   "sha256": "fd3560fcc32a59fa0419c8f6e987653e382d94f7ceda4f431b12efadcab843bc"
+  },
+  {
+   "id": "o24-0016",
+   "speaker_id": 224117,
+   "when": "2024-06-11T18:04",
+   "elected_by": "RR",
+   "words": 280,
+   "band": "medio",
+   "sha256": "7dcd88b7f91eaeda769240521d515cf0d76acae23e46d0b0654bfb8197cbb22a"
+  },
+  {
+   "id": "o24-0017",
+   "speaker_id": 227310,
+   "when": "2024-02-22T10:28",
+   "elected_by": "MA",
+   "words": 333,
+   "band": "medio",
+   "sha256": "d3cbae12bde33210c64f205b47b3f240250a6d224470dfc8892adeb968727cf3"
+  },
+  {
+   "id": "o24-0018",
+   "speaker_id": 220547,
+   "when": "2024-02-20T20:08",
+   "elected_by": "MS",
+   "words": 290,
+   "band": "medio",
+   "sha256": "4906a2f25ef42787c4a35b4e58926d4538a2f99122422a71a3a89ce822ce3909"
+  },
+  {
+   "id": "o24-0019",
+   "speaker_id": 220588,
+   "when": "2024-06-18T16:12",
+   "elected_by": "AC",
+   "words": 394,
+   "band": "medio",
+   "sha256": "21def30d6ebb1cc0d774c8c4f95929609625d7f2e8ab5a00336012eb55c452f3"
+  },
+  {
+   "id": "o24-0020",
+   "speaker_id": 204455,
+   "when": "2024-02-06T16:00",
+   "elected_by": "RJ",
+   "words": 385,
+   "band": "medio",
+   "sha256": "2b563fbe46306de9fb2468f3c10daea937b035bb58721acf58ddde958ac12399"
+  },
+  {
+   "id": "o24-0021",
+   "speaker_id": 141456,
+   "when": "2024-02-22T11:24",
+   "elected_by": "SP",
+   "words": 286,
+   "band": "medio",
+   "sha256": "a4bf9d1fabc5c96010e7e8621909fec70711598c7c922a9176d39163b21cdc61"
+  },
+  {
+   "id": "o24-0022",
+   "speaker_id": 220533,
+   "when": "2024-02-06T17:32",
+   "elected_by": "DF",
+   "words": 295,
+   "band": "medio",
+   "sha256": "e7838e13e4d5884bb1a7e3cb57d85a7ce0e325ac4f51a3737c26883f157ae9a1"
+  },
+  {
+   "id": "o24-0023",
+   "speaker_id": 204444,
+   "when": "2024-03-13T17:00",
+   "elected_by": "RJ",
+   "words": 168,
+   "band": "medio",
+   "sha256": "c854c7b3d69092d074179b369ced9967f90bc4b167eb70ed0eea0605b5212c1c"
+  },
+  {
+   "id": "o24-0024",
+   "speaker_id": 220580,
+   "when": "2024-03-19T16:24",
+   "elected_by": "AP",
+   "words": 395,
+   "band": "medio",
+   "sha256": "652a8eeacdc6ac1d3f1ce9e7ff1c8a92d1b3420611996b69f7c450c64a17e363"
+  },
+  {
+   "id": "o24-0025",
+   "speaker_id": 220683,
+   "when": "2024-08-13T16:12",
+   "elected_by": "PR",
+   "words": 393,
+   "band": "medio",
+   "sha256": "0720faf5b50f2c8bf62cb6605b02d881c3a9dab749bf8b4841b98257b0985885"
+  },
+  {
+   "id": "o24-0026",
+   "speaker_id": 229069,
+   "when": "2024-06-18T15:08",
+   "elected_by": "SE",
+   "words": 371,
+   "band": "medio",
+   "sha256": "787d0671cfd349b621ab077b9e1a40540b057c014992ad6f6a05ecfcd8ff87da"
+  },
+  {
+   "id": "o24-0027",
+   "speaker_id": 204453,
+   "when": "2024-02-28T17:32",
+   "elected_by": "RN",
+   "words": 255,
+   "band": "medio",
+   "sha256": "44754e5f96ec6cb99abb2cdac63a2a39451cdd596aa489ac99aa5cd0fe8995ed"
+  },
+  {
+   "id": "o24-0028",
+   "speaker_id": 178884,
+   "when": "2024-05-07T15:32",
+   "elected_by": "MA",
+   "words": 358,
+   "band": "medio",
+   "sha256": "cef35c3f6b431b402dc690d2b642903075380d7d3c560044aa93119d8d2c8eff"
+  },
+  {
+   "id": "o24-0029",
+   "speaker_id": 228797,
+   "when": "2024-05-23T09:48",
+   "elected_by": "TO",
+   "words": 267,
+   "band": "medio",
+   "sha256": "43f45c78308fbb2a1183f1e9284cef24aad85f0535433c7aeeae2ecc4f0e2c27"
+  },
+  {
+   "id": "o24-0030",
+   "speaker_id": 141487,
+   "when": "2024-04-10T10:52",
+   "elected_by": "MG",
+   "words": 385,
+   "band": "medio",
+   "sha256": "add869af8fb7b9aa2b84a94cc58ac0c071e19ae03801fe3b9cea9cd60da42928"
+  },
+  {
+   "id": "o24-0031",
+   "speaker_id": 220650,
+   "when": "2024-04-17T18:04",
+   "elected_by": "SP",
+   "words": 391,
+   "band": "medio",
+   "sha256": "66b3bbca711159d6667ac437bb851a61a8082f0713ccd695c7d141b0d287498d"
+  },
+  {
+   "id": "o24-0032",
+   "speaker_id": 178987,
+   "when": "2024-03-06T15:00",
+   "elected_by": "SP",
+   "words": 194,
+   "band": "medio",
+   "sha256": "4454b5f84dc33e0386d16dd2ebcb083f7a45e927af0baee83f20377d674f38e2"
+  },
+  {
+   "id": "o24-0033",
+   "speaker_id": 220688,
+   "when": "2024-03-05T17:12",
+   "elected_by": "PI",
+   "words": 352,
+   "band": "medio",
+   "sha256": "4805f1ea243bb656e2171ff5fe7f0ccd500058ae9ee6ee03ebd78ca388884908"
+  },
+  {
+   "id": "o24-0034",
+   "speaker_id": 206018,
+   "when": "2024-02-27T17:10",
+   "elected_by": "MG",
+   "words": 369,
+   "band": "medio",
+   "sha256": "a362e99f0a04ad285defc2a56d6f6e4fc231f30be21f5751c0d86a1897cc24ea"
+  },
+  {
+   "id": "o24-0035",
+   "speaker_id": 171617,
+   "when": "2024-02-06T20:08",
+   "elected_by": "AL",
+   "words": 347,
+   "band": "medio",
+   "sha256": "f629740d3999a108cfe5f300fd92288c53bb6f42c785592abe15b71e2fcc4723"
+  },
+  {
+   "id": "o24-0036",
+   "speaker_id": 220544,
+   "when": "2024-05-08T15:16",
+   "elected_by": "TO",
+   "words": 354,
+   "band": "medio",
+   "sha256": "c1a9cbd4bcba6aeefb9f69aad778f8f722270aa57de0b36532d90d9549b63ea1"
+  },
+  {
+   "id": "o24-0037",
+   "speaker_id": 74537,
+   "when": "2024-05-21T16:44",
+   "elected_by": "BA",
+   "words": 169,
+   "band": "medio",
+   "sha256": "c1cd8b3ccee02d6747a19970dfdb2a58105e903df958a41ef0a2aaede0054c6b"
+  },
+  {
+   "id": "o24-0038",
+   "speaker_id": 178881,
+   "when": "2024-05-08T15:08",
+   "elected_by": "MA",
+   "words": 399,
+   "band": "medio",
+   "sha256": "32c6eb541d48dc2485692da96b0c0cf72ea2a52cffa858eea6507534c01bcf27"
+  },
+  {
+   "id": "o24-0039",
+   "speaker_id": 73433,
+   "when": "2024-02-20T20:00",
+   "elected_by": "SP",
+   "words": 383,
+   "band": "medio",
+   "sha256": "fdb186047e2a691469c8f81df4ee81dfc679188a45b24c51cede8a8f0d0dfbd0"
+  },
+  {
+   "id": "o24-0040",
+   "speaker_id": 220707,
+   "when": "2024-03-13T15:00",
+   "elected_by": "MA",
+   "words": 170,
+   "band": "medio",
+   "sha256": "365658c2625c301b80f9e780b185cf64e4e9e2f8710f6c59d10b8eb674c4c1bc"
+  },
+  {
+   "id": "o24-0041",
+   "speaker_id": 220607,
+   "when": "2024-03-19T18:48",
+   "elected_by": "RJ",
+   "words": 126,
+   "band": "curto",
+   "sha256": "f198c267b114bbdc2165e47b9376d2e0d3f815d67cb080a62bcbf414965e8ce0"
+  },
+  {
+   "id": "o24-0042",
+   "speaker_id": 220561,
+   "when": "2024-02-27T11:38",
+   "elected_by": "SE",
+   "words": 392,
+   "band": "medio",
+   "sha256": "e3e30fbe5264f2d8fad9c00d3a863160bad9e2942fd6d18e7a243a82e3ff61b5"
+  },
+  {
+   "id": "o24-0043",
+   "speaker_id": 178943,
+   "when": "2024-04-09T16:36",
+   "elected_by": "RJ",
+   "words": 166,
+   "band": "medio",
+   "sha256": "2a4bf12f8cfb7218a35561062a15495201f03bf5c3e95d7f522a129b0f140087"
+  },
+  {
+   "id": "o24-0044",
+   "speaker_id": 220625,
+   "when": "2024-03-06T17:16",
+   "elected_by": "MG",
+   "words": 399,
+   "band": "medio",
+   "sha256": "c2188427d50b9d0491a80a57c0a4688db98dc67757c1469c54753332abec5f58"
+  },
+  {
+   "id": "o24-0045",
+   "speaker_id": 228042,
+   "when": "2024-03-20T16:52",
+   "elected_by": "CE",
+   "words": 359,
+   "band": "medio",
+   "sha256": "5bdcca51bad96f348aede92f69c7a5382f73f3ec0a44a88e184d00cb7c9dc26e"
+  },
+  {
+   "id": "o24-0046",
+   "speaker_id": 235869,
+   "when": "2024-02-27T21:10",
+   "elected_by": "AM",
+   "words": 129,
+   "band": "curto",
+   "sha256": "c96cfc7dab9fb80cb64dd3944f004d063a950c7757a5452a3ef4f1dc4d448c33"
+  },
+  {
+   "id": "o24-0047",
+   "speaker_id": 123086,
+   "when": "2024-05-28T20:32",
+   "elected_by": "PI",
+   "words": 385,
+   "band": "medio",
+   "sha256": "80751e9278d1ecb9901f60120b87891413af6611b188698ab5b996ad829bb13e"
+  },
+  {
+   "id": "o24-0048",
+   "speaker_id": 220602,
+   "when": "2024-05-15T15:40",
+   "elected_by": "RJ",
+   "words": 383,
+   "band": "medio",
+   "sha256": "312761e09331b37490a027797ff3857cff3fb0c0d7c239dd83b531ea68432a68"
+  },
+  {
+   "id": "o24-0049",
+   "speaker_id": 116379,
+   "when": "2024-02-06T19:08",
+   "elected_by": "SC",
+   "words": 390,
+   "band": "medio",
+   "sha256": "a10bedf7e092d1030617346c59a65d70ccabb02e1a19a2ed05e0639e4f59b93b"
+  },
+  {
+   "id": "o24-0050",
+   "speaker_id": 204541,
+   "when": "2024-04-23T19:16",
+   "elected_by": "CE",
+   "words": 347,
+   "band": "medio",
+   "sha256": "80b6c7c347c13302ce7601e1f73f8e6b3d1869150669231648ec96548086161b"
+  },
+  {
+   "id": "o24-0051",
+   "speaker_id": 220613,
+   "when": "2024-02-20T18:24",
+   "elected_by": "RJ",
+   "words": 306,
+   "band": "medio",
+   "sha256": "6b8e8ac7fc39a2728eefdb25ef0674f7a043567cb77f46c9e8ed4e01094d152a"
+  },
+  {
+   "id": "o24-0052",
+   "speaker_id": 204365,
+   "when": "2024-02-21T19:36",
+   "elected_by": "SC",
+   "words": 130,
+   "band": "curto",
+   "sha256": "57b9cf1b4afd707efbdbf171af1ffa24332c969719391c20fe157ea1b998922f"
+  },
+  {
+   "id": "o24-0053",
+   "speaker_id": 74273,
+   "when": "2024-03-06T19:28",
+   "elected_by": "SP",
+   "words": 145,
+   "band": "curto",
+   "sha256": "d30ac555a7a525009da285d597321d4abe0ac1a4192fee9087a9f15584d305f6"
+  },
+  {
+   "id": "o24-0054",
+   "speaker_id": 143632,
+   "when": "2024-05-07T19:48",
+   "elected_by": "CE",
+   "words": 323,
+   "band": "medio",
+   "sha256": "5086c5935448fc1151411e1636254af18059dea8801695564dd476b04db1fc22"
+  },
+  {
+   "id": "o24-0055",
+   "speaker_id": 160569,
+   "when": "2024-04-17T17:04",
+   "elected_by": "BA",
+   "words": 273,
+   "band": "medio",
+   "sha256": "d94f92af1c88b822f96c775c17e1c2f8caa8574598f67638807b4b44b7a5e9ea"
+  },
+  {
+   "id": "o24-0056",
+   "speaker_id": 204504,
+   "when": "2024-05-22T17:04",
+   "elected_by": "SP",
+   "words": 210,
+   "band": "medio",
+   "sha256": "02d17fc1d9421ed716cdb4b74bfd56bb61d58c503dcd5f81092fb740b7b0a420"
+  },
+  {
+   "id": "o24-0057",
+   "speaker_id": 220617,
+   "when": "2024-12-10T16:52",
+   "elected_by": "RJ",
+   "words": 323,
+   "band": "medio",
+   "sha256": "f0f42a254ea22ab46c05f506ebce534ccd4ff0baacb6f95a17380276fdbd9036"
+  },
+  {
+   "id": "o24-0058",
+   "speaker_id": 204412,
+   "when": "2024-02-22T09:56",
+   "elected_by": "GO",
+   "words": 169,
+   "band": "medio",
+   "sha256": "9c8bbb1cc8846c4c359be93b7ee936a5b6dad41e8d61e2bcf9f0af792930a4b7"
+  },
+  {
+   "id": "o24-0059",
+   "speaker_id": 74398,
+   "when": "2024-03-06T18:12",
+   "elected_by": "RS",
+   "words": 237,
+   "band": "medio",
+   "sha256": "a94b6df87b1f46dee70cbaefd0bccdf3580e2e99abf46e8ec3bedb3e04910b17"
+  },
+  {
+   "id": "o24-0060",
+   "speaker_id": 220610,
+   "when": "2024-02-22T12:36",
+   "elected_by": "RO",
+   "words": 394,
+   "band": "medio",
+   "sha256": "fbb373f53c3f249995a9d7f0bfb5f23c94bdf83a2affd4fc142bfdc706bfd6b0"
+  },
+  {
+   "id": "o24-0061",
+   "speaker_id": 204351,
+   "when": "2024-04-10T15:16",
+   "elected_by": "MS",
+   "words": 242,
+   "band": "medio",
+   "sha256": "19698e96595006cc6e422e9de59d6a709aecd2df8f9fa2c889bbaf4cb1f545b0"
+  },
+  {
+   "id": "o24-0062",
+   "speaker_id": 98615,
+   "when": "2024-04-16T15:08",
+   "elected_by": "SC",
+   "words": 394,
+   "band": "medio",
+   "sha256": "9c6c5b5f3338530e891de7a2bbb09bb257421dc525e79641f35343897e42173f"
+  },
+  {
+   "id": "o24-0063",
+   "speaker_id": 220553,
+   "when": "2024-06-04T16:20",
+   "elected_by": "RS",
+   "words": 373,
+   "band": "medio",
+   "sha256": "0bdfb91eada530bf789a54f63cc3ece55bde44393380ea977db5bbc1c9d9cfb3"
+  },
+  {
+   "id": "o24-0064",
+   "speaker_id": 227800,
+   "when": "2024-02-27T17:42",
+   "elected_by": "MG",
+   "words": 381,
+   "band": "medio",
+   "sha256": "e3bca52eb616f79894727eb58c0911ad6ae391d098c37fd2aea3024512e3326b"
+  },
+  {
+   "id": "o24-0065",
+   "speaker_id": 69871,
+   "when": "2024-02-27T21:10",
+   "elected_by": "BA",
+   "words": 129,
+   "band": "curto",
+   "sha256": "c96cfc7dab9fb80cb64dd3944f004d063a950c7757a5452a3ef4f1dc4d448c33"
+  },
+  {
+   "id": "o24-0066",
+   "speaker_id": 220629,
+   "when": "2024-02-21T18:44",
+   "elected_by": "MG",
+   "words": 274,
+   "band": "medio",
+   "sha256": "4694a1efc3c5eb31f7a930a3252873fd76d7e59cdef5c6f23ad8956aecac7009"
+  },
+  {
+   "id": "o24-0067",
+   "speaker_id": 178929,
+   "when": "2024-03-06T14:40",
+   "elected_by": "PR",
+   "words": 180,
+   "band": "medio",
+   "sha256": "2ad4c7a3c156966235bafd811c3a93f7791711a0f24ec5bf2a5d06987cc0e9cb"
+  },
+  {
+   "id": "o24-0068",
+   "speaker_id": 128760,
+   "when": "2024-02-21T17:40",
+   "elected_by": "MA",
+   "words": 393,
+   "band": "medio",
+   "sha256": "452928f4cb713fab637e786724d0076047c715f7f0f0acedfee6b1daa89686ab"
+  },
+  {
+   "id": "o24-0069",
+   "speaker_id": 62881,
+   "when": "2024-04-24T19:28",
+   "elected_by": "CE",
+   "words": 388,
+   "band": "medio",
+   "sha256": "b3068b580d342e64f09ea8e7f6e67a490532b68e7cdbaacf931bf3468ce1ec37"
+  },
+  {
+   "id": "o24-0070",
+   "speaker_id": 178896,
+   "when": "2024-07-09T20:44",
+   "elected_by": "MG",
+   "words": 183,
+   "band": "medio",
+   "sha256": "9af2f6262bde31d9207c491115986100decf7ea87f3436eea17d095d926d11e2"
+  },
+  {
+   "id": "o24-0071",
+   "speaker_id": 220668,
+   "when": "2024-02-06T16:48",
+   "elected_by": "PE",
+   "words": 395,
+   "band": "medio",
+   "sha256": "b3e06dff43b7aef54e2601ba3a09d61c2adb217736e311d1e1eac89be712f14f"
+  },
+  {
+   "id": "o24-0072",
+   "speaker_id": 220672,
+   "when": "2024-03-20T16:20",
+   "elected_by": "PA",
+   "words": 147,
+   "band": "curto",
+   "sha256": "c860280a133e421a6c934ee11eb51eb66d44360dbf6744cdd9dc0b135467a2c0"
+  },
+  {
+   "id": "o24-0073",
+   "speaker_id": 74374,
+   "when": "2024-02-06T19:52",
+   "elected_by": "MS",
+   "words": 373,
+   "band": "medio",
+   "sha256": "fdca41ad6df1f2c00c4bf09fe6656ffc9c45ea8f2e60f48187d2597794ce27e6"
+  },
+  {
+   "id": "o24-0074",
+   "speaker_id": 204407,
+   "when": "2024-02-21T18:08",
+   "elected_by": "RS",
+   "words": 375,
+   "band": "medio",
+   "sha256": "ed33b8dd1e1c4ed68931e65946298a442c3e4cae4386ebc564ea6b8774312946"
+  },
+  {
+   "id": "o24-0075",
+   "speaker_id": 221378,
+   "when": "2024-02-21T16:40",
+   "elected_by": "RS",
+   "words": 380,
+   "band": "medio",
+   "sha256": "710013ba80eb2f3da47531b10bee0e6b8eac760352c4b9d7d3aee4a9b29efddd"
+  },
+  {
+   "id": "o24-0076",
+   "speaker_id": 204445,
+   "when": "2024-03-20T20:40",
+   "elected_by": "RN",
+   "words": 339,
+   "band": "medio",
+   "sha256": "12b46afbff8cdad944e4df118748cd0bca9dfcb8ddc1ce420114730d95f0b1d0"
+  },
+  {
+   "id": "o24-0077",
+   "speaker_id": 178966,
+   "when": "2024-02-21T17:04",
+   "elected_by": "SC",
+   "words": 395,
+   "band": "medio",
+   "sha256": "42d2835b4e4d719338b9e5f96cc676aee7a661b6df9927b45dc86d27b674929c"
+  },
+  {
+   "id": "o24-0078",
+   "speaker_id": 178887,
+   "when": "2024-02-28T20:08",
+   "elected_by": "MA",
+   "words": 372,
+   "band": "medio",
+   "sha256": "123b36389e8fb03a6410f1eca6c5435fe9ca0269f389f9d6914e2020378c55af"
+  },
+  {
+   "id": "o24-0079",
+   "speaker_id": 74585,
+   "when": "2024-04-24T14:32",
+   "elected_by": "MG",
+   "words": 285,
+   "band": "medio",
+   "sha256": "0116c373424eb8af8a91347ec47cc681d177eb5fa910c7030b5682112b747273"
+  },
+  {
+   "id": "o24-0080",
+   "speaker_id": 160632,
+   "when": "2024-03-26T14:00",
+   "elected_by": "MG",
+   "words": 201,
+   "band": "medio",
+   "sha256": "cf499ba3c139a4f93b4ae1daab001cec434edd4f3d3552f203237777aa331edd"
+  },
+  {
+   "id": "o24-0081",
+   "speaker_id": 230088,
+   "when": "2024-10-08T16:12",
+   "elected_by": "CE",
+   "words": 208,
+   "band": "medio",
+   "sha256": "6fb10a28d97a3a4f3998b830c08a3b3af91c55cefdc9f9ca5bd83a208a450d80"
+  },
+  {
+   "id": "o24-0082",
+   "speaker_id": 220687,
+   "when": "2024-03-06T18:56",
+   "elected_by": "MA",
+   "words": 186,
+   "band": "medio",
+   "sha256": "01c0a33f70d30dc515e8dcc45b1cae558c1c94aeb076c625fbe91a008747b809"
+  },
+  {
+   "id": "o24-0083",
+   "speaker_id": 204364,
+   "when": "2024-02-20T21:20",
+   "elected_by": "TO",
+   "words": 229,
+   "band": "medio",
+   "sha256": "2497745e171ca7ee3e44a1b53bc4556ef9649bd6725985b7362c8a5937a6490e"
+  },
+  {
+   "id": "o24-0084",
+   "speaker_id": 220660,
+   "when": "2024-05-07T15:16",
+   "elected_by": "CE",
+   "words": 133,
+   "band": "curto",
+   "sha256": "74d04d9818a3bcf27cafa79b340fb3d0c3a494736768d246e194154094b02dd3"
+  },
+  {
+   "id": "o24-0085",
+   "speaker_id": 204427,
+   "when": "2024-03-21T11:20",
+   "elected_by": "PE",
+   "words": 367,
+   "band": "medio",
+   "sha256": "afb1014a1c9a3cf6357f0a36db58761cdbc908ff95000829a3011fd883b0321e"
+  },
+  {
+   "id": "o24-0086",
+   "speaker_id": 157130,
+   "when": "2024-02-27T20:26",
+   "elected_by": "PE",
+   "words": 135,
+   "band": "curto",
+   "sha256": "07be7e3696f1b419ca66b64103b176c1de5152a30e897aea62bdacc550de5c5d"
+  },
+  {
+   "id": "o24-0087",
+   "speaker_id": 160673,
+   "when": "2024-04-09T15:48",
+   "elected_by": "RS",
+   "words": 396,
+   "band": "medio",
+   "sha256": "2825ba797f4f4f5bfa94dab8715b172600f3352f1e2a13fc3678ac97f1d47150"
+  },
+  {
+   "id": "o24-0088",
+   "speaker_id": 139285,
+   "when": "2024-02-22T10:20",
+   "elected_by": "BA",
+   "words": 379,
+   "band": "medio",
+   "sha256": "e44277aacf877eb9f52ae14a27afaec03b818349c0c28483c1881a0286dad69b"
+  },
+  {
+   "id": "o24-0089",
+   "speaker_id": 178993,
+   "when": "2024-05-07T14:12",
+   "elected_by": "TO",
+   "words": 177,
+   "band": "medio",
+   "sha256": "d6e929d8dd43421aee12dc29b078e931fb70ab7e816b318628222e33c9aabb3b"
+  },
+  {
+   "id": "o24-0090",
+   "speaker_id": 220708,
+   "when": "2024-02-06T19:20",
+   "elected_by": "BA",
+   "words": 387,
+   "band": "medio",
+   "sha256": "0c2ef85465f56f059a26b27247cab888dae7f7d5b57a9a32dc2ef62a2ba11f9d"
+  },
+  {
+   "id": "o24-0091",
+   "speaker_id": 204426,
+   "when": "2024-05-22T16:32",
+   "elected_by": "PE",
+   "words": 149,
+   "band": "curto",
+   "sha256": "cddbc308f5e1d7052db1b2ce01bf7d134be2a3548ddd9a6fb85ee77a11d09ec3"
+  },
+  {
+   "id": "o24-0092",
+   "speaker_id": 209189,
+   "when": "2024-02-21T15:28",
+   "elected_by": "BA",
+   "words": 306,
+   "band": "medio",
+   "sha256": "9fe28cc3b436bdcb56d8eb0c0bc7dea5b6a2df9e37cb2f7139970ca34f2426f8"
+  },
+  {
+   "id": "o24-0093",
+   "speaker_id": 220529,
+   "when": "2024-02-06T17:24",
+   "elected_by": "ES",
+   "words": 137,
+   "band": "curto",
+   "sha256": "592b06f8bd1c581de04281774f568ad7b77fcbda4e847b0a23374c168884aa61"
+  },
+  {
+   "id": "o24-0094",
+   "speaker_id": 66385,
+   "when": "2024-10-29T09:46",
+   "elected_by": "PI",
+   "words": 397,
+   "band": "medio",
+   "sha256": "cc00391a89b56845cfc4b9b521465e36a7077ec0227331157b89e643cdc9b59f"
+  },
+  {
+   "id": "o24-0095",
+   "speaker_id": 123756,
+   "when": "2024-10-17T12:32",
+   "elected_by": "AC",
+   "words": 180,
+   "band": "medio",
+   "sha256": "87b96204f0d3130fc247c66555b9a1c8a35494bf3bda31176487dba0d6caa5dc"
+  },
+  {
+   "id": "o24-0096",
+   "speaker_id": 205865,
+   "when": "2024-02-06T19:32",
+   "elected_by": "PR",
+   "words": 124,
+   "band": "curto",
+   "sha256": "d02a0a8ba69510b7f55583868aeaef925c39a0a7a56fbc4f72cf253d14b03b84"
+  },
+  {
+   "id": "o24-0097",
+   "speaker_id": 204391,
+   "when": "2024-02-06T16:20",
+   "elected_by": "GO",
+   "words": 256,
+   "band": "medio",
+   "sha256": "6c948ce0c9ca31b3584d9edfe204de0528312633eb2bb5dc9a9b116b1d174b99"
+  },
+  {
+   "id": "o24-0098",
+   "speaker_id": 204355,
+   "when": "2024-03-26T14:48",
+   "elected_by": "ES",
+   "words": 373,
+   "band": "medio",
+   "sha256": "c74be483ee0c83a5d958412eda9bb5fec7e93a077731325d8cfbea8a9234b7b3"
+  },
+  {
+   "id": "o24-0099",
+   "speaker_id": 166402,
+   "when": "2024-11-27T15:00",
+   "elected_by": "GO",
+   "words": 343,
+   "band": "medio",
+   "sha256": "010801cfd65d103729fdf676ae5bdfd23e815da755a60ce1653cf13e84252f3b"
+  },
+  {
+   "id": "o24-0100",
+   "speaker_id": 204566,
+   "when": "2024-05-07T15:08",
+   "elected_by": "MA",
+   "words": 376,
+   "band": "medio",
+   "sha256": "e244b45bcee792895cc0d6a94b4274e37838fa3a6e32d226c7fddd1c8cb01fd0"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+schema_version: 1
+kind: voznativa.corpus_source
+id: beaurepaire-rohan-1889
+name: Beaurepaire-Rohan, Diccionario de vocabulos brazileiros (1889)
+maintainer: Internet Archive (scans of the Bibliothèque Sainte-Geneviève and of the New York Public Library)
+urls:
+  official: https://archive.org/details/DELTA53514FA
+  official_kind: data_host
+identity_terms:
+- Beaurepaire-Rohan
+modality: written
+genres:
+- dicionário
+regions:
+- BR
+period:
+  from: 1889
+  to: 1889
+license:
+  code: public-domain
+  per_document: false
+  public_domain_basis: 'BR: the author died in 1894 (Lei 9.610/1998, art. 41: 70 years from 1 January after death)'
+  evidence: 'item metadata read 2026-12-23: rights "domaine public", licence URL Public Domain Mark 1.0; the second scan
+    (diccionariodevo00rohagoog) is marked NOT_IN_COPYRIGHT'
+access:
+  type: open_download
+  note: machine-read text (OCR) of each scan, one file each; both are noisy, so an entry is used only when they agree
+relations: []
+status: ACCESS_VERIFIED
+evidence_role: 'dated regional vocabulary for the atlas (109 records, 19 states): presence recorded by a lexicographer,
+  never a frequency and never present-day use'
+notes:
+- the senses in the atlas are written by this project; the dictionary's text is not copied
+- the author's comments on people reflect his time and are not repeated
+privacy:
+  personal_data: false
+  note: published reference work of 1889
+verification:
+  source:
+    date: '2026-12-23'
+    url: https://archive.org/details/DELTA53514FA
+    method: item metadata of both scans (title, author with dates, year, rights)
+    result: verified
+  access:
+    date: '2026-12-23'
+    method: OCR text of both scans read; every entry in the atlas set checked in the two readings
+    result: data_read

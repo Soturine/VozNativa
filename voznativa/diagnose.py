@@ -400,6 +400,13 @@ _FAZER_FIX = {"fazem": "faz", "faziam": "fazia", "fizeram": "fez", "farão": "fa
 _CRASE = re.compile(r"\bà\s+(partir\b|pé\b|cavalo\b|prazo\b|ele\b|eles\b|você\b|vocês\b|"
                     r"[^\W\d_]+(?:ar|er|ir)\b)", re.I)
 _CRASE_FEMININE_ER = frozenset({"mulher", "colher"})   # feminine nouns ending like an infinitive
+# v0.22 P3 (v0.21 conference, "refere-se à regular participação"): a word in -ar/-er/-ir before a feminine noun is an
+# adjective ("à singular moléstia"); crase before an adjective exists only with a feminine noun after it
+_FEMININE_NOUN_END = re.compile(r"(?:a|ção|são|dade|gem|ude|ice|ie|ez|ise)$")
+# a determiner after the infinitive is its object ("à usar a", "à fazer uma", "à ver nossa")
+_FEMININE_DETERMINERS = frozenset("a à da na pela uma numa duma sua minha tua nossa vossa dela esta essa aquela desta "
+                                  "dessa daquela nesta nessa naquela toda cada outra alguma nenhuma certa qualquer tal "
+                                  "mesma própria".split())
 # v0.10 CP4 (V010-GAP-09). "daqui há" mixes the future preposition with the past "há": a spelling
 # error in any written register (controls: "daqui a dois dias", "há doze anos").
 _DAQUI_HA = re.compile(r"\b(daqui)\s+(há)\b", re.I)
@@ -430,6 +437,13 @@ _PREPOSITION_NOT_NOUN = _PREPOSITIONS | {"durante", "mediante", "exceto", "sob"}
 # plural verb right after the word, with no punctuation between, makes it a subject noun phrase instead ("os chamou e
 # as menina vieram"); after a comma it starts the next clause ("que os oprime e os explora, incorporam").
 _COORDINATORS = frozenset({"e", "ou", "nem"})
+# v0.22 P4 (v0.21 conference, "e os coloca na condição", "e as transforma em agressoras"): after "e"/"mas"/"ou", an
+# "os"/"as" before a word in -a/-e followed by a preposition of place or goal is the clitic. "de", "com", "para",
+# "por" and "sobre" stay out: in the development corpora a noun is what precedes them ("e as falhas com"). No verb
+# ends in -çõe/-sõe, the stem of a noun ("as variaçõe em")
+_P4_COORDINATORS = frozenset({"e", "mas", "ou"})
+_PLACE_PREPOSITION = frozenset("em na no nas nos ao aos à às".split())
+_NOUN_STEM_IN_OE = re.compile(r"[çstx]õe$")
 _THIRD_SINGULAR_END = re.compile(r"[ae]$")
 # v0.21 N3 (v0.20 conference, "a superação das dificuldades ... as qualifica"): the derivational verbal suffixes
 # -ificar and -izar in the third singular, unaccented; adjectives with this spelling carry an accent ("específica")
@@ -524,6 +538,11 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                         and not _looks_plural_verb(after)):
                     clitic_at.add(k)
                     continue        # v0.17 K3: the coordinated pronoun ("que os oprime e os explora")
+                if (previous in _P4_COORDINATORS and not nominal and after in _PLACE_PREPOSITION
+                        and _THIRD_SINGULAR_END.search(tokens[k + 1].group(0).lower())
+                        and not _NOUN_STEM_IN_OE.search(tokens[k + 1].group(0).lower())):
+                    clitic_at.add(k)
+                    continue        # v0.22 P4: "e os coloca na condição", "e as transforma em agressoras"
             elif low not in _PLURAL_DETERMINERS:
                 continue
             elif (low in {"todos", "todas"} and k and tokens[k - 1].group(0).lower() in {"a", "para"}
@@ -640,6 +659,13 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
             target = m.group(1).lower()
             if target in _CRASE_FEMININE_ER:
                 continue
+            if target != "partir" and m.group(1)[:1].isupper() and m.group(0)[0] == "à":
+                continue        # v0.22 P3: a name mid-sentence ("à Guiomar")
+            after = re.match(r"[ \t]+([^\W\d_]+)", s.text[m.end():])
+            if (target != "partir" and _INFINITIVE.search(target) and after and after.group(1).islower()
+                    and _FEMININE_NOUN_END.search(after.group(1)) and after.group(1) not in _FUNCTION_WORDS
+                    and after.group(1) not in _FEMININE_DETERMINERS):
+                continue        # v0.22 P3: an adjective before a feminine noun ("à regular participação")
             grave = m.group(0)[0]
             add("crase", s.start + m.start(), s.start + m.start() + 1, grave,
                 f"'{grave} {m.group(1)}': no crase before a masculine word, a pronoun or a verb",

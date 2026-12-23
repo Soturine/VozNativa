@@ -406,7 +406,7 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [x] diagnóstico: pronome antes de particípio, clítico depois de "todos", prefixo à parte, "haver-se", "e e-mails"
 - [x] teste ao vivo da Skill num pedido regional e histórico, com e sem Skill
 - [x] conferência única, congelado contra novo: nenhum critério falhou
-- [ ] atlas histórico (evidência datada antes de 1994)
+- [x] atlas histórico (evidência datada antes de 1994): um dicionário de 1889 (v0.22); de 1889 a 1994 continua sem fonte
 - [ ] para a estável: revisão humana cega, holdout independente
 
 ## v0.21.0 — release candidate `0.21.0rc1` (`docs/releases/v0.21/`)
@@ -414,7 +414,19 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [x] diagnóstico: clítico antes de verbo com sufixo -ifica/-iza ("as qualifica")
 - [x] conferência única, congelado contra novo: nenhum critério falhou
 - [ ] para a estável: revisão humana cega, holdout independente
-- [ ] próxima rodada, se pedida: crase antes de adjetivo em -ar com correção automática ("à regular"); clítico depois de "e" ("e os coloca")
+- [x] próxima rodada: crase antes de adjetivo em -ar com correção automática ("à regular"); clítico depois de "e" ("e os coloca") (v0.22)
+
+## v0.22.0 — release candidate `0.22.0rc1` (`docs/releases/v0.22/`)
+- [x] nono conjunto de conferência, escolhido por regra antes de qualquer leitura (notícias e artigos científicos de 2016)
+- [x] diagnóstico: crase antes de adjetivo ou nome próprio em -ar/-er/-ir; clítico depois de "e", "mas" e "ou"
+- [x] atlas histórico: 109 registros de 1889, 19 estados, com o sentido da época
+- [x] estrato de fala: discursos de plenário de 2023 e 2024
+- [x] fidelidade: hora escrita "14h30min"
+- [x] fontes históricas nomeadas pelo mantenedor: termos lidos e registrados
+- [ ] para a estável: revisão humana cega, holdout independente
+- [x] conferência única, congelado contra novo: nenhum critério falhou
+- [ ] pendências da conferência: nome científico depois de parêntese ("(Coturnix coturnix)"), com correção automática; placar ("1x0") não protegido
+- [ ] depende de fonte licenciada: conversa espontânea, comunidades digitais, regionalidade do século XX
 
 ## Research track — Optional Model / Adapter
 - [x] arquitetura e gates documentados
