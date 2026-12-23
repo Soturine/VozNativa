@@ -87,13 +87,15 @@ def redact_argv(argv: list[str]) -> list[str]:
 # A name with spaces ("Ana Maria") is a folder when a separator follows it. In
 # running text that is a guess, and it leans to privacy: "/home/ana/x em docs/y"
 # loses the words in between. It does not cross a file name with an extension, a
-# line break or, in a path written with backslashes, a later "/".
-# An apostrophe between letters ("D'Ávila") belongs to the name; any other quote ends it.
-_CHAR = r"(?:[^\s\\/\"'<>|:]|(?<=\w)'(?=\w))"
+# line break or "e/ou".
+# An apostrophe belongs to the name between letters ("D'Ávila") or next to a separator
+# ("Santos'\"); any other quote ends it.
+_CHAR = r"(?:[^\s\\/\"'<>|:]|(?<=\w)'(?=[\w\\/])|(?<=[\\/])'(?=\w))"
 _NAME = rf"{_CHAR}+"
 _NOT_A_FILE = rf"(?!{_CHAR}*\.[A-Za-z]\w{{0,3}} )"
-_FOLDER = rf"(?:{_NAME}[\\/]|{_NAME}(?: +{_NAME})+\\)"
-_SLASH_FOLDER = rf"(?:{_NAME}[\\/]|(?:{_NOT_A_FILE}{_NAME} +)+{_NAME}[\\/])"
+_SPACED = rf"(?:{_NOT_A_FILE}{_NAME} +)+(?!(?:e/ou|and/or)\b){_NAME}[\\/]"
+_FOLDER = rf"(?:{_NAME}[\\/]|{_NAME}(?: +{_NAME})+\\|{_SPACED})"
+_SLASH_FOLDER = rf"(?:{_NAME}[\\/]|{_SPACED})"
 _ABS_PATH = re.compile(rf"(?:(?:(?<!\w)[A-Za-z]:\\|(?<![\w\\])\\\\){_FOLDER}+"
                        rf"|(?<!\w)[A-Za-z]:/{_SLASH_FOLDER}+"
                        rf"|(?<![\w/])/(?!/){_NAME}[\\/]{_SLASH_FOLDER}*)({_CHAR}*)")

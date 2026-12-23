@@ -181,11 +181,27 @@ class RedactionHelpers(unittest.TestCase):
                 self.assertEqual(strip_paths(f"--arquivo={path}"), "--arquivo=<path>/model.py")
                 self.assertEqual(strip_paths(f"erro em {path}: falhou"), "erro em <path>/model.py: falhou")
 
+    def test_separators_may_change_after_a_name_with_spaces(self):
+        from voznativa.redact import strip_paths
+        for path in (r"C:\Users\Ana Maria/x/model.py", r"C:\Users\ana/Meus Projetos/model.py",
+                     r"C:\Meus Projetos/Ana Maria\x/model.py", r"\\servidor\Ana Maria/x/model.py"):
+            with self.subTest(path=path):
+                self.assertEqual(strip_paths(path), "<path>/model.py")
+                self.assertEqual(strip_paths(f"erro em {path}: falhou"), "erro em <path>/model.py: falhou")
+        for text, expected in (
+                (r"C:\a\m.py em 10/12/2026", "<path>/m.py em 10/12/2026"),
+                (r"C:\a\m.py e docs/nota.md", "<path>/m.py e docs/nota.md"),
+                ("/home/ana/pasta e/ou arquivo", "<path>/pasta e/ou arquivo"),
+                (r"C:\a\folder and/or file", "<path>/folder and/or file")):
+            with self.subTest(text=text):
+                self.assertEqual(strip_paths(text), expected)
+
     def test_a_folder_name_may_have_an_apostrophe(self):
         from voznativa.redact import strip_paths
         for path in (r"C:\Users\D'Ávila\x\model.py", "C:/Users/D'Ávila/x/model.py", "/home/D'Ávila/x/model.py",
                      r"C:\Users\Ana D'Ávila\x\model.py", "/Users/Ana D'Ávila/caixa d'água/model.py",
-                     r"\\servidor\D'Ávila\model.py"):
+                     r"\\servidor\D'Ávila\model.py", r"C:\Users\D'Ávila'\x\model.py", "/home/Ana D'Ávila'/x/model.py",
+                     r"C:\Users\'t Ávila\x\model.py"):
             with self.subTest(path=path):
                 self.assertEqual(strip_paths(path), "<path>/model.py")
                 self.assertEqual(strip_paths(f"erro em '{path}': falhou"), "erro em '<path>/model.py': falhou")
