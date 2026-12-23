@@ -50,5 +50,18 @@ class PartilhaTheNoun(unittest.TestCase):
         self.assertEqual([m["text"] for m in ptbr.variant_markers("Vamos partilhar a conta.")], ["partilhar"])
 
 
+class RepeatedBeforeACompound(unittest.TestCase):
+    """v0.20 M4 (seventh conference set): "e e-mails" was a repeated word with an auto-fix that deleted the "e"."""
+
+    def kinds(self, text):
+        return [(d["type"], d["text"]) for d in diagnose(text)["diagnostics"] if d["type"] == "repeated_word"]
+
+    def test_defect_the_second_word_starts_a_compound(self):
+        self.assertEqual(self.kinds("A secretaria enviou cartas e e-mails aos alunos."), [])
+
+    def test_control_a_doubled_word_is_still_a_slip(self):
+        self.assertEqual(self.kinds("A secretaria enviou cartas e e mensagens aos alunos."), [("repeated_word", "e e")])
+
+
 if __name__ == "__main__":
     unittest.main()

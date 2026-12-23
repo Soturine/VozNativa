@@ -215,7 +215,10 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
         same = re.escape(m.group(1))
         run = (re.match(r"[ \t]+" + same + r"\b", text[m.end():], re.I)
                or re.search(r"(?<![\w-])" + same + r"[ \t]+$", text[:m.start()], re.I))
-        if (word in LEGIT_REPEATS or symbol or label or name_follows or symbol_before or run
+        # v0.20 M4 (seventh conference set, "os telefones e e-mails"): the second word starts a hyphenated compound
+        # ("e-mails", "pré-escola"), so it is a different word; the auto-fix would delete the conjunction
+        compound = text[m.end():m.end() + 1] == "-"
+        if (word in LEGIT_REPEATS or symbol or label or name_follows or symbol_before or run or compound
                 or (m.group(1)[:1].isupper() and second[:1].isupper())):
             # reduplicated names ("Dee Dee", "Boutros Boutros-Ghali"), grammatical pairs, symbols ("x x")
             continue
