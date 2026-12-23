@@ -28,15 +28,16 @@ Os da [v0.15](../v0.15/EXECUTION_STATE.md#estados), incluindo `FRESH_HOLDOUT`, e
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | N0 | P0 | abertura: fila, caminho de evidência da CI e branch | DONE | este documento; `docs/releases/v0.21/EXECUTION_STATE.md` em `EVIDENCE_PATHS`, com teste |
-| N1 | P0 | oitavo conjunto de conferência, escolhido por regra antes de qualquer correção: notícias depois das 840 páginas já usadas e ciência de 2017 | READY | — |
-| N2 | P0 | plano congelado antes da primeira medida no conjunto novo | READY | — |
-| N3 | P0 | diagnóstico de concordância: clítico antes de verbo em -a com sufixo verbal ("as qualifica", conferência da v0.20) | READY | condição registrada na v0.20: um sinal que não seja só a terminação |
-| N4 | P0 | conferência única no conjunto novo: código congelado contra o novo | READY | — |
+| N1 | P0 | oitavo conjunto de conferência, escolhido por regra antes de qualquer correção: notícias depois das 840 páginas já usadas e ciência de 2017 | DONE | regra `e724427`; 120 notícias e 120 artigos SciELO 2017, sem sobreposição; manifestos `337d057` |
+| N2 | P0 | plano congelado antes da primeira medida no conjunto novo | DONE | [PLAN](PLAN.md), `67f47f7` (= código congelado) |
+| N3 | P0 | diagnóstico de concordância: clítico antes de verbo em -a com sufixo verbal ("as qualifica", conferência da v0.20) | TESTED_LOCAL | `344fcbb`; desenvolvimento em dezesseis corpora e no estrato histórico: só o falso alarme visado some, nenhum erro injetado perdido, R9 idêntico; o oitavo conjunto não tem o padrão: conferido só no desenvolvimento |
+| N4 | P0 | conferência única no conjunto novo: código congelado contra o novo | DONE | uma vez, congelado `67f47f7` contra o novo `344fcbb` (worktree): os seis critérios passam; erros injetados, sinais, gênero, planner e R9 idênticos; 8 sinais lidos: 5 reais, 3 falsos alarmes ("à regular", com correção automática; "e os coloca"; "e as transforma"), registrados sem correção. Evidência: `v021-m4` |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | herdado |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o N1 não o substitui |
-| H3 | — | herdados sem mudança: B4 condensação; B9 Codex e Gemini; "e as reúne"; composto sem hífen com substantivo ("os conta próprias"); P3 com uma pista fraca sozinha (`sci-0048`); atlas histórico (A3 da v0.20) | BLOCKED (medição; hosts; léxico; fonte) | herdado |
+| H3 | — | herdados sem mudança: B4 condensação; B9 Codex e Gemini; "e as reúne" (agora com "e os coloca" e "e as transforma" do N4); crase antes de adjetivo em -ar ("à regular", N4); composto sem hífen com substantivo ("os conta próprias"); P3 com uma pista fraca sozinha (`sci-0048`); atlas histórico (A3 da v0.20) | BLOCKED (medição; hosts; léxico; fonte) | herdado |
 | E1 | P0 | qualificação final, CI manual e merge; candidata se houver mudança de produto | READY | — |
 
 ## Log
 
 - 23/12/2026: N0. Rodada aberta a partir de `main` `7ac7cd6`, a pedido do mantenedor.
+- 23/12/2026: N1–N4. Oitavo conjunto por regra; plano congelado; N3 no desenvolvimento (suíte 1868, R9 idêntico nos dezessete corpora); conferência única com os seis critérios aprovados. Evidência em `../v012-integral-evidence/v021-*`.

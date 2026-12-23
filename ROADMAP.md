@@ -409,6 +409,13 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] atlas histórico (evidência datada antes de 1994)
 - [ ] para a estável: revisão humana cega, holdout independente
 
+## v0.21.0 — release candidate `0.21.0rc1` (`docs/releases/v0.21/`)
+- [x] oitavo conjunto de conferência, escolhido por regra antes de qualquer leitura (notícias e artigos científicos de 2017)
+- [x] diagnóstico: clítico antes de verbo com sufixo -ifica/-iza ("as qualifica")
+- [x] conferência única, congelado contra novo: nenhum critério falhou
+- [ ] para a estável: revisão humana cega, holdout independente
+- [ ] próxima rodada, se pedida: crase antes de adjetivo em -ar com correção automática ("à regular"); clítico depois de "e" ("e os coloca")
+
 ## Research track — Optional Model / Adapter
 - [x] arquitetura e gates documentados
 - [ ] candidate generation + reranking

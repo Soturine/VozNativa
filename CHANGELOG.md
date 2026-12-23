@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.21.0rc1 — release candidate (2026-12-23; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.21/EXECUTION_STATE.md`; plan frozen before the measures in `docs/releases/v0.21/PLAN.md`; results in `docs/releases/v0.21/AUDIT.md`.
+
+### Fixed
+- `diagnose`, plural agreement: "os"/"as" before a verb with an unaccented derivational suffix of -ificar or -izar (-ifica, -iza), not after a preposition, is the clitic ("a superação das dificuldades as qualifica"); other endings in -a ("as técnica") and accented adjectives ("as específica") are still errors.
+
+### Added
+- `scripts/v021_build_conference_corpora.py`: an eighth conference set chosen by rule before any text is read (120 Wikinotícias pages after the 840 already used, 120 SciELO articles of 2017). Manifests in `evals/v021/`.
+- `scripts/experiments/v021_conference.py`: the v0.20 measures, with the historical stratum as development.
+
+### Measured
+- Development, sixteen corpora and the historical stratum: injected slips identical by type; only the targeted false alarm goes, with the planner edit it caused; offline campaign identical.
+- One conference on the eighth set, frozen code against new: all six criteria pass; injected slips, published signals (5 real, 3 false alarms), genres, planner and offline campaign identical. The rule was confirmed in development only (the set has no case). New patterns recorded, not fixed: a crase before an adjective in -ar read as an infinitive, with an auto-fix ("à regular participação"); a clitic after "e" before a verb in -a ("e os coloca").
+
 ## 0.20.0rc1 — release candidate (2026-12-22; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. This round groups the consolidation mandate (atlas and periods, genres, a historical corpus stratum, a live test of the Skill, diagnosis) instead of one version per grammatical case. Queue in `docs/releases/v0.20/EXECUTION_STATE.md`; plan frozen before the measures in `docs/releases/v0.20/PLAN.md`; results in `docs/releases/v0.20/AUDIT.md`; promise matrix delta in `docs/releases/v0.20/PROMISE_MATRIX.md`.
