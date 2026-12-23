@@ -6,8 +6,10 @@ Release candidate, not stable: blind human review and an independent holdout rem
 
 ### Fixed
 - `diagnose`, plural agreement: "os"/"as" before a verb with an unaccented derivational suffix of -ificar or -izar (-ifica, -iza), not after a preposition, is the clitic ("a superação das dificuldades as qualifica"); other endings in -a ("as técnica") and accented adjectives ("as específica") are still errors.
+- `redact.strip_paths` (PR #21, #23, merged on `main` during the round): folder names no longer leak from recorded runs and error messages when a folder starts with a digit, an accented capital or a symbol (`2026-cliente`, `Área`); names with spaces (`Ana Maria`) are removed when a separator follows, and in running text this can also remove words between a path and a later slash.
 
 ### Added
+- Upstream maintenance policy (PR #20, merged on `main` during the round): `references/MANUTENCAO_UPSTREAM.md`, linked from `SKILL.md`, says how a defect found during real use is reproduced, routed, fixed and integrated. It grants no authority by itself. Documentation only.
 - `scripts/v021_build_conference_corpora.py`: an eighth conference set chosen by rule before any text is read (120 Wikinotícias pages after the 840 already used, 120 SciELO articles of 2017). Manifests in `evals/v021/`.
 - `scripts/experiments/v021_conference.py`: the v0.20 measures, with the historical stratum as development.
 

@@ -81,13 +81,31 @@ def redact_argv(argv: list[str]) -> list[str]:
 
 
 # Absolute paths (C:\..., \\server\..., /home/...) reveal user names and folder
-# layouts; a redacted run keeps only the file name.
-_ABS_PATH = re.compile(r"(?:(?<![\w])[A-Za-z]:[\\/]|(?<![\w\\])\\\\|(?<![\w/])/(?!/))"
-                       r"(?:[A-Za-z_.~$][^\s\\/\"'<>|:]*[\\/])+([^\s\\/\"'<>|:]*)")
+# layouts; a redacted run keeps only the file name. A folder may start with any
+# character ("2026-cliente", "Área"). A path that starts with a single slash needs
+# a letter somewhere, so "/10/2026" stays a date.
+# A name with spaces ("Ana Maria") is a folder when a separator follows it. In
+# running text that is a guess, and it leans to privacy: "/home/ana/x em docs/y"
+# loses the words in between. It does not cross a file name with an extension, a
+# line break or, in a path written with backslashes, a later "/".
+_NAME = r"[^\s\\/\"'<>|:]+"
+_NOT_A_FILE = r"(?![^\s\\/\"'<>|:]*\.[A-Za-z]\w{0,3} )"
+_FOLDER = rf"(?:{_NAME}[\\/]|{_NAME}(?: +{_NAME})+\\)"
+_SLASH_FOLDER = rf"(?:{_NAME}[\\/]|(?:{_NOT_A_FILE}{_NAME} +)+{_NAME}[\\/])"
+_ABS_PATH = re.compile(rf"(?:(?:(?<!\w)[A-Za-z]:\\|(?<![\w\\])\\\\){_FOLDER}+"
+                       rf"|(?<!\w)[A-Za-z]:/{_SLASH_FOLDER}+"
+                       rf"|(?<![\w/])/(?!/){_NAME}[\\/]{_SLASH_FOLDER}*)([^\s\\/\"'<>|:]*)")
+
+
+def _file_name_only(match: re.Match[str]) -> str:
+    path = match.group(0)
+    if path.startswith("/") and not any(c.isalpha() for c in path):
+        return path
+    return "<path>/" + match.group(1)
 
 
 def strip_paths(text: str) -> str:
-    return _ABS_PATH.sub(lambda m: "<path>/" + m.group(1), text)
+    return _ABS_PATH.sub(_file_name_only, text)
 
 
 def scrub_message(message: str | None, texts: list[str] = (), limit: int = 300) -> str | None:
