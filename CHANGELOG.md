@@ -1,10 +1,27 @@
 # Changelog
 
-## Unreleased
+## 0.22.0rc1 — release candidate (2026-12-23; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.22/EXECUTION_STATE.md`; plans committed before the measures they govern in `docs/releases/v0.22/PLAN.md` and `PLAN_CONSOLIDATION.md`; results in `docs/releases/v0.22/AUDIT.md`; promise matrix delta in `docs/releases/v0.22/PROMISE_MATRIX.md`.
 
 ### Fixed
-- `redact.strip_paths`: folder names with an apostrophe (`D'Ávila`) no longer leak from recorded runs and error messages. In error messages, paths are now removed before quoted material is masked, because that apostrophe was taken for a closing quote.
-- `redact.strip_paths`: also a name with an apostrophe next to a separator (`Santos'`) and, in a path that starts with backslashes, a name with spaces followed by `/`. "e/ou" after a path is kept.
+- `diagnose`, crase: after "à", a word in -ar/-er/-ir followed by a feminine noun is an adjective ("à regular participação"), and a capitalized one inside a sentence is a name ("à Guiomar"). The auto-fix no longer removes a correct crase there. "à partir" and "à" before an infinitive are still errors.
+- `diagnose`, plural agreement: "os"/"as" after "e", "mas" or "ou", before a word in -a or -e that a preposition of place or goal follows, is the clitic ("e os coloca na condição").
+- `compare`, `ledger` and the gates: a clock time or duration written with minutes ("14h30min", "20h10m", "2min10s") is protected; before, a rewrite could change it unnoticed.
+- `redact.strip_paths` (PR #24, merged on `main` during the round): folder names with an apostrophe (`D'Ávila`) no longer leak from recorded runs and error messages. In error messages, paths are now removed before quoted material is masked, because that apostrophe was taken for a closing quote.
+- `redact.strip_paths` (PR #25, idem): also a name with an apostrophe next to a separator (`Santos'`) and, in a path that starts with backslashes, a name with spaces followed by `/`. "e/ou" after a path is kept.
+
+### Added
+- Atlas: 109 regional records of 1889 from 19 states (Beaurepaire-Rohan, public domain), each with the same province mark in two independent scans. They answer only when the requested period is equally old (`--period 1889`); `regional check` then shows `recorded_here` and the sense of the time. They carry no share, and `suggest` offers nothing new. `coverage` counts them apart, as `historical`.
+- Genre catalogue: `discurso-de-plenario`, a floor speech with several addressees in one text.
+- Corpus registry: CHLP-HistLing (unavailable), LHisPB, Beaurepaire-Rohan 1889 and the speeches of the Chamber of Deputies; the terms of PHPB, PHPB Hub and Tycho Brahe read and recorded. 45 sources.
+- `scripts/v022_build_conference_corpora.py` (ninth conference set: 120 Wikinotícias pages, 120 SciELO articles of 2016), `scripts/v022_build_speech_corpora.py` (100 floor speeches of 2024 and 100 of 2023), `scripts/v022_community_counts.py` and `scripts/experiments/v022_conference.py`. Manifests in `evals/v022/`; no corpus text in the repository.
+
+### Measured
+- Development, nineteen corpora: injected slips identical by type; ten false alarms go and no new signal appears; offline campaign without plan or metamorphic change.
+- One conference on the ninth set, frozen code against new: no criterion fails; injected slips, published signals (4 real, 2 false alarms), genres, planner and offline campaign identical. The set has no case of either rule, so both were confirmed in development only. Recorded, not fixed: a species name after a parenthesis ("(Coturnix coturnix)") is taken for a repeated word, with an auto-fix; a changed score ("1x0") goes unnoticed.
+- Transcribed floor speeches: 3 signals in 100 texts of 2024 (1 real) and 4 in 100 texts of 2023 (2 real), all suggestions. The clock-time fix came after both sets had been read and is recorded as not conferred on new speech.
+- Not done: spontaneous conversation, digital communities and regional evidence between 1889 and 1994 (no licensed source); human review and an independent holdout.
 
 ## 0.21.0rc1 — release candidate (2026-12-23; not on PyPI)
 
