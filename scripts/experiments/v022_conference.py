@@ -49,11 +49,13 @@ CORPORA = {"fire-trial": "~/.voznativa/fire-trial/items.jsonl", "news": "~/.vozn
            "news-eighth": "~/.voznativa/fire-trial-news-eighth/items.jsonl",
            "science-2017": "~/.voznativa/fire-trial-science-2017/items.jsonl",
            "news-ninth": "~/.voznativa/fire-trial-news-ninth/items.jsonl",
-           "science-2016": "~/.voznativa/fire-trial-science-2016/items.jsonl"}
+           "science-2016": "~/.voznativa/fire-trial-science-2016/items.jsonl",
+           "speech-2024": "~/.voznativa/fire-trial-speech-2024/items.jsonl",
+           "speech-2023": "~/.voznativa/fire-trial-speech-2023/items.jsonl"}
 # corpora whose planner sentences are extracted (the historical stratum too, as in the v0.20 C1 measure)
 SCIENTIFIC = {"science", "science-2023", "science-2022", "science-2021", "science-2020", "science-2019", "science-2018",
-              "science-2017", "science-2016", "history"}
-CONFERENCE = {"news-ninth", "science-2016"}
+              "science-2017", "science-2016", "history", "speech-2024", "speech-2023"}
+CONFERENCE = {"news-ninth", "science-2016", "speech-2023"}
 
 
 def genres(path: str) -> dict:
