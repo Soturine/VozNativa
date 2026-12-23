@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Upstream maintenance policy: `references/MANUTENCAO_UPSTREAM.md`, linked from `SKILL.md`, says how a defect found during real use is reproduced, routed, fixed and integrated. It grants no authority by itself. Documentation only.
+
 ## 0.20.0rc1 — release candidate (2026-12-22; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. This round groups the consolidation mandate (atlas and periods, genres, a historical corpus stratum, a live test of the Skill, diagnosis) instead of one version per grammatical case. Queue in `docs/releases/v0.20/EXECUTION_STATE.md`; plan frozen before the measures in `docs/releases/v0.20/PLAN.md`; results in `docs/releases/v0.20/AUDIT.md`; promise matrix delta in `docs/releases/v0.20/PROMISE_MATRIX.md`.
