@@ -48,7 +48,7 @@ Vale a regra de parada da v0.22: só vira correção o padrão com três ou mais
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | herdado |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
 | H3 | — | herdados sem mudança: B4 condensação; B9 Codex e Gemini; composto sem hífen com substantivo; P3 do planner com uma pista fraca sozinha; fontes licenciadas de conversa, comunidades digitais e regionalidade entre 1889 e 1994 | BLOCKED (medição; hosts; léxico; fonte) | herdado |
-| E1 | P0 | qualificação final, CI manual e merge | IN_PROGRESS | versão `0.23.0rc1` preparada; faltam CI, merge, tag e pre-release |
+| E1 | P0 | qualificação final, CI manual e merge | IN_PROGRESS | PR #27; CI manual #148 (8/8, `602bf8e`); faltam merge, tag e pre-release |
 
 ## Log
 
@@ -56,3 +56,4 @@ Vale a regra de parada da v0.22: só vira correção o padrão com três ou mais
 - 23/12/2026: T2 a T5. Plano congelado em `d9aab7e`; as três correções em `dc501b0`, com teste vermelho antes; suíte 1914 passed.
 - 23/12/2026: o mantenedor autorizou encerrar a rodada depois da CI e publicar a tag e a pre-release.
 - 23/12/2026: T1 e T6. Conferência única nos quatro conjuntos: nenhum critério falhou, e nenhuma correção veio depois. O achado mais sério fica registrado: a correção automática tira a crase certa de "relacionadas à escolar".
+- 23/12/2026: CI manual #148 em `602bf8e`, 8/8; registrada em `evals/qualification/external.json`.
