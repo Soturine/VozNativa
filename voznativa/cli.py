@@ -181,7 +181,15 @@ def cmd_regional(args):
     if args.region:
         # v0.14: the atlas speaks for attested forms the packs do not cover (option, ambiguous or abstain)
         from .atlas import NON_EXCLUSIVE, in_text
-        result["atlas"] = {"place": args.region, "referents": in_text(text, args.region), "note": NON_EXCLUSIVE}
+        result["atlas"] = {"place": args.region, "period": args.period,
+                           "referents": in_text(text, args.region, period=args.period), "note": NON_EXCLUSIVE}
+        # v0.20 (live test Q1): the top-level status is the packs' only; an agent read "abstain" there and missed
+        # an atlas option. The summary names both sources.
+        refs = result["atlas"]["referents"]
+        result["summary"] = {"packs": result["status"], "atlas": {r["referent_id"]: r["status"] for r in refs},
+                             "read": "two sources: the packs' status above, and the atlas per referent; an atlas "
+                                     "option stands when the packs abstain, and the author's form still wins "
+                                     "unless the request asks for the place's form"}
     _emit(result)
     return 0
 
@@ -1024,7 +1032,7 @@ def build_parser() -> argparse.ArgumentParser:
     q.add_argument("--referent", help="referent id or words of its description")
     q.add_argument("--place", help="state (UF), capital, state name, macro region, named region, or a smaller place "
                                    "with its state ('Petrolina, PE')")
-    q.add_argument("--period", help="year, range (1920-1960) or 'século XIX'")
+    q.add_argument("--period", help="year, range (1920-1960), 'século XIX' or 'atual'")
     q.add_argument("--modality", choices=("spoken", "written"))
     q.set_defaults(func=cmd_atlas)
     q = sa.add_parser("suggest", help="most frequent attested form for a referent in an explicitly requested place "
@@ -1166,6 +1174,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--genre")
     p.add_argument("--channel")
     p.add_argument("--profile", help="Voice Profile JSON: forms the author uses win over the pack")
+    p.add_argument("--period", help="period the text is set in or written for (1950, 1920-1960, 'século XIX', "
+                   "'atual' for today): atlas evidence outside it gives no option")
     p.set_defaults(func=cmd_regional)
 
     p = sub.add_parser("drift", help="voice drift across windows or against a profile")

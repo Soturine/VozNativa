@@ -109,10 +109,13 @@ class EvidenceIsNotExclusivity(unittest.TestCase):
 
     def test_coverage_names_states_without_evidence(self):
         cov = atlas.coverage()
-        # v0.15: PE gained capital data (Recife, F5); TO is still outside every source
-        self.assertIn("TO", cov["states_without_evidence"])
+        # v0.15: PE gained capital data (Recife, F5). v0.20: the ALiB interior set of QSL 85 reaches TO and the
+        # interior of PE; DF is still outside every source, and AC has capital data only
+        self.assertIn("DF", cov["states_without_evidence"])
+        self.assertNotIn("TO", cov["states_without_evidence"])
         self.assertNotIn("RS", cov["states_without_evidence"])
-        self.assertIn("PE", cov["states_with_capital_only"])
+        self.assertIn("AC", cov["states_with_capital_only"])
+        self.assertNotIn("PE", cov["states_with_capital_only"])
         self.assertNotIn("RS", cov["states_with_capital_only"])
 
 

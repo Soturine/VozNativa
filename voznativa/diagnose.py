@@ -176,7 +176,8 @@ def _d(cls, kind, severity, confidence, start, end, text, message, impact, actio
 
 def _artistic(context: dict | None, text: str) -> bool:
     from .longform import literary_policy
-    genre = ((context or {}).get("genre") or {}).get("value", "unknown")
+    from .router import genre_value
+    genre = genre_value(context)
     conservative = bool(((context or {}).get("protections") or {}).get("conservative"))
     return literary_policy(text, genre, conservative=conservative)["policy"] != "default"
 
@@ -214,7 +215,10 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
         same = re.escape(m.group(1))
         run = (re.match(r"[ \t]+" + same + r"\b", text[m.end():], re.I)
                or re.search(r"(?<![\w-])" + same + r"[ \t]+$", text[:m.start()], re.I))
-        if (word in LEGIT_REPEATS or symbol or label or name_follows or symbol_before or run
+        # v0.20 M4 (seventh conference set, "os telefones e e-mails"): the second word starts a hyphenated compound
+        # ("e-mails", "pré-escola"), so it is a different word; the auto-fix would delete the conjunction
+        compound = text[m.end():m.end() + 1] == "-"
+        if (word in LEGIT_REPEATS or symbol or label or name_follows or symbol_before or run or compound
                 or (m.group(1)[:1].isupper() and second[:1].isupper())):
             # reduplicated names ("Dee Dee", "Boutros Boutros-Ghali"), grammatical pairs, symbols ("x x")
             continue
@@ -319,6 +323,13 @@ _NOUN_IN_EM = frozenset("homem ordem jovem nuvem refém armazém desdém vintém
                         "ninguém bem trem".split())
 _PRONOUN_DETERMINERS = frozenset("todos todas muitos muitas poucos poucas outros outras alguns algumas vários "
                                  "várias diversos diversas esses essas estes estas aqueles aquelas tais".split())
+# v0.20 M3 (v0.19 conference, "tendo alguns assinalado"): in a compound tense with the subject after the auxiliary,
+# the pronoun sits between a form of ter/haver (a closed list) and a masculine singular participle. Without the
+# auxiliary the ending says nothing: many nouns end in -ado or -ido ("alguns resultado" stays an error).
+_TER_HAVER = frozenset("ter tendo tido tem têm tinha tinham tive teve tivemos tiveram tiver tiverem tivesse tivessem "
+                       "tenha tenham terá terão teria teriam terem haver havendo havia haviam há hão houve houveram "
+                       "houver houverem houvesse houvessem haja hajam haverá haverão haveria haveriam haverem".split())
+_MASCULINE_PARTICIPLE = re.compile(r"(?:ado|ido|ito|eito|osto|erto)$")
 _NOUN_IN_AO = frozenset("mão irmão cidadão órgão órfão cão pão chão grão mamão limão sertão alemão "
                         "cristão pagão capitão escrivão".split())
 _PREP_BEFORE_ARTICLE = frozenset("de em para com por sobre entre sem até após contra perante todos todas".split())
@@ -334,7 +345,9 @@ _NOT_A_NOUN = frozenset(
     "acima abaixo adiante atrás aqui ali lá cá além aquém dentro fora perto longe "
     # v0.19 L3: the closed class of adverbs of time ("Esses agora terão", "todos hoje"); "tarde" and "logo" are
     # nouns too ("as tarde", "os logo") and stay out
-    "agora hoje ontem amanhã outrora nunca jamais cedo enfim".split())
+    "agora hoje ontem amanhã outrora nunca jamais cedo enfim "
+    # v0.20: the intensifier before an adverb or adjective ("outras bastante tardiamente"); plural "bastantes" agrees
+    "bastante".split())
 _NUMBER_WORDS = re.compile(r"\d")
 # integral round (I-18, published texts of three corpora): what follows a plural determiner and is not a noun, by word
 # class, never by a list of nouns or verbs. A closed class (pronouns, demonstratives, contractions, a few adverbs) by
@@ -360,7 +373,11 @@ _FOREIGN_SPELLING = re.compile(r"[kwy]|th")
 # v0.19 L3 (v0.18 conference, "as big techs"): a plural with a consonant other than "n" before the final "s" is one
 # no Portuguese word has ("techs", "foods", "chips"); after it, the word before is the modifier of a foreign compound
 _FOREIGN_PLURAL = re.compile(r"[^\Waeiouáéíóúâêôãõàns]s$")
-_LATIN_PLURAL = frozenset("loci foci stimuli alumni nuclei radii fungi bacilli taxa genera corpora strata".split())
+# v0.20 C1 (historical stratum, "seus pseudo Irmãos"): a prefix written apart from its noun is invariable; the
+# plural is on the next word. Only when that word is plural, so "os pseudo irmão" is still an error.
+_SEPARATE_PREFIX = frozenset("pseudo ex vice recém pré pós pró semi neo anti auto mini multi ultra extra super".split())
+_LATIN_PLURAL = frozenset("loci foci stimuli alumni nuclei radii fungi bacilli taxa genera corpora strata "
+                          "amici".split())       # v0.20: "os amici curiae" (law abstracts)
 # A paroxytone ending in an unstressed diphthong carries a written accent before it ("família", "prévia", "início",
 # "água"); the imperfect in -ia never does ("fazia", "copia"). Such a word is a noun or an adjective, so "as prévia"
 # after "que" is an article again (an F1 miss of v0.15: the -ia of the imperfect hid it).
@@ -489,6 +506,10 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                 if k and previous not in _PREP_BEFORE_ARTICLE and (attracted or verb_next):
                     clitic_at.add(k)
                     continue
+                if (previous in {"todos", "todas"} and previous[-2] != low[0] and not nominal
+                        and not s.text[tokens[k - 1].end():tokens[k].start()].strip()):
+                    clitic_at.add(k)
+                    continue        # v0.20 C1: "todos as observem": "todos os" is an article, "todos as" is not
                 if _INFINITIVE.search(tokens[k + 1].group(0).lower()):
                     clitic_at.add(k)
                     continue        # the object pronoun before an infinitive ("para os apreciar", "as unir")
@@ -504,6 +525,10 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
             elif (low in {"todos", "todas"} and k and tokens[k - 1].group(0).lower() in {"a", "para"}
                     and not s.text[tokens[k - 1].end():tokens[k].start()].strip()):
                 continue        # v0.19 L3: the object pronoun ("que tanto emocionaram a todos trouxe")
+            elif (low in _PRONOUN_DETERMINERS and k and tokens[k - 1].group(0).lower() in _TER_HAVER
+                    and _MASCULINE_PARTICIPLE.search(noun.lower())
+                    and not s.text[tokens[k - 1].end():tokens[k].start()].strip()):
+                continue        # v0.20 M3: the subject of a compound tense ("tendo alguns assinalado")
             word = noun.lower()
             if word in _FUNCTION_WORDS or fold(word) in _NOT_A_NOUN:
                 continue        # "todos lhe", "todas naquela", "seus cinqüenta", "os della"
@@ -513,6 +538,10 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                                         or _FOREIGN_PLURAL.search(tokens[k + 2].group(0).lower())) and \
                     not s.text[tokens[k + 1].end():tokens[k + 2].start()].strip():
                 continue        # v0.17 K3: the modifier of a foreign compound ("dos serial killers", "os smart watches")
+            if (word in _SEPARATE_PREFIX and k + 2 < len(tokens)
+                    and tokens[k + 2].group(0).lower().endswith("s")
+                    and not s.text[tokens[k + 1].end():tokens[k + 2].start()].strip()):
+                continue        # v0.20 C1: a separate prefix before a plural ("seus pseudo Irmãos", "os ex alunos")
             if _ADVERB_IN_MENTE.match(word):
                 continue        # v0.18 K3: "dos aproximadamente", "as simplesmente"
             if (low in _SENTENCE_START_ONLY or low in _PRONOUN_DETERMINERS) and (
@@ -545,6 +574,8 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                                                          if not _PARTICIPLE.search(m.group(2))]:
             if m.start(1) in seen_haver:
                 continue
+            if re.search(r"\b[Ss]e\s+$", s.text[:m.start(1)]):
+                continue        # v0.20 C1: pronominal "haver-se" (behave): "com que se houveram os Ministros"
             seen_haver.add(m.start(1))
             verb = m.group(1)
             fix = _HAVER_FIX[verb.lower()]
@@ -636,8 +667,8 @@ def _grounding(text: str, facts: list[str] | None, context: dict | None) -> dict
     mismatch; a value absent from every source is no_evidence (never false)."""
     if not facts:
         return {"status": "not_requested", "diagnostics": []}
-    genre = ((context or {}).get("genre") or {}).get("value")
-    if genre == "literary":
+    from .router import genre_value
+    if genre_value(context) == "literary":
         return {"status": "skipped_fiction", "diagnostics": []}
     from .spans import HARD_TYPES, extract
     source_spans = [s for f in facts for s in extract(f) if s.type in HARD_TYPES]

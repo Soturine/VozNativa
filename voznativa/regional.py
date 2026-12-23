@@ -72,6 +72,15 @@ def normalize_region(code: str | None) -> dict | None:
     if raw.upper() in STATES:
         macro = next(m for m, s in MACRO_REGIONS.items() if raw.upper() in s)
         return {"code": raw.upper(), "kind": "state", "states": [raw.upper()], "macro_region": macro}
+    # v0.20 (live test Q1): a capital, a state name or "Porto Alegre, RS" resolves to its state through the atlas's
+    # resolver; the input is kept, and the pack applies at state granularity (never finer than its evidence)
+    from .atlas import resolve_place
+    place = resolve_place(code)
+    if place and place.get("state"):
+        uf = place["state"]
+        macro = next(m for m, s in MACRO_REGIONS.items() if uf in s)
+        return {"code": uf, "kind": "state", "states": [uf], "macro_region": macro, "input": code.strip(),
+                "granularity": place["granularity"]}
     return {"code": raw, "kind": "unknown", "states": []}
 
 

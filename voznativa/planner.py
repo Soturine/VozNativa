@@ -35,7 +35,7 @@ from collections import defaultdict
 from . import ledger as ledger_mod
 from . import patterns as patterns_mod
 from . import ptbr
-from .router import explicit_channel, transformation_targets
+from .router import explicit_channel, genre_value, transformation_targets
 from .text import canonical, normalize_surface, sentences
 
 OPS = ("keep", "point_edit", "cut_formula", "sentence_rewrite", "paragraph_rewrite")
@@ -152,7 +152,7 @@ def plan(text: str, context: dict, profile: dict | None = None, explicit: dict |
         if mode not in MODES or mode == "CREATE":
             raise ValueError(f"mode must be one of {[m for m in MODES if m != 'CREATE']}")
     text = canonical(text)
-    genre = context["genre"]["value"]
+    genre = genre_value(context)        # v0.20 G1: "romance histórico" reads as literary
     channel = explicit_channel(context)
     register = context["register"]["value"]
     if report is None:

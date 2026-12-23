@@ -397,7 +397,17 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [x] repetição: série de três ou mais é deliberada
 - [x] conferência única, congelado contra novo: nenhum critério falhou
 - [ ] para a estável: revisão humana cega, holdout independente
-- [ ] próxima rodada: pronome antes de particípio ("tendo alguns assinalado")
+- [x] próxima rodada: pronome antes de particípio ("tendo alguns assinalado") (v0.20)
+
+## v0.20.0 — release candidate `0.20.0rc1` (`docs/releases/v0.20/`)
+- [x] sétimo conjunto de conferência e um estrato histórico (discursos de 1823 a 1979), escolhidos por regra antes de qualquer leitura
+- [x] atlas: período no `in_text` e no `regional check` ("atual" incluído), sentido não conferido, inquérito do interior (ALiB QSL 85)
+- [x] gênero explícito do pedido vale no diagnóstico, no planner e no motor
+- [x] diagnóstico: pronome antes de particípio, clítico depois de "todos", prefixo à parte, "haver-se", "e e-mails"
+- [x] teste ao vivo da Skill num pedido regional e histórico, com e sem Skill
+- [x] conferência única, congelado contra novo: nenhum critério falhou
+- [ ] atlas histórico (evidência datada antes de 1994)
+- [ ] para a estável: revisão humana cega, holdout independente
 
 ## Research track — Optional Model / Adapter
 - [x] arquitetura e gates documentados

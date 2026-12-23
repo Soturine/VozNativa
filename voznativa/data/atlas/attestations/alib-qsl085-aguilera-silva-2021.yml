@@ -1,0 +1,102 @@
+# Attestation set (v0.20, atlas). Read from the article's PDF text on 2026-12-22. Two sources are used:
+# - Quadro 1, for the national counts of the interior data;
+# - Quadro 2 and page 5, for the states and regions where each variant was elicited.
+# Values printed only in Gráfico 1 (an image) were not used. Facts and figures are cited; no text of the article or
+# of the atlas is copied.
+#
+# This set records presence, not shares. Quadro 2 names the states where a variant was elicited, without a
+# percentage per state, so every attestation here has share null. ``suggest`` abstains on it by design; ``query``
+# answers where a form was recorded. ``count`` is the national count in the interior network (Quadro 1), repeated on
+# each state of the form; it is not a count for that state.
+schema_version: 1
+kind: voznativa.attestation_set
+id: alib-qsl085-aguilera-silva-2021
+source:
+  id: aguilera-silva-2021
+  citation: "AGUILERA, Vanderci de Andrade; SILVA, Helen Cristina da. As denominações para libélula, no Atlas Linguístico do Brasil: um estudo sobre a motivação dos signos. Alfa: Revista de Linguística, São Paulo, v. 65, e13455, 2021."
+  url: "https://www.scielo.br/j/alfa/a/Mx3bSV5QnBQGXfhjS9WRZmt/?format=html&lang=pt"
+  doi: "10.1590/1981-5794-13455"
+  licence: "CC-BY-4.0 (the article, as printed on its first page); the ALiB data themselves are not redistributed here"
+  accessed: "2026-12-22"
+  verification: VERBATIM_TEXT
+study:
+  question: "ALiB, Questionário Semântico-Lexical, questão 85 (o entrevistador mostrava uma figura do inseto)"
+  referent: "inseto de corpo comprido e fino, com quatro asas transparentes, que voa e bate a traseira na água (libélula)"
+  referent_id: libelula-inseto
+  function: lexical
+  modality: spoken
+  genre_channel: "inquérito dialetal semidirigido (respostas a questionário, com figura), não fala espontânea nem escrita"
+  period: {kind: published, from: 2021, to: 2021, note: "datas de coleta não informadas no texto lido; dados do interior, inéditos na época"}
+  population: "interior do Brasil: 225 localidades, quatro informantes por localidade (900), por sexo e faixa etária (18-30 e 50-65 anos); 680 respostas válidas (76%), 103 variantes; capitais fora deste conjunto"
+  # VozNativa's note, not the study's: forms of this set that commonly name something else in Portuguese
+  other_senses: [cigarra, pito]
+  limitations:
+    - "só o interior: as capitais (outro estudo, 30 variantes) não estão aqui"
+    - "presença por estado, sem percentual: o artigo não imprime a distribuição por estado"
+    - "contagem nacional do interior (Quadro 1), não por estado"
+    - "uma forma só valia se dada por mais de um informante da localidade ou região"
+    - "24% dos informantes não lembraram o nome ou não conheciam o inseto"
+    - "formas com outros sentidos (cigarra, mariposa, helicóptero, louva-a-deus, pito, cachimbo): só no sentido de libélula"
+evidence_level: E2
+review_status: not_reviewed_by_speakers
+rights: {facts_and_counts: cite, text: not_copied}
+attestations:
+  # libélula and cigarra: elicited in every region (p. 5); national counts 68 and 37 (Quadro 1)
+  - {form: libélula, locality: {macro_region: norte}, count: 68, note: "forma culta; 10% das respostas do interior"}
+  - {form: libélula, locality: {macro_region: nordeste}, count: 68, note: "forma culta; 10% das respostas do interior"}
+  - {form: libélula, locality: {macro_region: centro-oeste}, count: 68, note: "forma culta; 10% das respostas do interior"}
+  - {form: libélula, locality: {macro_region: sudeste}, count: 68, note: "forma culta; 10% das respostas do interior"}
+  - {form: libélula, locality: {macro_region: sul}, count: 68, note: "forma culta; 10% das respostas do interior"}
+  - {form: cigarra, locality: {macro_region: norte}, count: 37}
+  - {form: cigarra, locality: {macro_region: nordeste}, count: 37}
+  - {form: cigarra, locality: {macro_region: centro-oeste}, count: 37}
+  - {form: cigarra, locality: {macro_region: sudeste}, count: 37}
+  - {form: cigarra, locality: {macro_region: sul}, count: 37}
+  # Quadro 2: states where each variant was elicited
+  - {form: cabra-cega, locality: {state: PI}, count: 21}
+  - {form: cabra-cega, locality: {state: CE}, count: 21}
+  - {form: cabra-cega, locality: {state: PE}, count: 21}
+  - {form: cabra-cego, locality: {state: PI}, note: "contagem não impressa"}
+  - {form: cabra-cego, locality: {state: CE}, note: "contagem não impressa"}
+  - {form: cambito, locality: {state: MA}, count: 55}
+  - {form: cambito, locality: {state: PI}, count: 55}
+  - {form: cambito, locality: {state: BA}, count: 55}
+  - {form: cambito, locality: {state: PA}, count: 55}
+  - {form: cambito, locality: {state: TO}, count: 55}
+  - {form: cambito, locality: {state: MG}, count: 55, note: "baixa frequência"}
+  - {form: cambito, locality: {state: MT}, count: 55, note: "baixa frequência"}
+  - {form: cambito, locality: {state: GO}, count: 55, note: "baixa frequência"}
+  - {form: canzilo, locality: {state: GO}, count: 1, note: "uma ocorrência; os autores a leem como forma em arcaização"}
+  - {form: jacinta, locality: {state: AM}, count: 24}
+  - {form: jacinta, locality: {state: AP}, count: 24}
+  - {form: jacinta, locality: {state: PA}, count: 24}
+  - {form: jacina, locality: {state: AM}, note: "variante de jacinta; contagem não impressa"}
+  - {form: jacina, locality: {state: AP}, note: "variante de jacinta; contagem não impressa"}
+  - {form: jacina, locality: {state: PA}, note: "variante de jacinta; contagem não impressa"}
+  - {form: lava-bunda, locality: {state: MA}, count: 75}
+  - {form: lava-bunda, locality: {state: PE}, count: 75}
+  - {form: lava-bunda, locality: {state: BA}, count: 75}
+  - {form: lava-bunda, locality: {state: MT}, count: 75}
+  - {form: lava-bunda, locality: {state: MS}, count: 75}
+  - {form: lava-bunda, locality: {state: GO}, count: 75}
+  - {form: lava-bunda, locality: {state: MG}, count: 75}
+  - {form: lava-bunda, locality: {state: RJ}, count: 75}
+  - {form: lava-bunda, locality: {state: ES}, count: 75}
+  - {form: lava-bunda, locality: {state: SP}, count: 75}
+  - {form: lava-bunda, locality: {state: PR}, count: 75, note: "principalmente no Paraná, na Região Sul"}
+  - {form: lava-bunda, locality: {state: SC}, count: 75, note: "poucos registros"}
+  - {form: papa-fumo, locality: {state: RJ}, count: 12, note: "registrada apenas no Rio de Janeiro"}
+  - {form: pito, locality: {state: SP}, count: 16, note: "interior de São Paulo, onde alterna com pita"}
+  - {form: pito, locality: {state: MT}, count: 16, note: "um registro"}
+  - {form: pito, locality: {state: MG}, count: 16, note: "dois registros"}
+  - {form: pita, locality: {state: SP}, note: "alterna com pito; contagem não impressa"}
+  - {form: zigue-zigue, locality: {state: CE}, note: "contagem não impressa"}
+  - {form: zigue-zigue, locality: {state: RN}, note: "contagem não impressa"}
+  - {form: zigue-zigue, locality: {state: PB}, note: "contagem não impressa"}
+  - {form: zigue-zigue, locality: {state: PE}, note: "contagem não impressa"}
+  - {form: zigue-zague, locality: {state: CE}, count: 23}
+  - {form: zigue-zague, locality: {state: RN}, count: 23}
+  - {form: zigue-zague, locality: {state: PB}, count: 23}
+  - {form: zigue-zague, locality: {state: PE}, count: 23}
+  - {form: zigue-zague, locality: {state: AL}, count: 23}
+  - {form: zigue-zague, locality: {state: BA}, count: 23}

@@ -1,0 +1,338 @@
+{
+ "kind": "voznativa.corpus_manifest",
+ "source": "wikisource-pt",
+ "role": "fresh_stratum",
+ "license": "public-domain texts; Wikisource transcriptions CC BY-SA 4.0",
+ "attribution": "Wikisource contributors, https://pt.wikisource.org; each item names its revision",
+ "selection": {
+  "rule": "scripts/v020_build_history_corpus.py",
+  "pool": 165,
+  "seed": 13,
+  "target": 120,
+  "years": [
+   1800,
+   1980
+  ],
+  "min_words": 120,
+  "max_words": 600,
+  "kept": 28,
+  "skipped": {
+   "no_year": 28,
+   "out_of_years": 33,
+   "translation": 3,
+   "not_brazilian": 70,
+   "short": 3
+  },
+  "words": 16283
+ },
+ "items": [
+  {
+   "id": "h-0001",
+   "pageid": 188000,
+   "revid": 399626,
+   "title": "Discurso do Marechal Deodoro da Fonseca com a Proclamação do Governo Provisório (16 de novembro de 1889)",
+   "genre": "discurso",
+   "year": 1889,
+   "words": 381,
+   "band": "medio",
+   "sha256": "f23c1b2c2082a5c9f8b3464b0a4518ee6eab22679a69fcba1928893ff9dbee10"
+  },
+  {
+   "id": "h-0002",
+   "pageid": 188348,
+   "revid": 400216,
+   "title": "Discurso do Presidente Juscelino Kubitschek no Tribunal Superior Eleitoral (27 de janeiro de 1956)",
+   "genre": "discurso",
+   "year": 1956,
+   "words": 612,
+   "band": "medio",
+   "sha256": "9b9d1e81b07ff031baf843f931fec2defae9e3d9bef6d986e6ac39f44f2b53e0"
+  },
+  {
+   "id": "h-0003",
+   "pageid": 188253,
+   "revid": 465745,
+   "title": "Discurso de Tomada de Posse do Presidente Campos Salles (15 de novembro de 1898)",
+   "genre": "discurso",
+   "year": 1898,
+   "words": 700,
+   "band": "medio",
+   "sha256": "88bbb935013374afaf1114c640451a80296a489905d1a5d0f229b26d65562df6"
+  },
+  {
+   "id": "h-0004",
+   "pageid": 188417,
+   "revid": 533909,
+   "title": "Discurso de Tomada de Posse do Presidente João Goulart perante o Congresso Nacional (7 de setembro de 1961)",
+   "genre": "discurso",
+   "year": 1961,
+   "words": 785,
+   "band": "medio",
+   "sha256": "31860d6ad140c61a479d8c9f643fe98849a029fdaee21aae330a54feb09fb9f3"
+  },
+  {
+   "id": "h-0005",
+   "pageid": 188332,
+   "revid": 400195,
+   "title": "Discurso de Tomada de Posse do Presidente Artur Bernardes (15 de novembro de 1922)",
+   "genre": "discurso",
+   "year": 1922,
+   "words": 481,
+   "band": "medio",
+   "sha256": "4a96ec02cad9bb16316f21c5bac0b3ea65ec248c02da874d5325aa42c1ee2443"
+  },
+  {
+   "id": "h-0006",
+   "pageid": 18609,
+   "revid": 465576,
+   "title": "A Igreja",
+   "genre": "discurso",
+   "year": 1891,
+   "words": 849,
+   "band": "longo",
+   "sha256": "3f03430805b3de341a218f41c5844d0c01bd6b8cb1e37b05a32656cacf674215"
+  },
+  {
+   "id": "h-0007",
+   "pageid": 188353,
+   "revid": 400221,
+   "title": "Discurso do Presidente Juscelino Kubitschek ao receber a faixa presidencial (31 de janeiro de 1956)",
+   "genre": "discurso",
+   "year": 1956,
+   "words": 120,
+   "band": "curto",
+   "sha256": "50cbb56be5d842cf1e589f5cfff0cad89759199aa7dc460b685cbcb32197f4b3"
+  },
+  {
+   "id": "h-0008",
+   "pageid": 188412,
+   "revid": 400325,
+   "title": "Discurso de Tomada de Posse do Presidente Jânio Quadros (31 de janeiro de 1961)",
+   "genre": "discurso",
+   "year": 1961,
+   "words": 603,
+   "band": "medio",
+   "sha256": "55f0722d5913cc97b4f0b43a679468197d011642cccadd198e8235b224df1d8a"
+  },
+  {
+   "id": "h-0009",
+   "pageid": 187992,
+   "revid": 566387,
+   "title": "Discurso de Tomada de Posse do Presidente Getúlio Vargas (10 de novembro de 1937)",
+   "genre": "discurso",
+   "year": 1937,
+   "words": 644,
+   "band": "medio",
+   "sha256": "405a4627b62d0f64e0daadc791244ca66e73f758949753b0bb5f21b50a734907"
+  },
+  {
+   "id": "h-0010",
+   "pageid": 188335,
+   "revid": 400199,
+   "title": "Discurso de Tomada de Posse do Presidente Washington Luís (15 de novembro de 1926)",
+   "genre": "discurso",
+   "year": 1926,
+   "words": 420,
+   "band": "medio",
+   "sha256": "07b8b4b0a48e00eac2adde55b783bfb34bddab2d0373629b4a5ce77720846567"
+  },
+  {
+   "id": "h-0011",
+   "pageid": 188322,
+   "revid": 465437,
+   "title": "Mensagem de Epitácio Pessoa ao Congresso (3 de setembro de 1919)",
+   "genre": "discurso",
+   "year": 1919,
+   "words": 613,
+   "band": "medio",
+   "sha256": "95288d5d0313fb0ae6d7ef42ccd83266ed9fe4f637db6ac6df76f9133e9dfd5f"
+  },
+  {
+   "id": "h-0012",
+   "pageid": 187985,
+   "revid": 399568,
+   "title": "Discurso de Tomada de Posse do Presidente Getúlio Vargas (3 de novembro de 1930)",
+   "genre": "discurso",
+   "year": 1930,
+   "words": 600,
+   "band": "medio",
+   "sha256": "e6968b16d2ef3c68aafd2f9db5d485a69f15a3a795d16c38002a2bd25798ea36"
+  },
+  {
+   "id": "h-0013",
+   "pageid": 188519,
+   "revid": 400506,
+   "title": "Discurso do General Emílio Garrastazu Médici ao tomar posse no cargo da Presidência da República (30 de outubro de 1969)",
+   "genre": "discurso",
+   "year": 1969,
+   "words": 604,
+   "band": "medio",
+   "sha256": "61b9ad07b46e2b5ab8f7407103aba57db3d1cc8b7523909cd18b527567b0be81"
+  },
+  {
+   "id": "h-0014",
+   "pageid": 188507,
+   "revid": 400486,
+   "title": "Discurso do Marechal Castelo Branco perante o Congresso Nacional, ao tomar posse no cargo da Presidência da República (15 de abril de 1964)",
+   "genre": "discurso",
+   "year": 1964,
+   "words": 618,
+   "band": "medio",
+   "sha256": "de50984605850a3e90497a732af4f911884e9270b3080073ffb147ead76da38c"
+  },
+  {
+   "id": "h-0015",
+   "pageid": 188314,
+   "revid": 400144,
+   "title": "Discurso de Tomada de Posse do Presidente Venceslau Brás (15 de novembro de 1914)",
+   "genre": "discurso",
+   "year": 1914,
+   "words": 602,
+   "band": "medio",
+   "sha256": "cc2983be21f6a29b621cc775d6a7533632d2e5d12df22268469e55817981ad1f"
+  },
+  {
+   "id": "h-0016",
+   "pageid": 188420,
+   "revid": 400335,
+   "title": "Discurso do Presidente João Goulart no Palácio do Planalto (8 de setembro de 1961)",
+   "genre": "discurso",
+   "year": 1961,
+   "words": 625,
+   "band": "medio",
+   "sha256": "4ab1918023ab706bf34557df43a9b6389ca73412f1dc5d43cb193e3da14c9cd1"
+  },
+  {
+   "id": "h-0017",
+   "pageid": 188514,
+   "revid": 400492,
+   "title": "Discurso do Marechal Costa e Silva ao tomar posse no cargo da Presidência da República (15 de março de 1967)",
+   "genre": "discurso",
+   "year": 1967,
+   "words": 599,
+   "band": "medio",
+   "sha256": "fcb68f4463ea96d75e74a5a6a04e4c8f4351bb9367ddc67aefb7e9be964cc963"
+  },
+  {
+   "id": "h-0018",
+   "pageid": 188343,
+   "revid": 400209,
+   "title": "Discurso de Tomada de Posse do Presidente Eurico Gaspar Dutra (31 de janeiro de 1946)",
+   "genre": "discurso",
+   "year": 1946,
+   "words": 622,
+   "band": "medio",
+   "sha256": "00df2daadfe8bb82a243d70eceb86ab5053483f550ee3776c4d8e0fa88f21076"
+  },
+  {
+   "id": "h-0019",
+   "pageid": 187994,
+   "revid": 399583,
+   "title": "Discurso de Tomada de Posse do Presidente Getúlio Vargas (27 de janeiro de 1951)",
+   "genre": "discurso",
+   "year": 1951,
+   "words": 394,
+   "band": "medio",
+   "sha256": "ebcdea0a9d2e9a6443b61f9e6ec4bf3ebed58114f65759d909c1278d03452952"
+  },
+  {
+   "id": "h-0020",
+   "pageid": 188260,
+   "revid": 400014,
+   "title": "Discurso de Tomada de Posse do Presidente Afonso Pena (15 de novembro de 1906)",
+   "genre": "discurso",
+   "year": 1906,
+   "words": 635,
+   "band": "medio",
+   "sha256": "eb2d9d2e0bf29c4cbed79042a0076c31d24c92c0912b8b0e9f598298854a152b"
+  },
+  {
+   "id": "h-0021",
+   "pageid": 188014,
+   "revid": 400275,
+   "title": "Discurso de Tomada de Posse do Presidente Prudente de Moraes (15 de novembro de 1894)",
+   "genre": "discurso",
+   "year": 1894,
+   "words": 601,
+   "band": "medio",
+   "sha256": "651da35c6e714deae698b3f3bcee6218f1aa8ff426c0749ae7b24bfc6dde2ce9"
+  },
+  {
+   "id": "h-0022",
+   "pageid": 188554,
+   "revid": 400570,
+   "title": "Discurso do General Ernesto Geisel ao tomar posse no cargo da Presidência da República (15 de março de 1974)",
+   "genre": "discurso",
+   "year": 1974,
+   "words": 630,
+   "band": "medio",
+   "sha256": "a77f8728ab45e3ad1e54b9a1f776c6de6cf789611f9fc35627f6df36b9fa5ef8"
+  },
+  {
+   "id": "h-0023",
+   "pageid": 188009,
+   "revid": 418434,
+   "title": "Discurso de Tomada de Posse do Presidente Floriano Peixoto (23 de novembro de 1891)",
+   "genre": "discurso",
+   "year": 1891,
+   "words": 633,
+   "band": "medio",
+   "sha256": "93c917522f8e4dc1742ab855fae78a0eb4fb9699e2197b7eeba15c925ef18d79"
+  },
+  {
+   "id": "h-0024",
+   "pageid": 188263,
+   "revid": 465581,
+   "title": "Discurso de Tomada de Posse do Presidente Hermes da Fonseca (15 de novembro de 1910)",
+   "genre": "discurso",
+   "year": 1910,
+   "words": 681,
+   "band": "medio",
+   "sha256": "dd7d103eb80f41589733e7e4931936aeb5fe1086dc69aa7e4b3d7073fedcda16"
+  },
+  {
+   "id": "h-0025",
+   "pageid": 188639,
+   "revid": 400689,
+   "title": "Discurso do General João Figueiredo ao tomar posse no cargo da Presidência da República (15 de março de 1979)",
+   "genre": "discurso",
+   "year": 1979,
+   "words": 614,
+   "band": "medio",
+   "sha256": "5d7af2af64f2da72723d435a4b4fad85baf013e30bfe2fd9127fed35467eca18"
+  },
+  {
+   "id": "h-0026",
+   "pageid": 188257,
+   "revid": 465638,
+   "title": "Discurso de Tomada de Posse do Presidente Rodrigues Alves (15 de novembro de 1902)",
+   "genre": "discurso",
+   "year": 1902,
+   "words": 644,
+   "band": "medio",
+   "sha256": "0854ed7bcd9aae34156e41a617911e250232f1179693107f4ce40770245b3ad6"
+  },
+  {
+   "id": "h-0027",
+   "pageid": 5257,
+   "revid": 465585,
+   "title": "Credo Político",
+   "genre": "discurso",
+   "year": 1896,
+   "words": 363,
+   "band": "medio",
+   "sha256": "e28befc4b463215b095ccdb63c5e531ce33fc04e3cf954def3d831de8e32eab6"
+  },
+  {
+   "id": "h-0028",
+   "pageid": 13858,
+   "revid": 347240,
+   "title": "Discurso de Dom Pedro I (3 de maio de 1823)",
+   "genre": "discurso",
+   "year": 1823,
+   "words": 610,
+   "band": "medio",
+   "sha256": "5128ef4701a614209276246a5e3768bec1f55b41448946bfdddfaaa0a0882969"
+  }
+ ]
+}

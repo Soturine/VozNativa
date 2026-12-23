@@ -89,13 +89,26 @@ def _state(uf: str, raw: str, granularity: str, data: dict, **extra) -> dict:
 
 # ---------------------------------------------------------------- periods
 
+CONTEMPORARY_WINDOW = 25        # years: "atual" is an open interval, not the current year alone
+STALE_AFTER = 10                 # years: older evidence for "atual" is named as not re-verified
+_CONTEMPORARY = frozenset({"atual", "hoje", "contemporaneo", "contemporanea", "current", "present", "presente",
+                           "agora", "dias atuais", "hoje em dia"})
+
+
 def resolve_period(value) -> dict | None:
-    """``1950`` / ``"1950"`` / ``"1920-1960"`` / ``"século XIX"`` -> ``{"from": y, "to": y}``."""
+    """``1950`` / ``"1950"`` / ``"1920-1960"`` / ``"século XIX"`` -> ``{"from": y, "to": y}``.
+
+    v0.20 (live test Q1): ``"atual"``/``"hoje"``/``"contemporâneo"``/``"current"`` is an open interval of the last
+    ``CONTEMPORARY_WINDOW`` years with ``contemporary`` True. A bare current year stays a single year."""
     if value is None or value == "":
         return None
     if isinstance(value, int):
         return {"from": value, "to": value}
     raw = str(value).strip()
+    if fold(raw) in _CONTEMPORARY:
+        from datetime import date
+        year = date.today().year
+        return {"from": year - CONTEMPORARY_WINDOW, "to": year, "input": raw, "contemporary": True}
     m = re.fullmatch(r"(\d{3,4})\s*(?:-|–|a|até)\s*(\d{3,4})", raw)
     if m:
         a, b = int(m.group(1)), int(m.group(2))
@@ -107,7 +120,7 @@ def resolve_period(value) -> dict | None:
         n = _roman(m.group(1))
         if n:
             return {"from": (n - 1) * 100 + 1, "to": n * 100, "input": raw}
-    raise ValueError(f"period {raw!r}: use a year, a range (1920-1960) or 'século XIX'")
+    raise ValueError(f"period {raw!r}: use a year, a range (1920-1960), 'século XIX' or 'atual'")
 
 
 def _roman(s: str) -> int | None:
@@ -198,7 +211,8 @@ def _load(directory: str) -> tuple[dict, ...]:
                         "source": {"citation": src["citation"], "url": src["url"], "doi": src.get("doi"),
                                    "licence": src.get("licence")},
                         "verification": src["verification"], "evidence_level": data["evidence_level"],
-                        "review_status": data["review_status"], "limitations": st.get("limitations", [])})
+                        "review_status": data["review_status"], "limitations": st.get("limitations", []),
+                        "other_senses": list(st.get("other_senses", []))})
     return tuple(out)
 
 
@@ -339,6 +353,11 @@ def suggest(referent: str, place: str | None, period=None, directory: Path | Non
     if not usable:
         out["reasons"].append(f"no E2+ attestation with a share for this referent in {place}")
         return out
+    when = result["request"]["period"]
+    if when and when.get("contemporary"):
+        latest = max((a["period"].get("to") or a["period"].get("from") or 0) for a in usable)
+        if latest and when["to"] - latest > STALE_AFTER:
+            out["reasons"].append(f"evidence up to {latest}: contemporary use is not re-verified after it")
     best_rank = min({"exact": 0, "coarser": 1}[a["place_match"]] for a in usable)
     pool = [a for a in usable if {"exact": 0, "coarser": 1}[a["place_match"]] == best_rank]
     pool.sort(key=lambda a: -a["share"])
@@ -354,22 +373,41 @@ def suggest(referent: str, place: str | None, period=None, directory: Path | Non
     return out
 
 
-def in_text(text: str, place: str | None, directory: Path | None = None) -> list[dict]:
+SURFACE_MATCH = ("surface form found in the text; whether the text uses it for this referent (its sense) is not "
+                 "checked: read the sentence before acting")
+
+
+def in_text(text: str, place: str | None, directory: Path | None = None, period=None) -> list[dict]:
     """v0.14: the attested forms the text already uses, and what the atlas says about each referent in the requested
-    place. Only referents with geographic data (a share) are read; the author's form is kept unless the request asks
-    for the place's form and the atlas has a clear option with its source."""
+    place. Only referents with geographic data (a share, or presence by place since v0.20) are read; the author's
+    form is kept unless the request asks for the place's form and the atlas has a clear option with its source.
+
+    v0.20: ``period`` is the period the text is set in or written for; evidence outside it gives no option. Without
+    it, each item says when its evidence is from. A form is matched on the surface only (``sense_checked`` False),
+    and a form with other common senses is named in ``other_senses``."""
     found: dict[str, set] = {}
     names: dict[str, str] = {}
+    spans: dict[str, list] = {}
+    senses: dict[str, set] = {}
     folded = fold(text)
     for a in attestations(directory):
-        if a["share"] is None:
-            continue
+        if a["granularity"] == "country" or (a["share"] is None and a["set"] == "slang-attestations"):
+            continue        # the dated slang lexicon has no place; ``temporal`` reads it
         if re.search(r"(?<!\w)" + re.escape(fold(a["form"])) + r"(?!\w)", folded):
             found.setdefault(a["referent_id"], set()).add(a["form"])
             names[a["referent_id"]] = a["referent"]
+            spans.setdefault(a["referent_id"], []).append((a["period"].get("from"), a["period"].get("to")))
+            senses.setdefault(a["referent_id"], set()).update(
+                f for f in a.get("other_senses", []) if fold(f) == fold(a["form"]))
     out = []
     for ref in sorted(found):
-        s = suggest(ref, place, directory=directory)
+        s = suggest(ref, place, period=period, directory=directory)
+        years = [y for span in spans[ref] for y in span if y is not None]
+        evidence_period = {"from": min(years), "to": max(years)} if years else None
+        if period is None:
+            s["reasons"].append(f"no period requested: the evidence is from {evidence_period['from']}-"
+                                f"{evidence_period['to']}; give the period of the text for anything else"
+                                if evidence_period else "no period requested, and the evidence has no date")
         here = {e["form"] for e in s["evidence"]}
         author = sorted(found[ref])
         if s["status"] == "option" and s["form"] in found[ref]:
@@ -381,9 +419,13 @@ def in_text(text: str, place: str | None, directory: Path | None = None) -> list
         elif s["status"] == "ambiguous":
             decision = "keep the author's form: the sample shows no clear preference here"
         else:
-            decision = "keep the author's form: no usable evidence for this place"
+            decision = "keep the author's form: no usable evidence for this place and period"
+        if senses[ref]:
+            decision += f"; {sorted(senses[ref])} also name other things: check the sense first"
         out.append({"referent_id": ref, "referent": names[ref], "author_forms": author, "status": s["status"],
-                    "form": s["form"], "decision": decision, "reasons": s["reasons"][-2:],
+                    "form": s["form"], "decision": decision, "reasons": s["reasons"][-3:],
+                    "evidence_period": evidence_period, "period": resolve_period(period),
+                    "match": SURFACE_MATCH, "sense_checked": False, "other_senses": sorted(senses[ref]),
                     "evidence": [{"form": e["form"], "share": e["share"], "locality": e["locality"],
                                   "source": e["source"]["citation"].split(".")[0]} for e in s["evidence"]]})
     return out

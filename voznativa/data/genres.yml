@@ -4,6 +4,9 @@
 # from general editorial practice; they are E1 (authored), not norms, and a destination's own guide wins.
 # Fields: names (aliases, matched without accents), keep (what an edit must preserve), legitimate (features
 # that look like errors and are not), risks (edits that damage the genre), fidelity (facts that matter most).
+# router_genre (v0.20, optional): the internal genre of the router an explicit request in these words stands for, so the
+# decision points (literary limits, patterns, planner) read the family; personal writing, teaching material, adverts,
+# transcribed speech and requests have none on purpose.
 schema_version: 1
 kind: voznativa.genre_catalogue
 evidence_level: E1
@@ -15,6 +18,7 @@ entries:
   # ---------------------------------------------------------------- literário
   - id: romance
     family: literario
+    router_genre: literary
     names: [romance, novela, romance histórico, romance policial, suspense, thriller, fantasia, ficção científica,
             romance regionalista, romance realista, romance de formação, ficção]
     keep: [voz do narrador e de cada personagem, ponto de vista, ritmo e extensão dos parágrafos, ambiguidade deliberada]
@@ -23,6 +27,7 @@ entries:
     fidelity: [quem faz o quê a quem, ordem dos acontecimentos, o que cada personagem sabe]
   - id: conto
     family: literario
+    router_genre: literary
     names: [conto, conto curto, microconto, minicontos, narrativa curta]
     keep: [economia e final, voz, efeito de surpresa ou suspensão]
     legitimate: [elipse, final aberto, repetição]
@@ -30,6 +35,7 @@ entries:
     fidelity: [acontecimentos e falas]
   - id: cronica
     family: literario
+    router_genre: literary
     names: [crônica, cronica, crônica de humor, crônica lírica, crônica jornalística, crônica argumentativa]
     keep: [tom pessoal e conversa com o leitor, humor ou lirismo, referência ao cotidiano]
     legitimate: [primeira pessoa, coloquialismo, digressão]
@@ -37,6 +43,7 @@ entries:
     fidelity: [fatos citados do cotidiano, datas e nomes]
   - id: poesia
     family: literario
+    router_genre: literary
     names: [poema, poesia, soneto, versos livres, haicai, cordel, trova, quadra, letra de música, canção]
     keep: [quebra de verso e estrofe, métrica e rima quando houver, sonoridade, pontuação expressiva]
     legitimate: [inversão sintática, licença poética, ausência de pontuação, repetição, neologismo]
@@ -44,6 +51,7 @@ entries:
     fidelity: [imagens e referências; nada de verso novo sem pedido]
   - id: teatro
     family: literario
+    router_genre: literary
     names: [teatro, peça, dramaturgia, roteiro, roteiro de cinema, roteiro de vídeo, roteiro de podcast, diálogo de jogo, esquete]
     keep: [rubricas, nomes de personagem e marcação de fala, cabeçalhos de cena, ritmo das réplicas]
     legitimate: [fala oral com hesitação, interrupção, frase incompleta]
@@ -58,6 +66,7 @@ entries:
     fidelity: [datas, lugares, pessoas mencionadas]
   - id: narrativa-tradicional
     family: literario
+    router_genre: literary
     names: [fábula, lenda, mito, causo, conto popular, conto de fadas]
     keep: [fórmulas de abertura e fecho, moral quando houver, oralidade]
     legitimate: [repetição ritual, fórmula tradicional]
@@ -66,6 +75,7 @@ entries:
   # ---------------------------------------------------------------- jornalístico
   - id: noticia
     family: jornalistico
+    router_genre: journalistic
     names: [notícia, noticia, nota, matéria, reportagem, lead, manchete, notícia factual, jornalismo]
     keep: [atribuição de cada informação à fonte, citação literal entre aspas, números e datas, separação entre fato e avaliação]
     legitimate: [pirâmide invertida, verbos de dizer variados (“afirmou” / “disse”), frases curtas]
@@ -73,6 +83,7 @@ entries:
     fidelity: [quem disse, o quê, quando, quanto, onde]
   - id: opiniao
     family: jornalistico
+    router_genre: journalistic
     names: [artigo de opinião, editorial, coluna, opinião, resenha, crítica, ensaio jornalístico, carta do leitor]
     keep: [tese e argumentos do autor, ironia, juízos explícitos assumidos pelo autor]
     legitimate: [primeira pessoa, adjetivação avaliativa, pergunta retórica]
@@ -80,6 +91,7 @@ entries:
     fidelity: [fatos usados como argumento, citações]
   - id: entrevista
     family: jornalistico
+    router_genre: journalistic
     names: [entrevista, pingue-pongue, perfil, depoimento jornalístico]
     keep: [quem pergunta e quem responde, palavras do entrevistado entre aspas, marcas de oralidade autorizadas]
     legitimate: [fala coloquial do entrevistado]
@@ -87,6 +99,7 @@ entries:
     fidelity: [atribuição de cada fala]
   - id: checagem
     family: jornalistico
+    router_genre: journalistic
     names: [fact-check, checagem, checagem de fatos, verificação]
     keep: [afirmação checada literal, veredito e sua escala, fontes da checagem]
     legitimate: [repetição da afirmação falsa para refutá-la]
@@ -94,6 +107,7 @@ entries:
     fidelity: [afirmação, veredito, evidência]
   - id: divulgacao
     family: jornalistico
+    router_genre: journalistic
     names: [divulgação científica, divulgação, texto para leigos, explicador, explainer]
     keep: [grau de certeza do estudo, limites declarados, analogias que não mudam o achado]
     legitimate: [linguagem acessível, analogia, pergunta ao leitor]
@@ -102,13 +116,15 @@ entries:
   # ---------------------------------------------------------------- acadêmico e ensino
   - id: artigo-cientifico
     family: academico
-    names: [artigo científico, artigo original, paper, artigo acadêmico, comunicação científica, relato de caso, revisão sistemática, revisão narrativa, estado da arte]
+    router_genre: academic
+    names: [artigo científico, artigo original, paper, artigo acadêmico, ensaio acadêmico, ensaio teórico, comunicação científica, relato de caso, revisão sistemática, revisão narrativa, estado da arte]
     keep: [hedge e grau de certeza, citações autor-data e referências, números com unidade e precisão, estrutura das seções]
     legitimate: [voz passiva, impessoalidade, termos técnicos repetidos]
     risks: [trocar associação por causa, apagar limitação, mudar ano ou letra de citação, arredondar resultado]
     fidelity: [resultado, método, amostra, significância, autoria de cada afirmação]
   - id: resumo-academico
     family: academico
+    router_genre: academic
     names: [resumo, abstract, resumo expandido, resumo simples, palavras-chave]
     keep: [objetivo, método, resultado e conclusão, limite de palavras do destino]
     legitimate: [frases densas, siglas definidas]
@@ -116,6 +132,7 @@ entries:
     fidelity: [números e conclusões]
   - id: trabalho-academico
     family: academico
+    router_genre: academic
     names: [monografia, tcc, trabalho de conclusão de curso, dissertação, tese, projeto de pesquisa, pré-projeto, capítulo, relatório de pesquisa, relatório experimental, pôster]
     keep: [estrutura exigida pelo destino, citações e referências, títulos de seção, numeração de figuras e tabelas]
     legitimate: [formalidade, impessoalidade]
@@ -138,6 +155,7 @@ entries:
   # ---------------------------------------------------------------- profissional e técnico
   - id: correspondencia
     family: profissional
+    router_genre: corporate
     names: [e-mail, email, e-mail profissional, ofício, memorando, carta comercial, correspondência, comunicado, circular, aviso]
     keep: [destinatário e tratamento, pedido e prazo, responsável, compromissos assumidos, saudação e assinatura]
     legitimate: [fórmulas de cortesia do destino, tratamento formal (“Vossa Senhoria”)]
@@ -145,6 +163,7 @@ entries:
     fidelity: [datas, valores, responsáveis, pedidos]
   - id: ata-relatorio
     family: profissional
+    router_genre: corporate
     names: [ata, relatório, relatório técnico, relatório gerencial, parecer técnico, laudo, auditoria, nota técnica]
     keep: [deliberações e quem as tomou, números, conclusões e ressalvas]
     legitimate: [linguagem técnica, listas, voz passiva]
@@ -152,6 +171,7 @@ entries:
     fidelity: [quem decidiu, o quê, valores, prazos]
   - id: proposta-requisito
     family: profissional
+    router_genre: corporate
     names: [proposta, proposta comercial, requisição, requisito, especificação, caso de teste, critério de aceite, user story, plano de projeto]
     keep: [ids de requisito, modalidade normativa (“deve” / “pode”), critérios mensuráveis]
     legitimate: [repetição de termos definidos]
@@ -159,6 +179,7 @@ entries:
     fidelity: [ids, valores, condições, exceções]
   - id: documentacao-tecnica
     family: tecnico
+    router_genre: documentation
     names: [readme, documentação, manual, tutorial, guia, api, runbook, release notes, changelog, issue, pull request, mensagem de erro, log]
     keep: [comandos, caminhos, nomes de opção e de função, versões, blocos de código, ordem dos passos]
     legitimate: [imperativo, anglicismos do domínio, frases curtas]
@@ -166,6 +187,7 @@ entries:
     fidelity: [comandos, versões, valores, avisos]
   - id: juridico-administrativo
     family: juridico
+    router_genre: legal
     names: [lei, decreto, contrato, termo, edital, regulamento, petição, parecer jurídico, procuração, estatuto, portaria]
     keep: [modalidade normativa, condições e exceções, numeração de artigos, definições, prazos]
     legitimate: [repetição deliberada de termos, períodos longos, fórmulas fixas]
@@ -173,6 +195,7 @@ entries:
     fidelity: [obrigações, prazos, partes, exceções]
   - id: saude-financas
     family: tecnico
+    router_genre: technical
     names: [bula, orientação de saúde, prontuário, laudo médico, relatório financeiro, demonstrativo, orientação financeira]
     keep: [doses, unidades, valores, contraindicações e alertas]
     legitimate: [termos técnicos]
@@ -181,6 +204,7 @@ entries:
   # ---------------------------------------------------------------- cotidiano, digital e oral
   - id: mensagem-curta
     family: cotidiano
+    router_genre: whatsapp
     names: [whatsapp, mensagem, chat, sms, mensagem curta, mensagem de texto, recado, telegram]
     keep: [tom e intimidade, abreviações do autor, emojis quando houver]
     legitimate: [abreviação (vc / pq), pontuação expressiva, oralidade, gíria do autor]
@@ -188,6 +212,7 @@ entries:
     fidelity: [horários, pedidos, combinados]
   - id: redes-sociais
     family: cotidiano
+    router_genre: social
     names: [post, postagem, rede social, linkedin, instagram, twitter, tweet, thread, legenda, comentário, fórum, blog, review, avaliação de produto]
     keep: [voz do autor, opinião assumida, hashtags e menções]
     legitimate: [primeira pessoa, informalidade, humor]
