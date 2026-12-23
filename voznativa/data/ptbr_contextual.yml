@@ -34,7 +34,9 @@ variant_markers:
     # is recognised after a copula or an intensifier and not followed by the verb's object or place ("que fixe o aviso")
     - {pt: "(?:é|são|era|eram|foi|está|estava|muito|tão|bem|super|bué|que|mais) fixes?(?!\\s+(?:o|a|os|as|um|uma|na|no|nas|nos|em|isso|isto|esse|essa|este|esta|seu|sua|seus|suas|lá|aqui|ali)\\b)", br: "legal", confidence: exclusive}
     - {pt: "comboios?", br: "trem", confidence: likely, note: "em PT-BR, comboio é fila de veículos"}
-    - {pt: "partilh(?:ar|a|am|ou|amos|ado|ada)", br: "compartilhar", confidence: likely}
+    # v0.20 C1 (historical stratum, "na partilha dos despojos"): after an article or a preposition with an article,
+    # "partilha" is the noun, standard in PT-BR (a partilha de bens); the verb forms still count
+    - {pt: "partilh(?:ar|am|ou|amos|ado|ada)|(?<!\\ba )(?<!\\bà )(?<!\\bna )(?<!\\bda )(?<!\\buma )(?<!\\bpela )(?<!\\bsua )(?<!\\besta )(?<!\\bessa )(?<!\\bnessa )(?<!\\bnesta )partilha", br: "compartilhar", confidence: likely}
     - {pt: "descarreg(?:ar|ue|a|ou)(?= (?:o|a|os|as) (?:app|aplicação|ficheiro|arquivo|programa|documento))", br: "baixar", confidence: likely}
     - {pt: "carreg(?:ue|a|ar) (?:no|em) (?:botão|link|ícone)", br: "clique / clicar", confidence: exclusive}
     - {pt: "passadeiras?(?= de peões| para peões)", br: "faixa de pedestres", confidence: exclusive}

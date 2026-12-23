@@ -370,6 +370,9 @@ _FOREIGN_SPELLING = re.compile(r"[kwy]|th")
 # v0.19 L3 (v0.18 conference, "as big techs"): a plural with a consonant other than "n" before the final "s" is one
 # no Portuguese word has ("techs", "foods", "chips"); after it, the word before is the modifier of a foreign compound
 _FOREIGN_PLURAL = re.compile(r"[^\Waeiouáéíóúâêôãõàns]s$")
+# v0.20 C1 (historical stratum, "seus pseudo Irmãos"): a prefix written apart from its noun is invariable; the
+# plural is on the next word. Only when that word is plural, so "os pseudo irmão" is still an error.
+_SEPARATE_PREFIX = frozenset("pseudo ex vice recém pré pós pró semi neo anti auto mini multi ultra extra super".split())
 _LATIN_PLURAL = frozenset("loci foci stimuli alumni nuclei radii fungi bacilli taxa genera corpora strata "
                           "amici".split())       # v0.20: "os amici curiae" (law abstracts)
 # A paroxytone ending in an unstressed diphthong carries a written accent before it ("família", "prévia", "início",
@@ -500,6 +503,10 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                 if k and previous not in _PREP_BEFORE_ARTICLE and (attracted or verb_next):
                     clitic_at.add(k)
                     continue
+                if (previous in {"todos", "todas"} and previous[-2] != low[0] and not nominal
+                        and not s.text[tokens[k - 1].end():tokens[k].start()].strip()):
+                    clitic_at.add(k)
+                    continue        # v0.20 C1: "todos as observem": "todos os" is an article, "todos as" is not
                 if _INFINITIVE.search(tokens[k + 1].group(0).lower()):
                     clitic_at.add(k)
                     continue        # the object pronoun before an infinitive ("para os apreciar", "as unir")
@@ -528,6 +535,10 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                                         or _FOREIGN_PLURAL.search(tokens[k + 2].group(0).lower())) and \
                     not s.text[tokens[k + 1].end():tokens[k + 2].start()].strip():
                 continue        # v0.17 K3: the modifier of a foreign compound ("dos serial killers", "os smart watches")
+            if (word in _SEPARATE_PREFIX and k + 2 < len(tokens)
+                    and tokens[k + 2].group(0).lower().endswith("s")
+                    and not s.text[tokens[k + 1].end():tokens[k + 2].start()].strip()):
+                continue        # v0.20 C1: a separate prefix before a plural ("seus pseudo Irmãos", "os ex alunos")
             if _ADVERB_IN_MENTE.match(word):
                 continue        # v0.18 K3: "dos aproximadamente", "as simplesmente"
             if (low in _SENTENCE_START_ONLY or low in _PRONOUN_DETERMINERS) and (
@@ -560,6 +571,8 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                                                          if not _PARTICIPLE.search(m.group(2))]:
             if m.start(1) in seen_haver:
                 continue
+            if re.search(r"\b[Ss]e\s+$", s.text[:m.start(1)]):
+                continue        # v0.20 C1: pronominal "haver-se" (behave): "com que se houveram os Ministros"
             seen_haver.add(m.start(1))
             verb = m.group(1)
             fix = _HAVER_FIX[verb.lower()]
