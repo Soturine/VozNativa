@@ -1,0 +1,375 @@
+{
+ "kind": "voznativa.community_counts",
+ "schema_version": 1,
+ "sense_checked": false,
+ "strata": {
+  "science": {
+   "texts": 960,
+   "words": 595514
+  },
+  "news": {
+   "texts": 960,
+   "words": 255299
+  },
+  "speech": {
+   "texts": 200,
+   "words": 61575
+  },
+  "literature": {
+   "texts": 120,
+   "words": 45137
+  }
+ },
+ "packs": {
+  "academia": {
+   "estado da arte": {
+    "science": {
+     "count": 4,
+     "texts": 4
+    },
+    "news": {
+     "count": 0,
+     "texts": 0
+    },
+    "speech": {
+     "count": 0,
+     "texts": 0
+    },
+    "literature": {
+     "count": 0,
+     "texts": 0
+    }
+   },
+   "paper": {
+    "science": {
+     "count": 1,
+     "texts": 1
+    },
+    "news": {
+     "count": 0,
+     "texts": 0
+    },
+    "speech": {
+     "count": 0,
+     "texts": 0
+    },
+    "literature": {
+     "count": 0,
+     "texts": 0
+    }
+   }
+  },
+  "corporate": {
+   "feedback": {
+    "science": {
+     "count": 5,
+     "texts": 4
+    },
+    "news": {
+     "count": 0,
+     "texts": 0
+    },
+    "speech": {
+     "count": 0,
+     "texts": 0
+    },
+    "literature": {
+     "count": 0,
+     "texts": 0
+    }
+   },
+   "deadline": {
+    "science": {
+     "count": 0,
+     "texts": 0
+    },
+    "news": {
+     "count": 0,
+     "texts": 0
+    },
+    "speech": {
+     "count": 0,
+     "texts": 0
+    },
+    "literature": {
+     "count": 0,
+     "texts": 0
+    }
+   },
+   "call": {
+    "science": {
+     "count": 1,
+     "texts": 1
+    },
+    "news": {
+     "count": 0,
+     "texts": 0
+    },
+    "speech": {
+     "count": 0,
+     "texts": 0
+    },
+    "literature": {
+     "count": 0,
+     "texts": 0
+    }
+   },
+   "onboarding": {
+    "science": {
+     "count": 0,
+     "texts": 0
+    },
+    "news": {
+     "count": 0,
+     "texts": 0
+    },
+    "speech": {
+     "count": 0,
+     "texts": 0
+    },
+    "literature": {
+     "count": 0,
+     "texts": 0
+    }
+   },
+   "alinhar": {
+    "science": {
+     "count": 22,
+     "texts": 13
+    },
+    "news": {
+     "count": 9,
+     "texts": 9
+    },
+    "speech": {
+     "count": 2,
+     "texts": 2
+    },
+    "literature": {
+     "count": 1,
+     "texts": 1
+    }
+   }
+  },
+  "gaming": {
+   "nerf": {
+    "science": {
+     "count": 0,
+     "texts": 0
+    },
+    "news": {
+     "count": 0,
+     "texts": 0
+    },
+    "speech": {
+     "count": 0,
+     "texts": 0
+    },
+    "literature": {
+     "count": 0,
+     "texts": 0
+    }
+   },
+   "tankar": {
+    "science": {
+     "count": 0,
+     "texts": 0
+    },
+    "news": {
+     "count": 0,
+     "texts": 0
+    },
+    "speech": {
+     "count": 0,
+     "texts": 0
+    },
+    "literature": {
+     "count": 0,
+     "texts": 0
+    }
+   }
+  },
+  "tech": {
+   "deploy": {
+    "science": {
+     "count": 0,
+     "texts": 0
+    },
+    "news": {
+     "count": 0,
+     "texts": 0
+    },
+    "speech": {
+     "count": 0,
+     "texts": 0
+    },
+    "literature": {
+     "count": 0,
+     "texts": 0
+    }
+   },
+   "pull request": {
+    "science": {
+     "count": 0,
+     "texts": 0
+    },
+    "news": {
+     "count": 0,
+     "texts": 0
+    },
+    "speech": {
+     "count": 0,
+     "texts": 0
+    },
+    "literature": {
+     "count": 0,
+     "texts": 0
+    }
+   },
+   "backend": {
+    "science": {
+     "count": 0,
+     "texts": 0
+    },
+    "news": {
+     "count": 0,
+     "texts": 0
+    },
+    "speech": {
+     "count": 0,
+     "texts": 0
+    },
+    "literature": {
+     "count": 0,
+     "texts": 0
+    }
+   },
+   "frontend": {
+    "science": {
+     "count": 0,
+     "texts": 0
+    },
+    "news": {
+     "count": 0,
+     "texts": 0
+    },
+    "speech": {
+     "count": 0,
+     "texts": 0
+    },
+    "literature": {
+     "count": 0,
+     "texts": 0
+    }
+   },
+   "framework": {
+    "science": {
+     "count": 3,
+     "texts": 3
+    },
+    "news": {
+     "count": 0,
+     "texts": 0
+    },
+    "speech": {
+     "count": 0,
+     "texts": 0
+    },
+    "literature": {
+     "count": 0,
+     "texts": 0
+    }
+   },
+   "stack": {
+    "science": {
+     "count": 0,
+     "texts": 0
+    },
+    "news": {
+     "count": 0,
+     "texts": 0
+    },
+    "speech": {
+     "count": 0,
+     "texts": 0
+    },
+    "literature": {
+     "count": 0,
+     "texts": 0
+    }
+   },
+   "bug": {
+    "science": {
+     "count": 0,
+     "texts": 0
+    },
+    "news": {
+     "count": 0,
+     "texts": 0
+    },
+    "speech": {
+     "count": 0,
+     "texts": 0
+    },
+    "literature": {
+     "count": 0,
+     "texts": 0
+    }
+   },
+   "feature": {
+    "science": {
+     "count": 1,
+     "texts": 1
+    },
+    "news": {
+     "count": 0,
+     "texts": 0
+    },
+    "speech": {
+     "count": 0,
+     "texts": 0
+    },
+    "literature": {
+     "count": 0,
+     "texts": 0
+    }
+   },
+   "sprint": {
+    "science": {
+     "count": 0,
+     "texts": 0
+    },
+    "news": {
+     "count": 0,
+     "texts": 0
+    },
+    "speech": {
+     "count": 0,
+     "texts": 0
+    },
+    "literature": {
+     "count": 0,
+     "texts": 0
+    }
+   },
+   "subir para produção": {
+    "science": {
+     "count": 0,
+     "texts": 0
+    },
+    "news": {
+     "count": 0,
+     "texts": 0
+    },
+    "speech": {
+     "count": 0,
+     "texts": 0
+    },
+    "literature": {
+     "count": 0,
+     "texts": 0
+    }
+   }
+  }
+ }
+}
