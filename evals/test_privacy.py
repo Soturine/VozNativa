@@ -170,6 +170,30 @@ class RedactionHelpers(unittest.TestCase):
                 self.assertEqual(strip_paths(path), "<path>/model.py")
                 self.assertEqual(strip_paths(f"erro em {path}: falhou"), "erro em <path>/model.py: falhou")
 
+    def test_a_folder_name_may_have_spaces(self):
+        from voznativa.redact import strip_paths
+        for path in (r"C:\Users\Ana Maria\x\model.py", "C:/Users/Ana Maria/x/model.py", "C:/Users/Ana Maria\\x\\model.py",
+                     "/Users/Ana Maria/x/model.py",
+                     r"C:\Users\Ana Maria\2026 - cliente novo\model.py", r"C:\Meus Projetos\model.py",
+                     r"\\servidor\Ana Maria\model.py", r"C:\Users\ana.lu silva\model.py"):
+            with self.subTest(path=path):
+                self.assertEqual(strip_paths(path), "<path>/model.py")
+                self.assertEqual(strip_paths(f"--arquivo={path}"), "--arquivo=<path>/model.py")
+                self.assertEqual(strip_paths(f"erro em {path}: falhou"), "erro em <path>/model.py: falhou")
+
+    def test_text_after_a_path_is_kept(self):
+        from voznativa.redact import strip_paths
+        for text, expected in (
+                (r"leia C:\a b\m.py e C:\c d\n.py", "leia <path>/m.py e <path>/n.py"),
+                ("/usr/bin/python /home/Ana Maria/m.py", "<path>/python <path>/m.py"),
+                (r"\\srv\a\m.py \\srv\b\n.py", "<path>/m.py <path>/n.py"),
+                ("/home/ana/m.py em 10/12/2026", "<path>/m.py em 10/12/2026"),
+                (r"C:\a\pasta e/ou arquivo", "<path>/pasta e/ou arquivo"),
+                ("abra /home/ana/m.py\ne docs/nota.md", "abra <path>/m.py\ne docs/nota.md"),
+                ("prazo /10 dias úteis e/ou acordo", "prazo /10 dias úteis e/ou acordo")):
+            with self.subTest(text=text):
+                self.assertEqual(strip_paths(text), expected)
+
     def test_dates_fractions_and_links_are_not_paths(self):
         from voznativa.redact import strip_paths
         for keep in ("10/12/2026", "de 1/2/2026 a 3/4/2026", "dia /10/2026", "3/4 de xícara", "24/7", "e/ou",
