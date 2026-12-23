@@ -1,0 +1,42 @@
+schema_version: 1
+kind: voznativa.corpus_source
+id: chlp-histling
+name: CHLP, corpora of the HistLing group (historical letters, mainly Rio de Janeiro)
+maintainer: Universidade Federal do Rio de Janeiro (HistLing)
+urls:
+  official: https://histling.letras.ufrj.br/
+  official_kind: project_site
+identity_terms:
+- HistLing
+modality: written
+genres:
+- cartas
+regions:
+- BR
+period:
+  from: 1700
+  to: 1999
+  note: as search results describe it (18th to 20th centuries); the project's own page could not be read
+license:
+  code: unknown
+  per_document: false
+  evidence: 'not read: on 2026-12-23 the project site answered only with a notice of the university ("Desabilitado por
+    motivo de segurança") and the corpus page with 404'
+access:
+  type: unknown
+  note: a third-party description mentions a compressed download of the whole corpus; the link was not reachable
+relations:
+- {type: sister, target: phpb}
+status: UNAVAILABLE
+status_reason: site disabled by the university for security reasons when read on 2026-12-23; no terms could be read, so
+  no text may be used. Try again when the site is back, and read the terms first
+evidence_role: diachronic (private letters by region and decade); not a source for present-day use
+notes:
+- private letters name people; a later use has to follow the project's anonymisation
+verification:
+  source:
+    date: '2026-12-23'
+    url: https://histling.letras.ufrj.br/
+    method: GET of the home page and of /index.php/corpus
+    result: failed
+    failure: site_disabled

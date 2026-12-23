@@ -1,0 +1,41 @@
+schema_version: 1
+kind: voznativa.corpus_source
+id: lhispb
+name: LHisPB, Léxico Histórico do Português Brasileiro
+maintainer: Universidade Estadual de Londrina
+urls:
+  official: https://www.uel.br/lhispb/
+  official_kind: project_site
+identity_terms:
+- Léxico Histórico do Português Brasileiro
+modality: written
+genres:
+- documentos manuscritos
+- cartas
+- atas
+regions:
+- BR
+period:
+  from: 1600
+  to: 1899
+license:
+  code: unknown
+  per_document: false
+  evidence: 'pages read 2026-12-23 (home, apresentação, constituição dos corpora, créditos): none states a licence or
+    terms of reuse; the "Créditos" page still holds placeholder text'
+access:
+  type: open_query
+  note: a public lookup by headword and by state (PR, SP, RJ, BA, PB, PE, RS); no download
+relations:
+- {type: derived_from, target: phpb}
+status: SOURCE_VERIFIED
+evidence_role: 'diachronic and regional: words with attestations from about 1500 manuscripts of the 17th to 19th
+  centuries. A reader may consult and cite an entry; without terms, nothing is copied into the product'
+notes:
+- 'public access is not a licence: written permission from the project would open this source'
+verification:
+  source:
+    date: '2026-12-23'
+    url: https://www.uel.br/lhispb/
+    method: GET of the official pages; identity terms and terms of use looked for
+    result: verified
