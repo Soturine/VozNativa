@@ -2,9 +2,25 @@
 
 ## Unreleased
 
-- Fixed: `redact.strip_paths` left folder names in recorded runs and error messages when a folder started with a digit, an accented capital or a symbol (`2026-cliente`, `Área`). Names with spaces (`Ana Maria`) leaked too; they are now removed when a separator follows, and in running text this can also remove words between a path and a later slash. Names with an apostrophe (`D'Ávila`) leaked in the same way and are removed too.
+### Fixed
+- `redact.strip_paths`: folder names with an apostrophe (`D'Ávila`) no longer leak from recorded runs and error messages. In error messages, paths are now removed before quoted material is masked, because that apostrophe was taken for a closing quote.
 
-- Upstream maintenance policy: `references/MANUTENCAO_UPSTREAM.md`, linked from `SKILL.md`, says how a defect found during real use is reproduced, routed, fixed and integrated. It grants no authority by itself. Documentation only.
+## 0.21.0rc1 — release candidate (2026-12-23; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.21/EXECUTION_STATE.md`; plan frozen before the measures in `docs/releases/v0.21/PLAN.md`; results in `docs/releases/v0.21/AUDIT.md`.
+
+### Fixed
+- `diagnose`, plural agreement: "os"/"as" before a verb with an unaccented derivational suffix of -ificar or -izar (-ifica, -iza), not after a preposition, is the clitic ("a superação das dificuldades as qualifica"); other endings in -a ("as técnica") and accented adjectives ("as específica") are still errors.
+- `redact.strip_paths` (PR #21, #23, merged on `main` during the round): folder names no longer leak from recorded runs and error messages when a folder starts with a digit, an accented capital or a symbol (`2026-cliente`, `Área`); names with spaces (`Ana Maria`) are removed when a separator follows, and in running text this can also remove words between a path and a later slash.
+
+### Added
+- Upstream maintenance policy (PR #20, merged on `main` during the round): `references/MANUTENCAO_UPSTREAM.md`, linked from `SKILL.md`, says how a defect found during real use is reproduced, routed, fixed and integrated. It grants no authority by itself. Documentation only.
+- `scripts/v021_build_conference_corpora.py`: an eighth conference set chosen by rule before any text is read (120 Wikinotícias pages after the 840 already used, 120 SciELO articles of 2017). Manifests in `evals/v021/`.
+- `scripts/experiments/v021_conference.py`: the v0.20 measures, with the historical stratum as development.
+
+### Measured
+- Development, sixteen corpora and the historical stratum: injected slips identical by type; only the targeted false alarm goes, with the planner edit it caused; offline campaign identical.
+- One conference on the eighth set, frozen code against new: all six criteria pass; injected slips, published signals (5 real, 3 false alarms), genres, planner and offline campaign identical. The rule was confirmed in development only (the set has no case). New patterns recorded, not fixed: a crase before an adjective in -ar read as an infinitive, with an auto-fix ("à regular participação"); a clitic after "e" before a verb in -a ("e os coloca").
 
 ## 0.20.0rc1 — release candidate (2026-12-22; not on PyPI)
 

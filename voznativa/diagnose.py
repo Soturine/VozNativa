@@ -431,6 +431,9 @@ _PREPOSITION_NOT_NOUN = _PREPOSITIONS | {"durante", "mediante", "exceto", "sob"}
 # as menina vieram"); after a comma it starts the next clause ("que os oprime e os explora, incorporam").
 _COORDINATORS = frozenset({"e", "ou", "nem"})
 _THIRD_SINGULAR_END = re.compile(r"[ae]$")
+# v0.21 N3 (v0.20 conference, "a superação das dificuldades ... as qualifica"): the derivational verbal suffixes
+# -ificar and -izar in the third singular, unaccented; adjectives with this spelling carry an accent ("específica")
+_DERIVED_VERB = re.compile(r"(?:ifica|iza)$")
 
 
 def _mid_sentence(text: str, i: int) -> bool:
@@ -499,7 +502,8 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                 # recebeu") or after a word that attracts the pronoun ("ele", "que", "não").
                 previous = tokens[k - 1].group(0).lower() if k else None
                 verb_next = _VERB_ENDING.search(tokens[k + 1].group(0).lower()) or \
-                    _looks_plural_verb(tokens[k + 1].group(0).lower()) or _verb_in_em(tokens[k + 1].group(0).lower())
+                    _looks_plural_verb(tokens[k + 1].group(0).lower()) or _verb_in_em(tokens[k + 1].group(0).lower()) \
+                    or _DERIVED_VERB.search(tokens[k + 1].group(0).lower())
                 nominal = _nominal(tokens[k + 1].group(0).lower())
                 verb_next = verb_next and not nominal       # "aparência" ends in -ia without being an imperfect
                 attracted = previous in _CLITIC_ATTRACTORS and not nominal
