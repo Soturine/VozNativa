@@ -35,7 +35,7 @@ Os da [v0.15](../v0.15/EXECUTION_STATE.md#estados), incluindo `FRESH_HOLDOUT`, e
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | herdado |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o N1 não o substitui |
 | H3 | — | herdados sem mudança: B4 condensação; B9 Codex e Gemini; "e as reúne" (agora com "e os coloca" e "e as transforma" do N4); crase antes de adjetivo em -ar ("à regular", N4); composto sem hífen com substantivo ("os conta próprias"); P3 com uma pista fraca sozinha (`sci-0048`); atlas histórico (A3 da v0.20) | BLOCKED (medição; hosts; léxico; fonte) | herdado |
-| E1 | P0 | qualificação final, CI manual e merge; candidata se houver mudança de produto | READY | PR #22; CI manual #145 (51250415429) em `78bd613`, 8/8; wheel limpo `0.21.0rc1`; falta o merge |
+| E1 | P0 | qualificação final, CI manual e merge; candidata se houver mudança de produto | READY | PR #22; CI manual #145 em `78bd613`, 8/8; depois do merge da `main`, CI manual #146 (51252096821) em `ed6c56c`, 8/8; falta o merge |
 
 ## Log
 
@@ -43,3 +43,4 @@ Os da [v0.15](../v0.15/EXECUTION_STATE.md#estados), incluindo `FRESH_HOLDOUT`, e
 - 23/12/2026: N1–N4. Oitavo conjunto por regra; plano congelado; N3 no desenvolvimento (suíte 1868, R9 idêntico nos dezessete corpora); conferência única com os seis critérios aprovados. Evidência em `../v012-integral-evidence/v021-*`.
 - 23/12/2026: E1. Release `78bd613`; PR #22 aberta; CI manual #145 em `78bd613`, 8/8; registrada em `evals/qualification/external.json`.
 - 23/12/2026: a `main` recebeu, por outra sessão e a pedido do mantenedor, os PRs #20 (política de manutenção upstream) e #21/#23 (`redact.strip_paths`). A `main` (`b1ea6ba`) foi trazida para a branch por merge, sem force push; o único conflito foi no `CHANGELOG.md`, e os itens de "Unreleased" foram para a seção da 0.21.0rc1. Suíte 1872 passed; `validate_package.py` válido. As medidas congeladas (diagnóstico, planner, roteador, R9) não importam `redact`. Como o produto mudou depois da CI #145, a candidata precisa de uma segunda CI manual na cabeça nova.
+- 23/12/2026: CI manual #146 em `ed6c56c`, 8/8; registrada em `evals/qualification/external.json`.
