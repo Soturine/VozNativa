@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed: `redact.strip_paths` left folder names in recorded runs and error messages when a folder started with a digit, an accented capital or a symbol (`2026-cliente`, `Área`). Folder names with spaces are still not covered.
+
 - Upstream maintenance policy: `references/MANUTENCAO_UPSTREAM.md`, linked from `SKILL.md`, says how a defect found during real use is reproduced, routed, fixed and integrated. It grants no authority by itself. Documentation only.
 
 ## 0.20.0rc1 — release candidate (2026-12-22; not on PyPI)
