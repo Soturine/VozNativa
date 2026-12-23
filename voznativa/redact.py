@@ -88,13 +88,15 @@ def redact_argv(argv: list[str]) -> list[str]:
 # running text that is a guess, and it leans to privacy: "/home/ana/x em docs/y"
 # loses the words in between. It does not cross a file name with an extension, a
 # line break or, in a path written with backslashes, a later "/".
-_NAME = r"[^\s\\/\"'<>|:]+"
-_NOT_A_FILE = r"(?![^\s\\/\"'<>|:]*\.[A-Za-z]\w{0,3} )"
+# An apostrophe between letters ("D'Ávila") belongs to the name; any other quote ends it.
+_CHAR = r"(?:[^\s\\/\"'<>|:]|(?<=\w)'(?=\w))"
+_NAME = rf"{_CHAR}+"
+_NOT_A_FILE = rf"(?!{_CHAR}*\.[A-Za-z]\w{{0,3}} )"
 _FOLDER = rf"(?:{_NAME}[\\/]|{_NAME}(?: +{_NAME})+\\)"
 _SLASH_FOLDER = rf"(?:{_NAME}[\\/]|(?:{_NOT_A_FILE}{_NAME} +)+{_NAME}[\\/])"
 _ABS_PATH = re.compile(rf"(?:(?:(?<!\w)[A-Za-z]:\\|(?<![\w\\])\\\\){_FOLDER}+"
                        rf"|(?<!\w)[A-Za-z]:/{_SLASH_FOLDER}+"
-                       rf"|(?<![\w/])/(?!/){_NAME}[\\/]{_SLASH_FOLDER}*)([^\s\\/\"'<>|:]*)")
+                       rf"|(?<![\w/])/(?!/){_NAME}[\\/]{_SLASH_FOLDER}*)({_CHAR}*)")
 
 
 def _file_name_only(match: re.Match[str]) -> str:
@@ -119,5 +121,6 @@ def scrub_message(message: str | None, texts: list[str] = (), limit: int = 300) 
         for piece in sorted({p.strip() for p in re.split(r"(?<=[.!?\n])\s+", text)}, key=len, reverse=True):
             if len(piece) >= 8:
                 message = message.replace(piece, MASK)
-    message = strip_paths(_QUOTED.sub(MASK, message))
+    # paths first: the apostrophe of a folder name would close a quote and leave the rest of the path
+    message = _QUOTED.sub(MASK, strip_paths(message))
     return message if len(message) <= limit else message[:limit] + f"... [{len(message) - limit} chars cut]"

@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Fixed: `redact.strip_paths` left folder names in recorded runs and error messages when a folder started with a digit, an accented capital or a symbol (`2026-cliente`, `Área`). Names with spaces (`Ana Maria`) leaked too; they are now removed when a separator follows, and in running text this can also remove words between a path and a later slash.
+- Fixed: `redact.strip_paths` left folder names in recorded runs and error messages when a folder started with a digit, an accented capital or a symbol (`2026-cliente`, `Área`). Names with spaces (`Ana Maria`) leaked too; they are now removed when a separator follows, and in running text this can also remove words between a path and a later slash. Names with an apostrophe (`D'Ávila`) leaked in the same way and are removed too.
 
 - Upstream maintenance policy: `references/MANUTENCAO_UPSTREAM.md`, linked from `SKILL.md`, says how a defect found during real use is reproduced, routed, fixed and integrated. It grants no authority by itself. Documentation only.
 
