@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.23.0rc1 — release candidate (2026-12-23; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.23/EXECUTION_STATE.md`; plan frozen before the measures in `docs/releases/v0.23/PLAN.md`; results in `docs/releases/v0.23/AUDIT.md`; promise matrix delta in `docs/releases/v0.23/PROMISE_MATRIX.md`.
+
+### Fixed
+- `diagnose`, repetition: a scientific name whose genus and species are the same word is no longer cut by the auto-fix. In a bracket inside a sentence ("(Coturnix coturnix)") it is not flagged; at the start of a sentence a repeated content word is only a suggestion. A doubled function word ("Mas mas") is still fixed.
+- `compare`, `ledger` and the gates: numbers glued by "x" (a score "1x0", a work schedule "6x1", a size "10x15 cm") are protected. A changed or swapped side is caught, and "1x0", "1 x 0" and "por 1 a 0" are the same; before, a change passed and only adding the spaces failed.
+- `diagnose`, plural agreement: "os"/"as" right after "Deus", "Senhor", "Senhora", "Jesus" or "Cristo", before a word in -e or -a, is the clitic ("Deus os abençoe").
+
+### Added
+- `scripts/v023_build_conference_corpora.py`: a tenth conference set chosen by rule before any text is read (120 Wikinotícias pages, 120 SciELO articles of 2015), with two strata where the cases are likely (60 football pages; 3 articles with a repeated scientific name, of 20 sought). Manifests in `evals/v023/`.
+- `scripts/experiments/v023_conference.py`: the v0.22 measures plus two direct ones, repeated names cut and glued numbers changed.
+
+### Measured
+- Development, 23 corpora: injected slips, genres and planner identical; only the four targeted false alarms go; changes of glued numbers caught 7 -> 38 of 38; offline campaign loses no row and gains one.
+- One conference on the tenth set, frozen code against new: no criterion fails, and each of the three rules was confirmed on unread text, in small samples. In 303 texts, published signals go from 15 to 13 (the same 11 real slips; false alarms 4 -> 2); changes of glued numbers caught 4 -> 13 of 13; repeated names cut 1 -> 0 of 3; genres, planner and offline campaign identical. Recorded, not fixed: the auto-fix removes a correct crase before an adjective whose noun is understood ("relacionadas à escolar"), as it already did in 0.22.
+
 ## 0.22.0rc1 — release candidate (2026-12-23; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.22/EXECUTION_STATE.md`; plans committed before the measures they govern in `docs/releases/v0.22/PLAN.md` and `PLAN_CONSOLIDATION.md`; results in `docs/releases/v0.22/AUDIT.md`; promise matrix delta in `docs/releases/v0.22/PROMISE_MATRIX.md`.

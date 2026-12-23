@@ -209,7 +209,13 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
         name_follows = m.group(1)[:1].islower() and second[:1].isupper()
         # v0.16 G3 (F1 of v0.15, published text): a capital mid-sentence before the same word in lower case is a
         # symbol or a name ("a razão Al/Na na pasta"); at the start of a sentence it is still a slip ("Mas mas")
-        symbol_before = m.group(1)[:1].isupper() and second[:1].islower() and _mid_sentence(text, m.start())
+        capital_first = m.group(1)[:1].isupper() and second[:1].islower()
+        symbol_before = capital_first and _mid_sentence(text, m.start())
+        # v0.23 T3 (v0.22 conference, "(Coturnix coturnix)"): a genus and its species may be the same word, and the
+        # auto-fix cut the name. Inside a sentence a bracket opens in lower case, so the capital after it marks a name;
+        # at the start of a sentence "Gallus gallus" and "Casa casa" look the same, and a person decides
+        content = len(word) >= 4 and not _closed_class(word)
+        name_in_bracket = capital_first and content and _bracket_inside_sentence(text, m.start())
         # v0.19 L4 (v0.18 conference, a quoted test message "teste teste teste"): a run of three or more is deliberate
         # (a test, a chant, an onomatopoeia); the doubled word is the slip
         same = re.escape(m.group(1))
@@ -218,7 +224,7 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
         # v0.20 M4 (seventh conference set, "os telefones e e-mails"): the second word starts a hyphenated compound
         # ("e-mails", "pré-escola"), so it is a different word; the auto-fix would delete the conjunction
         compound = text[m.end():m.end() + 1] == "-"
-        if (word in LEGIT_REPEATS or symbol or label or name_follows or symbol_before or run or compound
+        if (word in LEGIT_REPEATS or symbol or label or name_follows or symbol_before or name_in_bracket or run or compound
                 or (m.group(1)[:1].isupper() and second[:1].isupper())):
             # reduplicated names ("Dee Dee", "Boutros Boutros-Ghali"), grammatical pairs, symbols ("x x")
             continue
@@ -229,6 +235,10 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
             # "ruim ruim" in a review is emphasis as often as a slip: a person decides.
             out.append(_d("possible_contextual_error", "repeated_word", "info", "low", m.start(), m.end(), m.group(0),
                           f"'{m.group(1)}' repeated in informal text: emphasis or slip", "form only", "suggest"))
+        elif capital_first and content:
+            out.append(_d("possible_contextual_error", "repeated_word", "info", "low", m.start(), m.end(), m.group(0),
+                          f"'{m.group(1)}' repeated: a slip or a scientific name (genus and species)", "form only",
+                          "suggest"))
         else:
             out.append(_d("formal_error", "repeated_word", "minor", "high", m.start(), m.end(), m.group(0),
                           f"'{m.group(1)}' repeated", "form only", "auto_fix", fix=m.group(1)))
@@ -445,6 +455,7 @@ _P4_COORDINATORS = frozenset({"e", "mas", "ou"})
 _PLACE_PREPOSITION = frozenset("em na no nas nos ao aos à às".split())
 _NOUN_STEM_IN_OE = re.compile(r"[çstx]õe$")
 _THIRD_SINGULAR_END = re.compile(r"[ae]$")
+_DIVINE_NAME = frozenset({"Deus", "Senhor", "Senhora", "Jesus", "Cristo"})
 # v0.21 N3 (v0.20 conference, "a superação das dificuldades ... as qualifica"): the derivational verbal suffixes
 # -ificar and -izar in the third singular, unaccented; adjectives with this spelling carry an accent ("específica")
 _DERIVED_VERB = re.compile(r"(?:ifica|iza)$")
@@ -456,6 +467,16 @@ def _mid_sentence(text: str, i: int) -> bool:
     if not stripped or "\n" in before[len(stripped):]:
         return False
     return stripped[-1] not in ".!?…:;\"“”«»—–(["
+
+
+def _bracket_inside_sentence(text: str, i: int) -> bool:
+    before = text[:i].rstrip(" \t")
+    return before[-1:] in {"(", "["} and _mid_sentence(text, len(before) - 1)
+
+
+def _closed_class(word: str) -> bool:
+    from .text import fold
+    return word in _FUNCTION_WORDS or word in _PREPOSITION_NOT_NOUN or fold(word) in _NOT_A_NOUN
 
 
 def _verb_in_em(word: str) -> bool:
@@ -543,6 +564,11 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                         and not _NOUN_STEM_IN_OE.search(tokens[k + 1].group(0).lower())):
                     clitic_at.add(k)
                     continue        # v0.22 P4: "e os coloca na condição", "e as transforma em agressoras"
+                if (k and tokens[k - 1].group(0) in _DIVINE_NAME and not nominal
+                        and _THIRD_SINGULAR_END.search(tokens[k + 1].group(0).lower())
+                        and not s.text[tokens[k - 1].end():tokens[k].start()].strip()):
+                    clitic_at.add(k)
+                    continue        # v0.23 T5: the wish ("Deus os abençoe", "o Senhor as proteja")
             elif low not in _PLURAL_DETERMINERS:
                 continue
             elif (low in {"todos", "todas"} and k and tokens[k - 1].group(0).lower() in {"a", "para"}

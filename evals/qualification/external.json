@@ -198,6 +198,16 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of 0.22.0rc1 (PR #26); also the first full run over PR #24 and #25 (redact.py), merged on main after run 146; later commits only add evidence paths"
+      },
+      {
+        "run": 148,
+        "id": 51410555137,
+        "head_sha": "602bf8e2f8ba4c12cee90e519880d641df2cd267",
+        "branch": "evolution/v023-names-scores",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of 0.23.0rc1 (PR #27); later commits only add evidence paths"
       }
     ],
     "history": [

@@ -129,6 +129,14 @@ def _scaled(number: str, multiplier: str | None) -> str:
 
 _NUM = r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?"
 
+# v0.23 T4 (v0.22 conference, "venceu por 1x0"): numbers glued by "x" (a score, a work schedule, a size) had no span:
+# changing one passed, and only spacing them failed. The left side is read as "1 x" always was, so that swapping the
+# sides is a change; "por 1 a 0" is the same score. "0x1F" (a letter follows the digits) is not a pair.
+_AFTER_X = r"(?:(?<![\w.,])|(?<=\d[xX×]))"
+_PAIR_LEFT = re.compile(
+    rf"{_AFTER_X}(?:{_NUM})\s?[xX×](?=\s?\d+(?:[.,]\d+)?(?:[xX×]\d|\s?(?:mm|cm|dm|km|m|h)\b|(?!\w)))|"
+    rf"(?<=\bpor )\d{{1,2}} a(?= \d{{1,2}}(?![\w.,/]*\d)(?!\s?(?:%|(?:{_UNIT_ALT})\b))(?!\w))")
+
 _CLOCK_FULL = re.compile(r"\b(?:(?P<h>\d{1,3})h\s?(?P<m>[0-5]?\d)(?:\s?min(?:utos)?|m)(?:\s?(?P<s>[0-5]?\d)\s?s(?:eg)?)?|"
                          r"(?P<m2>\d{1,3})\s?min\s?(?P<s2>[0-5]?\d)\s?s(?:eg)?|(?P<h3>\d{2,3})h(?P<m3>[0-5]\d))(?!\w)", re.I)
 
@@ -178,15 +186,16 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
     # v0.13 (science corpus): an author-date citation tells two works of one year apart by a letter ("Prado,
     # 1998a"); year and letter name the work, and a year glued to its letter was not read at all
     ("identifier", re.compile(r"(?<![\w.,])(?:1[5-9]|20)\d{2}[a-h](?![\w])")),
+    ("quantity", _PAIR_LEFT),
     ("quantity", re.compile(
-        rf"(?<![\w.,])(?:{_NUM})(?:\s+(?:{_MULT_ALT})\b)?\s?(?:{_UNIT_ALT})(?![\w/])", re.I)),
+        rf"{_AFTER_X}(?:{_NUM})(?:\s+(?:{_MULT_ALT})\b)?\s?(?:{_UNIT_ALT})(?![\w/])", re.I)),
     # v0.10.5: the old spelling of the ordinal ("a 7a companhia", "o 1o lugar", Gutenberg texts)
     ("ordinal", re.compile(r"\b\d+[ºª°]|\b\d{1,3}(?:a|o|as|os)\b(?=\s)")),
     # v0.15 F4 (fresh science discussions): the mirror of "L1": letters glued after a number name a thing
     # ("imagens 2D e 3D", "4K", "1080p"); "2D" -> "9D" passed with no alert. Placed after quantities and ordinals,
     # which keep their own reading where they overlap (the first pattern wins).
     ("identifier", re.compile(r"(?<![\w.,])\d{1,4}[A-Za-z]{1,3}(?![\w])")),
-    ("number", re.compile(rf"(?<![\w.,])(?:{_NUM})(?:\s+(?:{_MULT_ALT})\b)?(?![\w])", re.I)),
+    ("number", re.compile(rf"{_AFTER_X}(?:{_NUM})(?:\s+(?:{_MULT_ALT})\b)?(?![\w])", re.I)),
     ("number", re.compile(r"\b(?:dobro|metade|triplo)\b", re.I)),
     # Multiplier verbs state a value ("a receita triplicou" = x3; ho-007).
     # "dobrar" also means to fold or to turn a corner: it counts as x2 only
@@ -271,7 +280,7 @@ def _key(kind: str, raw: str) -> str:
         m = re.match(rf"({_NUM})(?:\s+({_MULT_ALT})\b)?\s?(.+)$", raw.strip(), re.I)
         if m:
             value = _scaled(m.group(1), m.group(2))
-            unit_raw = m.group(3)
+            unit_raw = "x" if m.group(3).strip() in {"×", "a"} else m.group(3)   # v0.23 T4: "2×2", "por 1 a 0"
         else:  # number word + unit ("dois anos")
             word, unit_raw = raw.strip().split(None, 1)
             value = str(NUMBER_WORDS.get(fold(word), fold(word)))

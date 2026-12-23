@@ -1,0 +1,65 @@
+{
+ "kind": "voznativa.corpus_manifest",
+ "source": "scielo-brasil-cc-by",
+ "license": "CC-BY (version per item)",
+ "role": "targeted_holdout",
+ "attribution": "the authors of each article, SciELO Brasil (https://www.scielo.br); each item names its pid and DOI",
+ "selection": {
+  "rule": "scripts/v023_build_conference_corpora.py species",
+  "journals": [
+   "0073-4721",
+   "1809-6891",
+   "1808-1657",
+   "1676-0603",
+   "0102-0935"
+  ],
+  "seed": 11,
+  "target": 20,
+  "max_metadata_pages": 150,
+  "excluded": "pid or DOI in evals/v013/SCIENCE_MANIFEST.json, evals/v015/SCIENCE_2023_MANIFEST.json, evals/v016/SCIENCE_2022_MANIFEST.json, evals/v017/SCIENCE_2021_MANIFEST.json, evals/v018/SCIENCE_2020_MANIFEST.json, evals/v019/SCIENCE_2019_MANIFEST.json, evals/v020/SCIENCE_2018_MANIFEST.json, evals/v021/SCIENCE_2017_MANIFEST.json, evals/v022/SCIENCE_2016_MANIFEST.json; processed in 2015",
+  "metadata_read": 3000,
+  "kept": 3,
+  "skipped": {
+   "no_repeated_name": 2963,
+   "used_before": 1,
+   "window_2015": 2,
+   "text_without_the_name": 6,
+   "not_pt_original": 14,
+   "not_research": 4,
+   "no_pt_text": 0,
+   "license": 6,
+   "short": 1,
+   "page_unavailable": 0
+  },
+  "words": 1321
+ },
+ "items": [
+  {
+   "id": "sp-0001",
+   "pid": "S1808-16571991000100013",
+   "doi": "10.1590/1808-1657V58N1-2P0131991",
+   "license": "CC-BY-4.0",
+   "words": 395,
+   "band": "medio",
+   "sha256": "f9a844eb3897511371201ffa40df9ea45725b479be446f6d232c0147e613160c"
+  },
+  {
+   "id": "sp-0002",
+   "pid": "S1808-16572003000200155",
+   "doi": "10.1590/1808-1657V70P1552003",
+   "license": "CC-BY-4.0",
+   "words": 184,
+   "band": "medio",
+   "sha256": "fa52ae1102e8fe1c4ca87ccc2a32290b5dec7cc85226c880190e03f0e59937ae"
+  },
+  {
+   "id": "sp-0003",
+   "pid": "S1808-16572005000300283",
+   "doi": "10.1590/1808-1657V72P2832005",
+   "license": "CC-BY-4.0",
+   "words": 742,
+   "band": "medio",
+   "sha256": "3abb58f3092be00a5a67f2630a55271e45daa6f076bc4ec307027253e47dc0ba"
+  }
+ ]
+}

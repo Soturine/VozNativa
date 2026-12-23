@@ -425,8 +425,16 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [x] fontes históricas nomeadas pelo mantenedor: termos lidos e registrados
 - [ ] para a estável: revisão humana cega, holdout independente
 - [x] conferência única, congelado contra novo: nenhum critério falhou
-- [ ] pendências da conferência: nome científico depois de parêntese ("(Coturnix coturnix)"), com correção automática; placar ("1x0") não protegido
+- [x] pendências da conferência: nome científico depois de parêntese ("(Coturnix coturnix)"), com correção automática; placar ("1x0") não protegido (v0.23)
 - [ ] depende de fonte licenciada: conversa espontânea, comunidades digitais, regionalidade do século XX
+
+## v0.23.0 — release candidate `0.23.0rc1` (`docs/releases/v0.23/`)
+- [x] décimo conjunto de conferência, com dois estratos dirigidos aos casos (futebol e nomes científicos)
+- [x] diagnóstico: nome científico repetido; clítico depois de nome divino
+- [x] fidelidade: placar, escala e medida colados por "x"
+- [x] conferência única, congelado contra novo: nenhum critério falhou, e as três regras confirmadas em texto novo
+- [ ] pendência da conferência: a correção automática tira a crase certa de "relacionadas à escolar" (substantivo subentendido)
+- [ ] para a estável: revisão humana cega, holdout independente
 
 ## Research track — Optional Model / Adapter
 - [x] arquitetura e gates documentados
