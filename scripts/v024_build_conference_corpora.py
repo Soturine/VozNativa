@@ -6,9 +6,11 @@ The v0.23 tenth set was read in that round and is development now. Selection, fi
 * ``news-eleventh``: the Wikinotícias pool (``Categoria:Brasil``), shuffle (seed 7) and criteria of
   ``scripts/v013_build_news_corpus.py``, first 120 kept pages after the pages of every earlier news manifest
   (ids ``n11-0001``...).
-* ``science-2014``: the criteria of ``scripts/v013_build_science_corpus.py`` on the identifiers of the ``scl``
-  collection processed in 2014, shuffled with seed 11, minus every pid or DOI of an earlier science manifest
-  (ids ``s11-0001``...).
+* ``science-2025``: the criteria of ``scripts/v013_build_science_corpus.py`` on the identifiers of the ``scl``
+  collection processed in 2025, shuffled with seed 11, minus every pid or DOI of an earlier science manifest
+  (ids ``s11-0001``...). The first window was 2014, one year before the last set: 139 articles decided, none kept,
+  because those pages use an older markup without the discussion section this rule reads. No text of 2014 was read or
+  stored; the window changed before any article of 2025 was fetched.
 * ``crase-news``: Wikinotícias pages where "à" comes before a word in -ar, -er or -ir other than "mulher" and
   "partir", found by the form with the site search, sorted by page id and shuffled with seed 7; the news criteria
   apply and the cut text must have the form. First 40 kept, minus every earlier news manifest and ``news-eleventh``
@@ -49,14 +51,14 @@ from v0105_build_corpus import item
 news.AGENT = science.AGENT = "corpus-research-client/1.0"
 TARGET = 120
 NEWS_OUT = Path("~/.voznativa/fire-trial-news-eleventh/items.jsonl").expanduser()
-SCIENCE_OUT = Path("~/.voznativa/fire-trial-science-2014/items.jsonl").expanduser()
+SCIENCE_OUT = Path("~/.voznativa/fire-trial-science-2025/items.jsonl").expanduser()
 CRASE_NEWS_OUT = Path("~/.voznativa/fire-trial-crase-news/items.jsonl").expanduser()
 CRASE_SPEECH_OUT = Path("~/.voznativa/fire-trial-crase-speech/items.jsonl").expanduser()
 CRASE_NEWS_TARGET, CRASE_SPEECH_TARGET, SPEECH_YEAR, LEGISLATURE = 40, 60, 2022, 56
 # the form, not a list of words: "à" and a lower-case word in -ar, -er or -ir, without the two frequent known ones
 _FORM = re.compile(r"\bà\s+(?!(?:mulher|partir)\b)[a-zà-ÿ]+(?:ar|er|ir)\b")
 _SEARCH = "insource:/ à [a-zçãâáéêíóôú]+(ar|er|ir)[ ,.;:]/"
-SCIENCE_WINDOW = ("2014-01-01", "2014-12-31")
+SCIENCE_WINDOW = ("2025-01-01", "2025-12-31")
 MANIFESTS = ROOT / "evals" / "v024"
 USED_NEWS = ("evals/v013/NEWS_MANIFEST.json", "evals/v015/NEWS_FRESH_MANIFEST.json",
              "evals/v016/NEWS_THIRD_MANIFEST.json", "evals/v017/NEWS_FOURTH_MANIFEST.json",
@@ -263,7 +265,7 @@ def build_science() -> dict:
                          "words": it["words"], "band": it["band"], "sha256": it["sha256"]})
     _write(SCIENCE_OUT, items)
     summary = {"pool": len(codes), "kept": len(items), "skipped": skipped, "words": sum(i["words"] for i in items)}
-    (MANIFESTS / "SCIENCE_2014_MANIFEST.json").write_text(json.dumps({
+    (MANIFESTS / "SCIENCE_2025_MANIFEST.json").write_text(json.dumps({
         "kind": "voznativa.corpus_manifest", "source": "scielo-brasil-cc-by", "license": "CC-BY (version per item)",
         "role": "fresh_holdout",
         "attribution": "the authors of each article, SciELO Brasil (https://www.scielo.br); each item names its pid and DOI",

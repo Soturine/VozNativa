@@ -39,9 +39,9 @@ Vale a regra de parada da v0.22: só vira correção o padrão com três ou mais
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | T0 | P0 | abertura: fila, caminho de evidência da CI e branch | DONE | este documento |
-| T1 | P0 | décimo primeiro conjunto, por regra antes de qualquer texto: notícias e ciência como antes, mais dois estratos com "à" antes de palavra em -ar/-er/-ir (notícias e discursos), escolhidos pela forma e não por lista | IN_PROGRESS | `scripts/v024_build_conference_corpora.py` |
-| T2 | P0 | plano congelado antes da primeira medida | READY | — |
-| T3 | P0 | crase antes de palavra em -ar/-er/-ir: separar o verbo do adjetivo e do nome | READY | causa: `_CRASE` toma toda palavra com essas terminações por infinitivo, e a exceção da v0.22 toma por adjetivo toda palavra seguida de feminino |
+| T1 | P0 | décimo primeiro conjunto, por regra antes de qualquer texto: notícias e ciência como antes, mais dois estratos com "à" antes de palavra em -ar/-er/-ir (notícias e discursos), escolhidos pela forma e não por lista | IN_PROGRESS | regra em `35c34f4`; janela de ciência trocada de 2014 para 2025 antes de baixar 2025; `crase-speech` trouxe 1 texto dos 60 (a forma é rara na fala de plenário) |
+| T2 | P0 | plano congelado antes da primeira medida | DONE | [PLAN.md](PLAN.md), `88edaa6` |
+| T3 | P0 | crase antes de palavra em -ar/-er/-ir: separar o verbo do adjetivo e do nome | DONE (código) | `9f4c4f7`, segunda tentativa; causa: `_CRASE` toma toda palavra com essas terminações por infinitivo, e a exceção da v0.22 toma por adjetivo toda palavra seguida de feminino |
 | T4 | P0 | conferência única: código congelado contra o novo | READY | — |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | herdado |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
@@ -51,3 +51,5 @@ Vale a regra de parada da v0.22: só vira correção o padrão com três ou mais
 ## Log
 
 - 23/12/2026: T0. Rodada aberta a partir de `main` `fff0189`, a pedido do mantenedor.
+- 23/12/2026: T2 e T3. Plano congelado em `88edaa6`; correção em `9f4c4f7`, com teste vermelho antes.
+- 23/12/2026: T1. A janela de ciência de 2014 não serve: 139 artigos decididos, nenhum aproveitado, porque as páginas usam uma marcação antiga, sem a seção de discussão que a regra lê. Nenhum texto foi lido nem guardado. A janela passa a ser 2025, nunca usada, e o conjunto se chama `science-2025` onde o plano diz `science-2014`. O script de medida muda só nesse nome; o código congelado do produto continua `88edaa6`.
