@@ -4,6 +4,7 @@
 
 ### Fixed
 - `redact.strip_paths`: folder names with an apostrophe (`D'Ávila`) no longer leak from recorded runs and error messages. In error messages, paths are now removed before quoted material is masked, because that apostrophe was taken for a closing quote.
+- `redact.strip_paths`: also a name with an apostrophe next to a separator (`Santos'`) and, in a path that starts with backslashes, a name with spaces followed by `/`. "e/ou" after a path is kept.
 
 ## 0.21.0rc1 — release candidate (2026-12-23; not on PyPI)
 
