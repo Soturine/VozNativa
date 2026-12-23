@@ -181,6 +181,29 @@ class RedactionHelpers(unittest.TestCase):
                 self.assertEqual(strip_paths(f"--arquivo={path}"), "--arquivo=<path>/model.py")
                 self.assertEqual(strip_paths(f"erro em {path}: falhou"), "erro em <path>/model.py: falhou")
 
+    def test_a_folder_name_may_have_an_apostrophe(self):
+        from voznativa.redact import strip_paths
+        for path in (r"C:\Users\D'Ávila\x\model.py", "C:/Users/D'Ávila/x/model.py", "/home/D'Ávila/x/model.py",
+                     r"C:\Users\Ana D'Ávila\x\model.py", "/Users/Ana D'Ávila/caixa d'água/model.py",
+                     r"\\servidor\D'Ávila\model.py"):
+            with self.subTest(path=path):
+                self.assertEqual(strip_paths(path), "<path>/model.py")
+                self.assertEqual(strip_paths(f"erro em '{path}': falhou"), "erro em '<path>/model.py': falhou")
+                for message in (f"erro em {path}: falhou", f"erro em '{path}': falhou", f"can't open {path}",
+                                f'erro em "{path}": falhou'):
+                    self.assertNotIn("vila", scrub_message(message))
+
+    def test_a_quote_still_ends_a_path(self):
+        from voznativa.redact import strip_paths
+        for text, expected in (
+                ("['/home/ana/m.py', 'docs/a']", "['<path>/m.py', 'docs/a']"),
+                (r"'C:\a\m.py' e 'C:\b\n.py'", "'<path>/m.py' e '<path>/n.py'"),
+                ("/home/ana/d'agua.txt", "<path>/d'agua.txt"),
+                ("a caixa d'água e/ou o balde", "a caixa d'água e/ou o balde")):
+            with self.subTest(text=text):
+                self.assertEqual(strip_paths(text), expected)
+        self.assertNotIn("SEGREDO", scrub_message("erro: 'texto SEGREDO' em '/home/ana/m.py'"))
+
     def test_text_after_a_path_is_kept(self):
         from voznativa.redact import strip_paths
         for text, expected in (

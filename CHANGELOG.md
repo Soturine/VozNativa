@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- `redact.strip_paths`: folder names with an apostrophe (`D'Ávila`) no longer leak from recorded runs and error messages. In error messages, paths are now removed before quoted material is masked, because that apostrophe was taken for a closing quote.
+
 ## 0.21.0rc1 — release candidate (2026-12-23; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.21/EXECUTION_STATE.md`; plan frozen before the measures in `docs/releases/v0.21/PLAN.md`; results in `docs/releases/v0.21/AUDIT.md`.
