@@ -129,6 +129,9 @@ def _scaled(number: str, multiplier: str | None) -> str:
 
 _NUM = r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?"
 
+_CLOCK_FULL = re.compile(r"\b(?:(?P<h>\d{1,3})h\s?(?P<m>[0-5]?\d)(?:\s?min(?:utos)?|m)(?:\s?(?P<s>[0-5]?\d)\s?s(?:eg)?)?|"
+                         r"(?P<m2>\d{1,3})\s?min\s?(?P<s2>[0-5]?\d)\s?s(?:eg)?|(?P<h3>\d{2,3})h(?P<m3>[0-5]\d))(?!\w)", re.I)
+
 PATTERNS: list[tuple[str, re.Pattern]] = [
     ("code_block", re.compile(r"(```|~~~)[^\n]*\n.*?\n\s*\1", re.S)),
     ("inline_code", re.compile(r"`[^`\n]+`")),
@@ -149,6 +152,9 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
     # "2 da tarde" is 14:00, the same time as "14h" (H4: false red when a
     # rewrite switched between the two clock styles).
     ("time", re.compile(r"\b(?:[01]?\d)(?:h|\s+horas?)?\s+da\s+(?:manh[ãa]|tarde|noite|madrugada)\b", re.I)),
+    # v0.22 (transcribed speech): "14h30min" is the clock time "14h30"; it had no span at all, so changing or cutting it
+    # passed. With hours above 23 or with seconds ("26h15min", "2min10s") it is a duration, compared the same way.
+    ("time", _CLOCK_FULL),
     ("time", re.compile(r"\b(?:[01]?\d|2[0-3])(?::[0-5]\d|h[0-5]\d|h(?:rs?)?)(?![\w:])", re.I)),
     # "N horas" is a clock time only after às/das/pelas; "leva 2 horas" is a duration.
     ("time", re.compile(r"\b(?:[àa]s|das|pelas)\s+(?P<v>(?:[01]?\d|2[0-3])\s+horas)\b", re.I)),
@@ -236,6 +242,11 @@ def _key(kind: str, raw: str) -> str:
     if kind == "time":
         if low.strip() in RELATIVE_TIME:
             return RELATIVE_TIME[low.strip()]
+        full = _CLOCK_FULL.fullmatch(raw.strip())
+        if full:
+            hour, minute, second = (int(full[a] or full[b] or 0) for a, b in (("h", "h3"), ("m", "m2"), ("s", "s2")))
+            minute = minute or int(full["m3"] or 0)
+            return f"time:{hour:02d}:{minute:02d}" + (f":{second:02d}" if second else "")
         m = re.match(r"(\d{1,2})\s*(?::|h(?:rs?)?|\s+horas?)?\s*(\d{2})?", low)
         hour, minute = (int(m.group(1)), int(m.group(2) or 0)) if m else (0, 0)
         if re.search(r"\bda noite\b", low) and hour == 12:
