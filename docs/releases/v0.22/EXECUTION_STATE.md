@@ -42,11 +42,11 @@ Os da [v0.15](../v0.15/EXECUTION_STATE.md#estados), incluindo `FRESH_HOLDOUT`, e
 | C1 | P1 | comunidades: termos dos packs contados em corpora datados | NOT_ADOPTED | `1c5b552`: contagem feita; nenhum pack subiu de nível, falta corpus dessas comunidades |
 | V1 | P2 | temas e voz autoral: estado e o que depende de pessoas | BLOCKED (pessoas) | sem mudança de produto; depende de H1 |
 | M1 | P1 | política `soturine-upstream-maintenance` presente nas ferramentas do ecossistema | DONE | lida nos sete repositórios; sem mudança |
-| Q1 | P0 | integração dos PRs #20, #21, #23, #24 e #25, com CI final consolidada | READY | #25 incorporado em `9ae5c4a` |
+| Q1 | P0 | integração dos PRs #20, #21, #23, #24 e #25, com CI final consolidada | DONE | #25 incorporado em `9ae5c4a`; CI manual #147, 8/8 |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | herdado |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o P1 não o substitui |
 | H3 | — | herdados sem mudança: B4 condensação; B9 Codex e Gemini; composto sem hífen com substantivo ("os conta próprias"); P3 do planner com uma pista fraca sozinha (`sci-0048`) | BLOCKED (medição; hosts; léxico) | herdado |
-| E1 | P0 | qualificação final, CI manual e merge; candidata se houver mudança de produto | READY | — |
+| E1 | P0 | qualificação final, CI manual e merge; candidata se houver mudança de produto | IN_PROGRESS | PR #26; CI manual #147 (8/8, `c2153b5`); tag e pre-release aguardam a confirmação do mantenedor |
 
 ## Log
 
@@ -55,3 +55,4 @@ Os da [v0.15](../v0.15/EXECUTION_STATE.md#estados), incluindo `FRESH_HOLDOUT`, e
 - 23/12/2026: o mantenedor ampliou a rodada (capacidades pendentes da consolidação e corpora novos). As frentes S1, A3, A4, O1, G1, C1, V1, M1 e Q1 entraram na fila, com critérios em [PLAN_CONSOLIDATION.md](PLAN_CONSOLIDATION.md), antes de baixar qualquer texto novo.
 - 23/12/2026: S1 a C1. Fontes lidas, 109 registros de 1889, estrato de fala medido, um furo de fidelidade corrigido (hora com minutos) e um gênero novo.
 - 23/12/2026: P5. Conferência única: nenhum critério falhou, e nenhuma correção veio depois. Dois achados ficam registrados: nome científico depois de parêntese e placar.
+- 23/12/2026: CI manual #147 em `c2153b5`, 8/8; registrada em `evals/qualification/external.json`.

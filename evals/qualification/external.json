@@ -188,6 +188,16 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of 0.21.0rc1 (PR #22) after merging main (PR #20, #21, #23: redact.py changed the product); later commits only add evidence paths"
+      },
+      {
+        "run": 147,
+        "id": 51272612945,
+        "head_sha": "c2153b512c116222d7566d04c69820295dab0d81",
+        "branch": "evolution/v022-crase-clitics",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of 0.22.0rc1 (PR #26); also the first full run over PR #24 and #25 (redact.py), merged on main after run 146; later commits only add evidence paths"
       }
     ],
     "history": [
