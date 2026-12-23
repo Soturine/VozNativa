@@ -168,6 +168,16 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of 0.20.0rc1 (PR #19), single dispatch at the close; later commits only add evidence paths"
+      },
+      {
+        "run": 145,
+        "id": 51250415429,
+        "head_sha": "78bd613e5776d6fc7572bb0068ed41025ddb8db7",
+        "branch": "evolution/v021-clitic-verbs",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of 0.21.0rc1 (PR #22), single dispatch at the close; later commits only add evidence paths"
       }
     ],
     "history": [
