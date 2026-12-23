@@ -41,7 +41,7 @@ Os da [v0.15](../v0.15/EXECUTION_STATE.md#estados), incluindo `FRESH_HOLDOUT`.
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | herdado |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o M1 não o substitui |
 | H3 | — | herdados sem mudança: B4 condensação; B9 Codex e Gemini; clítico + verbo fora da coordenação ("e as reúne"); composto sem hífen ("os conta próprias"); P3 com uma pista fraca sozinha (`sci-0048`) | BLOCKED (medição; hosts; léxico) | herdado; o C1 trata só o prefixo à parte, não o composto com substantivo; novo limite: clítico antes de verbo em -a ("as qualifica", M4) |
-| E1 | P0 | qualificação final, CI manual e merge; candidata se houver mudança de produto | READY | — |
+| E1 | P0 | qualificação final, CI manual e merge; candidata se houver mudança de produto | READY | PR #19; CI manual #144 (51214805525) em `030c776`, 8/8; wheel limpo `0.20.0rc1`; falta o merge |
 
 ## Log
 
@@ -49,3 +49,4 @@ Os da [v0.15](../v0.15/EXECUTION_STATE.md#estados), incluindo `FRESH_HOLDOUT`.
 - 22/12/2026: M1–M3. Sétimo conjunto por regra (`476c853`); plano congelado (`49d6cd8`); M3 em `79a66f8`.
 - 22/12/2026: mandato de consolidação recebido; fila ampliada (A, G, C, Q). A1 e A2 parcial em `4e5e879`.
 - 22/12/2026: G1 (`407744a`); regra do estrato histórico (`0e68fdb`); Q1 ao vivo e achado corrigido (`51ee2b8`); manifestos (`bc402c2`); C1 (`8990785`); M4 uma vez; correção pós-conferência (`e265ad3`). Medida final: dezesseis corpora e o estrato histórico, erros injetados idênticos, R9 idêntico (`v020-dev-new4`, `v020-dev-r9c`). Suíte 1864 passed, 3 skipped.
+- 22/12/2026: E1. Release `030c776`; PR #19 aberta; CI manual #144 em `030c776`, 8/8; registrada em `evals/qualification/external.json`.
