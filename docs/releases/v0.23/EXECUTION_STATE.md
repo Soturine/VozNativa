@@ -48,7 +48,28 @@ Vale a regra de parada da v0.22: só vira correção o padrão com três ou mais
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | herdado |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
 | H3 | — | herdados sem mudança: B4 condensação; B9 Codex e Gemini; composto sem hífen com substantivo; P3 do planner com uma pista fraca sozinha; fontes licenciadas de conversa, comunidades digitais e regionalidade entre 1889 e 1994 | BLOCKED (medição; hosts; léxico; fonte) | herdado |
-| E1 | P0 | qualificação final, CI manual e merge | IN_PROGRESS | PR #27; CI manual #148 (8/8, `602bf8e`); faltam merge, tag e pre-release |
+| E1 | P0 | qualificação final, CI manual e merge | DONE | PR #27 → `main` `6c9074d`; CI manual #148 (8/8, `602bf8e`); tag `v0.23.0rc1` e pre-release |
+
+## Encerramento (23/12/2026)
+
+Trabalho encerrado e integrado. Resultado: candidata `0.23.0rc1`, não a 1.0 estável.
+
+| Item | Estado |
+|---|---|
+| Merge | PR #27 → `main` `6c9074d`; a diferença para a cabeça conferida pela CI manual #148 (8/8, `602bf8e`) está só em caminhos de evidência |
+| Tag e release | tag anotada `v0.23.0rc1` em `6c9074d`, autorizada pelo mantenedor; [pre-release](https://github.com/Soturine/VozNativa/releases/tag/v0.23.0rc1); Latest continua `v0.10.0`; sem PyPI |
+| Branches e PRs | branch da rodada apagada (remota e local); as duas worktrees da rodada removidas; nenhum PR aberto |
+| Conjuntos | o décimo conjunto (`news-tenth`, `science-2015`, `football`, `species`) passa a ser desenvolvimento; uma próxima conferência precisa de conjunto novo |
+| Próxima rodada | não aberta |
+
+Pendências herdadas:
+
+1. **Revisão humana cega** e **holdout independente** (H1, H2): dependem de pessoas e separam a candidata da 1.0.
+2. **Achado mais sério da conferência**, sem correção: em "relacionadas à escolar" ("psicologia" subentendida), a correção automática tira uma crase certa. Cumpre o critério de entrada.
+3. **Outros padrões registrados**, um caso cada e só como sugestão: "as fdp" (sigla em minúsculas), "Ações como estas mantém" (explicação errada), "fizeram um minuto de silêncio" e "por muitos está".
+4. **Só com teste sintético:** nome científico repetido no começo da frase.
+5. **Falta fonte licenciada:** conversa espontânea, comunidades digitais e regionalidade entre 1889 e 1994.
+6. **Herdados sem mudança:** B4; B9; composto sem hífen com substantivo; P3 do planner com uma pista fraca sozinha.
 
 ## Log
 
@@ -57,3 +78,4 @@ Vale a regra de parada da v0.22: só vira correção o padrão com três ou mais
 - 23/12/2026: o mantenedor autorizou encerrar a rodada depois da CI e publicar a tag e a pre-release.
 - 23/12/2026: T1 e T6. Conferência única nos quatro conjuntos: nenhum critério falhou, e nenhuma correção veio depois. O achado mais sério fica registrado: a correção automática tira a crase certa de "relacionadas à escolar".
 - 23/12/2026: CI manual #148 em `602bf8e`, 8/8; registrada em `evals/qualification/external.json`.
+- 23/12/2026: merge `6c9074d` (PR #27); tag `v0.23.0rc1` e pre-release publicadas; branch e worktrees removidas; seção "Encerramento" registrada.
