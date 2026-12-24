@@ -15,12 +15,14 @@ Selection, fixed before reading any text:
   Wikinotícias pages, whole search (ids ``xn-0001``...), and 40 pages of Wikisource (ids ``xs-0001``...), no more than
   ``PER_WORK`` of one work; of these the text is the quotation and ``AROUND`` paragraphs before and after it, between
   ``news.MIN_WORDS`` and ``MAX_WORDS`` words.
+* ``cross2``: the news of ``cross-quotes`` were read before their conference (``docs/releases/v0.27/PLAN_2.md``), so the
+  rest of the same search is read in the same order, without the pages of any other set (up to 40, ids ``xo-0001``...).
 
-The last two are chosen by form, so they say whether a rule works, never how often the case occurs. They stay sets chosen
+The directed sets are chosen by form, so they say whether a rule works, never how often the case occurs. They stay sets chosen
 by the developer, not an independent holdout. Text goes to ``~/.voznativa/fire-trial-<corpus>/items.jsonl``; the
 repository gets only manifests in ``evals/v027/``. Wikisource hosts public domain works; its transcriptions are CC BY-SA.
 
-    python scripts/v027_build_conference_corpora.py news|science|mixed|cross
+    python scripts/v027_build_conference_corpora.py news|science|mixed|cross|cross2
 """
 from __future__ import annotations
 
@@ -152,14 +154,21 @@ def build_cross() -> dict:
     return {"news": from_news, "wikisource": summary}
 
 
+def build_cross2() -> dict:
+    used = USED_NEWS + (MIXED, CROSS_NEWS, "evals/v027/NEWS_FIFTEENTH_MANIFEST.json")
+    return first.build_news("search: " + " | ".join(_CROSS), PER_SOURCE, last._path("cross-quotes-2"), "xo",
+                            "CROSS_QUOTES_NEWS_2", "targeted_holdout", used, _search(news.call, _CROSS), _form("cross"),
+                            rule=RULE)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("corpus", choices=("news", "science", "mixed", "cross"))
+    ap.add_argument("corpus", choices=("news", "science", "mixed", "cross", "cross2"))
     args = ap.parse_args()
     MANIFESTS.mkdir(parents=True, exist_ok=True)
     first.MANIFESTS = last.MANIFESTS = older.MANIFESTS = MANIFESTS
     print(args.corpus, json.dumps({"news": build_news, "science": build_science, "mixed": build_mixed,
-                                   "cross": build_cross}[args.corpus]()), flush=True)
+                                   "cross": build_cross, "cross2": build_cross2}[args.corpus]()), flush=True)
     return 0
 
 

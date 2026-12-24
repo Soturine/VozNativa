@@ -34,6 +34,8 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 | citação que abre com um sinal e fecha com outro: nenhuma das 113 já lidas é protegida | entra (T3a): furo de fidelidade, dez vezes mais comum, e sem ela a T3b criaria citações falsas |
 | trecho estrangeiro no meio de uma frase em português, sem aspas | não entra: nenhum dano em texto publicado |
 
+Um dos conjuntos de conferência foi trocado antes de qualquer medida: [PLAN_2.md](PLAN_2.md).
+
 ## Fila
 
 | ID | Pri. | Item | Estado | Evidência / retomada |
