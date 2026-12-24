@@ -17,7 +17,7 @@
 | Base | `main` `e59636e` (tag `v0.25.0rc1` em `781d849`; depois dela, só o registro do encerramento) |
 | Branch | `evolution/v026-long-quotes` |
 | Autorizado | branch, PR, CI manual final, merge e push na `main`; apagar a branch e as worktrees desta rodada |
-| Depende de confirmação | tag `v0.26.0rc1` e pre-release |
+| Autorizado depois da CI | encerramento, tag `v0.26.0rc1` e pre-release ("pode encerrar a rodada depois da CI", "pode publicar também a tag e a pre-release") |
 | Não autorizado | PyPI, force push, reescrita de histórico, 1.0 estável sem revisão humana cega e holdout independente, API paga, conta alternativa, outros repositórios |
 
 ## Estados
@@ -39,13 +39,13 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | T0 | P0 | abertura: fila, caminho de evidência da CI e branch | DONE | este documento |
-| T1 | P0 | décimo terceiro conjunto, por regra antes de qualquer texto, com um estrato de notícias com citação longa | READY | `scripts/v026_build_conference_corpora.py` |
+| T1 | P0 | décimo terceiro conjunto, por regra antes de qualquer texto, com um estrato de notícias com citação longa | DONE | `scripts/v026_build_conference_corpora.py`; manifestos em `evals/v026/` |
 | T2 | P0 | plano congelado antes da correção | DONE | [PLAN.md](PLAN.md) |
-| T3 | P0 | citação de qualquer tamanho como valor protegido no `compare` | READY | — |
-| T4 | P0 | conferência: código congelado contra o novo, uma vez | READY | — |
+| T3 | P0 | citação de qualquer tamanho como valor protegido no `compare` | DONE | `29ac552`, uma tentativa |
+| T4 | P0 | conferência: código congelado contra o novo, uma vez | DONE | todos os critérios cumpridos ([AUDIT](AUDIT.md)) |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
-| E1 | P0 | qualificação final, CI manual e merge | READY | — |
+| E1 | P0 | qualificação final, CI manual e merge | IN_PROGRESS | — |
 
 ## Log
 
@@ -55,3 +55,5 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 - 24/12/2026: T3. Desenvolvimento completo, nos 37 conjuntos já lidos: toda mudança em citação longa é apontada (274 de 274 por tipo; vírgula, 266 de 266; número, 99 de 99), nenhuma curta deixa de ser e nenhum controle gera alerta de citação em 1.750 textos. No controle de fora da citação só um resultado muda: some o alerta falso da frase citada com duas grafias. R9 sem linha perdida (19.640 comparadas); medidas da v0.25 idênticas em dez conjuntos. A primeira tentativa basta e segue para a conferência.
 - 24/12/2026: T1. `news-fourteenth` (120 notícias, 31.384 palavras) e `science-2025d` (120 artigos, 74.713 palavras) conferidos contra o manifesto, sem texto nem página de conjunto anterior. `long-quotes` ainda em coleta. O disco da máquina ficou sem espaço durante a coleta; nenhum arquivo dos dois conjuntos foi truncado.
 - 24/12/2026: T4. Conferência única em dois dos três conjuntos, código congelado `e950eda` contra `29ac552`. `news-fourteenth`: 22 de 22 mudanças apontadas por tipo em citação longa (número, 13 de 13), contra no máximo 1 antes. `science-2025d`: um só artigo com citação longa, apontada em todos os tipos. Nos dois, nenhuma curta perdida, nenhum alerta de citação nos controles, nenhum resultado mudado fora da citação, R9 sem linha perdida (565 e 657) e medidas da v0.25 idênticas. Falta `long-quotes`, ainda em coleta.
+- 24/12/2026: T1. A coleta de `long-quotes` foi refeita do zero, com a mesma regra: o computador travou às 16h56, antes de ela gravar qualquer texto. O conjunto (60 notícias, 22.527 palavras) foi conferido contra o manifesto e registrado (`eafb0df`) antes da medida.
+- 24/12/2026: T4. `long-quotes` conferido, uma vez. Nos três conjuntos (300 textos), todos os critérios cumpridos, e nenhuma correção veio depois.

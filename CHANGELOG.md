@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.26.0rc1 — release candidate (2026-12-24; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.26/EXECUTION_STATE.md`; plan frozen before the correction in `PLAN.md`; results in `AUDIT.md`; the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Fixed
+- `compare`: a quotation of any length is a protected value. Above 300 characters, a word deleted or replaced, an accent or a comma dropped, and the quotation marks taken out usually raised no issue at all. With straight marks, the unread quotation also shifted the pairs, so prose was protected in place of the next quotations.
+- `compare`: when the source quotes the same sentence in two written forms, both are accepted. Any edit elsewhere raised a false `quote_form_changed`.
+
+### Changed
+- Numbers, dates and names inside a long quotation are protected by the whole quotation, as in short ones, and no longer one by one.
+
+### Measured
+- One conference per set, 300 texts never read before, frozen code against new; every criterion met. One change at a time in a quotation longer than 300 characters, reported as a change of the quotation: word deleted 6 -> 83 of 83; word replaced 1 -> 83 of 83; accent dropped 0 -> 83 of 83; comma dropped 1 -> 83 of 83; number changed 0 -> 31 of 31; quotation marks removed 0 -> 83 of 83.
+- No type falls in short quotations. No quotation issue when nothing inside one changed. Offline campaign 1,540 of 1,541, no row lost.
+
 ## 0.25.0rc1 — release candidate (2026-12-24; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.25/EXECUTION_STATE.md`; plan frozen before the measures in `PLAN.md`; results in `AUDIT.md`; the cumulative promise matrix in `PROMISE_MATRIX.md`.
