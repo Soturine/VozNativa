@@ -30,3 +30,7 @@ O critério 5 usa o instrumento da v0.26, que casa só aspas do mesmo desenho. N
 | `n8-0104` | citação reta com um ".br" reto dentro dela | **sim** |
 
 Na conferência, leio cada diferença do mesmo jeito e publico a lista. Uma queda em citação legítima conta contra a T3a; prosa que deixou de ser protegida, não. `n8-0104` e `news-0050`, o mesmo caso de aspas retas dentro de aspas retas, ficam como limite conhecido: as duas tentativas da T3a já foram usadas.
+
+## Ciência: 2014 dá lugar a 2023
+
+Em 2014 quase tudo no SciELO tem licença não comercial: em 568 artigos lidos pelo coletor, 2 podiam ser usados. O conjunto `science-2014` foi abandonado sem nenhuma medida. No lugar entra `science-2023b`: os 120 artigos seguintes da caminhada de 2023, retomada de onde a v0.15 parou, com a mesma semente e sem repetir artigo de nenhum conjunto. O papel é o mesmo: controle das citações comuns e dos ganhos da v0.25.
