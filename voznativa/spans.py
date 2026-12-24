@@ -140,6 +140,18 @@ _PAIR_LEFT = re.compile(
 _CLOCK_FULL = re.compile(r"\b(?:(?P<h>\d{1,3})h\s?(?P<m>[0-5]?\d)(?:\s?min(?:utos)?|m)(?:\s?(?P<s>[0-5]?\d)\s?s(?:eg)?)?|"
                          r"(?P<m2>\d{1,3})\s?min\s?(?P<s2>[0-5]?\d)\s?s(?:eg)?|(?P<h3>\d{2,3})h(?P<m3>[0-5]\d))(?!\w)", re.I)
 
+_QUOTE = re.compile(r"“(?:[^”\n]|\n(?![ \t]*\n)){1,300}”|«(?:[^»\n]|\n(?![ \t]*\n)){1,300}»|"
+                    r"\"(?:[^\"\n]|\n(?![ \t]*\n)){1,300}\"")
+_BLOCK_QUOTE = re.compile(r"(?m)^[ \t]*>[^\n]*")
+
+
+def quotations(text: str) -> list[tuple[int, int]]:
+    """Where the text quotes: between quotation marks, by the pattern ``extract`` protects, or a line that starts
+    with ``>`` (v0.25)."""
+    blocks = [m.span() for m in _BLOCK_QUOTE.finditer(text)]
+    return sorted(blocks + [m.span() for m in _QUOTE.finditer(text)
+                            if not any(a <= m.start() < b for a, b in blocks)])
+
 PATTERNS: list[tuple[str, re.Pattern]] = [
     ("code_block", re.compile(r"(```|~~~)[^\n]*\n.*?\n\s*\1", re.S)),
     ("inline_code", re.compile(r"`[^`\n]+`")),
@@ -149,8 +161,7 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
     # v0.10.5 (V105-GAP-07): a quote may cross one line break (hard-wrapped text, PDF copies); before, the
     # same quote was a span only after the lines were joined, and unwrapping read as a critical change.
     # A blank line still ends it.
-    ("quote", re.compile(r"“(?:[^”\n]|\n(?![ \t]*\n)){1,300}”|«(?:[^»\n]|\n(?![ \t]*\n)){1,300}»|"
-                         r"\"(?:[^\"\n]|\n(?![ \t]*\n)){1,300}\"")),
+    ("quote", _QUOTE),
     ("date", re.compile(r"\b\d{4}-\d{2}-\d{2}\b")),
     ("date", re.compile(r"\b\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}\b")),
     ("date", re.compile(

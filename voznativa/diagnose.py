@@ -174,6 +174,24 @@ def _d(cls, kind, severity, confidence, start, end, text, message, impact, actio
             "text": text, "message": message, "impact": impact, "action": action, **extra}
 
 
+def _kept_in_quotations(text: str, found: list[dict]) -> list[dict]:
+    """v0.25 T3: a quotation is a protected value, so a formal error inside it is named, never fixed nor confirmed. A
+    text that is all between quotation marks is the text to review, not a quotation."""
+    if not any(d["class"] == "formal_error" for d in found):
+        return found
+    from .spans import quotations
+    quoted = quotations(text)
+    rest, last = [], 0
+    for a, b in quoted:
+        rest.append(text[last:a])
+        last = max(last, b)
+    if not quoted or not re.search(r"[^\W\d_]", "".join(rest) + text[last:]):
+        return found
+    return [{**d, "class": "possible_contextual_error", "confidence": "medium", "action": "suggest",
+             "message": d["message"] + " (inside a quotation: it stays as quoted unless a person decides)"}
+            if d["class"] == "formal_error" and any(a <= d["start"] < b for a, b in quoted) else d for d in found]
+
+
 def _artistic(context: dict | None, text: str) -> bool:
     from .longform import literary_policy
     from .router import genre_value
@@ -281,10 +299,14 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
                       "pre-reform spelling: the text's time, not an error to modernise without a request",
                       "none", "preserve"))
 
-    from .ptbr import language_of
+    from .ptbr import foreign_passages, language_of
     language = language_of(text)
+    foreign = []
     if language["value"] != "en":       # v0.10 CP11: Portuguese grammar is not checked on English text
         out += _grammar(text, informal, artistic, unknown_register)
+        foreign = foreign_passages(text) if out else []
+        out = [d for d in out if not any(p["start"] <= d["start"] < p["end"] for p in foreign)]
+    out = _kept_in_quotations(text, out)
     out += _tense_mix(text, artistic)
     grounding = _grounding(text, facts, context)
     out += grounding["diagnostics"]
