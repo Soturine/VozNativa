@@ -60,7 +60,8 @@ def build_news() -> dict:
     return first.build_news(out=_path("news-thirteenth"), prefix="n13", name="NEWS_THIRTEENTH", used_paths=USED_NEWS)
 
 
-def build_science() -> dict:
+def build_science(corpus="science-2025c", prefix="s13", name="SCIENCE_2025C",
+                  rule="scripts/v025_build_conference_corpora.py science") -> dict:
     old = [i for path in USED_SCIENCE for i in first._items(path)]
     used_pid, used_doi = {i["pid"] for i in old}, {(i.get("doi") or "").lower() for i in old} - {""}
     decided = [json.loads(x) for x in second.SCIENCE_OUT.with_name("decisions.jsonl").read_text(encoding="utf-8").splitlines()]
@@ -69,16 +70,16 @@ def build_science() -> dict:
     items, manifest = [], []
     for n, (d, text) in enumerate(rows, 1):
         it = item("scielo", "academic", "discussão de artigo científico", text, "cc_by", d["url"], d["code"])
-        it["id"] = f"s13-{n:04d}"
+        it["id"] = f"{prefix}-{n:04d}"
         items.append(it)
         manifest.append({"id": it["id"], "pid": d["code"], "doi": d["doi"], "license": f"CC-BY-{d['version']}",
                          "words": it["words"], "band": it["band"], "sha256": it["sha256"]})
-    first._write(_path("science-2025c"), items)
+    first._write(_path(corpus), items)
     summary = {"kept": len(items), "words": sum(i["words"] for i in items)}
-    _manifest("SCIENCE_2025C", {
+    _manifest(name, {
         "source": "scielo-brasil-cc-by", "license": "CC-BY (version per item)", "role": "fresh_holdout",
         "attribution": "the authors of each article, SciELO Brasil (https://www.scielo.br); each item names its pid and DOI",
-        "selection": {"rule": "scripts/v025_build_conference_corpora.py science", "collection": "scl",
+        "selection": {"rule": rule, "collection": "scl",
                       "window": list(first.SCIENCE_WINDOW), "seed": science.SEED,
                       "excluded": "pid or DOI in " + ", ".join(USED_SCIENCE), **summary}, "items": manifest})
     return summary
