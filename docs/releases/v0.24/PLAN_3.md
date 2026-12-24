@@ -35,3 +35,5 @@ Vale o critério de entrada da rodada: furo de fidelidade, furo de privacidade, 
 **F5.** Só entra fonte em domínio público no Brasil, com a data de morte do autor conferida. Onde há duas digitalizações, o verbete precisa concordar nas duas; onde há uma, o limite é declarado no conjunto. O sentido é escrito pelo projeto. Ficam de fora plantas, animais, povos e termos que nomeiam pessoas por raça. Registro de dicionário nunca vira opção de troca.
 
 Máximo de duas tentativas por hipótese. O que falhar sai da candidata e fica registrado.
+
+> **Nota de 24/12/2026.** O controle da F3 dizia que o portão "continua passando na árvore". Com `--tree` ele nunca passou: acusa as credenciais, os caminhos e os e-mails fictícios dos testes. O controle válido é outro: o que os formatos novos acusam a mais na árvore. Resultado: um item, a chave fictícia de um teste antigo.
