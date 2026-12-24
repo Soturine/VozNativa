@@ -11,13 +11,13 @@ Comece pelo [`README`](../README.md) do projeto. Esta página leva cada pessoa a
 | conferir se uma reescrita mudou o sentido | [guide/QUICKSTART.md](guide/QUICKSTART.md#2-conferir-uma-reescrita) |
 | entender `NO_CHANGE`, `needs_judgment`, `returned_original` | [guide/QUICKSTART.md](guide/QUICKSTART.md#4-desfechos-do-rewrite) |
 | revisar um Word (.docx) ou extrair um PDF | [v0.9/DOCUMENTS.md](releases/v0.9/DOCUMENTS.md) |
-| reescrever com um provider | [guide/QUICKSTART.md](guide/QUICKSTART.md#5-com-um-provider) |
+| reescrever com um modelo (agente ou servidor local) | [guide/PROVIDERS.md](guide/PROVIDERS.md) |
 | revisar um documento longo | [guide/QUICKSTART.md](guide/QUICKSTART.md#6-documento-longo-normas-e-avaliação) |
 | usar como Agent Skill (Claude Code, Codex, Gemini CLI) | [guide/AGENT_SKILL.md](guide/AGENT_SKILL.md) e [`SKILL.md`](../SKILL.md) |
 | criar ou validar um pack de comunidade | [guide/PACKS.md](guide/PACKS.md) e [policy/CONTRIBUTING_LINGUISTIC_DATA.md](policy/CONTRIBUTING_LINGUISTIC_DATA.md) |
 | consultar todos os comandos e opções | [guide/CLI.md](guide/CLI.md) (gerado do `--help`) |
 | resolver um erro | [guide/TROUBLESHOOTING.md](guide/TROUBLESHOOTING.md) |
-| saber o que é seguro, privado e licenciado | [LICENSING.md](policy/LICENSING.md); seção "Segurança e limites" do [README](../README.md) |
+| saber o que é seguro, privado e licenciado | [LICENSING.md](policy/LICENSING.md); seção "Limites" do [README](../README.md) |
 
 ## Entender e integrar (desenvolvedores)
 

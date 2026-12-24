@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""The data of the project's page (``site/demo.js``): every verdict and number it shows is an output of this checkout.
+
+The page (GitHub Pages, ``site/``) never calls a server, so its answers are computed here, once, and
+``evals/test_v027_site.py`` fails when the engine no longer gives them. Candidates written by hand are marked as such.
+
+    python scripts/build_site_demo.py            # writes site/demo.js
+    python scripts/build_site_demo.py --check    # exit 1 when the file is out of date
+"""
+from __future__ import annotations
+
+import argparse
+import itertools
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+import voznativa
+from voznativa.compare import compare
+from voznativa.diagnose import MODES, NEVER_AUTO, diagnose
+
+OUT = ROOT / "site" / "demo.js"
+ORIGINAL = (ROOT / "examples" / "quickstart" / "original.txt").read_text(encoding="utf-8").strip()
+GOOD = "O relatório trimestral será encaminhado até sexta-feira, 14/11/2025. O orçamento não pode passar de R$ 12.000,00."
+# what the visitor can break in the good candidate: (id, what it is, before, after)
+DAMAGE = (("acao", "a ação", "será encaminhado até", "vai até"), ("data", "a data", "14/11/2025", "15/11/2025"),
+          ("negacao", "a negação", "não pode", "pode"), ("valor", "o valor", "12.000,00", "21.000,00"))
+DRAFT = "Vale ressaltar que o relatório foi enviado para o o cliente na sexta-feira, 13/11/2026."
+BY_HAND = {"POLISH": "O relatório foi enviado para o cliente na sexta-feira, 13/11/2026.",
+           "ADAPT": "Oi! O relatório foi enviado pro cliente na sexta, 13/11/2026."}
+
+
+def _cli(*args: str) -> tuple[int, str]:
+    run = subprocess.run([sys.executable, "-X", "utf8", "-m", "voznativa", *args], cwd=ROOT, capture_output=True, encoding="utf-8")
+    return run.returncode, run.stdout
+
+
+def _on_text(text: str, *args: str) -> tuple[int, str]:
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "texto.txt"
+        path.write_text(text, encoding="utf-8")
+        return _cli(*[str(path) if a == "{}" else a for a in args])
+
+
+def verdict(source: str, candidate: str) -> dict:
+    report = compare(source, candidate)
+    heavy = [i for i in report["issues"] if i["severity"] in ("critical", "major")]
+    codes = list(dict.fromkeys((i["code"], i["severity"], i.get("type") or "") for i in heavy))
+    return {"status": report["status"], "issues": [{"code": c, "severity": s, "type": t} for c, s, t in codes]}
+
+
+def gate() -> dict:
+    answers = {}
+    for size in range(len(DAMAGE) + 1):
+        for chosen in itertools.combinations(DAMAGE, size):
+            text = GOOD
+            for _, _, before, after in chosen:
+                assert text.count(before) == 1, before
+                text = text.replace(before, after)
+            answers["+".join(c[0] for c in chosen) or "nada"] = verdict(ORIGINAL, text)
+    return {"original": ORIGINAL, "candidate": GOOD, "answers": answers,
+            "damage": [{"id": i, "what": w, "before": b, "after": a} for i, w, b, a in DAMAGE]}
+
+
+def modes() -> dict:
+    out = {name: {"rewrites": m["rewrite"], "may": m["authorized"]} for name, m in MODES.items()}
+    code, text = _on_text(DRAFT, "rewrite", "{}", "--mode", "PROOFREAD", "--text-only")
+    out["PROOFREAD"].update(text=text.strip(), by="engine", **verdict(DRAFT, text.strip()))
+    for name, candidate in BY_HAND.items():
+        out[name].update(text=candidate, by="hand", **verdict(DRAFT, candidate))
+    found = diagnose(DRAFT)["diagnostics"]
+    return {"draft": DRAFT, "modes": out, "never": list(NEVER_AUTO),
+            "found": [{"text": d["text"], "type": d["type"], "status": d["status"]} for d in found]}
+
+
+def functions() -> dict:
+    wrong = "Fazem dois anos que o contrato venceu, e tem muita gente esperando."
+    old = "A pharmacia do Sr. Annibal abre as portas às sete horas."
+    hidden = "O pagamento cai na conta do forn\u0435cedor até sexta\u200b, sem falta."
+    quoted = "A diretora disse: “ninguém avisou os pais\", e pediu desculpas."
+    unquoted = quoted.replace("ninguém", "alguém")
+    atlas = {}
+    for place in ("Belém, PA", "São Paulo, SP"):
+        answer = json.loads(_cli("atlas", "suggest", "--referent", "mandioca", "--place", place, "--period", "atual")[1])
+        share = re.search(r"([\d.]+)% of the answers", " ".join(answer["reasons"]))
+        atlas[place] = {"status": answer["status"], "form": answer["form"], "share": float(share.group(1)) if share else None}
+    spelling = json.loads(_on_text(old, "atlas", "orthography", "{}")[1])
+    integrity = json.loads(_on_text(hidden, "integrity", "{}")[1])
+    stub = str(ROOT / "examples" / "quickstart" / "stub_provider.py")
+    long = json.loads(_cli("rewrite", str(ROOT / "examples" / "quickstart" / "documento-longo.md"), "--long-form", "on",
+                           "--segment-words", "80", "--cmd", json.dumps([sys.executable, stub]))[1])
+    return {
+        "diagnosis": {"text": wrong, "found": [{"text": d["text"], "type": d["type"], "status": d["status"], "action": d["action"]}
+                                               for d in diagnose(wrong)["diagnostics"]]},
+        "quotation": {"before": quoted, "after": unquoted, **verdict(quoted, unquoted)},
+        "atlas": atlas,
+        "spelling": {"text": old, "words": spelling["markers"][0]["words"], "until": spelling["compatible_until"]},
+        "integrity": {"text": hidden, "found": [{k: f.get(k) for k in ("category", "codepoint", "start", "char", "name", "kind", "type")
+                                                 if f.get(k) is not None} for f in integrity["findings"]]},
+        "long": {"units": ["protected" if u["outcome"] == "protected" else "rewritten" for u in long["units"]],
+                 "outcome": long["outcome"]},
+    }
+
+
+def build() -> str:
+    data = {"version": voznativa.__version__, "gate": gate(), "modes": modes(), "functions": functions()}
+    return ("// Generated by scripts/build_site_demo.py from the engine itself. Do not edit by hand.\n"
+            f"window.DEMO = {json.dumps(data, ensure_ascii=False, indent=1)};\n")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--check", action="store_true")
+    text = build()
+    if ap.parse_args().check:
+        return 0 if OUT.exists() and OUT.read_text(encoding="utf-8") == text else 1
+    OUT.write_text(text, encoding="utf-8", newline="\n")
+    print(OUT)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

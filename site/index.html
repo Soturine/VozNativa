@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VozNativa: reescreve em português sem mudar o que você disse</title>
+<meta name="description" content="Agent Skill e pacote Python que revisa e reescreve texto em português brasileiro e confere, antes de entregar, se números, datas, negações e citações continuam os mesmos.">
+<meta property="og:title" content="VozNativa">
+<meta property="og:description" content="Reescreve em português sem mudar o que você disse. Tente estragar um texto e veja a ferramenta perceber.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://soturine.github.io/VozNativa/capa.png">
+<meta name="theme-color" content="#1b2fbf">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="topo">
+  <a class="marca" href="#conteudo">VozNativa</a>
+  <nav aria-label="Seções">
+    <a href="#estrague">Teste</a>
+    <a href="#modos">Modos</a>
+    <a href="#funcoes">Funções</a>
+    <a href="#caminho">Como funciona</a>
+    <a href="#instalar">Instalar</a>
+  </nav>
+  <a class="codigo" href="https://github.com/Soturine/VozNativa">Código no GitHub</a>
+</header>
+
+<main id="conteudo">
+
+<section class="abertura">
+  <h1>Reescreve em português sem mudar o que você disse.</h1>
+  <div class="folha" id="folha">
+    <p class="texto" id="texto-abertura">É importante destacar que o relatório trimestral será enviado até sexta-feira, 14/11/2025. Vale ressaltar que o orçamento não pode ultrapassar R$ 12.000,00.</p>
+  </div>
+  <div class="controle-abertura">
+    <div class="chave" role="group" aria-label="Versão do texto">
+      <button type="button" data-etapa="antes" aria-pressed="true">Antes</button>
+      <button type="button" data-etapa="marcado" aria-pressed="false">Marcado</button>
+      <button type="button" data-etapa="depois" aria-pressed="false">Depois</button>
+    </div>
+    <ul class="legenda">
+      <li><span class="amostra corte">fórmula vazia</span> sai</li>
+      <li><span class="amostra pino">fato</span> não se mexe</li>
+    </ul>
+  </div>
+  <p class="resumo">VozNativa é uma Skill para agentes como Claude Code, Codex e Gemini CLI, e também um pacote Python. Ela tira o que soa como texto de modelo, mantém a voz de quem escreveu e confere o resultado antes de entregar.</p>
+</section>
+
+<section class="estrague" id="estrague" aria-labelledby="t-estrague">
+  <div class="miolo">
+    <h2 id="t-estrague">Tente estragar este texto</h2>
+    <p class="chamada">Toque nas partes marcadas. Cada uma troca um pedaço da revisão por um erro que um modelo comete sem avisar.</p>
+    <p class="texto quebravel" id="quebravel"></p>
+    <div class="veredito" id="veredito" role="status" data-status="no_deterministic_issues">
+      <p class="sentenca" id="sentenca"></p>
+      <ul class="motivos" id="motivos"></ul>
+    </div>
+    <div class="linha-acoes">
+      <button type="button" class="botao" id="consertar">Consertar tudo</button>
+      <p class="nota">As respostas são as do próprio verificador, calculadas para as 16 combinações.</p>
+    </div>
+  </div>
+</section>
+
+<section class="modos" id="modos" aria-labelledby="t-modos">
+  <h2 id="t-modos">Você escolhe quanto ela pode mexer</h2>
+  <div class="regua">
+    <label class="so-leitor" for="liberdade">Modo de trabalho</label>
+    <input type="range" id="liberdade" min="0" max="5" step="1" value="2">
+    <div class="nomes" id="nomes" role="group" aria-label="Modos"></div>
+  </div>
+  <div class="modo-corpo">
+    <div class="folha"><p class="texto" id="texto-modo"></p><p class="origem" id="origem-modo"></p></div>
+    <div class="modo-ficha">
+      <p class="modo-descricao" id="modo-descricao"></p>
+      <ul class="permissoes" id="permissoes" aria-label="O que este modo pode mudar"></ul>
+    </div>
+  </div>
+  <p class="nunca">Em nenhum modo ela muda sozinha um fato, uma causa, uma intenção ou um compromisso.</p>
+</section>
+
+<section class="funcoes" id="funcoes" aria-labelledby="t-funcoes">
+  <h2 id="t-funcoes">O que ela percebe</h2>
+  <div class="funcoes-corpo">
+    <div class="lista" id="lista" role="tablist" aria-label="Funções" aria-orientation="vertical"></div>
+    <div class="palco" id="palco" role="tabpanel" tabindex="0"></div>
+  </div>
+  <p class="tambem">Também lê e reescreve Word numa cópia, sem gravar no original, extrai e anota PDF, monta um perfil de voz a partir de amostras do autor sem guardar o texto e reconhece gêneros, de ata a roteiro de podcast.</p>
+</section>
+
+<section class="caminho" id="caminho" aria-labelledby="t-caminho">
+  <h2 id="t-caminho">O caminho de um texto</h2>
+  <ol class="passos" id="passos">
+    <li><h3>Lê o contexto</h3><p>Gênero, canal, registro, época, público. Quando não sabe, diz que não sabe e protege mais.</p></li>
+    <li><h3>Marca o que é fixo</h3><p>Números, datas, valores, negações, condições, nomes e citações entram num inventário.</p></li>
+    <li><h3>Decide se há trabalho</h3><p>Se o texto já está bom, a resposta é não mudar. O modelo nem é chamado.</p></li>
+    <li><h3>Escreve</h3><p>O agente ou o modelo propõe uma versão só do que precisa mudar.</p></li>
+    <li><h3>Confere</h3><p>A versão é comparada com o inventário. Se falhar, tenta de novo. Se nada passar, você recebe o original.</p></li>
+  </ol>
+</section>
+
+<section class="medida" id="medida" aria-labelledby="t-medida">
+  <div class="medida-texto">
+    <h2 id="t-medida">Medido em texto que o projeto nunca tinha lido</h2>
+    <p>Cada versão tem o plano fixado antes e é testada uma vez em notícias e artigos novos. Na <span id="versao-medida">0.26</span>, uma palavra foi apagada de 83 citações longas. Cada traço é uma citação.</p>
+    <div class="chave" role="group" aria-label="Versão medida">
+      <button type="button" data-vistas="6" aria-pressed="true">Versão 0.25</button>
+      <button type="button" data-vistas="83" aria-pressed="false">Versão 0.26</button>
+    </div>
+  </div>
+  <div class="tracos-caixa">
+    <div class="tracos" id="tracos" aria-hidden="true"></div>
+    <p class="contagem" id="contagem" role="status"></p>
+  </div>
+</section>
+
+<section class="limites" aria-labelledby="t-limites">
+  <h2 id="t-limites">O que ela não promete</h2>
+  <dl>
+    <div><dt>Provar que o sentido é igual</dt><dd>O verificador acha problemas. Quando não acha, pede um juiz ou uma pessoa.</dd></div>
+    <div><dt>Passar em detector de IA</dt><dd>O projeto mede detectores. Não ensina a escapar deles.</dd></div>
+    <div><dt>Ser versão final</dt><dd>É uma candidata. Falta revisão humana cega e um teste escrito por gente de fora.</dd></div>
+  </dl>
+</section>
+
+<section class="instalar" id="instalar" aria-labelledby="t-instalar">
+  <h2 id="t-instalar">Instalar</h2>
+  <div class="abas" id="abas" role="tablist" aria-label="Onde instalar"></div>
+  <div class="terminal" id="terminal" role="tabpanel" tabindex="0">
+    <pre><code id="comando"></code></pre>
+    <button type="button" class="botao copiar" id="copiar"><span>Copiar</span></button>
+  </div>
+  <p class="depois" id="depois"></p>
+</section>
+
+<section class="dentro" aria-labelledby="t-dentro">
+  <h2 id="t-dentro">Para quem vai ler o código</h2>
+  <div class="dentro-corpo">
+    <p>Python 3.11 ou mais novo, com uma única dependência obrigatória. São 40 subcomandos e mais de 2.000 testes, conferidos no Linux e no Windows. Toda correção entra com um teste que falhava antes.</p>
+    <ul>
+      <li><a href="https://github.com/Soturine/VozNativa#readme">README, do problema à arquitetura</a></li>
+      <li><a href="https://github.com/Soturine/VozNativa/blob/main/SKILL.md">SKILL.md, as regras que o agente segue</a></li>
+      <li><a href="https://github.com/Soturine/VozNativa/blob/main/voznativa/compare.py">compare.py, o verificador</a></li>
+      <li><a href="https://github.com/Soturine/VozNativa/tree/main/docs/releases">Planos, medidas e auditorias de cada versão</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <p>VozNativa <span id="versao"></span>. Código aberto, licença MIT. Feito por <a href="https://github.com/Soturine">Soturine</a>.</p>
+  <p>Os textos desta página são inventados. Nada do que você toca aqui sai do seu navegador.</p>
+</footer>
+<noscript><p class="sem-script">As demonstrações precisam de JavaScript. O <a href="https://github.com/Soturine/VozNativa#readme">README</a> traz os mesmos exemplos em texto.</p></noscript>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
