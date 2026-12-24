@@ -11,6 +11,15 @@
    "listed": 112,
    "sha256": "6123359e962622e551d50875b955703a4b3d6f101898493dc61b5cf2839de608",
    "not_quotations": []
+  },
+  {
+   "sets": [
+    "news-fifteenth"
+   ],
+   "read_on": "2026-12-24",
+   "listed": 5,
+   "sha256": "1ee4cd9112b6f0d4089ca1113432c8fd4ebf28ba1857e1a74d32c50253928f3d",
+   "not_quotations": []
   }
  ]
 }
