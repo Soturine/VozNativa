@@ -19,12 +19,15 @@ Selection, fixed before reading any text:
   the 120 articles that follow, in the walk of 2023, the ones v0.15 used (``science-2023b``, ids ``s16-0001``...).
 * ``cross2``: the news of ``cross-quotes`` were read before their conference (``docs/releases/v0.27/PLAN_2.md``), so the
   rest of the same search is read in the same order, without the pages of any other set (up to 40, ids ``xo-0001``...).
+* ``mixed2``, ``news2`` and ``nested`` (``docs/releases/v0.27/PLAN_3.md``): the next 60 pages of the ``mixed-quotes`` walk
+  (ids ``mr-``), the next 120 of the ``news-fifteenth`` walk (ids ``n16-``), and up to 40 pages with a straight mark that
+  opens while another is open, in which ``nested`` of ``scripts/experiments/v027_quotes.py`` finds one (ids ``nq-``).
 
 The directed sets are chosen by form, so they say whether a rule works, never how often the case occurs. They stay sets chosen
 by the developer, not an independent holdout. Text goes to ``~/.voznativa/fire-trial-<corpus>/items.jsonl``; the
 repository gets only manifests in ``evals/v027/``. Wikisource hosts public domain works; its transcriptions are CC BY-SA.
 
-    python scripts/v027_build_conference_corpora.py news|science|mixed|cross|cross2|science2
+    python scripts/v027_build_conference_corpora.py news|science|mixed|cross|cross2|science2|nested|mixed2|news2
 """
 from __future__ import annotations
 
@@ -47,7 +50,7 @@ import v024_build_conference_corpora as first
 import v025_build_conference_corpora as last
 import v026_build_conference_corpora as v026
 from v0105_build_corpus import item
-from v027_quotes import PARAGRAPH, broken
+from v027_quotes import PARAGRAPH, broken, nested
 
 RULE = "scripts/v027_build_conference_corpora.py"
 MANIFESTS = ROOT / "evals" / "v027"
@@ -61,6 +64,7 @@ SEED, PER_SOURCE, PER_WORK, AROUND, MAX_WORDS = 7, 40, 2, 2, 900
 # the search reads the page source; "\\n" is the letter n there, so a line break is a character outside space-U+D7FF
 _IN, _BREAK = r'[^”“«»\"]+', "[^ -\ud7ff]"
 _MIXED = (rf'insource:/“{_IN}\"[ ,.;)]/', rf'insource:/[ (]\"{_IN}”/')
+_NESTED = (r'insource:/ \"[^ \"][^\"]* \"[^ \"]/', r'insource:/\(\"[^ \"][^\"]* \"[^ \"]/')
 _CROSS = tuple(f"insource:/{a}{_IN}{_BREAK}{again}{_IN}{b}/" for a, b in ("“”", "«»") for again in ("", a))
 
 
@@ -79,7 +83,7 @@ def _search(call, queries) -> list[int]:
 
 def _form(kind: str):
     """Stands for the pattern ``build_news`` asks of a page."""
-    return type("Form", (), {"search": staticmethod(lambda text: any(k == kind for k, _, _ in broken(text)))})
+    return type("Form", (), {"search": staticmethod(lambda text: any(k == kind for k, _, _ in broken(text) + nested(text)))})
 
 
 def build_news() -> dict:
@@ -173,15 +177,39 @@ def build_cross2() -> dict:
                             rule=RULE)
 
 
+THIRD = USED_NEWS + (MIXED, CROSS_NEWS, "evals/v027/CROSS_QUOTES_NEWS_2_MANIFEST.json",
+                     "evals/v027/NEWS_FIFTEENTH_MANIFEST.json")
+
+
+def build_nested() -> dict:
+    return first.build_news("search: " + " | ".join(_NESTED), PER_SOURCE, last._path("nested-quotes"), "nq", "NESTED_QUOTES",
+                            "targeted_holdout", THIRD, _search(news.call, _NESTED), _form("nested"), rule=RULE)
+
+
+def build_mixed2() -> dict:
+    return first.build_news("search: " + " | ".join(_MIXED), 60, last._path("mixed-quotes-2"), "mr", "MIXED_QUOTES_2",
+                            "targeted_holdout", THIRD + ("evals/v027/NESTED_QUOTES_MANIFEST.json",),
+                            _search(news.call, _MIXED), _form("mixed"), after=first._items(MIXED)[-1]["pageid"], rule=RULE)
+
+
+def build_news2() -> dict:
+    start = first._items("evals/v027/NEWS_FIFTEENTH_MANIFEST.json")[-1]["pageid"]
+    return first.build_news(out=last._path("news-sixteenth"), prefix="n16", name="NEWS_SIXTEENTH", after=start, rule=RULE,
+                            used_paths=THIRD + ("evals/v027/NESTED_QUOTES_MANIFEST.json",
+                                                "evals/v027/MIXED_QUOTES_2_MANIFEST.json"))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("corpus", choices=("news", "science", "mixed", "cross", "cross2", "science2"))
+    ap.add_argument("corpus", choices=("news", "science", "mixed", "cross", "cross2", "science2", "nested", "mixed2",
+                                       "news2"))
     args = ap.parse_args()
     MANIFESTS.mkdir(parents=True, exist_ok=True)
     first.MANIFESTS = last.MANIFESTS = older.MANIFESTS = MANIFESTS
     print(args.corpus, json.dumps({"news": build_news, "science": build_science, "mixed": build_mixed,
                                    "cross": build_cross, "cross2": build_cross2,
-                                   "science2": build_science2}[args.corpus]()), flush=True)
+                                   "science2": build_science2, "nested": build_nested, "mixed2": build_mixed2,
+                                   "news2": build_news2}[args.corpus]()), flush=True)
     return 0
 
 

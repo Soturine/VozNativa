@@ -67,7 +67,7 @@ Rodada uma vez em `news-fifteenth` e `mixed-quotes`, código congelado (`9a81369
 
 **O que o plano manda.** A parte que causou a falha fica fora, sem ajuste depois da conferência, e as duas tentativas da T3a já foram usadas. A T3b depende dela, então também não entra. A conferência do `cross-quotes` foi parada antes de gravar qualquer resultado: o conjunto continua inédito.
 
-**Decisão pendente do mantenedor:** (a) autorizar uma terceira tentativa, com `mixed-quotes` e `news-fifteenth` virando desenvolvimento e conjuntos novos no lugar deles; ou (b) reverter `d4e36f8` e `530fc30` e fechar a rodada só com a página e o README. O exemplo de citação da página usa aspas misturadas e muda no caso (b).
+**Decisão do mantenedor (24/12/2026):** terceira tentativa autorizada. Plano em [PLAN_3.md](PLAN_3.md); `mixed-quotes` e `news-fifteenth` viram desenvolvimento.
 
 ## Log
 

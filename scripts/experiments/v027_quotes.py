@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """v0.27: does ``compare`` report a change inside a quotation whose marks do not pair inside one paragraph?
 
-Two kinds, found by this script's own reading of the marks (the same for every version of the code):
+Three kinds, found by this script's own reading of the marks (the same for every version of the code):
 
 * ``mixed``: one kind of mark opens and another closes, in the same paragraph (“assim", "assim”);
+* ``nested``: straight marks inside straight marks ("a "b" c"), read by their neighbours (``PLAN_3.md``).
 * ``cross``: it opens in a paragraph and closes in a later one. Each paragraph between may open again (“a / “b”).
 
 Finding them needs a reading, and a mark somebody forgot looks like a quotation that goes on. So ``list`` writes what was
@@ -86,10 +87,47 @@ def broken(text: str) -> list[tuple[str, int, int]]:
     return out
 
 
+def nested(text: str) -> list[tuple[str, int, int]]:
+    """``(kind, start, end)`` of the quotations between straight marks that hold another one between straight marks."""
+    out = []
+    for p in PARAGRAPH.finditer(text):
+        stack: list[list[int]] = []                                           # [where it opens, how many inside]
+        found = []
+        for m in re.finditer('"', p.group(0)):
+            i = p.start() + m.start()
+            role = _role(text, i)
+            if role == "unclear":
+                found = []
+                break
+            if role == "open":
+                stack.append([i, 0])
+            elif stack:
+                start, inside = stack.pop()
+                if inside:
+                    found = [f for f in found if f[1] < start] + [("nested", start, i + 1)]
+                if stack:
+                    stack[-1][1] += 1
+        out += found
+    return out
+
+
+def _altered(text: str, start: int, end: int) -> bool | None:
+    """Whether PROOFREAD, as the command line delivers it, changes the quotation when a word of it is written twice."""
+    from voznativa.compare import compare
+    from voznativa.diagnose import diagnose, proofread
+    m = v026._WORD.search(text, start + 2, end - 1)
+    if not m:
+        return None
+    slip = text[:m.end()] + " " + m.group(0) + text[m.end():]
+    quotation = slip[start:end + 1 + len(m.group(0))]
+    fixed = proofread(slip, diagnose(slip), "PROOFREAD")
+    return bool(fixed["applied"]) and compare(slip, fixed["text"])["status"] != "fail" and quotation not in fixed["text"]
+
+
 def controls(text: str, kind: str, start: int, end: int) -> dict[str, str]:
     out = {"same": text}
     inner = text[start + 1:end - 1]
-    if kind == "mixed":
+    if kind != "cross":
         out["repaired"] = text[:start] + "“" + inner + "”" + text[end:]
     else:
         out["merged"] = text[:start + 1] + re.sub(r"\s*\n\s*", " ", REOPENED.sub(r"\1", inner)) + text[end - 1:]
@@ -110,7 +148,7 @@ def measure(path: Path, false: set[str]) -> dict:
         item = json.loads(line)
         text, name = item["text"], item["id"]
         spans[name] = _protected(text)
-        for kind, start, end in broken(text):
+        for kind, start, end in broken(text) + nested(text):
             where = f"{name}:{start}"
             if where in false:
                 counts["false.n"] += 1
@@ -118,6 +156,9 @@ def measure(path: Path, false: set[str]) -> dict:
                 continue
             counts[f"{kind}.n"] += 1
             counts[f"{kind}.protected"] += [start, end] in spans[name]
+            if (altered := _altered(text, start, end)) is not None:
+                counts[f"{kind}.proofread.n"] += 1
+                counts[f"{kind}.proofread.altered"] += altered
             for change, changed in v026.changes(text, start, end).items():
                 status, issues = v026._issues(text, changed)
                 heavy = [i for i in issues if i[1] in ("major", "critical")]
@@ -145,7 +186,7 @@ def found(path: Path) -> list[dict]:
     for line in path.read_text(encoding="utf-8").splitlines():
         item = json.loads(line)
         out += [{"where": f"{item['id']}:{a}", "kind": kind, "before": item["text"][max(0, a - 80):a],
-                 "quotation": item["text"][a:b], "after": item["text"][b:b + 80]} for kind, a, b in broken(item["text"])]
+                 "quotation": item["text"][a:b], "after": item["text"][b:b + 80]} for kind, a, b in broken(item["text"]) + nested(item["text"])]
     return out
 
 
