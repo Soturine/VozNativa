@@ -77,7 +77,7 @@ def _sentence_of(offset: int, sents) -> int:
 # Function words that exist in only one of the two languages; ambiguous ones ("a", "as", "no", "do",
 # "se", "e") are left out. Code blocks and inline code are removed first.
 _EN_ONLY = frozenset("the and of to is are was were be been with for that this these those it its which when what "
-                     "does do not or by an on from have has had will would can should could into than then there "
+                     "does not or by an on from have has had will would can should could into than then there "
                      "their they you your we our how why where if only also any each".split())
 _PT_ONLY = frozenset("de que não para com um uma em da das dos na nas nos pelo pela pelos pelas é são foi ser está "
                      "mais mas como ao aos à às ou seu sua seus suas este esta isso isto também quando onde porque "
@@ -98,6 +98,47 @@ def language_of(text: str) -> dict:
     else:
         value = "unknown"
     return {"value": value, "evidence": {"en_function_words": en, "pt_function_words": pt}}
+
+
+# v0.25 T3 (v0.24 conference, "J'ai tendance à regarder"): the language was decided for the whole text, so a French or
+# English passage inside a Portuguese one was read with Portuguese grammar and the auto-fix changed it. Function words
+# in lower case only: a name ("The Who", "Les Feuilles Mortes") is not a foreign sentence. French shares a few with
+# Portuguese (``_PT_AND_FR``), and they count for neither.
+_FR_ONLY = frozenset("le les des du est et une un dans pour je il elle nous vous ils elles qui sur avec pas ne cette ces "
+                     "cet sont être où aux au mon ton son mes ses leur leurs plus très comme sans était".split())
+_FR_ELISION = re.compile(r"(?<![\w])(?:[jlcnmst]|qu)['’](?=[a-zà-ÿ])", re.I)
+_PT_WORD = _PT_ONLY | frozenset("o e os eu ele ela eles elas se foram tem ter havia do no".split())
+_PT_AND_FR = frozenset(("de", "que", "entre", "à", "se", "ou"))
+_EN_AND_PT = frozenset(("do", "no"))        # shared with English
+_ET_AL = re.compile(r"\bet\s+al\b", re.I)
+
+
+def _passage_language(passage: str) -> str | None:
+    words = re.findall(r"[^\W\d_]+", _ET_AL.sub(" ", passage))
+    lower = [w for w in words if w.islower()]
+    pt = [w.lower() for w in words if w.lower() in _PT_WORD]
+    scores = {"fr": (sum(w in _FR_ONLY for w in lower) + len(_FR_ELISION.findall(passage)),
+                     sum(w not in _PT_AND_FR for w in pt)),
+              "en": (sum(w in _EN_ONLY and w not in _EN_AND_PT for w in lower),
+                     sum(w not in _EN_AND_PT for w in pt))}
+    language, (own, other) = max(scores.items(), key=lambda kv: kv[1][0])
+    return language if own >= 2 and own >= 3 * other else None
+
+
+def foreign_passages(text: str) -> list[dict]:
+    """French and English passages of a text: a quotation, or a sentence without its quotations, whose function words
+    are of that language. Only these two: they have the forms that Portuguese grammar mistakes for its own."""
+    from .spans import quotations
+    from .text import sentences
+    quoted = quotations(text)
+    plain = _CODE.sub(lambda m: " " * len(m.group(0)), text)
+    outside = list(plain)
+    for a, b in quoted:
+        outside[a:b] = " " * (b - a)
+    outside = "".join(outside)
+    found = [(a, b, _passage_language(plain[a:b])) for a, b in quoted]
+    found += [(s.start, s.end, _passage_language(outside[s.start:s.end])) for s in sentences(text) if s.kind == "prose"]
+    return [{"start": a, "end": b, "language": lang} for a, b, lang in sorted(found, key=lambda f: f[:2]) if lang]
 
 
 def variant_markers(text: str) -> list[dict]:

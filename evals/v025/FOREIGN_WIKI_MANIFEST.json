@@ -1,0 +1,618 @@
+{
+ "kind": "voznativa.corpus_manifest",
+ "source": "wikipedia-pt",
+ "license": "CC-BY-SA-4.0",
+ "role": "targeted_holdout",
+ "attribution": "Wikipedia contributors, https://pt.wikipedia.org (CC BY-SA 4.0); each item names its revision",
+ "selection": {
+  "rule": "scripts/v025_build_conference_corpora.py wiki",
+  "seed": 7,
+  "per_language": 60,
+  "min_foreign_words": 5,
+  "min_words": 20,
+  "pool": {
+   "fr": 3283,
+   "en": 7008
+  },
+  "read": {
+   "fr": 2467,
+   "en": 3000
+  },
+  "kept": 74,
+  "words": 6978
+ },
+ "items": [
+  {
+   "id": "fw-0001",
+   "pageid": 7876698,
+   "revid": 72371568,
+   "language": "fr",
+   "words": 66,
+   "sha256": "ca966378aa70594b3d2a24eaff6a2276885e4cbf6f69884d868c189aa231b498"
+  },
+  {
+   "id": "fw-0002",
+   "pageid": 5679841,
+   "revid": 73731033,
+   "language": "fr",
+   "words": 97,
+   "sha256": "2215ada8b576216023b948cfdf2ab715f774430143d5a95393e15d9e44786a20"
+  },
+  {
+   "id": "fw-0003",
+   "pageid": 6293257,
+   "revid": 69260901,
+   "language": "fr",
+   "words": 117,
+   "sha256": "f5c47f3c5450b11b3ef692ec2142a71184eb6541cb902881adafe9199d44abb3"
+  },
+  {
+   "id": "fw-0004",
+   "pageid": 1466763,
+   "revid": 73328993,
+   "language": "fr",
+   "words": 67,
+   "sha256": "40f1ee3cdbeef9abdd165d44d8e7917db1e7b0637a12c3e5bf8c75fc349e3090"
+  },
+  {
+   "id": "fw-0005",
+   "pageid": 7283680,
+   "revid": 72597677,
+   "language": "fr",
+   "words": 165,
+   "sha256": "7fbe1c048744b031fee8d161f0432cf95e2809b57f952b57f7f82bfa237057be"
+  },
+  {
+   "id": "fw-0006",
+   "pageid": 44447,
+   "revid": 73557651,
+   "language": "fr",
+   "words": 124,
+   "sha256": "5480e683a8317a7626776cc3240f0fb1da4013e6c0898f36ff4fe03bad5998d9"
+  },
+  {
+   "id": "fw-0007",
+   "pageid": 6506517,
+   "revid": 68603220,
+   "language": "fr",
+   "words": 38,
+   "sha256": "f9a0f3e5a1089e1434694c3bb686912a480786c94f1cc2e65e7ff88b617f296c"
+  },
+  {
+   "id": "fw-0008",
+   "pageid": 1738305,
+   "revid": 71318636,
+   "language": "fr",
+   "words": 54,
+   "sha256": "755fec62e4627e423a06c208cdd438aedcd36d103c51d76d304e0b9b0479a40d"
+  },
+  {
+   "id": "fw-0009",
+   "pageid": 115346,
+   "revid": 73476417,
+   "language": "fr",
+   "words": 154,
+   "sha256": "a4c1f66d70dffc53baa961bf52f78ba56a872654840c0be2aaefb4cfbc72a6f5"
+  },
+  {
+   "id": "fw-0010",
+   "pageid": 6551921,
+   "revid": 65935531,
+   "language": "fr",
+   "words": 51,
+   "sha256": "365899d460295901a20fa0e477f797efa3b5ecc72be267bb0d676d5c434a0bed"
+  },
+  {
+   "id": "fw-0011",
+   "pageid": 501955,
+   "revid": 73496195,
+   "language": "fr",
+   "words": 53,
+   "sha256": "e3b00cce5a115e776ec67c1037921d7fc35cbd84f7783a9838509e883c03e2da"
+  },
+  {
+   "id": "fw-0012",
+   "pageid": 50418,
+   "revid": 72898980,
+   "language": "fr",
+   "words": 49,
+   "sha256": "56b4eae9633a85411a8b4f7bc2f64f049d0e5ac4454d88dca76813a7acefee22"
+  },
+  {
+   "id": "fw-0013",
+   "pageid": 36703,
+   "revid": 73478128,
+   "language": "fr",
+   "words": 126,
+   "sha256": "b6e767f1e9fb652d0b62e2bfe13538d02cc4ef456ccf4c686145cbc5fe8ee2ad"
+  },
+  {
+   "id": "fw-0014",
+   "pageid": 3344421,
+   "revid": 69672020,
+   "language": "fr",
+   "words": 134,
+   "sha256": "42c389ee6cd250badd996442835da335b27da854fa303b76a806d7543cbd4d85"
+  },
+  {
+   "id": "fw-0015",
+   "pageid": 7796469,
+   "revid": 72144675,
+   "language": "fr",
+   "words": 222,
+   "sha256": "aae0fd77ae51d703573239c6caa3f7246594d7456b0e5c957991c45b312223e6"
+  },
+  {
+   "id": "fw-0016",
+   "pageid": 45334,
+   "revid": 73781548,
+   "language": "fr",
+   "words": 93,
+   "sha256": "353fdbadb56b30a83f1f52ac81a26b7040a2398763394255457aafb88b3388fe"
+  },
+  {
+   "id": "fw-0017",
+   "pageid": 6553218,
+   "revid": 60911145,
+   "language": "fr",
+   "words": 50,
+   "sha256": "d9eb8aba796ed6efec665e5c45049cdc3ecfa1ad9c4fc644754410bc629c685c"
+  },
+  {
+   "id": "fw-0018",
+   "pageid": 7958348,
+   "revid": 73448375,
+   "language": "fr",
+   "words": 51,
+   "sha256": "086d3d7729430e9d21affc8bad233f9a8e29a6e9f3c041b27b3a504f988622f9"
+  },
+  {
+   "id": "fw-0019",
+   "pageid": 199047,
+   "revid": 73476493,
+   "language": "fr",
+   "words": 94,
+   "sha256": "fd699a0ea93e0f367d321b9f79c4d2d4ae7ce3bd84fe143099e7bb91576531a4"
+  },
+  {
+   "id": "fw-0020",
+   "pageid": 357284,
+   "revid": 72472805,
+   "language": "fr",
+   "words": 35,
+   "sha256": "a8338aa20b6af014d2e95d35a7790b146a2d7de4ae028de6955f3e927084d975"
+  },
+  {
+   "id": "fw-0021",
+   "pageid": 65924,
+   "revid": 73712873,
+   "language": "fr",
+   "words": 95,
+   "sha256": "50e23a0fbbe68437e099f094a762f205d20c6fd8216f82e653344001862806d0"
+  },
+  {
+   "id": "fw-0022",
+   "pageid": 1988326,
+   "revid": 73081687,
+   "language": "fr",
+   "words": 187,
+   "sha256": "73420632c040f8990b35dbd72fdff700717e80ceb6dd96fb88489c6f60a4142b"
+  },
+  {
+   "id": "fw-0023",
+   "pageid": 7547673,
+   "revid": 71404401,
+   "language": "fr",
+   "words": 156,
+   "sha256": "aaaec73f1a7f865038a1a508975fa4d22d5d438ccdd453bdeae1ecb8dd40f716"
+  },
+  {
+   "id": "fw-0024",
+   "pageid": 7184,
+   "revid": 73672687,
+   "language": "fr",
+   "words": 124,
+   "sha256": "0919a3932091a3cf220a5857fe34caaa26ed7615f19a71c58bee68eea2fcb80d"
+  },
+  {
+   "id": "fw-0025",
+   "pageid": 6683341,
+   "revid": 69761026,
+   "language": "fr",
+   "words": 75,
+   "sha256": "40d308b8f26c0a458f2bc03ab342441886c0719937a3808b1bec29fe100f69b2"
+  },
+  {
+   "id": "fw-0026",
+   "pageid": 6759010,
+   "revid": 71506617,
+   "language": "fr",
+   "words": 104,
+   "sha256": "7c4fe8311c5c4cf98dae74ceb5211f548c7281c83ff2c85de6f8b914b4b0ae69"
+  },
+  {
+   "id": "fw-0027",
+   "pageid": 114167,
+   "revid": 73474987,
+   "language": "fr",
+   "words": 88,
+   "sha256": "706865f5543646b2b061cf7ff9635c9de8125055de6029e2383b30ff4be4942f"
+  },
+  {
+   "id": "fw-0028",
+   "pageid": 7832186,
+   "revid": 72747699,
+   "language": "fr",
+   "words": 82,
+   "sha256": "d8cbd3b78f71e716f8a70646e5e0de00f067213feef8a03d368f559ecfd4353a"
+  },
+  {
+   "id": "fw-0029",
+   "pageid": 6789191,
+   "revid": 70114595,
+   "language": "fr",
+   "words": 77,
+   "sha256": "ac3b816e4ebbdbc91c79d4772af8022e1f864d1c6232fca60b9a5370e32919aa"
+  },
+  {
+   "id": "fw-0030",
+   "pageid": 7604831,
+   "revid": 71903079,
+   "language": "fr",
+   "words": 197,
+   "sha256": "4702eea8fd7e3aefdfa3afc32eb9d9bdd618f2ff22e5e62fe86aadb78130bcd2"
+  },
+  {
+   "id": "fw-0031",
+   "pageid": 552768,
+   "revid": 73496514,
+   "language": "fr",
+   "words": 51,
+   "sha256": "9d7df17679df44134f523ed866893b74d13dec9fcd5f98e33c6e2213bcdc4db4"
+  },
+  {
+   "id": "fw-0032",
+   "pageid": 7496565,
+   "revid": 69174659,
+   "language": "fr",
+   "words": 43,
+   "sha256": "f55929c2dc97e6b493252e57718114cd147b9d433347e9f5c45283671ec5267e"
+  },
+  {
+   "id": "fw-0033",
+   "pageid": 6751157,
+   "revid": 73072356,
+   "language": "fr",
+   "words": 84,
+   "sha256": "61f8bd36328648a3aa7a2f2f91556859c5785594fd7cee5e767b05c5fcb65842"
+  },
+  {
+   "id": "fw-0034",
+   "pageid": 10306,
+   "revid": 73765771,
+   "language": "fr",
+   "words": 134,
+   "sha256": "3ff03768d89f2c6f90940df03bb1fea3baf39cc57182c3043795e971d7899b47"
+  },
+  {
+   "id": "fw-0035",
+   "pageid": 6065963,
+   "revid": 71240290,
+   "language": "fr",
+   "words": 32,
+   "sha256": "b1f5b40f5873dc20f76e26b627870326f40fe704e70c5022ef3ad1607b9021db"
+  },
+  {
+   "id": "fw-0036",
+   "pageid": 6890837,
+   "revid": 73110204,
+   "language": "fr",
+   "words": 124,
+   "sha256": "917e10e812379df8da2ae80bc51bfb9246db6d94595214b7534c135bac68d357"
+  },
+  {
+   "id": "fw-0037",
+   "pageid": 6280929,
+   "revid": 73669527,
+   "language": "fr",
+   "words": 102,
+   "sha256": "a976819c42e882ab48c96ff262d4640685446caa29b560530291325d68617f74"
+  },
+  {
+   "id": "fw-0038",
+   "pageid": 6973235,
+   "revid": 69877562,
+   "language": "fr",
+   "words": 50,
+   "sha256": "bf0c04a735a9e0de5825a6392c12ccb5078ace07585d6c1cd34c214388a8d564"
+  },
+  {
+   "id": "fw-0039",
+   "pageid": 7754218,
+   "revid": 73333528,
+   "language": "fr",
+   "words": 39,
+   "sha256": "7914bc4127fb76191a2b951a02005928f21d8d6bd427b3c829ce9eeb4fdb1d27"
+  },
+  {
+   "id": "fw-0040",
+   "pageid": 8068,
+   "revid": 73655497,
+   "language": "fr",
+   "words": 245,
+   "sha256": "a2f14b247674f46941a8f0553ff7647fb987682dbff262b19b733877b18275f1"
+  },
+  {
+   "id": "fw-0041",
+   "pageid": 6817829,
+   "revid": 70365059,
+   "language": "fr",
+   "words": 168,
+   "sha256": "ac9d76b0169fca9d0b75870764ea3bab7d41fb43a81bc424bb2859adf030c841"
+  },
+  {
+   "id": "fw-0042",
+   "pageid": 398,
+   "revid": 72809144,
+   "language": "fr",
+   "words": 38,
+   "sha256": "c7fa08282093baaacdbea2c69183977644891a262b8cfb79471fe04cf350b98f"
+  },
+  {
+   "id": "fw-0043",
+   "pageid": 6161998,
+   "revid": 68768744,
+   "language": "fr",
+   "words": 82,
+   "sha256": "3b188ad16b775dbf87b2b635f088587e806e3cdd2fdc65f3c2fca727fadc2a4d"
+  },
+  {
+   "id": "fw-0044",
+   "pageid": 6956549,
+   "revid": 69619126,
+   "language": "fr",
+   "words": 74,
+   "sha256": "e0470403312bdf54268e79e10244d6d8997d17b2658986dffb90ceac850abbf2"
+  },
+  {
+   "id": "fw-0045",
+   "pageid": 508036,
+   "revid": 73365891,
+   "language": "fr",
+   "words": 41,
+   "sha256": "08699cea777874f9092993863f852adf3af0c7374056e95ae9d1e4b0f435fba9"
+  },
+  {
+   "id": "fw-0046",
+   "pageid": 3685322,
+   "revid": 72157063,
+   "language": "fr",
+   "words": 114,
+   "sha256": "08b79ea55bf8f1e10165fb9766fc2de0481b5fc02719221ba167b87f29f4ca1d"
+  },
+  {
+   "id": "fw-0047",
+   "pageid": 7549143,
+   "revid": 71337718,
+   "language": "fr",
+   "words": 103,
+   "sha256": "4213ba4ea680dcab2fe66f867a1e61774141e674edcfe88f57ca6472ba07185d"
+  },
+  {
+   "id": "fw-0048",
+   "pageid": 5096624,
+   "revid": 73136602,
+   "language": "fr",
+   "words": 61,
+   "sha256": "f2e6bb8bf85f1db09b511450d6946f4d3baa825c8b2522885a8425bbc46f9a65"
+  },
+  {
+   "id": "fw-0049",
+   "pageid": 6378122,
+   "revid": 67430519,
+   "language": "fr",
+   "words": 89,
+   "sha256": "1228f49adb7f57dc9a9f1bc852efcd07b8bea3522d978d00e3e2a92bfd00636f"
+  },
+  {
+   "id": "fw-0050",
+   "pageid": 8028505,
+   "revid": 73572506,
+   "language": "fr",
+   "words": 36,
+   "sha256": "2c2bea03b6f1649106ae8cdb798a6511f070ff45a5aaea170bb870ea3f34d012"
+  },
+  {
+   "id": "fw-0051",
+   "pageid": 282952,
+   "revid": 72138174,
+   "language": "fr",
+   "words": 89,
+   "sha256": "42fb33ee6e8f1c8e2a9eae04c2a9509704ffe37e4b5551e4b76939c7ea3720ae"
+  },
+  {
+   "id": "fw-0052",
+   "pageid": 2033075,
+   "revid": 73731147,
+   "language": "fr",
+   "words": 41,
+   "sha256": "67f9a9ae1bf2601a2a5d64c3a8c5080a6785191f283d44c5fecf5f0642953ab3"
+  },
+  {
+   "id": "fw-0053",
+   "pageid": 178509,
+   "revid": 73677128,
+   "language": "fr",
+   "words": 195,
+   "sha256": "56a2d0c56b7fc5a52c58d78506636678eeb56a9a330cc93455f768fa687f6e6d"
+  },
+  {
+   "id": "fw-0054",
+   "pageid": 4476714,
+   "revid": 69936998,
+   "language": "fr",
+   "words": 111,
+   "sha256": "01f7264cd8eabf7699772f1672cab702432f53f2899dba87a5428759523b75fb"
+  },
+  {
+   "id": "fw-0055",
+   "pageid": 42793,
+   "revid": 72975335,
+   "language": "fr",
+   "words": 112,
+   "sha256": "7624a5fa1e33fe0dc7f0fa7b12014bc377adf09f1c682f1ca6a780239d95345a"
+  },
+  {
+   "id": "fw-0056",
+   "pageid": 1960172,
+   "revid": 72375077,
+   "language": "fr",
+   "words": 106,
+   "sha256": "4ffe360bc792f28c6a12d167050ae2996155b8aba2d6a6dd5c14ca4fed3c6cb4"
+  },
+  {
+   "id": "fw-0057",
+   "pageid": 7610519,
+   "revid": 70107489,
+   "language": "fr",
+   "words": 200,
+   "sha256": "e246c8f91aa814207ecc62869bc873c075932e22f612d5040e260042af2fbdbf"
+  },
+  {
+   "id": "fw-0058",
+   "pageid": 7715309,
+   "revid": 73699609,
+   "language": "fr",
+   "words": 131,
+   "sha256": "a6110c1a71607995a963255b95f5a0b5a223f6df7d6b9f4ebbea0e0e2c9850fa"
+  },
+  {
+   "id": "fw-0059",
+   "pageid": 6096862,
+   "revid": 73719036,
+   "language": "fr",
+   "words": 161,
+   "sha256": "eb2895833956263920702c78dec291ea3e61d813b678ed7a2c27a1341dc9125f"
+  },
+  {
+   "id": "fw-0060",
+   "pageid": 76375,
+   "revid": 73715148,
+   "language": "fr",
+   "words": 20,
+   "sha256": "8a2b0da83695c545da8a82788d6f5533271c1f82466ada951e18fd8f91b04b7f"
+  },
+  {
+   "id": "fw-0061",
+   "pageid": 48026,
+   "revid": 73582541,
+   "language": "en",
+   "words": 62,
+   "sha256": "357321eb527c40db56d0c1de24a442e417fe6a40df6663472e36c50f4a66403e"
+  },
+  {
+   "id": "fw-0062",
+   "pageid": 6262036,
+   "revid": 73358208,
+   "language": "en",
+   "words": 62,
+   "sha256": "91611537d277667c1219d11d816794a1e92be40a1f5099380957f3d1e9116b6b"
+  },
+  {
+   "id": "fw-0063",
+   "pageid": 7861325,
+   "revid": 72332476,
+   "language": "en",
+   "words": 151,
+   "sha256": "7a6fc6b59a8305828c835f2fe694a3e6a751e37a98f847ff94393156052bd6ae"
+  },
+  {
+   "id": "fw-0064",
+   "pageid": 5447097,
+   "revid": 64312964,
+   "language": "en",
+   "words": 128,
+   "sha256": "62faffc0c7bc3450b9cab597e3413e575937b8a9b0ebcff19568a156ffeb52bf"
+  },
+  {
+   "id": "fw-0065",
+   "pageid": 6047248,
+   "revid": 66261868,
+   "language": "en",
+   "words": 35,
+   "sha256": "6082f8f7de6f48a6d3cd6e18b6b07d17ee96a675c116a25e61e1319572051379"
+  },
+  {
+   "id": "fw-0066",
+   "pageid": 1893107,
+   "revid": 70775588,
+   "language": "en",
+   "words": 61,
+   "sha256": "089e3e75fb56c5f7a378e738abbf1202c46744c3005acfc1a1fbb421fbedfb95"
+  },
+  {
+   "id": "fw-0067",
+   "pageid": 7884703,
+   "revid": 72426468,
+   "language": "en",
+   "words": 50,
+   "sha256": "501143a339cc7a0e9e8d7c24b4e5531dda89e517a977c7f2a66f35d6c3f18be2"
+  },
+  {
+   "id": "fw-0068",
+   "pageid": 6624172,
+   "revid": 65759193,
+   "language": "en",
+   "words": 83,
+   "sha256": "e2253c29a43e9c4a56f4e6e5dcb1a289976f56bc7e9bf9851c0642f029d320be"
+  },
+  {
+   "id": "fw-0069",
+   "pageid": 1139439,
+   "revid": 71257879,
+   "language": "en",
+   "words": 48,
+   "sha256": "156a646351f6fb99fd2c8d5ed8216d16a33d44d534680ed0ae304f5862d76181"
+  },
+  {
+   "id": "fw-0070",
+   "pageid": 8007839,
+   "revid": 73781428,
+   "language": "en",
+   "words": 97,
+   "sha256": "ec9b7be959c139340fc6b2a04dc113c86c7ae4272d7edee7ccb701105d1f07dc"
+  },
+  {
+   "id": "fw-0071",
+   "pageid": 2697703,
+   "revid": 73507726,
+   "language": "en",
+   "words": 140,
+   "sha256": "ce518f37f14a8691615dfb44c8a30363293d2baee4de1fa7fd30fbb4501c7249"
+  },
+  {
+   "id": "fw-0072",
+   "pageid": 7240629,
+   "revid": 70096055,
+   "language": "en",
+   "words": 53,
+   "sha256": "60b97c83e42e0bae79047a9765fb25081c279cd83b554287dceccb72a6cd37a9"
+  },
+  {
+   "id": "fw-0073",
+   "pageid": 4794540,
+   "revid": 68371238,
+   "language": "en",
+   "words": 57,
+   "sha256": "1b9ae3209da8b90819436e76cee64df4cb3411755e6e6312895ead524196b645"
+  },
+  {
+   "id": "fw-0074",
+   "pageid": 4364617,
+   "revid": 72375345,
+   "language": "en",
+   "words": 50,
+   "sha256": "86b3a81a25874521f75b69c434f026c14a096b6d37033d9b611a133573aca5e6"
+  }
+ ]
+}

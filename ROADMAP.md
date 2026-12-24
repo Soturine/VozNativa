@@ -439,7 +439,7 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 ## v0.24.0 — release candidate `0.24.0rc1` (`docs/releases/v0.24/`)
 - [x] diagnóstico: crase antes de palavra em -ar, -er e -ir, separando o verbo do nome e do adjetivo
 - [x] segunda conferência em texto novo: nenhum critério falhou
-- [ ] pendência da conferência: a correção automática tira o acento de uma citação em francês ("tendance à regarder")
+- [x] pendência da conferência (tratada na v0.25): a correção automática tira o acento de uma citação em francês ("tendance à regarder")
 - [x] fidelidade: trecho apagado nas pontas do texto; hexadecimal; "começa a partir de" lido como limite
 - [x] privacidade: redação dos formatos comuns de segredo e da frase do usuário reescrita
 - [x] atlas: limite histórico fixo e vocabulários de 1853, 1898 e 1928
@@ -447,6 +447,14 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [x] revisão humana cega e pedido de holdout em páginas de navegador, prontas para envio
 - [ ] acionamento da Skill em pedido só de época ou região: duas tentativas, sem solução adotada
 - [ ] depende de fonte licenciada: conversa espontânea, comunidades digitais, regionalidade de 1929 a 1993
+- [ ] para a estável: revisão humana cega, holdout independente
+
+## v0.25.0 — release candidate `0.25.0rc1` (`docs/releases/v0.25/`)
+- [x] citação: a correção automática não a altera, em nenhum idioma, e não perde mais as correções fora dela
+- [x] frase inteira ou citação em francês ou inglês fora da gramática do português
+- [x] conferência única em texto novo: nenhum critério falhou; no idioma, ganho mínimo
+- [ ] pendência da conferência: trecho estrangeiro no meio de uma frase em português, sem aspas
+- [ ] pendência: o `compare` não reconhece citação com mais de 300 caracteres
 - [ ] para a estável: revisão humana cega, holdout independente
 
 ## Research track — Optional Model / Adapter

@@ -140,6 +140,27 @@ _PAIR_LEFT = re.compile(
 _CLOCK_FULL = re.compile(r"\b(?:(?P<h>\d{1,3})h\s?(?P<m>[0-5]?\d)(?:\s?min(?:utos)?|m)(?:\s?(?P<s>[0-5]?\d)\s?s(?:eg)?)?|"
                          r"(?P<m2>\d{1,3})\s?min\s?(?P<s2>[0-5]?\d)\s?s(?:eg)?|(?P<h3>\d{2,3})h(?P<m3>[0-5]\d))(?!\w)", re.I)
 
+_QUOTE = re.compile(r"“(?:[^”\n]|\n(?![ \t]*\n)){1,300}”|«(?:[^»\n]|\n(?![ \t]*\n)){1,300}»|"
+                    r"\"(?:[^\"\n]|\n(?![ \t]*\n)){1,300}\"")
+# A quotation of any length inside its paragraph. Marks that open and close say where it ends; straight ones only when
+# the paragraph has an even number of them (an inch mark makes it odd), and then ``_QUOTE`` and its limit decide.
+_LONG_QUOTE = re.compile(r"“(?:[^”\n]|\n(?![ \t]*\n))+”|«(?:[^»\n]|\n(?![ \t]*\n))+»")
+_STRAIGHT_QUOTE = re.compile(r"\"[^\"]+\"")
+_PARAGRAPH = re.compile(r"(?:[^\n]|\n(?![ \t]*\n))+")
+_BLOCK_QUOTE = re.compile(r"(?m)^[ \t]*>[^\n]*")
+
+
+def quotations(text: str) -> list[tuple[int, int]]:
+    """Where the text quotes: between quotation marks, or a line that starts with ``>`` (v0.25). Wider than the
+    ``quote`` span of ``extract``, which stops at 300 characters."""
+    found = [m.span() for m in _BLOCK_QUOTE.finditer(text)]
+    straight = [(p.start() + m.start(), p.start() + m.end()) for p in _PARAGRAPH.finditer(text)
+                if p.group(0).count('"') % 2 == 0 for m in _STRAIGHT_QUOTE.finditer(p.group(0))]
+    for span in [m.span() for m in _LONG_QUOTE.finditer(text)] + straight + [m.span() for m in _QUOTE.finditer(text)]:
+        if not any(a <= span[0] < b for a, b in found):
+            found.append(span)
+    return sorted(found)
+
 PATTERNS: list[tuple[str, re.Pattern]] = [
     ("code_block", re.compile(r"(```|~~~)[^\n]*\n.*?\n\s*\1", re.S)),
     ("inline_code", re.compile(r"`[^`\n]+`")),
@@ -149,8 +170,7 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
     # v0.10.5 (V105-GAP-07): a quote may cross one line break (hard-wrapped text, PDF copies); before, the
     # same quote was a span only after the lines were joined, and unwrapping read as a critical change.
     # A blank line still ends it.
-    ("quote", re.compile(r"“(?:[^”\n]|\n(?![ \t]*\n)){1,300}”|«(?:[^»\n]|\n(?![ \t]*\n)){1,300}»|"
-                         r"\"(?:[^\"\n]|\n(?![ \t]*\n)){1,300}\"")),
+    ("quote", _QUOTE),
     ("date", re.compile(r"\b\d{4}-\d{2}-\d{2}\b")),
     ("date", re.compile(r"\b\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}\b")),
     ("date", re.compile(

@@ -1,0 +1,1101 @@
+{
+ "kind": "voznativa.corpus_manifest",
+ "source": "scielo-brasil-cc-by",
+ "license": "CC-BY (version per item)",
+ "role": "fresh_holdout",
+ "attribution": "the authors of each article, SciELO Brasil (https://www.scielo.br); each item names its pid and DOI",
+ "selection": {
+  "rule": "scripts/v025_build_conference_corpora.py science",
+  "collection": "scl",
+  "window": [
+   "2025-01-01",
+   "2025-12-31"
+  ],
+  "seed": 11,
+  "excluded": "pid or DOI in evals/v013/SCIENCE_MANIFEST.json, evals/v015/SCIENCE_2023_MANIFEST.json, evals/v016/SCIENCE_2022_MANIFEST.json, evals/v017/SCIENCE_2021_MANIFEST.json, evals/v018/SCIENCE_2020_MANIFEST.json, evals/v019/SCIENCE_2019_MANIFEST.json, evals/v020/SCIENCE_2018_MANIFEST.json, evals/v021/SCIENCE_2017_MANIFEST.json, evals/v022/SCIENCE_2016_MANIFEST.json, evals/v023/SCIENCE_2015_MANIFEST.json, evals/v023/SPECIES_MANIFEST.json, evals/v024/SCIENCE_2025_MANIFEST.json, evals/v024/SCIENCE_2025B_MANIFEST.json, evals/v024/CRASE_SCIENCE_MANIFEST.json",
+  "kept": 120,
+  "words": 70989
+ },
+ "items": [
+  {
+   "id": "s13-0001",
+   "pid": "S0102-311X2025001101402",
+   "doi": "10.1590/0102-311XPT187924",
+   "license": "CC-BY-4.0",
+   "words": 657,
+   "band": "medio",
+   "sha256": "7b848fb77b23337e28b617ee467629560eb30ce1258214b89531a3c8553fdb6a"
+  },
+  {
+   "id": "s13-0002",
+   "pid": "S2176-91332025000100203",
+   "doi": "10.1590/CE.V30I0.95724",
+   "license": "CC-BY-4.0",
+   "words": 635,
+   "band": "medio",
+   "sha256": "f60838a114d68346bb721aef744df196c4dc5898a8780031bbb7ca9a08a6f289"
+  },
+  {
+   "id": "s13-0003",
+   "pid": "S1982-88372025000100200",
+   "doi": "10.11606/1982-8837E240028",
+   "license": "CC-BY-4.0",
+   "words": 451,
+   "band": "medio",
+   "sha256": "db953801642c14f85b4db21e7c588c2765c7b8914f2aeade6123e83d6e20479c"
+  },
+  {
+   "id": "s13-0004",
+   "pid": "S0103-40142025000301610",
+   "doi": "10.1590/S0103-4014.202539115.011",
+   "license": "CC-BY-4.0",
+   "words": 514,
+   "band": "medio",
+   "sha256": "45f3943b3165a3d07568ffe0f933131d70e80616a993549d44500913ab0cdabc"
+  },
+  {
+   "id": "s13-0005",
+   "pid": "S1516-18462005000300336",
+   "doi": "10.1590/1982-0216/200573P0336",
+   "license": "CC-BY-4.0",
+   "words": 440,
+   "band": "medio",
+   "sha256": "8187a3d1e6ed59a8d85f97c1911892d3325516bb044a61d914578b68fa4ecdb1"
+  },
+  {
+   "id": "s13-0006",
+   "pid": "S0103-73312025000100511",
+   "doi": "10.1590/S0103-73312025350118PT",
+   "license": "CC-BY-4.0",
+   "words": 616,
+   "band": "medio",
+   "sha256": "39aedec733e82f79e2dcb0c8c488e7b3f558f83bfbdc9f63a7098d5aabf5ba5b"
+  },
+  {
+   "id": "s13-0007",
+   "pid": "S2178-27922025000200404",
+   "doi": "10.4322/DILEMAS.V18.N2.64007",
+   "license": "CC-BY-4.0",
+   "words": 634,
+   "band": "medio",
+   "sha256": "eb1ced1c3f19503c870b689755828e729ca2fb95cb95cf44af835ad4e9a6813b"
+  },
+  {
+   "id": "s13-0008",
+   "pid": "S1413-81232025000500915",
+   "doi": "10.1590/1413-81232025305.16902023",
+   "license": "CC-BY-4.0",
+   "words": 644,
+   "band": "medio",
+   "sha256": "859ee47c9ee3a894fb885e024a321d1d84c7ac3aab9b26e8126a4fd480406172"
+  },
+  {
+   "id": "s13-0009",
+   "pid": "S0102-311X2025000501413",
+   "doi": "10.1590/0102-311XPT071224",
+   "license": "CC-BY-4.0",
+   "words": 626,
+   "band": "medio",
+   "sha256": "c54652557adddf83a5416aae2f3bed851fb628db2ee7e3f643132a2603b4c6db"
+  },
+  {
+   "id": "s13-0010",
+   "pid": "S2236-57102025000101608",
+   "doi": "10.12660/CGPC.V30.92187",
+   "license": "CC-BY-4.0",
+   "words": 664,
+   "band": "medio",
+   "sha256": "9860c701cc2cdadb1183a20f0d62da86b30970f6a9d068c45276cebf8a9f58bc"
+  },
+  {
+   "id": "s13-0011",
+   "pid": "S1414-32832025000100925",
+   "doi": "10.1590/INTERFACE.240419",
+   "license": "CC-BY-4.0",
+   "words": 675,
+   "band": "medio",
+   "sha256": "7a3c072dda90d4575af8a9c69b4436d99d5bfe6494af1c79a8721c1dbd3218b1"
+  },
+  {
+   "id": "s13-0012",
+   "pid": "S0102-71822025000100303",
+   "doi": "10.1590/1807-0310/2025V37289724",
+   "license": "CC-BY-4.0",
+   "words": 718,
+   "band": "medio",
+   "sha256": "4c9f15cb6787231da55a09e11fa92b813ed0adcbdf16d001e434b46746c1622c"
+  },
+  {
+   "id": "s13-0013",
+   "pid": "S0102-69922025000200510",
+   "doi": "10.1590/S0102-6992-20254002E55515",
+   "license": "CC-BY-4.0",
+   "words": 414,
+   "band": "medio",
+   "sha256": "2e8e1c72b4dd7aa93fa5a5224f452a9d2c74fb8d1515996319cb51ca6f6296df"
+  },
+  {
+   "id": "s13-0014",
+   "pid": "S2176-91332025000100221",
+   "doi": "10.1590/CE.V30I0.97270PT",
+   "license": "CC-BY-4.0",
+   "words": 622,
+   "band": "medio",
+   "sha256": "ab6b4d552223d3a04371455aa5eac7a00d0d16375d25610d50d93cb15918f00f"
+  },
+  {
+   "id": "s13-0015",
+   "pid": "S2176-97452025000100200",
+   "doi": "10.32635/2176-9745.RBC.2025V71N1.4880",
+   "license": "CC-BY-4.0",
+   "words": 605,
+   "band": "medio",
+   "sha256": "1d8f70c3ceb21ce4184cf1560c33b6bbe1d850501816152b23905a55bb84218f"
+  },
+  {
+   "id": "s13-0016",
+   "pid": "S1808-16571986000100047",
+   "doi": "10.1590/1808-1657V53N1-4P0471986",
+   "license": "CC-BY-4.0",
+   "words": 611,
+   "band": "medio",
+   "sha256": "3476496d786d6600b635248ebd47458ae6c69ba508d6956ac77b68a72ff1ced8"
+  },
+  {
+   "id": "s13-0017",
+   "pid": "S1677-54492025000101101",
+   "doi": "10.1590/1677-5449.202301831",
+   "license": "CC-BY-4.0",
+   "words": 602,
+   "band": "medio",
+   "sha256": "b327e9c13ffb6db4aa571fb0c34d80aa1ff7dbb55a7f5eab9c9c18b182d6e71e"
+  },
+  {
+   "id": "s13-0018",
+   "pid": "S0102-71822024000100331",
+   "doi": "10.1590/1807-0310/2024V36286264",
+   "license": "CC-BY-4.0",
+   "words": 682,
+   "band": "medio",
+   "sha256": "16198df2492d78ec5d9c4ec1a755e09b0a7342959e5cefe9d97f7977db2a32f9"
+  },
+  {
+   "id": "s13-0019",
+   "pid": "S1808-16571987000100017",
+   "doi": "10.1590/1808-1657V54N1-4P0171987",
+   "license": "CC-BY-4.0",
+   "words": 701,
+   "band": "medio",
+   "sha256": "4092aae7e9291d9bbb56560c94a4e3c2e650bcdaafa7657c183e401860a6949b"
+  },
+  {
+   "id": "s13-0020",
+   "pid": "S1983-51752025000100206",
+   "doi": "10.1055/S-0045-1809393",
+   "license": "CC-BY-4.0",
+   "words": 618,
+   "band": "medio",
+   "sha256": "146cf56df9a237ffb291a0aef4e1f2ac7b40df221aeadb1725e7696db4006190"
+  },
+  {
+   "id": "s13-0021",
+   "pid": "S2317-17822025000600308",
+   "doi": "10.1590/2317-1782/E20240316PT",
+   "license": "CC-BY-4.0",
+   "words": 670,
+   "band": "medio",
+   "sha256": "c3db64e79e2403672c148e61dfdff2b4073db8cbf534e6c2e296cdecb0b964cd"
+  },
+  {
+   "id": "s13-0022",
+   "pid": "S1808-16571988000100005",
+   "doi": "10.1590/1808-1657V55N1-4P0051988",
+   "license": "CC-BY-4.0",
+   "words": 676,
+   "band": "medio",
+   "sha256": "b9edc353b5b9d1a0d5c4668aecdb6d1e828e41dfac8a471db56354a44ff5509f"
+  },
+  {
+   "id": "s13-0023",
+   "pid": "S1809-98232025000100901",
+   "doi": "10.1590/1981-22562025028.250090.PT",
+   "license": "CC-BY-4.0",
+   "words": 547,
+   "band": "medio",
+   "sha256": "4cce6eaaa63443c2eb50d1690c29fc1bd535aaf3b51a9d3a551dcebf20b6290e"
+  },
+  {
+   "id": "s13-0024",
+   "pid": "S2236-34592024000100425",
+   "doi": "10.1590/2236-3459/137671",
+   "license": "CC-BY-4.0",
+   "words": 680,
+   "band": "medio",
+   "sha256": "edcab5750cbcc9c0b174ee7222518632c734db0cf55fbadab1665e21c8abb3de"
+  },
+  {
+   "id": "s13-0025",
+   "pid": "S1414-462X2025000300210",
+   "doi": "10.1590/1414-462X202533030266",
+   "license": "CC-BY-4.0",
+   "words": 725,
+   "band": "medio",
+   "sha256": "c6f5c20eb67d986135c40554241900e7b642f88f51017b7a0141ab13c0fe2ad0"
+  },
+  {
+   "id": "s13-0026",
+   "pid": "S2317-17822025000200304",
+   "doi": "10.1590/2317-1782/E20240022PT",
+   "license": "CC-BY-4.0",
+   "words": 674,
+   "band": "medio",
+   "sha256": "92f2dd879cecb32f19408762b4e9c3523022cb0454f60c94fa074d6314b88acf"
+  },
+  {
+   "id": "s13-0027",
+   "pid": "S1808-16571998000200087",
+   "doi": "10.1590/1808-1657V65N2P0871998",
+   "license": "CC-BY-4.0",
+   "words": 605,
+   "band": "medio",
+   "sha256": "6126eae61b336a3d946ccfed097a113053f4beb03f93892d6e79ed193569f926"
+  },
+  {
+   "id": "s13-0028",
+   "pid": "S1982-45132025000100203",
+   "doi": "10.14393/SN-V37-2025-73091",
+   "license": "CC-BY-4.0",
+   "words": 660,
+   "band": "medio",
+   "sha256": "49096e11e3f5e5063839439019e15c487870e2ad95f3b812c88ab29a68cb722a"
+  },
+  {
+   "id": "s13-0029",
+   "pid": "S1808-52452024000100333",
+   "doi": "10.1590/1808-5245.30.137415",
+   "license": "CC-BY-4.0",
+   "words": 720,
+   "band": "medio",
+   "sha256": "287866ef72f614c1bdd4502ee233819cf266492ffb8bda37b9692ce6ecf26caf"
+  },
+  {
+   "id": "s13-0030",
+   "pid": "S1808-24322025000100304",
+   "doi": "10.1590/2317-6172202535",
+   "license": "CC-BY-4.0",
+   "words": 448,
+   "band": "medio",
+   "sha256": "ad0ce2536463ab2aacd74385012ba7256a8c3302ce7e0ea37e78ff55fa80b460"
+  },
+  {
+   "id": "s13-0031",
+   "pid": "S0103-73312025000200524",
+   "doi": "10.1590/S0103-73312025350221PT",
+   "license": "CC-BY-4.0",
+   "words": 831,
+   "band": "longo",
+   "sha256": "d5531dbc69e03cbcd3cd1ff8894499516d5bb35ce628b9c1dec9afb3dcaf89d5"
+  },
+  {
+   "id": "s13-0032",
+   "pid": "S0102-46982025000100221",
+   "doi": "10.1590/0102-469853973",
+   "license": "CC-BY-4.0",
+   "words": 630,
+   "band": "medio",
+   "sha256": "9267d1680bf7a4fcfd1fa5894d78cbf7c61c21280c0e088880824d0c6aabc35e"
+  },
+  {
+   "id": "s13-0033",
+   "pid": "S1808-16571991000100029",
+   "doi": "10.1590/1808-1657V58N1-2P0291991",
+   "license": "CC-BY-4.0",
+   "words": 602,
+   "band": "medio",
+   "sha256": "57954b8a9c26dcb9d7f834afd05abe1ea5f7c2dec1ab2d30d1d1a51ef15d5634"
+  },
+  {
+   "id": "s13-0034",
+   "pid": "S1983-36522025000100225",
+   "doi": "10.1590/1983-3652.2025.55787",
+   "license": "CC-BY-4.0",
+   "words": 765,
+   "band": "medio",
+   "sha256": "6fae36326764b632ba6b8271e1b00017cd6d476449e67804da06cd5196c46223"
+  },
+  {
+   "id": "s13-0035",
+   "pid": "S1806-11172025000100601",
+   "doi": "10.1590/1806-9126-RBEF-2024-0259",
+   "license": "CC-BY-4.0",
+   "words": 622,
+   "band": "medio",
+   "sha256": "b0e12937d7122fe06350a61069999ceaa1ad3a84a257be3bd62ca36185eb727f"
+  },
+  {
+   "id": "s13-0036",
+   "pid": "S0303-76572025000102700",
+   "doi": "10.1590/2317-6369/03724PT2025V50EDDSST1",
+   "license": "CC-BY-4.0",
+   "words": 207,
+   "band": "medio",
+   "sha256": "659fd5ec29d45193c94a586ab595dce41fce53417ccadbd8e00b4e5b2e29bef0"
+  },
+  {
+   "id": "s13-0037",
+   "pid": "S2595-31922025000100232",
+   "doi": "10.63231/2595-0118.E202551-PT",
+   "license": "CC-BY-4.0",
+   "words": 617,
+   "band": "medio",
+   "sha256": "397cf3a911b912c3b39e66a0a270e25359f8b8e3323d4960d87bb2ceef813231"
+  },
+  {
+   "id": "s13-0038",
+   "pid": "S1518-29242025000100225",
+   "doi": "10.5007/1518-2924.2025.E103413",
+   "license": "CC-BY-4.0",
+   "words": 635,
+   "band": "medio",
+   "sha256": "e5a884a4caaebe6741f200bff707680a86a897dd557c1198513cbddd7a23da5f"
+  },
+  {
+   "id": "s13-0039",
+   "pid": "S2176-91332025000100249",
+   "doi": "10.1590/CE.V30I0.96346PT",
+   "license": "CC-BY-4.0",
+   "words": 625,
+   "band": "medio",
+   "sha256": "93cb193520bc1471b12f4698b8c4b6695f2225d0da19efa7da0312f1af61243a"
+  },
+  {
+   "id": "s13-0040",
+   "pid": "S0104-92242025000100704",
+   "doi": "10.1590/0104-9224/SI30.08",
+   "license": "CC-BY-4.0",
+   "words": 639,
+   "band": "medio",
+   "sha256": "bc13d3e5cb536a18ca8aba050f72b6634ee8fbdb5e6ca6ce14465c977ff2aab2"
+  },
+  {
+   "id": "s13-0041",
+   "pid": "S1413-81232025001100310",
+   "doi": "10.1590/1413-812320253011.10952025",
+   "license": "CC-BY-4.0",
+   "words": 612,
+   "band": "medio",
+   "sha256": "414ade8e9c629866eb66436a49b7b3f655b0fe89e2cc3c429d8296b3db95c61f"
+  },
+  {
+   "id": "s13-0042",
+   "pid": "S1984-02922025000100200",
+   "doi": "10.22409/1984-0292/2025/V37/65949",
+   "license": "CC-BY-4.0",
+   "words": 324,
+   "band": "medio",
+   "sha256": "f9a6c07b4e3c4415b9b41ca5e1f7ed63bf2befd1de7bfaa27bad60121d272806"
+  },
+  {
+   "id": "s13-0043",
+   "pid": "S1808-16571994000100045",
+   "doi": "10.1590/1808-1657V61N1-2P0451994",
+   "license": "CC-BY-4.0",
+   "words": 661,
+   "band": "medio",
+   "sha256": "6837b37fcc3ed1a5de94fb3f311023660a7f4ece16121c3c72eb699676e4ed88"
+  },
+  {
+   "id": "s13-0044",
+   "pid": "S2176-66652019000100306",
+   "doi": "10.5433/2176-6665.2019V24N1P306",
+   "license": "CC-BY-4.0",
+   "words": 600,
+   "band": "medio",
+   "sha256": "35981d8b73e559437410ca33f5b6289476e5010217925be338cf1b0c5f3cec00"
+  },
+  {
+   "id": "s13-0045",
+   "pid": "S2176-91332025000100230",
+   "doi": "10.1590/CE.V30I0.95949PT",
+   "license": "CC-BY-4.0",
+   "words": 602,
+   "band": "medio",
+   "sha256": "e107982266d19f502b719948efb196715b78384b68e26069fd3d1cf6e06dda0d"
+  },
+  {
+   "id": "s13-0046",
+   "pid": "S0011-52582025000300204",
+   "doi": "10.1590/DADOS.2025.68.3.374",
+   "license": "CC-BY-4.0",
+   "words": 336,
+   "band": "medio",
+   "sha256": "ca41ca134192b56f661ccbace3812a6a9cf3a3c6c4c40b919464bd1d745fb0d4"
+  },
+  {
+   "id": "s13-0047",
+   "pid": "S1809-58442025000100208",
+   "doi": "10.1590/1809-58442025109PT",
+   "license": "CC-BY-4.0",
+   "words": 673,
+   "band": "medio",
+   "sha256": "67fb41d8a281abcfb1d00856a1823315c9b8b9a5547d6b46c18a336b616eac33"
+  },
+  {
+   "id": "s13-0048",
+   "pid": "S2178-28222025000100211",
+   "doi": "10.20396/RBI.V24I00.8676724",
+   "license": "CC-BY-4.0",
+   "words": 651,
+   "band": "medio",
+   "sha256": "7d901e2574c4d3e5469bf851a010917ade877e296812034b1b7b5d9683b39ce1"
+  },
+  {
+   "id": "s13-0049",
+   "pid": "S0103-21002025000100364",
+   "doi": "10.37689/ACTA-APE/2025AO002515",
+   "license": "CC-BY-4.0",
+   "words": 656,
+   "band": "medio",
+   "sha256": "8db1631334051039f670cbfbe9af4ed4c218303edf7535abf558040f34a20510"
+  },
+  {
+   "id": "s13-0050",
+   "pid": "S0102-46982025000100204",
+   "doi": "10.1590/0102-469849296",
+   "license": "CC-BY-4.0",
+   "words": 621,
+   "band": "medio",
+   "sha256": "914fdb7d92197e4803974772919185f59e98657695f9146e0445fd55e46466f9"
+  },
+  {
+   "id": "s13-0051",
+   "pid": "S2317-17822025000400307",
+   "doi": "10.1590/2317-1782/E20240265PT",
+   "license": "CC-BY-4.0",
+   "words": 623,
+   "band": "medio",
+   "sha256": "bd3de505cd17a1f2af4b6527fe5c4d08ecd40e1bf5def26b7322c495ba502a2d"
+  },
+  {
+   "id": "s13-0052",
+   "pid": "S1413-81232025000800903",
+   "doi": "10.1590/1413-81232025308.01552024",
+   "license": "CC-BY-4.0",
+   "words": 659,
+   "band": "medio",
+   "sha256": "74eb9aec2ad7e2262291da6eb198ac59d14414d6409b3e2a2c229bf916124809"
+  },
+  {
+   "id": "s13-0053",
+   "pid": "S0102-311X2025000101415",
+   "doi": "10.1590/0102-311XPT095724",
+   "license": "CC-BY-4.0",
+   "words": 644,
+   "band": "medio",
+   "sha256": "32f4ab457834f4b618f115bf632c8ad7c72da248891c81a2e60419be5efc80fa"
+  },
+  {
+   "id": "s13-0054",
+   "pid": "S2317-17822025000200316",
+   "doi": "10.1590/2317-1782/E20240008PT",
+   "license": "CC-BY-4.0",
+   "words": 651,
+   "band": "medio",
+   "sha256": "16f5fa0baf5eec94636dc4f449d54939d4d3cf9a0fb1234b90812d1a06080550"
+  },
+  {
+   "id": "s13-0055",
+   "pid": "S0100-40422025000500311",
+   "doi": "10.21577/0100-4042.20250131",
+   "license": "CC-BY-4.0",
+   "words": 609,
+   "band": "medio",
+   "sha256": "0be01d8e222fb2878621a3bf3220fba1655996bb81bb9621a4c8883ca5f78cdd"
+  },
+  {
+   "id": "s13-0056",
+   "pid": "S0104-06182025000200300",
+   "doi": "10.1590/1982-3533.2025V34N2.241984",
+   "license": "CC-BY-4.0",
+   "words": 622,
+   "band": "medio",
+   "sha256": "c8b14414627572dd35b2f1b83fda2e46a809b90735d0277073eeab73f27032cb"
+  },
+  {
+   "id": "s13-0057",
+   "pid": "S0103-37862025000100318",
+   "doi": "10.1590/2318-0889202537E2515048",
+   "license": "CC-BY-4.0",
+   "words": 662,
+   "band": "medio",
+   "sha256": "4e8535252abf232017c21bc8d164fce2b890641051ee49d7266a9f2da39fc4d0"
+  },
+  {
+   "id": "s13-0058",
+   "pid": "S1983-80422025000100508",
+   "doi": "10.1590/1983-803420253824PT",
+   "license": "CC-BY-4.0",
+   "words": 664,
+   "band": "medio",
+   "sha256": "fb4057feedc17549d30737af09e67b0a0d7c0d14b4a21f86ba77f5d53ac7ca8d"
+  },
+  {
+   "id": "s13-0059",
+   "pid": "S1808-16571988000100025",
+   "doi": "10.1590/1808-1657V55N1-4P0251988",
+   "license": "CC-BY-4.0",
+   "words": 295,
+   "band": "medio",
+   "sha256": "af0a726bea95b78a7ffe2487cd7775ea9f51ba1af0617a21cdf8c2c877b2395b"
+  },
+  {
+   "id": "s13-0060",
+   "pid": "S0101-66282025000100300",
+   "doi": "10.1590/0101-6628.427",
+   "license": "CC-BY-4.0",
+   "words": 706,
+   "band": "medio",
+   "sha256": "0985a31d444571c16ef4e6495df677a8e075833db9cf88cb8134e9ac660b220c"
+  },
+  {
+   "id": "s13-0061",
+   "pid": "S1806-11172025000100433",
+   "doi": "10.1590/1806-9126-RBEF-2024-0443",
+   "license": "CC-BY-4.0",
+   "words": 638,
+   "band": "medio",
+   "sha256": "8d712633a7584ee103f1721acc8b38cae151f3112d5e3816e28124396cea50cd"
+  },
+  {
+   "id": "s13-0062",
+   "pid": "S2317-17822025000200305",
+   "doi": "10.1590/2317-1782/E20240082PT",
+   "license": "CC-BY-4.0",
+   "words": 601,
+   "band": "medio",
+   "sha256": "ed79cd35c7c2dfda618c91fd41b5cd2ef3dd74356feb4034088f91060ff6a506"
+  },
+  {
+   "id": "s13-0063",
+   "pid": "S1808-16571996000200041",
+   "doi": "10.1590/1808-1657V63N2P0411996",
+   "license": "CC-BY-4.0",
+   "words": 530,
+   "band": "medio",
+   "sha256": "c04ef4e952fbc80cd25ae1f1736a8a67d03b0fc49599a87d4d1a7c768f0654cd"
+  },
+  {
+   "id": "s13-0064",
+   "pid": "S1517-70172025000100312",
+   "doi": "10.20504/OPUS2025.31.11",
+   "license": "CC-BY-4.0",
+   "words": 607,
+   "band": "medio",
+   "sha256": "5f54c6649a7270d3bf107a9ee790cc7b389a72bc451c030da675c9c09e84f8e6"
+  },
+  {
+   "id": "s13-0065",
+   "pid": "S1413-81232025000500912",
+   "doi": "10.1590/1413-81232025305.14472023",
+   "license": "CC-BY-4.0",
+   "words": 659,
+   "band": "medio",
+   "sha256": "4eecaa78b4582b6b01886ad90a91522ccf0014a5c4de8bae51efac7a24fc48d0"
+  },
+  {
+   "id": "s13-0066",
+   "pid": "S2179-86992025000100105",
+   "doi": "10.18623/RVD.V22.2778",
+   "license": "CC-BY-4.0",
+   "words": 323,
+   "band": "medio",
+   "sha256": "832d339cc2c76e6c3075e0394431a16155794c093927819f366ac97482e98220"
+  },
+  {
+   "id": "s13-0067",
+   "pid": "S0103-37862025000100308",
+   "doi": "10.1590/2318-0889202537E2511653",
+   "license": "CC-BY-4.0",
+   "words": 686,
+   "band": "medio",
+   "sha256": "baea5ec37c00f1446385d07c2fb3065b8b321544cabd31d00fb219b6294fffa7"
+  },
+  {
+   "id": "s13-0068",
+   "pid": "S0103-11042025000500205",
+   "doi": "10.1590/2358-28982025E110000P",
+   "license": "CC-BY-4.0",
+   "words": 632,
+   "band": "medio",
+   "sha256": "486ebc6d4300ff0a8e51163ea6a3e3ae6c92cf21dd945e917868862206300ac2"
+  },
+  {
+   "id": "s13-0069",
+   "pid": "S2177-70552024000200303",
+   "doi": "10.5007/2177-7055.2024.E98509",
+   "license": "CC-BY-4.0",
+   "words": 366,
+   "band": "medio",
+   "sha256": "6c131c3ec35374d7017d319e3c4ffc700c1339522f79be335c43644ef1454857"
+  },
+  {
+   "id": "s13-0070",
+   "pid": "S0100-85872025000300206",
+   "doi": "10.1590/1984-04382025E450307",
+   "license": "CC-BY-4.0",
+   "words": 273,
+   "band": "medio",
+   "sha256": "9a316d0fad7d89dcc2bd95398c410ac96f2d0caca48d53631af94db164aa9ae4"
+  },
+  {
+   "id": "s13-0071",
+   "pid": "S2236-89062025000100214",
+   "doi": "10.1590/2236-8906E302024",
+   "license": "CC-BY-4.0",
+   "words": 648,
+   "band": "medio",
+   "sha256": "ac096f7a1f815c0426124aa7334f4afe252249cc781699c5fb0d6699668fc26a"
+  },
+  {
+   "id": "s13-0072",
+   "pid": "S1984-64872025000100305",
+   "doi": "10.1590/1984-6487.SESS.2025.41.E22306.A.PT",
+   "license": "CC-BY-4.0",
+   "words": 197,
+   "band": "medio",
+   "sha256": "c33fb6711bb5a2133f3ec9018240a894d9b34c647fb011bcdd57bfa2b5e1605f"
+  },
+  {
+   "id": "s13-0073",
+   "pid": "S2317-15292024000100602",
+   "doi": "10.22296/2317-1529.RBEUR.202437",
+   "license": "CC-BY-4.0",
+   "words": 659,
+   "band": "medio",
+   "sha256": "db86f3d7deb56a0b01f8215f7131182e4c119213a9925fe5acd55855307c4780"
+  },
+  {
+   "id": "s13-0074",
+   "pid": "S2236-34592024000100428",
+   "doi": "10.1590/2236-3459/139167",
+   "license": "CC-BY-4.0",
+   "words": 189,
+   "band": "medio",
+   "sha256": "888c3a7321be8b984bea81f81fb7f1a42f0f6a91b365d7cb24d37c959fab1d46"
+  },
+  {
+   "id": "s13-0075",
+   "pid": "S0100-40422024000900503",
+   "doi": "10.21577/0100-4042.20240058",
+   "license": "CC-BY-4.0",
+   "words": 791,
+   "band": "medio",
+   "sha256": "88fbafcf23c2c2893f45cf01c8587ffaffbfbc91603a0a5c93741ffaef32dec9"
+  },
+  {
+   "id": "s13-0076",
+   "pid": "S2179-89662025000400201",
+   "doi": "10.1590/2179-8966/2025/88188",
+   "license": "CC-BY-4.0",
+   "words": 673,
+   "band": "medio",
+   "sha256": "5bd844ccf40712b87663cf0ac3be8de7841e24020fdd467f1bcfd4920f777800"
+  },
+  {
+   "id": "s13-0077",
+   "pid": "S1413-99362024000100215",
+   "doi": "10.1590/1981-5344/52666",
+   "license": "CC-BY-4.0",
+   "words": 629,
+   "band": "medio",
+   "sha256": "14014a3d0a833003f5491610ad04bd4fa04e76d28720f1a3eba270d053956f0c"
+  },
+  {
+   "id": "s13-0078",
+   "pid": "S0102-64452025000100307",
+   "doi": "10.1590/0102-040LS/124",
+   "license": "CC-BY-4.0",
+   "words": 657,
+   "band": "medio",
+   "sha256": "da9f39d51c0e5bbb7cebd42818606b780c95d9c00c47c5453ac60f91c500356e"
+  },
+  {
+   "id": "s13-0079",
+   "pid": "S0102-311X2025000901403",
+   "doi": "10.1590/0102-311XPT00211524",
+   "license": "CC-BY-4.0",
+   "words": 606,
+   "band": "medio",
+   "sha256": "8d554fa6a24c582088e9a2136fc090aef1aca712ac6cbffa554eb42bdfdcfe3a"
+  },
+  {
+   "id": "s13-0080",
+   "pid": "S1809-98232025000100245",
+   "doi": "10.1590/1981-22562025028.250151.PT",
+   "license": "CC-BY-4.0",
+   "words": 705,
+   "band": "medio",
+   "sha256": "d598f02553c8ecbb2b8ad83f1880f209249f0e996ce8882927ba4ec62db29f19"
+  },
+  {
+   "id": "s13-0081",
+   "pid": "S1413-65382025000100708",
+   "doi": "10.1590/1980-54702025V31E0161",
+   "license": "CC-BY-4.0",
+   "words": 664,
+   "band": "medio",
+   "sha256": "e55d3cd917fd6ab22949e5c52b673b8197e9b68372cebb95f978885d4dbcba30"
+  },
+  {
+   "id": "s13-0082",
+   "pid": "S2176-66652020000200412",
+   "doi": "10.5433/2176-6665.2020V25N2P412",
+   "license": "CC-BY-4.0",
+   "words": 187,
+   "band": "medio",
+   "sha256": "af1c335a0fe867cf750713413bc66850cc4895d10819d69d0a192cca8649b528"
+  },
+  {
+   "id": "s13-0083",
+   "pid": "S1983-51752025000100220",
+   "doi": "10.1055/S-0045-1811236",
+   "license": "CC-BY-4.0",
+   "words": 604,
+   "band": "medio",
+   "sha256": "a449559c080e0ee3c10d10a316907a1051cf0ed81dc0da8870b53da638495a23"
+  },
+  {
+   "id": "s13-0084",
+   "pid": "S0104-87752025000100811",
+   "doi": "10.1590/0104-87752025V41E25054",
+   "license": "CC-BY-4.0",
+   "words": 175,
+   "band": "medio",
+   "sha256": "ea9893269c8cb0246c6e6ab36208e181b23acdd8b286b3ae5b80cb1471130af4"
+  },
+  {
+   "id": "s13-0085",
+   "pid": "S1517-70762025000100408",
+   "doi": "10.1590/1517-7076-RMAT-2025-0413",
+   "license": "CC-BY-4.0",
+   "words": 685,
+   "band": "medio",
+   "sha256": "9bf7d0095d2459c6ad6ea7152d932b3ce811147b34a82660a65ed78a0b20979a"
+  },
+  {
+   "id": "s13-0086",
+   "pid": "S0103-65642025000100221",
+   "doi": "10.1590/0103-6564E230024",
+   "license": "CC-BY-4.0",
+   "words": 609,
+   "band": "medio",
+   "sha256": "5f763aead605255ad646ca83e4472cf96d9b7260e6ead20beb0b959612f70494"
+  },
+  {
+   "id": "s13-0087",
+   "pid": "S0103-11042025000300201",
+   "doi": "10.1590/2358-2898202514610113P",
+   "license": "CC-BY-4.0",
+   "words": 667,
+   "band": "medio",
+   "sha256": "9c815a73db29a7bd2cdfeef93c8da90a4e0c4135e4db48fb9f61bd7082ff85d8"
+  },
+  {
+   "id": "s13-0088",
+   "pid": "S2176-97452024000200208",
+   "doi": "10.32635/2176-9745.RBC.2024V70N2.4512",
+   "license": "CC-BY-4.0",
+   "words": 610,
+   "band": "medio",
+   "sha256": "75691d775d136daf95c75653809e5061334a2d8b28ba00b411cc50cc9b6b8064"
+  },
+  {
+   "id": "s13-0089",
+   "pid": "S1806-11172025000400802",
+   "doi": "10.1590/1806-9126-RBEF-2025-0298",
+   "license": "CC-BY-4.0",
+   "words": 210,
+   "band": "medio",
+   "sha256": "caf1c0ad8416697710eb8181485a09de05244512bc2d85f9fb9ab469682c7cc9"
+  },
+  {
+   "id": "s13-0090",
+   "pid": "S2317-17822025000200300",
+   "doi": "10.1590/2317-1782/E20240056PT",
+   "license": "CC-BY-4.0",
+   "words": 876,
+   "band": "longo",
+   "sha256": "c371aa899e13e7e76da9b1b538b79b751da9d889315a32151674cd75836e9f33"
+  },
+  {
+   "id": "s13-0091",
+   "pid": "S2316-40182025000101507",
+   "doi": "10.1590/2316-40187420",
+   "license": "CC-BY-4.0",
+   "words": 601,
+   "band": "medio",
+   "sha256": "819cac3359110a43e9e9e807695fb36b4096936cf02d739e52e684351f495c38"
+  },
+  {
+   "id": "s13-0092",
+   "pid": "S1413-81232025001300906",
+   "doi": "10.1590/1413-812320242911.15212023",
+   "license": "CC-BY-4.0",
+   "words": 792,
+   "band": "medio",
+   "sha256": "1007f9daaba6f18aade44738bd9e5e9e61d4999cc0beeb9ba2c35faf3367c519"
+  },
+  {
+   "id": "s13-0093",
+   "pid": "S1983-80422024000100531",
+   "doi": "10.1590/1983-803420243750PT",
+   "license": "CC-BY-4.0",
+   "words": 627,
+   "band": "medio",
+   "sha256": "881020d0baf046bbbb001ba502657e2057a354d359b1340464f7501a4e70d936"
+  },
+  {
+   "id": "s13-0094",
+   "pid": "S2176-91332025000100600",
+   "doi": "10.1590/CE.V30I0.94184",
+   "license": "CC-BY-4.0",
+   "words": 308,
+   "band": "medio",
+   "sha256": "c7765182df3ca2cef35205c06281f1f2cf4837584331670d7649cd6b30af09be"
+  },
+  {
+   "id": "s13-0095",
+   "pid": "S1413-81232025001400907",
+   "doi": "10.1590/1413-812320242911.03992023",
+   "license": "CC-BY-4.0",
+   "words": 611,
+   "band": "medio",
+   "sha256": "6ed36cf3f0461d19913835512365cde23499913f65fc281ed0b474ddbed7dec4"
+  },
+  {
+   "id": "s13-0096",
+   "pid": "S0103-11042025000100221",
+   "doi": "10.1590/2358-289820251449408P",
+   "license": "CC-BY-4.0",
+   "words": 604,
+   "band": "medio",
+   "sha256": "6092ae75c7b919f8d282fb1adaeef1dd92f8c987834dd911db83387016736a10"
+  },
+  {
+   "id": "s13-0097",
+   "pid": "S1413-81232025001300306",
+   "doi": "10.1590/1413-812320242911.08762023",
+   "license": "CC-BY-4.0",
+   "words": 612,
+   "band": "medio",
+   "sha256": "c0deb69bb9f032533308bad5c84b76920ba956f11f7cdca0481608e4b47a9626"
+  },
+  {
+   "id": "s13-0098",
+   "pid": "S0103-21002025000100328",
+   "doi": "10.37689/ACTA-APE/2025AO0000803",
+   "license": "CC-BY-4.0",
+   "words": 687,
+   "band": "medio",
+   "sha256": "b3884dc13d2f31f790badf83fdfa3011da8dea3ff44402a6486f66d3f4b90d1a"
+  },
+  {
+   "id": "s13-0099",
+   "pid": "S1413-81232025000800910",
+   "doi": "10.1590/1413-81232025308.11852024",
+   "license": "CC-BY-4.0",
+   "words": 677,
+   "band": "medio",
+   "sha256": "b468ad16e3be39f1e2b3679a992c4abcd81476bd858e16a80be4631264610fd1"
+  },
+  {
+   "id": "s13-0100",
+   "pid": "S0100-40422025001000304",
+   "doi": "10.21577/0100-4042.20250205",
+   "license": "CC-BY-4.0",
+   "words": 632,
+   "band": "medio",
+   "sha256": "e724d17ab7ea94e5d2dc3b76711ca4c3150af87a33b0aac590e94aa5efea3acd"
+  },
+  {
+   "id": "s13-0101",
+   "pid": "S1413-82712025000100205",
+   "doi": "10.1590/1413-8271202530E275865",
+   "license": "CC-BY-4.0",
+   "words": 615,
+   "band": "medio",
+   "sha256": "40c09bcfb74f632a737b4c71d58c0f93641c41641e6f6bd9f86544740ef7b7b9"
+  },
+  {
+   "id": "s13-0102",
+   "pid": "S0103-21002025000100341",
+   "doi": "10.37689/ACTA-APE/2025AO001114",
+   "license": "CC-BY-4.0",
+   "words": 645,
+   "band": "medio",
+   "sha256": "c5a228965cfbe79534cc9c3be0b63c86971b2a149a7f53142afd7a7aaed93e96"
+  },
+  {
+   "id": "s13-0103",
+   "pid": "S2236-57102025000100800",
+   "doi": "10.12660/CGPC.V30.91612",
+   "license": "CC-BY-4.0",
+   "words": 429,
+   "band": "medio",
+   "sha256": "4f1cb6732d752005254eb4fa6c9dad2b150b3249a67194cd5321190f413513be"
+  },
+  {
+   "id": "s13-0104",
+   "pid": "S1414-32832025000100917",
+   "doi": "10.1590/INTERFACE.240092",
+   "license": "CC-BY-4.0",
+   "words": 712,
+   "band": "medio",
+   "sha256": "6f5295c963a53a85f080c016416f23ab8126bf6773c1b2d7e89294088903aafc"
+  },
+  {
+   "id": "s13-0105",
+   "pid": "S2176-66812025000100216",
+   "doi": "10.24109/2176-6681.RBEP.106.6300",
+   "license": "CC-BY-4.0",
+   "words": 748,
+   "band": "medio",
+   "sha256": "a1d0a5fce50b86836b74722d1a3617ed19435748193dfddff0a688285aedf2ed"
+  },
+  {
+   "id": "s13-0106",
+   "pid": "S2176-66652021000300659",
+   "doi": "10.5433/2176-6665.2021V26N3P659",
+   "license": "CC-BY-4.0",
+   "words": 559,
+   "band": "medio",
+   "sha256": "61182e1b2049a1d2b7ad000ab229999ddf968f701aa6925400d9427ec1525fb5"
+  },
+  {
+   "id": "s13-0107",
+   "pid": "S1517-70762025000100363",
+   "doi": "10.1590/1517-7076-RMAT-2025-0385",
+   "license": "CC-BY-4.0",
+   "words": 622,
+   "band": "medio",
+   "sha256": "9240f63482af36c518dc02e939c35490e5e3323941755bb497d69877ed1f1497"
+  },
+  {
+   "id": "s13-0108",
+   "pid": "S0101-66282025000300207",
+   "doi": "10.1590/0101-6628.470",
+   "license": "CC-BY-4.0",
+   "words": 623,
+   "band": "medio",
+   "sha256": "ef012be84a87d2cf003270ec91441ee174c5d8722285810a3cdf2f7f951ad0b4"
+  },
+  {
+   "id": "s13-0109",
+   "pid": "S1413-81232025001000313",
+   "doi": "10.1590/1413-812320253010.16612025",
+   "license": "CC-BY-4.0",
+   "words": 628,
+   "band": "medio",
+   "sha256": "89000d93022f9f12d6df670fd6f05f0984f005292041dc6283e0465ffb159ed2"
+  },
+  {
+   "id": "s13-0110",
+   "pid": "S0103-11042025000300214",
+   "doi": "10.1590/2358-2898202514610274P",
+   "license": "CC-BY-4.0",
+   "words": 683,
+   "band": "medio",
+   "sha256": "fb33939dddc71bf515edd8fd8775e641fa203b4f9fe140cb556356b1c84f9805"
+  },
+  {
+   "id": "s13-0111",
+   "pid": "S1808-16572000000100001",
+   "doi": "10.1590/1808-1657V67N1P0012000",
+   "license": "CC-BY-4.0",
+   "words": 616,
+   "band": "medio",
+   "sha256": "1fa9572b31a4f835e4bac5f7aa71e3ce0f86fdb7c389ae21aa44cf009f6cdfaf"
+  },
+  {
+   "id": "s13-0112",
+   "pid": "S1413-81232025001201213",
+   "doi": "10.1590/1413-812320253012.05812024",
+   "license": "CC-BY-4.0",
+   "words": 370,
+   "band": "medio",
+   "sha256": "dafcb68c2752033bc26d12cfa7d37e98d21358104b53895e1af98f3db987b793"
+  },
+  {
+   "id": "s13-0113",
+   "pid": "S1981-77462025000100516",
+   "doi": "10.1590/1981-7746-OJS3363",
+   "license": "CC-BY-4.0",
+   "words": 615,
+   "band": "medio",
+   "sha256": "0ff5f2c13d06d9e4e49c31782fd268a477065bbd3fb1cfa4d6a9a425f7151f1c"
+  },
+  {
+   "id": "s13-0114",
+   "pid": "S1984-557X2025000100306",
+   "doi": "10.18618/REP.E202513",
+   "license": "CC-BY-4.0",
+   "words": 272,
+   "band": "medio",
+   "sha256": "e77484c0ca26973ad317737fc5a8830b55916f3d8d2ee2549d5927f1d719c413"
+  },
+  {
+   "id": "s13-0115",
+   "pid": "S0303-76572025000102705",
+   "doi": "10.1590/2317-6369/18024PT2025V50EDDSST8",
+   "license": "CC-BY-4.0",
+   "words": 639,
+   "band": "medio",
+   "sha256": "e0b3e49e063f69f6b7ebcda3d688e08e68991c8328fdb501c287c007b4295fb6"
+  },
+  {
+   "id": "s13-0116",
+   "pid": "S2176-66652025000100316",
+   "doi": "10.5433/2176-6665.2025V30E52042",
+   "license": "CC-BY-4.0",
+   "words": 528,
+   "band": "medio",
+   "sha256": "04c9b579dfbd9fb136ae6b1250a0fff8948a084274bb3b66fc1fa5d83f80d41f"
+  },
+  {
+   "id": "s13-0117",
+   "pid": "S2236-57102025000101406",
+   "doi": "10.12660/CGPC.V30.91626",
+   "license": "CC-BY-4.0",
+   "words": 646,
+   "band": "medio",
+   "sha256": "8ed6ec379f4116f27374fec284498b6143a1fad6187102156a60c975601f14fb"
+  },
+  {
+   "id": "s13-0118",
+   "pid": "S0103-21002025000100336",
+   "doi": "10.37689/ACTA-APE/2025AO001714",
+   "license": "CC-BY-4.0",
+   "words": 609,
+   "band": "medio",
+   "sha256": "6e48004c3b2ba8083058ebcfd81d439c81ff5a4572619dc17cab34174940b1a6"
+  },
+  {
+   "id": "s13-0119",
+   "pid": "S0103-21002025000100354",
+   "doi": "10.37689/ACTA-APE/2025AO001275",
+   "license": "CC-BY-4.0",
+   "words": 628,
+   "band": "medio",
+   "sha256": "506200f7f54249e687492a4ce13d12229145a994a6c835120de878ea0f832b73"
+  },
+  {
+   "id": "s13-0120",
+   "pid": "S0103-73312025000400301",
+   "doi": "10.1590/S0103-73312025350403PT",
+   "license": "CC-BY-4.0",
+   "words": 717,
+   "band": "medio",
+   "sha256": "49bdb97f0eda6e2b29eba3502ab70462f3a09514bfc3b60936d39f238a6d7fcf"
+  }
+ ]
+}
