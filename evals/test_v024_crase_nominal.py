@@ -52,8 +52,30 @@ class CraseBeforeANominal(unittest.TestCase):
                 self.assertEqual(crase(text), SUGGESTION)
                 self.assertEqual(fixed(text), text)
 
+    def test_a_prefix_written_apart_or_a_foreign_noun_keeps_its_crase(self):
+        # first conference of v0.24: "à super terça-feira" lost its crase, because -er was taken for verbs only
+        for text in ("O bairro se prepara para dar adeus à super quinta das ofertas.", "A dieta deu lugar à hiper dose.",
+                     "O convite foi enviado à newsletter do museu.", "A vaga coube à designer da oficina.",
+                     "O prêmio foi dado à speaker da noite.", "A oficina agradeceu à trainee e à outsider."):
+            with self.subTest(text=text):
+                self.assertEqual(crase(text), [])
+                self.assertEqual(fixed(text), text)
+
+    def test_adjectives_the_first_list_did_not_have(self):
+        for text in ("A camada externa se une à ciliar.", "A fase polar se junta à apolar.",
+                     "A cirurgia abdominal cedeu a vez à cardiopulmonar."):
+            with self.subTest(text=text):
+                self.assertEqual(crase(text), [])
+        self.assertEqual(crase("A rádio passou à veicular o boletim."), SUGGESTION)
+
 
 class CraseBeforeAVerb(unittest.TestCase):
+    def test_native_verbs_in_er_and_ir_are_still_errors(self):
+        for text in ("O rio voltou à correr forte.", "A massa começou à crescer.", "O grupo chegou à romper o lacre.",
+                     "Ela aprendeu à coser botões.", "O circo está prestes à partir.", "O chá começou à ferver."):
+            with self.subTest(text=text):
+                self.assertEqual(crase(text), ERROR)
+
     def test_a_feminine_looking_word_after_the_verb_does_not_hide_the_error(self):
         for text in ("A ponte começou à ser usada em abril.", "O gato ficou à olhar para a janela.",
                      "O sino voltou à bater nesta semana.", "Ele se opõe à qualquer medida.",

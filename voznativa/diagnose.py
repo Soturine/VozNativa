@@ -414,8 +414,11 @@ _CRASE = re.compile(r"\bà\s+(partir\b|pé\b|cavalo\b|prazo\b|ele\b|eles\b|você
 # a verb and the auto-fix removed a correct crase ("entregue à líder").
 _CRASE_NOMINAL = frozenset(
     # feminine nouns and nouns of two genders
-    "mulher colher líder repórter mártir chanceler prócer chofer liminar preliminar designer influencer youtuber "
-    "streamer blogger gamer rapper hacker trader manager trainer freelancer promoter popstar superstar "
+    "mulher colher líder repórter mártir chanceler prócer chofer liminar preliminar influencer youtuber streamer "
+    "gamer rapper trader manager freelancer promoter popstar superstar newsletter outsider insider stakeholder "
+    "cheerleader bartender performer premier dealer "
+    # prefixes written apart before a feminine noun ("à super terça-feira": first conference of v0.24)
+    "super hiper inter "
     # adjectives in -ar (some are nouns too); no usual verb has the form
     "escolar familiar popular particular singular irregular similar peculiar exemplar espetacular vulgar secular "
     "milenar basilar elementar rudimentar salutar titular parlamentar consular hospitalar domiciliar curricular "
@@ -423,20 +426,26 @@ _CRASE_NOMINAL = frozenset(
     "retangular quadrangular ímpar díspar celular molecular muscular vascular valvar pulmonar ocular lombar medular "
     "ganglionar glandular foliar radicular axilar mamilar testicular jugular maxilar alveolar capilar patelar "
     "escapular clavicular cerebelar ventricular auricular vesicular folicular orbicular fascicular tubular nodular "
-    "globular acicular lacunar tegumentar crepuscular".split())
+    "globular acicular lacunar tegumentar crepuscular ciliar cupular asilar molar colunar apolar coclear panicular "
+    "ligamentar palmar valvular biliar subliminar corpuscular pendular lenticular trabecular balnear lamelar "
+    "ulnar".split())
+# endings of English nouns ("designer", "speaker", "trainer", "blogger") that no Portuguese verb has
+_FOREIGN_ER = re.compile(r"(?:[kwy]er|nner|gger|gner|sher|iner)$")
 # the same adjectives behind a prefix ("cardiovascular", "multidisciplinar"); a closed list of prefixes, so a verb with
 # the same ending stays a verb ("assimilar", "consolar", "delinear")
 _CRASE_PREFIXED = re.compile(
     r"^(?:inter|multi|pluri|trans|extra|intra|peri|cardio|cerebro|neuro|osteo|micro|macro|uni|tri|mono|bi|sub|supra|"
     r"infra|semi|anti|atrio|bio|foto|dorso|poli|peridomi|agro|socio|para|pre|pos)"
     r"(?:escolar|familiar|curricular|disciplinar|celular|molecular|muscular|vascular|ventricular|articular|ocular|"
-    r"nuclear|linear|lunar|solar|domiciliar|hospitalar|parlamentar|consular|lombar|angular|alimentar|capsular)$")
+    r"nuclear|linear|lunar|solar|domiciliar|hospitalar|parlamentar|consular|lombar|angular|alimentar|capsular|pulmonar|"
+    r"valvar|coclear|ligamentar)$")
 # an adjective or noun that is an infinitive as well: alone it is read as the noun ("dado à auxiliar de cozinha");
 # before what may be an object ("à regular o preço") a person decides
 _CRASE_HOMOGRAPH = frozenset("auxiliar militar regular alimentar complementar suplementar disciplinar tutelar "
                              "cultivar".split())
 # homographs that are verbs more often ("voltou a circular", six of seven in the read texts): always a suggestion
-_CRASE_MOSTLY_VERB = frozenset("circular articular modular regulamentar".split())
+_CRASE_MOSTLY_VERB = frozenset("circular articular modular regulamentar veicular sedimentar protocolar laminar "
+                               "granular salivar".split())
 _OBJECT_START = frozenset(
     "o a os as um uma uns umas meu minha meus minhas teu tua teus tuas seu sua seus suas nosso nossa nossos nossas este "
     "esta estes estas esse essa esses essas aquele aquela aqueles aquelas isso isto aquilo todo toda todos todas cada "
@@ -714,7 +723,7 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                 "(a representation of speech may keep it on purpose)")
         for m in _CRASE.finditer(s.text):
             target = m.group(1).lower()
-            if target in _CRASE_NOMINAL or _CRASE_PREFIXED.search(target):
+            if target in _CRASE_NOMINAL or _CRASE_PREFIXED.search(target) or _FOREIGN_ER.search(target):
                 continue
             if target != "partir" and m.group(1)[:1].isupper() and m.group(0)[0] == "à":
                 continue        # v0.22 P3: a name mid-sentence ("à Guiomar")
