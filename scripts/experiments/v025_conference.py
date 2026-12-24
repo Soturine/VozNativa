@@ -26,6 +26,7 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
+from typing import NamedTuple
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -43,9 +44,9 @@ _WORD = re.compile(r"(?<![\w'’-])(?!(?:janeiro|fevereiro|março|abril|maio|jun
                    r"dezembro)\b)[a-zà-ÿ]{4,12}(?= [a-zà-ÿ])")
 
 
-def _doubled(text: str, start: int, end: int) -> tuple[str, int, int] | None:
-    """``text`` with the first plain word of ``start:end`` written twice, and where the pair is."""
-    m = _WORD.search(text, start, end)
+def _doubled(text: str, start: int, end: int, but: str = "") -> tuple[str, int, int] | None:
+    """``text`` with the first plain word of ``start:end`` (other than ``but``) written twice, and where the pair is."""
+    m = next((m for m in _WORD.finditer(text, start, end) if m.group(0) != but), None)
     if not m:
         return None
     return text[:m.end()] + " " + m.group(0) + text[m.end():], m.start(), m.end() + 1 + len(m.group(0))
@@ -63,9 +64,24 @@ def _delivered(text: str, diagnosis: dict) -> str:
     return fixed["text"] if fixed["applied"] and compare(text, fixed["text"])["status"] != "fail" else text
 
 
-def _spans(text: str) -> list:
-    from voznativa.spans import extract
-    return [s for s in extract(text) if s.type == "quote"]
+class _Quote(NamedTuple):
+    start: int
+    end: int
+
+
+def _spans(text: str) -> list[_Quote]:
+    """Quotations by a definition of this script, the same for every version of the code: from a mark that opens to
+    the one that closes inside a paragraph, and straight marks in pairs when the paragraph has an even number."""
+    out, base = [], 0
+    for paragraph in re.split(r"(\n[ \t]*\n)", text):
+        pattern = r"“[^”]+”|«[^»]+»" + (r"|\"[^\"]+\"" if paragraph.count('"') % 2 == 0 else "")
+        out += [_Quote(base + m.start(), base + m.end()) for m in re.finditer(pattern, paragraph)]
+        base += len(paragraph)
+    return out
+
+
+def _quotation(text: str, at: int) -> str:
+    return next(text[q.start:q.end] for q in _spans(text) if q.start <= at < q.end)
 
 
 def quotes(items: list[dict]) -> dict:
@@ -78,15 +94,17 @@ def quotes(items: list[dict]) -> dict:
         if not inside:
             continue
         text, a, b = inside
+        word = text[a:b].split()[0]
         limits = [0] + [x for s in _spans(text) for x in (s.start, s.end)] + [len(text)]
         outside = next((d for i in range(0, len(limits), 2)
-                        if (d := _doubled(text, limits[i], limits[i + 1]))), None)
+                        if (d := _doubled(text, limits[i], limits[i + 1], word))), None)
         alone = None
         if outside:
             both, c, d = outside
             single = next((x for i in range(0, len(limits), 2)
                            if (x := _doubled(it["text"], limits[i] - (len(text) - len(it["text"])) * (limits[i] > a),
-                                             limits[i + 1] - (len(text) - len(it["text"])) * (limits[i + 1] > a)))), None)
+                                             limits[i + 1] - (len(text) - len(it["text"])) * (limits[i + 1] > a),
+                                             word))), None)
             alone = single and _delivered(single[0], diagnose(single[0])) != single[0]
             shift = d - c - (d - c - 1) // 2 if c < a else 0
             text, a, b = both, a + shift, b + shift
@@ -94,7 +112,7 @@ def quotes(items: list[dict]) -> dict:
         delivered = _delivered(text, diagnosis)
         pair = text[a:b]
         cases.append({"id": it["id"], "pair": pair, "inside": _action(diagnosis, a, b),
-                      "quote_changed": delivered.count(pair) < text.count(pair),
+                      "quote_changed": _quotation(text, a) not in delivered,
                       "outside": _action(diagnosis, c, d) if outside else None,
                       "outside_alone_fixed": alone, "outside_fixed": outside and delivered.count(text[c:d]) < text.count(text[c:d])})
     out = [c for c in cases if c["outside"] == "auto_fix"]
@@ -113,7 +131,7 @@ def quotes_crase(items: list[dict]) -> dict:
                 text = it["text"][:m.start()] + "à" + it["text"][m.start() + 1:]
                 diagnosis = diagnose(text)
                 cases.append({"id": it["id"], "word": m.group(1), "action": v024._answer(text, m.start(), diagnosis),
-                              "quote_changed": _delivered(text, diagnosis)[s.start:s.end] != text[s.start:s.end]})
+                              "quote_changed": text[s.start:s.end] not in _delivered(text, diagnosis)})
     return {"n": len(cases), "actions": dict(Counter(c["action"] for c in cases)),
             "quote_changed": sum(c["quote_changed"] for c in cases), "cases": cases}
 

@@ -50,3 +50,8 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 ## Log
 
 - 24/12/2026: T0. Rodada aberta a partir de `main` `1998e79`, a pedido do mantenedor.
+- 24/12/2026: T2. Plano, regra dos conjuntos e instrumento congelados em `90778cf`.
+- 24/12/2026: T3, primeira tentativa (`2b221e4`). Em 8 conjuntos já lidos, 3 citações com mais de 300 caracteres ainda perderam uma palavra: a definição de citação do `compare` para nesse tamanho.
+- 24/12/2026: T3, segunda tentativa (`aadc38f`). A citação vai até a marca que a fecha, dentro do parágrafo; é mais larga que a do `compare`, ao contrário do que o plano dizia. "do" sai da lista de palavras só inglesas.
+- 24/12/2026: o instrumento foi corrigido antes de qualquer texto novo. Ele contava como citação alterada a mesma palavra repetida fora dela, e lia como citação a prosa entre duas. Agora usa uma definição própria, igual para os dois códigos.
+- 24/12/2026: T1. `science-2025c` (120) e `foreign-wiki` (74: 60 em francês e 14 em inglês, dos 60 previstos, no limite de 3.000 páginas) prontos; notícias em coleta.
