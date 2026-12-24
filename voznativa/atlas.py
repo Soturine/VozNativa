@@ -88,7 +88,8 @@ def _state(uf: str, raw: str, granularity: str, data: dict, **extra) -> dict:
 
 # ---------------------------------------------------------------- periods
 
-HISTORICAL_AGE = 100            # years: evidence older than this is read only for a request about such a period
+HISTORICAL_BEFORE = 1950         # evidence that ends before this year is a record of another time (v0.24: a fixed year;
+                                 # "100 years ago" changed the answer with the clock). A convention, not a finding
 CONTEMPORARY_WINDOW = 25        # years: "atual" is an open interval, not the current year alone
 STALE_AFTER = 10                 # years: older evidence for "atual" is named as not re-verified
 _CONTEMPORARY = frozenset({"atual", "hoje", "contemporaneo", "contemporanea", "current", "present", "presente",
@@ -145,8 +146,21 @@ def _overlaps(period: dict | None, a_from, a_to) -> bool | None:
 
 
 def _historical(year) -> bool:
-    from datetime import date
-    return year is not None and year < date.today().year - HISTORICAL_AGE
+    return year is not None and year < HISTORICAL_BEFORE
+
+
+def is_historical(a: dict) -> bool:
+    """Whether an attestation is a record of another time, counted apart from present use."""
+    return _historical(a["period"].get("to"))
+
+
+def _readable(a: dict, when: dict | None) -> bool:
+    """A historical record is read only for a request about another time, or for a period that covers the record."""
+    if not _historical(a["period"].get("to")):
+        return True
+    if not when or when.get("contemporary"):
+        return False
+    return _historical(when["to"]) or bool(_overlaps(when, a["period"].get("from"), a["period"].get("to")))
 
 
 # ---------------------------------------------------------------- attestations
@@ -411,14 +425,13 @@ def in_text(text: str, place: str | None, directory: Path | None = None, period=
     it, each item says when its evidence is from. A form is matched on the surface only (``sense_checked`` False),
     and a form with other common senses is named in ``other_senses``.
 
-    v0.22: evidence more than ``HISTORICAL_AGE`` years old is read only when the requested period is that old too, so
-    a present-day text is never read through an 1889 dictionary. Such an item gives the sense recorded then
+    v0.22: evidence that ends before ``HISTORICAL_BEFORE`` is read only when the requested period is that old too or
+    covers it, so a present-day text is never read through an old dictionary. Such an item gives the sense recorded then
     (``referent``) and ``recorded_here``: the forms the source records in the place, each with its date. It is
     presence, never an option."""
     when, where = resolve_period(period), resolve_place(place, directory)
-    old_request = bool(when) and _historical(when["to"])
     historical: set[str] = set()
-    pool = [a for a in attestations(directory) if old_request or not _historical(a["period"].get("to"))]
+    pool = [a for a in attestations(directory) if _readable(a, when)]
     found: dict[str, set] = {}
     names: dict[str, str] = {}
     spans: dict[str, list] = {}

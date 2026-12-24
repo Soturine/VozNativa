@@ -1,0 +1,45 @@
+schema_version: 1
+kind: voznativa.corpus_source
+id: callage-1928
+name: Callage, Vocabulario gaúcho (1928)
+maintainer: Internet Archive
+urls:
+  official: https://archive.org/details/vocabulariogacho00call
+  official_kind: data_host
+identity_terms:
+- Callage
+modality: written
+genres:
+- dicionário
+regions:
+- BR
+period:
+  from: 1928
+  to: 1928
+license:
+  code: public-domain
+  per_document: false
+  public_domain_basis: 'BR: the author died in 1931 (Lei 9.610/1998, art. 41: 70 years from 1 January after death)'
+  evidence: 'item metadata read 2026-12-24: no rights mark on the scan (University of North Carolina); the basis is the death year'
+access:
+  type: open_download
+  note: machine-read text (OCR) of one scan, clean; an entry is used only when it reads whole
+relations: []
+status: ACCESS_VERIFIED
+evidence_role: 'dated regional vocabulary for the atlas (43 records, 1 state): presence recorded by a lexicographer,
+  never a frequency and never present-day use'
+notes:
+- the senses in the atlas are written by this project; the text of the work is not copied
+privacy:
+  personal_data: false
+  note: published reference work of 1928
+verification:
+  source:
+    date: '2026-12-24'
+    url: https://archive.org/details/vocabulariogacho00call
+    method: item metadata of the scan (title, author, year, rights); author's death year in academic sources
+    result: verified
+  access:
+    date: '2026-12-24'
+    method: OCR text read; every entry in the atlas set checked in it
+    result: data_read

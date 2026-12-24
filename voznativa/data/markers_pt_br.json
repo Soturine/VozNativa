@@ -941,12 +941,12 @@
     },
     {
       "label": "aspect.inception",
-      "regex": "\\b(?:pass|começ)(?:ou|a|am|aram|ará|arão|aria|ariam)\\s+a\\s+(?:se\\s+)?[^\\W\\d_]+(?:ar|er|ir|or)\\b",
+      "regex": "\\b(?:pass|começ)(?:ou|a|am|aram|ará|arão|aria|ariam)\\s+[aà]\\s+(?!partir\\s+d)(?:se\\s+)?[^\\W\\d_]+(?:ar|er|ir|or)\\b",
       "doc": "v0.9 CP4: 'passou a permitir', 'começou a aceitar'; an infinitive must follow ('passou a bola', 'começou a aula' are not aspect)"
     },
     {
       "label": "aspect.iteration",
-      "regex": "\\b(?:volt|torn)(?:ou|a|am|aram|ará|arão|aria|ariam)\\s+a\\s+(?:se\\s+)?[^\\W\\d_]+(?:ar|er|ir|or)\\b",
+      "regex": "\\b(?:volt|torn)(?:ou|a|am|aram|ará|arão|aria|ariam)\\s+[aà]\\s+(?!partir\\s+d)(?:se\\s+)?[^\\W\\d_]+(?:ar|er|ir|or)\\b",
       "doc": "v0.9 CP4: 'voltou a abrir'; an infinitive must follow ('voltou ao depósito' is movement, events set ed-26)"
     }
   ],

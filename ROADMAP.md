@@ -433,7 +433,20 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [x] diagnóstico: nome científico repetido; clítico depois de nome divino
 - [x] fidelidade: placar, escala e medida colados por "x"
 - [x] conferência única, congelado contra novo: nenhum critério falhou, e as três regras confirmadas em texto novo
-- [ ] pendência da conferência: a correção automática tira a crase certa de "relacionadas à escolar" (substantivo subentendido)
+- [x] pendência da conferência (tratada na v0.24): a correção automática tira a crase certa de "relacionadas à escolar" (substantivo subentendido)
+- [ ] para a estável: revisão humana cega, holdout independente
+
+## v0.24.0 — release candidate `0.24.0rc1` (`docs/releases/v0.24/`)
+- [x] diagnóstico: crase antes de palavra em -ar, -er e -ir, separando o verbo do nome e do adjetivo
+- [x] segunda conferência em texto novo: nenhum critério falhou
+- [ ] pendência da conferência: a correção automática tira o acento de uma citação em francês ("tendance à regarder")
+- [x] fidelidade: trecho apagado nas pontas do texto; hexadecimal; "começa a partir de" lido como limite
+- [x] privacidade: redação dos formatos comuns de segredo e da frase do usuário reescrita
+- [x] atlas: limite histórico fixo e vocabulários de 1853, 1898 e 1928
+- [x] matriz de promessas única e cumulativa, com teste
+- [x] revisão humana cega e pedido de holdout em páginas de navegador, prontas para envio
+- [ ] acionamento da Skill em pedido só de época ou região: duas tentativas, sem solução adotada
+- [ ] depende de fonte licenciada: conversa espontânea, comunidades digitais, regionalidade de 1929 a 1993
 - [ ] para a estável: revisão humana cega, holdout independente
 
 ## Research track — Optional Model / Adapter

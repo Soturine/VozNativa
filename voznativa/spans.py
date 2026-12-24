@@ -180,6 +180,9 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
     ("identifier", re.compile(r"\b(?:HTTP|RFC|ISO|NBR|ABNT|CVE|PEP|ADR|LGPD|PL|PR|CPU|GPU)\s?-?\d[\d.:/-]*\b")),
     ("identifier", re.compile(r"(?<![\w.])(?:[a-z]+(?:_[a-z0-9]+)+|[a-z]+(?:[A-Z][a-z0-9]+)+)(?:\(\))?(?![\w])")),
     ("identifier", re.compile(r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b")),
+    # v0.24: "0x1F" mixes digits and letters, so neither side of the "x" was read. All digits ("0x10") is still a
+    # number on each side of the "x", as in a score.
+    ("identifier", re.compile(r"(?<![\w.])0[xX](?=[0-9A-Fa-f]*[A-Fa-f])[0-9A-Fa-f]+(?![\w])")),
     # v0.10.5 (fire trial, real text): letters glued to digits name a thing ("L1", "PETR4", "#petr4",
     # "@usuario10"); changing the digit changed the referent and nothing noticed it.
     ("identifier", re.compile(r"(?<![\w.@#])(?:[@#][\w.]*\d\w*|[A-Za-z]{1,20}\d{1,4}[A-Za-z]?)(?![\w])")),

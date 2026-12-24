@@ -1,0 +1,220 @@
+# Attestation set (v0.24, F5): regional vocabulary recorded in 1928. Same rules as beaurepaire-rohan-1889.yml.
+# Read on 2026-12-24 from one scan, whose text is clean; an entry is here only when it reads whole:
+# - https://archive.org/details/vocabulariogacho00call
+# The author died in 1931: public domain in Brazil (70 years after death).
+# The senses are written by this project in present-day Portuguese; the text of the work is not copied. A referent also
+# recorded in another dated set keeps its id and wording, so the same thing can be followed from one date to the other.
+# What a record says: this form, with this sense, was noted for this place at this date. Never frequency, exclusivity or
+# present use: share and count are null, and ``suggest`` abstains by design. Left out: plants, animals of the wild,
+# peoples, political nicknames and terms that name people by race.
+schema_version: 1
+kind: voznativa.attestation_set
+id: callage-1928
+source:
+  id: callage-1928
+  citation: "CALLAGE, Roque. Vocabulario gaúcho. Ed. corrigida e aumentada. Porto Alegre: Livraria do Globo, 1928."
+  url: "https://archive.org/details/vocabulariogacho00call"
+  licence: "public domain in Brazil (the author died in 1931)"
+  accessed: "2026-12-24"
+  verification: VERBATIM_TEXT
+study:
+  question: "vocabulário do Rio Grande do Sul, em especial do campo, com exemplos de escritores regionalistas"
+  referent: "vocabulário regional registrado em 1928 (um sentido por referente)"
+  referent_id: vocabulario-regional-1928
+  function: lexical
+  modality: written
+  genre_channel: "registro lexicográfico"
+  period: {kind: published, from: 1928, to: 1928, note: "o uso registrado pode ser anterior; a obra não data cada vocábulo"}
+  population: "vocábulos que o autor atribuiu ao lugar; sem amostra e sem contagem"
+  limitations:
+    - "registro de um lexicógrafo, não amostra: não há frequência"
+    - "a marca de lugar não é exclusividade"
+    - "lida em uma digitalização só: entraram apenas verbetes legíveis por inteiro"
+    - "o autor diz no prefácio que Romaguera Corrêa (1898) foi seu guia: os dois registros não são independentes"
+    - "a obra trata só do Rio Grande do Sul"
+evidence_level: E1
+review_status: not_reviewed_by_speakers
+rights: {facts_and_counts: cite, text: not_copied}
+referents:
+  - id: habitante-do-campo
+    referent: "pessoa que mora no campo, vista da cidade"
+    other_senses: [guasca]
+    forms:
+      - {form: guasca, states: [RS], entry: Guasca}
+  - id: espreitar
+    referent: "vigiar, espreitar"
+    other_senses: [bombear]
+    forms:
+      - {form: bombear, states: [RS], entry: Bombear}
+  - id: pista-de-corrida-de-cavalos
+    referent: "terreno preparado para corrida de cavalos"
+    other_senses: [cancha]
+    forms:
+      - {form: cancha, states: [RS], entry: Cancha}
+  - id: carreto-pequeno
+    referent: "carreto pequeno feito por quem vive de biscates; também o ganho desse serviço"
+    forms:
+      - {form: changa, states: [RS], entry: Changa}
+  - id: pasto-de-inverno-cercado
+    referent: "parte do campo, protegida ou cercada, onde o gado passa o inverno ou engorda"
+    forms:
+      - {form: invernada, states: [RS], entry: Invernada}
+  - id: couro-sem-pelo
+    referent: "couro limpo do pelo"
+    forms:
+      - {form: lonca, states: [RS], entry: Lonca}
+  - id: poncho-leve
+    referent: "poncho leve, de pontas arredondadas"
+    other_senses: [pala]
+    forms:
+      - {form: pala, states: [RS], entry: Pala}
+  - id: objeto-de-valor
+    referent: "joia, enfeite ou objeto de valor, inclusive roupa e arreios"
+    forms:
+      - {form: pilcha, states: [RS], entry: Pilcha}
+  - id: cavalo-bom
+    referent: "cavalo bom"
+    other_senses: [pingo]
+    forms:
+      - {form: pingo, states: [RS], entry: Pingo}
+  - id: andar-natural-do-cavalo
+    referent: "andar natural do cavalo, sem pressa"
+    other_senses: [tranco]
+    forms:
+      - {form: tranco, states: [RS], entry: Tranco}
+  - id: vale-entre-coxilhas
+    referent: "lugar baixo entre duas elevações do campo"
+    forms:
+      - {form: canhada, states: [RS], entry: Canhada}
+  - id: sorte-no-jogo
+    referent: "acerto por acaso, no bilhar e em outros jogos"
+    forms:
+      - {form: chiripa, states: [RS], entry: Chiripa}
+  - id: carne-assada-na-brasa
+    referent: "pedaço de carne assada na brasa"
+    forms:
+      - {form: churrasco, states: [RS], entry: Churrasco}
+  - id: vento-sudoeste-frio
+    referent: "vento do sudoeste, seco e muito frio, no inverno depois da chuva"
+    forms:
+      - {form: minuano, states: [RS], entry: Minuano}
+  - id: empregado-que-cuida-da-divisa
+    referent: "empregado que mora no limite da estância e cuida das cercas e do gado dali"
+    forms:
+      - {form: posteiro, states: [RS], entry: Posteiro}
+  - id: administrador-de-estancia
+    referent: "administrador de estância ou charqueada"
+    other_senses: [capataz]
+    forms:
+      - {form: capataz, states: [RS], entry: Capataz}
+  - id: animal-bravio
+    referent: "bravio, falando de animal; por extensão, pessoa áspera"
+    forms:
+      - {form: chucro, states: [RS], entry: Chucro}
+  - id: por-os-arreios
+    referent: "pôr os arreios no cavalo"
+    forms:
+      - {form: encilhar, states: [RS], entry: Encilhar}
+  - id: parasita-errante
+    referent: "quem vive sem ocupação, à custa dos outros, de lugar em lugar"
+    forms:
+      - {form: gaudério, states: [RS], entry: Gaudério}
+  - id: chicote-curto
+    referent: "chicote curto, de cabo coberto de couro"
+    forms:
+      - {form: rebenque, states: [RS], entry: Rebenque}
+  - id: avental-de-couro-do-lacador
+    referent: "peça de couro que o laçador prende à cintura para se proteger do laço"
+    other_senses: [tirador]
+    forms:
+      - {form: tirador, states: [RS], entry: Tirador}
+  - id: encontrao
+    referent: "encontrão, esbarrão"
+    forms:
+      - {form: trompaço, states: [RS], entry: Trompaço}
+  - id: pessoa-habil-no-campo
+    referent: "pessoa que domina o trabalho do campo e monta bem"
+    other_senses: [campeiro]
+    forms:
+      - {form: campeiro, states: [RS], entry: Campeiro}
+  - id: tolo-que-se-deixa-enganar
+    referent: "tolo, que se deixa enganar"
+    forms:
+      - {form: chapetão, states: [RS], entry: Chapetão}
+  - id: trabalhador-de-estancia
+    referent: "homem contratado para o serviço do campo em fazenda de criação"
+    other_senses: [peão]
+    forms:
+      - {form: peão, states: [RS], entry: Peão}
+  - id: subida-ingreme
+    referent: "ladeira, subida íngreme"
+    forms:
+      - {form: repecho, states: [RS], entry: Repecho}
+  - id: chifre
+    referent: "chifre"
+    forms:
+      - {form: guampa, states: [RS], entry: Guampa}
+  - id: cavalo-ainda-nao-domado
+    referent: "potro que ainda não foi montado ou que foi domado há pouco; por extensão, arisco, rude"
+    forms:
+      - {form: bagual, states: [RS], entry: Bagual}
+  - id: corrida-de-cavalos-em-linha-reta
+    referent: "corrida de cavalos em pista reta"
+    other_senses: [carreira]
+    forms:
+      - {form: carreira, states: [RS], entry: Carreira}
+  - id: cao-pequeno
+    referent: "cão pequeno"
+    forms:
+      - {form: cusco, states: [RS], entry: Cusco}
+  - id: planicie-de-pastagem
+    referent: "planície extensa coberta de pasto"
+    other_senses: [pampa]
+    forms:
+      - {form: pampa, states: [RS], entry: Pampa}
+  - id: cavalo-de-corrida
+    referent: "cavalo tratado e treinado para corridas"
+    forms:
+      - {form: parelheiro, states: [RS], entry: Parelheiro}
+  - id: laco-nas-maos-do-animal
+    referent: "ação de laçar o animal pelas patas da frente"
+    forms:
+      - {form: pealo, states: [RS], entry: Pealo}
+  - id: lugar-onde-se-nasceu-ou-criou
+    referent: "lugar onde alguém nasceu ou se criou; também o ponto a que o animal está acostumado"
+    forms:
+      - {form: querência, states: [RS], entry: Querência}
+  - id: lugar-de-reunir-o-gado
+    referent: "lugar do campo onde se reúne o gado para contar, separar e tratar"
+    other_senses: [rodeio]
+    forms:
+      - {form: rodeio, states: [RS], entry: Rodeio}
+  - id: gado-manso-que-guia-o-outro
+    referent: "gado manso a que se juntam as reses retiradas do rodeio"
+    forms:
+      - {form: sinuelo, states: [RS], entry: Sinuelo}
+  - id: mate-sem-acucar
+    referent: "mate sem açúcar"
+    forms:
+      - {form: chimarrão, states: [RS], entry: Chimarrão}
+  - id: dono-de-estancia
+    referent: "dono de estância"
+    forms:
+      - {form: estancieiro, states: [RS], entry: Estancieiro}
+  - id: muito-bom-excelente
+    referent: "muito bom, excelente"
+    forms:
+      - {form: buenacho, states: [RS], entry: Buenacho}
+      - {form: macanudo, states: [RS], entry: Macanudo}
+  - id: boi-manso-criado-no-curral
+    referent: "touro ou boi manso, acostumado desde novo ao curral"
+    forms:
+      - {form: tambeiro, states: [RS], entry: Tambeiro}
+  - id: bezerro
+    referent: "bezerro"
+    forms:
+      - {form: terneiro, states: [RS], entry: Terneiro}
+  - id: manta-sob-os-arreios
+    referent: "tecido grosso de lã posto no lombo do cavalo, por baixo dos arreios"
+    forms:
+      - {form: xergão, states: [RS], entry: Xergão}

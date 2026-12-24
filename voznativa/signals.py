@@ -107,6 +107,8 @@ def markers(text: str) -> list[Marker]:
     # 1. Constructions (regex) consume their tokens first.
     for pattern, category, cls in _patterns():
         for m in pattern.finditer(text):
+            if category == "aspect" and _noun_after_accent(m.group(0)):
+                continue
             # Tokens wholly inside the match; bisect instead of a scan per match (H5).
             first = bisect_left(starts, m.start())
             idx = []
@@ -151,6 +153,16 @@ def markers(text: str) -> list[Marker]:
             found.append(Marker(category, cls, text[tokens[i][1]:tokens[i + n - 1][2]],
                                 tokens[i][1], tokens[i + n - 1][2]))
     return _negative_concord(sorted(found, key=lambda m: m.start))
+
+
+def _noun_after_accent(phrase: str) -> bool:
+    """v0.24: "começou à falar" is "começou a falar" with a wrong accent; in "voltou à melhor fase" the accent is right
+    and the word is not a verb. The same word classes that ``diagnose`` uses for the accent itself."""
+    accented = re.search(r"\sà\s+(?:se\s+)?(\w+)$", phrase, re.I)
+    if not accented:
+        return False
+    from .diagnose import infinitive_after_accent
+    return not infinitive_after_accent(accented.group(1))
 
 
 _CONTRACTIONS = {

@@ -208,6 +208,16 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of 0.23.0rc1 (PR #27); later commits only add evidence paths"
+      },
+      {
+        "run": 149,
+        "id": 51551014228,
+        "head_sha": "e023f536732ec94d301e2bac089bdc8a13af5e03",
+        "branch": "evolution/v024-crase",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of 0.24.0rc1 (PR #28); later commits only add evidence paths"
       }
     ],
     "history": [

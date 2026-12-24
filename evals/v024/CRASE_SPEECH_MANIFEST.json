@@ -1,0 +1,36 @@
+{
+ "kind": "voznativa.corpus_manifest",
+ "source": "camara-discursos",
+ "license": "public domain, source cited",
+ "role": "targeted_holdout",
+ "attribution": "Câmara dos Deputados, Dados Abertos (https://dadosabertos.camara.leg.br)",
+ "selection": {
+  "rule": "scripts/v024_build_conference_corpora.py crase-speech",
+  "year": 2022,
+  "legislature": 56,
+  "form": "\\bà\\s+(?!(?:mulher|partir)\\b)[a-zà-ÿ]+(?:ar|er|ir)\\b",
+  "seed": 23,
+  "target": 60,
+  "per_state": 8,
+  "min_words": 120,
+  "max_words": 400,
+  "people": 573,
+  "kept": 1,
+  "skipped": {
+   "no_speech_with_the_form": 572
+  },
+  "states": 1,
+  "words": 387
+ },
+ "items": [
+  {
+   "id": "cs-0001",
+   "speaker_id": 204556,
+   "when": "2022-06-14T16:20",
+   "elected_by": "AM",
+   "words": 387,
+   "band": "medio",
+   "sha256": "19ab018370d708a2fbf4fc0800234a8d3f762c685d7910d3357fa3ade5da27f8"
+  }
+ ]
+}
