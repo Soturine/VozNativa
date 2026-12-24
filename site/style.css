@@ -76,7 +76,7 @@ h1{font-size:clamp(2.7rem,7.4vw,7rem);max-width:24ch;font-stretch:70%}
 .peca path{vector-effect:non-scaling-stroke}
 .peca svg{clip-path:inset(-20% 110% -20% -10%);transition:clip-path .2s}
 .peca[aria-pressed=true] svg{clip-path:inset(-20% -10% -20% -10%);transition:clip-path .55s var(--sai)}
-.veredito{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:.75rem 2.5rem;align-items:start;min-height:9.5rem;border-top:2px solid rgb(255 255 255/.35);padding-top:1.5rem}
+.veredito{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:.75rem 2.5rem;align-items:start;align-content:start;min-height:9.5rem;border-top:2px solid rgb(255 255 255/.35);padding-top:1.5rem}
 .sentenca{font-size:clamp(2.2rem,5.4vw,4.6rem);line-height:1;font-weight:850;font-stretch:80%;white-space:nowrap}
 .sentenca.bate{animation:bate .5s var(--mola)}
 @keyframes bate{from{transform:scale(1.18) rotate(-2deg);font-stretch:120%}}
@@ -186,7 +186,7 @@ h3{font-size:1.35rem;line-height:1.2;font-stretch:88%;font-weight:750;color:var(
   .topo nav{display:none}.codigo{margin-left:auto}
   .modo-corpo,.funcoes-corpo,.medida,.dentro-corpo{grid-template-columns:minmax(0,1fr)}
   .veredito{grid-template-columns:minmax(0,1fr);min-height:15rem}
-  .modo-descricao{min-height:0}
+  .modo-descricao{min-height:0;margin-bottom:.75rem}
   .passos{grid-template-columns:minmax(0,1fr);gap:1.75rem}
   .passos li{padding:0 0 0 4rem}
   .passos li::before{position:absolute;left:0;top:-.4rem}
