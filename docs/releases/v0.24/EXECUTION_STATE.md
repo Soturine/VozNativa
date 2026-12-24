@@ -17,7 +17,7 @@
 | Base | `main` `fff0189` (tag `v0.23.0rc1` em `6c9074d`; depois dela, só o registro do encerramento) |
 | Branch | `evolution/v024-crase` |
 | Autorizado | branch, PR, CI manual final, merge e push na `main`; apagar a branch e as worktrees desta rodada |
-| Falta autorizar | tag `v0.24.0rc1` e pre-release: perguntar ao mantenedor antes |
+| Autorizado depois | tag `v0.24.0rc1` e pre-release, se a CI passar e o PR entrar na `main` (24/12/2026); segunda conferência, além das duas tentativas do mandato (24/12/2026) |
 | Não autorizado | PyPI, force push, reescrita de histórico, 1.0 estável sem revisão humana cega e holdout independente, API paga, conta alternativa, outros repositórios |
 
 ## Estados
@@ -39,10 +39,12 @@ Vale a regra de parada da v0.22: só vira correção o padrão com três ou mais
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | T0 | P0 | abertura: fila, caminho de evidência da CI e branch | DONE | este documento |
-| T1 | P0 | décimo primeiro conjunto, por regra antes de qualquer texto: notícias e ciência como antes, mais dois estratos com "à" antes de palavra em -ar/-er/-ir (notícias e discursos), escolhidos pela forma e não por lista | IN_PROGRESS | regra em `35c34f4`; janela de ciência trocada de 2014 para 2025 antes de baixar 2025; `crase-speech` trouxe 1 texto dos 60 (a forma é rara na fala de plenário) |
+| T1 | P0 | décimo primeiro conjunto, por regra antes de qualquer texto: notícias e ciência como antes, mais dois estratos com "à" antes de palavra em -ar/-er/-ir (notícias e discursos), escolhidos pela forma e não por lista | DONE | regra em `35c34f4`; janela de ciência trocada de 2014 para 2025 antes de baixar 2025; `crase-speech` trouxe 1 texto dos 60 (a forma é rara na fala de plenário) |
 | T2 | P0 | plano congelado antes da primeira medida | DONE | [PLAN.md](PLAN.md), `88edaa6` |
 | T3 | P0 | crase antes de palavra em -ar/-er/-ir: separar o verbo do adjetivo e do nome | DONE (código) | `9f4c4f7`, segunda tentativa; causa: `_CRASE` toma toda palavra com essas terminações por infinitivo, e a exceção da v0.22 toma por adjetivo toda palavra seguida de feminino |
-| T4 | P0 | conferência única: código congelado contra o novo | READY | — |
+| T4 | P0 | primeira conferência: código congelado contra o novo | DONE | `88edaa6` contra `9f4c4f7`: 5 de 6 critérios passam; o 6 falha pela letra (1 caso em `crase-speech`, um nome); dano novo em "à super terça-feira" |
+| T5 | P0 | "super" e nomes estrangeiros em -er: corrigir | READY | plano em [PLAN_2.md](PLAN_2.md) |
+| T6 | P0 | segunda conferência, em conjunto novo | READY | regra em `scripts/v024_build_second_conference.py` |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | herdado |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
 | H3 | — | herdados sem mudança: B4 condensação; B9 Codex e Gemini; composto sem hífen com substantivo; P3 do planner com uma pista fraca sozinha; fontes licenciadas de conversa, comunidades digitais e regionalidade entre 1889 e 1994 | BLOCKED (medição; hosts; léxico; fonte) | herdado |
@@ -53,3 +55,5 @@ Vale a regra de parada da v0.22: só vira correção o padrão com três ou mais
 - 23/12/2026: T0. Rodada aberta a partir de `main` `fff0189`, a pedido do mantenedor.
 - 23/12/2026: T2 e T3. Plano congelado em `88edaa6`; correção em `9f4c4f7`, com teste vermelho antes.
 - 23/12/2026: T1. A janela de ciência de 2014 não serve: 139 artigos decididos, nenhum aproveitado, porque as páginas usam uma marcação antiga, sem a seção de discussão que a regra lê. Nenhum texto foi lido nem guardado. A janela passa a ser 2025, nunca usada, e o conjunto se chama `science-2025` onde o plano diz `science-2014`. O script de medida muda só nesse nome; o código congelado do produto continua `88edaa6`.
+- 23/12/2026: T4. Primeira conferência em 252 textos: crases certas tiradas pela correção automática, 6 no congelado e 1 no novo; falsos alarmes, 11 e 6; erros reais apontados, 7 e 8. O critério 6 falha pela letra, e "à super terça-feira" é dano novo.
+- 24/12/2026: o mantenedor decidiu corrigir "super" e conferir de novo em texto novo, e autorizou a tag e a pre-release se a CI passar. Plano e regra da segunda conferência registrados antes da correção.

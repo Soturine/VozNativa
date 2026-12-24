@@ -14,7 +14,7 @@ planner sentences of the scientific and speech corpora), plus two direct ones fo
 
 Output goes outside the checkout (it holds passages of the corpora).
 
-    python scripts/experiments/v024_conference.py --out <dir> --corpora news-eleventh science-2025 crase-news crase-speech
+    python scripts/experiments/v024_conference.py --out <dir> --corpora news-twelfth science-2025b crase-science
 """
 from __future__ import annotations
 
@@ -34,9 +34,10 @@ import v013_injected_errors as i18
 import v015_planner_reading as f3
 import v023_conference as v023
 
-CONFERENCE = ("news-eleventh", "science-2025", "crase-news", "crase-speech")
-CORPORA = {**v023.CORPORA, **{name: f"~/.voznativa/fire-trial-{name}/items.jsonl" for name in CONFERENCE}}
-PLANNED = v023.SCIENTIFIC | {"science-2025", "crase-speech"}
+FIRST = ("news-eleventh", "science-2025", "crase-news", "crase-speech")     # development after the first conference
+CONFERENCE = ("news-twelfth", "science-2025b", "crase-science")               # PLAN_2.md
+CORPORA = {**v023.CORPORA, **{name: f"~/.voznativa/fire-trial-{name}/items.jsonl" for name in FIRST + CONFERENCE}}
+PLANNED = v023.SCIENTIFIC | {"science-2025", "crase-speech", "science-2025b", "crase-science"}
 _WORD = r"[a-zà-ÿ]+(?:ar|er|ir)\b"
 _PUBLISHED = re.compile(r"\bà\s+(" + _WORD + ")")
 _PLAIN = re.compile(r"(?<![\w-])a (" + _WORD + ")")
