@@ -2153,7 +2153,7 @@ def _norm_sentence(text: str) -> str:
 
 ALIGN_MIN_SIMILARITY = 0.5     # v0.14: stems shared (Jaccard) for an edited sentence to count as the same unit
 MERGED_MIN_CONTAINMENT = 0.7   # share of a unit's stems a neighbouring candidate sentence carries when merged
-MAX_DROPPED_RUN = 3            # longer gaps are a rewrite or a cut the coverage checks speak for
+MAX_DROPPED_RUN = 3            # with rewritten neighbours, longer gaps are a rewrite the coverage checks speak for
 
 
 def _similarity(a: set, b: set) -> float:
@@ -2166,8 +2166,11 @@ def _aligned_drops(src, out) -> dict[int, bool]:
     used to pass: its text and its words were still in the other copy. A unit counts as dropped when it, or a
     run of at most ``MAX_DROPPED_RUN`` units, is unmatched while the matched units around it are adjacent in the
     candidate (or the run reaches an end of the text: truncation). A unit moved elsewhere, or merged into a
-    neighbouring candidate sentence, is not dropped. The value says whether the run sits between two neighbours kept
-    word for word: the only evidence that counts for a sentence too short to be found by its words (V011-GAP-27)."""
+    neighbouring candidate sentence, is not dropped. The value says whether the neighbours were kept word for word:
+    the only evidence that counts for a sentence too short to be found by its words (V011-GAP-27).
+
+    v0.24 F1 (R9 ``s10-0023``): with that evidence the length of the run does not matter (a caption of five short items
+    went away unseen), nor whether it is at the start or the end of the text, where there is one neighbour only."""
     from difflib import SequenceMatcher
     a = [_flat(e.sentence.text) for e in src.entries]
     b = [_flat(e.sentence.text) for e in out.entries]
@@ -2196,7 +2199,8 @@ def _aligned_drops(src, out) -> dict[int, bool]:
             k += 1
         before = matched[i - 1] if i > 0 else -1
         after = matched[k + 1] if k + 1 < len(a) else len(b)
-        if k - i + 1 <= MAX_DROPPED_RUN and after == before + 1 and (i > 0 or k + 1 < len(a)):
+        exact = (i == 0 or a[i - 1] == b[before]) and (k + 1 == len(a) or a[k + 1] == b[after])
+        if (k - i + 1 <= MAX_DROPPED_RUN or exact) and after == before + 1 and (i > 0 or k + 1 < len(a)):
             for u in range(i, k + 1):
                 if len(a[u].split()) < 3:
                     continue
@@ -2209,7 +2213,7 @@ def _aligned_drops(src, out) -> dict[int, bool]:
                              before if i > 0 and a[i - 1] != b[before] else None} - {None}
                 if sa[u] and any(len(sa[u] & sb[j]) / len(sa[u]) >= MERGED_MIN_CONTAINMENT for j in rewritten):
                     continue
-                drops[u] = (i > 0 and k + 1 < len(a) and a[i - 1] == b[before] and a[k + 1] == b[after])
+                drops[u] = exact
         i = k + 1
     return drops
 
@@ -2261,8 +2265,8 @@ def _coverage_issues(src, out) -> list[dict]:
             # the candidate paraphrased, a short sentence's absence is not evidence of a drop
             if drops.get(n):
                 issues.append(_issue("sentence_dropped", "major",
-                                     "the sentences before and after it are kept word for word and are now "
-                                     "adjacent: this sentence was removed", sentence=entry.sentence.text))
+                                     "the text around it is kept word for word and now stands together: this "
+                                     "sentence was removed", sentence=entry.sentence.text))
             continue
         coverage = len(stems & out_stems) / len(stems)
         if coverage < OMISSION_MAX_COVERAGE:
