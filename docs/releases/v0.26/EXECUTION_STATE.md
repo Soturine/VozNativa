@@ -50,3 +50,5 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 ## Log
 
 - 24/12/2026: T0. Rodada aberta a partir de `main` `e59636e`, a pedido do mantenedor.
+- 24/12/2026: T3. Primeira tentativa em `29ac552`, com teste vermelho antes. Em 12 dos 37 conjuntos já lidos, toda mudança em citação longa é apontada, nenhuma curta deixa de ser e os controles não geram alerta de citação.
+- 24/12/2026: o controle que apaga uma palavra fora da citação costumava pegar o mês de uma data, e a notícia já reprovava por isso, o que escondia alarmes novos. Corrigido no instrumento antes de qualquer leitura do conjunto novo; o controle é refeito nos 37 conjuntos. O instrumento passa a medir as duas versões a partir de um arquivo só (`--code`).

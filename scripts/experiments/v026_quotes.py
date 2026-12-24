@@ -34,6 +34,9 @@ sys.path.insert(0, str(ROOT))
 
 LIMIT = 300
 _WORD = re.compile(r"(?<![\w'’-])[a-zà-ÿ]{5,}(?![\w'’-])")
+# for the prose control: a month taken out breaks a date, and the issue is about the date
+_NOT_A_MONTH = re.compile(r"(?!(?:janeiro|fevereiro|março|abril|junho|julho|agosto|setembro|outubro|novembro|dezembro)\b)"
+                          + _WORD.pattern)
 _ACCENTED = re.compile(r"(?<!\w)\w*[áéíóúâêôãõç]\w*(?!\w)")
 
 
@@ -73,7 +76,7 @@ def changes(text: str, start: int, end: int) -> dict[str, str]:
 def controls(text: str, spans: list[tuple[int, int]]) -> dict[str, str]:
     out = {"same": text, "glyph": re.sub("[“”]", '"', text), "joined": re.sub(r"(?<=\S)\n(?=[^\n\s>|#*-])", " ", text)}
     limits = [0] + [x for s in spans for x in s] + [len(text)]
-    outside = next((m for i in range(0, len(limits), 2) if (m := _WORD.search(text, limits[i] + 1, limits[i + 1]))), None)
+    outside = next((m for i in range(0, len(limits), 2) if (m := _NOT_A_MONTH.search(text, limits[i] + 1, limits[i + 1]))), None)
     if outside:
         out["outside"] = text[:outside.start()].rstrip(" ") + text[outside.end():]
     return out
@@ -85,7 +88,7 @@ def _issues(source: str, candidate: str) -> tuple[str, list[tuple]]:
     return report["status"], [(i["code"], i["severity"], i.get("type")) for i in report["issues"]]
 
 
-def measure(path: Path) -> dict:
+def measure(path: Path, only_outside: bool = False) -> dict:
     counts, missed, alarms, outside = Counter(), [], [], {}
     for line in path.read_text(encoding="utf-8").splitlines():
         item = json.loads(line)
@@ -93,7 +96,7 @@ def measure(path: Path) -> dict:
         spans = quotations(text)
         if not spans:
             continue
-        for size in ("short", "long"):
+        for size in () if only_outside else ("short", "long"):
             span = next((s for s in spans if (s[1] - s[0] - 2 > LIMIT) == (size == "long")
                          and _WORD.search(text, s[0] + 2, s[1] - 1)), None)
             if not span:
@@ -109,6 +112,8 @@ def measure(path: Path) -> dict:
                     missed.append({"id": item["id"], "size": size, "kind": kind, "status": status, "issues": issues[:6],
                                    "quotation": text[span[0]:span[1]]})
         for kind, changed in controls(text, spans).items():
+            if only_outside and kind != "outside":
+                continue
             status, issues = _issues(text, changed)
             about = [i for i in issues if i[2] == "quote"]
             counts[f"control.{kind}.n"] += 1
@@ -124,12 +129,22 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--out", required=True)
     ap.add_argument("--corpora", nargs="+", required=True, help="folder names under ~/.voznativa")
+    ap.add_argument("--code", help="checkout whose compare is measured, so one instrument serves both (default: this one)")
+    ap.add_argument("--only-outside", action="store_true", help="only the control that takes a word out of the prose")
     args = ap.parse_args(argv)
+    if args.code:
+        code = Path(args.code).resolve()
+        if not (code / "voznativa" / "compare.py").is_file():
+            raise SystemExit(f"--code is not a VozNativa checkout: {code}")
+        sys.path.insert(0, str(code))
     out = Path(args.out).expanduser().resolve()
     if ROOT in out.parents:
         raise SystemExit("--out must be outside the checkout (it holds passages of the corpora)")
     out.parent.mkdir(parents=True, exist_ok=True)
-    report = {c: measure(Path("~/.voznativa").expanduser() / c / "items.jsonl") for c in args.corpora}
+    report = {c: measure(Path("~/.voznativa").expanduser() / c / "items.jsonl", args.only_outside) for c in args.corpora}
+    import voznativa
+    if args.code and code not in Path(voznativa.__file__).resolve().parents:
+        raise SystemExit(f"measured {voznativa.__file__}, not {code}")
     out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
 
