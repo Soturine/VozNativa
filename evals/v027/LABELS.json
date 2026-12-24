@@ -20,6 +20,19 @@
    "listed": 5,
    "sha256": "1ee4cd9112b6f0d4089ca1113432c8fd4ebf28ba1857e1a74d32c50253928f3d",
    "not_quotations": []
+  },
+  {
+   "sets": [
+    "cross-quotes-2 (xo-)"
+   ],
+   "read_on": "2026-12-24",
+   "listed": 15,
+   "sha256": "f3c8ba26040f83c7476be920dd59d72a8180e136e3658d47b9ab84758d365f2a",
+   "not_quotations": [
+    "xo-0003:3042",
+    "xo-0009:796",
+    "xo-0014:1559"
+   ]
   }
  ]
 }
