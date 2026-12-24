@@ -17,7 +17,7 @@
 | Base | `main` `1998e79` (tag `v0.24.0rc1` em `ed893d6`; depois dela, só o registro do encerramento) |
 | Branch | `evolution/v025-foreign-quotes` |
 | Autorizado | branch, PR, CI manual final, merge e push na `main`; apagar a branch e as worktrees desta rodada |
-| Depende de confirmação | tag `v0.25.0rc1` e pre-release: a autorização da v0.24 valia só para ela |
+| Autorizado depois | tag `v0.25.0rc1` e pre-release (24/12/2026, depois do merge) |
 | Não autorizado | PyPI, force push, reescrita de histórico, 1.0 estável sem revisão humana cega e holdout independente, API paga, conta alternativa, outros repositórios |
 
 ## Estados
@@ -45,7 +45,28 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 | T4 | P0 | conferência: código congelado contra o novo, uma vez | DONE | nenhum critério falhou; o 4 passa pela letra, com ganho mínimo ([AUDIT](AUDIT.md#o-critério-4-sem-enfeite)) |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
-| E1 | P0 | qualificação final, CI manual e merge | IN_PROGRESS | — |
+| E1 | P0 | qualificação final, CI manual e merge | DONE | CI #150 (8/8); PR #29, `781d849` |
+
+## Encerramento (24/12/2026)
+
+Trabalho encerrado e integrado. Resultado: candidata `0.25.0rc1`, não a 1.0 estável.
+
+| Item | Estado |
+|---|---|
+| Merge | PR #29 → `main` `781d849`; a diferença para a cabeça conferida pela CI manual #150 (8/8, `9ef7a45`) está só em caminhos de evidência |
+| Tag e release | tag anotada `v0.25.0rc1` em `781d849`, autorizada pelo mantenedor; [pre-release](https://github.com/Soturine/VozNativa/releases/tag/v0.25.0rc1); Latest continua `v0.10.0`; sem PyPI |
+| Branches e PRs | branch da rodada apagada (remota e local); as duas worktrees da rodada removidas; nenhum PR aberto |
+| Conjuntos | `news-thirteenth`, `science-2025c` e `foreign-wiki` passam a ser desenvolvimento; uma próxima conferência precisa de conjunto novo. Restam 122 artigos de 2025 guardados e nunca lidos |
+| Próxima rodada | não aberta |
+
+Pendências herdadas:
+
+1. **Revisão humana cega** e **holdout independente** (H1, H2): dependem de pessoas e separam a candidata da 1.0. O pacote está pronto em [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md); falta escolher quem responde e enviar.
+2. **`compare` e citação longa:** ele não reconhece citação com mais de 300 caracteres, então mudar uma palavra nela não gera o alerta de citação. É furo de fidelidade e cumpre o critério de entrada. Pede plano próprio, porque muda alertas graves.
+3. **Trecho estrangeiro no meio de uma frase em português**, sem aspas: um erro posto nele ainda é corrigido (40 de 56). Nenhum dano em texto publicado.
+4. **Correção recusada pela trava derruba as outras** do mesmo texto: visto só com erro injetado em data.
+5. **Outros padrões registrados**, só como sugestão: lista no [AUDIT.md](AUDIT.md#registrado-sem-correção) e no da [v0.24](../v0.24/AUDIT.md#padrões-registrados-sem-correção).
+6. **Herdados sem mudança:** acionamento da Skill em pedido só de época ou região; fontes de conversa, comunidades digitais e regionalidade de 1929 a 1993; B9 (Codex e Gemini); composto sem hífen com substantivo; P3 do planner com uma pista fraca sozinha.
 
 ## Log
 
@@ -57,3 +78,4 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 - 24/12/2026: T1. `science-2025c` (120) e `foreign-wiki` (74: 60 em francês e 14 em inglês, dos 60 previstos, no limite de 3.000 páginas) prontos; notícias em coleta.
 - 24/12/2026: T4. Conferência única nos três conjuntos novos (`90778cf` contra `aadc38f`): nenhum critério falhou, e nenhuma correção veio depois.
 - 24/12/2026: CI manual #150 em `9ef7a45`, 8/8; registrada em `evals/qualification/external.json`. PR #29.
+- 24/12/2026: merge `781d849` (PR #29); tag `v0.25.0rc1` e pre-release publicadas; branch e worktrees removidas; seção "Encerramento" registrada.
