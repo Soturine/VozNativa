@@ -446,6 +446,17 @@ _CRASE_HOMOGRAPH = frozenset("auxiliar militar regular alimentar complementar su
 # homographs that are verbs more often ("voltou a circular", six of seven in the read texts): always a suggestion
 _CRASE_MOSTLY_VERB = frozenset("circular articular modular regulamentar veicular sedimentar protocolar laminar "
                                "granular salivar".split())
+
+
+def infinitive_after_accent(word: str) -> bool:
+    """Whether the word after "à" can only be a verb ("à falar"): not an adjective or noun with that ending, a prefix
+    written apart, a foreign noun or a word that is both."""
+    word = word.lower()
+    return bool(re.search(r"(?:[aei]r|por)$", word)) and not (
+        word in _CRASE_NOMINAL or word in _CRASE_HOMOGRAPH or word in _CRASE_MOSTLY_VERB
+        or _CRASE_PREFIXED.search(word) or _FOREIGN_ER.search(word))
+
+
 _OBJECT_START = frozenset(
     "o a os as um uma uns umas meu minha meus minhas teu tua teus tuas seu sua seus suas nosso nossa nossos nossas este "
     "esta estes estas esse essa esses essas aquele aquela aqueles aquelas isso isto aquilo todo toda todos todas cada "
