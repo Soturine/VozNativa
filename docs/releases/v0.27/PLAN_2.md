@@ -18,3 +18,15 @@ A leitura delas mostrou que a T3b não seguia o próprio plano: aceitava que só
 As passagens `xs-` ainda não tinham sido coletadas quando isso aconteceu, e ninguém as leu. Os critérios não mudam.
 
 A busca tem 95 páginas e a primeira coleta percorreu 71. Restam 24, então o segundo lote será pequeno, e a auditoria dirá o tamanho dele.
+
+## Como ler o critério 5
+
+O critério 5 usa o instrumento da v0.26, que casa só aspas do mesmo desenho. Num parágrafo com aspas misturadas, ele toma por citação a prosa entre duas falas, e deixar de protegê-la aparece como queda. No desenvolvimento, a T3a teve nove diferenças desse tipo, e li todas:
+
+| Texto | O que era | Conta como queda? |
+|---|---|---|
+| `n9-0031`, `n13-0056`, `nf-0080` | narração entre duas falas | não |
+| `n11-0013` | palavra tirada de dentro de uma citação misturada, agora apontada | não |
+| `n8-0104` | citação reta com um ".br" reto dentro dela | **sim** |
+
+Na conferência, leio cada diferença do mesmo jeito e publico a lista. Uma queda em citação legítima conta contra a T3a; prosa que deixou de ser protegida, não. `n8-0104` e `news-0050`, o mesmo caso de aspas retas dentro de aspas retas, ficam como limite conhecido: as duas tentativas da T3a já foram usadas.
