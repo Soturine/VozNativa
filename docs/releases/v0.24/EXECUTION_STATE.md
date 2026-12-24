@@ -57,7 +57,28 @@ Vale a regra de parada da v0.22: só vira correção o padrão com três ou mais
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | herdado |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
 | H3 | — | herdados sem mudança: B4 condensação; B9 Codex e Gemini; composto sem hífen com substantivo; P3 do planner com uma pista fraca sozinha; fontes licenciadas de conversa, comunidades digitais e regionalidade entre 1889 e 1994 | BLOCKED (medição; hosts; léxico; fonte) | herdado |
-| E1 | P0 | qualificação final, CI manual e merge | IN_PROGRESS | — |
+| E1 | P0 | qualificação final, CI manual e merge | DONE | CI #149 (8/8); PR #28, `ed893d6` |
+
+## Encerramento (24/12/2026)
+
+Trabalho encerrado e integrado. Resultado: candidata `0.24.0rc1`, não a 1.0 estável.
+
+| Item | Estado |
+|---|---|
+| Merge | PR #28 → `main` `ed893d6`; a diferença para a cabeça conferida pela CI manual #149 (8/8, `e023f53`) está só em caminhos de evidência |
+| Tag e release | tag anotada `v0.24.0rc1` em `ed893d6`, autorizada pelo mantenedor; [pre-release](https://github.com/Soturine/VozNativa/releases/tag/v0.24.0rc1); Latest continua `v0.10.0`; sem PyPI |
+| Branches e PRs | branch da rodada apagada (remota e local); as quatro worktrees da rodada removidas; nenhum PR aberto |
+| Conjuntos | os da primeira conferência (`news-eleventh`, `science-2025`, `crase-news`, `crase-speech`) e os da segunda (`news-twelfth`, `science-2025b`, `crase-science`) passam a ser desenvolvimento; uma próxima conferência precisa de conjunto novo |
+| Próxima rodada | não aberta |
+
+Pendências herdadas:
+
+1. **Revisão humana cega** e **holdout independente** (H1, H2): dependem de pessoas e separam a candidata da 1.0. O pacote está pronto em [HUMAN_REVIEW.md](HUMAN_REVIEW.md); falta escolher quem responde e enviar.
+2. **Achado mais sério da conferência**, sem correção: numa citação em francês ("tendance à regarder"), a correção automática tira o acento. Cumpre o critério de entrada.
+3. **Skill:** em pedido só de época ou região, pode não ser acionada (2 de 4). A descrição mais larga acionou num pedido alheio e foi desfeita.
+4. **Outros padrões registrados**, só como sugestão: lista no fim do [AUDIT.md](AUDIT.md#padrões-registrados-sem-correção).
+5. **Falta fonte:** conversa espontânea, comunidades digitais, regionalidade de 1929 a 1993 e o interior de São Paulo (Amadeu Amaral, 1920, sem cópia acessível).
+6. **Herdados sem mudança:** B9 (Codex e Gemini); composto sem hífen com substantivo; P3 do planner com uma pista fraca sozinha. B4 (condensação) deixa de ser pendência: `NOT_ADOPTED`.
 
 ## Log
 
@@ -73,3 +94,4 @@ Vale a regra de parada da v0.22: só vira correção o padrão com três ou mais
 - 24/12/2026: T6. `science-2025b` e `crase-science` conferidos uma vez. Os seis critérios passaram.
 - 24/12/2026: Observatory com o vocabulário datado à parte e os gates lidos da matriz nova; verificação no navegador, 89 de 89.
 - 24/12/2026: CI manual #149 em `e023f53`, 8/8; registrada em `evals/qualification/external.json`. PR #28.
+- 24/12/2026: merge `ed893d6` (PR #28); tag `v0.24.0rc1` e pre-release publicadas; branch e worktrees removidas; seção "Encerramento" registrada.
