@@ -1,0 +1,16 @@
+{
+ "kind": "voznativa.v027_labels",
+ "what": "quotations listed by scripts/experiments/v027_quotes.py and read before any version was measured; the listed text stays outside the repository",
+ "lists": [
+  {
+   "sets": [
+    "mixed-quotes",
+    "cross-quotes (xs-)"
+   ],
+   "read_on": "2026-12-24",
+   "listed": 112,
+   "sha256": "6123359e962622e551d50875b955703a4b3d6f101898493dc61b5cf2839de608",
+   "not_quotations": []
+  }
+ ]
+}
