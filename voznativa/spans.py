@@ -205,20 +205,52 @@ def _read_marks(text: str, start: int, end: int) -> tuple[list[tuple[int, int]],
     return outer, opened, regular and not opened
 
 
+def _closed_later(text: str, opened: int, later: list[tuple[int, int]]) -> int | None:
+    """Where the quotation opened at ``opened`` ends in one of the ``later`` paragraphs (v0.27): each opens again with
+    the same mark, as printed dialogue does, or none does. A paragraph that breaks this, prose that says who spoke, or
+    another quotation means that the mark was forgotten."""
+    wanted, habit = _CLOSING[text[opened]], None
+    for start, end in later:
+        first = start + len(text[start:end]) - len(text[start:end].lstrip())
+        again = text[first] == text[opened] and _mark_role(text, first) == "open"
+        if habit not in (None, again):
+            return None
+        habit, inside = again, []
+        for m in _QUOTE_MARK.finditer(text, first + again, end):
+            role = _mark_role(text, m.start())
+            if role == "open" and again and text[m.start()] != text[opened]:
+                inside.append(m.start())
+            elif role == "close" and inside:
+                inside.pop()
+            else:
+                return m.end() if role == "close" and m.group(0) == wanted and \
+                    not _ATTRIBUTION.search(text, first, m.start()) else None
+        if inside or _ATTRIBUTION.search(text, first, end):
+            return None
+    return None
+
+
 def quotations(text: str) -> list[tuple[int, int]]:
     """Where the text quotes: between quotation marks, of any length inside a paragraph, or a line that starts with
     ``>`` (v0.25). ``extract`` protects the first kind (v0.26). In a paragraph whose marks do not pair by design
-    (“assim", a mark forgotten), each mark is read by what it does (v0.27)."""
+    (“assim", a mark forgotten), each mark is read by what it does, and a mark left open may close in a later
+    paragraph (v0.27)."""
     found = [m.span() for m in _BLOCK_QUOTE.finditer(text)]
-    for paragraph in _PARAGRAPH.finditer(text):
-        start, end = paragraph.span()
-        spans, _, regular = _read_marks(text, start, end)
+    paragraphs = [m.span() for m in _PARAGRAPH.finditer(text) if m.group(0).strip()]
+    crossing, opened_across = 0, -1
+    for n, (start, end) in enumerate(paragraphs):
+        spans, opened, regular = _read_marks(text, start, end)
+        if opened and opened[-1] >= crossing and not any(opened[-1] < b for _, b in spans) and \
+                not _ATTRIBUTION.search(text, opened[-1], end) and \
+                (close := _closed_later(text, opened[-1], paragraphs[n + 1:])):
+            found.append((opened[-1], close))
+            opened_across, crossing = opened[-1], close
         if regular:
-            straight = _STRAIGHT_QUOTE.finditer(text, start, end) if paragraph.group(0).count('"') % 2 == 0 else ()
+            straight = _STRAIGHT_QUOTE.finditer(text, start, end) if text.count('"', start, end) % 2 == 0 else ()
             spans = [m.span() for ms in (_LONG_QUOTE.finditer(text, start, end), straight, _QUOTE.finditer(text, start, end))
                      for m in ms]
         for span in spans:
-            if not any(a <= span[0] < b for a, b in found):
+            if not any(a <= span[0] < b for a, b in found) and not span[0] < opened_across < span[1]:
                 found.append(span)
     return sorted(found)
 
@@ -328,7 +360,7 @@ def _key(kind: str, raw: str) -> str:
     if kind == "url":
         return "url:" + raw.rstrip("/")
     if kind == "quote":
-        inner = raw[1:-1]
+        inner = re.sub(r"\n[ \t]*\n\s*[“«\"]", " ", raw[1:-1])          # each paragraph may open it again
         return "quote:" + re.sub(r"\s+", " ", fold(inner)).strip()
     if kind == "date":
         return "date:" + _date_key(raw)

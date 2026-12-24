@@ -1,0 +1,391 @@
+{
+ "kind": "voznativa.corpus_manifest",
+ "source": "wikisource-pt",
+ "license": "public domain works; transcription CC-BY-SA-4.0",
+ "role": "targeted_holdout",
+ "attribution": "Wikisource contributors, https://pt.wikisource.org; each item names its revision",
+ "selection": {
+  "rule": "scripts/v027_build_conference_corpora.py cross",
+  "search": [
+   "insource:/“[^”“«»\\\"]+[^ -퟿][^”“«»\\\"]+”/",
+   "insource:/“[^”“«»\\\"]+[^ -퟿]“[^”“«»\\\"]+”/",
+   "insource:/«[^”“«»\\\"]+[^ -퟿][^”“«»\\\"]+»/",
+   "insource:/«[^”“«»\\\"]+[^ -퟿]«[^”“«»\\\"]+»/"
+  ],
+  "seed": 7,
+  "target": 40,
+  "per_work": 2,
+  "paragraphs_around": 2,
+  "max_words": 900,
+  "pool": 817,
+  "read": 313,
+  "kept": 40,
+  "skipped": {
+   "no_passage": 225,
+   "work_full": 48
+  },
+  "words": 10225
+ },
+ "items": [
+  {
+   "id": "xs-0001",
+   "pageid": 30999,
+   "revid": 77099,
+   "title": "Lágrimas Abençoadas/IV/VII",
+   "words": 163,
+   "band": "medio",
+   "sha256": "f60c6f4ef0f051e73ac85b4a15875b03a9741157af3004d12681f2e74dc49fbf"
+  },
+  {
+   "id": "xs-0002",
+   "pageid": 183644,
+   "revid": 348585,
+   "title": "Memória sobre a ilha Terceira/V/III/VI",
+   "words": 665,
+   "band": "medio",
+   "sha256": "69f2d9cc2102634485e688815338c4f034ca7c139d654b8e067073562d1a7b2d"
+  },
+  {
+   "id": "xs-0003",
+   "pageid": 212878,
+   "revid": 455342,
+   "title": "Likutey Moharan/Parte 1/Torá 44",
+   "words": 203,
+   "band": "medio",
+   "sha256": "8364f3fc7bbbb8c7fded8fb8257b97e493916c2bb2d621e4934733781a823bf5"
+  },
+  {
+   "id": "xs-0004",
+   "pageid": 5320,
+   "revid": 543770,
+   "title": "Dom Quixote/II/LI",
+   "words": 802,
+   "band": "longo",
+   "sha256": "d31b7b5baf9e4c72e9bce315528d75535092eddc37209e9c0a88a5baa1b5774c"
+  },
+  {
+   "id": "xs-0005",
+   "pageid": 35501,
+   "revid": 89814,
+   "title": "Lei Complementar Estadual de Santa Catarina 381 de 2007/IV",
+   "words": 109,
+   "band": "curto",
+   "sha256": "ac08d696d1067ba2331e56637f45bdc3dad0e5e9263004ef2b918c1f6bb90783"
+  },
+  {
+   "id": "xs-0006",
+   "pageid": 7402,
+   "revid": 345363,
+   "title": "Revolução no caminho dos pioneiros",
+   "words": 168,
+   "band": "medio",
+   "sha256": "1445ac12b47d61fe6c1e7dd72c869c51f5eecbb57a3d5540266e07191d8a8bd0"
+  },
+  {
+   "id": "xs-0007",
+   "pageid": 212901,
+   "revid": 455319,
+   "title": "Likutey Moharan/Parte 1/Torá 67",
+   "words": 247,
+   "band": "medio",
+   "sha256": "3d905b6a36ecd96fe069d865a2269e3fa985fcecfb569010918c0c05ebdc96a3"
+  },
+  {
+   "id": "xs-0008",
+   "pageid": 244057,
+   "revid": 525967,
+   "title": "Os Luso-Arabes/I-XXV",
+   "words": 118,
+   "band": "curto",
+   "sha256": "1f34911ff0a85f95b82540278700c00ea6794852624b0463ae303f94678a32ad"
+  },
+  {
+   "id": "xs-0009",
+   "pageid": 118221,
+   "revid": 226450,
+   "title": "Escabiosa/Sensitiva/I",
+   "words": 322,
+   "band": "medio",
+   "sha256": "cc5bc2ffe965583ab4a980f81bd24a1898fbec8870bf1914b2d62bc495238e0f"
+  },
+  {
+   "id": "xs-0010",
+   "pageid": 192271,
+   "revid": 414191,
+   "title": "Os mandados",
+   "words": 233,
+   "band": "medio",
+   "sha256": "38a73c07459cf76617d27840ccaefb66df265c3a48bd9948790179590ebbfd49"
+  },
+  {
+   "id": "xs-0011",
+   "pageid": 244048,
+   "revid": 525962,
+   "title": "Os Luso-Arabes/I-XXI",
+   "words": 81,
+   "band": "curto",
+   "sha256": "3e5d9cb8a9407bc212a4298b4aff61079762eec2eab8ac49adeb5b30b8d2807d"
+  },
+  {
+   "id": "xs-0012",
+   "pageid": 183660,
+   "revid": 348701,
+   "title": "Memória sobre a ilha Terceira/V/IV/XII",
+   "words": 474,
+   "band": "medio",
+   "sha256": "9d27add2a08132351b4aa186dfd5b2a4e254d0a8caaba36f760bd1910848cf77"
+  },
+  {
+   "id": "xs-0013",
+   "pageid": 5447,
+   "revid": 257300,
+   "title": "Dom Quixote/I/II",
+   "words": 87,
+   "band": "curto",
+   "sha256": "86d7811ef7d5466d395b164234a33a82e1238184841481c207a87c8b196df341"
+  },
+  {
+   "id": "xs-0014",
+   "pageid": 172732,
+   "revid": 321903,
+   "title": "Lei n.º 62/2007, de 10 de setembro",
+   "words": 131,
+   "band": "curto",
+   "sha256": "4e550d1ce897c236755910d582928026a0ec44b7ff2017779a69ac1d57b4059e"
+  },
+  {
+   "id": "xs-0015",
+   "pageid": 258520,
+   "revid": 564955,
+   "title": "Promulgação partes vetadas da Lei nº 13853, de 8 de julho de 2019",
+   "words": 327,
+   "band": "medio",
+   "sha256": "b9f6529a45286b18d153897ca8a54a3d03b23addaff402ee8bc77602dec1f5f1"
+  },
+  {
+   "id": "xs-0016",
+   "pageid": 46642,
+   "revid": 428472,
+   "title": "Projeto de resposta a carta de V. I. Zasulich",
+   "words": 97,
+   "band": "curto",
+   "sha256": "050cdd5e404a9c7bc773809a5ef9c76fd01561497245a2ec09f2bc6a2c305230"
+  },
+  {
+   "id": "xs-0017",
+   "pageid": 182067,
+   "revid": 344990,
+   "title": "Questão de vaidade/VI",
+   "words": 709,
+   "band": "medio",
+   "sha256": "dc5de8a29faa3bb4a720ac3ec006ceffb7b2a447d6f2e57d6a3550f134c1dfa1"
+  },
+  {
+   "id": "xs-0018",
+   "pageid": 243246,
+   "revid": 523950,
+   "title": "Guia e Manual do Cultivador/II/II-VIII",
+   "words": 130,
+   "band": "curto",
+   "sha256": "3c04490bd492c2920f625eec7721593e1dc97a535641d14bf0ba90207695944e"
+  },
+  {
+   "id": "xs-0019",
+   "pageid": 35505,
+   "revid": 89818,
+   "title": "Lei Complementar Estadual de Santa Catarina 381 de 2007/VIII",
+   "words": 150,
+   "band": "curto",
+   "sha256": "9f12ebcdcb73aaf75ffae061f5beb95fe66623cdfdd35391006d6ce1048a6169"
+  },
+  {
+   "id": "xs-0020",
+   "pageid": 36354,
+   "revid": 331801,
+   "title": "Lei Federal do Brasil 11705 de 2008",
+   "words": 104,
+   "band": "curto",
+   "sha256": "8c0a34b86363ebaabe5e12a6a88bf1e83903f9da1def2713a5a292d3c4357a2a"
+  },
+  {
+   "id": "xs-0021",
+   "pageid": 192243,
+   "revid": 414148,
+   "title": "A história repete-se",
+   "words": 512,
+   "band": "medio",
+   "sha256": "04ba46e2f744420bea823551f06f61d7732ded98da909a3374eac95b6a497d0c"
+  },
+  {
+   "id": "xs-0022",
+   "pageid": 34265,
+   "revid": 85169,
+   "title": "Os Filhos do Padre Anselmo/XIII",
+   "words": 413,
+   "band": "medio",
+   "sha256": "af307b704170bbdd8d7bc635f69579df8b06588008faf2021563dfdc7570653c"
+  },
+  {
+   "id": "xs-0023",
+   "pageid": 192273,
+   "revid": 414193,
+   "title": "A vara da polícia",
+   "words": 292,
+   "band": "medio",
+   "sha256": "afc36f64879adc2a8d2ea9874fdbb7a8966b39ce9021eb00d1d1df2a0f34e10a"
+  },
+  {
+   "id": "xs-0024",
+   "pageid": 31636,
+   "revid": 346568,
+   "title": "Constituição de 1989 do Estado da Bahia",
+   "words": 86,
+   "band": "curto",
+   "sha256": "ee9951f252b57043f31a4379b090958fad93f2d0d2509c963c133935a8844e1b"
+  },
+  {
+   "id": "xs-0025",
+   "pageid": 252258,
+   "revid": 548899,
+   "title": "Mysword EBD/João/I",
+   "words": 365,
+   "band": "medio",
+   "sha256": "64578eb1019a851fd0c0dd6d82326b2cbb4cc9960de873a036cef49b544f1495"
+  },
+  {
+   "id": "xs-0026",
+   "pageid": 192240,
+   "revid": 414145,
+   "title": "O desleixo latino-americano",
+   "words": 217,
+   "band": "medio",
+   "sha256": "ee3a5de75fa7543e92dd10798163873a6db51d8058db2e99ad79e3491ade5281"
+  },
+  {
+   "id": "xs-0027",
+   "pageid": 30937,
+   "revid": 77037,
+   "title": "Lágrimas Abençoadas/I/XXI",
+   "words": 430,
+   "band": "medio",
+   "sha256": "9f9bbdc2f211b8f682a83ee2d2c7da26cb88da23f6e32bc391715456cd68fd4d"
+  },
+  {
+   "id": "xs-0028",
+   "pageid": 192279,
+   "revid": 414198,
+   "title": "A tragédia de Monza",
+   "words": 444,
+   "band": "medio",
+   "sha256": "017f95af41597e0871583899c2888b2e44733e908f5cb78abb7efee22faaa001"
+  },
+  {
+   "id": "xs-0029",
+   "pageid": 243235,
+   "revid": 523917,
+   "title": "Guia e Manual do Cultivador/I/II-I",
+   "words": 129,
+   "band": "curto",
+   "sha256": "ec219ceedcc862a1c068f5a63855dbcf134bb90f5710ab92b3943eabaf9627b5"
+  },
+  {
+   "id": "xs-0030",
+   "pageid": 117737,
+   "revid": 187281,
+   "title": "Lei Complementar Estadual de Goiás 30 de 2000",
+   "words": 351,
+   "band": "medio",
+   "sha256": "7a2b069a57274c33fd8bada737b3d82f968eb6630844f72ad9f9da95dfcaf098"
+  },
+  {
+   "id": "xs-0031",
+   "pageid": 134108,
+   "revid": 350393,
+   "title": "Correspondência ativa de Euclides da Cunha em 1904",
+   "words": 100,
+   "band": "curto",
+   "sha256": "0da33cc0ef97c723148f3610d1896fefb57492d6626130a693aeddaab09eb4e8"
+  },
+  {
+   "id": "xs-0032",
+   "pageid": 161112,
+   "revid": 291977,
+   "title": "Quem não quer ser lobo.../II",
+   "words": 198,
+   "band": "medio",
+   "sha256": "ac64da753682187960ec60cf265801163c54285ad0e751eb45eaf3e0866b1a6e"
+  },
+  {
+   "id": "xs-0033",
+   "pageid": 182033,
+   "revid": 344951,
+   "title": "Bagatela/II",
+   "words": 285,
+   "band": "medio",
+   "sha256": "9669e7c01154fad407b698c8678121f00097028e0cc7834c6494b90ec0e5eaf2"
+  },
+  {
+   "id": "xs-0034",
+   "pageid": 18536,
+   "revid": 509134,
+   "title": "As Vítimas-Algozes (1869)/III/XLI",
+   "words": 185,
+   "band": "medio",
+   "sha256": "a94ba405c225d9dcf5322a617e3fba058dc588fb027ecad814caf4ea8652db41"
+  },
+  {
+   "id": "xs-0035",
+   "pageid": 124116,
+   "revid": 202300,
+   "title": "Uma Família Ingleza/XXXIV",
+   "words": 350,
+   "band": "medio",
+   "sha256": "95637b09b6afddcf06611895eea6252549c4e16bb4bca63385c37f492332826c"
+  },
+  {
+   "id": "xs-0036",
+   "pageid": 244458,
+   "revid": 526823,
+   "title": "Manual de Arboricultura/Amendoeira",
+   "words": 98,
+   "band": "curto",
+   "sha256": "78b89792db3c5655720f4e20efc1e42f39a64623a2087faef6a17e7a68eea1cd"
+  },
+  {
+   "id": "xs-0037",
+   "pageid": 124073,
+   "revid": 202222,
+   "title": "Uma Família Ingleza/III",
+   "words": 86,
+   "band": "curto",
+   "sha256": "eb4d9fd4eeda1804c4d30402db24014f07d2f884080abab8c8d342fbe42ccb04"
+  },
+  {
+   "id": "xs-0038",
+   "pageid": 9695,
+   "revid": 414104,
+   "title": "O Exército Punido",
+   "words": 193,
+   "band": "medio",
+   "sha256": "76e344e14e92c25caf183a5d32de733e950f4dd5c24ce47946caadf0b0576706"
+  },
+  {
+   "id": "xs-0039",
+   "pageid": 117073,
+   "revid": 186015,
+   "title": "Abel e Helena/III",
+   "words": 82,
+   "band": "curto",
+   "sha256": "441abb5dadf369f5774d1ccbfe5981d345caa60f00e042894ba48d96802c452e"
+  },
+  {
+   "id": "xs-0040",
+   "pageid": 258355,
+   "revid": 564752,
+   "title": "Lei Geral de Proteção de Dados Pessoais/X",
+   "words": 89,
+   "band": "curto",
+   "sha256": "6fde6bbdb51d54da6d85b08c45eedf8b040e3b5a36c5e9b7730ff5e2938665fd"
+  }
+ ]
+}
