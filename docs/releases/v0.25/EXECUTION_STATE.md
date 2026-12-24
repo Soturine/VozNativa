@@ -56,3 +56,4 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 - 24/12/2026: o instrumento foi corrigido antes de qualquer texto novo. Ele contava como citação alterada a mesma palavra repetida fora dela, e lia como citação a prosa entre duas. Agora usa uma definição própria, igual para os dois códigos.
 - 24/12/2026: T1. `science-2025c` (120) e `foreign-wiki` (74: 60 em francês e 14 em inglês, dos 60 previstos, no limite de 3.000 páginas) prontos; notícias em coleta.
 - 24/12/2026: T4. Conferência única nos três conjuntos novos (`90778cf` contra `aadc38f`): nenhum critério falhou, e nenhuma correção veio depois.
+- 24/12/2026: CI manual #150 em `9ef7a45`, 8/8; registrada em `evals/qualification/external.json`. PR #29.
