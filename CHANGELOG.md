@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.25.0rc1 — release candidate (2026-12-24; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.25/EXECUTION_STATE.md`; plan frozen before the measures in `PLAN.md`; results in `AUDIT.md`; the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Fixed
+- `diagnose` and PROOFREAD: a quotation (quotation marks of any kind, or a `>` block) is no longer corrected, in any language. The slip is named as a suggestion with its fix. Before, the auto-fix changed it against `compare` itself, or the gate refused the result and every other fix of the text was lost. A text that is all between quotation marks is still the text to review.
+- `diagnose`: a sentence or a quotation in French or English skips Portuguese grammar and the repeated word check ("J'ai tendance à regarder" loses no accent, "nous nous aimons" no word).
+- `language_of`: "do" is no longer counted as English. A short Portuguese text with many "do" skipped the grammar.
+
+### Changed
+- A real slip inside a Portuguese quotation is no longer fixed automatically.
+
+### Measured
+- One conference, 314 texts never read before, frozen code against new; no criterion failed. With a slip placed in the quotation: quotations changed 25 -> 0 of 124; due fixes outside them delivered 15 -> 106 of 106. Published signals identical; offline campaign 1,411 of 1,411.
+- Foreign passages marked by Wikipedia editors, with a slip placed in them: changed 42 -> 40 of 56. The rule reads whole sentences and quotations, and most of these are inside a Portuguese sentence without quotation marks. No Portuguese sentence was taken for a foreign one.
+
 ## 0.24.0rc1 — release candidate (2026-12-24; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.24/EXECUTION_STATE.md`; plans committed before the measures they govern in `PLAN.md`, `PLAN_2.md` and `PLAN_3.md`; results in `AUDIT.md`; one cumulative promise matrix in `PROMISE_MATRIX.md`.

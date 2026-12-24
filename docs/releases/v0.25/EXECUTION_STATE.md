@@ -39,13 +39,13 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | T0 | P0 | abertura: fila, caminho de evidência da CI e branch | DONE | este documento |
-| T1 | P0 | décimo segundo conjunto, por regra antes de qualquer texto, com um estrato de trechos estrangeiros marcados por quem editou a página | READY | `scripts/v025_build_conference_corpora.py` |
+| T1 | P0 | décimo segundo conjunto, por regra antes de qualquer texto, com um estrato de trechos estrangeiros marcados por quem editou a página | DONE | `scripts/v025_build_conference_corpora.py`; manifestos em `evals/v025/` |
 | T2 | P0 | plano congelado antes da correção | DONE | [PLAN.md](PLAN.md) |
-| T3 | P0 | citação e trecho estrangeiro: sem correção automática | READY | — |
-| T4 | P0 | conferência: código congelado contra o novo, uma vez | READY | — |
+| T3 | P0 | citação e trecho estrangeiro: sem correção automática | DONE | `2b221e4` e `aadc38f`, duas tentativas |
+| T4 | P0 | conferência: código congelado contra o novo, uma vez | DONE | nenhum critério falhou; o 4 passa pela letra, com ganho mínimo ([AUDIT](AUDIT.md#o-critério-4-sem-enfeite)) |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
-| E1 | P0 | qualificação final, CI manual e merge | READY | — |
+| E1 | P0 | qualificação final, CI manual e merge | IN_PROGRESS | — |
 
 ## Log
 
@@ -55,3 +55,4 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 - 24/12/2026: T3, segunda tentativa (`aadc38f`). A citação vai até a marca que a fecha, dentro do parágrafo; é mais larga que a do `compare`, ao contrário do que o plano dizia. "do" sai da lista de palavras só inglesas.
 - 24/12/2026: o instrumento foi corrigido antes de qualquer texto novo. Ele contava como citação alterada a mesma palavra repetida fora dela, e lia como citação a prosa entre duas. Agora usa uma definição própria, igual para os dois códigos.
 - 24/12/2026: T1. `science-2025c` (120) e `foreign-wiki` (74: 60 em francês e 14 em inglês, dos 60 previstos, no limite de 3.000 páginas) prontos; notícias em coleta.
+- 24/12/2026: T4. Conferência única nos três conjuntos novos (`90778cf` contra `aadc38f`): nenhum critério falhou, e nenhuma correção veio depois.
