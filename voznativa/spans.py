@@ -151,8 +151,8 @@ _BLOCK_QUOTE = re.compile(r"(?m)^[ \t]*>[^\n]*")
 
 
 def quotations(text: str) -> list[tuple[int, int]]:
-    """Where the text quotes: between quotation marks, or a line that starts with ``>`` (v0.25). Wider than the
-    ``quote`` span of ``extract``, which stops at 300 characters."""
+    """Where the text quotes: between quotation marks, of any length inside a paragraph, or a line that starts with
+    ``>`` (v0.25). ``extract`` protects the first kind (v0.26)."""
     found = [m.span() for m in _BLOCK_QUOTE.finditer(text)]
     straight = [(p.start() + m.start(), p.start() + m.end()) for p in _PARAGRAPH.finditer(text)
                 if p.group(0).count('"') % 2 == 0 for m in _STRAIGHT_QUOTE.finditer(p.group(0))]
@@ -560,10 +560,12 @@ def extract(text: str, include_entities: bool = True, protect: list[str] | tuple
     for index, (kind, pattern) in enumerate(PATTERNS):
         if index == _NUMERALS_AT:
             out.extend(_numeral_spans(text, occupied))
-        for match in pattern.finditer(text):
-            group = "v" if "v" in pattern.groupindex else 0
-            start, end = match.span(group)
-            raw = match.group(group)
+        group = "v" if "v" in pattern.groupindex else 0
+        # v0.26: a quotation has one definition, whatever its length (``quotations``); a ``>`` line is a "command" here
+        found = (match.span(group) for match in pattern.finditer(text)) if kind != "quote" else \
+            (q for q in quotations(text) if text[q[0]] in "“«\"")
+        for start, end in found:
+            raw = text[start:end]
             if kind == "command":
                 raw_stripped = raw.strip()
                 start += len(raw) - len(raw.lstrip())

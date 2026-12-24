@@ -634,10 +634,25 @@ def _quote_form_issues(src, out) -> list[dict]:
     """A quote kept under the same folded key but with other accents or inner punctuation
     ("já é dia" -> "ja e dia", "Não, espere." -> "Não espere."): the key folds them, the reader does not."""
     issues = []
-    before = {s.key: s for s in src.spans if s.type == "quote"}
+    # v0.26: the source may quote the same words in two forms ("já é dia", "ja e dia"); each is matched once, so a text
+    # that keeps both raises nothing and one that writes both alike is reported
+    def form(s):
+        return _quote_tokens(s.text[1:-1])
+
+    source: dict[str, list] = {}
+    for s in src.spans:
+        if s.type == "quote":
+            source.setdefault(s.key, []).append(s)
+    unmatched = {key: list(forms) for key, forms in source.items()}
+    left = []
     for span in out.spans:
-        kept = before.get(span.key)
-        if span.type == "quote" and kept and _quote_tokens(kept.text[1:-1]) != _quote_tokens(span.text[1:-1]):
+        if span.type == "quote" and span.key in source:
+            same = next((s for s in unmatched[span.key] if form(s) == form(span)), None)
+            unmatched[span.key].remove(same) if same else left.append(span)
+    for span in left:
+        lost, known = unmatched[span.key], source[span.key]
+        kept = lost.pop(0) if lost else known[0] if form(span) not in map(form, known) else None
+        if kept:
             issues.append(_issue("quote_form_changed", "major",
                                  f"quote {kept.text} now reads {span.text}: accents or inner punctuation changed",
                                  type="quote", text=span.text))

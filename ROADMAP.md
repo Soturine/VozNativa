@@ -454,7 +454,14 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [x] frase inteira ou citação em francês ou inglês fora da gramática do português
 - [x] conferência única em texto novo: nenhum critério falhou; no idioma, ganho mínimo
 - [ ] pendência da conferência: trecho estrangeiro no meio de uma frase em português, sem aspas
-- [ ] pendência: o `compare` não reconhece citação com mais de 300 caracteres
+- [x] pendência (tratada na v0.26): o `compare` não reconhece citação com mais de 300 caracteres
+- [ ] para a estável: revisão humana cega, holdout independente
+
+## v0.26.0 — release candidate `0.26.0rc1` (`docs/releases/v0.26/`)
+- [x] `compare`: mudança em citação de qualquer tamanho é apontada
+- [x] `compare`: a mesma frase citada com duas grafias não gera mais alerta falso
+- [x] conferência única em texto novo: todos os critérios cumpridos
+- [ ] pendência herdada: trecho estrangeiro no meio de uma frase em português, sem aspas
 - [ ] para a estável: revisão humana cega, holdout independente
 
 ## Research track — Optional Model / Adapter
