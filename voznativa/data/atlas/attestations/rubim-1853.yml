@@ -1,0 +1,100 @@
+# Attestation set (v0.24, F5): regional vocabulary recorded in 1853. Same rules as beaurepaire-rohan-1889.yml.
+# Read on 2026-12-24 from two scans of the same edition, and an entry is here only when both readings agree on the sense and on the province:
+# - https://archive.org/details/vocabulariobrasi00cost
+# - https://archive.org/details/vocabulario-brasileiro
+# The author died in 1870 or 1871 (the sources disagree; both are far beyond 70 years): public domain in Brazil (70 years after death).
+# The senses are written by this project in present-day Portuguese; the text of the work is not copied. A referent also
+# recorded in another dated set keeps its id and wording, so the same thing can be followed from one date to the other.
+# What a record says: this form, with this sense, was noted for this place at this date. Never frequency, exclusivity or
+# present use: share and count are null, and ``suggest`` abstains by design. Left out: plants, animals of the wild,
+# peoples, political nicknames and terms that name people by race.
+schema_version: 1
+kind: voznativa.attestation_set
+id: rubim-1853
+source:
+  id: rubim-1853
+  citation: "RUBIM, Braz da Costa. Vocabulario brasileiro para servir de complemento aos diccionarios da lingua portugueza. Rio de Janeiro: Emp. Typ. Dous de Dezembro de Paula Brito, 1853."
+  url: "https://archive.org/details/vocabulariobrasi00cost"
+  licence: "public domain in Brazil (the author died in 1870 or 1871)"
+  accessed: "2026-12-24"
+  verification: VERBATIM_TEXT
+study:
+  question: "vocabulário de complemento aos dicionários portugueses; só alguns verbetes nomeiam a província"
+  referent: "vocabulário regional registrado em 1853 (um sentido por referente)"
+  referent_id: vocabulario-regional-1853
+  function: lexical
+  modality: written
+  genre_channel: "registro lexicográfico"
+  period: {kind: published, from: 1853, to: 1853, note: "o uso registrado pode ser anterior; a obra não data cada vocábulo"}
+  population: "vocábulos que o autor atribuiu ao lugar; sem amostra e sem contagem"
+  limitations:
+    - "registro de um lexicógrafo, não amostra: não há frequência"
+    - "a marca de lugar não é exclusividade"
+    - "a maioria dos verbetes não nomeia província e ficou de fora"
+    - "as províncias de 1853 são lidas como os estados de hoje com o mesmo nome"
+evidence_level: E1
+review_status: not_reviewed_by_speakers
+rights: {facts_and_counts: cite, text: not_copied}
+referents:
+  - id: abancar-se
+    referent: "tomar assento, sentar-se"
+    forms:
+      - {form: abancar, states: [MG], entry: Abancar}
+  - id: terreno-encharcado
+    referent: "pântano"
+    forms:
+      - {form: banhado, states: [RS], entry: Banhado}
+  - id: saco-de-couro-de-tropeiro
+    referent: "saco pequeno de couro usado pelos tropeiros"
+    forms:
+      - {form: buraca, states: [MG], entry: Buraca}
+  - id: hipocoristico-de-jose
+    referent: "forma familiar do nome José"
+    forms:
+      - {form: cazuza, states: [BA], entry: Cazuza}
+      - {form: juca, states: [RJ], entry: Juca}
+  - id: danca-popular-com-canto
+    referent: "dança popular acompanhada de canto"
+    forms:
+      - {form: corta-jaca, states: [MG], entry: Corta-jaca}
+      - {form: jongo, states: [MG], entry: Jongo}
+  - id: manada-de-eguas
+    referent: "manada de éguas"
+    forms:
+      - {form: eguada, states: [RS], entry: Eguada}
+  - id: curral
+    referent: "curral"
+    other_senses: [potreiro]
+    forms:
+      - {form: encerra, states: [RS], entry: Encerra}
+      - {form: potreiro, states: [RS], entry: Potreiro}
+  - id: guarda-costas-de-fazendeiro
+    referent: "homem valente a serviço de fazendeiro ou senhor de engenho, como guarda-costas"
+    other_senses: [espoleta, jagunço]
+    forms:
+      - {form: espoleta, states: [PE], entry: Espoleta}
+      - {form: jagunço, states: [BA], entry: Jagunço}
+      - {form: peito-largo, states: [BA], entry: Peito-largo}
+  - id: tratamento-carinhoso-de-moca
+    referent: "tratamento carinhoso dado a uma moça"
+    forms:
+      - {form: nhanhá, states: [RJ], entry: Nhanhá}
+  - id: menino-ou-rapaz
+    referent: "menino, rapaz"
+    forms:
+      - {form: piá, states: [RS], entry: Piá}
+  - id: bala-de-acucar-queimado
+    referent: "bala feita de açúcar queimado"
+    other_senses: [queimado, bala]
+    forms:
+      - {form: queimado, states: [BA, MG], entry: Queimado}
+      - {form: bala, states: [RJ], entry: Queimado}
+  - id: polen-juntado-pelas-abelhas
+    referent: "pólen das flores"
+    forms:
+      - {form: samborá, states: [PI], entry: Samborá}
+  - id: natural-da-cidade-do-rio
+    referent: "pessoa nascida na cidade do Rio de Janeiro"
+    other_senses: [carioca]
+    forms:
+      - {form: carioca, states: [RJ], entry: Carioca}

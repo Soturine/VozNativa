@@ -97,7 +97,7 @@ class CoverageAndContract(unittest.TestCase):
         self.assertEqual(c["states_without_evidence"], ["DF"])
         self.assertNotIn("habitante-do-campo", c["states"]["PE"]["referents"])
         self.assertIn("habitante-do-campo", c["historical"]["PE"]["referents"])
-        self.assertEqual(c["historical"]["PE"]["periods"], [[1889, 1889]])
+        self.assertIn([1889, 1889], c["historical"]["PE"]["periods"])        # v0.24 added other dates
 
     def test_the_grouped_format_is_validated(self):
         data = yaml.safe_load(SET.read_text(encoding="utf-8"))
