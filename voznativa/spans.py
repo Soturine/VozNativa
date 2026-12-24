@@ -142,15 +142,24 @@ _CLOCK_FULL = re.compile(r"\b(?:(?P<h>\d{1,3})h\s?(?P<m>[0-5]?\d)(?:\s?min(?:uto
 
 _QUOTE = re.compile(r"“(?:[^”\n]|\n(?![ \t]*\n)){1,300}”|«(?:[^»\n]|\n(?![ \t]*\n)){1,300}»|"
                     r"\"(?:[^\"\n]|\n(?![ \t]*\n)){1,300}\"")
+# A quotation of any length inside its paragraph. Marks that open and close say where it ends; straight ones only when
+# the paragraph has an even number of them (an inch mark makes it odd), and then ``_QUOTE`` and its limit decide.
+_LONG_QUOTE = re.compile(r"“(?:[^”\n]|\n(?![ \t]*\n))+”|«(?:[^»\n]|\n(?![ \t]*\n))+»")
+_STRAIGHT_QUOTE = re.compile(r"\"[^\"]+\"")
+_PARAGRAPH = re.compile(r"(?:[^\n]|\n(?![ \t]*\n))+")
 _BLOCK_QUOTE = re.compile(r"(?m)^[ \t]*>[^\n]*")
 
 
 def quotations(text: str) -> list[tuple[int, int]]:
-    """Where the text quotes: between quotation marks, by the pattern ``extract`` protects, or a line that starts
-    with ``>`` (v0.25)."""
-    blocks = [m.span() for m in _BLOCK_QUOTE.finditer(text)]
-    return sorted(blocks + [m.span() for m in _QUOTE.finditer(text)
-                            if not any(a <= m.start() < b for a, b in blocks)])
+    """Where the text quotes: between quotation marks, or a line that starts with ``>`` (v0.25). Wider than the
+    ``quote`` span of ``extract``, which stops at 300 characters."""
+    found = [m.span() for m in _BLOCK_QUOTE.finditer(text)]
+    straight = [(p.start() + m.start(), p.start() + m.end()) for p in _PARAGRAPH.finditer(text)
+                if p.group(0).count('"') % 2 == 0 for m in _STRAIGHT_QUOTE.finditer(p.group(0))]
+    for span in [m.span() for m in _LONG_QUOTE.finditer(text)] + straight + [m.span() for m in _QUOTE.finditer(text)]:
+        if not any(a <= span[0] < b for a, b in found):
+            found.append(span)
+    return sorted(found)
 
 PATTERNS: list[tuple[str, re.Pattern]] = [
     ("code_block", re.compile(r"(```|~~~)[^\n]*\n.*?\n\s*\1", re.S)),

@@ -77,7 +77,7 @@ def _sentence_of(offset: int, sents) -> int:
 # Function words that exist in only one of the two languages; ambiguous ones ("a", "as", "no", "do",
 # "se", "e") are left out. Code blocks and inline code are removed first.
 _EN_ONLY = frozenset("the and of to is are was were be been with for that this these those it its which when what "
-                     "does do not or by an on from have has had will would can should could into than then there "
+                     "does not or by an on from have has had will would can should could into than then there "
                      "their they you your we our how why where if only also any each".split())
 _PT_ONLY = frozenset("de que não para com um uma em da das dos na nas nos pelo pela pelos pelas é são foi ser está "
                      "mais mas como ao aos à às ou seu sua seus suas este esta isso isto também quando onde porque "
@@ -109,7 +109,7 @@ _FR_ONLY = frozenset("le les des du est et une un dans pour je il elle nous vous
 _FR_ELISION = re.compile(r"(?<![\w])(?:[jlcnmst]|qu)['’](?=[a-zà-ÿ])", re.I)
 _PT_WORD = _PT_ONLY | frozenset("o e os eu ele ela eles elas se foram tem ter havia do no".split())
 _PT_AND_FR = frozenset(("de", "que", "entre", "à", "se", "ou"))
-_EN_AND_PT = frozenset(("do", "no"))        # "do" is in ``_EN_ONLY``: harmless over a whole text, not in one sentence
+_EN_AND_PT = frozenset(("do", "no"))        # shared with English
 _ET_AL = re.compile(r"\bet\s+al\b", re.I)
 
 

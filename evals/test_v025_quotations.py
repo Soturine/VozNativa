@@ -6,7 +6,7 @@ import unittest
 
 from voznativa.compare import compare
 from voznativa.diagnose import diagnose, proofread
-from voznativa.ptbr import foreign_passages
+from voznativa.ptbr import foreign_passages, language_of
 
 
 def found(text, kind=None):
@@ -39,6 +39,24 @@ class QuotationIsNotCorrected(unittest.TestCase):
         for _, text in self.CASES:
             with self.subTest(text=text):
                 self.assertEqual(fixed(text), text)
+
+    def test_a_long_quotation_is_a_quotation_too(self):
+        # development sets: the pattern ``compare`` uses stops at 300 characters, and spoken quotations are often longer
+        speech = "Os alunos voltaram à estudar cedo, " + "e as famílias seguem esperando a obra do telhado, " * 8 + "sem prazo"
+        for opening, closing in ("“”", "«»", '""'):
+            text = f"A diretora disse: {opening}{speech}{closing}. O prédio segue fechado."
+            with self.subTest(opening=opening):
+                self.assertGreater(len(speech), 300)
+                self.assertEqual([d["action"] for d in found(text, "crase")], ["suggest"])
+                self.assertEqual(fixed(text), text)
+
+    def test_an_inch_mark_does_not_open_a_quotation(self):
+        text = 'O monitor de 24" chegou. ' + "A entrega atrasou por causa da chuva forte. " * 8 + "Voltamos à estudar o prazo."
+        self.assertEqual([d["action"] for d in found(text, "crase")], ["auto_fix"])
+
+    def test_a_blank_line_ends_an_unclosed_quotation(self):
+        text = "Ele disse: “A obra atrasou.\n\nVoltamos à estudar o prazo.\n\nEla disse: “Está certo”."
+        self.assertEqual([d["action"] for d in found(text, "crase")], ["auto_fix"])
 
     def test_a_slip_in_the_quotation_no_longer_costs_the_fix_outside_it(self):
         text = "Os moradores moradores pedem obras. A diretora disse: “a porta porta fica aberta”."
@@ -87,6 +105,12 @@ class ForeignPassage(unittest.TestCase):
         for text in self.PORTUGUESE:
             with self.subTest(text=text):
                 self.assertEqual(len(found(text, "crase")), 1, foreign_passages(text))
+
+    def test_a_portuguese_text_with_many_do_is_not_english(self):
+        text = "Obra do telhado, porta do prédio, chave do portão, muro do pátio, banco do jardim, " \
+               "cano do banheiro, vidro do teto, piso do salão. Voltamos à pintar."
+        self.assertNotEqual(language_of(text)["value"], "en")
+        self.assertEqual(len(found(text, "crase")), 1)
 
     def test_positions_and_language(self):
         text = "O autor escreve: “J’ai tendance à regarder mon travail comme un métier”. A frase resume o livro."
