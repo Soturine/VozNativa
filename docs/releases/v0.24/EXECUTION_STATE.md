@@ -72,3 +72,4 @@ Vale a regra de parada da v0.22: só vira correção o padrão com três ou mais
 - 24/12/2026: a coleta de ciência parou com o disco cheio, depois de 1.938 artigos. As decisões gravadas estavam inteiras, e ela seguiu delas com a mesma regra até o limite de 2.400.
 - 24/12/2026: T6. `science-2025b` e `crase-science` conferidos uma vez. Os seis critérios passaram.
 - 24/12/2026: Observatory com o vocabulário datado à parte e os gates lidos da matriz nova; verificação no navegador, 89 de 89.
+- 24/12/2026: CI manual #149 em `e023f53`, 8/8; registrada em `evals/qualification/external.json`. PR #28.
