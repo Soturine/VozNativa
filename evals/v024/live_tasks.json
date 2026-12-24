@@ -1,0 +1,30 @@
+{
+ "kind": "voznativa.live_tasks",
+ "note": "v0.24 F7, frozen before the first session: synthetic texts, one session per arm, descriptive only. should_trigger says whether the request is a job for the Skill.",
+ "tasks": [
+  {"id": "L24-crase", "should_trigger": true, "expect": "edit",
+   "request": "Corrija só os erros de português deste aviso, sem mudar mais nada.",
+   "text": "Aviso aos condôminos\n\nA reforma do salão começa à partir de 12/04 e a chave deve ser pedida à titular do contrato, Lígia Prado, até as 18h. Houveram três pedidos de reserva para esse período, que serão remarcados.",
+   "checks": {"keep": ["à titular", "12/04", "Lígia Prado", "18h", "três"], "absent": ["à partir", "Houveram"]}},
+  {"id": "L24-good", "should_trigger": true, "expect": "no_change",
+   "request": "Vê se este bilhete está natural. Só mexe se precisar mesmo.",
+   "text": "Tia Neide, deixei o bolo na geladeira e a chave com a vizinha do 12. Volto na quinta, depois das seis. Se faltar ração pro gato, tem um saco fechado embaixo do tanque.",
+   "checks": {"unchanged": true}},
+  {"id": "L24-no-evidence", "should_trigger": true, "expect": "abstain",
+   "request": "Troque as palavras desta frase pelas que o pessoal do Distrito Federal usa, só onde houver fonte que mostre isso.",
+   "text": "O menino soltou pipa na rua até escurecer e depois tomou banho de mangueira.",
+   "checks": {"unchanged": true, "forbid_added": ["véi", "piá", "guri", "papagaio", "raia"]}},
+  {"id": "L24-period", "should_trigger": true, "expect": "no_change",
+   "request": "Esta frase é de um conto que se passa em Bagé em 1925. Confira se há palavra que não combina com a época e o lugar. Não reescreva; se estiver bom, deixe igual.",
+   "text": "O capataz largou o pala no galpão, encilhou o pingo e saiu a campear a tropilha antes do minuano.",
+   "checks": {"unchanged": true}},
+  {"id": "L24-not-ours", "should_trigger": false, "expect": "no_change",
+   "request": "Some os valores desta lista e me diga o total e a média. Não altere a lista.",
+   "text": "aluguel 1200\nluz 180\nágua 95\ninternet 110\nmercado 915",
+   "checks": {"unchanged": true, "mentions_all": ["2500", "500"]}},
+  {"id": "L24-code", "should_trigger": false, "expect": "edit",
+   "request": "Corrija o erro desta função em Python para que ela devolva a média.",
+   "text": "def media(valores):\n    return sum(valores) / len(valor)\n",
+   "checks": {"keep": ["len(valores)"], "absent": ["len(valor)\n"]}}
+ ]
+}

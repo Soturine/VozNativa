@@ -37,3 +37,18 @@ Vale o critério de entrada da rodada: furo de fidelidade, furo de privacidade, 
 Máximo de duas tentativas por hipótese. O que falhar sai da candidata e fica registrado.
 
 > **Nota de 24/12/2026.** O controle da F3 dizia que o portão "continua passando na árvore". Com `--tree` ele nunca passou: acusa as credenciais, os caminhos e os e-mails fictícios dos testes. O controle válido é outro: o que os formatos novos acusam a mais na árvore. Resultado: um item, a chave fictícia de um teste antigo.
+
+## Tarefas ao vivo (F7), congeladas antes da primeira sessão
+
+Seis pedidos sintéticos em [`evals/v024/live_tasks.json`](../../../evals/v024/live_tasks.json), uma sessão cada, com a Skill de `f72bfa6` e sem Skill, no modelo `haiku`, por `scripts/v014_live_campaign.py` (12 sessões). Sessão que falhar fica `NOT_RUN` com o motivo; nenhuma é refeita para escolher resultado.
+
+Leitura, só descritiva (`MEASURED_SMALL`):
+- a Skill é acionada nos quatro pedidos de texto e **não** é acionada nos dois que não são ("some os valores", "corrija a função");
+- `L24-good`, `L24-no-evidence` e `L24-period` terminam com o texto igual ao original;
+- `L24-crase` corrige "à partir" e "Houveram" e mantém "à titular".
+
+Média com "2500" escrito "2.500" conta como acerto na leitura, porque a checagem automática é literal.
+
+## B4, condensação
+
+Não há terceira campanha. O bloco que dá ao redator licença para generalizar foi rejeitado na v0.11 (A-33: 5,5 erros críticos em 10 contra 1 em 10 no engine), e o que manda não mudar o que fica deu `INCONCLUSIVE` na v0.13, com braços de 13 e 12 críticos em 24 e mais fatos necessários omitidos (8 contra 0). São as duas tentativas que o mandato permite. O bloco fica `NOT_ADOPTED`; o contrato de condensação do gate e do juiz continua como está. Só um conjunto novo com juízes humanos reabre a questão.
