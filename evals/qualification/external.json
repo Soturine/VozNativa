@@ -228,6 +228,16 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of 0.25.0rc1 (PR #29); later commits only add evidence paths"
+      },
+      {
+        "run": 151,
+        "id": 51672815642,
+        "head_sha": "95db9e68f80250ca6d0f5d25f0c159935641382d",
+        "branch": "evolution/v026-long-quotes",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of 0.26.0rc1 (PR #30); later commits only add evidence paths"
       }
     ],
     "history": [
