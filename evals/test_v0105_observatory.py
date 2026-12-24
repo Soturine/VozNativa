@@ -109,8 +109,15 @@ class AfterV0105(unittest.TestCase):
         gates = obs._gates_10()
         self.assertEqual(len(gates), 9)
         self.assertEqual(gates[-1]["status"], "NOT_APPLICABLE")
-        self.assertTrue(all(g["status"] in {"PASS", "PARTIAL", "NOT_RUN", "NOT_APPLICABLE", "FAIL", "BLOCKED"}
+        self.assertTrue(all(g["status"] in {"PASS", "PARTIAL", "NOT_RUN", "NOT_APPLICABLE", "FAIL", "BLOCKED",
+                                            "ACCEPTED_RISK", "MEASURED_SMALL"}
                             for g in gates))
+
+    def test_dated_vocabularies_are_shown_apart_from_present_use(self):
+        atlas = obs.context_studio("2026-12-24")["atlas"]
+        self.assertEqual([d["year"] for d in atlas["dated"]], [1853, 1889, 1898, 1928])
+        self.assertFalse({d["id"] for d in atlas["dated"]} & {s["id"] for s in atlas["sets"]})
+        self.assertNotIn("cavalo-bom", [r["id"] for r in atlas["referents"]])
 
     def test_history_in_the_repository_has_no_local_path_and_same_protocol(self):
         history = json.loads(obs.HISTORY.read_text(encoding="utf-8"))

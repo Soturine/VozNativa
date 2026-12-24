@@ -149,6 +149,11 @@ def _historical(year) -> bool:
     return year is not None and year < HISTORICAL_BEFORE
 
 
+def is_historical(a: dict) -> bool:
+    """Whether an attestation is a record of another time, counted apart from present use."""
+    return _historical(a["period"].get("to"))
+
+
 def _readable(a: dict, when: dict | None) -> bool:
     """A historical record is read only for a request about another time, or for a period that covers the record."""
     if not _historical(a["period"].get("to")):

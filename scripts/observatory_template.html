@@ -258,8 +258,8 @@ td.r,th.r{text-align:right}
 /* ---------- review desk ---------- */
 .desk{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0}
 .tools{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;padding:14px 18px;border-bottom:1px solid var(--rule-2)}
-.fld{display:flex;flex-direction:column;gap:4px;font-size:.74rem;color:var(--ink-3)}
-.fld select{appearance:none;border:1px solid var(--rule);border-radius:7px;background:var(--sheet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2377736a' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;
+.fld{display:flex;max-width:100%;min-width:0;flex-direction:column;gap:4px;font-size:.74rem;color:var(--ink-3)}
+.fld select{appearance:none;max-width:100%;border:1px solid var(--rule);border-radius:7px;background:var(--sheet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2377736a' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;
   padding:7px 28px 7px 10px;font-size:.86rem;color:var(--ink);min-width:150px;max-width:100%}
 .statline{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:1px solid var(--rule-2);font-size:.84rem;color:var(--ink-2)}
 .nav{display:inline-flex;align-items:center;gap:6px}
@@ -648,6 +648,9 @@ dialog kbd{font:500 .76rem var(--mono);border:1px solid var(--rule);border-botto
       </div>
       <h3>Conjuntos de atestação</h3>
       <div class="panel reveal scroll-x"><table class="cmp" id="cx-sets"></table></div>
+      <h3>Vocabulários de outra época</h3>
+      <p class="note">Presença anotada por um autor numa data: sem participação, sem exclusividade e sem valor para o uso de hoje. A CLI só os lê quando o pedido traz o período.</p>
+      <div class="panel reveal scroll-x"><table class="cmp" id="cx-dated"></table></div>
       <h3>Épocas: regimes ortográficos datados</h3>
       <div class="panel reveal scroll-x"><table class="cmp" id="cx-reg"></table></div>
       <h3>Normas e modelos de documento</h3>
@@ -708,8 +711,8 @@ function fmt(n, d){ if (n == null || isNaN(n)) return "—"; return Number(n).to
 function pct(k, n, d){ return n ? fmt(100*k/n, d==null?1:d) + "%" : "—"; }
 function usd(n){ return n == null ? "—" : "US$ " + Number(n).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:n<0.1?3:2}); }
 var REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-var STATUS_GLYPH = {NOT_APPLICABLE:"·",PASS:"✓",FIXED:"✓",FAIL:"✕",OPEN:"●",PARTIAL:"◐",PENDING:"○",NOT_RUN:"–",BLOCKED:"■",NO_MEASURABLE_GAIN:"=",INCONCLUSIVE:"?",REFUTED:"⊘",ACCEPTED_RISK:"!"};
-var STATUS_PT = {NOT_APPLICABLE:"Não se aplica",PASS:"Pass",FIXED:"Fixed",FAIL:"Fail",OPEN:"Open",PARTIAL:"Partial",PENDING:"Pendente",NOT_RUN:"Not run",BLOCKED:"Blocked",NO_MEASURABLE_GAIN:"Sem ganho medido",INCONCLUSIVE:"Inconclusivo",REFUTED:"Refutado",ACCEPTED_RISK:"Risco aceito"};
+var STATUS_GLYPH = {NOT_APPLICABLE:"·",PASS:"✓",FIXED:"✓",FAIL:"✕",OPEN:"●",PARTIAL:"◐",PENDING:"○",NOT_RUN:"–",BLOCKED:"■",NO_MEASURABLE_GAIN:"=",INCONCLUSIVE:"?",REFUTED:"⊘",ACCEPTED_RISK:"!",MEASURED_SMALL:"◔"};
+var STATUS_PT = {NOT_APPLICABLE:"Não se aplica",PASS:"Pass",FIXED:"Fixed",FAIL:"Fail",OPEN:"Open",PARTIAL:"Partial",PENDING:"Pendente",NOT_RUN:"Not run",BLOCKED:"Blocked",NO_MEASURABLE_GAIN:"Sem ganho medido",INCONCLUSIVE:"Inconclusivo",REFUTED:"Refutado",ACCEPTED_RISK:"Risco aceito",MEASURED_SMALL:"Medido em amostra pequena"};
 function chip(st){ st = st || "PENDING"; return '<span class="chip st-' + esc(st) + '"><i aria-hidden="true">' + (STATUS_GLYPH[st]||"○") + '</i>' + esc(STATUS_PT[st]||st) + '</span>'; }
 var toastT;
 function toast(msg){ var t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove("on"); }, 2200); }
@@ -1361,7 +1364,7 @@ var gapState = {status:{}, sev:{}, q:""};
     : '<div class="panel">' + chip("NOT_RUN") + ' nenhuma medição posterior registrada</div>';
   var G = A.gates || [];
   $("#g10").innerHTML = G.length ? '<thead><tr><th>Gate</th><th>Estado</th><th>O que falta</th></tr></thead><tbody>' +
-    G.map(function(g){ var extra = g.state.replace(/^\s*(PASS|FAIL|PARTIAL|NOT_RUN|BLOCKED|N\/A)\b\s*/, ""); return '<tr><td>' + g.gate + '</td><td>' + chip(g.status) + (extra ? ' <span class="note">' + extra + '</span>' : '') + '</td><td>' + g.missing + '</td></tr>'; }).join("") + '</tbody>'
+    G.map(function(g){ var extra = g.state.replace(/^\s*(PASS|FAIL|PARTIAL|NOT_RUN|BLOCKED|N\/A)\b\s*/, ""); return '<tr><td>' + g.gate + '</td><td>' + chip(g.status) + (extra && g.status !== "ACCEPTED_RISK" && g.status !== "MEASURED_SMALL" ? ' <span class="note">' + extra + '</span>' : '') + '</td><td>' + g.missing + '</td></tr>'; }).join("") + '</tbody>'
     : '<tbody><tr><td>' + chip("PENDING") + ' matriz da 1.0 não encontrada</td></tr></tbody>';
 })();
 
@@ -1392,6 +1395,8 @@ var gapState = {status:{}, sev:{}, q:""};
   sel.addEventListener("change", cells); cells();
   $("#cx-sets").innerHTML = '<thead><tr><th scope="col">Conjunto</th><th scope="col">Fonte</th><th scope="col">Evidência</th><th scope="col">Revisão</th><th scope="col">Atestações</th></tr></thead><tbody>' +
     A.sets.map(function(s){ return "<tr><th scope=\"row\" class=\"mono\">" + esc(s.id) + "</th><td>" + esc(s.citation || "—") + "</td><td>" + esc(s.evidence || "—") + "</td><td>" + esc(s.review || "—") + "</td><td class=\"num\">" + s.attestations + "</td></tr>"; }).join("") + "</tbody>";
+  $("#cx-dated").innerHTML = '<thead><tr><th scope="col">Ano</th><th scope="col">Registros</th><th scope="col">Estados</th><th scope="col">Obra</th></tr></thead><tbody>' +
+    (A.dated || []).map(function(d){ return "<tr><th scope=\"row\">" + esc(d.year) + "</th><td class=\"num\">" + esc(d.records) + "</td><td>" + esc(d.states.join(", ")) + "</td><td>" + esc(d.citation || d.id) + "</td></tr>"; }).join("") + "</tbody>";
   $("#cx-reg").innerHTML = '<thead><tr><th scope="col">Regime</th><th scope="col">Vigência</th><th scope="col">Verificação</th><th scope="col">Fonte</th></tr></thead><tbody>' +
     C.regimes.map(function(r){ return "<tr><th scope=\"row\">" + esc(r.regime) + "</th><td>" + esc((r.from || "…") + "–" + (r.until || "…")) + "</td><td>" + esc(r.verification || "—") + "</td><td>" + esc(r.source) + "</td></tr>"; }).join("") + "</tbody>";
   $("#cx-std").innerHTML = '<thead><tr><th scope="col">Fonte</th><th scope="col">Autoridade</th><th scope="col">Tipos</th><th scope="col">Datada por</th><th scope="col">Hoje</th><th scope="col">Critérios</th></tr></thead><tbody>' +

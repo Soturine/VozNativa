@@ -150,6 +150,7 @@ def main(argv=None) -> int:
             second = len(CX["atlas"]["referents"][1]["cells"])
             expect("context_picker", count("#cx-cells tbody tr") == max(second, 1), count("#cx-cells tbody tr"))
             expect("context_sets", count("#cx-sets tbody tr") == len(CX["atlas"]["sets"]))
+            expect("context_dated", count("#cx-dated tbody tr") == len(CX["atlas"]["dated"]) > 0)
             expect("context_regimes", count("#cx-reg tbody tr") == len(CX["regimes"]))
             expect("context_standards", count("#cx-std tbody tr") == len(CX["standards"]))
         # integral round (CP9): the section after v0.10.5 holds what its data holds, or says NOT_RUN

@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.24.0rc1 — release candidate (2026-12-24; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.24/EXECUTION_STATE.md`; plans committed before the measures they govern in `PLAN.md`, `PLAN_2.md` and `PLAN_3.md`; results in `AUDIT.md`; one cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Fixed
+- `diagnose`, crase: the auto-fix no longer removes a correct accent before a noun or an adjective in -ar, -er or -ir ("relacionadas à escolar", "em relação à líder", "à super-representação"), and it now sees the wrong one before a verb with a feminine object ("à tomar vacina").
+- `compare`: a run of sentences removed at the start or the end of a text is reported as such, whatever its length.
+- `compare`, `ledger` and the gates: a hexadecimal literal that mixes digits and letters ("0x1F") is protected.
+- `compare`: "começa a partir de" is a lower bound, not the start of an event, and "começou à falar" is read as "começou a falar". Correcting the accent no longer raises major alerts.
+- `redact`: recorded messages and command lines no longer keep JWTs, private key blocks, environment and JSON secrets, credentials in addresses, headers and cookies, or the tokens of GitLab, npm, PyPI, Hugging Face, Stripe and Google. A user's sentence is removed when four words in a row match, whatever the case, spacing or quotation marks; a path that is the home folder itself no longer leaves the person's name. The privacy gate reads the new provider formats too.
+- Atlas: whether a record is historical no longer depends on today's date. Evidence that ends before 1950 is read only for a period that is as old or that covers it.
+
+### Added
+- Atlas: 97 dated regional records from three public domain works (Costa Rubim 1853, Romaguera Corrêa 1898, Callage 1928). Presence only, never an option to insert. 48 corpus sources.
+- `scripts/human_review_package.py`: the blind review and the holdout request as two self-contained pages, and the summary of the files people send back.
+- `docs/releases/v0.24/PROMISE_MATRIX.md`: one row per original id, checked by a test.
+- Observatory: the dated vocabularies have a table of their own, apart from present use, and the 1.0 gates are read from the new matrix. The referent selector no longer overflows at tablet width.
+
+### Measured
+- Second conference, 240 texts and 11 targeted paragraphs never read before, all six criteria passed: correct accents removed 6 -> 1 (a French quotation, unchanged from before); false alarms 11 -> 6; the same 10 real slips; injected accents seen 186 -> 203 of 206; offline campaign 1,245 of 1,245.
+- First sentence removed, unread text: named in 1 of 117 cases before, 117 after. Corrected accents in 516 published sentences: major alerts 373 -> 21.
+- Sixteen live sessions, all with the right delivery; with and without the Skill tie on six easy tasks. The Skill triggered on 2 of 4 text requests; a wider description fixed that and triggered on a request that is not ours, so it was not adopted.
+- The writer's condensation block stays out (`NOT_ADOPTED`) after two measured attempts.
+
 ## 0.23.0rc1 — release candidate (2026-12-23; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.23/EXECUTION_STATE.md`; plan frozen before the measures in `docs/releases/v0.23/PLAN.md`; results in `docs/releases/v0.23/AUDIT.md`; promise matrix delta in `docs/releases/v0.23/PROMISE_MATRIX.md`.

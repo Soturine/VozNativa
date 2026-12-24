@@ -41,7 +41,7 @@ TEMPLATE_PATH = Path(__file__).resolve().parent / "observatory_template.html"
 # protocol in every version; every other campaign has its own protocol and is shown apart, never summed.
 HISTORY = ROOT / "evals" / "v013" / "observatory_history.json"
 CAMPAIGNS = ROOT / "evals" / "v013" / "observatory_campaigns.json"
-TRACE = ROOT / "docs" / "releases" / "v0.13" / "TRACEABILITY.md"
+TRACE = ROOT / "docs" / "releases" / "v0.24" / "PROMISE_MATRIX.md"          # cumulative since v0.24
 import sys as _sys
 _sys.path.insert(0, str(Path(__file__).resolve().parent))
 from v0105_live_arms import ABLATION, ARMS  # noqa: E402  (one owner for the arm list; Derivanta Engine duplication)
@@ -487,12 +487,12 @@ def build_history(runs: list[tuple[str, str, str, Path]]) -> dict:
 
 
 def _gates_10() -> list[dict]:
-    """The v1.0 gates and their current state, read from the round's traceability matrix."""
+    """The v1.0 gates and their current state, read from the cumulative promise matrix."""
     rows = []
-    for r in _md_table(TRACE, "Gate | Estado atual"):
-        if len(r) >= 3 and re.match(r"\d+\s", r[0]):
-            status = "NOT_APPLICABLE" if re.match(r"N/?A\b", r[1]) else _status(r[1])
-            rows.append({"gate": _inline(r[0]), "state": _inline(r[1]), "missing": _inline(r[2]), "status": status})
+    for r in _md_table(TRACE, "ID | Promessa | Estado | O que mudou"):
+        if len(r) >= 5 and re.fullmatch(r"G\d", r[0]):
+            status = "NOT_APPLICABLE" if r[2] == "N/A" else _status(r[2])
+            rows.append({"gate": _inline(f"{r[0][1:]} {r[1]}"), "state": r[2], "missing": _inline(r[4]), "status": status})
     return rows
 
 
@@ -518,6 +518,7 @@ def _inline(md: str) -> str:
 
 def _status(cell: str) -> str:
     m = re.search(r"\b(PASS|FAIL|PARTIAL|NOT_RUN|BLOCKED|NO_MEASURABLE_GAIN|INCONCLUSIVE|FIXED|OPEN|REFUTED|"
+                  r"MEASURED_SMALL|"
                   r"ACCEPTED_RISK|PENDING)\b", cell)
     return m.group(1) if m else "PENDING"
 
@@ -542,7 +543,17 @@ def context_studio(today: str | None = None) -> dict:
     cov = atlas.coverage()
     places = atlas.places()
     macro_of = {uf: m for m, spec in places["macro_regions"].items() for uf in spec["states"]}
-    rows = atlas.attestations()
+    every = atlas.attestations()
+    # v0.24: a dated vocabulary (1853, 1889, 1898, 1928) is presence without a share. Beside the ALiB numbers it would
+    # read as "0%" of today's use, so it has a table of its own
+    old = [a for a in every if atlas.is_historical(a)]
+    rows = [a for a in every if not atlas.is_historical(a)]
+    dated = {}
+    for a in old:
+        d = dated.setdefault(a["set"], {"id": a["set"], "year": a["period"]["from"], "states": set(), "records": 0,
+                                        "citation": (a.get("source") or {}).get("citation")})
+        d["records"] += 1
+        d["states"].add(a["locality"].get("state"))
     referents = {}
     for a in rows:
         ref = referents.setdefault(a["referent_id"], {"id": a["referent_id"], "referent": a["referent"],
@@ -596,7 +607,8 @@ def context_studio(today: str | None = None) -> dict:
                       "states_without_evidence": cov["states_without_evidence"],
                       "states_with_capital_only": cov["states_with_capital_only"], "note": cov["note"],
                       "referents": sorted(referents.values(), key=lambda r: -len(r["cells"])),
-                      "sets": sorted(sets.values(), key=lambda x: x["id"])},
+                      "sets": sorted(sets.values(), key=lambda x: x["id"]),
+                      "dated": [dict(d, states=sorted(d["states"])) for d in sorted(dated.values(), key=lambda d: d["year"])]},
             "regimes": regimes,
             "genres": {"count": len(catalogue), "families": sorted({g["family"] for g in catalogue}),
                        "entries": [{"id": g["id"], "family": g["family"], "name": g["names"][0]} for g in catalogue]},
