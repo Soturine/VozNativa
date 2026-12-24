@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""The human review of the 1.0 gates as two pages a person opens in a browser, with nothing to install (v0.24 F8).
+
+``voznativa blind-review`` needs Python, a terminal and a signing key: right for a contributor, a wall for a reader
+invited to judge texts. This makes two self-contained HTML files, with no network access:
+
+* ``revisao-cega.html`` (H1): the pairs of a ``blind-tasks`` file, with opaque numbers and no arm name;
+* ``pedidos-novos.html`` (H2): a form in which someone outside the project writes requests for the holdout.
+
+Each page saves a JSON file that the person sends back. The answers are not signed: the summary says so, and counts each
+person by the file they sent. The task file (which names the arms) stays with the maintainer.
+
+    python scripts/human_review_package.py build --tasks tasks.json --out <folder>
+    python scripts/human_review_package.py summary --tasks tasks.json resposta-1.json resposta-2.json
+    python scripts/human_review_package.py holdout pedidos-1.json --out live_tasks.json
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from voznativa.blind import ANSWERS, QUESTIONS  # noqa: E402
+from voznativa.review import content_hash  # noqa: E402
+
+MIN_PAIRS = 30          # C2_HUMAN_REVIEW.md: no claim below this many pairs per question
+MIN_PEOPLE = 2
+
+STYLE = """<style>
+:root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1f2328;--soft:#5d646c;--line:#d5d2ca;--card:#fff;--acc:#1c5d99}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--fg:#e8e6e1;--soft:#a3a9b0;--line:#3a3f45;--card:#1f2226;--acc:#7db7ea}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 Georgia,serif}
+main{max-width:1060px;margin:0 auto;padding:24px 16px 80px}h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.1rem}
+.soft{color:var(--soft)}.text{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:720px){.pair{grid-template-columns:1fr}}
+fieldset{border:1px solid var(--line);border-radius:6px;margin:14px 0;padding:10px 14px}legend{padding:0 6px}
+fieldset label{display:inline-block;margin:4px 18px 4px 0}button,input,textarea{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--acc);border-radius:6px;padding:8px 16px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=text],textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px}
+nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+</style>"""
+
+REVIEW = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão cega de textos</title>%(style)s</head><body><main>
+<h1>Revisão cega de textos</h1>
+<p>Você vai ver um texto original e duas versões, A e B. Para cada par, responda às três perguntas. Não há resposta certa: vale a sua leitura. Se nenhuma diferença importar, escolha empate.</p>
+<p class="soft">São <span id="n"></span> pares. As respostas ficam só neste navegador até você salvar o arquivo no fim e enviá-lo a quem convidou você. Nada é mandado pela internet.</p>
+<p><label for="who">Seu nome ou um apelido (opcional)</label><input type="text" id="who" autocomplete="off"></p>
+<section aria-live="polite"><h2 id="pos"></h2><h2>Original</h2><div class="text" id="o"></div>
+<div class="pair"><div><h2>Texto A</h2><div class="text" id="a"></div></div><div><h2>Texto B</h2><div class="text" id="b"></div></div></div>
+<div id="q"></div><p><label for="note">Comentário (opcional)</label><textarea id="note" rows="2"></textarea></p></section>
+<nav><button id="prev">Anterior</button><button id="next">Próximo</button><button id="save">Salvar arquivo de respostas</button><span id="left" class="soft"></span></nav>
+</main><script id="data" type="application/json">%(data)s</script><script>
+"use strict";const D=JSON.parse(document.getElementById("data").textContent),$=i=>document.getElementById(i),K="vn-review-"+D.package;
+let S={who:"",answers:{},at:0};try{S=JSON.parse(localStorage.getItem(K))||S}catch(e){}
+const keep=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}},done=p=>D.questions.every(q=>(S.answers[p]||{})[q.id]);
+function show(){const p=D.pairs[S.at],r=S.answers[p.id]||{};$("pos").textContent="Par "+(S.at+1)+" de "+D.pairs.length;
+$("o").textContent=p.original;$("a").textContent=p.a;$("b").textContent=p.b;$("note").value=r.note||"";$("q").textContent="";
+for(const q of D.questions){const f=document.createElement("fieldset"),l=document.createElement("legend");l.textContent=q.text;f.append(l);
+for(const [v,t] of [["A","Texto A"],["B","Texto B"],["equal","Empate"],["neither","Nenhum dos dois"]]){const b=document.createElement("label"),i=document.createElement("input");
+i.type="radio";i.name=q.id;i.value=v;i.checked=r[q.id]===v;i.onchange=()=>{(S.answers[p.id]=S.answers[p.id]||{})[q.id]=v;keep();count()};b.append(i," "+t);f.append(b)}$("q").append(f)}
+$("prev").disabled=S.at===0;$("next").disabled=S.at===D.pairs.length-1;count()}
+function count(){const m=D.pairs.filter(p=>!done(p.id)).length;$("left").textContent=m?"Faltam "+m+" pares. Você pode salvar assim mesmo.":"Tudo respondido."}
+$("n").textContent=D.pairs.length;$("who").value=S.who;$("who").oninput=e=>{S.who=e.target.value;keep()};
+$("note").oninput=e=>{const p=D.pairs[S.at].id;(S.answers[p]=S.answers[p]||{}).note=e.target.value;keep()};
+const go=d=>{S.at=Math.max(0,Math.min(D.pairs.length-1,S.at+d));keep();show();window.scrollTo(0,0)};$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+$("save").onclick=()=>{const o={kind:"voznativa.blind_form_answers",package:D.package,reviewer:S.who.trim(),answers:S.answers},u=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:"application/json"})),x=document.createElement("a");
+x.href=u;x.download="respostas-revisao.json";x.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};show();
+</script></body></html>"""
+
+HOLDOUT = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedidos novos de revisão de texto</title>%(style)s</head><body><main>
+<h1>Pedidos novos de revisão de texto</h1>
+<p>Escreva pedidos como você faria a alguém que revisa ou adapta textos em português do Brasil. Eles vão testar uma ferramenta que ainda não os viu, então escreva do seu jeito, sem perguntar como a ferramenta funciona.</p>
+<ul><li>Varie: mensagem, e-mail, trabalho escolar, legenda, aviso, conto, texto técnico.</li>
+<li>Inclua alguns textos que já estão bons e não precisam de mudança.</li>
+<li><strong>Invente os textos.</strong> Não use mensagens reais, nomes de conhecidos, documentos de trabalho nem texto copiado.</li></ul>
+<p class="soft">Dez pedidos já ajudam. Tudo fica neste navegador até você salvar o arquivo e enviá-lo a quem convidou você.</p>
+<div id="list"></div><nav><button id="add">Acrescentar pedido</button><button id="save">Salvar arquivo de pedidos</button><span id="msg" class="soft" aria-live="polite"></span></nav>
+</main><script>"use strict";const $=i=>document.getElementById(i),K="vn-holdout";let L=[{}];try{L=JSON.parse(localStorage.getItem(K))||L}catch(e){}
+const F=[["request","O que você pede",2],["text","O texto",5],["keep","O que não pode mudar nem sumir (um item por linha, copiado do texto)",2],["wrong","O que seria um erro no resultado (em suas palavras)",2]];
+const keep=()=>{try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}};
+function show(){$("list").textContent="";L.forEach((r,n)=>{const f=document.createElement("fieldset"),g=document.createElement("legend");g.textContent="Pedido "+(n+1);f.append(g);
+for(const [k,t,h] of F){const p=document.createElement("p"),l=document.createElement("label"),a=document.createElement("textarea");a.rows=h;a.id=k+n;a.value=r[k]||"";a.oninput=()=>{r[k]=a.value;keep()};l.htmlFor=a.id;l.textContent=t;p.append(l,a);f.append(p)}
+const p=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.checked=!!r.good;c.onchange=()=>{r.good=c.checked;keep()};p.append(c," Este texto já está bom: o certo é não mexer");f.append(p);$("list").append(f)})}
+$("add").onclick=()=>{L.push({});keep();show();$("request"+(L.length-1)).focus()};
+$("save").onclick=()=>{const r=L.filter(x=>(x.request||"").trim()&&(x.text||"").trim());if(!r.length){$("msg").textContent="Escreva ao menos um pedido com o texto.";return}
+const u=URL.createObjectURL(new Blob([JSON.stringify({kind:"voznativa.holdout_requests",requests:r},null,1)],{type:"application/json"})),x=document.createElement("a");x.href=u;x.download="pedidos-novos.json";x.click();setTimeout(()=>URL.revokeObjectURL(u),1000);$("msg").textContent=r.length+" pedidos salvos."};show();
+</script></body></html>"""
+
+
+def form_pairs(tasks: dict) -> tuple[str, list[dict]]:
+    """The package id and the pairs as the reviewer sees them: opaque numbers, never the arm or the task name."""
+    pairs = [{"id": f"p{n:02}", "original": t["original"], "a": t["a"]["text"], "b": t["b"]["text"]}
+             for n, t in enumerate(tasks["tasks"], 1)]
+    return content_hash(json.dumps(pairs, ensure_ascii=False, sort_keys=True))[:16], pairs
+
+
+def build(tasks: dict) -> dict[str, str]:
+    package, pairs = form_pairs(tasks)
+    data = {"package": package, "pairs": pairs, "questions": [{"id": i, "text": t} for i, t in QUESTIONS]}
+    embedded = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")     # no tag can close the data block
+    return {"revisao-cega.html": REVIEW % {"style": STYLE, "data": embedded},
+            "pedidos-novos.html": HOLDOUT % {"style": STYLE}}
+
+
+def _interval(wins: int, n: int) -> list[float]:
+    """Wilson 95% interval of a proportion."""
+    z, p = 1.96, wins / n
+    mid, half = p + z * z / (2 * n), z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return [round((mid - half) / (1 + z * z / n), 3), round((mid + half) / (1 + z * z / n), 3)]
+
+
+def summary(tasks: dict, files: list[dict]) -> dict:
+    """Per pair of arms and question. One vote per pair: the reviewers' majority, a tie of votes counted as a tie."""
+    package, pairs = form_pairs(tasks)
+    arms = {p["id"]: (t["a"]["arm"], t["b"]["arm"]) for p, t in zip(pairs, tasks["tasks"])}
+    rejected, seen, votes = [], set(), {}
+    for n, f in enumerate(files):
+        digest = content_hash(json.dumps(f.get("answers"), ensure_ascii=False, sort_keys=True))
+        reason = ("not an answer file" if f.get("kind") != "voznativa.blind_form_answers" else
+                  "answers to another package" if f.get("package") != package else
+                  "the same answers were already counted" if digest in seen else None)
+        if reason:
+            rejected.append({"file": n, "reason": reason})
+            continue
+        seen.add(digest)
+        for pid, answer in f["answers"].items():
+            for qid, _ in QUESTIONS:
+                if pid in arms and answer.get(qid) in ANSWERS.values():
+                    votes.setdefault((pid, qid), []).append(answer[qid])
+    table: dict[str, dict] = {}
+    agree = both = 0
+    for (pid, qid), vs in sorted(votes.items()):
+        both += len(vs) > 1
+        agree += len(vs) > 1 and len(set(vs)) == 1
+        top = Counter(vs).most_common(2)
+        choice = "equal" if len(top) > 1 and top[0][1] == top[1][1] else top[0][0]
+        a, b = arms[pid]
+        x, y = sorted((a, b))
+        cell = table.setdefault(f"{x} x {y}", {}).setdefault(qid, {x: 0, y: 0, "equal": 0, "neither": 0, "pairs": 0})
+        cell["pairs"] += 1
+        cell[{"A": a, "B": b}.get(choice, choice)] += 1
+    enough = False
+    for name, questions in table.items():
+        x, y = name.split(" x ")
+        for cell in questions.values():
+            decided = cell[x] + cell[y]
+            if cell["pairs"] >= MIN_PAIRS and len(seen) >= MIN_PEOPLE and decided:
+                cell[f"share_{x}"], cell["interval_95"] = round(cell[x] / decided, 3), _interval(cell[x], decided)
+                enough = True
+    return {"kind": "voznativa.blind_form_summary", "package": package, "people": len(seen), "rejected": rejected,
+            "by_arms": table, "answered_by_more_than_one": both, "unanimous": agree,
+            "status": "MEASURED" if enough else "PILOT",
+            "note": f"unsigned files, one person per file as far as this can tell; no share below {MIN_PAIRS} pairs and "
+                    f"{MIN_PEOPLE} people: a pilot reads the protocol, it does not rank the arms"}
+
+
+def holdout(files: list[dict]) -> dict:
+    """Requests of the form as a task file for ``v014_live_campaign.py --tasks``."""
+    tasks, problems = [], []
+    for f in files:
+        for r in f.get("requests") or []:
+            tid = f"LH-{len(tasks) + 1:03}"
+            keep = [k.strip() for k in (r.get("keep") or "").splitlines() if k.strip()]
+            lost = [k for k in keep if k not in r["text"]]
+            if lost:
+                problems.append({"task": tid, "not_in_the_text": len(lost)})
+            checks = {"keep": [k for k in keep if k in r["text"]]}
+            if r.get("good"):
+                checks["unchanged"] = True
+            tasks.append({"id": tid, "expect": "no_change" if r.get("good") else "edit", "request": r["request"].strip(),
+                          "text": r["text"], "checks": checks, "wrong": (r.get("wrong") or "").strip()})
+    return {"kind": "voznativa.live_tasks", "tasks": tasks, "problems": problems,
+            "note": "holdout written by people outside the project; freeze it in a commit before any session and never "
+                    "use it to develop"}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="command", required=True)
+    b = sub.add_parser("build")
+    b.add_argument("--tasks", required=True)
+    b.add_argument("--out", required=True)
+    s = sub.add_parser("summary")
+    s.add_argument("--tasks", required=True)
+    s.add_argument("answers", nargs="+")
+    h = sub.add_parser("holdout")
+    h.add_argument("requests", nargs="+")
+    h.add_argument("--out", required=True)
+    args = ap.parse_args(argv)
+    read = lambda p: json.loads(Path(p).read_text(encoding="utf-8-sig"))
+    if args.command == "build":
+        out = Path(args.out)
+        out.mkdir(parents=True, exist_ok=True)
+        for name, html in build(read(args.tasks)).items():
+            (out / name).write_text(html, encoding="utf-8", newline="\n")
+            print(out / name)
+    elif args.command == "summary":
+        print(json.dumps(summary(read(args.tasks), [read(p) for p in args.answers]), ensure_ascii=False, indent=1))
+    else:
+        data = holdout([read(p) for p in args.requests])
+        Path(args.out).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(json.dumps({"tasks": len(data["tasks"]), "problems": data["problems"]}))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
