@@ -43,8 +43,16 @@ Vale a regra de parada da v0.22: só vira correção o padrão com três ou mais
 | T2 | P0 | plano congelado antes da primeira medida | DONE | [PLAN.md](PLAN.md), `88edaa6` |
 | T3 | P0 | crase antes de palavra em -ar/-er/-ir: separar o verbo do adjetivo e do nome | DONE (código) | `9f4c4f7`, segunda tentativa; causa: `_CRASE` toma toda palavra com essas terminações por infinitivo, e a exceção da v0.22 toma por adjetivo toda palavra seguida de feminino |
 | T4 | P0 | primeira conferência: código congelado contra o novo | DONE | `88edaa6` contra `9f4c4f7`: 5 de 6 critérios passam; o 6 falha pela letra (1 caso em `crase-speech`, um nome); dano novo em "à super terça-feira" |
-| T5 | P0 | "super" e nomes estrangeiros em -er: corrigir | READY | plano em [PLAN_2.md](PLAN_2.md) |
-| T6 | P0 | segunda conferência, em conjunto novo | READY | regra em `scripts/v024_build_second_conference.py` |
+| T5 | P0 | "super" e nomes estrangeiros em -er: corrigir | DONE (código) | `a26ea4a`; plano em [PLAN_2.md](PLAN_2.md) |
+| T6 | P0 | segunda conferência, em conjunto novo | IN_PROGRESS | `news-twelfth` conferido uma vez (`5820a76`); ciência em coleta, regra em `scripts/v024_build_second_conference.py` |
+| F1 | P0 | trecho apagado nas pontas do texto | DONE (código) | `efa5889`; falta medir em texto não lido ([PLAN_3.md](PLAN_3.md)) |
+| F2 | P0 | literal hexadecimal ("0x1F") sem proteção | READY | [PLAN_3.md](PLAN_3.md) |
+| F3 | P0 | redação de segredos e de texto do usuário: sonda sintética e correção | READY | [PLAN_3.md](PLAN_3.md) |
+| F4 | P1 | atlas: "histórico" depende do relógio | READY | [PLAN_3.md](PLAN_3.md) |
+| F5 | P1 | atlas: vocabulários datados de 1853, 1898 e 1928 | READY | textos em `~/.voznativa/atlas-sources-v024`; Amadeu Amaral (1920) sem cópia acessível |
+| F6 | P0 | B4 condensação: rubrica registrada antes e medida, ou bloqueio mantido com o motivo | READY | — |
+| F7 | P1 | tarefas ao vivo no Claude Code: positiva, sem acionamento e com abstenção | READY | — |
+| F8 | P0 | matriz de promessas única e cumulativa; pacote H1/H2 atualizado | READY | — |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | herdado |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
 | H3 | — | herdados sem mudança: B4 condensação; B9 Codex e Gemini; composto sem hífen com substantivo; P3 do planner com uma pista fraca sozinha; fontes licenciadas de conversa, comunidades digitais e regionalidade entre 1889 e 1994 | BLOCKED (medição; hosts; léxico; fonte) | herdado |
@@ -57,3 +65,5 @@ Vale a regra de parada da v0.22: só vira correção o padrão com três ou mais
 - 23/12/2026: T1. A janela de ciência de 2014 não serve: 139 artigos decididos, nenhum aproveitado, porque as páginas usam uma marcação antiga, sem a seção de discussão que a regra lê. Nenhum texto foi lido nem guardado. A janela passa a ser 2025, nunca usada, e o conjunto se chama `science-2025` onde o plano diz `science-2014`. O script de medida muda só nesse nome; o código congelado do produto continua `88edaa6`.
 - 23/12/2026: T4. Primeira conferência em 252 textos: crases certas tiradas pela correção automática, 6 no congelado e 1 no novo; falsos alarmes, 11 e 6; erros reais apontados, 7 e 8. O critério 6 falha pela letra, e "à super terça-feira" é dano novo.
 - 24/12/2026: o mantenedor decidiu corrigir "super" e conferir de novo em texto novo, e autorizou a tag e a pre-release se a CI passar. Plano e regra da segunda conferência registrados antes da correção.
+- 24/12/2026: T5 e T6. Correção em `a26ea4a`; `news-twelfth` conferido uma vez, sem nenhum critério falhando nele.
+- 24/12/2026: o mantenedor ampliou o mandato da rodada (fidelidade, privacidade, atlas, condensação, matriz e pacote humano), tudo dentro da v0.24. Fila F1 a F8 e critérios em [PLAN_3.md](PLAN_3.md), antes das correções.
