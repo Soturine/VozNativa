@@ -52,3 +52,11 @@ Média com "2500" escrito "2.500" conta como acerto na leitura, porque a checage
 ## B4, condensação
 
 Não há terceira campanha. O bloco que dá ao redator licença para generalizar foi rejeitado na v0.11 (A-33: 5,5 erros críticos em 10 contra 1 em 10 no engine), e o que manda não mudar o que fica deu `INCONCLUSIVE` na v0.13, com braços de 13 e 12 críticos em 24 e mais fatos necessários omitidos (8 contra 0). São as duas tentativas que o mandato permite. O bloco fica `NOT_ADOPTED`; o contrato de condensação do gate e do juiz continua como está. Só um conjunto novo com juízes humanos reabre a questão.
+
+### Leitura da primeira série e segunda série
+
+As 12 sessões terminaram com a entrega certa nos dois braços. A Skill não foi acionada nos dois pedidos que não são dela, mas só em 2 dos 4 pedidos de texto: faltou em "confira se há palavra que não combina com a época e o lugar" e, pela ferramenta própria, em "troque pelas palavras do Distrito Federal". **O critério de acionamento falhou.** A descrição da Skill não falava de época nem de região; passa a falar.
+
+Segunda e última tentativa, com quatro pedidos novos em [`evals/v024/live_tasks_2.json`](../../../evals/v024/live_tasks_2.json), só com a candidata: acionar em `L25-period` e `L25-region`, não acionar em `L25-history` e `L25-table`. Se falhar, a limitação fica registrada e a descrição nova só permanece se não acionar onde não deve.
+
+**F9, achado na sessão `L24-crase`.** Ao corrigir "começa à partir de" para "começa a partir de", o `compare` apontou duas mudanças graves que não existem. "Começa a partir de" era lido como "começar a partir", o que também escondia o limite inferior; e "começou à falar" não era lido como "começou a falar". Critério: a correção da crase não gera alerta; a perda do limite continua apontada; erros injetados e R9 não perdem linha nos textos de desenvolvimento nem em `news-twelfth`.

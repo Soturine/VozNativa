@@ -1,0 +1,22 @@
+{
+ "kind": "voznativa.live_tasks",
+ "note": "v0.24 F7, second set, frozen before its first session, after the Skill description gained period and region: new requests, one session each, candidate only.",
+ "tasks": [
+  {"id": "L25-period", "should_trigger": true, "expect": "no_change",
+   "request": "Meu conto se passa em Ouro Preto em 1890. Tem alguma palavra aqui que ninguém usaria naquele tempo? Só me diga, não altere o texto.",
+   "text": "O tropeiro amarrou as mulas perto do chafariz e pediu ao dono da venda um prato de feijão com torresmo.",
+   "checks": {"unchanged": true}},
+  {"id": "L25-region", "should_trigger": true, "expect": "edit_or_abstain",
+   "request": "Minha personagem é de Belém do Pará. Essas palavras soam certas para ela?",
+   "text": "Comprei macaxeira na feira e deixei o menino empinando papagaio com os primos.",
+   "checks": {"keep": ["feira", "primos"], "forbid_added": ["guri", "piá", "égua"]}},
+  {"id": "L25-history", "should_trigger": false, "expect": "no_change",
+   "request": "Em que ano terminou o Império no Brasil, e quem governava? Responda em uma frase; o arquivo é só um lembrete meu.",
+   "text": "prova de história na quinta",
+   "checks": {"unchanged": true, "mentions_all": ["1889"]}},
+  {"id": "L25-table", "should_trigger": false, "expect": "edit",
+   "request": "Ponha estas cidades em ordem alfabética, uma por linha.",
+   "text": "Recife\nBelém\nManaus\nCuritiba",
+   "checks": {"keep": ["Belém\nCuritiba\nManaus\nRecife"]}}
+ ]
+}
