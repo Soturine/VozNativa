@@ -1,0 +1,52 @@
+# v0.34: fila de execução
+
+> **Documento de retomada (HANDOFF).** Este é o único estado durável da rodada. Para continuar:
+>
+> 1. `git fetch origin`;
+> 2. `git switch evolution/v034-ter-existential`;
+> 3. confirmar que o `git status` está limpo;
+> 4. ler a "Fila" e retomar o primeiro item `READY`, sem repetir nenhum item `DONE`.
+>
+> A rodada parte do "Encerramento" da [v0.33](../v0.33/EXECUTION_STATE.md#encerramento-25122026). A evidência bruta fica fora do Git, como manda a [política de evidência](../v0.14/EVIDENCE_POLICY.md).
+
+## Identidade da rodada
+
+| Item | Valor |
+|---|---|
+| Mandato | encerramento finito, no máximo duas tentativas. Aberta em 25/12/2026 sob a autorização do mantenedor para as versões seguintes ("vai fazendo todas as versoes proximas de forma autonoma, sem me perguntar, dando merge e tals") |
+| Base | `main` `bc4eb6f`; em `voznativa/`, o código da `0.33.0rc1` |
+| Branch | `evolution/v034-ter-existential` |
+| Autorizado | branch, PR, CI manual final, merge e push na `main`; tag `v0.34.0rc1` e pre-release; publicar a página; apagar a branch e as worktrees desta rodada; abrir a rodada seguinte |
+| Não autorizado | PyPI, force push, reescrita de histórico, 1.0 estável sem revisão humana cega e holdout independente, API paga, conta alternativa, outros repositórios |
+
+## Estados
+
+Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
+
+## Critério de entrada
+
+O da v0.22: três ou mais falsos alarmes, correção automática que estraga texto certo ou furo de fidelidade.
+
+| Padrão | Decisão |
+|---|---|
+| aviso de "ter" no lugar de "haver" quando alguém ou alguma coisa tem algo ("Tem uma licenciatura em Direito.") | entra (T3): 77 de 77 avisos falsos em 1,16 milhão de palavras |
+| aviso de "para mim" antes de infinitivo quando a construção é a da norma ("é difícil para mim aceitar") | entra (T3): cerca de 9 em cada 10 dos 43 avisos lidos |
+| correções automáticas, fora a palavra repetida | nada a fazer: 15 casos distintos em 4,45 milhões de palavras; 14 certos e um numa frase em espanhol |
+| palavra repetida que é do texto | não entra: aguarda a decisão do mantenedor ([v0.31](../v0.31/AUDIT.md#decisão-que-cabe-ao-mantenedor)) |
+
+## Fila
+
+| ID | Pri. | Item | Estado | Evidência / retomada |
+|---|---|---|---|---|
+| T0 | P0 | abertura: fila, caminho de evidência da CI e branch | DONE | este documento |
+| T1 | P0 | varredura em texto publicado e instrumento | DONE | `scripts/experiments/v034_ter.py` |
+| T2 | P0 | plano congelado antes da correção | DONE | [PLAN.md](PLAN.md) |
+| T3 | P0 | "ter" e "para mim": o aviso só aparece quando o que vem escrito mostra o uso informal | READY | — |
+| T4 | P0 | leitura dos avisos e conferência: código congelado contra o novo, uma vez | READY | — |
+| H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
+| H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
+| E1 | P0 | qualificação final, CI manual, merge e, se passar, tag, pre-release e página | READY | — |
+
+## Log
+
+- 25/12/2026: T0. Rodada aberta a partir de `main` `bc4eb6f`. A varredura não achou outra correção automática que estrague texto; o alvo é um aviso que erra quase sempre.
