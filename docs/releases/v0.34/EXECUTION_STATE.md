@@ -41,7 +41,7 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 | T0 | P0 | abertura: fila, caminho de evidência da CI e branch | DONE | este documento |
 | T1 | P0 | varredura em texto publicado e instrumento | DONE | `scripts/experiments/v034_ter.py` |
 | T2 | P0 | plano congelado antes da correção | DONE | [PLAN.md](PLAN.md) |
-| T3 | P0 | "ter" e "para mim": o aviso só aparece quando o que vem escrito mostra o uso informal | READY | — |
+| T3 | P0 | "ter" e "para mim": o aviso só aparece quando o que vem escrito mostra o uso informal | DONE (1ª tentativa) | `evals/test_v034_ter_para_mim.py`; aguarda a conferência |
 | T4 | P0 | leitura dos avisos e conferência: código congelado contra o novo, uma vez | READY | — |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
@@ -50,3 +50,4 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 ## Log
 
 - 25/12/2026: T0. Rodada aberta a partir de `main` `bc4eb6f`. A varredura não achou outra correção automática que estrague texto; o alvo é um aviso que erra quase sempre.
+- 25/12/2026: T3, primeira tentativa, congelada antes de abrir as fontes da conferência; 16 casos de teste falham no código congelado. Suíte: 2.052 passam, 3 pulados.

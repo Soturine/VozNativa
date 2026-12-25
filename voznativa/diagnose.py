@@ -545,9 +545,29 @@ _SUBJUNCTIVE_FIX = {"seje": "seja", "sejem": "sejam", "esteje": "esteja", "estej
 _MENAS = re.compile(r"\b(menas)\b", re.I)
 # "pra mim fazer": the standard asks "para eu fazer", but "difícil para mim aceitar" is grammatical
 # (for me, to accept): never formal_error, only context-dependent or an informal variant.
-_PARA_MIM = re.compile(r"\b(pr?a(?:ra)?\s+mim)\s+([^\W\d_]+(?:ar|er|ir|or))\b", re.I)
+# v0.34 T3: "por" is a preposition, and "prazer" and the like are nouns.
+_PARA_MIM = re.compile(r"\b(pr?a(?:ra)?\s+mim)\s+(?!(?:por|prazer|dever|lugar|lazer|calor|amor|melhor|pior|maior|menor)\b)([^\W\d_]+(?:ar|er|ir|or|ôr))\b", re.I)
+# v0.34 T3: said of the infinitive ("é difícil para mim aceitar", "foi uma honra para mim conhecer"), the form is the standard one
+_EVALUATED = re.compile(
+    r"\b(?:(?:d|dif)[ií]c(?:il|eis)|dificílim[oa]|f[áa]c(?:il|eis)|imposs[ií]ve(?:l|is)|poss[ií]ve(?:l|is)|important(?:e|íssimo)|necess[áa]ri[oa]|"
+    r"[úu]til|in[úu]til|boa|bom|ótim[oa]|melhor|pior|ruim|triste|duro|dura|penos[oa]|doloros[oa]|agrad[áa]vel|desagrad[áa]vel|estranh[oa]|"
+    r"natural|normal|comum|especial|essencial|fundamental|crucial|interessante|gratificante|emocionante|indiferente|complicad[oa]|simples|"
+    r"honra|honros[oa]|prazer|prazeros[oa]|sonho|surpresa|desafio|alegria|al[íi]vio|privil[ée]gio|orgulho|vergonha|desventura|infort[úu]nio|crime|"
+    r"tortura|sofrimento|satisfaç[ãa]o|felicidade|esmagadora?|perfeit[oa]|suficiente|conveniente|imperativo|cansativ[oa]|constrangedora?)"
+    r"(?:\s+[^\W\d_]+){0,2}[,\s]+$", re.I)
 # sentence-initial existential "ter" ("Tem muita gente na fila"); not "tem que/de", "tem razão".
 _TER_EXIST = re.compile(r"^(Tem|Tinha|Teve)\s+(?!que\b|de\b|razão\b|certeza\b|como\b|sido\b)([^\W\d_]+)")
+# v0.34 T3: at the start of a sentence "Tem" is nearly always somebody having something ("Tem uma licenciatura em Direito."). It is
+# "haver" when what follows shows it: people, a bare noun with "que", something going on, or a place that ends the sentence.
+_TER_SHOWS = re.compile(
+    r"^(?:Tem|Tinha|Teve)\s+(?!(?:[^\W\d_]*[ai]d(?:o|os|as)|visto|dito|feito|posto|escrito|vindo|aberto|coberto|descoberto|estado)\b)(?:"
+    r"(?:(?:muit|tant|pouc|algum|cert|out?r)[oa]s?\s+|(?:mais|bastante|até|também|ainda|só|sempre|aí|umas?|uns)\s+){0,2}"
+    r"(?:(?:gente|pessoas|algu[ée]m|ningu[ée]m|quem)\b|(?:vez(?:es)?|dias?|horas?|momentos?|lugar(?:es)?|casos?)\s+(?:que|em\s+que|onde)\b)"
+    r"|(?!(?:medo|receio|esperanças?|impressão|sensação|certeza|vontade|consciência|noção|ideia|mais|menos|muit[oa]|pouc[oa]|tudo|algo|direito|fé|"
+    r"tant[oa]|prova|cuidado|sorte|pena|ainda|também|agora|hoje|mesmo|então|inclusive|sempre|[oa]s?)\b)[^\W\d_]+\s+(?:que|querendo|achando|"
+    r"dizendo|falando|reclamando)\b"
+    r"|algo\s+(?:(?:de\s+|muito\s+)?(?:errado|estranho|diferente)|acontecendo|rolando|que)\b"
+    r"|(?:[^\W\d_]+\s+){1,5}?(?:aí|ali|aqui|lá|rolando|acontecendo)\s*(?:[,.!?…]|$))", re.I)
 _A_GENTE = re.compile(r"\b(a gente)\s+([^\W\d_]+mos)\b", re.I)
 _A_GENTE_NOT_VERB = frozenset({"mesmos", "todos", "ramos", "anos", "mesmas"})
 # v0.11 CP5 (V011-GAP-01): stressed 'nós'/'nóis' as subject with a third-person singular verb.
@@ -798,15 +818,15 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                 "Menos" if word[:1].isupper() else "menos")
         for m in _PARA_MIM.finditer(s.text):
             start, end = s.start + m.start(), s.start + m.end()
-            if artistic:
+            if artistic or _EVALUATED.search(s.text[:m.start()]):
                 continue
             cls = "legitimate_choice" if informal else "possible_contextual_error"
             out.append(_d(cls, "para_mim_infinitive", "info", "medium", start, end, m.group(0),
                           f"'{m.group(1)} {m.group(2)}': before an infinitive the standard uses 'eu' as its subject; "
-                          "'pra mim' is a widespread spoken form (and 'difícil para mim aceitar' is grammatical)",
+                          "'pra mim' is a widespread spoken form",
                           "form only", "suggest" if not informal else "preserve"))
         m = _TER_EXIST.match(s.text)
-        if m and not artistic:
+        if m and not artistic and _TER_SHOWS.match(s.text):
             cls = "legitimate_choice" if informal else "style_preference"
             out.append(_d(cls, "ter_existential", "info", "medium", s.start + m.start(1), s.start + m.end(1),
                           m.group(1), "existential 'ter': common Brazilian Portuguese; formal writing tends to "
