@@ -39,7 +39,7 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 | T0 | P0 | abertura: fila, caminho de evidência da CI e branch | DONE | este documento |
 | T1 | P0 | varredura das correções automáticas em texto publicado e instrumento | DONE | `scripts/experiments/v032_impersonal.py` |
 | T2 | P0 | plano congelado antes da correção | DONE | [PLAN.md](PLAN.md) |
-| T3 | P0 | "fazer" e "haver": o plural certo não é corrigido sozinho | DONE | teste vermelho antes: 31 casos falham no código congelado |
+| T3 | P0 | "fazer" e "haver": o plural certo não é corrigido sozinho | DONE | 1ª tentativa `3b15fad` reprovada; 2ª congelada com o [PLAN_2.md](PLAN_2.md) |
 | T4 | P0 | leitura das correções e conferência: código congelado contra o novo, uma vez | READY | — |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
@@ -48,3 +48,6 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 ## Log
 
 - 25/12/2026: T0. Rodada aberta a partir de `main` `e885a8e`. O alvo herdado (trecho estrangeiro) foi trocado depois da varredura do T1: ele só aparece com erro injetado, e este aparece em texto publicado.
+- 25/12/2026: T3, primeira tentativa, em `3b15fad`; 31 casos de teste falham no código congelado. Suíte: 2.043 passam, 3 pulados.
+- 25/12/2026: T4, metade `conf`, **reprovada**: 196 correções lidas em `3a923ef`, 42 estragam plural certo. "Fazer": 13 de 13 poupados. "Haver": 6 de 29 (mínimo 35%); 23 de 176 correções ainda estragam (máximo 8%).
+- 25/12/2026: T3, segunda tentativa, congelada com o [PLAN_2.md](PLAN_2.md).

@@ -6,7 +6,11 @@ Every page of ten dumps of 01/12/2026 is searched. ``half`` splits the pages by 
 any time; ``conf`` is read once, after the plan and the code are frozen. ``READ`` lists pages of either half whose cases were
 seen in the scan that found the problem: they are left out of ``conf``.
 
-    python scripts/experiments/v032_impersonal.py collect --half dev|conf --out <file outside the checkout>
+``second`` is the conference of the second attempt (PLAN_2.md): two Wikipedia dumps and the scanned pages of Wikisource
+(namespace 106), whole, none of them opened before. ``--seen`` drops a case whose words are already in an earlier file: a
+scanned page may also exist as a text of the main namespace.
+
+    python scripts/experiments/v032_impersonal.py collect --half dev|conf|second [--seen <file>] --out <file outside the checkout>
     python scripts/experiments/v032_impersonal.py measure --code <checkout> --cases <file> --out <file>
 """
 from __future__ import annotations
@@ -34,6 +38,9 @@ DUMPS = {"ptwiki2": "ptwiki-20261201-pages-articles2.xml-p105696p513712.bz2",
          "ptwikiversity": "ptwikiversity-20261201-pages-articles.xml.bz2",
          "ptwikiquote": "ptwikiquote-20261201-pages-articles.xml.bz2",
          "ptwikivoyage": "ptwikivoyage-20261201-pages-articles.xml.bz2"}
+SECOND = {"ptwiki5a": ("ptwiki-20261201-pages-articles5.xml-p2880805p4380804.bz2", "0", "d049e2e808032a31177b205e8731ff2604e26f70"),
+          "ptwiki1": ("ptwiki-20261201-pages-articles1.xml-p1p105695.bz2", "0", "80fff563acf52fe8ffba7cf63dd18dddb02266f0"),
+          "ptwikisource106": ("ptwikisource-latest-pages-articles.xml.bz2", "106", "f0c03305246abff7581172052b4573396919928d")}
 READ = frozenset(
     "ptwiki3:540721 ptwikinews:10376 ptwikinews:21567 ptwikinews:41372 ptwikisource:11430 ptwikisource:11431 "
     "ptwikisource:11432 ptwikisource:11433 ptwikisource:11434 ptwikisource:11440 ptwikisource:11441 ptwikisource:11443 "
@@ -58,12 +65,15 @@ def _collect(job: tuple[str, str]) -> tuple[str, dict, list[dict]]:
     sys.path[:0] = [str(HERE.parent), str(HERE)]
     from v030_doubled import _clean
     n, cases = Counter(), []
-    for _, page in ElementTree.iterparse(bz2.open(DUMP_DIR / DUMPS[site])):
+    name, space, sha1 = SECOND[site] if wanted == "second" else (DUMPS[site], "0", None)
+    if sha1 and hashlib.sha1((DUMP_DIR / name).read_bytes()).hexdigest() != sha1:
+        raise SystemExit(f"{name} is not the dump this rule names")
+    for _, page in ElementTree.iterparse(bz2.open(DUMP_DIR / name)):
         if not page.tag.endswith("}page"):
             continue
-        if page.find("{*}ns").text == "0" and page.find("{*}redirect") is None:
+        if page.find("{*}ns").text == space and page.find("{*}redirect") is None:
             pageid, source = page.find("{*}id").text, page.find("{*}revision/{*}text").text or ""
-            if half(site, pageid) == wanted and not (wanted == "conf" and f"{site}:{pageid}" in READ):
+            if wanted == "second" or half(site, pageid) == wanted and not (wanted == "conf" and f"{site}:{pageid}" in READ):
                 n["pages"] += 1
                 if PLURAL.search(source):
                     paragraphs, at = _clean(source).split("\n\n"), 0
@@ -78,6 +88,11 @@ def _collect(job: tuple[str, str]) -> tuple[str, dict, list[dict]]:
         page.clear()
     n["cases"] = len(cases)
     return site, dict(n), cases
+
+
+def _words_around(case: dict) -> str:
+    """The letters around the verb, without spelling of spaces and marks: the same passage twice reads the same."""
+    return "".join(re.findall(r"[^\W\d_]", case["text"][max(0, case["start"] - 50):case["end"] + 50].lower()))[15:-15]
 
 
 def _measure(chunk: list[dict]) -> list[list]:
@@ -95,7 +110,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="command", required=True)
     c = sub.add_parser("collect")
-    c.add_argument("--half", choices=("dev", "conf"), required=True)
+    c.add_argument("--half", choices=("dev", "conf", "second"), required=True)
+    c.add_argument("--seen", type=Path)
     m = sub.add_parser("measure")
     m.add_argument("--code", required=True)
     m.add_argument("--cases", type=Path, required=True)
@@ -103,11 +119,17 @@ def main(argv=None) -> int:
         p.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
     if a.command == "collect":
-        cases, sites = [], sorted(DUMPS, key=lambda s: -(DUMP_DIR / DUMPS[s]).stat().st_size)
+        cases, sites = [], list(SECOND) if a.half == "second" else sorted(
+            DUMPS, key=lambda s: -(DUMP_DIR / DUMPS[s]).stat().st_size)
         with ProcessPoolExecutor(5) as pool:
             for site, counts, found in pool.map(_collect, [(s, a.half) for s in sites]):
                 print(site, counts, flush=True)
                 cases += found
+        if a.seen:
+            seen = " ".join(_words_around(c) for c in json.loads(a.seen.read_text(encoding="utf-8")))
+            fresh = [c for c in cases if _words_around(c) not in seen]
+            print("already seen:", len(cases) - len(fresh))
+            cases = fresh
         a.out.write_text(json.dumps(cases, ensure_ascii=False), encoding="utf-8")
         return 0
     sys.path.insert(0, a.code)

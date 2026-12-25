@@ -435,13 +435,21 @@ _HAVER_EXIST = re.compile(
 # quantifier ("Houveram atrasos"); the exceptions are "houveram de/por bem" and the auxiliary + participle.
 _HAVER_ALWAYS = re.compile(r"\b(houveram|haverão|hajam)\s+(?!de\b|por\b)([^\W\d_]+)", re.I)
 _PARTICIPLE = re.compile(r"(?:ado|ada|ados|adas|ido|ida|idos|idas|ito|ita|eito|osto|erto)$", re.I)
-# v0.32 T3: "haver" that is not "existir": the wish "bem hajam", and the auxiliary, also with a word or a subject between
-# ("hajam concluído", "hajam legitimamente recusado", "hajam os alunos terminado", "haverão te ouvir")
+# v0.32 T3: "haver" that is not "existir": the wish "bem hajam", and the auxiliary, also with words between ("hajam concluído",
+# "hajam legitimamente recusado", "haviam alguns alunos saído", "haverão te ouvir", "houveram os reis de partir")
 _WISH_BEFORE = re.compile(r"\b(?:bem|mal)[ \t]+$", re.I)
 _HAVER_AUXILIARY = re.compile(
-    r"\s+(?:(?:me|te|se|lhes?|nos|vos)\s+[^\W\d_]+[aeio]r\b"
-    r"|(?:[ao]s\s+[^\W\d_]+\s+|[^\W\d_]+mente\s+|(?:já|sempre|também|ainda|nunca|depois)\s+)?"
-    r"(?!devido\b|mercado\b|estado\b|lado\b)(?:[^\W\d_]+(?:ado|[ií]do)|visto|dito|feito|posto|escrito|aberto|vindo|ganho|gasto|pago)\b)", re.I)
+    r"\s+(?:(?:me|te|se|lhes?|nos|vos)\s+[^\W\d_]+[aeio]r\b|d['’]"
+    r"|(?:[oa]s\s+(?:[^\W\d_]+s\s+){1,4}|(?:já|sempre|também|ainda|então|logo)\s+)?(?:de|que)\s+[^\W\d_]+[aeio]r\b"
+    r"|(?:[^\W\d_]+s\s+){0,3}(?:(?:[^\W\d_]+mente|já|sempre|também|ainda|nunca)\s+)?"
+    r"(?!(?:devido|mercado|estado|lado|sentido)\b)(?:[^\W\d_]+(?:ado|[ií]do)|[^\W\d_]*vindo|visto|dito|feito|posto|escrito|aberto|"
+    r"ganho|gasto|pago)\b)", re.I)
+# A slip agrees with a plural ("houveram atrasos"). Before a singular the plural verb has a subject, and "haver" is to get or to
+# have ("houveram vista da ilha", "que deste hajam privilégio"). These words say nothing about the number of what comes next.
+_NO_NUMBER = frozenset("a à ao até bem cerca com como de desde do durante em entre foram já logo mais na nem no não nele nela para pela pelo por quase "
+                       "que sem sempre sim sob sobre só tanto tão também um uma ainda aqui ali então hoje ontem agora lá nunca "
+                       "nenhum nenhuma muito muita pouco pouca bastante".split())
+_SINGULAR_GROUP = re.compile(r"\s+(?:a\s+(?!respeito\b|partir\b)|uma?\s+(?!s[ée]rie|por[çc][ãa]o|total|número|conjunto|punhado))[^\W\d_]+", re.I)
 _HAVER_FIX = {"houveram": "houve", "haviam": "havia", "haverão": "haverá", "haveriam": "haveria", "hajam": "haja"}
 _FAZER_FIX = {"fazem": "faz", "faziam": "fazia", "fizeram": "fez", "farão": "fará"}
 _CRASE = re.compile(r"\bà\s+(partir\b|pé\b|cavalo\b|prazo\b|ele\b|eles\b|você\b|vocês\b|"
@@ -725,7 +733,11 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                 continue
             if re.search(r"\b[Ss]e\s+$", s.text[:m.start(1)]):
                 continue        # v0.20 C1: pronominal "haver-se" (behave): "com que se houveram os Ministros"
-            if _WISH_BEFORE.search(s.text[:m.start(1)]) or _HAVER_AUXILIARY.match(s.text[m.end(1):]):
+            rest, following = s.text[m.end(1):], m.group(2).lower()
+            if _WISH_BEFORE.search(s.text[:m.start(1)]) or _HAVER_AUXILIARY.match(rest):
+                continue
+            if not _HAVER_EXIST.match(m.group(0)) and (
+                    not following.endswith("s") and following not in _NO_NUMBER or _SINGULAR_GROUP.match(rest)):
                 continue
             seen_haver.add(m.start(1))
             verb = m.group(1)

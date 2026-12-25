@@ -19,6 +19,13 @@ RIGHT = {
     "auxiliary, accent": "Podem concorrer os alunos que hajam concluído o curso.",
     "auxiliary, adverb": "O juiz ouvirá as partes que hajam formalmente recusado o acordo.",
     "auxiliary, subject between": "Não creio que hajam os pedreiros terminado a obra.",
+    "auxiliary, compound of vir": "O relatório cita os técnicos que hajam intervindo na obra.",
+    "auxiliary after a quantity": "Haviam alguns guardas caído da ponte durante a noite.",
+    "to get, singular object": "Os pescadores houveram licença do rei para sair ao mar.",
+    "to get, article": "Depois de dois dias os soldados houveram a vitória.",
+    "to have, contract": "As empresas que do município hajam subsídio prestarão contas.",
+    "to have to": "Os condes houveram de partir antes do inverno.",
+    "to have to, subject between": "Mandou que hajam os ditos mestres seus ajudantes de pagar a multa.",
     "auxiliary, pronoun": "Os teus netos haverão te agradecer um dia.",
 }
 WRONG = {
@@ -31,6 +38,11 @@ WRONG = {
     "exist, devido": ("Não houveram aulas devido à greve.", "houve aulas"),
     "exist, quantity": ("Haviam muitos carros no mercado.", "Havia muitos"),
     "exist, future": ("Haverão novas provas em agosto.", "Haverá novas"),
+    "exist, group": ("Houveram uma série de protestos na capital.", "Houve uma série"),
+    "exist, about": ("Houveram cerca de vinte feridos.", "Houve cerca de vinte"),
+    "exist, none": ("Não houveram nenhum problema na entrega.", "houve nenhum"),
+    "exist, small number": ("Haviam cinco pessoas no carro.", "Havia cinco"),
+    "exist, with 'que' after": ("Houveram discussões que duraram dias.", "Houve discussões"),
     "exist, article": ("Houveram as reuniões de sempre na sede.", "Houve as reuniões"),
 }
 
