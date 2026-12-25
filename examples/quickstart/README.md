@@ -9,5 +9,5 @@ Textos curtos escritos para a documentação do VozNativa (MIT, sem conteúdo de
 | `candidata-ruim.txt` | reescrita que remove a negação |
 | `candidata-perde-acao.txt` | reescrita que mantém valores e negação mas troca a ação por um verbo leve ("vai até") |
 | `email.txt` | e-mail natural que não precisa de mudança |
-| `erros.txt` | palavra repetida e dia da semana que não bate com a data |
+| `erros.txt` | crase antes de verbo, que o PROOFREAD corrige; palavra repetida e dia da semana que não bate com a data, que ele só aponta |
 | `documento-longo.md` | documento com seções, código e tabela para a reescrita por unidades |

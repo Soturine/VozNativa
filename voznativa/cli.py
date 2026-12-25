@@ -676,6 +676,9 @@ def _rewrite_text(args, text_only: bool | None = None, *, render_html: bool = Tr
         if moded is not None:
             if render_html:
                 _rewrite_html(args, original, moded)
+            if text_only:
+                for d in moded.get("left_to_a_person", []):
+                    sys.stderr.write(f"voznativa: not changed, a person decides: {d['text']!r} (position {d['start']})\n")
             _emit(None, moded["text"]) if text_only else _emit(moded)
             return {"accepted": 0, "no_change": 0, "needs_judgment": 3, "needs_review": 2,
                     "returned_original": 1}[moded["outcome"]]
@@ -831,6 +834,11 @@ def _mode_result(text: str, context: dict, mode: str, facts: list[str], protect:
         return None
     if pending:
         base["pending_formal_errors"] = pending
+    # v0.35: a doubled word is not fixed alone any more, so the result names it: a person who only reads the text would miss it
+    left = [{k: d[k] for k in ("type", "text", "start", "end", "message")} for d in diagnosis["diagnostics"]
+            if d["type"] == "repeated_word"]
+    if left:
+        base["left_to_a_person"] = left
     fixed = proofread(text, diagnosis, mode)
     if not fixed["applied"]:
         if pending:
@@ -843,7 +851,8 @@ def _mode_result(text: str, context: dict, mode: str, facts: list[str], protect:
             return dict(base, outcome="no_change", text=text, request_not_read=requested,
                         reason="no authorised formal fix; the request is read only through a writer "
                                "(--cmd, --api-url/--api-model)")
-        return dict(base, outcome="no_change", text=text, reason="no authorised formal fix")
+        return dict(base, outcome="no_change", text=text, reason="no authorised formal fix" + (
+            "; a person decides about the repeated word: " + ", ".join(repr(d["text"]) for d in left) if left else ""))
     report = compare(text, fixed["text"], protect)
     if report["status"] == "fail":
         return dict(base, outcome="returned_original", text=text, report=report,

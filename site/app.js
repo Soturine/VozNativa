@@ -141,7 +141,7 @@
     faixa.setAttribute("aria-valuetext", nome); $(".regua").style.setProperty("--p", i / 5);
     $("#modo-descricao").textContent = descricao; $("#origem-modo").textContent = origem || (m.status === "no_deterministic_issues" ? A_MAO : "");
     $$("#permissoes li").forEach(li => li.classList.toggle("sim", pode.includes(li.dataset.id)));
-    const texto = id === "CREATE" ? "Notas: relatório, cliente, sexta-feira, 13/11/2026." : m.text || M.draft;
+    const texto = id === "CREATE" ? "Notas: desconto, clientes antigos, sexta-feira, 13/11/2026." : m.text || M.draft;
     escreve(textoModo, texto, {pino: ["sexta-feira, 13/11/2026", "sexta, 13/11/2026"].filter(f => texto.includes(f)).slice(0, 1), erro: id === "REVIEW" ? M.found.filter(f => f.status === "ERROR_CONFIRMED").map(f => " " + f.text + " ") : []});
   }
   faixa.addEventListener("input", () => modo(+faixa.value)); modo(2);
@@ -186,6 +186,9 @@
   function conta(n) { $$("i", tracos).forEach((t, i) => t.classList.toggle("visto", i < n));
     $("#contagem").textContent = n < 83 ? `A versão 0.25 percebeu ${n} das 83 mudanças.` : "A versão 0.26 percebeu as 83."; }
   conta(6);
+  $("#resultados").append(...D.measures.map(m => {
+    const li = el("li"), antes = el("del", {textContent: m.before}), auditoria = el("a", {textContent: "versão " + m.version, href: `https://github.com/Soturine/VozNativa/blob/main/${m.audit}`});
+    li.append(el("span", {className: "o-que", textContent: m.what[0].toUpperCase() + m.what.slice(1)}), antes, el("ins", {textContent: m.after}), auditoria); return li; }));
 
   /* ---- instalar ---- */
   const REPO = "https://github.com/Soturine/VozNativa";
@@ -211,4 +214,5 @@
   }), {rootMargin: "-45% 0px -50% 0px"});
   links.forEach(a => lendo.observe($(a.getAttribute("href"))));
   $("#versao").textContent = D.version;
+  $("#n-comandos").textContent = D.counts.commands; $("#n-testes").textContent = "mais de " + D.counts.tests.toLocaleString("pt-BR");
 })();

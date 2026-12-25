@@ -507,6 +507,13 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] aviso de "ter" por "haver": quase sempre falso em artigo; a regra que o restringe perde 4 de cada 5 avisos certos em conversa; aguarda decisão do mantenedor
 - [ ] aviso de "para mim" antes de infinitivo: reprovado; falta tratar a opinião em começo de oração
 
+## v0.35.0 — release candidate `0.35.0rc1` (`docs/releases/v0.35/`)
+- [x] palavra repetida: sempre sugerida, nunca apagada sozinha; o PROOFREAD diz o que deixou
+- [x] aviso de "Tem" no lugar de "Há" só com sinal claro
+- [x] a página do projeto gera os próprios dados e se publica a cada mudança na `main`
+- [ ] aviso de "para mim" antes de infinitivo: segue como estava
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## Research track — Optional Model / Adapter
 - [x] arquitetura e gates documentados
 - [ ] candidate generation + reranking

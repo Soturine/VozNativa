@@ -51,9 +51,9 @@ class Arms(unittest.TestCase):
     def test_offline_arms(self):
         b0 = arms.produce("B0-original", TEXT, ctx(CASE))
         self.assertEqual((b0["output"], b0["evidence"]), (TEXT, "ENGINE_EXECUTED"))
-        errors = "O relatório foi enviado para o o cliente na terça-feira, 13/11/2026."
+        errors = "O relatório vale à partir de terça-feira, 13/11/2026."
         b2 = arms.produce("B2-deterministic", errors, route(errors))
-        self.assertEqual(b2["output"], "O relatório foi enviado para o cliente na terça-feira, 13/11/2026.")
+        self.assertEqual(b2["output"], "O relatório vale a partir de terça-feira, 13/11/2026.")
 
     def test_a_stub_is_a_synthetic_fixture_never_a_measurement(self):
         stub = Stub(UNSAFE)

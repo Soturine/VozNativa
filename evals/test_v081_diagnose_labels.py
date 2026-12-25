@@ -38,7 +38,7 @@ class OneLetterLabels(unittest.TestCase):
     def test_a_label_before_the_conjunction_is_not_a_repeated_word(self):
         for text in LABELS:
             with self.subTest(text=text[:30]):
-                self.assertNotIn(("formal_error", "repeated_word"), found(text))
+                self.assertNotIn("repeated_word", {kind for _, kind in found(text)})
 
     def test_proofread_never_deletes_the_conjunction_after_a_label(self):
         for text in LABELS:
@@ -47,9 +47,9 @@ class OneLetterLabels(unittest.TestCase):
                 result = proofread(text, diagnose(text, context), "PROOFREAD")
                 self.assertEqual(result["text"], text)
 
-    def test_control_a_real_repetition_is_still_fixed(self):
-        self.assertIn(("formal_error", "repeated_word"), found("O pedido foi enviado para o o cliente ontem."))
-        self.assertIn(("formal_error", "repeated_word"), found("Compramos caixas e e fitas para a expedição."))
+    def test_control_a_real_repetition_is_still_named(self):
+        self.assertIn(("possible_contextual_error", "repeated_word"), found("O pedido foi enviado para o o cliente ontem."))
+        self.assertIn(("possible_contextual_error", "repeated_word"), found("Compramos caixas e e fitas para a expedição."))
 
 
 class AcronymExpansions(unittest.TestCase):

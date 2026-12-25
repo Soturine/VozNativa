@@ -23,7 +23,7 @@ class QuotationIsNotCorrected(unittest.TestCase):
         ("crase", "A diretora disse: “Os alunos voltaram à estudar cedo”. O prédio segue fechado."),
         ("crase", "A diretora disse: \"Os alunos voltaram à estudar cedo\". O prédio segue fechado."),
         ("crase", "A diretora disse: «Os alunos voltaram à estudar cedo». O prédio segue fechado."),
-        ("repeated_word", "O aviso dizia “a porta porta fica aberta” desde ontem."),
+        ("crase", "O aviso dizia “a porta fica aberta à partir das oito” desde ontem."),
         ("daqui_ha", "O gerente respondeu: “A obra termina daqui há dois meses”. Ninguém acreditou."),
         ("crase", "O relatório cita a ata:\n\n> Os alunos voltaram à estudar cedo.\n\nA ata é de maio."),
     ]
@@ -59,9 +59,9 @@ class QuotationIsNotCorrected(unittest.TestCase):
         self.assertEqual([d["action"] for d in found(text, "crase")], ["auto_fix"])
 
     def test_a_slip_in_the_quotation_no_longer_costs_the_fix_outside_it(self):
-        text = "Os moradores moradores pedem obras. A diretora disse: “a porta porta fica aberta”."
+        text = "Os moradores voltaram à pedir obras. A diretora disse: “a porta abre à partir das oito”."
         after = fixed(text)
-        self.assertEqual(after, "Os moradores pedem obras. A diretora disse: “a porta porta fica aberta”.")
+        self.assertEqual(after, "Os moradores voltaram a pedir obras. A diretora disse: “a porta abre à partir das oito”.")
         self.assertNotEqual(compare(text, after)["status"], "fail")
 
     def test_the_fix_outside_a_quotation_is_unchanged(self):

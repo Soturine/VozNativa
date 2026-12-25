@@ -22,8 +22,9 @@ def classes(text, **kw):
 
 class ErrorClasses(unittest.TestCase):
     def test_formal_error_in_prose(self):
-        found = classes("O relatório foi enviado para o o cliente ontem.")
-        self.assertIn(("formal_error", "repeated_word"), found)
+        self.assertIn(("formal_error", "crase"), classes("O relatório vale à partir de ontem."))
+        # v0.35: a doubled word is a suggestion, whatever the register
+        self.assertEqual(classes("O relatório foi enviado para o o cliente ontem."), {("possible_contextual_error", "repeated_word")})
 
     def test_a_word_before_a_proper_name_that_starts_the_same_is_not_repeated(self):
         # integral round, news corpus: "os destinos são São Paulo..." was an ERROR_CONFIRMED with auto_fix that
@@ -31,11 +32,11 @@ class ErrorClasses(unittest.TestCase):
         for text in ("As escalas do cruzeiro são São Luís, Fortaleza e Natal.",
                      "O ponto de partida da trilha é É Pequeno, um povoado do interior."):
             with self.subTest(text=text):
-                self.assertNotIn(("formal_error", "repeated_word"), classes(text))
+                self.assertNotIn("repeated_word", {kind for _, kind in classes(text)})
         # controls: the capital first (sentence start) or the same case stay a slip; one-letter pairs are DF-06's
         for text in ("Mas mas a feira abre às oito horas.", "As vendas são são maiores no verão."):
             with self.subTest(text=text):
-                self.assertIn(("formal_error", "repeated_word"), classes(text))
+                self.assertIn(("possible_contextual_error", "repeated_word"), classes(text))
 
     def test_reduplication_that_is_portuguese_is_not_an_error(self):
         self.assertEqual(classes("Ele chegou bem bem cedo e saiu logo logo depois."), set())
@@ -80,7 +81,7 @@ class Grounding(unittest.TestCase):
 
 
 class Modes(unittest.TestCase):
-    TEXT = "O relatório foi enviado para o o cliente, que não aprovou o orçamento."
+    TEXT = "O relatório vale à partir de hoje para o o cliente, que não aprovou o orçamento."
 
     def test_preserve_and_review_authorise_nothing(self):
         for mode in ("PRESERVE", "REVIEW"):
@@ -90,7 +91,7 @@ class Modes(unittest.TestCase):
     def test_proofread_applies_only_formal_fixes(self):
         d = diagnose(self.TEXT, route(self.TEXT))
         out = proofread(self.TEXT, d, "PROOFREAD")
-        self.assertEqual(out["text"], "O relatório foi enviado para o cliente, que não aprovou o orçamento.")
+        self.assertEqual(out["text"], "O relatório vale a partir de hoje para o o cliente, que não aprovou o orçamento.")
         self.assertEqual(len(out["applied"]), 1)
 
     def test_facts_are_never_automatic(self):
@@ -112,7 +113,7 @@ class Modes(unittest.TestCase):
             self.assertEqual((code, review["outcome"], review["text"]), (0, "no_change", self.TEXT))
             self.assertTrue(review["diagnosis"]["diagnostics"])
             code, fixed = run("rewrite", str(path), "--mode", "PROOFREAD")
-            self.assertNotIn("o o cliente", fixed["text"])
+            self.assertEqual(fixed["text"], self.TEXT.replace("à partir", "a partir"))
             self.assertIn(fixed["outcome"], {"needs_judgment", "needs_review"})
             code, diag = run("diagnose", str(path), "--mode", "PRESERVE")
             self.assertEqual((code, diag["kind"], diag["mode"]["rewrite"]), (0, "voznativa.diagnosis", False))

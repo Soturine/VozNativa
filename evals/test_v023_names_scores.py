@@ -29,15 +29,13 @@ class RepeatedName(unittest.TestCase):
             self.assertEqual([a for _, a in found(text, "repeated_word")], ["suggest"], text)
             self.assertEqual(proofread(text, diagnose(text), "PROOFREAD")["text"], text)
 
-    def test_a_doubled_function_word_is_still_fixed(self):
-        for text, fixed in (("Mas mas o barco saiu cedo.", "Mas o barco saiu cedo."),
-                            ("Para para o time, foi pouco.", "Para o time, foi pouco."),
-                            ("(Mas mas o barco saiu cedo.)", "(Mas o barco saiu cedo.)"),
-                            ("O barco saiu do do porto.", "O barco saiu do porto.")):
-            self.assertEqual(proofread(text, diagnose(text), "PROOFREAD")["text"], fixed)
+    def test_a_doubled_function_word_is_still_named(self):
+        for text, slip in (("Mas mas o barco saiu cedo.", "Mas mas"), ("Para para o time, foi pouco.", "Para para"),
+                           ("(Mas mas o barco saiu cedo.)", "Mas mas"), ("O barco saiu do do porto.", "do do")):
+            self.assertEqual(found(text, "repeated_word"), [(slip, "suggest")], text)          # v0.35: never fixed alone
 
-    def test_a_doubled_word_in_lower_case_is_still_fixed_in_a_bracket(self):
-        self.assertEqual(found("O barco (que saiu saiu cedo) voltou.", "repeated_word"), [("saiu saiu", "auto_fix")])
+    def test_a_doubled_word_in_lower_case_is_still_named_in_a_bracket(self):
+        self.assertEqual(found("O barco (que saiu saiu cedo) voltou.", "repeated_word"), [("saiu saiu", "suggest")])
 
 
 class GluedNumbers(unittest.TestCase):

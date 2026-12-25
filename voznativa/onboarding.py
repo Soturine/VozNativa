@@ -32,7 +32,7 @@ DEMO_CANDIDATES = (
     ("candidata-perde-acao", "O relatório trimestral vai até sexta-feira, 14/11/2025. "
                              "O orçamento não pode passar de R$ 12.000,00."),
 )
-DEMO_ERRORS = "O relatório foi enviado para o o cliente na terça-feira, 13/11/2026."
+DEMO_ERRORS = "O desconto vale à partir de terça-feira, 13/11/2026, para o o cliente antigo."
 
 STATUS_PT = {
     "identical": "idêntico",

@@ -49,8 +49,8 @@ class MixedMarks(unittest.TestCase):
         self.assertEqual(about_quotes(t, t.replace("contou", "lembrou")), [])
 
     def test_a_slip_inside_it_is_not_fixed(self):
-        found = [d for d in diagnose("O vizinho escreveu: “a gente gosta de de lá\", e foi embora.")["diagnostics"]
-                 if d["type"] in ("repeated_word", "repetition")]
+        found = [d for d in diagnose("O vizinho escreveu: “a obra termina daqui há dois meses\", e foi embora.")["diagnostics"]
+                 if d["type"] == "daqui_ha"]
         self.assertTrue(found)
         self.assertEqual({d["action"] for d in found}, {"suggest"})
 
@@ -67,9 +67,9 @@ class StraightInsideStraight(unittest.TestCase):
                 self.assertEqual([(q.startswith(start), q.endswith(end)) for q in quotes(t)], [(True, True)])
 
     def test_proofread_does_not_touch_it(self):
-        for slip in (self.TEXTS[0].replace("vive", "vive vive"), self.TEXTS[1].replace("rua antiga", "rua rua antiga")):
+        for slip in (self.TEXTS[0].replace("vive", "vive à partir de hoje"), self.TEXTS[1].replace("não aguenta", "voltou à aguentar")):
             with self.subTest(slip):
-                found = [d["action"] for d in diagnose(slip)["diagnostics"] if d["type"] in ("repeated_word", "repetition")]
+                found = [d["action"] for d in diagnose(slip)["diagnostics"] if d["type"] == "crase"]
                 self.assertEqual(found, ["suggest"])
 
     def test_a_change_after_the_inner_one_is_reported(self):

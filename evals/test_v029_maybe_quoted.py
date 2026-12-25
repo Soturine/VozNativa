@@ -33,34 +33,34 @@ class InsideIt(unittest.TestCase):
             for n in range(3):
                 parts = list(PARTS)
                 word = ("prefeitura", "obra", "prazo")[n]
-                parts[n] = parts[n].replace(word, f"{word} {word}")
+                parts[n] = parts[n].replace(word, f"{word} à partir de ontem")
                 text = around(form.format(*parts))
                 with self.subTest(form=name, paragraph=n):
                     self.assertEqual(fixed(text), text)
-                    self.assertIn("suggest", {d["action"] for d in diagnose(text)["diagnostics"] if d["type"] == "repeated_word"})
+                    self.assertEqual(["suggest"], [d["action"] for d in diagnose(text)["diagnostics"] if d["type"] == "crase"])
 
     def test_a_slip_before_or_after_it_is_fixed(self):
         clean = around(FORMS["opens again"].format(*PARTS))
-        for old, new in (("O engenheiro", "O engenheiro engenheiro"), ("na reunião", "na na reunião"), ("bairro", "bairro bairro")):
-            with self.subTest(new):
-                self.assertEqual(fixed(clean.replace(old, new)), clean)
+        for old in ("O engenheiro", "na reunião", "bairro"):
+            with self.subTest(old):
+                self.assertEqual(fixed(clean.replace(old, f"{old} à partir de ontem")), clean.replace(old, f"{old} a partir de ontem"))
 
     def test_after_a_forgotten_mark_it_also_holds_back(self):
-        text = "“A obra atrasou, disse disse o chefe.\n\n“Ninguém avisou”, contou a vizinha."
+        text = "“A obra atrasou, voltou à dizer o chefe.\n\n“Ninguém avisou”, contou a vizinha."
         self.assertEqual(fixed(text), text)
 
 
 class OutsideIt(unittest.TestCase):
     def test_a_mark_nobody_closes_holds_nothing(self):
         self.assertEqual(across_paragraphs("“A obra atrasou.\n\nO chefe saiu.\n\nNinguém voltou."), [])
-        self.assertEqual(fixed("“A obra atrasou.\n\nO chefe chefe saiu."), "“A obra atrasou.\n\nO chefe saiu.")
+        self.assertEqual(fixed("“A obra atrasou.\n\nO chefe voltou à sair."), "“A obra atrasou.\n\nO chefe voltou a sair.")
 
     def test_quotations_that_close_in_their_paragraph_are_not_it(self):
         self.assertEqual(across_paragraphs("“A obra atrasou”, disse.\n\nO “velho” prazo.\n\n\"Ninguém\" avisou."), [])
 
     def test_a_text_that_is_all_one_quotation_is_the_text_to_review(self):
         text = FORMS["opens once"].format(*PARTS)
-        self.assertEqual(fixed(text.replace("obra", "obra obra")), text)
+        self.assertEqual(fixed(text.replace("obra", "obra à partir de ontem")), text.replace("obra", "obra a partir de ontem"))
 
 
 class CompareStaysAsItWas(unittest.TestCase):
