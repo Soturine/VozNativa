@@ -48,3 +48,4 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 
 - 25/12/2026: T0. Rodada aberta a partir de `main` `877c6c7`.
 - 25/12/2026: T1. As 898 correções que a regra da v0.30 mantinha no desenvolvimento lidas: 51 são do texto, não 12.
+- 25/12/2026: T3, primeira tentativa. No desenvolvimento, por site (poupadas, deslizes mantidos, correções que estragam): Wikipédia 98,3%, 98,3%, 0,7%; Wikinotícias 87,5%, 99,0%, 0,3%; Wikisource 94,0%, 80,5%, 13,0%. Suíte: 2.043 passam, 3 pulados.
