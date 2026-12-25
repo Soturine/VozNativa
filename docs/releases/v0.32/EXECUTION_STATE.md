@@ -43,7 +43,28 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 | T4 | P0 | leitura das correções e conferência: código congelado contra o novo, uma vez | DONE | 428 correções lidas em `3a923ef` e `e063f10`; critérios 2 e 4 reprovados nas duas, 3 na segunda |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
-| E1 | P0 | qualificação final, CI manual e merge; sem tag, porque o código é o da `0.29.0rc1` | READY | — |
+| E1 | P0 | qualificação final, CI manual e merge; sem tag, porque o código é o da `0.29.0rc1` | DONE | ver "Encerramento" |
+
+## Encerramento (25/12/2026)
+
+Trabalho encerrado e integrado, **sem versão nova**: as duas tentativas foram reprovadas e o produto é o da `0.29.0rc1`.
+
+| Item | Estado |
+|---|---|
+| Merge | PR #37 → `main` `ad6fe01`; a diferença para a cabeça conferida pela CI manual #158 (8/8, `1d20c8b`) está só em caminhos de evidência |
+| Tag e release | nenhuma; a pre-release mais nova continua `v0.29.0rc1` e a Latest, `v0.10.0` |
+| Página | sem mudança |
+| Branches e PRs | branch da rodada apagada (remota e local); as três worktrees removidas; nenhum PR da rodada aberto |
+| Conjuntos | as duas metades e as três fontes da segunda conferência passam a ser desenvolvimento |
+
+Pendências herdadas:
+
+1. **Revisão humana cega** e **holdout independente** (H1, H2): dependem de pessoas e separam a candidata da 1.0. O pacote está pronto em [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md).
+2. **Plural certo de "fazer" e "haver":** em texto atual a segunda regra acertou; em texto de grafia antiga, não. Só volta com outra pergunta, a de não corrigir "haver" sozinho em texto antigo, e com fontes novas.
+3. **Palavra repetida que é do texto:** aguarda a decisão do mantenedor descrita na [auditoria da v0.31](../v0.31/AUDIT.md#decisão-que-cabe-ao-mantenedor).
+4. **Trecho estrangeiro no meio de uma frase em português, sem aspas:** só aparece com erro injetado.
+5. **`compare` na citação que atravessa parágrafos:** reprovado duas vezes na v0.28.
+6. **As demais** do "Encerramento" da [v0.29](../v0.29/EXECUTION_STATE.md#encerramento-25122026), sem mudança.
 
 ## Log
 
@@ -53,3 +74,4 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 - 25/12/2026: T3, segunda tentativa, congelada com o [PLAN_2.md](PLAN_2.md).
 - 25/12/2026: T4, segunda conferência, **reprovada**: 232 correções lidas em `e063f10`, 66 estragam plural certo. "Haver": 30 de 52 poupados (mínimo 60%); deslizes 156 de 166 (mínimo 95%); 22 de 178 ainda estragam (máximo 8%). Todo o dano restante está nas páginas digitalizadas de texto antigo. A regra sai em `1b00796`. Critério 6 NOT_RUN.
 - 25/12/2026: CI manual #158 em `1d20c8b`, 8/8. Suíte local: 2.040 passam, 3 pulados.
+- 25/12/2026: merge `ad6fe01` (PR #37); branch e worktrees removidas; seção "Encerramento" registrada.
