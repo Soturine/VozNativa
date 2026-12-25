@@ -38,7 +38,8 @@ import v024_conference as v024
 CONFERENCE = ("news-thirteenth", "science-2025c", "foreign-wiki",
               "news-fourteenth", "science-2025d", "long-quotes",       # v0.26
               "news-fifteenth", "science-2023b", "mixed-quotes", "cross-quotes",      # v0.27
-              "news-sixteenth", "mixed-quotes-2", "nested-quotes")
+              "news-sixteenth", "mixed-quotes-2", "nested-quotes",
+              "cross-news", "cross-source", "news-seventeenth", "source-random")      # v0.28
 v024.CORPORA = {**v024.CORPORA, **{n: f"~/.voznativa/fire-trial-{n}/items.jsonl" for n in CONFERENCE}}
 v024.CONFERENCE = CONFERENCE
 v024.PLANNED = v024.PLANNED | {"science-2025c", "foreign-wiki", "science-2025d", "science-2023b"}

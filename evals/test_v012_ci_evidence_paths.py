@@ -114,6 +114,12 @@ class V012EvidencePaths(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertFalse(is_evidence(path))
 
+    def test_v028_queue_is_evidence_and_its_other_documents_are_not(self):
+        self.assertTrue(is_evidence("docs/releases/v0.28/EXECUTION_STATE.md"))
+        for path in ("docs/releases/v0.28/AUDIT.md", "docs/releases/v0.28/PLAN.md"):
+            with self.subTest(path=path):
+                self.assertFalse(is_evidence(path))
+
     def test_v026_queue_is_evidence_and_its_other_documents_are_not(self):
         self.assertTrue(is_evidence("docs/releases/v0.26/EXECUTION_STATE.md"))
         for path in ("docs/releases/v0.26/AUDIT.md", "docs/releases/v0.26/PLAN.md"):
