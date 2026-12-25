@@ -52,3 +52,5 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 - 25/12/2026: T4, metade `first`, **reprovada**: 442 de 499 repetições do texto poupadas (88,6%), 974 de 1.006 deslizes mantidos (96,8%), 57 de 1.031 correções ainda estragam (5,5%). Critérios 4 e 5 passaram.
 - 25/12/2026: T3, segunda tentativa, congelada com o [PLAN_2.md](PLAN_2.md). Mais 4.409 correções lidas em fontes fora da conferência. Suíte: 2.043 passam, 3 pulados.
 - 25/12/2026: T4, metade `second`, **reprovada**: 406 de 456 repetições do texto poupadas (89,0%), 922 de 955 deslizes mantidos (96,5%), 50 de 972 correções ainda estragam (5,1%). Era a última tentativa; a regra sai em `7e811a8`, sem ajuste. Critério 5 NOT_RUN: interrompido depois da decisão.
+- 25/12/2026: portão de privacidade: um achado, um endereço de e-mail fictício escrito para um teste desta rodada e já removido com ele; aceito com `--allow`.
+- 25/12/2026: CI manual #157 em `45c3d68`, 8/8. Suíte local: 2.039 passam, 3 pulados.
