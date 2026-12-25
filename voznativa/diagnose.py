@@ -916,6 +916,115 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
     return out
 
 
+# v0.37 T3: in published text nearly every "tense switch" was a word the endings make look like a verb ("durante", "não") or a
+# present that only describes ("faz limite com", "possui"). A switch tells an event: these verbs, a present passive with a date.
+_EVENT_VERBS = """abandonar aceitar acordar adotar agarrar alcançar alistar anunciar apagar aposentar aprovar arrancar assassinar assinar
+    atacar atirar atravessar avançar beijar cancelar capturar casar cercar chegar chorar começar comprar condenar conquistar contratar
+    convidar convocar criar culminar decidir declarar deitar derrotar derrubar desembarcar disparar disputar divorciar embarcar empatar
+    encerrar encontrar enfrentar enterrar entrar entregar enviar escapar estrear expulsar fechar fundar ganhar gravar gritar inaugurar
+    iniciar instalar jurar lançar levantar levar mandar matar matricular mudar nomear olhar ordenar passar pegar perguntar proclamar
+    publicar puxar recusar regressar renunciar resgatar retirar retornar roubar saltar salvar sentar separar soltar tentar terminar
+    tirar tomar tornar trocar viajar virar visitar voltar
+    abrir acontecer adquirir aparecer aprender assumir bater ceder conceder conhecer converter correr decidir desaparecer desistir
+    devolver eleger escolher escrever esconder explodir falecer ingressar invadir morrer nascer partir perceber perder prender receber
+    reconhecer responder romper sofrer surgir vencer vender""".split()
+_EVENT_FORMS = frozenset(
+    {v[:-2] + end for v in _EVENT_VERBS for end in (("a", "am") if v.endswith("ar") else ("e", "em"))}
+    | set("vai vão vem vêm dá dão põe põem sai saem cai caem foge fogem sobe sobem pede pedem descobre descobrem fere ferem obtém "
+          "obtêm constrói constroem destrói destroem faz fazem vê veem transfere transferem adoece adoecem".split()))
+# with a date in front, also these: alone they often describe ("o museu integra a rede", "o livro apresenta")
+_DATED_VERBS = """ampliar anexar anular apresentar atuar ceder celebrar completar compor construir contrair demitir destituir divulgar doar
+    emprestar estabelecer estender exibir garantir herdar incorporar instituir integrar interpretar liderar marcar migrar negociar
+    ocorrer ocupar organizar participar pintar produzir promover propor realizar reabrir refugiar registrar relançar remover restaurar
+    retomar reunir sagrar solicitar substituir suceder suicidar suspender trabalhar unir ligar situar mover""".split()
+_DATED_FORMS = _EVENT_FORMS | {v[:-2] + end for v in _DATED_VERBS for end in (("a", "am") if v.endswith("ar") else ("e", "em"))} | {
+    "compõe", "compõem", "propõe", "propõem"}
+_EVENT_OR_NOUN = frozenset("casa casam parte volta visita passa compra muda vira leva disputa cerca toma entrega marca conquista "
+                           "lidera liga produz registra".split())
+_NO_VERB_AFTER = frozenset("""o a os as um uma uns umas do da dos das no na nos nas ao à aos às pelo pela pelos pelas de em por para com
+    sem sob sobre entre este esta esse essa aquele aquela seu sua seus suas cada toda todo outra outro mesma primeira segunda última
+    nova grande boa maior e ou como""".split())
+_VERB_WORD = r"[^\W\d_]+(?:-[^\W\d_]+)*"
+_YEAR = r"(?<!\()(?:1\d{3}|20[0-2]\d)(?!\))"                                   # "(1922)" dates a work, not the scene
+_MONTH = r"(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)"
+_DATE = (rf"\b{_YEAR}\b|\b\d{{1,2}}º?\s+de\s+{_MONTH}\b|\bem\s+{_MONTH}\b|"
+         r"\b(?:n[oa]|nes[st][ea]|naquel[ea])\s+(?:mesm[oa]\s+)?(?:ano|mês|dia|noite|tarde|manhã|semana|temporada|década|século)\b|"
+         r"\b(?:pouco|logo|anos?|dias?|mes(?:es)?|semanas?|horas?)\s+(?:depois|após|mais\s+tarde)\b|"
+         r"\b(?:mais\s+tarde|em\s+seguida|de\s+repente|depois\s+disso)\b")
+_THEN = re.compile(_DATE, re.I)
+_THEN_OR_SO = re.compile(_DATE + r"|(?<!ou\s)\bentão\b", re.I)
+_THEN_AFTER = re.compile(rf"\s+(?:{_VERB_WORD},?\s+){{0,3}}?em\s+(?:{_VERB_WORD}\s+de\s+)?{_YEAR}\b", re.I)
+_DATE_OF_ANOTHER = re.compile(r"[^\W\d_](?:d|t)[oa]s?\s+(?:em|no|na)\s", re.I)             # "descoberto em 1988, é classificado"
+_TIMELESS = re.compile(r"\b(?:atualmente|actualmente|hoje|desde|agora|ainda|sempre|geralmente|normalmente|costumam?|anualmente|"
+                       r"todos\s+os|todas\s+as|cada)\b|^\W*(?:se|quando|caso|embora|para)\b", re.I)
+_DESCRIBES = re.compile(r"\s+(?:parte|limites?|fronteira|referências?|uso|jus|sentido)\b", re.I)                     # after "faz"
+_STANDS = re.compile(r"\s+(?:sepultad\w+|enterrad\w+|localizad\w+|situad\w+|disponíve\w+|a(?:os|té)?\s+\d+)\b", re.I)
+_SETS_IN = re.compile(rf"\s+a\s+{_VERB_WORD}(?:ar|er|ir)(?:-se)?\b", re.I)                       # "começa a ser", "passa a oferecer"
+_PRETERITE = re.compile(r"\b(?:foi|foram|era|eram|estava|estavam|tinham?|haviam?|teve|tiveram|fez|fizeram|deu|disse|pôs|quis|pôde|obteve|obtiveram|veio|vieram|"
+                        r"trouxe|[^\W\d_]{2,}(?:ou|aram|eram|iram|eu|iu|ava|avam))\b", re.I)
+_IS_DONE = re.compile(r"\b(?:é|são)\s+(?:[^\W\d_]+mente\s+)?(?!(?:consider|conhecid|situad|localizad|dividid|constituíd|compost|formad|"
+                      r"chamad|denominad|usad|utilizad|basead|cercad|limitad|dedicad|ligad|habitad|banhad)[^\W\d_]*)"
+                      r"[^\W\d_]{3,}(?:ad|id)[oa]s?\b|\b(?:é|são)\s+(?:pres|mort|eleit|expuls|aceit)[oa]s?\b", re.I)
+_IN_A_CLAUSE = re.compile(r"\b(?:que|quem|onde|quando|qual|quais|cuj[oa]s?|se)\s[^,;.]*$", re.I)
+_OPENS_WITH = re.compile(rf"\W*({_VERB_WORD})")
+_THEY = ("ele", "ela", "eles", "elas")
+_OF_A_PARTICIPLE = re.compile(r"\b(?!(?:temporad|décad|cidad|estad|chegad|entrad|partid|mercad|tratad)[oa])[^\W\d_]{2,}(?:ad|id)[oa]s?\s+"
+                              r"(?:em|n[oa]s?|por|pel[oa]s?|a|com)\s[^,]*,", re.I)   # "fundado em 1988, realiza": the date is not the scene's
+_ALREADY_DESCRIBES = re.compile(r"\b(?:é|são|está|estão|tem|têm)\b", re.I)
+
+
+def _present_events(sentence: str):
+    """(start, end, form) of each word of ``sentence`` that is, by its place, the present of a verb that tells an event."""
+    for m in re.finditer(_VERB_WORD, sentence):
+        word, start = m.group(0), m.start()
+        form = word.lower().split("-")[0]
+        if form not in _DATED_FORMS or word[0].isupper() and start:
+            continue
+        near = sentence[max(0, start - 60):start]
+        last = re.search(rf"({_VERB_WORD})\s+$", near)
+        previous = last.group(1) if last else ""
+        reflexive = "-" in word or previous.lower() == "se"
+        if not reflexive and previous.lower() in _NO_VERB_AFTER:
+            continue
+        rest = sentence[m.end():m.end() + 60]
+        if form in _EVENT_OR_NOUN and not reflexive and not (
+                previous[:1].isupper() or previous.lower() in _THEY or re.match(r"\s+(?:a|o|os|as|em|para|por|com|ao|à)\b", rest)):
+            continue
+        clause = near[:last.start()] if last and previous.lower() == "se" else near
+        if _IN_A_CLAUSE.search(clause) or _STANDS.match(rest) or form in ("faz", "fazem") and _DESCRIBES.match(rest):
+            continue
+        yield start, m.end(), form
+
+
+def _tells_event(before: str, sentence: str) -> bool:
+    """Whether ``sentence``, right after the narration ``before``, tells an event of that past scene in the present tense."""
+    if _TIMELESS.search(sentence):
+        return False
+    if not _PRETERITE.search(before) or any(form in _EVENT_FORMS for _, _, form in _present_events(before)):
+        return False                                                    # the present was already there: nothing switches
+    done = _IS_DONE.search(sentence)
+    if done:
+        lead = sentence[:done.start()]
+        if _THEN.search(lead) and not (_DATE_OF_ANOTHER.search(lead) or _PRETERITE.search(lead) or _ALREADY_DESCRIBES.search(lead)
+                                       or _IN_A_CLAUSE.search(lead[-60:])):
+            return True
+    opening = _OPENS_WITH.match(sentence)
+    who = opening.group(1) if opening else ""
+    same = who.lower() in _THEY or (
+        who[:1].isupper() and len(who) > 2 and who.lower() not in _NO_VERB_AFTER and re.search(rf"\b{re.escape(who)}\b", before))
+    for start, end, form in _present_events(sentence):
+        lead = _OF_A_PARTICIPLE.sub(",", sentence[:start])
+        if _PRETERITE.search(lead) or _ALREADY_DESCRIBES.search(lead):
+            return False                                                # the scene is told in the past; what follows comments it
+        rest = sentence[end:end + 60]
+        if _THEN.search(lead):
+            return True
+        if form in _EVENT_FORMS and (_THEN_OR_SO.search(lead) or _THEN_AFTER.match(rest) or same and start <= 40
+                                     or form in ("começa", "começam", "passa", "passam", "volta", "voltam") and _SETS_IN.match(rest)):
+            return True
+    return False
+
+
 def _tense_mix(text: str, artistic: bool) -> list[dict]:
     """Adjacent narrative sentences switching between preterite and present
     may be a slip or a historical present: always an unresolved ambiguity."""
@@ -927,7 +1036,7 @@ def _tense_mix(text: str, artistic: bool) -> list[dict]:
         tenses = {next(iter(v)) for v in tense_profile(s.text, prefer_indicative=True).values() if len(v) == 1}
         labels.append((s, tenses))
     for (a, ta), (b, tb) in zip(labels, labels[1:]):
-        if ta == {"pret_perf"} and tb == {"pres_ind"} and not artistic:
+        if ta == {"pret_perf"} and tb == {"pres_ind"} and not artistic and _tells_event(a.text, b.text):
             out.append(_d("unresolved_ambiguity", "tense_switch", "info", "low", b.start, b.end, b.text,
                           "narration switches from preterite to present: a slip or a historical present",
                           "time of events", "suggest"))
