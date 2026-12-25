@@ -206,7 +206,6 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
     ``auto_fix`` (formal, high confidence; applied only by PROOFREAD and up),
     ``suggest`` (a person decides) or ``preserve``."""
     from . import ledger as ledger_mod
-    from .doubled import said_twice
     from .router import infer_time_of_text
     out = []
     artistic = _artistic(context, text)
@@ -216,8 +215,6 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
     informal = register_info["value"] == "informal"
     unknown_register = register_info["value"] == "unknown"
 
-    time_info = infer_time_of_text(text)
-    old_spelling = time_info["value"] == "pre_reform_orthography"
     for m in _REPEATED_WORD.finditer(text):
         word = m.group(1).lower()
         second = m.group(0).split()[-1]
@@ -257,12 +254,7 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
             # "ruim ruim" in a review is emphasis as often as a slip: a person decides.
             out.append(_d("possible_contextual_error", "repeated_word", "info", "low", m.start(), m.end(), m.group(0),
                           f"'{m.group(1)}' repeated in informal text: emphasis or slip", "form only", "suggest"))
-        elif (own := said_twice(text, m.start(), m.end(), old_spelling=old_spelling)) == "piece":
-            continue
-        elif own == "choice":
-            out.append(_d("possible_contextual_error", "repeated_word", "info", "low", m.start(), m.end(), m.group(0),
-                          f"'{m.group(1)}' repeated: a slip, or both words belong to the text", "form only", "suggest"))
-        elif own == "name" or (capital_first and content):
+        elif capital_first and content:
             out.append(_d("possible_contextual_error", "repeated_word", "info", "low", m.start(), m.end(), m.group(0),
                           f"'{m.group(1)}' repeated: a slip or a scientific name (genus and species)", "form only",
                           "suggest"))
@@ -302,6 +294,7 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
                           "none" if artistic else "redundancy", "preserve" if artistic else "suggest"))
         seen.setdefault(key, (entry.sentence.start, entry.sentence.end))
 
+    time_info = infer_time_of_text(text)
     if time_info["value"] == "pre_reform_orthography":
         out.append(_d("legitimate_choice", "historical_spelling", "info", "medium", 0, 0, ", ".join(time_info["evidence"]),
                       "pre-reform spelling: the text's time, not an error to modernise without a request",

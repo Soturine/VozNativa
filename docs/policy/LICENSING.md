@@ -39,7 +39,6 @@ Hoje **nenhum** texto, léxico, modelo ou dataset de terceiros está incluído n
 
 | Fonte | Licença | Status | Consequência para o VozNativa |
 |---|---|---|---|
-| Wikinotícias e Wikipédia em português (dumps de 01/12/2026) | CC BY e CC BY-SA 4.0 | Verificado (rodapé dos sites) | A lista `voznativa/data/common_words_pt_br.txt` tem só palavras e a ordem de frequência, contadas por `scripts/build_common_words.py`; nenhum texto das páginas entra no repositório. |
 | Corpus Carolina | 1.3 Ada (portal USP): cabeçalho CC BY-NC-SA 4.0. 2.0.1 Bea (card Hugging Face `carolina-c4ai/corpus-carolina`): `cc-by-4.0`, e os cabeçalhos dos arquivos dizem CC BY 4.0. A licença **por documento** varia: no recorte do piloto, 4.824 CC BY, 10 CC BY-SA, 2 CC BY-NC-SA, 1 GFDL (`evals/corpus/carolina-pilot.json`). | Verificado para a 2.0.1 (card e cabeçalhos); conflito com a 1.3 segue | Piloto só de metadados (nenhum texto guardado). Qualquer ingestão de texto teria de filtrar por licença de documento e atribuir; BY-SA e GFDL impõem a mesma licença a derivados. |
 | C-ORAL-BRASIL I | CC BY-NC-SA 4.0 | Reportado (arXiv 2110.15731) | Uso não comercial; derivados sob a mesma licença. Centrado em Belo Horizonte/MG: não representa fala nacional. |
 | CORAA ASR v1.1 | CC BY-NC-ND 4.0 | Reportado (documentação CORAA) | Sem derivados redistribuíveis; só estatística interna. |
