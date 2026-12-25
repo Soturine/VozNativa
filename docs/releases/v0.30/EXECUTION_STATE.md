@@ -44,7 +44,27 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 | T4 | P0 | leitura das correções e conferência: código congelado contra o novo, uma vez | DONE | 1.184 correções lidas em `f7a704e`; critérios 1 e 3 reprovados; critério 5 NOT_RUN |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
-| E1 | P0 | qualificação final, CI manual e merge; sem tag, porque o código é o da `0.29.0rc1` | READY | — |
+| E1 | P0 | qualificação final, CI manual e merge; sem tag, porque o código é o da `0.29.0rc1` | DONE | ver "Encerramento" |
+
+## Encerramento (25/12/2026)
+
+Trabalho encerrado e integrado, **sem versão nova**: a mudança da rodada foi reprovada e o produto é o da `0.29.0rc1`.
+
+| Item | Estado |
+|---|---|
+| Merge | PR #35 → `main` `e485658`; a diferença para a cabeça conferida pela CI manual #156 (8/8, `a92cca1`) está só em caminhos de evidência |
+| Tag e release | nenhuma; a pre-release mais nova continua `v0.29.0rc1` e a Latest, `v0.10.0` |
+| Página | sem mudança |
+| Branches e PRs | branch da rodada apagada (remota e local); as duas worktrees removidas; nenhum PR aberto |
+| Conjuntos | as duas metades dos dumps passam a ser desenvolvimento: 2.414 correções com resposta conhecida |
+
+Pendências herdadas:
+
+1. **Revisão humana cega** e **holdout independente** (H1, H2): dependem de pessoas e separam a candidata da 1.0. O pacote está pronto em [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md).
+2. **Palavra repetida que é do texto, apagada pelo PROOFREAD:** 393 das 1.184 correções em texto publicado. Primeiro item da próxima rodada, agora com as correções mantidas também lidas antes de fixar a regra, e com fontes novas na conferência.
+3. **Trecho estrangeiro no meio de uma frase em português, sem aspas:** só aparece com erro injetado.
+4. **`compare` na citação que atravessa parágrafos:** reprovado duas vezes na v0.28.
+5. **As demais** do "Encerramento" da [v0.29](../v0.29/EXECUTION_STATE.md#encerramento-25122026), sem mudança.
 
 ## Log
 
@@ -54,3 +74,4 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 - 25/12/2026: T4. As 1.184 correções da conferência lidas e registradas em `f7a704e`: 393 são do texto. O código novo poupa 295 (75,1%; o mínimo era 90%), e 98 das 874 correções que ainda faz estragam texto certo (11,2%; o máximo era 2%). A regra sai em `2b31fa4`, sem ajuste.
 - 25/12/2026: releitura das correções mantidas no desenvolvimento: a estimativa de 1,3% de dano estava errada (ver [AUDIT](AUDIT.md)).
 - 25/12/2026: CI manual #156 em `a92cca1`, 8/8. Suíte local: 2.038 passam, 3 pulados.
+- 25/12/2026: merge `e485658` (PR #35); branch e worktrees removidas; seção "Encerramento" registrada.
