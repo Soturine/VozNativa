@@ -53,3 +53,4 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 - 25/12/2026: T3, primeira tentativa, congelada antes de abrir as fontes da conferência; 16 casos de teste falham no código congelado. Suíte: 2.052 passam, 3 pulados.
 - 25/12/2026: T4, leitura: 492 avisos do código congelado. "Ter": 1 certo em 150 nos artigos e 78 em 150 nas discussões. "Para mim": 30 certos em 192. Rótulos registrados antes de rodar o código novo.
 - 25/12/2026: T4, conferência, **reprovada**: "ter" mantém 16 de 79 avisos certos (mínimo 50%); "para mim" cala 89 de 162 falsos (mínimo 85%). Uma segunda versão não passa nem nos casos em que foi ajustada; por isso não houve segunda conferência. Critério 7 NOT_RUN.
+- 25/12/2026: CI manual #160 em `4e7ffb4`, 8/8. Suíte local: 2.048 passam, 3 pulados.
