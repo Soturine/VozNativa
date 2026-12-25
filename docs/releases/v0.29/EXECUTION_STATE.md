@@ -38,9 +38,9 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | T0 | P0 | abertura: fila, caminho de evidência da CI e branch | DONE | este documento |
-| T1 | P0 | décimo sexto conjunto, por regra antes de qualquer texto | READY | `scripts/v029_build_conference_corpora.py` |
+| T1 | P0 | décimo sexto conjunto, por regra antes de qualquer texto | IN_PROGRESS | `scripts/v029_build_conference_corpora.py` |
 | T2 | P0 | plano congelado antes da correção | DONE | [PLAN.md](PLAN.md) |
-| T3 | P0 | sem correção automática no que pode ser citação entre parágrafos | READY | — |
+| T3 | P0 | sem correção automática no que pode ser citação entre parágrafos | DONE | `52e7d41`, uma tentativa |
 | T4 | P0 | leitura das passagens e conferência: código congelado contra o novo, uma vez | READY | — |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
@@ -49,3 +49,6 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 ## Log
 
 - 24/12/2026: T0. Rodada aberta a partir de `main` `62702fd`.
+- 24/12/2026: T3. Feito em `52e7d41`, na primeira tentativa. Nos conjuntos já lidos, o PROOFREAD altera 1 de 318 citações entre parágrafos (eram 276) e não perde nenhuma das 3.730 correções nos conjuntos sorteados; nos dirigidos perde 31 de cerca de 1.777, quase todas depois de uma aspa esquecida.
+- 24/12/2026: T4, leitura da Global Voices: 109 passagens, 29 que não são citação, registradas antes de medir.
+- 25/12/2026: T4, leitura do sorteio do Wikisource: 5 passagens, todas citações. A medida espera a leitura do terceiro conjunto.
