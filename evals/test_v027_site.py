@@ -52,7 +52,10 @@ class ThePageStandsAlone(unittest.TestCase):
             if ref.startswith("#"):
                 self.assertIn(ref[1:], ids)
             elif ref.startswith(REPO + "/blob/main/") or ref.startswith(REPO + "/tree/main/"):
-                self.assertTrue((ROOT / ref.split("/main/", 1)[1]).exists(), ref)
+                path = ref.split("/main/", 1)[1]
+                if path.startswith("voznativa/") and not (ROOT / "voznativa").is_dir():
+                    continue                             # the suite runs against an installed wheel: no source package
+                self.assertTrue((ROOT / path).exists(), ref)
             elif not ref.startswith("https://"):
                 self.assertTrue((SITE / ref).is_file(), ref)
         for ref in re.findall(r"url\(([^)]+)\)", PAGE["style.css"]):
