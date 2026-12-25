@@ -561,22 +561,24 @@ _PARA_MIM = re.compile(r"\b(pr?a(?:ra)?\s+mim)\s+([^\W\d_]+(?:ar|er|ir|or))\b", 
 # an opinion, with or without the comma; and after a judgement the infinitive is what is judged ("é difícil para mim aceitar").
 _NOT_INFINITIVE = frozenset("por qualquer quer sequer prazer lugar lazer par lar ar mar bar caráter regular".split())
 _VERB_IN_POR = re.compile(r"^(?:com|decom|recom|pro|ex|dis|indis|su|pressu|im|o|contra|re|trans|inter|de|sobre|justa|ante|pre)por$")
-_OPINION = re.compile(r"(?:^|[^\w\s%)\]]|\b(?:e|mas|que|porque|pois|pq|enfim|ou|se|como|assim|já|então|porém|logo|embora|ainda|apesar\s+de|"
+_OPINION = re.compile(r"(?:^|[^\w\s%)\]]|[:;=]-?\)|\bpelo\s+menos|\b(?:e|mas|que|porque|pois|pq|enfim|ou|se|como|assim|já|então|porém|logo|embora|ainda|apesar\s+de|"
                       r"contanto|isso|quando|enquanto))\s*$", re.I)
 _JUDGEMENT = (r"\b(?:d?if[ií]c(?:il|eis)|dificílim[oa]|f[áa]c(?:il|eis)|(?:im)?poss[ií]ve(?:l|is)|important\w+|necess\w+|in[úu]til|[úu]til|boa|bom|"
               r"ótim[oa]|melhor|pior|ruim|chat[oa]|trist\w+|dur[oa]|penos[oa]|dolor\w+|\w*agrad[áa]vel|estranh[oa]|natural|normal|comum|"
               r"especial\w*|essencial|fundamental|crucial|interessante|\w+ificante|emocionante|indiferente|diferença|complicad[oa]|simples|"
               r"honr\w+|prazer\w*|sonho|milagre|surpresa|desafi\w+|alegria|al[íi]vio|privil[ée]gio|orgulho|vergonh\w+|crime|tortura|"
               r"sofrimento|felicidade|perfeit[oa]|suficiente|conveniente|cansativ[oa]|constrangedor\w*|repugnante|absurd[oa]|hilári[oa]|"
-              r"inviável|incrível|divertid[oa]|bacana|legal|clar[oa]|sentido|cabimento|produtiv[oa]|jornada|prioridade|necessidade|"
-              r"novidade|nov[oa]|desonest[oa]|amarg[oa]|inapropriad[oa]|esperanços[oa])\b")
+              r"inviável|engraçad[oa]|arriscad[oa]|delicad[oa]|pesad[oa]|sofrid[oa]|adequad[oa]|apropriad[oa]|incrível|divertid[oa]|bacana|legal|clar[oa]|sentido|cabimento|produtiv[oa]|jornada|prioridade|necessidade|"
+              r"novidade|questão|problema|tanto\s+faz|importância|nov[oa]|desonest[oa]|amarg[oa]|inapropriad[oa]|esperanços[oa])\b")
 _JUDGED = re.compile(_JUDGEMENT, re.I)
 _SAYS_HOW = re.compile(r"\b(?:é|foi|era|eram|foram|são|será|serão|seria|seriam|fosse|for|ser|sendo|sido|está|estava|parec\w+|so[ao]\w*|fic\w+|"
                        r"torn\w+|afigur\w+|faz|fez|fazia|faria|tem|ter|tinha|teria|ach[eoa]\w*|consider\w+|admiti\w+)\b", re.I)
 _WORD = r"[^\W\d_]+(?:-[^\W\d_]+)*"
-# "foi libertador para mim escrever": any adjective, close to the verb; not a participle ("fosse desbloqueada para mim recuperar")
-_IS_SO = re.compile(rf"\b(?:(?:é|são|era|eram|foi|foram|será|serão|seria|seriam|fosse|for|ser|sendo|sido|fic\w+|torn\w+|parec\w+|so[ao]\w*|"
-                    rf"afigur\w+)\s+(?:(?!que\b){_WORD}\s+){{0,3}}(?!que\b)(?!{_WORD}[ai]d[oa]s?\b){_WORD}|foi|sido|parec\w+)\s*$", re.I)
+# "foi libertador para mim escrever": any adjective, close to the verb; not a participle ("fosse desbloqueada para mim recuperar"),
+# unless something measures it, as only an adjective can be ("era muito arriscado para mim sair", second attempt)
+_MEASURED = r"\b(?:muito|tão|bem|mais|menos|bastante|pouco|meio|demasiado|extremamente|realmente)\s+"
+_IS_SO = re.compile(rf"\b(?:(?:é|são|era|eram|foi|foram|será|serão|seria|seriam|fosse|for|ser|sendo|sido|fic\w+|torn\w+|parec\w+|so[ao]\w*|signific\w+|represent\w+|"
+                    rf"afigur\w+)(?:-\w+)?\s+(?:(?!que\b){_WORD}\s+){{0,3}}(?!que\b)(?:(?!{_WORD}[ai]d[oa]s?\b)|{_MEASURED}){_WORD}|foi|sido|parec\w+)\s*$", re.I)
 _TOO = re.compile(rf"({_WORD})\s+demais\s*$", re.I)
 
 

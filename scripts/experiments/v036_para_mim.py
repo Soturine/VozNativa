@@ -12,7 +12,7 @@ Two sources nobody opened for this warning, both from the Portuguese Wikipedia o
 read: a random part of what the frozen code names and a part of what the new one keeps, mixed, with no mark of which is which.
 ``score`` reads the labels. What is printed before the labels says nothing about the result.
 
-    python scripts/experiments/v036_para_mim.py collect --dir <folder outside the checkout>
+    python scripts/experiments/v036_para_mim.py collect [--second] --dir <folder outside the checkout>
     python scripts/experiments/v036_para_mim.py measure --code <checkout> --name frozen|new --dir <folder>
     python scripts/experiments/v036_para_mim.py sample --dir <folder>
     python scripts/experiments/v036_para_mim.py score --labels <file> --dir <folder>
@@ -35,6 +35,12 @@ HOME = Path("~/.voznativa").expanduser()
 FILES = (("articles", "dumps-20261201/ptwiki-20261201-pages-articles5.xml-p2880805p4380804.bz2", ("0",)),
          ("articles", "dumps-20261201/ptwiki-20261201-pages-articles5.xml-p4380805p5024908.bz2", ("0",)),
          ("talk", "content-20261201/ptwiki-2026-12-01-p220p4946062.xml.bz2", ("1", "3", "5")))
+# the second attempt, when the first one failed: pages nobody opened for this warning either
+SECOND = (("articles", "dumps-20261201/ptwiki-20261201-pages-articles4.xml-p1629225p2880804.bz2", ("0",)),
+          ("articles", "dumps-20261201/ptwiki-20261201-pages-articles6.xml-p5024909p6524908.bz2", ("0",)),
+          ("articles", "dumps-20261201/ptwiki-20261201-pages-articles6.xml-p6524909p8024908.bz2", ("0",)),
+          ("articles", "dumps-20261201/ptwiki-20261201-pages-articles6.xml-p8024909p8032091.bz2", ("0",)),
+          ("talk", "content-20261201/ptwiki-2026-12-01-p4946064p8031690.xml.bz2", ("1", "3", "5")))
 CANDIDATE = re.compile(r"\bpr?a(?:ra)?\s+mim\s+[^\W\d_]+r\b", re.I)
 RULE = "para_mim_infinitive"
 REGISTERS = {"unknown": None, "formal": {"register": {"value": "academic", "source": "explicit"}}}
@@ -122,6 +128,7 @@ def main(argv=None) -> int:
     parsers = {name: sub.add_parser(name) for name in ("collect", "measure", "sample", "score")}
     for p in parsers.values():
         p.add_argument("--dir", type=Path, required=True)
+    parsers["collect"].add_argument("--second", action="store_true")
     parsers["measure"].add_argument("--code", required=True)
     parsers["measure"].add_argument("--name", choices=("frozen", "new"), required=True)
     parsers["score"].add_argument("--labels", type=Path, required=True)
@@ -131,8 +138,8 @@ def main(argv=None) -> int:
         return 0
     if a.command == "collect":
         out = a.dir / "paragraphs.json"
-        with ProcessPoolExecutor(3) as pool:
-            rows = [c for found in pool.map(_collect, FILES) for c in found]
+        with ProcessPoolExecutor(5) as pool:
+            rows = [c for found in pool.map(_collect, SECOND if a.second else FILES) for c in found]
         print(Counter(c["id"].split(":")[0] for c in rows))
     elif a.command == "measure":
         out, cases = a.dir / f"{a.name}.json", _load(a.dir / "paragraphs.json")

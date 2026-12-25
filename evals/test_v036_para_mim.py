@@ -11,10 +11,15 @@ OPINION = ("Para mim apagar o aviso é um absurdo.", "O prazo venceu, mas para m
            "Concordo com o Davi: para mim trocar a ordem ajuda.", "O chefe saiu. Pra mim ter dois turnos é demais.")
 JUDGED = ("É difícil para mim aceitar essa proposta.", "Foi uma honra para mim conhecer a poetisa.", "Era um sonho para mim cantar ali.",
           "Seria muito importante para mim terminar o curso.", "Foi mais fácil para mim explicar do que para eles.", "Não faz sentido para mim vender agora.",
-          "Ficou impossível para mim abrir a loja aos domingos.", "Foi libertador para mim escrever aquela carta.", "Que surpresa não foi para mim encontrar a casa vazia!")
+          "Ficou impossível para mim abrir a loja aos domingos.", "Foi libertador para mim escrever aquela carta.", "Que surpresa não foi para mim encontrar a casa vazia!",
+          # second attempt
+          "É muito engraçado para mim ver a turma reunida.", "Era arriscado para mim viajar sozinho.", "Foi mais sofrido para mim perder em casa.",
+          "Tornou-se rotina para mim acordar às cinco.", "Significa muito para mim cantar com ela.", "Está fora de questão para mim vender o sítio.",
+          "Não tem problema nenhum para mim trocar de turno.", "Tanto faz para mim sair hoje ou amanhã.")
 SLIP = ("O gerente mandou o contrato para mim assinar.", "Trouxeram a lista pra mim conferir.", "Isso é para mim fazer amanhã?",
         "Pediram para mim esperar na sala.", "O livro é grande demais para mim ler em um dia.", "Sobrou uma parede para mim pintar.",
-        "Falta uma semana para mim entregar o projeto.", "Deixaram a chave para mim poder entrar.", "A mesa veio desmontada para mim montar.")
+        "Falta uma semana para mim entregar o projeto.", "Deixaram a chave para mim poder entrar.", "A mesa veio desmontada para mim montar.",
+        "A porta foi destrancada para mim entrar.", "O portão ficou fechado para mim consertar.")
 
 
 def _named(text, context=None):

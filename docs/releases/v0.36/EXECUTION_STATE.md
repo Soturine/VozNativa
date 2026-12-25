@@ -31,7 +31,8 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | T1 | P0 | releitura dos 192 avisos da v0.34, instrumento e fontes por regra | DONE | `scripts/experiments/v036_para_mim.py` |
 | T2 | P0 | plano congelado antes da correção | DONE | [PLAN.md](PLAN.md) |
 | T3 | P0 | "para mim" só apontado diante de verbo, fora de começo de oração e sem avaliação antes | DONE (aguarda a conferência) | `evals/test_v036_para_mim.py` |
-| T4 | P0 | leitura e conferência: código congelado contra o novo, uma vez | READY | — |
+| T4 | P0 | leitura e conferência: código congelado contra o novo, uma vez | DONE (reprovada no critério 1) | `evals/v036/LABELS.json`; [PLAN_2.md](PLAN_2.md) |
+| T5 | P0 | segunda e última tentativa, com fontes que ninguém abriu | READY | [PLAN_2.md](PLAN_2.md) |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; a conferência não o substitui |
 | E1 | P0 | qualificação final, CI manual, merge e, se passar, tag e pre-release | READY | — |
@@ -41,3 +42,5 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 25/12/2026: T0. Rodada aberta a partir de `main` `d6bb536`.
 - 25/12/2026: os dumps antigos com páginas de discussão estão sendo aposentados pela Wikimedia (somem do dia 7 ao fim do mês e acabam em janeiro de 2027). A fonte de conversa vem do substituto oficial, os MediaWiki Content File Exports.
 - 25/12/2026: T3 congelada antes de abrir as fontes. No desenvolvimento: 160 de 162 falsos somem, 19 de 30 certos continuam. Os testes novos falhavam no código congelado.
+- 25/12/2026: T4 reprovada. Rótulos registrados em `2fa63b4`, antes da contagem. Artigos: 20 de 22 falsos somem (90,9%; mínimo 95%). Conversa: 112 de 122 (91,8%). Certos que continuam: 60 de 78. Mantidos lidos e certos: 52 de 62. Critérios 5 e 6 sem diferença.
+- 25/12/2026: T5 congelada antes de abrir as fontes novas; critérios iguais.
