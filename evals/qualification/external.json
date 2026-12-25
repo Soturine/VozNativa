@@ -248,6 +248,16 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of 0.27.0rc1 (PR #32); #152 was cancelled before it finished, to fix three tests; later commits only add evidence paths"
+      },
+      {
+        "run": 154,
+        "id": 51711071907,
+        "head_sha": "dd6e67bf9a766634b1e81d91785b2a61f5c4e728",
+        "branch": "evolution/v028-cross-paragraphs",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of the v0.28 round (PR #33); no product change since v0.27.0rc1; later commits only add evidence paths"
       }
     ],
     "history": [
