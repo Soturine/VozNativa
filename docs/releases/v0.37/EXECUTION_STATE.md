@@ -41,3 +41,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 25/12/2026: T0. Rodada aberta a partir de `main` `5f52332`.
 - 25/12/2026: T1. Varredura em 27.346 parágrafos: 431 avisos de mudança de tempo verbal, quase todos falsos na amostra lida; 13 correções automáticas em 36.283 parágrafos, todas certas.
 - 25/12/2026: T3 congelada antes de abrir as fontes. No desenvolvimento, dos 1.780 avisos ficam 19. Suíte: 2.073 passam, 3 pulados.
+- 25/12/2026: T4, primeira lista descartada sem rótulo nem contagem: a coleta tinha rodado com o código novo, e não com o congelado. Instrumento corrigido e páginas trocadas; a regra continua a de `954caa3` ([PLAN_2.md](PLAN_2.md)).

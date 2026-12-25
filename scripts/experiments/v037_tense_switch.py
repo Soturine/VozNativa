@@ -6,14 +6,17 @@
 Sources nobody opened for this warning, all from the Portuguese Wikipedia of 01/12/2026, by count of pages so that they repeat:
 
 * ``articles``: the first ``PAGES`` articles of three parts of the dump;
-* ``talk``: the first ``PAGES`` talk pages (namespaces 1, 3 and 5) after page 5,144,493, where the development scan stopped.
+* ``talk``: ``PAGES`` talk pages (namespaces 1, 3 and 5) after page 5,144,493, where the development scan stopped.
+
+The first list was thrown away before any label: ``collect`` had run with the new code, so it held only what that code keeps. Now
+the code is an argument, a code that already has the new rule is refused, and the pages are others (PLAN_2.md of the round).
 
 ``collect`` keeps the paragraphs the frozen code names. ``measure`` writes the whole diagnosis of one code. ``sample`` draws what
 to read, mixed, with no mark of where each comes from: ``random`` (what the frozen code names), ``marked`` (the same, but only where
 the named sentence opens with a date, "depois" or "ele/ela", because real switches are rare) and ``kept`` (what the new code still
 names). ``score`` reads the labels.
 
-    python scripts/experiments/v037_tense_switch.py collect --dir <folder outside the checkout>
+    python scripts/experiments/v037_tense_switch.py collect --code <frozen checkout> --dir <folder outside the checkout>
     python scripts/experiments/v037_tense_switch.py measure --code <checkout> --name frozen|new --dir <folder>
     python scripts/experiments/v037_tense_switch.py sample --dir <folder>
     python scripts/experiments/v037_tense_switch.py score --labels <file> --dir <folder>
@@ -34,11 +37,11 @@ from xml.etree import ElementTree
 HERE = Path(__file__).resolve().parent
 HOME = Path("~/.voznativa").expanduser()
 PART = "dumps-20261201/ptwiki-20261201-pages-articles{}.bz2"
-# (source, file, namespaces, only after this page)
-FILES = (("articles", PART.format("3.xml-p513713p1629224"), ("0",), 0), ("articles", PART.format("4.xml-p1629225p2880804"), ("0",), 0),
-         ("articles", PART.format("6.xml-p6524909p8024908"), ("0",), 0),
-         ("talk", "content-20261201/ptwiki-2026-12-01-p4946064p8031690.xml.bz2", ("1", "3", "5"), 5144493))
 PAGES = 40000
+# (source, file, namespaces, only after this page, pages to skip after it: those of the list thrown away)
+FILES = (("articles", PART.format("2.xml-p105696p513712"), ("0",), 0, 0), ("articles", PART.format("5.xml-p2880805p4380804"), ("0",), 0, 0),
+         ("articles", PART.format("6.xml-p5024909p6524908"), ("0",), 5144493, 0),
+         ("talk", "content-20261201/ptwiki-2026-12-01-p4946064p8031690.xml.bz2", ("1", "3", "5"), 5144493, PAGES))
 RULE = "tense_switch"
 REGISTERS = {"unknown": None, "formal": {"register": {"value": "academic", "source": "explicit"}}}
 MARKED = re.compile(r"^\W*(?:Ele|Ela|Eles|Elas)\b|^.{0,60}?\b(?:1\d{3}|20[0-2]\d|depois|seguinte|seguida|mais\s+tarde)\b", re.I | re.S)
@@ -47,11 +50,10 @@ PER_PAGE = 2
 
 
 def _collect(job: tuple) -> list[dict]:
-    sys.path[:0] = [str(HERE.parent.parent), str(HERE.parent), str(HERE)]
     from v030_doubled import _clean
 
     from voznativa.diagnose import _tense_mix
-    (source, name, spaces, after), found, root, pages = job, [], None, 0
+    (source, name, spaces, after, skip), found, root, pages = job, [], None, 0
     for event, page in ElementTree.iterparse(bz2.open(HOME / name), events=("start", "end")):
         if root is None:
             root = page
@@ -60,19 +62,22 @@ def _collect(job: tuple) -> list[dict]:
         pageid = int(page.find("{*}id").text)
         if pageid > after and page.find("{*}ns").text in spaces and page.find("{*}redirect") is None:
             pages += 1
-            raw = (page.findtext("{*}revision/{*}text") or "")[:60000]
+            raw = "" if pages <= skip else (page.findtext("{*}revision/{*}text") or "")[:60000]
             for k, p in enumerate(_clean(raw).split("\n\n")):
                 if 60 <= len(p) <= 3000 and _tense_mix(p, False):
                     found.append({"id": f"{source}:{pageid}:{k}", "text": p})
         root.clear()
-        if pages == PAGES:
+        if pages == PAGES + skip:
             break
     return found
 
 
-def _use(code: str) -> None:
-    sys.path.insert(0, code)
+def _use(code: str, frozen: bool = False) -> None:
+    sys.path[:0] = [code, str(HERE)]
     import voznativa
+    if frozen:
+        from voznativa import diagnose
+        assert not hasattr(diagnose, "_tells_event"), "collect needs the frozen code"
     assert Path(code).resolve() in Path(voznativa.__file__).resolve().parents, voznativa.__file__
 
 
@@ -141,6 +146,7 @@ def main(argv=None) -> int:
     parsers = {name: sub.add_parser(name) for name in ("collect", "measure", "sample", "score")}
     for p in parsers.values():
         p.add_argument("--dir", type=Path, required=True)
+    parsers["collect"].add_argument("--code", required=True)
     parsers["measure"].add_argument("--code", required=True)
     parsers["measure"].add_argument("--name", choices=("frozen", "new"), required=True)
     parsers["score"].add_argument("--labels", type=Path, required=True)
@@ -150,7 +156,7 @@ def main(argv=None) -> int:
         return 0
     if a.command == "collect":
         out = a.dir / "paragraphs.json"
-        with ProcessPoolExecutor(len(FILES)) as pool:
+        with ProcessPoolExecutor(len(FILES), initializer=_use, initargs=(a.code, True)) as pool:
             rows = [c for found in pool.map(_collect, FILES) for c in found]
         print(Counter(c["id"].split(":")[0] for c in rows))
     elif a.command == "measure":
