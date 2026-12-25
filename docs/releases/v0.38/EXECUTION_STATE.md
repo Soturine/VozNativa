@@ -30,8 +30,9 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | T0 | P0 | abertura: fila, caminho de evidência da CI e branch | DONE | este documento |
 | T1 | P0 | escolha do alvo pela varredura da v0.37; instrumento com a lista embaralhada depois do sorteio | DONE | [PLAN.md](PLAN.md); `scripts/experiments/v038_plural.py` |
 | T2 | P0 | plano congelado antes da correção | DONE | [PLAN.md](PLAN.md) |
-| T3 | P0 | aviso de concordância de plural só para substantivo que perdeu o plural | DONE (aguarda a conferência) | `evals/test_v038_plural_agreement.py` |
-| T4 | P0 | leitura e conferência: código congelado contra o novo, uma vez | READY | — |
+| T3 | P0 | aviso de concordância de plural só para substantivo que perdeu o plural | REPROVOU na T4 | `evals/test_v038_plural_agreement.py` (`d8ea2ac`) |
+| T4 | P0 | leitura e conferência: código congelado contra o novo, uma vez | DONE: reprovou em cinco dos seis critérios | `evals/v038/LABELS.json`; [PLAN_2.md](PLAN_2.md#a-primeira-conferência-reprovou) |
+| T5 | P0 | segunda e última tentativa: listas tiradas do uso real, páginas `second` | READY | [PLAN_2.md](PLAN_2.md) |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; a conferência não o substitui |
 | E1 | P0 | qualificação final, CI manual, merge e, se passar, tag e pre-release | READY | — |
@@ -41,3 +42,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 25/12/2026: T0. Rodada aberta a partir de `main` `832bc1a`.
 - 25/12/2026: T1. Na varredura da v0.37, 99 avisos de concordância de plural, cerca de 45 falsos. Desenvolvimento: 1.714 avisos distintos em 50 mil artigos e 50 mil páginas de discussão.
 - 25/12/2026: T3 congelada antes de abrir as fontes. Suíte: 2.078 passam, 3 pulados. Os 26 casos novos de silêncio falhavam no código congelado.
+- 25/12/2026: T4. 347 avisos lidos às cegas, 9 em dúvida; rótulos registrados em `d5b21d0`, antes da contagem. Reprovou: 71,7% e 55,6% dos falsos somem (limites de 75% e 60%), 95,9% dos certos ficam (97%), 82,1% dos mantidos estão certos (85%), e 15 de 349 deslizes injetados deixam de ser apontados.
