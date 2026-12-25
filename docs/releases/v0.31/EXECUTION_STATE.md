@@ -42,7 +42,27 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 | T4 | P0 | leitura das correções e conferência: código congelado contra o novo, uma vez por metade | DONE | 2.916 correções lidas em `2b5cda7` e `5c36a33`; critérios 1, 2 e 3 reprovados nas duas |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
-| E1 | P0 | qualificação final, CI manual e merge; sem tag, porque o código é o da `0.29.0rc1` | READY | — |
+| E1 | P0 | qualificação final, CI manual e merge; sem tag, porque o código é o da `0.29.0rc1` | DONE | ver "Encerramento" |
+
+## Encerramento (25/12/2026)
+
+Trabalho encerrado e integrado, **sem versão nova**: as duas tentativas foram reprovadas e o produto é o da `0.29.0rc1`.
+
+| Item | Estado |
+|---|---|
+| Merge | PR #36 → `main` `75d7a67`; a diferença para a cabeça conferida pela CI manual #157 (8/8, `45c3d68`) está só em caminhos de evidência |
+| Tag e release | nenhuma; a pre-release mais nova continua `v0.29.0rc1` e a Latest, `v0.10.0` |
+| Página | sem mudança |
+| Branches e PRs | branch da rodada apagada (remota e local); as três worktrees removidas; nenhum PR aberto |
+| Conjuntos | as duas metades e as quatro fontes extras passam a ser desenvolvimento |
+
+Pendências herdadas:
+
+1. **Revisão humana cega** e **holdout independente** (H1, H2): dependem de pessoas e separam a candidata da 1.0. O pacote está pronto em [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md).
+2. **Palavra repetida que é do texto, apagada pelo PROOFREAD:** não volta por reconhecimento de exceções. Aguarda a decisão do mantenedor descrita na [auditoria](AUDIT.md#decisão-que-cabe-ao-mantenedor).
+3. **Trecho estrangeiro no meio de uma frase em português, sem aspas:** só aparece com erro injetado.
+4. **`compare` na citação que atravessa parágrafos:** reprovado duas vezes na v0.28.
+5. **As demais** do "Encerramento" da [v0.29](../v0.29/EXECUTION_STATE.md#encerramento-25122026), sem mudança.
 
 ## Log
 
@@ -54,3 +74,4 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 - 25/12/2026: T4, metade `second`, **reprovada**: 406 de 456 repetições do texto poupadas (89,0%), 922 de 955 deslizes mantidos (96,5%), 50 de 972 correções ainda estragam (5,1%). Era a última tentativa; a regra sai em `7e811a8`, sem ajuste. Critério 5 NOT_RUN: interrompido depois da decisão.
 - 25/12/2026: portão de privacidade: um achado, um endereço de e-mail fictício escrito para um teste desta rodada e já removido com ele; aceito com `--allow`.
 - 25/12/2026: CI manual #157 em `45c3d68`, 8/8. Suíte local: 2.039 passam, 3 pulados.
+- 25/12/2026: merge `75d7a67` (PR #36); branch e worktrees removidas; seção "Encerramento" registrada.
