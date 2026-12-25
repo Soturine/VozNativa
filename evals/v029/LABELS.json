@@ -1,0 +1,45 @@
+{
+ "kind": "voznativa.v029_labels",
+ "what": "passages listed by scripts/experiments/v027_quotes.py and read before any version was measured; not a quotation: a mark was forgotten and prose, or somebody else's speech, was taken in; the listed text stays outside the repository",
+ "lists": [
+  {
+   "sets": [
+    "cross-voices-2"
+   ],
+   "read_on": "2026-12-25",
+   "listed": 109,
+   "sha256": "f3c7c39467d41c50d592f0b51eadf96b47db7f2fb4979d65d85e812920aea05f",
+   "not_quotations": [
+    "xh-0002:433",
+    "xh-0005:359",
+    "xh-0006:186",
+    "xh-0013:249",
+    "xh-0025:1182",
+    "xh-0027:424",
+    "xh-0032:256",
+    "xh-0034:1272",
+    "xh-0034:2093",
+    "xh-0035:438",
+    "xh-0036:782",
+    "xh-0039:802",
+    "xh-0041:779",
+    "xh-0046:219",
+    "xh-0048:887",
+    "xh-0049:1226",
+    "xh-0055:626",
+    "xh-0059:1205",
+    "xh-0061:714",
+    "xh-0062:272",
+    "xh-0068:100",
+    "xh-0069:875",
+    "xh-0077:840",
+    "xh-0081:100",
+    "xh-0085:337",
+    "xh-0086:940",
+    "xh-0090:615",
+    "xh-0091:893",
+    "xh-0097:1155"
+   ]
+  }
+ ]
+}
