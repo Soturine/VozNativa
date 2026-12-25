@@ -13,11 +13,11 @@
 
 | Item | Valor |
 |---|---|
-| Mandato | encerramento finito, no máximo duas tentativas por hipótese. Aberta a pedido do mantenedor em 24/12/2026 ("pode abrir a v0.27 começando pelas citações que atravessam parágrafos") |
+| Mandato | encerramento finito, no máximo duas tentativas por hipótese; uma terceira na T3a, autorizada pelo mantenedor. Aberta a pedido do mantenedor em 24/12/2026 ("pode abrir a v0.27 começando pelas citações que atravessam parágrafos") |
 | Base | `main` `57a53c3` (tag `v0.26.0rc1` em `1720113`; depois dela, só o registro do encerramento) |
 | Branch | `evolution/v027-broken-quotes` |
 | Autorizado | branch, PR, CI manual final, merge e push na `main`; apagar a branch e as worktrees desta rodada |
-| Depende de confirmação | tag `v0.27.0rc1` e pre-release |
+| Autorizado durante a rodada | tag `v0.27.0rc1`, pre-release e as versões seguintes sem nova pergunta ("pode fazer tag e release tbm, e vai fazendo todas as versoes proximas de forma autonoma"); publicação da página no GitHub Pages |
 | Não autorizado | PyPI, force push, reescrita de histórico, 1.0 estável sem revisão humana cega e holdout independente, API paga, conta alternativa, outros repositórios |
 
 ## Estados
@@ -41,14 +41,14 @@ Um dos conjuntos de conferência foi trocado antes de qualquer medida: [PLAN_2.m
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | T0 | P0 | abertura: fila, caminho de evidência da CI e branch | DONE | este documento |
-| T1 | P0 | décimo quarto conjunto, por regra antes de qualquer texto, com dois estratos dirigidos | IN_PROGRESS | `news-fifteenth`, `mixed-quotes`, `cross-quotes` prontos; `science-2023b` em coleta (comando `science2`) |
+| T1 | P0 | décimo quarto conjunto, por regra antes de qualquer texto, com dois estratos dirigidos | DONE | manifestos e rótulos em `evals/v027/` |
 | T2 | P0 | plano congelado antes da correção | DONE | [PLAN.md](PLAN.md) |
-| T3a | P0 | aspas misturadas | **REPROVADA na conferência** | `d4e36f8`; ver "Conferência" |
-| T3b | P0 | citação entre parágrafos | IMPLEMENTED, sem conferência | `530fc30`; depende da T3a |
-| T4 | P0 | leitura das citações quebradas e conferência: código congelado contra o novo, uma vez | INTERROMPIDA | ver "Conferência" |
+| T3a | P0 | aspas misturadas | DONE | reprovada na primeira conferência; terceira tentativa em `56f2996`, aprovada ([AUDIT](AUDIT.md)) |
+| T3b | P0 | citação entre parágrafos | REPROVADA | `530fc30`; critério 3 não cumprido; retirada em `8ee2619` |
+| T4 | P0 | leitura das citações quebradas e conferência: código congelado contra o novo, uma vez | DONE | duas: a primeira em "Conferência", a da terceira tentativa no [AUDIT](AUDIT.md) |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
-| E1 | P0 | qualificação final, CI manual e merge | READY | — |
+| E1 | P0 | qualificação final, CI manual e merge | IN_PROGRESS | — |
 
 ## Conferência
 
@@ -73,3 +73,6 @@ Rodada uma vez em `news-fifteenth` e `mixed-quotes`, código congelado (`9a81369
 
 - 24/12/2026: T0. Rodada aberta a partir de `main` `57a53c3`, a pedido do mantenedor.
 - 24/12/2026: T3a e T3b implementadas; página e README novos (`d7789a1`); conferência reprova a T3a nos critérios 5 e 7.
+- 24/12/2026: página e README publicados pela PR #31 (`820b13a`), a pedido do mantenedor, e trazidos de volta para esta branch.
+- 24/12/2026: T3a, terceira tentativa em `56f2996`. Um acerto no desenvolvimento, registrado no [PLAN_3](PLAN_3.md) antes de qualquer conjunto novo ser listado.
+- 24/12/2026: T4. Conferência única nos cinco conjuntos novos. A T3a cumpre todos os critérios; a T3b falha no 3 e é retirada em `8ee2619`. O código que restou foi medido de novo nos cinco.
