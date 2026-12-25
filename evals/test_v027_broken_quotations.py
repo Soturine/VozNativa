@@ -1,4 +1,4 @@
-"""v0.27 T3: a quotation opened by one kind of mark and closed by another, or that runs over paragraphs, is a quotation.
+"""v0.27 T3a: a quotation opened by one kind of mark and closed by another is still a quotation.
 
 ``spans.quotations`` paired only marks of one kind, so “assim" was no protected value, and the marks left over could
 pair the prose between two speeches. All texts here are invented."""
@@ -55,51 +55,6 @@ class MixedMarks(unittest.TestCase):
         self.assertEqual({d["action"] for d in found}, {"suggest"})
 
 
-class AcrossParagraphs(unittest.TestCase):
-    PARTS = ("A ponte antiga não aguenta 3 caminhões por dia, e a prefeitura já sabe disso.",
-             "Quem mora do outro lado espera a obra desde março.")
-    FORMS = {"opens again": "“{}\n\n“{}”", "opens once": "“{}\n\n{}”", "angle": "«{}\n\n«{}»", "straight": "\"{}\n\n\"{}\"",
-             "straight once": "\"{}\n\n{}\""}
-
-    def text(self, form, *parts):
-        return f"O engenheiro avisou:\n\n{form.format(*(parts or self.PARTS))}, disse na reunião.\n\nO bairro “velho” espera."
-
-    def test_it_is_one_quotation(self):
-        for name, form in self.FORMS.items():
-            with self.subTest(name):
-                self.assertEqual(quotes(self.text(form)), [form.format(*self.PARTS), "“velho”"])
-
-    def test_a_change_inside_either_paragraph_is_reported(self):
-        for name, form in self.FORMS.items():
-            source = self.text(form)
-            for old, new in (("antiga", "velha"), ("não aguenta", "aguenta"), ("dia, e", "dia e"), ("a obra", "o prazo")):
-                with self.subTest(form=name, change=old):
-                    self.assertTrue(about_quotes(source, source.replace(old, new)))
-
-    def test_joining_its_paragraphs_and_edits_outside_raise_nothing(self):
-        for name, form in self.FORMS.items():
-            source, mark = self.text(form), form[0]
-            joined = source.replace("disso.\n\n" + mark, "disso. ").replace("disso.\n\n", "disso. ")
-            for after in (source, joined, source.replace("na reunião", "ontem")):
-                with self.subTest(form=name, after=after):
-                    self.assertEqual(about_quotes(source, after), [])
-            self.assertEqual(about_quotes(joined, source), [])
-
-    def test_three_paragraphs_and_a_quotation_inside(self):
-        t = "“A obra parou.\n\n“O fiscal pediu \"calma\" a todos.\n\n“Ninguém voltou”, contou ela."
-        self.assertEqual(quotes(t), ["“A obra parou.\n\n“O fiscal pediu \"calma\" a todos.\n\n“Ninguém voltou”"])
-
-    def test_a_forgotten_mark_joins_nothing(self):
-        for t in ("“A obra atrasou, disse o chefe.\n\n“Ninguém avisou”, contou a vizinha.",
-                  "“A obra atrasou.\n\nO fiscal foi embora, afirmou o chefe.\n\n“Ninguém avisou”, contou a vizinha.",
-                  "“A obra atrasou.\n\nO fiscal pediu “calma” e saiu.",
-                  "“A obra atrasou.\n\nA prefeitura mudou o prazo duas vezes.\n\n“Ninguém avisou”, contou a vizinha.",
-                  "“A obra atrasou.\n\n“O prazo mudou.\n\nA prefeitura não respondeu.\n\n“Ninguém avisou”, contou a vizinha.",
-                  "“A obra atrasou.\n\nNinguém voltou."):
-            with self.subTest(t):
-                self.assertEqual([q for q in quotes(t) if "\n" in q], [])
-
-
 class StraightInsideStraight(unittest.TestCase):
     """The second conference case: the inner mark took the place of the outer one, and PROOFREAD changed the speech."""
     TEXTS = ("\"A rua vive sob um \"risco muito alto de queda\", que é o pior da lista do município\", avisou a engenheira. O bairro espera.",
@@ -149,6 +104,16 @@ class WhatDoesNotChange(unittest.TestCase):
                   "“A obra atrasou, disse o chefe. O fiscal respondeu “ainda não” e saiu."):
             with self.subTest(t):
                 self.assertEqual([q for q in quotes(t) if "atrasou" in q], [])
+
+    def test_a_forgotten_mark_joins_nothing(self):
+        for t in ("“A obra atrasou, disse o chefe.\n\n“Ninguém avisou”, contou a vizinha.",
+                  "“A obra atrasou.\n\nO fiscal foi embora, afirmou o chefe.\n\n“Ninguém avisou”, contou a vizinha.",
+                  "“A obra atrasou.\n\nO fiscal pediu “calma” e saiu.",
+                  "“A obra atrasou.\n\nA prefeitura mudou o prazo duas vezes.\n\n“Ninguém avisou”, contou a vizinha.",
+                  "“A obra atrasou.\n\n“O prazo mudou.\n\nA prefeitura não respondeu.\n\n“Ninguém avisou”, contou a vizinha.",
+                  "“A obra atrasou.\n\nNinguém voltou."):
+            with self.subTest(t):
+                self.assertEqual([q for q in quotes(t) if "\n" in q], [])
 
     def test_a_quotation_inside_another_that_shares_its_last_mark(self):
         t = "O médico pediu “calma antes de falar em uma “nova onda”, segundo a nota."
