@@ -228,19 +228,20 @@ def _read_marks(text: str, start: int, end: int) -> tuple[list[tuple[int, int]],
     return outer, opened, regular and not opened
 
 
-def _closed_later(text: str, opened: int, paragraph_end: int, later: list[tuple[int, int]]) -> tuple[int | None, int]:
-    """Where the quotation opened at ``opened`` ends in one of the ``later`` paragraphs, and how many of them were read
-    before the one that decided (v0.28). Every one opens again with the same mark, as printed dialogue does, or none does.
+def _closed_later(text: str, opened: int, paragraph_end: int, later: list[tuple[int, int]]) -> tuple[int | None, int, bool]:
+    """Where the quotation opened at ``opened`` ends in one of the ``later`` paragraphs, how many of them were read before
+    the one that decided, and whether it is certain (v0.28). Every one opens again with the same mark, as printed dialogue does, or none does.
     Prose that says who spoke before the last paragraph, a paragraph that breaks the habit or another quotation in the
-    middle means that somebody forgot to close the first one."""
+    middle means that somebody forgot to close the first one. “a / “b” is not certain: it is one speech of two paragraphs or
+    two speeches, the first left open."""
     wanted, habit, last = _CLOSING[text[opened]], None, (opened, paragraph_end)
     for n, (start, end) in enumerate(later):
         if _SPOKE.search(text, *last) or _ATTRIBUTION.search(text, *last) or "‘‘" in text[start:end]:
-            return None, n
+            return None, n, False
         first = start + len(text[start:end]) - len(text[start:end].lstrip())
         again = text[first] == text[opened] and _mark_role(text, first) == "open"
         if habit not in (None, again):
-            return None, n
+            return None, n, False
         habit, last, inside = again, (start, end), []
         for m in _QUOTE_MARK.finditer(text, first + again, end):
             role = _mark_role(text, m.start())
@@ -250,25 +251,28 @@ def _closed_later(text: str, opened: int, paragraph_end: int, later: list[tuple[
                 inside.pop()
             else:
                 closes = role == "close" and m.group(0) == wanted and not _ATTRIBUTION.search(text, first, m.start())
-                return m.end() if closes else None, n
+                return m.end() if closes else None, n, not again or n > 0
         if inside:
-            return None, n
-    return None, len(later) + 1
+            return None, n, False
+    return None, len(later) + 1, False
 
 
-def quotations(text: str) -> list[tuple[int, int]]:
+def quotations(text: str, uncertain: bool = False) -> list[tuple[int, int]]:
     """Where the text quotes: between quotation marks, of any length inside a paragraph, or a line that starts with
     ``>`` (v0.25). ``extract`` protects the first kind (v0.26). In a paragraph whose marks do not pair by design
     (“assim", a mark forgotten), each mark is read by what it does (v0.27), and a mark left open may close in a later
-    paragraph (v0.28)."""
+    paragraph (v0.28). With ``uncertain``, also the passages that may be one quotation or two."""
+    maybe: list[tuple[int, int]] = []
     found = [m.span() for m in _BLOCK_QUOTE.finditer(text)]
     paragraphs = [m.span() for m in _PARAGRAPH.finditer(text) if m.group(0).strip()]
     crossing, opened_across, decided = 0, -1, 0
     for n, (start, end) in enumerate(paragraphs):
         spans, opened, regular = _read_marks(text, start, end)
         if opened and opened[-1] >= crossing and n >= decided and not any(opened[-1] < b for _, b in spans):
-            close, read = _closed_later(text, opened[-1], end, paragraphs[n + 1:])
-            if close:
+            close, read, certain = _closed_later(text, opened[-1], end, paragraphs[n + 1:])
+            if close and not certain:
+                maybe.append((opened[-1], close))
+            elif close:
                 found.append((opened[-1], close))
                 opened_across, crossing = opened[-1], close
             decided = n + read                               # the paragraphs before it would end at the same one
@@ -279,7 +283,8 @@ def quotations(text: str) -> list[tuple[int, int]]:
         for span in spans:
             if not any(a <= span[0] < b for a, b in found) and not span[0] < opened_across < span[1]:
                 found.append(span)
-    return sorted(found)
+    return sorted(found + maybe if uncertain else found)
+
 
 PATTERNS: list[tuple[str, re.Pattern]] = [
     ("code_block", re.compile(r"(```|~~~)[^\n]*\n.*?\n\s*\1", re.S)),

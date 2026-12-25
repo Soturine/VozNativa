@@ -11,6 +11,9 @@ Finding them needs a reading, and a mark somebody forgot looks like a quotation 
 found, a person reads it and says what is not a quotation (``--not-quotations``, a JSON list of ``id:start``), before any
 version of the code is measured on it.
 
+``measure`` counts apart, as ``doubtful``, a crossing one of two paragraphs that both open (``v0.28/PLAN_3.md``): it may be
+two speeches, the first without its closing mark.
+
 ``measure`` makes one change at a time, those of ``v026_quotes.py``, in every quotation of the two kinds. ``seen``: an
 issue about a quotation, major or critical; ``any``: any major or critical issue. In a false one, nothing is counted as
 due; it is only checked whether the code protects it whole (``false.joined``).
@@ -87,6 +90,12 @@ def broken(text: str) -> list[tuple[str, int, int]]:
     return out
 
 
+def doubtful(quotation: str) -> bool:
+    """“a / “b”: two paragraphs, and both open."""
+    parts = re.split(r"\n[ \t]*\n", quotation)
+    return len(parts) == 2 and parts[1].lstrip()[:1] == quotation[0]
+
+
 def nested(text: str) -> list[tuple[str, int, int]]:
     """``(kind, start, end)`` of the quotations between straight marks that hold another one between straight marks."""
     out = []
@@ -127,7 +136,7 @@ def _altered(text: str, start: int, end: int) -> bool | None:
 def controls(text: str, kind: str, start: int, end: int) -> dict[str, str]:
     out = {"same": text}
     inner = text[start + 1:end - 1]
-    if kind != "cross":
+    if kind not in ("cross", "doubtful"):
         out["repaired"] = text[:start] + "“" + inner + "”" + text[end:]
     else:
         out["merged"] = text[:start + 1] + re.sub(r"\s*\n\s*", " ", REOPENED.sub(r"\1", inner)) + text[end - 1:]
@@ -152,8 +161,11 @@ def measure(path: Path, false: set[str]) -> dict:
             where = f"{name}:{start}"
             if where in false:
                 counts["false.n"] += 1
+                counts["false.doubtful"] += kind == "cross" and doubtful(text[start:end])
                 counts["false.joined"] += [start, end] in spans[name]
                 continue
+            if kind == "cross" and doubtful(text[start:end]):
+                kind = "doubtful"
             counts[f"{kind}.n"] += 1
             counts[f"{kind}.protected"] += [start, end] in spans[name]
             if (altered := _altered(text, start, end)) is not None:

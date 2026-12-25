@@ -1,5 +1,6 @@
 """v0.28 T3: a quotation that opens in a paragraph and closes in a later one is one quotation; a mark somebody forgot to
-close is not. The v0.27 rule joined "... mencionou a nota. / “A companhia ...”". All texts here are invented."""
+close is not. The v0.27 rule joined "... mencionou a nota. / “A companhia ...”". Two paragraphs that both open may be one
+speech or two, so nothing there is protected and nothing is fixed. All texts here are invented."""
 import sys
 import time
 import unittest
@@ -13,9 +14,10 @@ from voznativa.diagnose import diagnose, proofread  # noqa: E402
 from voznativa.spans import extract, quotations  # noqa: E402
 
 PARTS = ("A ponte antiga não aguenta 3 caminhões por dia, e a prefeitura já sabe disso.",
-         "Quem mora do outro lado espera a obra desde março.")
-FORMS = {"opens again": "“{}\n\n“{}”", "opens once": "“{}\n\n{}”", "angle": "«{}\n\n«{}»", "straight": "\"{}\n\n\"{}\"",
-         "straight once": "\"{}\n\n{}\""}
+         "Quem mora do outro lado espera a obra desde março.", "O prazo mudou duas vezes.")
+FORMS = {"opens again": "“{}\n\n“{}\n\n“{}”", "opens once": "“{}\n\n{}”", "opens once, three": "“{}\n\n{}\n\n{}”",
+         "angle": "«{}\n\n«{}\n\n«{}»", "straight": "\"{}\n\n\"{}\n\n\"{}\"", "straight once": "\"{}\n\n{}\""}
+DOUBTFUL = {"curly": "“{}\n\n“{}”", "angle": "«{}\n\n«{}»", "straight": "\"{}\n\n\"{}\""}
 
 
 def quotes(text):
@@ -46,7 +48,9 @@ class AcrossParagraphs(unittest.TestCase):
     def test_joining_its_paragraphs_and_edits_outside_raise_nothing(self):
         for name, form in FORMS.items():
             source, mark = text(form), form[0]
-            joined = source.replace("disso.\n\n" + mark, "disso. ").replace("disso.\n\n", "disso. ")
+            joined = source
+            for stop in ("disso.", "março."):
+                joined = joined.replace(f"{stop}\n\n{mark}", stop + " ").replace(stop + "\n\n", stop + " ")
             for after in (source, joined, source.replace("na reunião", "ontem")):
                 with self.subTest(form=name, after=after):
                     self.assertEqual(about_quotes(source, after), [])
@@ -61,6 +65,32 @@ class AcrossParagraphs(unittest.TestCase):
     def test_three_paragraphs_and_a_quotation_inside(self):
         t = "“A obra parou.\n\n“O fiscal pediu \"calma\" a todos.\n\n“Ninguém voltou”, contou ela."
         self.assertEqual(quotes(t), ["“A obra parou.\n\n“O fiscal pediu \"calma\" a todos.\n\n“Ninguém voltou”"])
+
+
+class TwoParagraphsThatBothOpen(unittest.TestCase):
+    """“Fala um. / “Fala dois”: one speech of two paragraphs, or two and a mark somebody forgot. The text does not say."""
+
+    def test_only_what_is_certain_is_protected(self):
+        for name, form in DOUBTFUL.items():
+            with self.subTest(name):
+                self.assertEqual(quotes(text(form)), [form.format(*PARTS).split("\n\n")[1], "“velho”"])
+
+    def test_a_slip_in_either_paragraph_is_named_and_not_fixed(self):
+        for name, form in DOUBTFUL.items():
+            for old in ("a prefeitura", "a obra"):
+                slip = text(form).replace(old, f"{old} {old[2:]}")
+                with self.subTest(form=name, slip=old):
+                    found = [d for d in diagnose(slip)["diagnostics"] if slip[d["start"]:d["end"]].count(old[2:]) == 2]
+                    self.assertEqual({d["action"] for d in found}, {"suggest"})
+                    self.assertIn(form.format(*PARTS).replace(old, f"{old} {old[2:]}"), proofread(slip, diagnose(slip), "PROOFREAD")["text"])
+
+    def test_a_slip_outside_it_is_fixed(self):
+        slip = text(DOUBTFUL["curly"]).replace("na reunião", "na na reunião")
+        self.assertEqual(proofread(slip, diagnose(slip), "PROOFREAD")["text"], text(DOUBTFUL["curly"]))
+
+    def test_with_an_attribution_between_them_the_first_is_not_a_quotation(self):
+        slip = "“A obra atrasou, disse disse o chefe.\n\n“Ninguém avisou”, contou a vizinha."
+        self.assertNotIn("disse disse", proofread(slip, diagnose(slip), "PROOFREAD")["text"])
 
 
 class AnOpeningMarkAtTheEndOfTheLine(unittest.TestCase):
