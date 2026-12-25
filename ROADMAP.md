@@ -483,6 +483,10 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] pendência herdada: trecho estrangeiro no meio de uma frase em português, sem aspas
 - [ ] para a estável: revisão humana cega, holdout independente
 
+## v0.30 — encerrada sem versão (`docs/releases/v0.30/`)
+- [ ] PROOFREAD: a palavra repetida que é do texto ("da da Rússia", "Morpho aega aega") deixa de ser apagada; reprovada na conferência e fora do código
+- [x] 1.184 correções em texto publicado lidas e registradas: a versão no ar estraga texto certo em 393
+
 ## Research track — Optional Model / Adapter
 - [x] arquitetura e gates documentados
 - [ ] candidate generation + reranking
