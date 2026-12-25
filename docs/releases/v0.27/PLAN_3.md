@@ -10,6 +10,10 @@ Num parágrafo só com aspas retas, a segunda aspa que abre tomava o lugar da pr
 
 Aspas retas passam a empilhar como as outras. O par de fora vale quando a prosa dentro dele, fora dos pares internos, não atribui a fala ("..., disse o chefe"). No começo de uma linha, a segunda aspa continua tomando o lugar da primeira. Nada mais muda na T3a nem na T3b.
 
+### Acerto feito no desenvolvimento
+
+Escrito em 24/12/2026, antes de listar ou ler qualquer conjunto de conferência desta tentativa. Uma notícia de desenvolvimento (`n12-0106`) traz `"... o bolso. "Vai continuar a financiar?", pergunta. Ao expor ..."`. O "pergunta" vem colado à citação interna e diz quem falou a de dentro, mas a regra o lia como prosa da de fora e derrubava a citação inteira. A atribuição colada ao fim de um par interno deixa de contar. O resto da regra não muda.
+
 ## Conjuntos
 
 | Papel | Corpora |

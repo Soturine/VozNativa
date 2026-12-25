@@ -175,6 +175,14 @@ def _mark_role(text: str, i: int) -> str:
     return "close" if not before.isspace() and not after.isalnum() else "unclear"
 
 
+def _without(text: str, start: int, end: int, spans: list[tuple[int, int]]) -> str:
+    """``text[start:end]`` with the ``spans`` blanked."""
+    out = text[start:end]
+    for a, b in spans:
+        out = out[:a - start] + " " * (b - a) + out[b - start:]
+    return out
+
+
 def _read_marks(text: str, start: int, end: int) -> tuple[list[tuple[int, int]], list[int], bool]:
     """The marks of a paragraph read one by one (v0.27): the outermost pairs, whatever their design, the marks left
     open, and whether each pair has one design and no mark is left over."""
@@ -185,9 +193,12 @@ def _read_marks(text: str, start: int, end: int) -> tuple[list[tuple[int, int]],
     for n, (i, role) in enumerate(marks):
         if role == "open":
             top = text[opened[-1]] if opened else ""
-            if text[i] == top == "\"":                       # one straight mark does not open inside another
-                opened[-1], regular = i, False
-            elif text[i] != top or text[text.rfind("\n", start, i) + 1 or start:i].strip():
+            starts_line = not text[text.rfind("\n", start, i) + 1 or start:i].strip()
+            if text[i] == top == "\"":
+                regular = False
+                if starts_line:                              # a straight mark that opens a line leaves the last one behind
+                    opened.pop()
+            if text[i] != top or top == "\"" or not starts_line:
                 opened.append(i)                             # else each line opens again («a / «b»), as verse once did
         elif not opened:
             regular = False
@@ -196,7 +207,12 @@ def _read_marks(text: str, start: int, end: int) -> tuple[list[tuple[int, int]],
             if text[i] == "\"" != wanted and text[i - 1].isdigit() and n + 1 < len(marks) and text[marks[n + 1][0]] == wanted:
                 continue                                                   # “uma tela de 24" para a sala”
             regular = regular and text[i] == wanted
-            pairs.append((opened.pop(), i + 1))
+            first = opened.pop()
+            inside = [p for p in pairs if first < p[0] and text[p[0]] == "\""] if text[first] == text[i] == "\"" else ()
+            ends = {b - first for _, b in inside}            # "a "b?", pergunta. c": that says who asked b
+            if inside and any(m.start() not in ends for m in _ATTRIBUTION.finditer(_without(text, first, i, inside))):
+                continue                                     # "a obra atrasou, disse. O "velho" caiu": one was forgotten
+            pairs.append((first, i + 1))
     for i in opened:                                         # “calma em uma “nova onda”: one mark closes both
         inner = next((p for p in pairs if i < p[0] and text[p[0]] == text[i] != "\"" and text[p[1] - 1] == _CLOSING[text[i]]), None)
         if inner and not _ATTRIBUTION.search(text, i, inner[0]):

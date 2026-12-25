@@ -100,6 +100,37 @@ class AcrossParagraphs(unittest.TestCase):
                 self.assertEqual([q for q in quotes(t) if "\n" in q], [])
 
 
+class StraightInsideStraight(unittest.TestCase):
+    """The second conference case: the inner mark took the place of the outer one, and PROOFREAD changed the speech."""
+    TEXTS = ("\"A rua vive sob um \"risco muito alto de queda\", que é o pior da lista do município\", avisou a engenheira. O bairro espera.",
+             "A engenheira avisou: \"ninguém está nos \"ouvindo de verdade\". A rua antiga não aguenta 3 caminhões por dia\". O bairro espera.",
+             "Disse \"a rua \"velha\" e a \"nova\" vão fechar\", e saiu.")
+
+    def test_the_outer_quotation_is_protected(self):
+        for t, start, end in zip(self.TEXTS, ("\"A rua", "\"ninguém", "\"a rua"), ("município\"", "por dia\"", "fechar\"")):
+            with self.subTest(t):
+                self.assertEqual([(q.startswith(start), q.endswith(end)) for q in quotes(t)], [(True, True)])
+
+    def test_proofread_does_not_touch_it(self):
+        for slip in (self.TEXTS[0].replace("vive", "vive vive"), self.TEXTS[1].replace("rua antiga", "rua rua antiga")):
+            with self.subTest(slip):
+                found = [d["action"] for d in diagnose(slip)["diagnostics"] if d["type"] in ("repeated_word", "repetition")]
+                self.assertEqual(found, ["suggest"])
+
+    def test_a_change_after_the_inner_one_is_reported(self):
+        self.assertTrue(about_quotes(self.TEXTS[0], self.TEXTS[0].replace("pior", "melhor")))
+        self.assertTrue(about_quotes(self.TEXTS[1], self.TEXTS[1].replace("não aguenta", "aguenta")))
+        self.assertEqual(about_quotes(self.TEXTS[0], self.TEXTS[0].replace("O bairro", "A vila")), [])
+
+    def test_prose_that_says_who_spoke_the_inner_one_does_not_end_the_outer(self):
+        t = "\"A placa ataca onde dói. \"Quem vai pagar a ponte?\", pergunta. Mais de 20 vizinhos saíram\", escreveu o jornal."
+        self.assertEqual([(q[:8], q[-7:]) for q in quotes(t)], [("\"A placa", "saíram\"")])
+
+    def test_a_forgotten_mark_still_protects_only_what_is_quoted(self):
+        t = "\"A obra atrasou, disse o chefe. O bairro \"velho\" espera\", e a rua fechou."
+        self.assertEqual(quotes(t), ["\"velho\""])
+
+
 class WhatDoesNotChange(unittest.TestCase):
     def test_marks_that_pair_are_read_as_before(self):
         cases = {"O cartaz dizia “leve o \"kit\" completo” na porta.": ["“leve o \"kit\" completo”"],
