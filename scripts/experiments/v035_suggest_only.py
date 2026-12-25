@@ -13,6 +13,12 @@ of what the new one keeps, mixed in the order of a hash and with no mark of whic
     python scripts/experiments/v035_suggest_only.py measure --code <checkout> --name frozen|new --dir <folder>
     python scripts/experiments/v035_suggest_only.py sample --dir <folder>
     python scripts/experiments/v035_suggest_only.py score --labels <file> --dir <folder>
+
+The second conference (PLAN_2.md) is for the doubled word alone, on what nobody opened for it: the articles and project pages of
+the first part of the Wikipedia, and half of the books of Project Gutenberg, chosen by a hash. It reads no list.
+
+    python scripts/experiments/v035_suggest_only.py collect --second --dir <another folder>
+    python scripts/experiments/v035_suggest_only.py compare --dir <another folder>
 """
 from __future__ import annotations
 
@@ -56,6 +62,52 @@ def _collect(name: str) -> list[dict]:
                           for k, p in enumerate(_clean(raw).split("\n\n")) if DOUBLED.search(p) or TER.search(p)]
         page.clear()
     return found
+
+
+def _collect_first_part(space: str) -> list[dict]:
+    name = WIKIPEDIA.format("1.xml-p1p105695")
+    DUMPS[name] = (space, {"0": "articles", "4": "talk"}[space])
+    return [c for c in _collect(name) if DOUBLED.search(c["text"])]
+
+
+def _collect_books(_: str) -> list[dict]:
+    found = []
+    for path in sorted(Path("~/.voznativa/gutenberg-pt/txt").expanduser().glob("*.txt")):
+        if hashlib.sha256(f"v034:gutenberg:{path.stem}".encode()).digest()[0] % 2 == 0:              # the other half was read in v0.34
+            continue
+        text = path.read_bytes().decode("utf-8", "replace").replace("\r\n", "\n")
+        body = re.search(r"\*\*\* ?START OF[^\n]*\n(.*?)\n\*\*\* ?END OF", text, re.S)
+        for k, p in enumerate(re.split(r"\n{2,}", body.group(1)) if body else []):
+            p = " ".join(p.split())                                                               # the lines of a book are cut at 72
+            if DOUBLED.search(p):
+                found.append({"id": f"books:gutenberg:{path.stem}:{k}", "text": p})
+    return found
+
+
+def _compare(folder: Path) -> None:
+    """The criteria of PLAN_2.md: what changed around a doubled word, and that nothing changed anywhere else."""
+    old, new, n = _load(folder / "frozen.json"), _load(folder / "new.json"), Counter()
+    for i in old:
+        for register in REGISTERS:
+            a, b = old[i][register], new[i][register]
+            held = [tuple(d[1:3]) for d in b["found"] if d[0] == "repeated_word"]
+            on = lambda start, end: any(start < y and x < end for x, y in held)
+            n["paragraphs, in the two registers"] += 1
+            n["doubled words fixed alone, before"] += sum(d[0] == "repeated_word" and d[4] == "auto_fix" for d in a["found"])
+            n["1. doubled words fixed alone, after"] += sum(d[0] == "repeated_word" and d[4] == "auto_fix" for d in b["found"])
+            n["1. applied by PROOFREAD, after"] += sum(f[0] == "repeated_word" for f in b["applied"])
+            places = [{tuple(d[:3]) for d in m["found"] if d[0] == "repeated_word"} for m in (a, b)]
+            n["2. no longer named, or newly named"] += len(places[0] ^ places[1])
+            n["3. automatic fixes that touch a doubled word, after"] += sum(d[4] == "auto_fix" and on(d[1], d[2]) for d in b["found"])
+            withheld = [d for d in a["found"] if d[0] != "repeated_word" and d[4] == "auto_fix" and on(d[1], d[2])]
+            n["other fixes withheld because they touch one"] += len(withheld)
+            keep = lambda m: [d for d in m["found"] if d[0] not in ("repeated_word", "ter_existential") and not on(d[1], d[2])]
+            n["4. paragraphs where anything else is named otherwise"] += keep(a) != keep(b)
+            still = [[f for f in m["applied"] if f[0] != "repeated_word" and not on(f[1], f[1] + 1)] for m in (a, b)]
+            n["4. paragraphs where another fix changed"] += still[0] != still[1]
+            n["other fixes made in both"] += len(still[1])
+    for what, count in n.items():
+        print(f"{what}: {count}")
 
 
 def _use(code: str) -> None:
@@ -136,7 +188,8 @@ def _score(folder: Path, right: set[str]) -> None:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="command", required=True)
-    parsers = {name: sub.add_parser(name) for name in ("collect", "measure", "sample", "score")}
+    parsers = {name: sub.add_parser(name) for name in ("collect", "measure", "sample", "score", "compare")}
+    parsers["collect"].add_argument("--second", action="store_true")
     for p in parsers.values():
         p.add_argument("--dir", type=Path, required=True)
     parsers["measure"].add_argument("--code", required=True)
@@ -146,10 +199,15 @@ def main(argv=None) -> int:
     if a.command == "score":
         _score(a.dir, set(_load(a.labels)["right_warnings"]))
         return 0
+    if a.command == "compare":
+        _compare(a.dir)
+        return 0
     if a.command == "collect":
         out = a.dir / "paragraphs.json"
         with ProcessPoolExecutor(5) as pool:
-            rows = [c for found in pool.map(_collect, DUMPS) for c in found]
+            jobs = ([pool.submit(_collect_first_part, s) for s in "04"] + [pool.submit(_collect_books, "")] if a.second
+                    else [pool.submit(_collect, name) for name in DUMPS])
+            rows = [c for job in jobs for c in job.result()]
         print(Counter(c["id"].split(":")[0] for c in rows))
     elif a.command == "measure":
         out, cases = a.dir / f"{a.name}.json", _load(a.dir / "paragraphs.json")

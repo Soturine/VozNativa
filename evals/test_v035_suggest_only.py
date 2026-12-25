@@ -46,6 +46,21 @@ class ADoubledWordIsSuggested(unittest.TestCase):
         self.assertEqual(result["text"], "O prazo vale a partir de hoje para o o cliente.")
         self.assertEqual([d["text"] for d in result["left_to_a_person"]], ["o o"])
 
+    def test_no_other_fix_touches_a_word_that_waits_for_a_person(self):
+        # first conference: "Mas à à partir do século XVI" came out as "à a partir"
+        for text, slip in (("Mas à à partir do século XVI tudo mudou.", "crase"), ("Fazem fazem dois anos que o contrato venceu.", "impersonal_fazer"),
+                           ("Na feira houveram houveram muitas filas.", "existential_haver"), ("O curso começa daqui daqui há dois meses.", "daqui_ha"),
+                           ("A turma quer que ele seje seje aprovado.", "nonstandard_subjunctive"), ("A sala tem menas menas cadeiras.", "menas")):
+            with self.subTest(text):
+                found = diagnose(text, FORMAL)
+                self.assertIn("repeated_word", {d["type"] for d in found["diagnostics"]})
+                self.assertEqual({d["action"] for d in found["diagnostics"] if d["type"] == slip}, {"suggest"})
+                self.assertEqual(proofread(text, found, "PROOFREAD")["text"], text)
+
+    def test_a_fix_beside_the_doubled_word_is_still_made(self):
+        text = "O barco saiu do do porto à partir das oito."
+        self.assertEqual(_proofread(text)["text"], "O barco saiu do do porto a partir das oito.")
+
     def test_nothing_is_left_when_there_is_no_doubled_word(self):
         self.assertNotIn("left_to_a_person", _proofread("O prazo vale à partir de hoje."))
 

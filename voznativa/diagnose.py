@@ -193,6 +193,14 @@ def _kept_in_quotations(text: str, found: list[dict]) -> list[dict]:
             if d["class"] == "formal_error" and any(a <= d["start"] < b for a, b in quoted) else d for d in found]
 
 
+def _beside_a_doubled_word(found: list[dict]) -> list[dict]:
+    """v0.35: a doubled word waits for a person, so no other fix may touch it: "à à partir" came out as "à a partir"."""
+    held = [(d["start"], d["end"]) for d in found if d["type"] == "repeated_word"]
+    return [{**d, "class": "possible_contextual_error", "confidence": "medium", "action": "suggest",
+             "message": d["message"] + " (on a doubled word: a person decides about both)"}
+            if d["action"] == "auto_fix" and any(d["start"] < b and a < d["end"] for a, b in held) else d for d in found]
+
+
 def _artistic(context: dict | None, text: str) -> bool:
     from .longform import literary_policy
     from .router import genre_value
@@ -310,7 +318,7 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
         out += _grammar(text, informal, artistic, unknown_register)
         foreign = foreign_passages(text) if out else []
         out = [d for d in out if not any(p["start"] <= d["start"] < p["end"] for p in foreign)]
-    out = _kept_in_quotations(text, out)
+    out = _kept_in_quotations(text, _beside_a_doubled_word(out))
     out += _tense_mix(text, artistic)
     grounding = _grounding(text, facts, context)
     out += grounding["diagnostics"]
