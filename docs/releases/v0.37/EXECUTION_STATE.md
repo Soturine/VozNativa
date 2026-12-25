@@ -30,7 +30,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | T0 | P0 | abertura: fila, caminho de evidência da CI e branch | DONE | este documento |
 | T1 | P0 | varredura do diagnóstico em texto atual, para escolher o alvo; instrumento | DONE | [PLAN.md](PLAN.md); `scripts/experiments/v037_tense_switch.py` |
 | T2 | P0 | plano congelado antes da correção | DONE | [PLAN.md](PLAN.md) |
-| T3 | P0 | mudança de tempo verbal só com verbo de acontecimento e marca de cena passada | READY | — |
+| T3 | P0 | mudança de tempo verbal só com verbo de acontecimento e marca de cena passada | DONE (aguarda a conferência) | `evals/test_v037_tense_switch.py` |
 | T4 | P0 | leitura e conferência: código congelado contra o novo, uma vez | READY | — |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; a conferência não o substitui |
@@ -40,3 +40,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 25/12/2026: T0. Rodada aberta a partir de `main` `5f52332`.
 - 25/12/2026: T1. Varredura em 27.346 parágrafos: 431 avisos de mudança de tempo verbal, quase todos falsos na amostra lida; 13 correções automáticas em 36.283 parágrafos, todas certas.
+- 25/12/2026: T3 congelada antes de abrir as fontes. No desenvolvimento, dos 1.780 avisos ficam 19. Suíte: 2.073 passam, 3 pulados.
