@@ -492,6 +492,10 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [x] mais 7.325 correções em texto publicado lidas e registradas; reconhecer exceções por sinais de superfície não basta
 - [ ] decisão do mantenedor: manter a correção automática ou passar toda palavra repetida a sugestão
 
+## v0.32 — encerrada sem versão (`docs/releases/v0.32/`)
+- [x] varredura das correções automáticas em texto publicado: além da palavra repetida, o dano está em "fazer" e "haver" com registro formal declarado
+- [ ] PROOFREAD: o plural certo ("fizeram um minuto de silêncio") não passa ao singular; duas tentativas reprovadas por causa de texto antigo, fora do código
+
 ## Research track — Optional Model / Adapter
 - [x] arquitetura e gates documentados
 - [ ] candidate generation + reranking
