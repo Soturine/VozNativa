@@ -278,6 +278,16 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of the v0.30 round (PR #35); no product change since v0.29.0rc1; later commits only add evidence paths"
+      },
+      {
+        "run": 157,
+        "id": 51729860661,
+        "head_sha": "45c3d68f8959fb301bebb4dd5c9c1555d6ee2603",
+        "branch": "evolution/v031-doubled-words",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of the v0.31 round (PR #36); no product change since v0.29.0rc1; later commits only add evidence paths"
       }
     ],
     "history": [
