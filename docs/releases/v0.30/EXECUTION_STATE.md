@@ -1,0 +1,51 @@
+# v0.30: fila de execução
+
+> **Documento de retomada (HANDOFF).** Este é o único estado durável da rodada. Para continuar:
+>
+> 1. `git fetch origin`;
+> 2. `git switch evolution/v030-published-doubles`;
+> 3. confirmar que o `git status` está limpo;
+> 4. ler a "Fila" e retomar o primeiro item `READY`, sem repetir nenhum item `DONE`.
+>
+> A rodada parte do "Encerramento" da [v0.29](../v0.29/EXECUTION_STATE.md#encerramento-25122026). A evidência bruta fica fora do Git, como manda a [política de evidência](../v0.14/EVIDENCE_POLICY.md).
+
+## Identidade da rodada
+
+| Item | Valor |
+|---|---|
+| Mandato | encerramento finito, no máximo duas tentativas. Aberta em 25/12/2026 sob a autorização do mantenedor para as versões seguintes ("vai fazendo todas as versoes proximas de forma autonoma, sem me perguntar, dando merge e tals") |
+| Base | `main` `f6071c3`; em `voznativa/`, o código da `0.29.0rc1` |
+| Branch | `evolution/v030-published-doubles` |
+| Autorizado | branch, PR, CI manual final, merge e push na `main`; tag `v0.30.0rc1` e pre-release; publicar a página; apagar a branch e as worktrees desta rodada; abrir a rodada seguinte |
+| Não autorizado | PyPI, force push, reescrita de histórico, 1.0 estável sem revisão humana cega e holdout independente, API paga, conta alternativa, outros repositórios |
+
+## Estados
+
+Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
+
+## Critério de entrada
+
+O da v0.22: três ou mais falsos alarmes, correção automática que estraga texto certo ou furo de fidelidade.
+
+| Padrão | Decisão |
+|---|---|
+| palavra repetida que é do texto, apagada pelo PROOFREAD | entra (T3): cerca de um quinto de 1.230 correções em texto publicado |
+| trecho estrangeiro no meio de uma frase em português | não entra: era o primeiro item herdado, mas só aparece com erro injetado; nenhum dano em 5.650 textos publicados |
+| `compare` na citação que atravessa parágrafos | não entra: reprovado duas vezes na v0.28 |
+
+## Fila
+
+| ID | Pri. | Item | Estado | Evidência / retomada |
+|---|---|---|---|---|
+| T0 | P0 | abertura: fila, caminho de evidência da CI e branch | DONE | este documento |
+| T1 | P0 | repetições publicadas, por regra antes de abrir a metade de conferência | READY | `scripts/experiments/v030_doubled.py` |
+| T2 | P0 | plano congelado antes da correção | DONE | [PLAN.md](PLAN.md) |
+| T3 | P0 | repetição intencional não é corrigida sozinha | READY | — |
+| T4 | P0 | leitura das correções e conferência: código congelado contra o novo, uma vez | READY | — |
+| H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
+| H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
+| E1 | P0 | qualificação final, CI manual, merge, tag, pre-release e página | READY | — |
+
+## Log
+
+- 25/12/2026: T0. Rodada aberta a partir de `main` `f6071c3`. O alvo herdado foi trocado depois de ler as 57 correções automáticas que o código publicado faz em 5.650 textos já lidos: nenhuma era de trecho estrangeiro, e três apagavam repetição correta.
