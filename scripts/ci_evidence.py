@@ -93,7 +93,9 @@ EVIDENCE_PATHS = ("evals/qualification/external.json", "evals/assurance/runs/",
                   # v0.30: same, registered when the round opens
                   "docs/releases/v0.30/EXECUTION_STATE.md",
                   # v0.31: same, registered when the round opens
-                  "docs/releases/v0.31/EXECUTION_STATE.md")
+                  "docs/releases/v0.31/EXECUTION_STATE.md",
+                  # v0.32: same, registered when the round opens
+                  "docs/releases/v0.32/EXECUTION_STATE.md")
 # Under a directory prefix only non-executable records count as evidence
 # (v0.7.0.dev1, H07-NEW-02): a harness such as replay_survivors.py, a
 # conftest.py or a pyproject.toml placed in a run folder is code, so changing it
