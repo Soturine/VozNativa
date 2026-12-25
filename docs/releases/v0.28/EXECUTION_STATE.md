@@ -44,7 +44,27 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 | T4 | P0 | leitura das passagens e conferência: código congelado contra o novo, uma vez | DONE | `cross-news`, `cross-voices`, `news-seventeenth` e `cross-source`; `source-random` fica sem leitura |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
-| E1 | P0 | qualificação final, CI manual e merge; sem tag, porque o código é o da `0.27.0rc1` | IN_PROGRESS | — |
+| E1 | P0 | qualificação final, CI manual e merge; sem tag, porque o código é o da `0.27.0rc1` | DONE | ver "Encerramento" |
+
+## Encerramento (24/12/2026)
+
+Trabalho encerrado e integrado, **sem versão nova**: a mudança da rodada foi reprovada e o produto é o da `0.27.0rc1`.
+
+| Item | Estado |
+|---|---|
+| Merge | PR #33 → `main` `aa1d504`; a diferença para a cabeça conferida pela CI manual #154 (8/8, `dd6e67b`) está só em caminhos de evidência |
+| Tag e release | nenhuma; a pre-release mais nova continua `v0.27.0rc1` e a Latest, `v0.10.0` |
+| Página | sem mudança |
+| Branches e PRs | branch da rodada apagada (remota e local); as duas worktrees removidas; nenhum PR aberto |
+| Conjuntos | `cross-news`, `cross-voices`, `cross-source` e `news-seventeenth` passam a ser desenvolvimento; `source-random` continua sem leitura e pode servir à próxima conferência |
+
+Pendências herdadas:
+
+1. **Revisão humana cega** e **holdout independente** (H1, H2): dependem de pessoas e separam a candidata da 1.0. O pacote está pronto em [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md).
+2. **PROOFREAD dentro da citação que atravessa parágrafos:** uma palavra dobrada nela é corrigida em 75 de 79 casos no Wikisource e em 58 de 82 na Global Voices. Primeiro item da próxima rodada, só na correção automática: ali um erro de leitura custa uma sugestão a mais, e não uma proteção errada.
+3. **`compare` na mesma citação:** a mudança dentro dela não é apontada como mudança de citação. O que falta é o livro em que só alguns parágrafos reabrem as aspas (8 das 16 perdidas).
+4. **Dois tracinhos (`″`) no lugar da aspa** e a aspa de abrir no fim da frase: comuns na Global Voices, lidos errado ou não lidos.
+5. **Os itens 3 a 6** da [v0.27](../v0.27/EXECUTION_STATE.md#encerramento-24122026), sem mudança.
 
 ## Log
 
@@ -54,3 +74,4 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 - 24/12/2026: T3, segunda tentativa em `734c95e`. Nos 49 conjuntos já lidos: 74 das 86 citações de forma clara protegidas inteiras; das 80 junções, uma errada (`lit-0118`); nenhuma aspa esquecida registrada é juntada; na forma duvidosa, 62 de 65 citações saem iguais do PROOFREAD com uma palavra dobrada. R9 sem linha perdida em `cross-quotes`, `cross-xn`, `literary` e `cross-news`. Suíte: 2.042 passam, 3 pulados.
 - 24/12/2026: T4, segunda tentativa. `cross-voices` (100 textos, 118 passagens lidas, 27 que não são citação) cumpre os sete critérios: palavra apagada apontada em 78 de 82; 2 das 27 juntadas; 86 junções, 2 erradas (97,7%); nenhum alerta ao unir parágrafos entre as 81 protegidas; nenhuma citação protegida alterada pelo PROOFREAD. `news-seventeenth` (120 notícias, 5 passagens) não tem citação entre parágrafos, e nada muda nela. Faltam `cross-source` e `source-random`.
 - 24/12/2026: T4. `cross-source` (100 textos, 101 passagens lidas, 14 que não são citação) reprova a segunda tentativa no critério 1: palavra apagada apontada em 63 de 79 (79,7%; o mínimo é 80%). A regra sai em `1cb0731`, sem ajuste e sem terceira tentativa.
+- 24/12/2026: CI manual #154 em `dd6e67b`, 8/8. Suíte local: 2.028 passam, 3 pulados. Merge `aa1d504` (PR #33); branch e worktrees removidas; seção "Encerramento" registrada.
