@@ -99,53 +99,7 @@ _ACRONYM_DEF = re.compile(r"([A-ZÁÉÍÓÚÂÊÔÃÕÇ][\w ÁÉÍÓÚÂÊÔÃÕ
 LEGIT_REPEATS = {"bem", "muito", "pouco", "corre", "pisca", "quase", "agora", "não", "nao", "sim", "já", "ja",
                  "logo", "devagar", "bate", "pega", "lambe", "puxa", "mata", "quebra", "tão", "tao", "mais",
                  "se", "que",   # "se se deixar" (conjunction + reflexive), "o que que é" (colloquial)
-                 "bla", "blá", "ai", "ok", "ha", "há", "he", "hum", "oi", "ei", "tchau", "bora", "pois", "tá", "ta",
-                 "assim"}
-# v0.30 T3 (doubled words in 78,202 published pages): what PROOFREAD deleted from texts that were right.
-_SAID_TWICE = {"quarto", "piano", "mexe", "pelos",                              # "no quarto quarto", "pelos pelos"
-               "hare", "mahi", "shabu", "bunga", "choo", "velella", "bar", "bye", "zum", "tim", "dom", "bão",
-               "tu", "lá", "sol", "uga"}
-_PIECE_BEFORE = re.compile(r"(?:[\u2010\u2011\u00ad]|[^\W\d_]['’.])$")           # "Xue'e e", "V. Ex.a a", "entregou‑a a"
-_LETTER_BEFORE = re.compile(r"(?<![^\W_])[a-z]\)?,?[ \t]+$")                   # "d) e e)", "c, d e e do inciso"
-_LETTER_AFTER = re.compile(r"\)|[ \t]+[b-df-np-z]\b(?!['’])")                 # "e e)", "os planetas e e f"
-_NAME_BEFORE = re.compile(r"(?<![\w-])(?:([A-ZÀ-Ý][a-zà-ÿ]+)|[A-Z][a-z]{0,2}\.)[ \t]+$")
-_LIKE_A_VERB = re.compile(r"(?:ou|eu|iu|[^i]am|em|ndo|mente)$")
-_SAID_BEFORE = re.compile(r"\b(?:fazendo|dizendo|gritando|cantando)[ \t]+(?:já[ \t]+)?$", re.I)      # "fazendo chape chape"
-# Common words a slip doubles, that are neither a species nor a syllable; the closed classes and the forms of the usual verbs.
-_COMMON_WORDS = frozenset(
-    "a o as os um uma uns umas ao aos à às da das do dos de em na nas no nos num numa por pela pelas pelo pelos com para sem "
-    "sob sobre até desde entre contra ante após e ou mas nem que se como quando onde quem qual quais porque pois eu tu ele ela "
-    "nós vós eles elas me te lhe lhes vos meu minha meus minhas teu tua seu sua seus suas este esta estes estas esse essa esses "
-    "essas isso isto aquele aquela aquilo deste desta desse dessa neste nesta nesse nessa outro outra outros outras todo toda "
-    "todos todas algum alguma alguns algumas cada muita muitos muitas pouca poucos poucas só ainda também sempre nunca jamais lá "
-    "cá aqui ali hoje ontem depois antes assim apenas é era eram foi fui ser sou são está estão estava tem têm tinha ter há vai "
-    "vão ver vi viu vê deu dá dar diz faz fez leu ir li dia cor vez ano lei mil rio dois duas três ti si uma nota parte "
-    "segundo primeira primeiro".split())
-
-
-def _said_twice(text: str, m: re.Match, word: str) -> str | None:
-    """Is a doubled word the text's own? ``piece``: one of the two is part of a longer word, or a letter that names an item,
-    or "cada um um": there is no repeated word. ``name``: what may be a genus with the species and the subspecies
-    ("Cerambyx cerdo cerdo"). ``choice``: a loan, a syllable, a refrain. None: nothing says it is not a slip."""
-    before, after = text[max(0, m.start() - 40):m.start()], text[m.end():m.end() + 4]
-    if (_PIECE_BEFORE.search(before) or after[:1] in ("\u00ad", "\u2010", "\u2011")
-            or (word in ("um", "uma") and re.search(r"\bcada[ \t]+$", before, re.I))
-            or (word == "e" and (_LETTER_BEFORE.search(before) or _LETTER_AFTER.match(after)))
-            or not re.fullmatch(r"[a-zà-öø-ÿœ]+", word)):
-        return "piece"
-    first = m.group(1)
-    if word in _SAID_TWICE or (len(first) > 1 and first.isupper() and m.group(0).split()[-1].islower()):   # "(PIB pib)"
-        return "choice"
-    if word in _COMMON_WORDS or _closed_class(word) and len(word) > 2:
-        return None
-    name = _NAME_BEFORE.search(before)
-    if (name and len(word) >= 3 and word.isascii() and not _LIKE_A_VERB.search(word)
-            and (name.group(1) or "").lower() not in _COMMON_WORDS):
-        return "name"
-    if (len(word) == 2 or re.search("[kwy]", word) or after[:1] == "!" or _SAID_BEFORE.search(before)
-            or len(re.findall(r"(?<![\w-])" + word + r"[ \t]+" + word + r"\b", text, re.I)) > 1):
-        return "choice"
-    return None
+                 "bla", "blá", "ai", "ok", "ha", "há", "he", "hum", "oi", "ei", "tchau", "bora", "pois", "tá", "ta"}
 
 
 _EXPANSION_STOP = {"de", "da", "do", "das", "dos", "e", "a", "o", "as", "os", "em", "na", "no", "nas", "nos", "por",
@@ -300,12 +254,7 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
             # "ruim ruim" in a review is emphasis as often as a slip: a person decides.
             out.append(_d("possible_contextual_error", "repeated_word", "info", "low", m.start(), m.end(), m.group(0),
                           f"'{m.group(1)}' repeated in informal text: emphasis or slip", "form only", "suggest"))
-        elif (own := _said_twice(text, m, word)) == "piece":
-            continue
-        elif own == "choice":
-            out.append(_d("possible_contextual_error", "repeated_word", "info", "low", m.start(), m.end(), m.group(0),
-                          f"'{m.group(1)}' repeated: a slip, or a word the text says twice", "form only", "suggest"))
-        elif own == "name" or (capital_first and content):
+        elif capital_first and content:
             out.append(_d("possible_contextual_error", "repeated_word", "info", "low", m.start(), m.end(), m.group(0),
                           f"'{m.group(1)}' repeated: a slip or a scientific name (genus and species)", "form only",
                           "suggest"))
