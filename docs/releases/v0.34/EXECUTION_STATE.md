@@ -51,3 +51,4 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 
 - 25/12/2026: T0. Rodada aberta a partir de `main` `bc4eb6f`. A varredura não achou outra correção automática que estrague texto; o alvo é um aviso que erra quase sempre.
 - 25/12/2026: T3, primeira tentativa, congelada antes de abrir as fontes da conferência; 16 casos de teste falham no código congelado. Suíte: 2.052 passam, 3 pulados.
+- 25/12/2026: T4, leitura: 492 avisos do código congelado. "Ter": 1 certo em 150 nos artigos e 78 em 150 nas discussões. "Para mim": 30 certos em 192. Rótulos registrados antes de rodar o código novo.
