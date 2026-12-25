@@ -35,7 +35,27 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | T5 | P0 | segunda e última tentativa, com fontes que ninguém abriu | DONE (todos os critérios cumpridos) | `evals/v036/LABELS_2.json`; [AUDIT.md](AUDIT.md) |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; a conferência não o substitui |
-| E1 | P0 | qualificação final, CI manual, merge e, se passar, tag e pre-release | READY | — |
+| E1 | P0 | qualificação final, CI manual, merge e, se passar, tag e pre-release | DONE | ver "Encerramento" |
+
+## Encerramento (25/12/2026)
+
+Trabalho encerrado, integrado e publicado como **`0.36.0rc1`**.
+
+| Item | Estado |
+|---|---|
+| Merge | PR #41 → `main` `d7ca739`; a diferença para a cabeça conferida pela CI manual #162 (8/8, `b043f02`) está só em caminhos de evidência |
+| Tag e release | `v0.36.0rc1` em `d7ca739`, pre-release; a Latest continua `v0.10.0` |
+| Página | publicada sozinha pelo merge e conferida: mostra `0.36.0rc1`, com os mesmos dados da `main` |
+| Branches e PRs | branch da rodada apagada (remota e local); as três worktrees removidas; nenhum PR da rodada aberto |
+| Conjuntos | as duas conferências passam a ser desenvolvimento para o aviso de "para mim" |
+
+A v0.37 não foi aberta. As pendências que separam a candidata da 1.0 dependem de pessoas.
+
+Pendências herdadas:
+
+1. **Revisão humana cega** e **holdout independente** (H1, H2). O pacote está pronto em [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md).
+2. **"Para mim" em começo de oração** ("para mim fazer isso, preciso de ajuda"): o deslize não é mais apontado, porque tem a forma da opinião. Só sugeria; não mudava texto.
+3. **As demais** do "Encerramento" da [v0.35](../v0.35/EXECUTION_STATE.md#encerramento-25122026), menos o aviso de "para mim", resolvido aqui.
 
 ## Log
 
@@ -46,3 +66,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 25/12/2026: T5 congelada antes de abrir as fontes novas; critérios iguais.
 - 25/12/2026: T5 cumprida. Rótulos registrados em `7c6e9cc`, antes da contagem. Falsos que somem: artigos 79 de 81, conversa 94 de 95. Certos que continuam: 52 de 66. Mantidos lidos e certos: 52 de 55. Critérios 5 e 6 sem diferença.
 - 25/12/2026: CI manual #162 em `b043f02`, 8/8. Suíte local: 2.068 passam, 3 pulados.
+- 25/12/2026: merge `d7ca739` (PR #41), tag `v0.36.0rc1` e pre-release; a página se publicou sozinha; branch e worktrees removidas.
