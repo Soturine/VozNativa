@@ -30,7 +30,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | T0 | P0 | abertura: fila, caminho de evidência da CI e branch | DONE | este documento |
 | T1 | P0 | escolha do alvo pela varredura da v0.37; instrumento com a lista embaralhada depois do sorteio | DONE | [PLAN.md](PLAN.md); `scripts/experiments/v038_plural.py` |
 | T2 | P0 | plano congelado antes da correção | DONE | [PLAN.md](PLAN.md) |
-| T3 | P0 | aviso de concordância de plural só para substantivo que perdeu o plural | READY | — |
+| T3 | P0 | aviso de concordância de plural só para substantivo que perdeu o plural | DONE (aguarda a conferência) | `evals/test_v038_plural_agreement.py` |
 | T4 | P0 | leitura e conferência: código congelado contra o novo, uma vez | READY | — |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; a conferência não o substitui |
@@ -40,3 +40,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 25/12/2026: T0. Rodada aberta a partir de `main` `832bc1a`.
 - 25/12/2026: T1. Na varredura da v0.37, 99 avisos de concordância de plural, cerca de 45 falsos. Desenvolvimento: 1.714 avisos distintos em 50 mil artigos e 50 mil páginas de discussão.
+- 25/12/2026: T3 congelada antes de abrir as fontes. Suíte: 2.078 passam, 3 pulados. Os 26 casos novos de silêncio falhavam no código congelado.
