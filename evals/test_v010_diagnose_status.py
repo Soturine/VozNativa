@@ -79,7 +79,7 @@ class Statuses(unittest.TestCase):
         self.assertEqual(d["status"], "STYLE_PREFERENCE")
 
     def test_para_mim_formal_is_context_dependent_not_error(self):
-        d = [x for x in _diag("O gerente mandou o contrato para mim assinar.", genre="corporate")
+        d = [x for x in _diag("É difícil para mim aceitar essa proposta.", genre="corporate")
              if x["type"] == "para_mim_infinitive"][0]
         self.assertEqual(d["status"], "CONTEXT_DEPENDENT")
 
