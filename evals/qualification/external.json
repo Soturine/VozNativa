@@ -268,6 +268,16 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of 0.29.0rc1 (PR #34); later commits only add evidence paths"
+      },
+      {
+        "run": 156,
+        "id": 51724930223,
+        "head_sha": "a92cca16e97cf10ff62388bcc9d9b140147bfc3f",
+        "branch": "evolution/v030-published-doubles",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of the v0.30 round (PR #35); no product change since v0.29.0rc1; later commits only add evidence paths"
       }
     ],
     "history": [
