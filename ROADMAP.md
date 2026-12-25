@@ -502,6 +502,11 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] palavra repetida que é do texto: aguarda decisão do mantenedor
 - [ ] para a estável: revisão humana cega, holdout independente
 
+## v0.34 — encerrada sem versão (`docs/releases/v0.34/`)
+- [x] varredura: fora a palavra repetida, nenhuma outra correção automática que estrague texto publicado
+- [ ] aviso de "ter" por "haver": quase sempre falso em artigo; a regra que o restringe perde 4 de cada 5 avisos certos em conversa; aguarda decisão do mantenedor
+- [ ] aviso de "para mim" antes de infinitivo: reprovado; falta tratar a opinião em começo de oração
+
 ## Research track — Optional Model / Adapter
 - [x] arquitetura e gates documentados
 - [ ] candidate generation + reranking

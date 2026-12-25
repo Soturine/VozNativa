@@ -41,14 +41,15 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 | T0 | P0 | abertura: fila, caminho de evidência da CI e branch | DONE | este documento |
 | T1 | P0 | varredura em texto publicado e instrumento | DONE | `scripts/experiments/v034_ter.py` |
 | T2 | P0 | plano congelado antes da correção | DONE | [PLAN.md](PLAN.md) |
-| T3 | P0 | "ter" e "para mim": o aviso só aparece quando o que vem escrito mostra o uso informal | DONE (1ª tentativa) | `evals/test_v034_ter_para_mim.py`; aguarda a conferência |
-| T4 | P0 | leitura dos avisos e conferência: código congelado contra o novo, uma vez | READY | — |
+| T3 | P0 | "ter" e "para mim": o aviso só aparece quando o que vem escrito mostra o uso informal | REPROVADA | uma tentativa, `a1cbb06`; retirada ([AUDIT](AUDIT.md)) |
+| T4 | P0 | leitura dos avisos e conferência: código congelado contra o novo, uma vez | DONE | 492 avisos lidos em `ed05816`; critérios 3 e 5 reprovados |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
-| E1 | P0 | qualificação final, CI manual, merge e, se passar, tag, pre-release e página | READY | — |
+| E1 | P0 | qualificação final, CI manual, merge; sem tag, porque o código é o da `0.33.0rc1` | READY | — |
 
 ## Log
 
 - 25/12/2026: T0. Rodada aberta a partir de `main` `bc4eb6f`. A varredura não achou outra correção automática que estrague texto; o alvo é um aviso que erra quase sempre.
 - 25/12/2026: T3, primeira tentativa, congelada antes de abrir as fontes da conferência; 16 casos de teste falham no código congelado. Suíte: 2.052 passam, 3 pulados.
 - 25/12/2026: T4, leitura: 492 avisos do código congelado. "Ter": 1 certo em 150 nos artigos e 78 em 150 nas discussões. "Para mim": 30 certos em 192. Rótulos registrados antes de rodar o código novo.
+- 25/12/2026: T4, conferência, **reprovada**: "ter" mantém 16 de 79 avisos certos (mínimo 50%); "para mim" cala 89 de 162 falsos (mínimo 85%). Uma segunda versão não passa nem nos casos em que foi ajustada; por isso não houve segunda conferência. Critério 7 NOT_RUN.
