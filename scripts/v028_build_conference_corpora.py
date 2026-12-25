@@ -12,22 +12,28 @@ script that prints only counts. Selection, fixed before reading any text:
 * ``news-seventeenth``: the next 120 pages of the news walk, after the last one of ``news-sixteenth`` (ids ``n17-0001``...).
 * ``source-random``: the first ``AROUND_WORDS`` words of 120 pages of Wikisource drawn without looking at the form, one of
   each work (ids ``sr-0001``...). It says how often the rule joins what it should not where the form is not searched for.
+* ``cross-voices`` (``docs/releases/v0.28/PLAN_3.md``): passages with the same form from Global Voices em Português (CC BY
+  3.0), all its articles read through the public API with the delay its robots.txt asks for; one passage an article, cut as
+  in ``cross-source``; the first 100 of the shuffled pool (ids ``xg-0001``...).
 
 The directed sets are chosen by form, so they say whether a rule works, never how often the case occurs. They stay sets chosen
 by the developer, not an independent holdout. Text goes to ``~/.voznativa/fire-trial-<corpus>/items.jsonl``; the
 repository gets only manifests in ``evals/v028/``. Wikisource hosts public domain works; its transcriptions are CC BY-SA.
 
-    python scripts/v028_build_conference_corpora.py cross-news|cross-source|news|random
+    python scripts/v028_build_conference_corpora.py cross-news|cross-source|cross-voices|news|random
 """
 from __future__ import annotations
 
 import argparse
 import bz2
 import hashlib
+import html
 import json
 import random
 import re
 import sys
+import time
+import urllib.request
 from collections import Counter
 from pathlib import Path
 from xml.etree import ElementTree
@@ -161,9 +167,66 @@ def build_random() -> dict:
     return _source("source-random", "SOURCE_RANDOM", "sr", pool, RANDOM, 1, _start, "fresh_holdout")
 
 
+VOICES, DELAY = "https://pt.globalvoices.org/wp-json/wp/v2/posts", 10
+
+
+def _articles() -> list[dict]:
+    """Every article, one page of the API a file, so that a stopped walk goes on."""
+    folder = last._path("cross-voices").parent / "articles"
+    folder.mkdir(parents=True, exist_ok=True)
+    out, page, pages = [], 1, 1
+    while page <= pages:
+        kept = folder / f"{page:03d}.json"
+        if not kept.exists():
+            query = f"?per_page=100&page={page}&orderby=id&order=asc&before=2026-12-01T00:00:00&_fields=id,date,link,title,content"
+            request = urllib.request.Request(VOICES + query, headers={"User-Agent": wikisource.AGENT})
+            with urllib.request.urlopen(request, timeout=120) as response:
+                body = {"pages": int(response.headers["X-WP-TotalPages"]), "posts": json.load(response)}
+            kept.with_suffix(".tmp").write_text(json.dumps(body, ensure_ascii=False), encoding="utf-8")
+            kept.with_suffix(".tmp").replace(kept)
+            print(page, body["pages"], file=sys.stderr, flush=True)
+            time.sleep(DELAY)
+        body = json.loads(kept.read_text(encoding="utf-8"))
+        pages, page = body["pages"], page + 1
+        out += body["posts"]
+    return out
+
+
+def _paragraphs(source: str) -> str:
+    """The prose of an article: its paragraphs, headings and list items, without captions, scripts and embedded frames."""
+    source = re.sub(r"<(script|style|iframe|figure|figcaption|table)\b.*?</\1>|<!--.*?-->", "", source, flags=re.S | re.I)
+    source = re.sub(r"<div[^>]*wp-caption.*?</div>", "", source, flags=re.S | re.I)
+    source = re.sub(r"<br\s*/?>|</(?:p|h\d|li|blockquote|div)>", "\n\n", source, flags=re.I)
+    text = html.unescape(re.sub(r"<[^>]+>", "", source)).replace("\xa0", " ")
+    return "\n\n".join(re.sub(r"\s+", " ", p).strip() for p in re.split(r"\n\s*\n", text) if p.strip())
+
+
+def build_cross_voices() -> dict:
+    pool = [(a["id"], a["link"], html.unescape(a["title"]["rendered"]), _paragraphs(a["content"]["rendered"])) for a in _articles()]
+    found = [(*a[:3], passage) for a in pool if (passage := v027._around(a[3]))]
+    random.Random(SEED).shuffle(found)
+    items, manifest = [], []
+    for post, link, title, text in found[:PASSAGES]:
+        it = item("globalvoices-pt", "journalism", "notícia", text, "cc_by", link, title)
+        it["id"] = f"xg-{len(items) + 1:04d}"
+        items.append(it)
+        manifest.append({"id": it["id"], "post": post, "url": link, "words": it["words"], "band": it["band"], "sha256": it["sha256"]})
+    out = last._path("cross-voices")
+    first._write(out, items)
+    summary = {"pool": len(pool), "with_the_form": len(found), "kept": len(items), "words": sum(m["words"] for m in manifest)}
+    last._manifest("CROSS_VOICES", {
+        "source": "globalvoices-pt", "license": "CC-BY-3.0", "role": "targeted_holdout",
+        "attribution": "Global Voices em Português and its authors and translators, https://pt.globalvoices.org (CC BY 3.0); "
+                       "each item names its page",
+        "selection": {"rule": RULE + " cross-voices", "before": "2026-12-01", "seed": SEED, "target": PASSAGES, **summary},
+        "items": manifest})
+    return summary
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    builders = {"cross-news": build_cross_news, "cross-source": build_cross_source, "news": build_news, "random": build_random}
+    builders = {"cross-news": build_cross_news, "cross-source": build_cross_source, "cross-voices": build_cross_voices,
+                "news": build_news, "random": build_random}
     ap.add_argument("corpus", choices=builders)
     args = ap.parse_args()
     MANIFESTS.mkdir(parents=True, exist_ok=True)

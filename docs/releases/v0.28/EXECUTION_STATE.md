@@ -49,3 +49,5 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 ## Log
 
 - 24/12/2026: T0. Rodada aberta a partir de `main` `88fbb6b`.
+- 24/12/2026: T3, primeira tentativa em `c7824ea`. Um ajuste registrado no [PLAN_2](PLAN_2.md) antes de qualquer conjunto novo.
+- 24/12/2026: T4. `cross-news` (66 notícias, 84 passagens lidas) conferido uma vez: a primeira tentativa é reprovada nos critérios 2 e 3. O conjunto passa a ser desenvolvimento; os outros continuam sem leitura. Segunda e última tentativa em [PLAN_3](PLAN_3.md).
