@@ -258,6 +258,16 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of the v0.28 round (PR #33); no product change since v0.27.0rc1; later commits only add evidence paths"
+      },
+      {
+        "run": 155,
+        "id": 51721746112,
+        "head_sha": "43bdb1c7b34465bdfb9c0dc8359f4f752c21461a",
+        "branch": "evolution/v029-proofread-quotes",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of 0.29.0rc1 (PR #34); later commits only add evidence paths"
       }
     ],
     "history": [

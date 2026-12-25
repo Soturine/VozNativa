@@ -1,0 +1,1105 @@
+{
+ "kind": "voznativa.corpus_manifest",
+ "source": "wikisource-pt",
+ "license": "public domain works; transcription CC-BY-SA-4.0",
+ "role": "fresh_holdout",
+ "attribution": "Wikisource contributors, https://pt.wikisource.org; each item names its revision",
+ "selection": {
+  "rule": "scripts/v028_build_conference_corpora.py source-random",
+  "dump": "f0c03305246abff7581172052b4573396919928d",
+  "seed": 7,
+  "target": 120,
+  "per_work": 1,
+  "excluded": "pages in evals/v020/HISTORY_MANIFEST.json, evals/v027/CROSS_QUOTES_SOURCE_MANIFEST.json",
+  "pool": 29499,
+  "read": 530,
+  "kept": 120,
+  "skipped": {
+   "no_passage": 357,
+   "work_full": 53
+  },
+  "words": 51626
+ },
+ "items": [
+  {
+   "id": "sr-0001",
+   "pageid": 51315,
+   "revid": 116295,
+   "title": "Remissão de Pecados/III",
+   "words": 610,
+   "band": "medio",
+   "sha256": "3d4b738a911d5cd454d9f695cc76e61e733a6ca72897a7727b22d3f4a79bdc92"
+  },
+  {
+   "id": "sr-0002",
+   "pageid": 30404,
+   "revid": 204091,
+   "title": "No primor da elegância",
+   "words": 662,
+   "band": "medio",
+   "sha256": "e48884e80256cd1d4281ec2b639c98d1d731c1e039042d5cb731ed31089ce7fe"
+  },
+  {
+   "id": "sr-0003",
+   "pageid": 7308,
+   "revid": 25599,
+   "title": "Senhora/O Preço/I",
+   "words": 623,
+   "band": "medio",
+   "sha256": "06633b0e0e0c1e970a20431474375c35e1ba73f41c7737eea91f827c3e977340"
+  },
+  {
+   "id": "sr-0004",
+   "pageid": 118698,
+   "revid": 197059,
+   "title": "Tradução Brasileira da Bíblia/I Coríntios/III",
+   "words": 427,
+   "band": "medio",
+   "sha256": "d318f8f7ea156593e1e8927bb78941bbc6671c2e4e115764dcfe4c74d22aef63"
+  },
+  {
+   "id": "sr-0005",
+   "pageid": 49498,
+   "revid": 112673,
+   "title": "Viagens na Minha Terra (grafia de 1943)/XXVIII",
+   "words": 634,
+   "band": "medio",
+   "sha256": "5da15824156963afb6e4a27125af4cf3733f6044fdd8f9b535bf98ef306de59f"
+  },
+  {
+   "id": "sr-0006",
+   "pageid": 17831,
+   "revid": 50000,
+   "title": "O Regenerado",
+   "words": 202,
+   "band": "medio",
+   "sha256": "96286b2c2a3bcef3d9939ce096952f2f6e85fa644f5e5f827b36c86380c47150"
+  },
+  {
+   "id": "sr-0007",
+   "pageid": 147489,
+   "revid": 271163,
+   "title": "O carro nº 13/V",
+   "words": 412,
+   "band": "medio",
+   "sha256": "a0f1de9966a0106b47ed46d72b962e5852029e929caedc86f14abc395f8cd915"
+  },
+  {
+   "id": "sr-0008",
+   "pageid": 7532,
+   "revid": 249909,
+   "title": "A Meretriz",
+   "words": 603,
+   "band": "medio",
+   "sha256": "1f78113985ad12e85d7c103b57762e986ed1fad10ef3c161e32b7376ecda3d74"
+  },
+  {
+   "id": "sr-0009",
+   "pageid": 213869,
+   "revid": 456586,
+   "title": "Gira, gira meu moinho",
+   "words": 85,
+   "band": "curto",
+   "sha256": "97f86ed45f422176510f2af5a20734da14615d7df9aa6c8a87aa79ba5fe86f92"
+  },
+  {
+   "id": "sr-0010",
+   "pageid": 161088,
+   "revid": 291944,
+   "title": "Um quarto de século/II",
+   "words": 809,
+   "band": "longo",
+   "sha256": "c66a1db94206a98ee035dc5e650a57558b6f144cac33c6f60ac03d61178ec2cc"
+  },
+  {
+   "id": "sr-0011",
+   "pageid": 5878,
+   "revid": 217464,
+   "title": "Dom Casmurro/LXXVI",
+   "words": 376,
+   "band": "medio",
+   "sha256": "f5645ee823df5c00b97588ffeb4135d5868b0db710351f5b5ea66d9de3b60a00"
+  },
+  {
+   "id": "sr-0012",
+   "pageid": 137216,
+   "revid": 340733,
+   "title": "Correspondência ativa de Euclides da Cunha em 1898",
+   "words": 237,
+   "band": "medio",
+   "sha256": "f2d62006f7f0f4ec513a6b3d0dd47c07c1b0294bc5760cf789c384ac308c0053"
+  },
+  {
+   "id": "sr-0013",
+   "pageid": 28907,
+   "revid": 73276,
+   "title": "Numa e a Ninfa/V",
+   "words": 635,
+   "band": "medio",
+   "sha256": "029135b98e360e95b158884eeb5eea2211d92d0b61df769276eabedea24e5e30"
+  },
+  {
+   "id": "sr-0014",
+   "pageid": 50192,
+   "revid": 323923,
+   "title": "Região azul",
+   "words": 233,
+   "band": "medio",
+   "sha256": "41c47c88ab21fe37d7e0498226da5a371f26812b0f8d89dfafa475e9f795348c"
+  },
+  {
+   "id": "sr-0015",
+   "pageid": 17110,
+   "revid": 48624,
+   "title": "A Dama do Pé-de-Cabra/III/II",
+   "words": 621,
+   "band": "medio",
+   "sha256": "18dafcecd2b979abc05d4c4fada47a113258528d718c021962cb7d6310000105"
+  },
+  {
+   "id": "sr-0016",
+   "pageid": 34127,
+   "revid": 84994,
+   "title": "Relação do piloto anônimo/II",
+   "words": 293,
+   "band": "medio",
+   "sha256": "299782a8d56eb74cde5dca1647b9433cb3154db801a36b8d8f0fa3fd24f19703"
+  },
+  {
+   "id": "sr-0017",
+   "pageid": 13914,
+   "revid": 330729,
+   "title": "Lua",
+   "words": 81,
+   "band": "curto",
+   "sha256": "4278c12e2590aa346a19bf05f428372044f8d62094dbb3fb6162793f969866e6"
+  },
+  {
+   "id": "sr-0018",
+   "pageid": 226807,
+   "revid": 498967,
+   "title": "A Máquina do Tempo/O Retorno do Viajante do Tempo",
+   "words": 607,
+   "band": "medio",
+   "sha256": "eba01aa964026a968cde0a2221de9aaeeabc85210f9091d1b9662a210df4af70"
+  },
+  {
+   "id": "sr-0019",
+   "pageid": 2266,
+   "revid": 394952,
+   "title": "Decreto-Lei Federal do Brasil 5186 de 1943",
+   "words": 176,
+   "band": "medio",
+   "sha256": "125be488b6c71484a405e5345e91197c48ebb8154014885d63503c9381a932f1"
+  },
+  {
+   "id": "sr-0020",
+   "pageid": 252840,
+   "revid": 550138,
+   "title": "Lei Orgânica do Município de Soure/Título II",
+   "words": 624,
+   "band": "medio",
+   "sha256": "f3c7d38186be7b29e07164df75f813123c4655a5c61cc91e210bd67623c942f0"
+  },
+  {
+   "id": "sr-0021",
+   "pageid": 18012,
+   "revid": 187883,
+   "title": "José Matias",
+   "words": 1072,
+   "band": "longo",
+   "sha256": "2d6a5d376805662ddd72abc7f4791ea08eb0ee5f28cf247f3f3765c6b171a950"
+  },
+  {
+   "id": "sr-0022",
+   "pageid": 183720,
+   "revid": 486234,
+   "title": "A praia de Santa Luzia",
+   "words": 608,
+   "band": "medio",
+   "sha256": "c1db67abe4f492d4506cb6813b83f46c63203ef31a54d922785eec9bef41d2bf"
+  },
+  {
+   "id": "sr-0023",
+   "pageid": 213668,
+   "revid": 456131,
+   "title": "Hino do município de Bom Despacho",
+   "words": 125,
+   "band": "curto",
+   "sha256": "b11dc024b8c96dcb198a29024d36bb8ed4a0267534bd40d54e5b6f683aa3a276"
+  },
+  {
+   "id": "sr-0024",
+   "pageid": 115906,
+   "revid": 198338,
+   "title": "João Ferreira de Almeida 1819 (ortografia atualizada)/Mateus/VIII",
+   "words": 614,
+   "band": "medio",
+   "sha256": "4a7fca1fca8bf4753e245f10c0dd5d2ebb21f43a353d2fc8deb9440f7bbc957d"
+  },
+  {
+   "id": "sr-0025",
+   "pageid": 188408,
+   "revid": 400316,
+   "title": "Carta de Dom Pedro II para sua irmã Januária (7 de janeiro de 1861)",
+   "words": 163,
+   "band": "medio",
+   "sha256": "14b336c7d43859cebe2fff9d8a1585a8a24b73c900079ba758008df339afbfd1"
+  },
+  {
+   "id": "sr-0026",
+   "pageid": 16030,
+   "revid": 316575,
+   "title": "O Coruja/II/IX",
+   "words": 601,
+   "band": "medio",
+   "sha256": "799098e415b8bead1569f81a1146ed0db352ba7e22893c512d9947216372e29c"
+  },
+  {
+   "id": "sr-0027",
+   "pageid": 20824,
+   "revid": 57733,
+   "title": "A Luta/VII",
+   "words": 652,
+   "band": "medio",
+   "sha256": "5f89e8e21d9a0064650489bbe1aa95cfdf3458b886d6e5801acd43502055fd19"
+  },
+  {
+   "id": "sr-0028",
+   "pageid": 213042,
+   "revid": 455178,
+   "title": "Likutey Moharan/Parte 1/Torá 208",
+   "words": 239,
+   "band": "medio",
+   "sha256": "700cfc8feaea9f7ec19a0c7a05bd1026550398cd2352a69a53f3a38b4debaec3"
+  },
+  {
+   "id": "sr-0029",
+   "pageid": 34188,
+   "revid": 85052,
+   "title": "O Anjo Rafael/I",
+   "words": 609,
+   "band": "medio",
+   "sha256": "83bc5ba74b1e5b470f2c33e94a1934d7d398de53c88c952255d8bd41a3f06ce5"
+  },
+  {
+   "id": "sr-0030",
+   "pageid": 14728,
+   "revid": 239585,
+   "title": "Artigo de Euclides da Cunha de 17 de março de 1892",
+   "words": 578,
+   "band": "medio",
+   "sha256": "e4d39e38b31f072d725487aa643f3f333fc6f78f403bea9a787ccfa353da7afb"
+  },
+  {
+   "id": "sr-0031",
+   "pageid": 176938,
+   "revid": 500245,
+   "title": "Dicionário biobibliográfico cearense",
+   "words": 606,
+   "band": "medio",
+   "sha256": "4c1bb6acafc15021e44aa7e4d8426771592804eeba7070370125ee43b3d74de2"
+  },
+  {
+   "id": "sr-0032",
+   "pageid": 244042,
+   "revid": 525956,
+   "title": "Os Luso-Arabes/I-XV",
+   "words": 602,
+   "band": "medio",
+   "sha256": "dbcbc62e8389523a59872b25293bbc63c36407aa043da7a00b4c967bab9d2e06"
+  },
+  {
+   "id": "sr-0033",
+   "pageid": 20303,
+   "revid": 56081,
+   "title": "As Doutoras/I/IV",
+   "words": 106,
+   "band": "curto",
+   "sha256": "493f897f457cb9de45fc9662877fbdb59c81774c6736587632f0a06fcfb795d5"
+  },
+  {
+   "id": "sr-0034",
+   "pageid": 30971,
+   "revid": 77071,
+   "title": "Lágrimas Abençoadas/III/VII",
+   "words": 608,
+   "band": "medio",
+   "sha256": "3439b764fb53a482f53ada1ae8a814c85bd07b41ed0c98bf76f68b0bd9ec817b"
+  },
+  {
+   "id": "sr-0035",
+   "pageid": 30425,
+   "revid": 76236,
+   "title": "Qualquer serve",
+   "words": 306,
+   "band": "medio",
+   "sha256": "9527004d317c38a4f99462ed0e00ce328908c6fb9624430ebb73e851f2073bf9"
+  },
+  {
+   "id": "sr-0036",
+   "pageid": 28266,
+   "revid": 95860,
+   "title": "Bases da Ortografia Portuguesa/IV",
+   "words": 258,
+   "band": "medio",
+   "sha256": "2c0f52eb58c2f06cc8d21759d3a0e12880492f4a05b6184448c1790b9d1ae13b"
+  },
+  {
+   "id": "sr-0037",
+   "pageid": 7969,
+   "revid": 257439,
+   "title": "Refutação de todas as heresias/I/I",
+   "words": 164,
+   "band": "medio",
+   "sha256": "5c45ffa933147bb86bc9dc36c7b055036dd4bad70f7a0cc7f1b6e22789dcdaeb"
+  },
+  {
+   "id": "sr-0038",
+   "pageid": 121451,
+   "revid": 251065,
+   "title": "Bíblia Aberta/João/XXI",
+   "words": 605,
+   "band": "medio",
+   "sha256": "e4cee54051d6850a000aa67fba9e49fea91e0403cf7508f7cd028e2b7ce2e7e5"
+  },
+  {
+   "id": "sr-0039",
+   "pageid": 15899,
+   "revid": 46502,
+   "title": "O moço loiro/XVIII",
+   "words": 623,
+   "band": "medio",
+   "sha256": "3f058cf36d36ce39e7c9aa60c652eeb97e1d66f0471a713f28fa4ff06821dfec"
+  },
+  {
+   "id": "sr-0040",
+   "pageid": 2073,
+   "revid": 238151,
+   "title": "Estatuto da Criança e do Adolescente",
+   "words": 136,
+   "band": "curto",
+   "sha256": "533f9a588ba7f9205e1707104be41d1e623fd394a654c31d58e4e1cdaaafabbf"
+  },
+  {
+   "id": "sr-0041",
+   "pageid": 213364,
+   "revid": 455539,
+   "title": "A Verdadeira Cabala por Dun Aryeh (Grupo Alufim Azus D'Kedusha)/Sobre impureza oculta",
+   "words": 144,
+   "band": "curto",
+   "sha256": "78461bb22fd03abaa663b3741b1bfbef7ef49e226b721a12ade1d583fe8b2485"
+  },
+  {
+   "id": "sr-0042",
+   "pageid": 254517,
+   "revid": 555235,
+   "title": "Chuang Tzŭ (Giles)/Capítulo 8. Pés palmados",
+   "words": 648,
+   "band": "medio",
+   "sha256": "f97c1cfe9b9ee25e070d5e406605fd66ef2ffd8c65b00347ec3a39a8f7bbb9e1"
+  },
+  {
+   "id": "sr-0043",
+   "pageid": 5130,
+   "revid": 413977,
+   "title": "Lei Orgânica do Município de Goiânia/Título V",
+   "words": 604,
+   "band": "medio",
+   "sha256": "c1d78de2742ff25331497866dc1893dabf50a864202ea2b8d3e3f0e3eba2fd0b"
+  },
+  {
+   "id": "sr-0044",
+   "pageid": 222858,
+   "revid": 478175,
+   "title": "Discurso de Tomada de Posse do Presidente Sidónio Pais",
+   "words": 603,
+   "band": "medio",
+   "sha256": "a7be4c87783cbb58f626a418682fe3d800504e9c2cd62020e41df30a7cc99f21"
+  },
+  {
+   "id": "sr-0045",
+   "pageid": 186907,
+   "revid": 397586,
+   "title": "Constituição portuguesa de 1838/Título II: Dos cidadãos Portugueses",
+   "words": 186,
+   "band": "medio",
+   "sha256": "c87376311e9ea0cde404cb2f0b2be8351dd1a689252f2ca645cc98bacf53ba8b"
+  },
+  {
+   "id": "sr-0046",
+   "pageid": 147336,
+   "revid": 270773,
+   "title": "Elogio da vaidade",
+   "words": 683,
+   "band": "medio",
+   "sha256": "4c1b94024191d42566561c52fc107ec0a5b6416457b9d419a6315ccd303e1df3"
+  },
+  {
+   "id": "sr-0047",
+   "pageid": 134068,
+   "revid": 340736,
+   "title": "Correspondência ativa de Euclides da Cunha em 1892",
+   "words": 181,
+   "band": "medio",
+   "sha256": "a0eddf692614591a4cdac80781708b86a251b58fd71516742c0760d52c23e1a1"
+  },
+  {
+   "id": "sr-0048",
+   "pageid": 30351,
+   "revid": 76161,
+   "title": "As esquinas",
+   "words": 376,
+   "band": "medio",
+   "sha256": "569557e5fe0f54f4bbb3ac70b60d2edf09f9bfefdbd7e8367255e2fc54f5bb36"
+  },
+  {
+   "id": "sr-0049",
+   "pageid": 214512,
+   "revid": 458807,
+   "title": "Regulamento de Administração do Exército (RAE) EB10-R-01.003/Capítulo I - Das Generalidades",
+   "words": 605,
+   "band": "medio",
+   "sha256": "f03d4ffbf646b01452727d7ff4f608a8b3a0e10a98eab2a86506ffd0fd43f723"
+  },
+  {
+   "id": "sr-0050",
+   "pageid": 17498,
+   "revid": 49325,
+   "title": "O Brasil Anedótico/CCCV",
+   "words": 89,
+   "band": "curto",
+   "sha256": "8dac93e7f2f969fe5b3f710faadde4eeda1d38f57e3533f38f193c737139ccdd"
+  },
+  {
+   "id": "sr-0051",
+   "pageid": 255283,
+   "revid": 557525,
+   "title": "Hino do município de São José Do Goiabal",
+   "words": 139,
+   "band": "curto",
+   "sha256": "ce42fa0485a19909d91ce5a7cab66c30acf4cf8e4845936ea6b04d38ac623896"
+  },
+  {
+   "id": "sr-0052",
+   "pageid": 250702,
+   "revid": 543865,
+   "title": "Lei Municipal de Soure 3442 de 2021",
+   "words": 175,
+   "band": "medio",
+   "sha256": "484102e162216f8f5c42e0d2d38908f1ba464910b63531b747bfbd0055a59d4d"
+  },
+  {
+   "id": "sr-0053",
+   "pageid": 33875,
+   "revid": 84451,
+   "title": "O Subterrâneo do Morro do Castelo/Sábado, 20 de maio de 1905",
+   "words": 355,
+   "band": "medio",
+   "sha256": "eac61e765ec42d815fe752a66d12c50ee7e2401c1eadd69ca9070b8ee42117cc"
+  },
+  {
+   "id": "sr-0054",
+   "pageid": 16295,
+   "revid": 47045,
+   "title": "Flor de Sangue/II/VI",
+   "words": 615,
+   "band": "medio",
+   "sha256": "7d1ca5edc197a7b12b4e045e53b53646f488728603c30cb593c5051c4dce9117"
+  },
+  {
+   "id": "sr-0055",
+   "pageid": 48966,
+   "revid": 110801,
+   "title": "Memorial de Aires/1888/CX",
+   "words": 178,
+   "band": "medio",
+   "sha256": "19d36abfed99329a97a31086c3d5d67e9492a35ac9a66ae0de43d41f8b0d4b36"
+  },
+  {
+   "id": "sr-0056",
+   "pageid": 18304,
+   "revid": 51178,
+   "title": "Vida e Feitos D' El-Rey Dom João Segundo/LXXXVII",
+   "words": 248,
+   "band": "medio",
+   "sha256": "d199dad3909a17a014fef74091f4ca40ebbdf8b29eb643be36a02a13ff2a9073"
+  },
+  {
+   "id": "sr-0057",
+   "pageid": 214918,
+   "revid": 460007,
+   "title": "Hino do município de Pedro Velho",
+   "words": 129,
+   "band": "curto",
+   "sha256": "8f6027ee2a19fbec257a6d57a3b2c98888067162a48a2aa42bb816a5a108a183"
+  },
+  {
+   "id": "sr-0058",
+   "pageid": 240703,
+   "revid": 518149,
+   "title": "Hino do município de Barcarena",
+   "words": 198,
+   "band": "medio",
+   "sha256": "574e793b4a7765589c3068424a43337745f810002d94743f9b3d4524585f636e"
+  },
+  {
+   "id": "sr-0059",
+   "pageid": 50377,
+   "revid": 508984,
+   "title": "Reflexões sobre a Vaidade dos Homens (1980)/X",
+   "words": 116,
+   "band": "curto",
+   "sha256": "3715353d959ee0fbf0b4248fbdc3c5ad48986fb2e7d2d79d4bcc0ba09a38ad20"
+  },
+  {
+   "id": "sr-0060",
+   "pageid": 31871,
+   "revid": 79957,
+   "title": "Galeria dos Brasileiros Ilustres/Bernardo Pereira de Vasconcelos",
+   "words": 620,
+   "band": "medio",
+   "sha256": "ed68e9a25c858e864479c51e5feb7b123f4af3a7d7a5fcf51b005e7c18d68b2c"
+  },
+  {
+   "id": "sr-0061",
+   "pageid": 11964,
+   "revid": 35652,
+   "title": "Rufina (VIII)",
+   "words": 614,
+   "band": "medio",
+   "sha256": "183eb2c267e6e5caa66fc2ba6eaf8bf5e3fef8b5153cae1ea21857e4f9544ad7"
+  },
+  {
+   "id": "sr-0062",
+   "pageid": 187086,
+   "revid": 398174,
+   "title": "Convenção relativa a garantias internacionais sobre materiais de equipamento móvel/Capítulo V",
+   "words": 600,
+   "band": "medio",
+   "sha256": "e8c268e656adb50d9599a64752a77ba9bd9bd2f3002cb83da312f0c146ee2dc3"
+  },
+  {
+   "id": "sr-0063",
+   "pageid": 34002,
+   "revid": 84796,
+   "title": "Casos do Romualdo/III",
+   "words": 607,
+   "band": "medio",
+   "sha256": "5be517e8eec7bb0f88e54bca0ab2af10500ae2a53a0c90f68344596696758eea"
+  },
+  {
+   "id": "sr-0064",
+   "pageid": 33974,
+   "revid": 84723,
+   "title": "Dona Guidinha do Poço/II/VIII",
+   "words": 658,
+   "band": "medio",
+   "sha256": "73782334a099b3eb248ace263a2a270d1cec175f38f4cd98d38a6b4909c090ee"
+  },
+  {
+   "id": "sr-0065",
+   "pageid": 213864,
+   "revid": 460485,
+   "title": "Hino do município de Matina",
+   "words": 81,
+   "band": "curto",
+   "sha256": "69fc8549123f6ba5cfe1c2619d700aa172e8093217228c59ebcba2e0e3bbdb26"
+  },
+  {
+   "id": "sr-0066",
+   "pageid": 8358,
+   "revid": 249963,
+   "title": "Soneto (aniversário de Alexandre R. dos Anjos)",
+   "words": 97,
+   "band": "curto",
+   "sha256": "8fd6b5b8453a982554edcbe6333f34143827488255b440376bda42a00b45eb67"
+  },
+  {
+   "id": "sr-0067",
+   "pageid": 23250,
+   "revid": 66553,
+   "title": "Carta de Fernando Pessoa para Mário de Sá-Carneiro",
+   "words": 570,
+   "band": "medio",
+   "sha256": "e45061598424289a8b9e6e2cf3499d062808e93689edd7a44b4b16632d3943f9"
+  },
+  {
+   "id": "sr-0068",
+   "pageid": 118205,
+   "revid": 286792,
+   "title": "Ex-Homem/V",
+   "words": 618,
+   "band": "medio",
+   "sha256": "3bbe2b96be8300f84b3b012f8c8d2d3374e7f0b87d50ad1cb29494a7033894d6"
+  },
+  {
+   "id": "sr-0069",
+   "pageid": 186977,
+   "revid": 397776,
+   "title": "Constituição portuguesa de 1911/Disposições Transitórias",
+   "words": 468,
+   "band": "medio",
+   "sha256": "92f784a6f555651dd5a1641478fbecb38120d0d6dbd7232d8ff8a1f3b2c07dfa"
+  },
+  {
+   "id": "sr-0070",
+   "pageid": 16425,
+   "revid": 47754,
+   "title": "Inocência (Visconde de Taunay)/XXVIII",
+   "words": 617,
+   "band": "medio",
+   "sha256": "0c70b9691313802d6e3caa44e66d62e96b1163999d152505e574f1c01c449515"
+  },
+  {
+   "id": "sr-0071",
+   "pageid": 192108,
+   "revid": 538160,
+   "title": "Lei Orgânica do Município de Porto Alegre/Título V, Capítulo IV",
+   "words": 372,
+   "band": "medio",
+   "sha256": "bbec21651813dadbca59942bdb6cb85dc8a1a2154756c37ca559ccbaef5cd9b4"
+  },
+  {
+   "id": "sr-0072",
+   "pageid": 23135,
+   "revid": 66240,
+   "title": "Quem conta um conto/III",
+   "words": 440,
+   "band": "medio",
+   "sha256": "705632ab17851d1d8dda610c1112f3852fe6d0b3549ea8bdf468d6ace536f3f2"
+  },
+  {
+   "id": "sr-0073",
+   "pageid": 11335,
+   "revid": 85196,
+   "title": "Algumas Palavras",
+   "words": 618,
+   "band": "medio",
+   "sha256": "b52a11c04715d71800a7156d90c92870567a0d7a10f79bd032ba4ab0bce1a8d7"
+  },
+  {
+   "id": "sr-0074",
+   "pageid": 23199,
+   "revid": 66394,
+   "title": "Diva/Nota",
+   "words": 605,
+   "band": "medio",
+   "sha256": "457a8d83450674462418c89ec41ae525deb7690cf0f72611b14166f06fc67677"
+  },
+  {
+   "id": "sr-0075",
+   "pageid": 31130,
+   "revid": 110310,
+   "title": "O Movimento da Independência/XIX",
+   "words": 651,
+   "band": "medio",
+   "sha256": "ebb380ebd64be331a15005c158b59f0f9565bf8194c44b840b9e42e15028ec39"
+  },
+  {
+   "id": "sr-0076",
+   "pageid": 20865,
+   "revid": 57810,
+   "title": "História do Futuro/II/I",
+   "words": 333,
+   "band": "medio",
+   "sha256": "818a8202d76501a9aed9488bf9000372b7c43846dd72ddb05ec5ebc5e89dd43a"
+  },
+  {
+   "id": "sr-0077",
+   "pageid": 116989,
+   "revid": 185831,
+   "title": "Abel e Helena",
+   "words": 91,
+   "band": "curto",
+   "sha256": "8376f08f73b877e702095b97b6f545cf43e5e5507f50d13d0340fe89a1b53779"
+  },
+  {
+   "id": "sr-0078",
+   "pageid": 193885,
+   "revid": 418773,
+   "title": "Lei Municipal de Mariluz 1883 de 2018",
+   "words": 197,
+   "band": "medio",
+   "sha256": "3ff4e32b65c921b93341ea4e1ad2e0aad95b03ae001085401a34d411ebb015b8"
+  },
+  {
+   "id": "sr-0079",
+   "pageid": 30415,
+   "revid": 394744,
+   "title": "Linhas de tiro",
+   "words": 562,
+   "band": "medio",
+   "sha256": "06faa4ad0786629001daf232a56d122add989821fc3bdba10563a6c4feadd86f"
+  },
+  {
+   "id": "sr-0080",
+   "pageid": 17818,
+   "revid": 49987,
+   "title": "Roubado e Contente",
+   "words": 223,
+   "band": "medio",
+   "sha256": "3d2fff404fd9fdfb8bb67e5c91998e496382c8a7ef3d87f877db8d6591c03e0d"
+  },
+  {
+   "id": "sr-0081",
+   "pageid": 186956,
+   "revid": 397736,
+   "title": "Lei n.º 635, de 28 de Setembro de 1916",
+   "words": 287,
+   "band": "medio",
+   "sha256": "1badf8254f9be701b40650bbec591a51f8e808c315736ce55de3908b34bf3f28"
+  },
+  {
+   "id": "sr-0082",
+   "pageid": 241806,
+   "revid": 520341,
+   "title": "Metafísica das rosas",
+   "words": 669,
+   "band": "medio",
+   "sha256": "6b917518e5574500434ac4500db3f1673f7ffa3f0ee881cd880d545024760a62"
+  },
+  {
+   "id": "sr-0083",
+   "pageid": 147354,
+   "revid": 270800,
+   "title": "O oráculo",
+   "words": 606,
+   "band": "medio",
+   "sha256": "52ef670fa714434c6d53305f3dd1ded078c0ff3789591f8c83f160b9a6ed1cb3"
+  },
+  {
+   "id": "sr-0084",
+   "pageid": 30318,
+   "revid": 459901,
+   "title": "Lei Municipal de Fazenda Rio Grande 79 de 1995",
+   "words": 221,
+   "band": "medio",
+   "sha256": "8a3d8a4bcc3bf88cb00d860310e127841048dc82e7bc2aa408d3db5862df02ba"
+  },
+  {
+   "id": "sr-0085",
+   "pageid": 11882,
+   "revid": 390522,
+   "title": "Palavras Cruzadas",
+   "words": 628,
+   "band": "medio",
+   "sha256": "135332fb29712dc7034d25aa5ae7f38a5edf8ef8df793b3c33f9ba538ad0908f"
+  },
+  {
+   "id": "sr-0086",
+   "pageid": 19859,
+   "revid": 251191,
+   "title": "Os Retirantes/II/VII",
+   "words": 605,
+   "band": "medio",
+   "sha256": "1280cf81b0b66b98f53b3995450153ad396dc9e262e91a48244c661b94be2d0c"
+  },
+  {
+   "id": "sr-0087",
+   "pageid": 129647,
+   "revid": 220818,
+   "title": "João Ferreira de Almeida (1819)/Levitico/VI",
+   "words": 607,
+   "band": "medio",
+   "sha256": "87eac0ca91590d513627294fbdc9179e4d3e615c4230abaccd459314a95ab964"
+  },
+  {
+   "id": "sr-0088",
+   "pageid": 140320,
+   "revid": 249064,
+   "title": "História do Brasil (Frei Vicente do Salvador)/III/XX",
+   "words": 635,
+   "band": "medio",
+   "sha256": "cd16781c0f5d90d081803afb3c9a61ad018e763cd4d0f323ceecabe1da0ee3d5"
+  },
+  {
+   "id": "sr-0089",
+   "pageid": 30461,
+   "revid": 76283,
+   "title": "Palavras dum simples",
+   "words": 600,
+   "band": "medio",
+   "sha256": "d2a8aec9f6a11976c944e1dfa57bb11acf585257bfabd5fc4093f57bfa4e1770"
+  },
+  {
+   "id": "sr-0090",
+   "pageid": 1489,
+   "revid": 452280,
+   "title": "A Catedral e o Bazar/VII",
+   "words": 644,
+   "band": "medio",
+   "sha256": "9ca31acc08bb497c23dac4f2c53c67b8b9119be9253c1a501a2a572e7deee7e1"
+  },
+  {
+   "id": "sr-0091",
+   "pageid": 142494,
+   "revid": 259619,
+   "title": "Relatório da comissão mista brasileiro-peruana de reconhecimento do Alto Purus/A Viagem",
+   "words": 686,
+   "band": "medio",
+   "sha256": "fdcc2d4ad006c7c3c6e1242817d07d84e0d0c9fbf1020dba04e101d777f25841"
+  },
+  {
+   "id": "sr-0092",
+   "pageid": 18125,
+   "revid": 50404,
+   "title": "Uma Campanha Alegre/I/XXXVIII",
+   "words": 623,
+   "band": "medio",
+   "sha256": "1e2c6ff696f069e17e5712f791d390afaacb005426182e58e001aadeec60d36d"
+  },
+  {
+   "id": "sr-0093",
+   "pageid": 35023,
+   "revid": 92279,
+   "title": "Lei Municipal de São Paulo 12697 de 1998",
+   "words": 248,
+   "band": "medio",
+   "sha256": "a0c29513a3afa54875edef4f310a13c5a199114475a52b8bf9580ef751c012ac"
+  },
+  {
+   "id": "sr-0094",
+   "pageid": 17904,
+   "revid": 50073,
+   "title": "O Vigário",
+   "words": 378,
+   "band": "medio",
+   "sha256": "8f6a7fbf5ef66b39785e61b02619c2f9568edde6005865cc70438e1d0d51828a"
+  },
+  {
+   "id": "sr-0095",
+   "pageid": 34784,
+   "revid": 331794,
+   "title": "Lei Federal do Brasil 10887 de 2004",
+   "words": 610,
+   "band": "medio",
+   "sha256": "92cd2053637fd7e02c9ff9ba52711a9923db7a372741b6d843f2bfc86b9c7148"
+  },
+  {
+   "id": "sr-0096",
+   "pageid": 240003,
+   "revid": 516549,
+   "title": "Hino do município de São Pedro da União",
+   "words": 104,
+   "band": "curto",
+   "sha256": "b83fa2ef06d0f88718ca19b2295208c2e6501cbda436e38fe26d3376bb09cb6f"
+  },
+  {
+   "id": "sr-0097",
+   "pageid": 240807,
+   "revid": 518343,
+   "title": "Hino do município de Tibau do Sul",
+   "words": 156,
+   "band": "medio",
+   "sha256": "220fde3fff64dcbe5011e0b759305071003290543503b95c1b8bff6b653b2453"
+  },
+  {
+   "id": "sr-0098",
+   "pageid": 21576,
+   "revid": 59839,
+   "title": "Vida do Padre José de Anchieta/Carta do padre provincial Fernão Cardim",
+   "words": 335,
+   "band": "medio",
+   "sha256": "dfb15582582705b5f7eed773b7837714204e35093ee9867e16d365dc77e5c34e"
+  },
+  {
+   "id": "sr-0099",
+   "pageid": 14936,
+   "revid": 44786,
+   "title": "Telegrama de Euclides da Cunha de 16 de agosto de 1897 (I)",
+   "words": 169,
+   "band": "medio",
+   "sha256": "bd8e3a11f11bb4d536202dfc4175b4b234805484392623ff83ea34cd25a8e80f"
+  },
+  {
+   "id": "sr-0100",
+   "pageid": 183635,
+   "revid": 348576,
+   "title": "Memória sobre a ilha Terceira/V/II/II",
+   "words": 722,
+   "band": "medio",
+   "sha256": "e2bead4515c817d703f2730ed68e014044f391bb8755ace76bcfd32b0a386bd0"
+  },
+  {
+   "id": "sr-0101",
+   "pageid": 15959,
+   "revid": 46625,
+   "title": "O Homem/XI",
+   "words": 802,
+   "band": "longo",
+   "sha256": "9e8192693a11e60e8438c85c9334b5267b6870cdf24b3bb9075bbe89ae13ea61"
+  },
+  {
+   "id": "sr-0102",
+   "pageid": 256722,
+   "revid": 561023,
+   "title": "Histórias maravilhosas da tradição popular portuguesa/História do Príncipe Luís",
+   "words": 604,
+   "band": "medio",
+   "sha256": "458dc9bcc59e84d034f0e89e5f471f06afe9130c00bbd75b62a8bf44fe9914ec"
+  },
+  {
+   "id": "sr-0103",
+   "pageid": 258394,
+   "revid": 571181,
+   "title": "Lei Orgânica do Município de Santos/VII",
+   "words": 623,
+   "band": "medio",
+   "sha256": "f7a10b4ba96c76bff5973ff6e44d6b50558977b1b084c5dcb73e8294a8d5601c"
+  },
+  {
+   "id": "sr-0104",
+   "pageid": 39047,
+   "revid": 95715,
+   "title": "Não quero",
+   "words": 191,
+   "band": "medio",
+   "sha256": "8abd604ba4d1a50e1a0a4fd5a23aebfdd65772ab37d42da23533648eb92371ea"
+  },
+  {
+   "id": "sr-0105",
+   "pageid": 122039,
+   "revid": 456891,
+   "title": "Sentença proferida contra os réus do levante e conjuração de Minas Gerais",
+   "words": 539,
+   "band": "medio",
+   "sha256": "80b17185d5823e96d8231e840fceaeaa20ae35ec658ab98dd793f33acc027d8c"
+  },
+  {
+   "id": "sr-0106",
+   "pageid": 16508,
+   "revid": 47292,
+   "title": "Luzia-Homem/XX",
+   "words": 609,
+   "band": "medio",
+   "sha256": "2da98f78b74fd37b5e4f277d6992cc0c4a996bbeb663a1f181d1c0fb7158c4ff"
+  },
+  {
+   "id": "sr-0107",
+   "pageid": 187647,
+   "revid": 398993,
+   "title": "Resolução do Conselho Federal de Odontologia 63 de 2005/Título VI",
+   "words": 98,
+   "band": "curto",
+   "sha256": "ca1cbb176b1cd987ee7c1205540bc0e7fd1f4583ff773357b1c0f7f4f2a7fc62"
+  },
+  {
+   "id": "sr-0108",
+   "pageid": 124105,
+   "revid": 202289,
+   "title": "Uma Família Ingleza/XXIV",
+   "words": 645,
+   "band": "medio",
+   "sha256": "9231b3e422b52f4bd937953865dcace05c07746e6c254163e05e10bdb3cb1440"
+  },
+  {
+   "id": "sr-0109",
+   "pageid": 22540,
+   "revid": 533912,
+   "title": "Moção 680: \"Fome da Ucrânia\"",
+   "words": 144,
+   "band": "curto",
+   "sha256": "a1e74ffe3ee2938890c837d14af79719885b6ce295f3fcb343a8e2dc88b2cac1"
+  },
+  {
+   "id": "sr-0110",
+   "pageid": 22857,
+   "revid": 93216,
+   "title": "Lei Estadual do Tocantins 159 de 1990",
+   "words": 174,
+   "band": "medio",
+   "sha256": "0e9d96f8c6873d2625b1ff0a846a16621bb8628bc8b27ff917c87e5040e326e6"
+  },
+  {
+   "id": "sr-0111",
+   "pageid": 15824,
+   "revid": 251093,
+   "title": "O Vaqueano/IX",
+   "words": 614,
+   "band": "medio",
+   "sha256": "d52a470a6d5d5aca5594c5aa7a9ee8f83514edb1ce4b9db5b86d08c4bffb5812"
+  },
+  {
+   "id": "sr-0112",
+   "pageid": 32160,
+   "revid": 114736,
+   "title": "Quincas Borba/CLXXXV",
+   "words": 200,
+   "band": "medio",
+   "sha256": "c7561ecb15220eb2d35303ca9db25c959d4579a8999db8d9556435bb0293699a"
+  },
+  {
+   "id": "sr-0113",
+   "pageid": 122099,
+   "revid": 199570,
+   "title": "A expiação",
+   "words": 83,
+   "band": "curto",
+   "sha256": "4b3565f7eb422b6464983ba29f3246db1145c1c900d1a166f947c16ac3839e26"
+  },
+  {
+   "id": "sr-0114",
+   "pageid": 134763,
+   "revid": 347198,
+   "title": "Carta do Infante D. Henrique doando as ilhas de São Miguel e Santa Maria à Ordem de Cristo",
+   "words": 550,
+   "band": "medio",
+   "sha256": "6a5797cfecf6da044700ce8db15647a4a7fa3089d799b49ec51f241c32381ec3"
+  },
+  {
+   "id": "sr-0115",
+   "pageid": 30329,
+   "revid": 76134,
+   "title": "Lei Municipal do Rio de Janeiro 4038 de 2005",
+   "words": 167,
+   "band": "medio",
+   "sha256": "bd24065a2d8e50c423d6cf8ea7c6f25f74afa72c3639c6799e6c10c5767f5bd4"
+  },
+  {
+   "id": "sr-0116",
+   "pageid": 20134,
+   "revid": 259433,
+   "title": "Carta de Rosseau (4 de dezembro de 1765)",
+   "words": 140,
+   "band": "curto",
+   "sha256": "625d1b8da72c16dd9e0563aafd375de2e227e5270aeb269deec2649f8d8b276c"
+  },
+  {
+   "id": "sr-0117",
+   "pageid": 29524,
+   "revid": 74624,
+   "title": "Loucura divina",
+   "words": 106,
+   "band": "curto",
+   "sha256": "903d41c95fa565835dc363a0bf7369b50f3b35007f8f7c484146935fb5d7d2e9"
+  },
+  {
+   "id": "sr-0118",
+   "pageid": 15704,
+   "revid": 46290,
+   "title": "A Luneta Mágica/II/XLII",
+   "words": 609,
+   "band": "medio",
+   "sha256": "f574f7d500ae48f040580e30fc9fd6ca6200b93f0d66e97a1f225ae1550e2856"
+  },
+  {
+   "id": "sr-0119",
+   "pageid": 29079,
+   "revid": 239286,
+   "title": "Constituição da República Portuguesa/III/VIII",
+   "words": 610,
+   "band": "medio",
+   "sha256": "20e97c4d3272d34a1afc8c412e2f9b00beefd5f6f095d5d3d5bbf4bd9946a7d5"
+  },
+  {
+   "id": "sr-0120",
+   "pageid": 29145,
+   "revid": 81778,
+   "title": "Caiporismo",
+   "words": 446,
+   "band": "medio",
+   "sha256": "1c6d39b4cc63d1e62bd065ff9e9f1cb95d03429b7198c644d873a1e1fe5f1137"
+  }
+ ]
+}

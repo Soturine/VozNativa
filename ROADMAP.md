@@ -476,6 +476,13 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] citação que atravessa parágrafos: duas tentativas reprovadas (a segunda por uma citação em 79) e fora do código
 - [x] três conjuntos dirigidos e um sorteado, com 308 passagens lidas, para a próxima tentativa
 
+## v0.29.0 — release candidate `0.29.0rc1` (`docs/releases/v0.29/`)
+- [x] PROOFREAD: dentro de uma passagem que pode ser citação entre parágrafos, o erro é sugerido e não corrigido sozinho
+- [x] conferência única em 320 textos novos: todos os critérios cumpridos
+- [ ] `compare`: a mesma citação continua sem proteção (reprovada na v0.28)
+- [ ] pendência herdada: trecho estrangeiro no meio de uma frase em português, sem aspas
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## Research track — Optional Model / Adapter
 - [x] arquitetura e gates documentados
 - [ ] candidate generation + reranking

@@ -238,6 +238,28 @@ def quotations(text: str) -> list[tuple[int, int]]:
                 found.append(span)
     return sorted(found)
 
+
+def across_paragraphs(text: str) -> list[tuple[int, int]]:
+    """Passages that may be a quotation that runs over paragraphs (v0.29): from a mark that its paragraph leaves open to the
+    first one that closes with nothing open after it. A paragraph may open it again with the same mark. A mark somebody
+    forgot to close reads the same, so this says where not to fix by itself, not what is a protected value."""
+    found, opened = [], None
+    for p in _PARAGRAPH.finditer(text):
+        paragraph = p.group(0)
+        first, inside = p.start() + len(paragraph) - len(paragraph.lstrip()), []
+        for m in _QUOTE_MARK.finditer(text, *p.span()):
+            i, role = m.start(), _mark_role(text, m.start())
+            if role == "open" and not (opened is not None and i == first and text[i] == text[opened]):
+                inside.append(i)
+            elif role == "close" and inside:
+                inside.pop()
+            elif role == "close" and opened is not None:
+                found.append((opened, i + 1))
+                opened = None
+        if opened is None and inside:
+            opened = inside[0]
+    return found
+
 PATTERNS: list[tuple[str, re.Pattern]] = [
     ("code_block", re.compile(r"(```|~~~)[^\n]*\n.*?\n\s*\1", re.S)),
     ("inline_code", re.compile(r"`[^`\n]+`")),

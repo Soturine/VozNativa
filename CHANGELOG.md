@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.29.0rc1 — release candidate (2026-12-25; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. There is no 0.28: its change failed the conference. Queue in `docs/releases/v0.29/EXECUTION_STATE.md`; plan frozen before the correction in `PLAN.md`; results in `AUDIT.md`; the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Fixed
+- `diagnose` and PROOFREAD: inside a passage that may be a quotation that runs over paragraphs, a formal error is suggested and no longer fixed automatically. Before, PROOFREAD corrected the quoted speech as if it were the author's prose.
+
+### Changed
+- After a quotation mark somebody forgot to close, errors are also only suggested, up to the next closing mark. The two cases read the same.
+
+### Measured
+- One conference, 320 texts never read before, frozen code against new; every criterion met. With a word doubled in a quotation that runs over paragraphs, PROOFREAD altered 138 -> 0 of 178. Fixes lost in prose: 18 of 2,364 (0.76%), 13 of them inside quoted speech. No other quotation is altered (0 of 255). `compare` gives the same results; offline campaign 1,393 rows, none lost.
+- In the two sets chosen for having the problem, the fixes lost in prose are 2.3% and 3.0%; in the random set, 0.2%.
+
+### Not included
+- `compare` does not protect these quotations. Two rules failed their conference in v0.28.
+
 ## 0.27.0rc1 — release candidate (2026-12-24; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.27/EXECUTION_STATE.md`; plan and its two amendments in `PLAN.md`, `PLAN_2.md` and `PLAN_3.md`; results in `AUDIT.md`; the cumulative promise matrix in `PROMISE_MATRIX.md`.
