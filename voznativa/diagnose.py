@@ -176,11 +176,12 @@ def _d(cls, kind, severity, confidence, start, end, text, message, impact, actio
 
 def _kept_in_quotations(text: str, found: list[dict]) -> list[dict]:
     """v0.25 T3: a quotation is a protected value, so a formal error inside it is named, never fixed nor confirmed. A
-    text that is all between quotation marks is the text to review, not a quotation."""
+    text that is all between quotation marks is the text to review, not a quotation. v0.29: the same in a passage that may
+    be a quotation that runs over paragraphs, which ``compare`` does not protect."""
     if not any(d["class"] == "formal_error" for d in found):
         return found
-    from .spans import quotations
-    quoted = quotations(text)
+    from .spans import across_paragraphs, quotations
+    quoted = sorted(quotations(text) + across_paragraphs(text))
     rest, last = [], 0
     for a, b in quoted:
         rest.append(text[last:a])
