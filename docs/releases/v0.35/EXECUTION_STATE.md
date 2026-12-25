@@ -45,3 +45,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 25/12/2026: T4, primeira conferência: 46.435 parágrafos, 230 avisos lidos e registrados antes da contagem (`b1101fa`). "Ter": critérios 3 a 6 cumpridos (artigos 147 de 148 falsos somem; conversa 18 de 18; 30 de 38 mantidos estão certos). Palavra repetida: 11.262 correções sozinhas passam a nenhuma e nada deixa de ser apontado, mas o critério 7 **reprovou**: em 1 parágrafo a correção da crase mexeu na repetição.
 - 25/12/2026: T3, segunda tentativa, congelada com o [PLAN_2.md](PLAN_2.md) antes de abrir as fontes novas.
 - 25/12/2026: T4, segunda conferência, 5.099 parágrafos novos: 2.082 correções sozinhas passam a nenhuma e nada mais muda. Dez conjuntos já lidos, para as duas mudanças: nenhum tipo de erro deixa de ser apontado; R9 com 4.691 linhas, nenhuma perdida.
+- 25/12/2026: CI manual #161 em `fac44e7`, 8/8. Suíte local: 2.063 passam, 3 pulados.
