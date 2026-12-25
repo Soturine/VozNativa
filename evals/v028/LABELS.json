@@ -1,0 +1,105 @@
+{
+ "kind": "voznativa.v028_labels",
+ "what": "passages listed by scripts/experiments/v027_quotes.py and read before any version was measured; not a quotation: a mark was forgotten and prose, or somebody else's speech, was taken in; the listed text stays outside the repository",
+ "lists": [
+  {
+   "sets": [
+    "cross-news"
+   ],
+   "read_on": "2026-12-24",
+   "listed": 84,
+   "sha256": "389b8fc1bb92d4d507c816a78df9a26230b7a401d3b8e68dbff7b2aaeca514db",
+   "not_quotations": [
+    "xp-0002:594",
+    "xp-0004:2761",
+    "xp-0008:522",
+    "xp-0009:2057",
+    "xp-0017:1807",
+    "xp-0018:1493",
+    "xp-0019:718",
+    "xp-0026:2763",
+    "xp-0027:845",
+    "xp-0028:769",
+    "xp-0030:1745",
+    "xp-0035:2951",
+    "xp-0040:2870",
+    "xp-0041:2123",
+    "xp-0049:895",
+    "xp-0052:399",
+    "xp-0053:3381",
+    "xp-0054:2560",
+    "xp-0061:1634"
+   ]
+  },
+  {
+   "sets": [
+    "cross-voices"
+   ],
+   "read_on": "2026-12-24",
+   "listed": 118,
+   "sha256": "974745e079e5973c6f2fb661bc5e842223ba50d6fa6c656815089851d432c74c",
+   "not_quotations": [
+    "xg-0004:191",
+    "xg-0006:595",
+    "xg-0007:249",
+    "xg-0009:332",
+    "xg-0020:682",
+    "xg-0024:1441",
+    "xg-0025:382",
+    "xg-0031:218",
+    "xg-0034:3029",
+    "xg-0035:983",
+    "xg-0039:925",
+    "xg-0044:1289",
+    "xg-0047:579",
+    "xg-0049:1119",
+    "xg-0051:1007",
+    "xg-0052:910",
+    "xg-0053:746",
+    "xg-0058:833",
+    "xg-0059:825",
+    "xg-0068:426",
+    "xg-0074:182",
+    "xg-0075:258",
+    "xg-0076:853",
+    "xg-0084:436",
+    "xg-0089:1530",
+    "xg-0095:486",
+    "xg-0098:426"
+   ]
+  },
+  {
+   "sets": [
+    "news-seventeenth"
+   ],
+   "read_on": "2026-12-24",
+   "listed": 5,
+   "sha256": "a3844fbf53aacd280e941f0372b81e28ed6558be7219691de40b0ebdfe440ed7",
+   "not_quotations": []
+  },
+  {
+   "sets": [
+    "cross-source"
+   ],
+   "read_on": "2026-12-24",
+   "listed": 101,
+   "sha256": "64fba2e4fd590be45b46cdca1f37ad6587714a203e7abe63e4f236e07ac58fa2",
+   "not_quotations": [
+    "xw-0002:40",
+    "xw-0012:179",
+    "xw-0019:1008",
+    "xw-0026:376",
+    "xw-0038:136",
+    "xw-0038:660",
+    "xw-0039:228",
+    "xw-0040:484",
+    "xw-0051:314",
+    "xw-0057:724",
+    "xw-0084:224",
+    "xw-0092:223",
+    "xw-0099:1062",
+    "xw-0100:681"
+   ]
+  }
+ ]
+}

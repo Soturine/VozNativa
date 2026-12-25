@@ -1,0 +1,819 @@
+{
+ "kind": "voznativa.corpus_manifest",
+ "source": "globalvoices-pt",
+ "license": "CC-BY-3.0",
+ "role": "targeted_holdout",
+ "attribution": "Global Voices em Português and its authors and translators, https://pt.globalvoices.org (CC BY 3.0); each item names its page",
+ "selection": {
+  "rule": "scripts/v028_build_conference_corpora.py cross-voices",
+  "before": "2026-12-01",
+  "seed": 7,
+  "target": 100,
+  "pool": 7906,
+  "with_the_form": 311,
+  "kept": 100,
+  "words": 27031
+ },
+ "items": [
+  {
+   "id": "xg-0001",
+   "post": 233,
+   "url": "https://pt.globalvoices.org/2007/08/16/china-compradores-de-imoveis-em-chongqing-sao-enganados/",
+   "words": 207,
+   "band": "medio",
+   "sha256": "e36b0076421760108db18359e2f7f99238cd22923b6111152de5dedb703e8c4e"
+  },
+  {
+   "id": "xg-0002",
+   "post": 290,
+   "url": "https://pt.globalvoices.org/2007/08/28/japao-loucos-por-um-inseto/",
+   "words": 140,
+   "band": "curto",
+   "sha256": "77625ae43b23214ff74e52eebc65beb185f1fe4dd8a4a80cf2f8184641c73c9a"
+  },
+  {
+   "id": "xg-0003",
+   "post": 227,
+   "url": "https://pt.globalvoices.org/2007/08/14/japao-parada-do-orgulho-de-toquio/",
+   "words": 92,
+   "band": "curto",
+   "sha256": "61e64294f1f3405ee21c5719988d2185403bac5dcda5b29c1b027224fe7bb205"
+  },
+  {
+   "id": "xg-0004",
+   "post": 43,
+   "url": "https://pt.globalvoices.org/2007/06/27/servia-um-caso-especial-de-plagio-de-blogues/",
+   "words": 135,
+   "band": "curto",
+   "sha256": "36ca87daad782ad50ac5d366c53ff06d7b47a31d0481ee298aa9644ba34d2a37"
+  },
+  {
+   "id": "xg-0005",
+   "post": 373,
+   "url": "https://pt.globalvoices.org/2007/09/10/marrocos-baixo-comparecimento-as-urnas/",
+   "words": 129,
+   "band": "curto",
+   "sha256": "57cc42244b4362bd5a8669b64fa5c5589461b2acf3cac0902b2ddc4bc70c12ab"
+  },
+  {
+   "id": "xg-0006",
+   "post": 95505,
+   "url": "https://pt.globalvoices.org/2021/10/31/entre-duas-fronteiras-intransponiveis/",
+   "words": 203,
+   "band": "medio",
+   "sha256": "e3c35d861b87cb1f97cdad4b2d8a4c047a5c223c802d6095b8a6c158eeb33268"
+  },
+  {
+   "id": "xg-0007",
+   "post": 35,
+   "url": "https://pt.globalvoices.org/2007/06/25/marrocos-autor-do-gv-fala-em-conferencia-para-a-juventude/",
+   "words": 143,
+   "band": "curto",
+   "sha256": "b62790eea719c65f1a097ddb47564c9055943167b37bd0d79f8cc96140ec137d"
+  },
+  {
+   "id": "xg-0008",
+   "post": 965,
+   "url": "https://pt.globalvoices.org/2008/04/25/brasil-transformando-um-infanticidio-em-um-espetaculo/",
+   "words": 254,
+   "band": "medio",
+   "sha256": "af874f75ee27c70d1887ccfc6a544f92493a66a1174799d8887b123a923ac56c"
+  },
+  {
+   "id": "xg-0009",
+   "post": 52459,
+   "url": "https://pt.globalvoices.org/2014/06/17/quino-vence-premio-principe-das-asturias-de-comunicacao-e-humanidades-2014/",
+   "words": 165,
+   "band": "medio",
+   "sha256": "1bf859367fcf8af5308ba2bba85a102557b72e9bef830e9d2ff52647f8a9157f"
+  },
+  {
+   "id": "xg-0010",
+   "post": 1504,
+   "url": "https://pt.globalvoices.org/2008/12/23/brasil-contra-o-aborto-ilegal-ou-contra-as-mulheres/",
+   "words": 284,
+   "band": "medio",
+   "sha256": "b04c361993fcc3b0de32ad650bde7efd7af33abe7a8dd7ea0e2cea021f783147"
+  },
+  {
+   "id": "xg-0011",
+   "post": 1426,
+   "url": "https://pt.globalvoices.org/2008/11/01/assombracoes-e-lendas-brasileiras-na-lusosfera-parte-3/",
+   "words": 658,
+   "band": "medio",
+   "sha256": "6189b751dd02284cb37d9053e7502398b6b9699b697b3fcd57e8342c27d1d034"
+  },
+  {
+   "id": "xg-0012",
+   "post": 1165,
+   "url": "https://pt.globalvoices.org/2008/07/19/nicaragua-softwares-open-source-em-instituicoes-publicas/",
+   "words": 170,
+   "band": "medio",
+   "sha256": "0aa80849f259b81cbd533cccdf0163cec2c729637c230966e237646d424f0449"
+  },
+  {
+   "id": "xg-0013",
+   "post": 112,
+   "url": "https://pt.globalvoices.org/2007/07/20/olhares-arabes-mulheres-sauditas-lutam-pelos-direitos-de-homens/",
+   "words": 251,
+   "band": "medio",
+   "sha256": "6e257534ef06693789f302a216d3bbff1f747266093f11a9a625a79a299a7f20"
+  },
+  {
+   "id": "xg-0014",
+   "post": 1123,
+   "url": "https://pt.globalvoices.org/2008/06/28/palestina-ela-filma-ela-emplaca/",
+   "words": 224,
+   "band": "medio",
+   "sha256": "9c2c229930401ef05a64959218c7d967344af91f6a6ba7d0976a0fca797c03f1"
+  },
+  {
+   "id": "xg-0015",
+   "post": 2502,
+   "url": "https://pt.globalvoices.org/2009/03/28/brasil-uma-reserva-natural-privada-e-possivel/",
+   "words": 377,
+   "band": "medio",
+   "sha256": "aa7ce5b21efee950f960d5d253d689197c51b6eb13f71a760398bdcb33a5b07e"
+  },
+  {
+   "id": "xg-0016",
+   "post": 1149,
+   "url": "https://pt.globalvoices.org/2008/07/16/russia-a-nova-elite/",
+   "words": 84,
+   "band": "curto",
+   "sha256": "ce42cceff1a24a55dc426735cd6ced25b4ef177afb7ceb1de6a7dc502ffe4856"
+  },
+  {
+   "id": "xg-0017",
+   "post": 384,
+   "url": "https://pt.globalvoices.org/2007/09/14/nao-hesite-indique-best-of-the-blogs-2007/",
+   "words": 157,
+   "band": "medio",
+   "sha256": "f12333db88b2239050795a9b7af5eadbf196af2a5864b871128a868aa577e738"
+  },
+  {
+   "id": "xg-0018",
+   "post": 6415,
+   "url": "https://pt.globalvoices.org/2010/02/21/%e2%80%9csos-para-a-internet-na-indonesia%e2%80%9d/",
+   "words": 222,
+   "band": "medio",
+   "sha256": "3c7d327d66c4c1c44b19f960a79290830de4e1cadf3b295c5101ae692ec62a9f"
+  },
+  {
+   "id": "xg-0019",
+   "post": 152,
+   "url": "https://pt.globalvoices.org/2007/07/28/chile-bachelet-transantiago-e-protestos-estudantis/",
+   "words": 507,
+   "band": "medio",
+   "sha256": "ad633b23154d678037e90ee89641137929dde4891a7e6a3eeb2c33da34a26ac2"
+  },
+  {
+   "id": "xg-0020",
+   "post": 3079,
+   "url": "https://pt.globalvoices.org/2009/05/20/tunisia-ammar-404-volta-a-censurar-blogs/",
+   "words": 250,
+   "band": "medio",
+   "sha256": "e8b19a300886e51c0c6d18ef2313eee2434fb89bec6ed50d5da7e28619ae4bb8"
+  },
+  {
+   "id": "xg-0021",
+   "post": 1561,
+   "url": "https://pt.globalvoices.org/2009/02/13/madagascar-blogueiros-reagem-ao-sangrento-sabado-vermelho/",
+   "words": 325,
+   "band": "medio",
+   "sha256": "59feab46ff99ba1d3c6e13a40c618e1d2284b359bb3eed1ee2e558f2c6cf7091"
+  },
+  {
+   "id": "xg-0022",
+   "post": 1532,
+   "url": "https://pt.globalvoices.org/2009/01/24/brasil-real-competicao-entre-e-books-e-livros-de-papel/",
+   "words": 292,
+   "band": "medio",
+   "sha256": "7f23528890d6b5394e265663b73d687a110adc02db7bf2badc556e5bc904df07"
+  },
+  {
+   "id": "xg-0023",
+   "post": 1316,
+   "url": "https://pt.globalvoices.org/2008/09/12/marrocos-blogueiro-mohammed-erraji-esta-livre-por-hora/",
+   "words": 319,
+   "band": "medio",
+   "sha256": "d6fbf2a48a0cff47462caf273ecce7bd4649eb81b2776bc6ed6e298e7d9d5621"
+  },
+  {
+   "id": "xg-0024",
+   "post": 98658,
+   "url": "https://pt.globalvoices.org/2022/05/02/tayta-sinchi-a-medicina-ancestral-e-sabedoria-nao-bruxaria-ou-folclore/",
+   "words": 513,
+   "band": "medio",
+   "sha256": "62960bddf637256a8a721e1c382acf7ae8b3226bfaaa9e42cd23d1ce074a6b93"
+  },
+  {
+   "id": "xg-0025",
+   "post": 65744,
+   "url": "https://pt.globalvoices.org/2017/05/18/como-e-dirigir-para-a-uber-na-russia/",
+   "words": 299,
+   "band": "medio",
+   "sha256": "824fa218134a14b83b31e08a2a965c4bb755b11b6f53ccee8650aac70d4d5a8b"
+  },
+  {
+   "id": "xg-0026",
+   "post": 1417,
+   "url": "https://pt.globalvoices.org/2008/10/29/angola-sobre-a-sereia-kianda-e-outros-seres-miticos/",
+   "words": 488,
+   "band": "medio",
+   "sha256": "991b90aa6b1ba75ea72bc704fb5b86675a35af342eb769e877df3d9a4677dd61"
+  },
+  {
+   "id": "xg-0027",
+   "post": 1263,
+   "url": "https://pt.globalvoices.org/2008/09/02/americas-celebrando-o-blogday/",
+   "words": 251,
+   "band": "medio",
+   "sha256": "37fd3a9eb7ec9e2e55cecb102bf3371778d0ec39699e45407b03b171231ee5e3"
+  },
+  {
+   "id": "xg-0028",
+   "post": 598,
+   "url": "https://pt.globalvoices.org/2007/11/23/marrocos-historias-de-mulheres-ao-redor-do-globo/",
+   "words": 205,
+   "band": "medio",
+   "sha256": "93ef6e44ab9759f3cd74abef87e2420a14e94010d1acf47d984887cead391e60"
+  },
+  {
+   "id": "xg-0029",
+   "post": 54845,
+   "url": "https://pt.globalvoices.org/2014/10/17/mocambique-foi-a-votos-para-eleger-o-novo-governo/",
+   "words": 258,
+   "band": "medio",
+   "sha256": "e8a3e47d44c83dd79589dc3b8562d2387fab1e105903327b7c2d6261adb7268d"
+  },
+  {
+   "id": "xg-0030",
+   "post": 532,
+   "url": "https://pt.globalvoices.org/2007/11/03/paquistao-declarado-estado-de-emergencia-sem-noticias-ou-internet/",
+   "words": 217,
+   "band": "medio",
+   "sha256": "9145e01ff699e3f7599e5983191a52467fc9b342ee9175e6fcef0aba0c1e56a0"
+  },
+  {
+   "id": "xg-0031",
+   "post": 272,
+   "url": "https://pt.globalvoices.org/2007/08/24/russia-blogueiro-e-julgado-por-escrever-ficcao/",
+   "words": 136,
+   "band": "curto",
+   "sha256": "1999de555804b04bbc1bd1fc8f08b980c865b3ea5f7f871c8ac7ce37231c9217"
+  },
+  {
+   "id": "xg-0032",
+   "post": 41,
+   "url": "https://pt.globalvoices.org/2007/06/26/oman-blogueiros-de-volta-aos-trilhos/",
+   "words": 187,
+   "band": "medio",
+   "sha256": "057ebdf79b3c6ef8adec4f44113669753a4fb6a4f562417e43d249507d9f959e"
+  },
+  {
+   "id": "xg-0033",
+   "post": 262,
+   "url": "https://pt.globalvoices.org/2007/08/21/jamaica-e-ilhas-cayman-apos-o-furacao-dean/",
+   "words": 177,
+   "band": "medio",
+   "sha256": "275bd2a258ace9aad72d917b1379a0108aa32421e7d2da32c715bccbd451f8f0"
+  },
+  {
+   "id": "xg-0034",
+   "post": 196,
+   "url": "https://pt.globalvoices.org/2007/08/10/parte-um-a-defesa-da-liberdade-de-expressao-on-line-e-dos-direitos-ambientais-na-bulgaria/",
+   "words": 673,
+   "band": "medio",
+   "sha256": "5d38d3ef32c4d618a9b2e5f186ab318a8f2251599a2dac272b7ed3a1ae1c1653"
+  },
+  {
+   "id": "xg-0035",
+   "post": 155,
+   "url": "https://pt.globalvoices.org/2007/07/30/guatemala-coluna-de-jornalista-gera-frisson-entre-blogueiros/",
+   "words": 340,
+   "band": "medio",
+   "sha256": "fadbf510be03adbbb1c73fd39f3647541fe108314c227325e8a9d7547c1a08ca"
+  },
+  {
+   "id": "xg-0036",
+   "post": 78005,
+   "url": "https://pt.globalvoices.org/2018/08/17/como-as-maiores-empresas-de-tecnologia-estao-silenciosamente-cerceando-a-liberdade-de-expressao-no-oriente-medio/",
+   "words": 183,
+   "band": "medio",
+   "sha256": "22c73a785dfc146d91515254d1ca92b9b4724aca8bea661e1c9d14bdf216ca24"
+  },
+  {
+   "id": "xg-0037",
+   "post": 168,
+   "url": "https://pt.globalvoices.org/2007/08/02/coreia-nao-me-envelheca/",
+   "words": 252,
+   "band": "medio",
+   "sha256": "62cf454dadf1323ea528797fb5050078bb90a04f48e82357e3cbed330e9e5f55"
+  },
+  {
+   "id": "xg-0038",
+   "post": 84818,
+   "url": "https://pt.globalvoices.org/2020/02/26/mulheres-de-bengali-paquistao-e-indigenas-da-amazonia-interpretam-cancao-o-estuprador-e-voce/",
+   "words": 102,
+   "band": "curto",
+   "sha256": "9835a514cb9d2915463918a4e9093e886e3e7a02a19d7cd636b9139e91ef0bd0"
+  },
+  {
+   "id": "xg-0039",
+   "post": 293,
+   "url": "https://pt.globalvoices.org/2007/08/28/grecia-pegando-fogo/",
+   "words": 389,
+   "band": "medio",
+   "sha256": "e991aef72d575eb3e24ef01a696893d5f5dcb3f05905efae6b97d126bec140f5"
+  },
+  {
+   "id": "xg-0040",
+   "post": 84956,
+   "url": "https://pt.globalvoices.org/2020/03/03/apesar-da-ordem-de-dispersao-protesto-liderado-por-mulheres-na-india-desafia-lei-de-cidadania/",
+   "words": 114,
+   "band": "curto",
+   "sha256": "11c4b03248a34dffeafe8ee815ab6fe0c85bf05b718733f9544a03662250b06f"
+  },
+  {
+   "id": "xg-0041",
+   "post": 223,
+   "url": "https://pt.globalvoices.org/2007/08/14/pousando-no-blogodrome-do-iraque/",
+   "words": 396,
+   "band": "medio",
+   "sha256": "80bd88750f42b0d97ae69c2624143aae65996792f9365385f78ed2518c307b38"
+  },
+  {
+   "id": "xg-0042",
+   "post": 1283,
+   "url": "https://pt.globalvoices.org/2008/09/05/arabia-saudita-mulheres-que-encontram-forca-e-empoderamento-na-religiao/",
+   "words": 520,
+   "band": "medio",
+   "sha256": "bbffaa62f1e6e52f7ceb52db028d8ecbae72f33d9afb8ab6cd6e1fc58b0a2d79"
+  },
+  {
+   "id": "xg-0043",
+   "post": 40,
+   "url": "https://pt.globalvoices.org/2007/06/27/russia-o-maior-segredo-de-moscou-e-outros-exageros/",
+   "words": 166,
+   "band": "medio",
+   "sha256": "d271daab0535cd5fae5f7375ef53d16082de395556a771fbc4899a50490d0baf"
+  },
+  {
+   "id": "xg-0044",
+   "post": 605,
+   "url": "https://pt.globalvoices.org/2007/11/27/ferramentas-inovadoras-radiocicleta/",
+   "words": 307,
+   "band": "medio",
+   "sha256": "e3b8495844b34c6979c4f60f1051f7fe66c56d624a697c406cd4775cdb7a26ed"
+  },
+  {
+   "id": "xg-0045",
+   "post": 1547,
+   "url": "https://pt.globalvoices.org/2009/02/01/madagascar-prefeito-se-auto-proclama-presidente/",
+   "words": 271,
+   "band": "medio",
+   "sha256": "4ec867f75065475b8d992613fb37f2ac12f3221fe47d90aabc5cab80e0aa6c5a"
+  },
+  {
+   "id": "xg-0046",
+   "post": 5467,
+   "url": "https://pt.globalvoices.org/2009/12/29/global-voices-e-google-lancam-premio-pela-liberdade-de-expressao/",
+   "words": 266,
+   "band": "medio",
+   "sha256": "6608d9ceb239889ac7d23f6b6f63fa2b6fd4691b5cc94df35047ae5fb3c04e10"
+  },
+  {
+   "id": "xg-0047",
+   "post": 72635,
+   "url": "https://pt.globalvoices.org/2017/12/19/novas-versoes-de-fabulas-do-quirguistao-mudam-a-construcao-das-narrativas/",
+   "words": 261,
+   "band": "medio",
+   "sha256": "3ed97448bf9e0317c4392ad3a443a59403076e9b98c04ce9b0da486ab356410e"
+  },
+  {
+   "id": "xg-0048",
+   "post": 1204,
+   "url": "https://pt.globalvoices.org/2008/08/12/georgia-tropas-russas-em-vilas-georgianas/",
+   "words": 143,
+   "band": "curto",
+   "sha256": "ae75dc1742ac95c58ab12802f4e92512e7c1ef2fd04a6ac268f3da45755e7297"
+  },
+  {
+   "id": "xg-0049",
+   "post": 14530,
+   "url": "https://pt.globalvoices.org/2011/01/17/venezuela-reacoes-a-comentarios-da-oea-sobre-a-lei-habilitante/",
+   "words": 301,
+   "band": "medio",
+   "sha256": "4ab10c4d45d26be3488c8a4bd4b88b6526a48fbc37527efd226f70798c4b9fe0"
+  },
+  {
+   "id": "xg-0050",
+   "post": 1557,
+   "url": "https://pt.globalvoices.org/2009/02/09/saude-global-obama-suspende-a-regra-global-da-mordaca/",
+   "words": 474,
+   "band": "medio",
+   "sha256": "bc64667ad5f3147d0e89f798d10bcf8f95bd9b1011006594b30a06e4dfdf8011"
+  },
+  {
+   "id": "xg-0051",
+   "post": 7460,
+   "url": "https://pt.globalvoices.org/2010/05/02/quirguistao-o-rescaldo-do-levante-popular/",
+   "words": 351,
+   "band": "medio",
+   "sha256": "3934b0ccdb6f13cdbc9d3b2c981828663c915222ba5ff01be7e5ac3d3b44b616"
+  },
+  {
+   "id": "xg-0052",
+   "post": 104576,
+   "url": "https://pt.globalvoices.org/2023/01/07/undertones-no-afeganistao-taliba-2-0-mulheres-e-resistencia/",
+   "words": 282,
+   "band": "medio",
+   "sha256": "fae8af5698bf55315ff16953ca9078833c634512f2f7d4c3c713b4def4ab53e2"
+  },
+  {
+   "id": "xg-0053",
+   "post": 1023,
+   "url": "https://pt.globalvoices.org/2008/05/14/pangeaday-impressoes-do-brasil/",
+   "words": 259,
+   "band": "medio",
+   "sha256": "6d6718400f0411a538b86321ece7388e78d8951ef98947e2319c356810c21ce8"
+  },
+  {
+   "id": "xg-0054",
+   "post": 3054,
+   "url": "https://pt.globalvoices.org/2009/05/16/guatemala-video-de-rosemberg-causa-incertezas-e-especulacoes/",
+   "words": 357,
+   "band": "medio",
+   "sha256": "8ddb0a75629d3aea75328b352326b92b6d49cc579e5bf3b8011820e91d864c3f"
+  },
+  {
+   "id": "xg-0055",
+   "post": 737,
+   "url": "https://pt.globalvoices.org/2008/01/09/israel-a-visita-do-presidente-bush/",
+   "words": 244,
+   "band": "medio",
+   "sha256": "3395b7560bbbc9c405359bdf140e8397044fb8a1bb3acfa66bbdb370066a98fb"
+  },
+  {
+   "id": "xg-0056",
+   "post": 65361,
+   "url": "https://pt.globalvoices.org/2017/04/24/academica-e-ativista-social-e-indiciada-criminalmente-por-mau-uso-da-internet/",
+   "words": 160,
+   "band": "medio",
+   "sha256": "3911326e2d66021efbdf8d71bb52d69c18cc3d6bb2c36a2f663f8dadffa6386f"
+  },
+  {
+   "id": "xg-0057",
+   "post": 207,
+   "url": "https://pt.globalvoices.org/2007/08/12/bolivia-desejos-e-alivios-do-dia-da-independencia/",
+   "words": 229,
+   "band": "medio",
+   "sha256": "fd6015dbb5de444dae33beacce5f40fd3860e08cb9d3efdfc446c67995a9ee98"
+  },
+  {
+   "id": "xg-0058",
+   "post": 236,
+   "url": "https://pt.globalvoices.org/2007/08/17/casaquistao-crise-e-eleicoes/",
+   "words": 244,
+   "band": "medio",
+   "sha256": "42eb390bbe09faad3c887e37213d72e31531edc1a5fc3359a098a28127e7086b"
+  },
+  {
+   "id": "xg-0059",
+   "post": 28928,
+   "url": "https://pt.globalvoices.org/2012/04/23/o-choque-de-civilizacoes-representado-em-video-equivocado-da-comissao-europeia/",
+   "words": 305,
+   "band": "medio",
+   "sha256": "ad8194d479ad791f04622191397d0441d3014c85a16eaab984199137e5c4969c"
+  },
+  {
+   "id": "xg-0060",
+   "post": 303,
+   "url": "https://pt.globalvoices.org/2007/08/30/marrocos-a-morte-do-carniceiro-basri/",
+   "words": 288,
+   "band": "medio",
+   "sha256": "4bff8dcbc120238d7db79891b72fd4782607ade7677691a5677a88c436a4939c"
+  },
+  {
+   "id": "xg-0061",
+   "post": 90,
+   "url": "https://pt.globalvoices.org/2007/07/13/expatriados-etiopes-refletem-sobre-os-sons-e-cheiros-de-casa/",
+   "words": 244,
+   "band": "medio",
+   "sha256": "0a41e16353589ef80baaf4df63b38cbcf7dd1ceff52936e77666f98075a22db6"
+  },
+  {
+   "id": "xg-0062",
+   "post": 98710,
+   "url": "https://pt.globalvoices.org/2022/05/19/tensao-ressurge-no-kosovo-apos-governo-impor-sancoes-sobre-a-russia/",
+   "words": 271,
+   "band": "medio",
+   "sha256": "7a3a54150dc5cd881614b077f0c7b3d3452dd11c8100701444c79996f7af00a9"
+  },
+  {
+   "id": "xg-0063",
+   "post": 2879,
+   "url": "https://pt.globalvoices.org/2009/04/24/ira-blogueiros-ativistas-islamicos-homenageiam-o-presidente-ahmadinejad/",
+   "words": 132,
+   "band": "curto",
+   "sha256": "b581c0813d2142b1b948e1fabfc6eb64adc8ddc3cb7c524d3072548467c1aa52"
+  },
+  {
+   "id": "xg-0064",
+   "post": 97091,
+   "url": "https://pt.globalvoices.org/2022/02/27/isso-tambem-vai-passar-canta-pop-star-turco/",
+   "words": 181,
+   "band": "medio",
+   "sha256": "f448f9a94c24cfaa4b0bd938e3b53d34b385860004280a8cc281f9c1b8aed4cc"
+  },
+  {
+   "id": "xg-0065",
+   "post": 1522,
+   "url": "https://pt.globalvoices.org/2009/01/14/angola-com-ebola-ao-lado-as-fronteiras-foram-fechadas/",
+   "words": 298,
+   "band": "medio",
+   "sha256": "e553c88215418106a952004d2e42aa7d6e5413762faff05f915d9bdcb863bdab"
+  },
+  {
+   "id": "xg-0066",
+   "post": 210,
+   "url": "https://pt.globalvoices.org/2007/08/13/marrocos-seria-a-educacao-mista-melhor/",
+   "words": 471,
+   "band": "medio",
+   "sha256": "494ed2c16bee28a8f146b3580e8b6107a963bda27daff67c5ea32f948b9357fd"
+  },
+  {
+   "id": "xg-0067",
+   "post": 23457,
+   "url": "https://pt.globalvoices.org/2011/09/20/camboja-marcha-avatar-em-prol-da-protecao-das-florestas-do-pais/",
+   "words": 364,
+   "band": "medio",
+   "sha256": "6ad4b7ec9019446bd5edded57e04ec9a5163ed80f24e323c0743f400f427d681"
+  },
+  {
+   "id": "xg-0068",
+   "post": 116203,
+   "url": "https://pt.globalvoices.org/2025/01/23/apos-466-dias-de-guerra-um-cessar-fogo-e-declarado-em-gaza-e-iniciara-no-ultimo-dia-de-mandato-de-biden/",
+   "words": 172,
+   "band": "medio",
+   "sha256": "e71c9ab785ba9f46f6e1554b4bfb408164b30c9ae4cfd39f596b2661279aa0c3"
+  },
+  {
+   "id": "xg-0069",
+   "post": 2940,
+   "url": "https://pt.globalvoices.org/2009/05/06/marrocos-cuidando-dos-animais/",
+   "words": 335,
+   "band": "medio",
+   "sha256": "bac38f0f2a78b79592a4ce4b87a871392b32bafaf58d7506e851e83121ba6a98"
+  },
+  {
+   "id": "xg-0070",
+   "post": 1464,
+   "url": "https://pt.globalvoices.org/2008/12/02/dia-mundial-de-luta-contra-a-aids-blogando-positivamente/",
+   "words": 350,
+   "band": "medio",
+   "sha256": "e9348a188244f8ed6973ff097b33855f7f411b76da9097ce7c08af9ceaa21e54"
+  },
+  {
+   "id": "xg-0071",
+   "post": 255,
+   "url": "https://pt.globalvoices.org/2007/08/21/palestina-boicotando-israel-excluindo-handala-e-mais/",
+   "words": 259,
+   "band": "medio",
+   "sha256": "4280c2ffeceaf66528ae461dad8c79abc9e5941d669ee3a4a165c40462935038"
+  },
+  {
+   "id": "xg-0072",
+   "post": 382,
+   "url": "https://pt.globalvoices.org/2007/09/13/terremoto-na-indonesia-e-sentido-em-cingapura-e-bangcoc/",
+   "words": 148,
+   "band": "curto",
+   "sha256": "d01f5b2dd564a8fffdb2af2d6e53e6dfd5d036e5ac9cdffa853fb5f8b2829dd5"
+  },
+  {
+   "id": "xg-0073",
+   "post": 1211,
+   "url": "https://pt.globalvoices.org/2008/08/14/video-de-refugiados-colombianos-atacando-uma-familia-no-chile-causa-preocupacoes/",
+   "words": 250,
+   "band": "medio",
+   "sha256": "11fc3e1b3dc4867fdae47c868d726a541ad6cb5235b84886be980f4a35e6a003"
+  },
+  {
+   "id": "xg-0074",
+   "post": 1140,
+   "url": "https://pt.globalvoices.org/2008/07/10/colombia-resgate-de-refens-causa-preocupacoes/",
+   "words": 171,
+   "band": "medio",
+   "sha256": "96f0016c77e40806f53a29717c1ca2421948978cfc0d5d1b88db9bedc67db98e"
+  },
+  {
+   "id": "xg-0075",
+   "post": 2404,
+   "url": "https://pt.globalvoices.org/2009/03/23/angola-papa-e-recebido-pela-maior-multidao-da-viagem-a-africa/",
+   "words": 294,
+   "band": "medio",
+   "sha256": "cf2293df0abf3aaf1d7270ec2ba0cd154dbf7179fec8d9b4c8ea1b26142e85ee"
+  },
+  {
+   "id": "xg-0076",
+   "post": 1402,
+   "url": "https://pt.globalvoices.org/2008/10/20/americas-blogueiros-participam-no-blog-action-day-parte-ii/",
+   "words": 289,
+   "band": "medio",
+   "sha256": "f8e7d32670f4305e3e05b2aa0b451a091c68b9283dda8210ae564079b872c94a"
+  },
+  {
+   "id": "xg-0077",
+   "post": 386,
+   "url": "https://pt.globalvoices.org/2007/09/18/china-o-crazy-english-enlouqueceu/",
+   "words": 251,
+   "band": "medio",
+   "sha256": "64b393b25c4d2faf99de5bceb815fc144b2a41d559f77c21a3c39080eb29b60f"
+  },
+  {
+   "id": "xg-0078",
+   "post": 6733,
+   "url": "https://pt.globalvoices.org/2010/03/08/africa-do-sul-contagem-de-100-dias-para-copa-do-mundo-2010/",
+   "words": 261,
+   "band": "medio",
+   "sha256": "49d3ceba388af614d05cd936b7c3ddecece75fe001fa752989f62d390113f120"
+  },
+  {
+   "id": "xg-0079",
+   "post": 439,
+   "url": "https://pt.globalvoices.org/2007/10/09/egito-visita-a-um-asilo-de-idosos/",
+   "words": 203,
+   "band": "medio",
+   "sha256": "216e8b629d7fd398e1722823e6da9fcd523b706a6eb11109d2b847743890071c"
+  },
+  {
+   "id": "xg-0080",
+   "post": 49,
+   "url": "https://pt.globalvoices.org/2007/06/28/coreia-256/",
+   "words": 272,
+   "band": "medio",
+   "sha256": "fcb224a2910776085266003c54d436889d505a2357ac14dc69731d0eb1944600"
+  },
+  {
+   "id": "xg-0081",
+   "post": 1391,
+   "url": "https://pt.globalvoices.org/2008/10/15/guiana-ape-assinar-ou-nao-assinar/",
+   "words": 133,
+   "band": "curto",
+   "sha256": "ad5daff975e467fc512c3144d2bdb0bf377a8461ebe07ea5ff8f5045c94e8b97"
+  },
+  {
+   "id": "xg-0082",
+   "post": 388,
+   "url": "https://pt.globalvoices.org/2007/09/17/tailandia-acidente-aereo-em-phuket/",
+   "words": 212,
+   "band": "medio",
+   "sha256": "5f0df2c844fa2e748bf12475bdd74dda5f5a722bb75b3bb28a0028c348ac99ff"
+  },
+  {
+   "id": "xg-0083",
+   "post": 55564,
+   "url": "https://pt.globalvoices.org/2014/11/14/campanha-takedownjulienblanc-repercute-no-brasil-governo-anuncia-veto-ao-visto-do-instrutor/",
+   "words": 260,
+   "band": "medio",
+   "sha256": "b41b43baf2f1ab5ce4a05a2e300fadf0a4951461a8f8dce2e7b70f76bd450dbd"
+  },
+  {
+   "id": "xg-0084",
+   "post": 92241,
+   "url": "https://pt.globalvoices.org/2021/06/07/politicos-procuram-culpados-a-medida-que-brasil-aumenta-exportacoes-para-china/",
+   "words": 247,
+   "band": "medio",
+   "sha256": "8d7ff7a8118bea48efef79de086cce12c16712137ab970feb51ba47e52e14f54"
+  },
+  {
+   "id": "xg-0085",
+   "post": 1412,
+   "url": "https://pt.globalvoices.org/2008/10/24/bolivia-marcha-pro-governo-chega-a-la-paz/",
+   "words": 413,
+   "band": "medio",
+   "sha256": "988766c859f39b1e41f423b66688f97151cd2e24bc694a36f1f584178a7b6c6e"
+  },
+  {
+   "id": "xg-0086",
+   "post": 48592,
+   "url": "https://pt.globalvoices.org/2013/12/16/amar-nao-e-matar-uma-campanha-contra-o-femicidio-na-colombia/",
+   "words": 110,
+   "band": "curto",
+   "sha256": "9f2c2124c2d957cccacff0739524f9825189a4b4713a27456cc2d0bcac06dc43"
+  },
+  {
+   "id": "xg-0087",
+   "post": 86724,
+   "url": "https://pt.globalvoices.org/2020/06/28/viktor-tsoi-o-eterno-icone-do-rock-dissidente-sovietico/",
+   "words": 98,
+   "band": "curto",
+   "sha256": "832e6ff9e5ea280a9b751a65f19dd2b8be4d15e542930ed3cdf0ab21d980a3f1"
+  },
+  {
+   "id": "xg-0088",
+   "post": 952,
+   "url": "https://pt.globalvoices.org/2008/04/24/russia-tadjiquistao-cazaquistao-o-aniversario-de-lenin/",
+   "words": 250,
+   "band": "medio",
+   "sha256": "a0951594fa5df9f7980cb24c65d1a77662b3f3f97e3a80c9026ac22d71e08d40"
+  },
+  {
+   "id": "xg-0089",
+   "post": 32,
+   "url": "https://pt.globalvoices.org/2007/06/24/peru-celebrando-o-24-de-junho-%e2%80%93-san-juan-e-inti-raymi/",
+   "words": 447,
+   "band": "medio",
+   "sha256": "2a8a839ebf08e9f0427b8e1b04270e7adf27f2aa8ba0f210b65dab93951d5249"
+  },
+  {
+   "id": "xg-0090",
+   "post": 263,
+   "url": "https://pt.globalvoices.org/2007/08/22/turquia-proibicao-ao-wordpresscom-ban-inspira-tempestade-de-criticismo/",
+   "words": 363,
+   "band": "medio",
+   "sha256": "ee3ff531e926eeef8ab656edea2dbd26a4c3f74114501f3c2a33b8feafc3a5a3"
+  },
+  {
+   "id": "xg-0091",
+   "post": 1467,
+   "url": "https://pt.globalvoices.org/2008/12/04/sem-dormir-e-detidos-na-tailandia/",
+   "words": 373,
+   "band": "medio",
+   "sha256": "4dde5b07765e1dfc9e1d58f2f3ca901df3113971246d0d4e3cbe0cb29e96f44e"
+  },
+  {
+   "id": "xg-0092",
+   "post": 1548,
+   "url": "https://pt.globalvoices.org/2009/02/01/campeoes-eleitos-por-votos-do-juri-publico-e-dos-hackers/",
+   "words": 328,
+   "band": "medio",
+   "sha256": "c0487b077cadf558c314631f032f22d6aaf148edcf9e966f039080ca8d77e7fd"
+  },
+  {
+   "id": "xg-0093",
+   "post": 1423,
+   "url": "https://pt.globalvoices.org/2008/10/28/turquia-blogspotcom-bloqueado-por-conta-de-nova-lei/",
+   "words": 209,
+   "band": "medio",
+   "sha256": "4cf45b7dccc872320fe54aafc0aba2c1d7fd88b5e514741a41bbdad463483985"
+  },
+  {
+   "id": "xg-0094",
+   "post": 37708,
+   "url": "https://pt.globalvoices.org/2012/12/13/equador-leiloa-concessoes-petroleo-protestos-indigenas/",
+   "words": 235,
+   "band": "medio",
+   "sha256": "25a92b9f06d7d0dfc3c4ee56f0e2970a735bfa52193674415f43e0d2e1aff35b"
+  },
+  {
+   "id": "xg-0095",
+   "post": 18219,
+   "url": "https://pt.globalvoices.org/2011/03/08/libia-numero-de-mortos-aumenta-para-6-000-eua-estuda-intervencao/",
+   "words": 835,
+   "band": "longo",
+   "sha256": "84774f4f7df4c3d308f5ba546bd64a5b1312b07e453cbf25f1f4315092f1e581"
+  },
+  {
+   "id": "xg-0096",
+   "post": 480,
+   "url": "https://pt.globalvoices.org/2007/10/17/sudao-quando-morrer-se-torna-normal/",
+   "words": 192,
+   "band": "medio",
+   "sha256": "1cff841cb980076f61e13bb151cdc6561aa7d5ec51e03404f98f9b0578dae2d6"
+  },
+  {
+   "id": "xg-0097",
+   "post": 1110,
+   "url": "https://pt.globalvoices.org/2008/06/19/libano-a-visita-surpresa-de-condoleezza-rice/",
+   "words": 166,
+   "band": "medio",
+   "sha256": "3f5ef77e516426dc6318d257743bc51df3e7ed9a663ac7f88dd2ac791416c4c3"
+  },
+  {
+   "id": "xg-0098",
+   "post": 26411,
+   "url": "https://pt.globalvoices.org/2012/01/12/cop17-jovens-seguidores-compartilham-suas-consideracoes-finais-sobre-negociacoes-envolvendo-alteracoes-climaticas/",
+   "words": 288,
+   "band": "medio",
+   "sha256": "d9054c88c749d984fe6dc360f2e9605215fafe7a890ac319e6cb63dbd1d93db7"
+  },
+  {
+   "id": "xg-0099",
+   "post": 13003,
+   "url": "https://pt.globalvoices.org/2010/11/18/tanzania-dar-sketches-de-blog-a-livro/",
+   "words": 121,
+   "band": "curto",
+   "sha256": "eb4ac6c54df27a2310e0476833107f29c7ca56978d239a9f68c8a57ca85dff15"
+  },
+  {
+   "id": "xg-0100",
+   "post": 162,
+   "url": "https://pt.globalvoices.org/2007/08/01/uganda-responde-e-nao-responde-ao-%e2%80%9cparem-de-tentar-salvar-a-africa%e2%80%9d/",
+   "words": 339,
+   "band": "medio",
+   "sha256": "659e669f3a5cc99fd0100129c006a78caf361f27fce1b66e7250706825cb5cac"
+  }
+ ]
+}

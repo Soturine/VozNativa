@@ -1,0 +1,1108 @@
+{
+ "kind": "voznativa.corpus_manifest",
+ "source": "wikinoticias",
+ "license": "CC-BY-4.0",
+ "role": "fresh_holdout",
+ "attribution": "Wikinotícias contributors, https://pt.wikinews.org (CC BY 4.0); each item names its revision",
+ "selection": {
+  "rule": "scripts/v028_build_conference_corpora.py news",
+  "category": "Categoria:Brasil",
+  "after_page": 83561,
+  "seed": 7,
+  "target": 120,
+  "min_words": 80,
+  "max_words": 600,
+  "excluded": "pages in evals/v013/NEWS_MANIFEST.json, evals/v015/NEWS_FRESH_MANIFEST.json, evals/v016/NEWS_THIRD_MANIFEST.json, evals/v017/NEWS_FOURTH_MANIFEST.json, evals/v018/NEWS_FIFTH_MANIFEST.json, evals/v019/NEWS_SIXTH_MANIFEST.json, evals/v020/NEWS_SEVENTH_MANIFEST.json, evals/v021/NEWS_EIGHTH_MANIFEST.json, evals/v022/NEWS_NINTH_MANIFEST.json, evals/v023/NEWS_TENTH_MANIFEST.json, evals/v023/FOOTBALL_MANIFEST.json, evals/v024/NEWS_ELEVENTH_MANIFEST.json, evals/v024/CRASE_NEWS_MANIFEST.json, evals/v024/NEWS_TWELFTH_MANIFEST.json, evals/v025/NEWS_THIRTEENTH_MANIFEST.json, evals/v026/NEWS_FOURTEENTH_MANIFEST.json, evals/v026/LONG_QUOTES_MANIFEST.json, evals/v027/MIXED_QUOTES_MANIFEST.json, evals/v027/CROSS_QUOTES_NEWS_MANIFEST.json, evals/v027/CROSS_QUOTES_NEWS_2_MANIFEST.json, evals/v027/NEWS_FIFTEENTH_MANIFEST.json, evals/v027/NESTED_QUOTES_MANIFEST.json, evals/v027/MIXED_QUOTES_2_MANIFEST.json, evals/v027/NEWS_SIXTEENTH_MANIFEST.json, evals/v028/CROSS_NEWS_MANIFEST.json",
+  "pool": 7379,
+  "kept": 120,
+  "skipped": {
+   "portugal": 1,
+   "other_terms": 104,
+   "short": 13,
+   "used_before": 3
+  },
+  "words": 30604
+ },
+ "items": [
+  {
+   "id": "n17-0001",
+   "pageid": 52670,
+   "revid": 456386,
+   "timestamp": "2021-01-03T14:58:33Z",
+   "words": 101,
+   "band": "curto",
+   "sha256": "bcc5a6138edb44d2080a9e7b9568358463a6c4dd746fa8fb94724cfdfdacc04a"
+  },
+  {
+   "id": "n17-0002",
+   "pageid": 73909,
+   "revid": 578833,
+   "timestamp": "2025-03-31T19:10:45Z",
+   "words": 152,
+   "band": "medio",
+   "sha256": "3fb2fae9b9c40f5df143f15d9402f1be8c92dd26dd10d0871cea7d6fc288236d"
+  },
+  {
+   "id": "n17-0003",
+   "pageid": 86677,
+   "revid": 554824,
+   "timestamp": "2023-11-04T00:51:02Z",
+   "words": 288,
+   "band": "medio",
+   "sha256": "89d79acdf8047fd9d1bd5853c9d96fc77446757d7209215f370c19be03705ab9"
+  },
+  {
+   "id": "n17-0004",
+   "pageid": 93297,
+   "revid": 581993,
+   "timestamp": "2025-08-03T11:37:37Z",
+   "words": 254,
+   "band": "medio",
+   "sha256": "33a14635c4f7df36ec187633c9ed39271fc50fe61f04a3f07b01e79af6d5e16a"
+  },
+  {
+   "id": "n17-0005",
+   "pageid": 69677,
+   "revid": 548090,
+   "timestamp": "2023-07-06T11:35:29Z",
+   "words": 143,
+   "band": "curto",
+   "sha256": "8f4ee828d10144b42419e7cf49bfa90a9ea28b8b7f01071fef819863cdc8dd4e"
+  },
+  {
+   "id": "n17-0006",
+   "pageid": 70289,
+   "revid": 580013,
+   "timestamp": "2025-05-14T09:58:41Z",
+   "words": 170,
+   "band": "medio",
+   "sha256": "3de7caa357e3e843a87538bdc30d28abec3a0b0c4df666a084d34c5580f4f9d2"
+  },
+  {
+   "id": "n17-0007",
+   "pageid": 72028,
+   "revid": 517428,
+   "timestamp": "2022-04-27T15:32:24Z",
+   "words": 237,
+   "band": "medio",
+   "sha256": "24a92d97183a5fe6b56bf1869091bba3db79bc12ce4aa42bf8b0c87a89917d6b"
+  },
+  {
+   "id": "n17-0008",
+   "pageid": 90078,
+   "revid": 567964,
+   "timestamp": "2024-09-19T10:49:57Z",
+   "words": 518,
+   "band": "medio",
+   "sha256": "01c83b679fefb9fb7e5a00fc4cd26043926bd50e76f6f1871a2ca27ed2d06158"
+  },
+  {
+   "id": "n17-0009",
+   "pageid": 90451,
+   "revid": 570189,
+   "timestamp": "2024-10-27T15:20:49Z",
+   "words": 451,
+   "band": "medio",
+   "sha256": "cc9b6d944e3903a150e4be2de228027f3adbbb8728841fd831ed9c55c34b35db"
+  },
+  {
+   "id": "n17-0010",
+   "pageid": 90459,
+   "revid": 568980,
+   "timestamp": "2024-10-14T12:58:36Z",
+   "words": 640,
+   "band": "medio",
+   "sha256": "adf427fa1ff12c7b2feb7bb48139ec55ac8b6e2fd11a85d93d51f44be7d488f9"
+  },
+  {
+   "id": "n17-0011",
+   "pageid": 93352,
+   "revid": 582157,
+   "timestamp": "2025-08-08T22:40:23Z",
+   "words": 412,
+   "band": "medio",
+   "sha256": "46ef45cbeb6fa497ed56c2776137531170611e1951475d9b37d0e89c07bb5aea"
+  },
+  {
+   "id": "n17-0012",
+   "pageid": 5200,
+   "revid": 443978,
+   "timestamp": "2020-11-14T13:42:18Z",
+   "words": 318,
+   "band": "medio",
+   "sha256": "1f23582c7dc0e2aa9902dc7314ce64145c54f04d3b0e3ff7d2290a55729b1371"
+  },
+  {
+   "id": "n17-0013",
+   "pageid": 20197,
+   "revid": 348746,
+   "timestamp": "2018-07-22T05:04:17Z",
+   "words": 379,
+   "band": "medio",
+   "sha256": "73e03c8ab7b12207ab102a15d5f7f9b57020d03cc95ca42cdb498e6265267ac8"
+  },
+  {
+   "id": "n17-0014",
+   "pageid": 52415,
+   "revid": 519763,
+   "timestamp": "2022-05-16T01:11:14Z",
+   "words": 196,
+   "band": "medio",
+   "sha256": "2b097980d0fad0477451adeedc33c9b5a3b1dbd1b9a365ecc59f1b1d350429b7"
+  },
+  {
+   "id": "n17-0015",
+   "pageid": 52760,
+   "revid": 423737,
+   "timestamp": "2020-06-18T11:11:06Z",
+   "words": 135,
+   "band": "curto",
+   "sha256": "6a80d06c066c6d38412c4703471b458959c86bf876818fa061d61e2bf8558dce"
+  },
+  {
+   "id": "n17-0016",
+   "pageid": 69931,
+   "revid": 579652,
+   "timestamp": "2025-04-30T07:00:58Z",
+   "words": 158,
+   "band": "medio",
+   "sha256": "7e0c558d5720ba3ddb69d14b1f0b625de57db83fc8817033556265e1600aa157"
+  },
+  {
+   "id": "n17-0017",
+   "pageid": 73194,
+   "revid": 586950,
+   "timestamp": "2025-12-26T01:23:37Z",
+   "words": 234,
+   "band": "medio",
+   "sha256": "fdac53470fd506bba91e8580f48d05a8f2722c05eb3fd808c13d9e51fd87f1c4"
+  },
+  {
+   "id": "n17-0018",
+   "pageid": 73556,
+   "revid": 485852,
+   "timestamp": "2021-07-08T20:28:18Z",
+   "words": 463,
+   "band": "medio",
+   "sha256": "084ef33ca0c8e0446453decaa6c95ae8ff14ac8d42f1e501f429357ef5480ac6"
+  },
+  {
+   "id": "n17-0019",
+   "pageid": 84718,
+   "revid": 544533,
+   "timestamp": "2023-05-24T17:21:11Z",
+   "words": 156,
+   "band": "medio",
+   "sha256": "b580736f6f0165285d0cc09fffabcfc9e4566437a7c906c85109ff29b7e2e801"
+  },
+  {
+   "id": "n17-0020",
+   "pageid": 88688,
+   "revid": 562920,
+   "timestamp": "2024-06-01T01:41:18Z",
+   "words": 151,
+   "band": "medio",
+   "sha256": "0f3fbe5be9f52e1bbd33f78aa5b424cbce54137c404e50bf76b2546f56a15e8d"
+  },
+  {
+   "id": "n17-0021",
+   "pageid": 3370,
+   "revid": 161670,
+   "timestamp": "2012-09-02T18:28:44Z",
+   "words": 646,
+   "band": "medio",
+   "sha256": "0504c9963c839a789db2f15e425739a531234581f7573df502d265bb9e215846"
+  },
+  {
+   "id": "n17-0022",
+   "pageid": 19326,
+   "revid": 348428,
+   "timestamp": "2018-07-22T04:14:15Z",
+   "words": 95,
+   "band": "curto",
+   "sha256": "22256f27297698c01e0fddf8c20095c740f709859c4739e4685d1d56bac96373"
+  },
+  {
+   "id": "n17-0023",
+   "pageid": 25474,
+   "revid": 589804,
+   "timestamp": "2026-03-17T20:47:05Z",
+   "words": 175,
+   "band": "medio",
+   "sha256": "4216dd8ff2338a935ecc2450b63ba0c74849b2f764999fd32d468a37146a393c"
+  },
+  {
+   "id": "n17-0024",
+   "pageid": 51512,
+   "revid": 558300,
+   "timestamp": "2024-02-05T14:17:08Z",
+   "words": 138,
+   "band": "curto",
+   "sha256": "fbb3097be501292d54e326475f5ab63d273b6a67b13c36467c556244286ceb6e"
+  },
+  {
+   "id": "n17-0025",
+   "pageid": 56729,
+   "revid": 456062,
+   "timestamp": "2021-01-03T12:41:45Z",
+   "words": 112,
+   "band": "curto",
+   "sha256": "8680efbe058cede6fe9d43168a7739362481028653e818299fa96350151f2f05"
+  },
+  {
+   "id": "n17-0026",
+   "pageid": 63129,
+   "revid": 574910,
+   "timestamp": "2025-01-13T21:54:26Z",
+   "words": 114,
+   "band": "curto",
+   "sha256": "e8dd7b2e5435a26dff1931ced4de119eaaf0a4325a58cc924d3e0a9cb014a199"
+  },
+  {
+   "id": "n17-0027",
+   "pageid": 72225,
+   "revid": 480001,
+   "timestamp": "2021-05-23T14:44:41Z",
+   "words": 287,
+   "band": "medio",
+   "sha256": "1f35d1658a08ae142ff22a21d4de456b37df04a87ebd5b74e4400e891a04d820"
+  },
+  {
+   "id": "n17-0028",
+   "pageid": 92492,
+   "revid": 579241,
+   "timestamp": "2025-04-18T03:18:11Z",
+   "words": 621,
+   "band": "medio",
+   "sha256": "eebeb6b8374e94a9b82b7dd1e1a806db9c12bc79e0237e77e418da13834c9942"
+  },
+  {
+   "id": "n17-0029",
+   "pageid": 92763,
+   "revid": 580258,
+   "timestamp": "2025-05-23T14:50:25Z",
+   "words": 170,
+   "band": "medio",
+   "sha256": "654d4f74b0da9f33b8c6a813adbdc3325c1dad7d17f10ff6371a92bb3f489c05"
+  },
+  {
+   "id": "n17-0030",
+   "pageid": 94196,
+   "revid": 584549,
+   "timestamp": "2025-10-07T23:32:48Z",
+   "words": 136,
+   "band": "curto",
+   "sha256": "e32844bde1486c8adc98e28cb9693e20aa0ee19171b5d263729358e93f3f316e"
+  },
+  {
+   "id": "n17-0031",
+   "pageid": 2332,
+   "revid": 495165,
+   "timestamp": "2021-08-23T20:48:55Z",
+   "words": 350,
+   "band": "medio",
+   "sha256": "532c87e90ed8d0338ac98c961968762b6a1d427345733a8a4d2a464970e368a2"
+  },
+  {
+   "id": "n17-0032",
+   "pageid": 20421,
+   "revid": 506486,
+   "timestamp": "2021-12-28T00:27:37Z",
+   "words": 127,
+   "band": "curto",
+   "sha256": "8ebdc74bc69f7f9e5482e79e802dbd53d42475d621244a3a221f72dcf36be92a"
+  },
+  {
+   "id": "n17-0033",
+   "pageid": 71504,
+   "revid": 571567,
+   "timestamp": "2024-11-18T02:04:07Z",
+   "words": 612,
+   "band": "medio",
+   "sha256": "379b45ba2f9bfde3c1a6c0fae02643d5986c6562a1df738347b2800ced012710"
+  },
+  {
+   "id": "n17-0034",
+   "pageid": 77592,
+   "revid": 508348,
+   "timestamp": "2022-01-25T23:10:42Z",
+   "words": 284,
+   "band": "medio",
+   "sha256": "977069d3a6d54181809e0f82d790a74c6d5aac796e489d771286bce5537a2a43"
+  },
+  {
+   "id": "n17-0035",
+   "pageid": 79593,
+   "revid": 539487,
+   "timestamp": "2023-02-26T15:10:18Z",
+   "words": 217,
+   "band": "medio",
+   "sha256": "73c08effcde7ec28bdd17eefdedfefd03f958a71e4a51799566624224308cc87"
+  },
+  {
+   "id": "n17-0036",
+   "pageid": 83443,
+   "revid": 538596,
+   "timestamp": "2023-02-13T21:25:02Z",
+   "words": 208,
+   "band": "medio",
+   "sha256": "9da1119cbc739749d7990a320f138b2c2777e2cda745cdd0091c6c9f255e5d59"
+  },
+  {
+   "id": "n17-0037",
+   "pageid": 85036,
+   "revid": 547124,
+   "timestamp": "2023-06-25T16:35:57Z",
+   "words": 110,
+   "band": "curto",
+   "sha256": "e155aee4fce7d11269db7aef4ebb6ea53527ee2d76678749aba88b4f78adbb4f"
+  },
+  {
+   "id": "n17-0038",
+   "pageid": 86280,
+   "revid": 553523,
+   "timestamp": "2023-10-06T20:59:55Z",
+   "words": 207,
+   "band": "medio",
+   "sha256": "be6cf5bffeb77c828723be1810ebbb829ccc7337cad1537b366f37fbd8eee90a"
+  },
+  {
+   "id": "n17-0039",
+   "pageid": 88437,
+   "revid": 567907,
+   "timestamp": "2024-09-18T19:06:07Z",
+   "words": 386,
+   "band": "medio",
+   "sha256": "9a76912a62355e5055f9e2fe946c6fff54b95b22445a4c962317b59fffdb23ec"
+  },
+  {
+   "id": "n17-0040",
+   "pageid": 89260,
+   "revid": 564057,
+   "timestamp": "2024-07-03T19:22:48Z",
+   "words": 143,
+   "band": "curto",
+   "sha256": "5296e1c948812b94aa3b4cacb699b9dc224a76e5c577fdec4313c70c9ed6d436"
+  },
+  {
+   "id": "n17-0041",
+   "pageid": 90593,
+   "revid": 569836,
+   "timestamp": "2024-10-22T17:17:02Z",
+   "words": 604,
+   "band": "medio",
+   "sha256": "906294d531a3757f6a0e1b6023ff07dc0577169613ccdc6a97f1706f8249bee1"
+  },
+  {
+   "id": "n17-0042",
+   "pageid": 91220,
+   "revid": 577391,
+   "timestamp": "2025-03-10T02:30:42Z",
+   "words": 363,
+   "band": "medio",
+   "sha256": "eddfc5c613cf9b83c912065175e6388a38540fbe01061a9d8645b12d7e2db776"
+  },
+  {
+   "id": "n17-0043",
+   "pageid": 2406,
+   "revid": 499824,
+   "timestamp": "2021-09-13T14:14:26Z",
+   "words": 248,
+   "band": "medio",
+   "sha256": "ce39182060cb9b31493a7158f5967d00ddaac1c644eedba4607ed700a15737f4"
+  },
+  {
+   "id": "n17-0044",
+   "pageid": 9830,
+   "revid": 334234,
+   "timestamp": "2018-06-26T00:47:11Z",
+   "words": 116,
+   "band": "curto",
+   "sha256": "d2db98247ab196f3ead3612bfc50500b3deae35bd0125a27c076f10fe88983fa"
+  },
+  {
+   "id": "n17-0045",
+   "pageid": 15942,
+   "revid": 559398,
+   "timestamp": "2024-02-17T08:27:09Z",
+   "words": 481,
+   "band": "medio",
+   "sha256": "e9b3109b093213958ae27fb5cee035ca5c861bdf8f19b40a07d98c19ff170558"
+  },
+  {
+   "id": "n17-0046",
+   "pageid": 69498,
+   "revid": 582739,
+   "timestamp": "2025-09-01T07:08:21Z",
+   "words": 131,
+   "band": "curto",
+   "sha256": "5951aa176cf9b1db093a348eff3c8965ae930e539f5cacd6e126bf2922171e56"
+  },
+  {
+   "id": "n17-0047",
+   "pageid": 71449,
+   "revid": 519848,
+   "timestamp": "2022-05-16T13:43:06Z",
+   "words": 244,
+   "band": "medio",
+   "sha256": "22dd96ef0d72dc09e56636b2cf9c20a8fe6fbab14a0dc3e0dfbb165bf0ca6515"
+  },
+  {
+   "id": "n17-0048",
+   "pageid": 71918,
+   "revid": 478831,
+   "timestamp": "2021-05-17T13:22:14Z",
+   "words": 363,
+   "band": "medio",
+   "sha256": "94b38ccd83cd24bcb998300856283d02b7185e1af7ab89c61e3e017e6dcb69dc"
+  },
+  {
+   "id": "n17-0049",
+   "pageid": 77194,
+   "revid": 506671,
+   "timestamp": "2021-12-31T17:59:42Z",
+   "words": 402,
+   "band": "medio",
+   "sha256": "fec3c6541881d543e883b594559e1550e3f27ffb6d4c0aef40ccfa8fd49faf45"
+  },
+  {
+   "id": "n17-0050",
+   "pageid": 83657,
+   "revid": 540333,
+   "timestamp": "2023-03-14T11:47:48Z",
+   "words": 194,
+   "band": "medio",
+   "sha256": "cad7bf04334ad25ffe295640131792e9dd4af8593beda28c746acf35fb7774fe"
+  },
+  {
+   "id": "n17-0051",
+   "pageid": 86223,
+   "revid": 553371,
+   "timestamp": "2023-10-05T21:06:34Z",
+   "words": 132,
+   "band": "curto",
+   "sha256": "dd6eb3f75ecffada2867398c8d211c2433237e5cb3d31a9605509ae36fb9a47d"
+  },
+  {
+   "id": "n17-0052",
+   "pageid": 5068,
+   "revid": 482526,
+   "timestamp": "2021-06-17T21:46:47Z",
+   "words": 130,
+   "band": "curto",
+   "sha256": "1dea0f96b552a65de2e26016fdf35c96e625e2e54fcd1809a5360e6c2d7ace83"
+  },
+  {
+   "id": "n17-0053",
+   "pageid": 20749,
+   "revid": 348908,
+   "timestamp": "2018-07-22T05:31:14Z",
+   "words": 95,
+   "band": "curto",
+   "sha256": "c48a923273812d15514f1a9f2ec4f82a46fff7b1068a43508aeef0d58f5a56ae"
+  },
+  {
+   "id": "n17-0054",
+   "pageid": 31143,
+   "revid": 476733,
+   "timestamp": "2021-05-13T12:42:51Z",
+   "words": 159,
+   "band": "medio",
+   "sha256": "7eb195f5ee2724cca3f5be4ed252d0c4f44b5e7ef2bd9c94c9168d59cd4f8ec1"
+  },
+  {
+   "id": "n17-0055",
+   "pageid": 70810,
+   "revid": 513434,
+   "timestamp": "2022-03-24T03:11:56Z",
+   "words": 664,
+   "band": "medio",
+   "sha256": "c62dab2932d826778216d851e13634ae82ab88eaf28c9bd18b5047e5c125b475"
+  },
+  {
+   "id": "n17-0056",
+   "pageid": 71516,
+   "revid": 576434,
+   "timestamp": "2025-02-16T23:58:47Z",
+   "words": 481,
+   "band": "medio",
+   "sha256": "885915c04300c200c3879bbbc88d39b0bc972e238ffb4a75f222bbe3a78834b0"
+  },
+  {
+   "id": "n17-0057",
+   "pageid": 71525,
+   "revid": 578167,
+   "timestamp": "2025-03-20T19:05:09Z",
+   "words": 171,
+   "band": "medio",
+   "sha256": "1b5615e07610a9824676276ff3892a4b331d71368dfad52370f34814f916dc42"
+  },
+  {
+   "id": "n17-0058",
+   "pageid": 75099,
+   "revid": 564699,
+   "timestamp": "2024-07-14T17:13:43Z",
+   "words": 164,
+   "band": "medio",
+   "sha256": "1e7a74bfa1032130d8d56ed37ce7a3d534b41e051dcc1e2c3462180c19aab70f"
+  },
+  {
+   "id": "n17-0059",
+   "pageid": 77945,
+   "revid": 571714,
+   "timestamp": "2024-11-21T02:06:25Z",
+   "words": 325,
+   "band": "medio",
+   "sha256": "6668e318963e13bb01af5b8200a35c1ad7fee32e3e75ff0b8d92e6e97409b251"
+  },
+  {
+   "id": "n17-0060",
+   "pageid": 89867,
+   "revid": 589982,
+   "timestamp": "2026-03-25T09:10:08Z",
+   "words": 314,
+   "band": "medio",
+   "sha256": "4acf468b08fd0202192eb9c8b64070a9714e35af6621b9ec6abbc734b608a2fd"
+  },
+  {
+   "id": "n17-0061",
+   "pageid": 90236,
+   "revid": 568468,
+   "timestamp": "2024-10-05T07:42:10Z",
+   "words": 622,
+   "band": "medio",
+   "sha256": "d098417765efac3c12cc220dda7ae3d3c53f8d5d7091b60918dfeeca4c7b7886"
+  },
+  {
+   "id": "n17-0062",
+   "pageid": 92086,
+   "revid": 576141,
+   "timestamp": "2025-02-11T12:01:37Z",
+   "words": 218,
+   "band": "medio",
+   "sha256": "fad08f37776ec3e98a3d9cf235f0b3605ead355829358f0d71c8e8f73174ead3"
+  },
+  {
+   "id": "n17-0063",
+   "pageid": 93306,
+   "revid": 581994,
+   "timestamp": "2025-08-03T11:55:27Z",
+   "words": 173,
+   "band": "medio",
+   "sha256": "b12de71ee526f97265343bb5b884b5ff62b82746e685508d096638df6a4e0f64"
+  },
+  {
+   "id": "n17-0064",
+   "pageid": 3606,
+   "revid": 111143,
+   "timestamp": "2010-01-07T07:43:37Z",
+   "words": 217,
+   "band": "medio",
+   "sha256": "2b671355236b8870cc54ce3a14603e111611aea8263271bd974219a2c00bd0e0"
+  },
+  {
+   "id": "n17-0065",
+   "pageid": 25431,
+   "revid": 584775,
+   "timestamp": "2025-10-12T03:23:48Z",
+   "words": 378,
+   "band": "medio",
+   "sha256": "0b1794447a9a14159b704d6964e57469bc8ba0661f562587cb3d4a55cb8da45c"
+  },
+  {
+   "id": "n17-0066",
+   "pageid": 65507,
+   "revid": 513738,
+   "timestamp": "2022-03-26T16:16:08Z",
+   "words": 197,
+   "band": "medio",
+   "sha256": "83ec343cfa70f53c44ad6aed332caf7b37ad2e8f84b529e4405dd48771299ddd"
+  },
+  {
+   "id": "n17-0067",
+   "pageid": 70997,
+   "revid": 492571,
+   "timestamp": "2021-08-12T13:16:08Z",
+   "words": 182,
+   "band": "medio",
+   "sha256": "6a1a7a1b29dfcd07c7cbc2aa0a496aa73db117e169e30667772cb6d1df14d17e"
+  },
+  {
+   "id": "n17-0068",
+   "pageid": 73545,
+   "revid": 587507,
+   "timestamp": "2026-01-10T11:43:07Z",
+   "words": 304,
+   "band": "medio",
+   "sha256": "e441d9f5d88d98f4c0c35b120a70ea166038500d4e67643bf5be732dea7a526a"
+  },
+  {
+   "id": "n17-0069",
+   "pageid": 75999,
+   "revid": 502946,
+   "timestamp": "2021-11-06T14:34:14Z",
+   "words": 100,
+   "band": "curto",
+   "sha256": "ba764e06437b6b853f02aca41dedf9d96c0dc9c3ace9f2632be2b190e244639e"
+  },
+  {
+   "id": "n17-0070",
+   "pageid": 78658,
+   "revid": 555199,
+   "timestamp": "2023-11-09T16:02:06Z",
+   "words": 274,
+   "band": "medio",
+   "sha256": "394824ce8dc58a6b3394c20181234caa1142a5ea320e7c6f221bdd7aea00fc0e"
+  },
+  {
+   "id": "n17-0071",
+   "pageid": 85926,
+   "revid": 552567,
+   "timestamp": "2023-09-22T22:11:08Z",
+   "words": 181,
+   "band": "medio",
+   "sha256": "9489cb37de07bc1ad522fbc509189b38b33bd43a357ead134d661d20758864e7"
+  },
+  {
+   "id": "n17-0072",
+   "pageid": 5150,
+   "revid": 443458,
+   "timestamp": "2020-11-12T14:34:45Z",
+   "words": 226,
+   "band": "medio",
+   "sha256": "687d35e6fc24ca3f767fb12da727285688728fffe4b0d1e32aacba3630d622ce"
+  },
+  {
+   "id": "n17-0073",
+   "pageid": 6407,
+   "revid": 445044,
+   "timestamp": "2020-11-18T16:50:26Z",
+   "words": 145,
+   "band": "curto",
+   "sha256": "ae451a98fcd27a3ac423861bc535ba7235aaf3fb5721b0a10eac3f220b8df3bb"
+  },
+  {
+   "id": "n17-0074",
+   "pageid": 17349,
+   "revid": 475330,
+   "timestamp": "2021-05-11T15:14:04Z",
+   "words": 135,
+   "band": "curto",
+   "sha256": "a1ab081de4704de405d764d567303e76268c3a943cad1be537098f04b8261576"
+  },
+  {
+   "id": "n17-0075",
+   "pageid": 56456,
+   "revid": 549724,
+   "timestamp": "2023-08-01T14:27:54Z",
+   "words": 207,
+   "band": "medio",
+   "sha256": "dabde9e094d13494ffce5d0fe86731d3b4e2cae439414c02b403ea1d56c2618b"
+  },
+  {
+   "id": "n17-0076",
+   "pageid": 56768,
+   "revid": 429739,
+   "timestamp": "2020-08-04T12:53:58Z",
+   "words": 126,
+   "band": "curto",
+   "sha256": "9c130e707d9fba3388b2eaf14a4bdf85dc2ac9e82a936e09aed62b342a8ef457"
+  },
+  {
+   "id": "n17-0077",
+   "pageid": 63514,
+   "revid": 580084,
+   "timestamp": "2025-05-16T06:55:50Z",
+   "words": 128,
+   "band": "curto",
+   "sha256": "24506be67a31378d3b443399c6fd4d616de1e43d4c147e37913e09be678b567e"
+  },
+  {
+   "id": "n17-0078",
+   "pageid": 69342,
+   "revid": 463917,
+   "timestamp": "2021-02-23T19:51:57Z",
+   "words": 113,
+   "band": "curto",
+   "sha256": "fea03ab7f27286e7bc049e92b74f09ccbd616ff21f9e7aec439cf43c73e4add1"
+  },
+  {
+   "id": "n17-0079",
+   "pageid": 69504,
+   "revid": 590927,
+   "timestamp": "2026-04-19T03:36:48Z",
+   "words": 241,
+   "band": "medio",
+   "sha256": "116a35b40506fc8b48ee0c02341c24b00ad92122cf1162d60cbb8ea2b8bc0f8d"
+  },
+  {
+   "id": "n17-0080",
+   "pageid": 72815,
+   "revid": 577467,
+   "timestamp": "2025-03-10T16:04:40Z",
+   "words": 196,
+   "band": "medio",
+   "sha256": "90614924a3a10f5c474a45250ea6998ab9cf50078a9a2eadd3d131302dbdd206"
+  },
+  {
+   "id": "n17-0081",
+   "pageid": 73107,
+   "revid": 483258,
+   "timestamp": "2021-06-23T14:25:46Z",
+   "words": 249,
+   "band": "medio",
+   "sha256": "6836ca0e5dbc8e438cc345dd9df8c789e79bab07e0cd8086d7720dc4f5a43b8a"
+  },
+  {
+   "id": "n17-0082",
+   "pageid": 76020,
+   "revid": 503387,
+   "timestamp": "2021-11-17T20:22:39Z",
+   "words": 224,
+   "band": "medio",
+   "sha256": "2eba861ca3e9b2709ba51030ff688842349d30dfe7170adfaa574922e4e53e86"
+  },
+  {
+   "id": "n17-0083",
+   "pageid": 87262,
+   "revid": 560509,
+   "timestamp": "2024-03-30T00:25:07Z",
+   "words": 296,
+   "band": "medio",
+   "sha256": "52a065c59deed9e882d5a6c4984f1695b15f1dcd790763d0719d826c866d0873"
+  },
+  {
+   "id": "n17-0084",
+   "pageid": 88811,
+   "revid": 564357,
+   "timestamp": "2024-07-09T23:42:47Z",
+   "words": 123,
+   "band": "curto",
+   "sha256": "f9cf9712ef17fd8edb2a7bb7c5d87d246d76a01779c84540ef8ddaf1076e9b4e"
+  },
+  {
+   "id": "n17-0085",
+   "pageid": 92379,
+   "revid": 578532,
+   "timestamp": "2025-03-26T09:24:17Z",
+   "words": 232,
+   "band": "medio",
+   "sha256": "d1aabf3d52a7596b648bd1118165c0c2c7255df46561b05a4ca41746f4ecbd29"
+  },
+  {
+   "id": "n17-0086",
+   "pageid": 92718,
+   "revid": 580120,
+   "timestamp": "2025-05-16T23:40:26Z",
+   "words": 157,
+   "band": "medio",
+   "sha256": "ac20dfef163285b2cd2cb70013ab30ca2d79766e4ea3b2aab2d23eddb1a7ac99"
+  },
+  {
+   "id": "n17-0087",
+   "pageid": 2191,
+   "revid": 113327,
+   "timestamp": "2010-01-07T08:49:40Z",
+   "words": 150,
+   "band": "curto",
+   "sha256": "05d4f8fe3619eede84cfa25aa2642696146c0628d1f07313fc3dbedf463efc89"
+  },
+  {
+   "id": "n17-0088",
+   "pageid": 22210,
+   "revid": 341919,
+   "timestamp": "2018-07-20T20:20:40Z",
+   "words": 420,
+   "band": "medio",
+   "sha256": "190a839a70aa1c139073d4268418e8981639893a0ffb72624e417ae907f510c9"
+  },
+  {
+   "id": "n17-0089",
+   "pageid": 35153,
+   "revid": 489335,
+   "timestamp": "2021-07-27T07:20:37Z",
+   "words": 245,
+   "band": "medio",
+   "sha256": "1349859c3b4781bfe7fea6f4d3c9f74beeea223ba7f0a81a681b5735f0b9e3c7"
+  },
+  {
+   "id": "n17-0090",
+   "pageid": 68526,
+   "revid": 458028,
+   "timestamp": "2021-01-09T00:33:17Z",
+   "words": 156,
+   "band": "medio",
+   "sha256": "603af243a25a4f2536bb6d7fa10b1b4fc680c1a63766de3aef92b38b75779084"
+  },
+  {
+   "id": "n17-0091",
+   "pageid": 69139,
+   "revid": 464964,
+   "timestamp": "2021-03-06T15:34:12Z",
+   "words": 654,
+   "band": "medio",
+   "sha256": "d65ea398d917978768db753d94a25247f71db45258d1349c929b5b09e6bfdc91"
+  },
+  {
+   "id": "n17-0092",
+   "pageid": 69501,
+   "revid": 463221,
+   "timestamp": "2021-02-17T22:08:16Z",
+   "words": 202,
+   "band": "medio",
+   "sha256": "74e4ead9cbfa98b41bb163a730a20637ab8ca20a5987c68fafa6f5cc7db0753e"
+  },
+  {
+   "id": "n17-0093",
+   "pageid": 72508,
+   "revid": 583048,
+   "timestamp": "2025-09-07T15:43:49Z",
+   "words": 158,
+   "band": "medio",
+   "sha256": "b802e6f72edabfa6c7b38f7903bdc2fde0516ef909d11f50a46fc26c11042368"
+  },
+  {
+   "id": "n17-0094",
+   "pageid": 72512,
+   "revid": 557105,
+   "timestamp": "2024-01-10T11:33:28Z",
+   "words": 144,
+   "band": "curto",
+   "sha256": "0c4387eefcc8f7a2e9f6d92575f70ab6a540ceed395427c4313d54fb7ec5603b"
+  },
+  {
+   "id": "n17-0095",
+   "pageid": 73568,
+   "revid": 485872,
+   "timestamp": "2021-07-08T20:36:10Z",
+   "words": 418,
+   "band": "medio",
+   "sha256": "37d5d360e5b027b715b42b580f678ca7f61942f0d0ceccf6ef9635fe1949f273"
+  },
+  {
+   "id": "n17-0096",
+   "pageid": 87018,
+   "revid": 556713,
+   "timestamp": "2024-01-07T13:46:55Z",
+   "words": 259,
+   "band": "medio",
+   "sha256": "dd4f3892a2091674434719e46588530434a2ec89ab4b731c22c4b7638b3fc418"
+  },
+  {
+   "id": "n17-0097",
+   "pageid": 95035,
+   "revid": 587366,
+   "timestamp": "2026-01-04T19:51:07Z",
+   "words": 104,
+   "band": "curto",
+   "sha256": "5bb91dee2d62fd6215de8bc9863f93f398d885c5ac534c24d8e6e98d0024c682"
+  },
+  {
+   "id": "n17-0098",
+   "pageid": 18308,
+   "revid": 534372,
+   "timestamp": "2022-12-27T20:05:13Z",
+   "words": 113,
+   "band": "curto",
+   "sha256": "b0891840f2432ecc905f5c5812c33fa66e8785b6a41c9b8b8c78d5f560966977"
+  },
+  {
+   "id": "n17-0099",
+   "pageid": 19918,
+   "revid": 512111,
+   "timestamp": "2022-03-13T04:24:17Z",
+   "words": 156,
+   "band": "medio",
+   "sha256": "03be05f37ab81525acadee92d3192bbf95a9d9d4d427b268391e0007955443d1"
+  },
+  {
+   "id": "n17-0100",
+   "pageid": 60614,
+   "revid": 573983,
+   "timestamp": "2025-01-02T12:15:47Z",
+   "words": 151,
+   "band": "medio",
+   "sha256": "b358d8308249c56cbe206fa437049464fcc46520aa2a7ef7c6504176486aa26a"
+  },
+  {
+   "id": "n17-0101",
+   "pageid": 60639,
+   "revid": 455942,
+   "timestamp": "2021-01-03T12:10:45Z",
+   "words": 152,
+   "band": "medio",
+   "sha256": "93b636c7dacc6f00a9f4546d1551f2a65802988c8aa27629778113fb220e15d3"
+  },
+  {
+   "id": "n17-0102",
+   "pageid": 60875,
+   "revid": 493205,
+   "timestamp": "2021-08-15T01:25:23Z",
+   "words": 167,
+   "band": "medio",
+   "sha256": "a3296f6d30ea5ec7452a5f7831823ebd9f663bfde9c09b92b7d206175d9a29a6"
+  },
+  {
+   "id": "n17-0103",
+   "pageid": 62098,
+   "revid": 422048,
+   "timestamp": "2020-05-25T21:44:58Z",
+   "words": 239,
+   "band": "medio",
+   "sha256": "753143af316ca92a7b745d315e959b80524568be0ec8ba2e2ee7163c36b0a6e1"
+  },
+  {
+   "id": "n17-0104",
+   "pageid": 69757,
+   "revid": 464808,
+   "timestamp": "2021-03-04T17:46:24Z",
+   "words": 245,
+   "band": "medio",
+   "sha256": "eab12bbcc4e3d3b2cf677184661464dfe64dd44e3052ba18aa4e7cad4a0d895a"
+  },
+  {
+   "id": "n17-0105",
+   "pageid": 70128,
+   "revid": 578262,
+   "timestamp": "2025-03-21T05:20:28Z",
+   "words": 209,
+   "band": "medio",
+   "sha256": "515fa01b2b23e372153b0c4ed8a04299ecb8cf01c7c4b9bd70fc4a5bbd09ab92"
+  },
+  {
+   "id": "n17-0106",
+   "pageid": 82506,
+   "revid": 538302,
+   "timestamp": "2023-02-12T21:43:25Z",
+   "words": 196,
+   "band": "medio",
+   "sha256": "450b538bfcd555633b76773050d51b751b7778e38904128fa1dfcd8cd3f1a755"
+  },
+  {
+   "id": "n17-0107",
+   "pageid": 87388,
+   "revid": 560697,
+   "timestamp": "2024-03-30T00:49:45Z",
+   "words": 393,
+   "band": "medio",
+   "sha256": "d4935c208564bcae578c177bd29c46554234f14117453faf2e0d03bba16d3a21"
+  },
+  {
+   "id": "n17-0108",
+   "pageid": 92224,
+   "revid": 576755,
+   "timestamp": "2025-02-26T06:46:58Z",
+   "words": 605,
+   "band": "medio",
+   "sha256": "1275373e07eaed5b9a9f9834ef95ba9ec6e17bbf0fe111e4a07674eab1d79ed1"
+  },
+  {
+   "id": "n17-0109",
+   "pageid": 96309,
+   "revid": 596155,
+   "timestamp": "2026-05-03T14:12:38Z",
+   "words": 233,
+   "band": "medio",
+   "sha256": "2525bdd97896ac4a163b9fc9844f487a852f9f33b63c4ae2cd48425c2fe06094"
+  },
+  {
+   "id": "n17-0110",
+   "pageid": 5332,
+   "revid": 507766,
+   "timestamp": "2022-01-18T10:26:46Z",
+   "words": 341,
+   "band": "medio",
+   "sha256": "161908832005996a36fc936c21f2900155cf2802c42bfbbf007f28c2616a688d"
+  },
+  {
+   "id": "n17-0111",
+   "pageid": 21907,
+   "revid": 477221,
+   "timestamp": "2021-05-14T02:18:34Z",
+   "words": 138,
+   "band": "curto",
+   "sha256": "12f484cb599c92828963c83f2505e3817be66cc85a018d5a63d28723486b8f7c"
+  },
+  {
+   "id": "n17-0112",
+   "pageid": 26679,
+   "revid": 493887,
+   "timestamp": "2021-08-17T00:33:22Z",
+   "words": 217,
+   "band": "medio",
+   "sha256": "991f66cfb80a1f639b855cbfe729caa9f009f54c577b176109a44cfe4e4d9458"
+  },
+  {
+   "id": "n17-0113",
+   "pageid": 69242,
+   "revid": 462355,
+   "timestamp": "2021-02-10T21:21:44Z",
+   "words": 135,
+   "band": "curto",
+   "sha256": "d58affe8944b834c0b01cdf37a7a144cb55e939cecc4e22fade5a97e67970eba"
+  },
+  {
+   "id": "n17-0114",
+   "pageid": 69884,
+   "revid": 586965,
+   "timestamp": "2025-12-26T12:47:33Z",
+   "words": 201,
+   "band": "medio",
+   "sha256": "bae08f3e4f1b14eabb6dd320adb33bad666b1afc937636349766346647b79a06"
+  },
+  {
+   "id": "n17-0115",
+   "pageid": 75033,
+   "revid": 567310,
+   "timestamp": "2024-09-06T22:43:52Z",
+   "words": 230,
+   "band": "medio",
+   "sha256": "6be40d609bcf892fa244e538049c599a98ed59957a3bcdd49ebf50381ffdc717"
+  },
+  {
+   "id": "n17-0116",
+   "pageid": 88169,
+   "revid": 572816,
+   "timestamp": "2024-12-08T14:05:49Z",
+   "words": 406,
+   "band": "medio",
+   "sha256": "9bf4a9c0e8a0fbabd8343b3f4d2ac61492b665a5670b90bf1b305969c31e5bdf"
+  },
+  {
+   "id": "n17-0117",
+   "pageid": 88450,
+   "revid": 560452,
+   "timestamp": "2024-03-29T22:07:33Z",
+   "words": 88,
+   "band": "curto",
+   "sha256": "16056c48533696e12f9480044002d12fbd9538c3aee6aac35af7baff4c97ee4c"
+  },
+  {
+   "id": "n17-0118",
+   "pageid": 93493,
+   "revid": 582496,
+   "timestamp": "2025-08-22T09:20:12Z",
+   "words": 509,
+   "band": "medio",
+   "sha256": "111c2d3235f841efcfdf4e2a69f276f540daea2ef4f3ef63b8ee1f6c59ecc854"
+  },
+  {
+   "id": "n17-0119",
+   "pageid": 93968,
+   "revid": 583753,
+   "timestamp": "2025-09-19T00:29:51Z",
+   "words": 285,
+   "band": "medio",
+   "sha256": "866c1c195186879866330b140c8b5cc99c717e2cc54fa4eccf097510d7834a06"
+  },
+  {
+   "id": "n17-0120",
+   "pageid": 2233,
+   "revid": 161916,
+   "timestamp": "2012-09-05T23:12:56Z",
+   "words": 166,
+   "band": "medio",
+   "sha256": "d59a010f9877589308f5d1a7d6b0feaca3d1de9673762aa65991ba6ff820f3f9"
+  }
+ ]
+}

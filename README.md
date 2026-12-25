@@ -161,7 +161,7 @@ O registro de corpora tem 48 fontes, 7 integradas à avaliação, cada uma com o
 
 ## Resultados
 
-Cada versão fixa o plano e os critérios antes da correção e é testada **uma vez** em texto que o projeto nunca tinha lido. O que não passa fica fora: na 0.27, a proteção de citações que atravessam parágrafos foi reprovada e não entrou.
+Cada versão fixa o plano e os critérios antes da correção e é testada **uma vez** em texto que o projeto nunca tinha lido. O que não passa fica fora: a proteção de citações que atravessam parágrafos já foi reprovada em [duas rodadas](docs/releases/v0.28/AUDIT.md) e não entrou.
 
 | Medida em texto novo | Antes | Depois | Versão |
 |---|---|---|---|
