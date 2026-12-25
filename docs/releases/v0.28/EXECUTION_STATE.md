@@ -40,8 +40,8 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 | T0 | P0 | abertura: fila, caminho de evidência da CI e branch | DONE | este documento |
 | T1 | P0 | décimo quinto conjunto, por regra antes de qualquer texto | READY | `scripts/v028_build_conference_corpora.py` |
 | T2 | P0 | plano congelado antes da correção | DONE | [PLAN.md](PLAN.md) |
-| T3 | P0 | citação entre parágrafos, com reconhecimento da aspa esquecida | READY | — |
-| T4 | P0 | leitura das passagens e conferência: código congelado contra o novo, uma vez | READY | — |
+| T3 | P0 | citação entre parágrafos, com reconhecimento da aspa esquecida | DONE | segunda e última tentativa, `734c95e` ([PLAN_3](PLAN_3.md)) |
+| T4 | P0 | leitura das passagens e conferência: código congelado contra o novo, uma vez | IN_PROGRESS | `cross-news` reprovou a primeira tentativa; a segunda espera os outros conjuntos |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
 | E1 | P0 | qualificação final, CI manual, merge, tag, pre-release e página | READY | — |
@@ -51,3 +51,4 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 - 24/12/2026: T0. Rodada aberta a partir de `main` `88fbb6b`.
 - 24/12/2026: T3, primeira tentativa em `c7824ea`. Um ajuste registrado no [PLAN_2](PLAN_2.md) antes de qualquer conjunto novo.
 - 24/12/2026: T4. `cross-news` (66 notícias, 84 passagens lidas) conferido uma vez: a primeira tentativa é reprovada nos critérios 2 e 3. O conjunto passa a ser desenvolvimento; os outros continuam sem leitura. Segunda e última tentativa em [PLAN_3](PLAN_3.md).
+- 24/12/2026: T3, segunda tentativa em `734c95e`. Nos 49 conjuntos já lidos: 74 das 86 citações de forma clara protegidas inteiras; das 80 junções, uma errada (`lit-0118`); nenhuma aspa esquecida registrada é juntada; na forma duvidosa, 62 de 65 citações saem iguais do PROOFREAD com uma palavra dobrada. R9 sem linha perdida em `cross-quotes`, `cross-xn`, `literary` e `cross-news`. Suíte: 2.042 passam, 3 pulados.
