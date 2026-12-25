@@ -31,7 +31,8 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | T1 | P0 | varredura do diagnóstico em texto atual, para escolher o alvo; instrumento | DONE | [PLAN.md](PLAN.md); `scripts/experiments/v037_tense_switch.py` |
 | T2 | P0 | plano congelado antes da correção | DONE | [PLAN.md](PLAN.md) |
 | T3 | P0 | mudança de tempo verbal só com verbo de acontecimento e marca de cena passada | DONE (aguarda a conferência) | `evals/test_v037_tense_switch.py` |
-| T4 | P0 | leitura e conferência: código congelado contra o novo, uma vez | READY | — |
+| T4 | P0 | leitura e conferência: código congelado contra o novo, uma vez | DONE (**reprovou** no critério 3) | [PLAN_3.md](PLAN_3.md); `evals/v037/LABELS.json` |
+| T5 | P0 | segunda e última tentativa: regra nova, páginas que ninguém abriu | READY | [PLAN_3.md](PLAN_3.md) |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; a conferência não o substitui |
 | E1 | P0 | qualificação final, CI manual, merge e, se passar, tag e pre-release | READY | — |
@@ -42,3 +43,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 25/12/2026: T1. Varredura em 27.346 parágrafos: 431 avisos de mudança de tempo verbal, quase todos falsos na amostra lida; 13 correções automáticas em 36.283 parágrafos, todas certas.
 - 25/12/2026: T3 congelada antes de abrir as fontes. No desenvolvimento, dos 1.780 avisos ficam 19. Suíte: 2.073 passam, 3 pulados.
 - 25/12/2026: T4, primeira lista descartada sem rótulo nem contagem: a coleta tinha rodado com o código novo, e não com o congelado. Instrumento corrigido e páginas trocadas; a regra continua a de `954caa3` ([PLAN_2.md](PLAN_2.md)).
+- 25/12/2026: T4. 427 avisos lidos às cegas. Os falsos somem todos (292 de 292), mas só 6 dos 13 certos continuam: o critério 3 pedia 60%. Reprovou. T5 aberta com plano próprio.

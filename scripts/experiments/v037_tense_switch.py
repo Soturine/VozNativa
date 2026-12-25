@@ -9,7 +9,8 @@ Sources nobody opened for this warning, all from the Portuguese Wikipedia of 01/
 * ``talk``: ``PAGES`` talk pages (namespaces 1, 3 and 5) after page 5,144,493, where the development scan stopped.
 
 The first list was thrown away before any label: ``collect`` had run with the new code, so it held only what that code keeps. Now
-the code is an argument, a code that already has the new rule is refused, and the pages are others (PLAN_2.md of the round).
+the code is an argument, a code that already has the new rule is refused, and the pages are others (PLAN_2.md of the round). The second attempt reads the
+pages after those of the first (PLAN_3.md).
 
 ``collect`` keeps the paragraphs the frozen code names. ``measure`` writes the whole diagnosis of one code. ``sample`` draws what
 to read, mixed, with no mark of where each comes from: ``random`` (what the frozen code names), ``marked`` (the same, but only where
@@ -38,14 +39,14 @@ HERE = Path(__file__).resolve().parent
 HOME = Path("~/.voznativa").expanduser()
 PART = "dumps-20261201/ptwiki-20261201-pages-articles{}.bz2"
 PAGES = 40000
-# (source, file, namespaces, only after this page, pages to skip after it: those of the list thrown away)
-FILES = (("articles", PART.format("2.xml-p105696p513712"), ("0",), 0, 0), ("articles", PART.format("5.xml-p2880805p4380804"), ("0",), 0, 0),
-         ("articles", PART.format("6.xml-p5024909p6524908"), ("0",), 5144493, 0),
-         ("talk", "content-20261201/ptwiki-2026-12-01-p4946064p8031690.xml.bz2", ("1", "3", "5"), 5144493, PAGES))
+# (source, file, namespaces, only after this page, pages to skip after it: those already opened)
+FILES = (("articles", PART.format("2.xml-p105696p513712"), ("0",), 0, PAGES), ("articles", PART.format("5.xml-p2880805p4380804"), ("0",), 0, PAGES),
+         ("articles", PART.format("6.xml-p5024909p6524908"), ("0",), 5144493, PAGES),
+         ("talk", "content-20261201/ptwiki-2026-12-01-p4946064p8031690.xml.bz2", ("1", "3", "5"), 5144493, 2 * PAGES))
 RULE = "tense_switch"
 REGISTERS = {"unknown": None, "formal": {"register": {"value": "academic", "source": "explicit"}}}
 MARKED = re.compile(r"^\W*(?:Ele|Ela|Eles|Elas)\b|^.{0,60}?\b(?:1\d{3}|20[0-2]\d|depois|seguinte|seguida|mais\s+tarde)\b", re.I | re.S)
-TAKE = {"random": {"articles": 200, "talk": 100}, "marked": {"articles": 120, "talk": 0}, "kept": {"articles": 60, "talk": 20}}
+TAKE = {"random": {"articles": 200, "talk": 100}, "marked": {"articles": 240, "talk": 0}, "kept": {"articles": 60, "talk": 20}}
 PER_PAGE = 2
 
 
@@ -69,6 +70,7 @@ def _collect(job: tuple) -> list[dict]:
         root.clear()
         if pages == PAGES + skip:
             break
+    assert pages == PAGES + skip, f"{name}: only {pages} pages"
     return found
 
 
