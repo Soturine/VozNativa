@@ -60,6 +60,15 @@
    "listed": 81,
    "sha256": "9ac9e3af05f8ac151d6e8c1b2d7a758b8f2c74f18f9b18a8c3014f76944c8128",
    "not_quotations": []
+  },
+  {
+   "sets": [
+    "news-sixteenth"
+   ],
+   "read_on": "2026-12-24",
+   "listed": 7,
+   "sha256": "dc7ac4783851f9765c1db52f7b7106941148e0fb734a03e9b1b486fab714da4a",
+   "not_quotations": []
   }
  ]
 }
