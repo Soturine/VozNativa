@@ -73,7 +73,7 @@ def _collect(job: tuple) -> list[dict]:
 
 
 def _use(code: str, frozen: bool = False) -> None:
-    sys.path[:0] = [code, str(HERE)]
+    sys.path[:0] = [code, str(HERE.parent), str(HERE)]
     import voznativa
     if frozen:
         from voznativa import diagnose
