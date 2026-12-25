@@ -33,6 +33,24 @@
     "xo-0009:796",
     "xo-0014:1559"
    ]
+  },
+  {
+   "sets": [
+    "science-2023b"
+   ],
+   "read_on": "2026-12-24",
+   "listed": 1,
+   "sha256": "15d1524f2fe2f70ef7362eef74548d8165609923773fb5e718aa6f535af4a2f7",
+   "not_quotations": []
+  },
+  {
+   "sets": [
+    "nested-quotes"
+   ],
+   "read_on": "2026-12-24",
+   "listed": 18,
+   "sha256": "07bab8d30268b2eb6cf5d0fc1037de9a966cf34572eeb0a2c58593e660b1520d",
+   "not_quotations": []
   }
  ]
 }
