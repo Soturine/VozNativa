@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.36.0rc1 — release candidate (2026-12-25; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.36/EXECUTION_STATE.md`; plans frozen before each measure in `PLAN.md` and `PLAN_2.md`; results in `AUDIT.md`; the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Changed
+- `diagnose`: "para mim" before an infinitive is named only where it may stand for "para eu" ("mandou o contrato para mim assinar"). It is no longer named in an opinion ("para mim apagar isso é um absurdo"), after a judgement ("é difícil para mim aceitar") or before a word that is not a verb ("envie para mim por e-mail"). It was, and still is, only a suggestion.
+
+### Measured
+- Two conferences on Wikipedia articles and talk pages, every warning read and labelled before any result was counted. The first failed: 20 of 22 false warnings gone in articles, under the 95% asked. The second, on pages nobody had opened for this warning, met every criterion: false ones gone 79 of 81 in articles and 94 of 95 in talk; 52 of the 55 kept that were read are right. No new warning, and nothing else changes in the diagnosis.
+- Right warnings lost: 14 of 66. The plan asked to keep at least 50%, less than the 80% of v0.34; the result, 78.8%, would not have met the older limit.
+- Ten sets already read: no error type changed; offline campaign 4,691 rows, none lost.
+
+### Not included
+- The slip that opens a clause ("para mim fazer isso, preciso de ajuda") is no longer named: it looks the same as an opinion.
+
 ## 0.35.0rc1 — release candidate (2026-12-25; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. There is no 0.34: its change failed the conference. Queue in `docs/releases/v0.35/EXECUTION_STATE.md`; plans frozen before each measure in `PLAN.md` and `PLAN_2.md`; results in `AUDIT.md`; the cumulative promise matrix in `PROMISE_MATRIX.md`.

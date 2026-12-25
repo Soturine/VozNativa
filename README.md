@@ -161,10 +161,11 @@ O registro de corpora tem 48 fontes, 7 integradas à avaliação, cada uma com o
 
 ## Resultados
 
-Cada versão fixa o plano e os critérios antes da correção e é testada **uma vez** em texto que o projeto nunca tinha lido. O que não passa fica fora: a proteção, no comparador, de citações que atravessam parágrafos já foi reprovada em [duas rodadas](docs/releases/v0.28/AUDIT.md) e não entrou. Quando nenhuma regra separa o erro do que é do texto, a decisão fica com você: a palavra repetida ("o o cliente") é só sugerida, porque às vezes a frase precisa das duas ("o dobro da da Rússia"), e o aviso de "Tem" no lugar de "Há" só aparece com sinal claro ([v0.35](docs/releases/v0.35/AUDIT.md)).
+Cada versão fixa o plano e os critérios antes da correção e é testada **uma vez** em texto que o projeto nunca tinha lido. O que não passa fica fora: a proteção, no comparador, de citações que atravessam parágrafos já foi reprovada em [duas rodadas](docs/releases/v0.28/AUDIT.md) e não entrou. Quando nenhuma regra separa o erro do que é do texto, a decisão fica com você: a palavra repetida ("o o cliente") é só sugerida, porque às vezes a frase precisa das duas ("o dobro da da Rússia"), e o aviso de "Tem" no lugar de "Há" só aparece com sinal claro ([v0.35](docs/releases/v0.35/AUDIT.md)). O mesmo vale para "para mim" antes de verbo: "mandou o contrato para mim assinar" é apontado, "é difícil para mim aceitar" não ([v0.36](docs/releases/v0.36/AUDIT.md)).
 
 | Medida em texto novo | Antes | Depois | Versão |
 |---|---|---|---|
+| avisos de "para mim" antes de verbo que estavam errados, nos que foram lidos | 176 de 242 | 3 de 55 | [0.36](docs/releases/v0.36/AUDIT.md) |
 | palavra repetida apagada sem perguntar | 2.082 | 0 | [0.35](docs/releases/v0.35/AUDIT.md) |
 | avisos de "Tem" no lugar de "Há" que estavam errados, nos que foram lidos | 166 de 203 | 8 de 38 | [0.35](docs/releases/v0.35/AUDIT.md) |
 | correções de "fazer" e "haver" que estragavam um plural certo, com registro formal | 79 de 354 | 1 de 236 | [0.33](docs/releases/v0.33/AUDIT.md) |
@@ -176,7 +177,7 @@ Cada versão fixa o plano e os critérios antes da correção e é testada **uma
 
 São mais de 2.000 testes, conferidos em Linux e Windows com Python 3.11, 3.12 e 3.13. Toda correção entra com um teste que falhava antes dela.
 
-Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto. Isso mostra que o código faz o que promete, não que leitores preferem o resultado. O estado de cada promessa está na [matriz](docs/releases/v0.35/PROMISE_MATRIX.md).
+Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto. Isso mostra que o código faz o que promete, não que leitores preferem o resultado. O estado de cada promessa está na [matriz](docs/releases/v0.36/PROMISE_MATRIX.md).
 
 ## Limites
 
@@ -186,7 +187,7 @@ Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto
 - **Não remove marca d'água estatística** nem diz que um texto não tem.
 - **PDF** não tem OCR nem edição de layout. **Word** cobre parágrafos de texto; tabelas, notas e revisões ficam intactas.
 
-**Estado:** `0.35.0rc1`, candidata a versão final. A última estável é a `0.10.0`. Para a 1.0 faltam duas coisas que código não resolve: [revisão humana cega](docs/releases/v0.24/HUMAN_REVIEW.md) e um conjunto de teste escrito por alguém de fora.
+**Estado:** `0.36.0rc1`, candidata a versão final. A última estável é a `0.10.0`. Para a 1.0 faltam duas coisas que código não resolve: [revisão humana cega](docs/releases/v0.24/HUMAN_REVIEW.md) e um conjunto de teste escrito por alguém de fora.
 
 ## Contribuir
 

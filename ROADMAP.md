@@ -511,7 +511,12 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [x] palavra repetida: sempre sugerida, nunca apagada sozinha; o PROOFREAD diz o que deixou
 - [x] aviso de "Tem" no lugar de "Há" só com sinal claro
 - [x] a página do projeto gera os próprios dados e se publica a cada mudança na `main`
-- [ ] aviso de "para mim" antes de infinitivo: segue como estava
+- [x] aviso de "para mim" antes de infinitivo: resolvido na v0.36
+- [ ] para a estável: revisão humana cega, holdout independente
+
+## v0.36.0 — release candidate `0.36.0rc1` (`docs/releases/v0.36/`)
+- [x] aviso de "para mim" antes de infinitivo só onde cabe "para eu": não aparece em opinião, depois de avaliação nem quando não há verbo
+- [ ] o deslize em começo de oração ("para mim fazer isso, preciso de ajuda") deixa de ser apontado
 - [ ] para a estável: revisão humana cega, holdout independente
 
 ## Research track — Optional Model / Adapter

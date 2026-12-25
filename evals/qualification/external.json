@@ -328,6 +328,16 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of the v0.35 round (PR #40), 0.35.0rc1; later commits only add evidence paths"
+      },
+      {
+        "run": 162,
+        "id": 51833868055,
+        "head_sha": "b043f022b2276c8e08d955762cc4957cb707a0a0",
+        "branch": "evolution/v036-para-mim",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of the v0.36 round (PR #41), 0.36.0rc1; later commits only add evidence paths"
       }
     ],
     "history": [
