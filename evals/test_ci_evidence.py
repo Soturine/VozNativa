@@ -177,8 +177,17 @@ class WorkflowTriggerAudit(unittest.TestCase):
         self.assertEqual(qualify.workflow_triggers(text), ["push", "schedule", "workflow_dispatch"])
         self.assertEqual(qualify.workflow_triggers("on: [push, pull_request]\n"), ["push", "pull_request"])
 
-    def test_repository_workflows_are_dispatch_only(self):
+    def test_repository_workflows_are_dispatch_only_but_for_the_page(self):
         self.assertEqual(qualify.gate_workflow_triggers(None)["status"], "PASS")
+
+    def test_the_page_may_start_only_from_named_paths_on_main(self):
+        page = "on:\n  push:\n    branches: [{}]\n{}  workflow_dispatch:\n{}"
+        paths = "    paths: ['site/**']\n"
+        self.assertTrue(qualify.pushes_only_to_main(page.format("main", paths, "")))
+        for text in (page.format("main", "", ""), page.format("dev", paths, ""), page.format("main", paths, "  pull_request:\n"),
+                     "on: [push, workflow_dispatch]\n", "on:\n  push:\n  workflow_dispatch:\n"):
+            with self.subTest(text):
+                self.assertFalse(qualify.pushes_only_to_main(text))
 
 
 PY = sys.executable

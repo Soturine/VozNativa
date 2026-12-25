@@ -481,13 +481,25 @@ def workflow_triggers(text: str) -> list[str]:
     return sorted(str(k) for k in (on or {}))
 
 
+def pushes_only_to_main(text: str) -> bool:
+    """True when ``push`` is limited to main and to named paths, and nothing else starts the workflow by itself."""
+    import yaml
+    data = yaml.safe_load(text) or {}
+    on = data.get("on", data.get(True)) or {}
+    push = on.get("push") if isinstance(on, dict) else None
+    return (isinstance(push, dict) and set(push) == {"branches", "paths"} and push["branches"] == ["main"] and bool(push["paths"])
+            and set(on) == {"push", "workflow_dispatch"})
+
+
 def gate_workflow_triggers(args) -> dict:
-    """Maintainer cost policy: every workflow runs only by workflow_dispatch."""
+    """Maintainer cost policy: every workflow runs only by workflow_dispatch. One exception, asked for by the maintainer on
+    2026-12-25: the page of the project publishes itself when what it shows changes on main."""
     files = sorted((ROOT / ".github" / "workflows").glob("*.y*ml"))
     if not files:
         return {"status": "INCONCLUSIVE", "reason": "no workflow file found"}
     found = {f.name: workflow_triggers(f.read_text(encoding="utf-8")) for f in files}
-    bad = {name: t for name, t in found.items() if t != ["workflow_dispatch"]}
+    bad = {f.name: found[f.name] for f in files if found[f.name] != ["workflow_dispatch"]
+           and not (f.name == "pages.yml" and pushes_only_to_main(f.read_text(encoding="utf-8")))}
     return {"status": "FAIL" if bad else "PASS", "workflows": found,
             **({"reason": f"automatic triggers present: {bad}"} if bad else {})}
 
@@ -513,7 +525,7 @@ GATES = [
     Gate("package:sdist-wheel-smoke", gate_package, description="sdist -> wheel -> clean venv -> smoke -> full suite against the wheel (CI package job)"),
     Gate("review:pty", gate_pty, description="interactive signed review through a real pseudo-terminal"),
     Gate("ci:workflow-triggers", gate_workflow_triggers,
-         description="every workflow is workflow_dispatch only (no automatic Actions minutes)"),
+         description="every workflow is workflow_dispatch only, but for the page, which main publishes"),
     Gate("ci:github-actions", gate_ci, scope="release", description="declared CI matrix ran green on this exact revision"),
     Gate("holdout:independent", gate_external("independent_holdout"), scope="release",
          description="semantic holdout written by someone other than the developer"),

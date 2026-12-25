@@ -156,6 +156,13 @@ h3{font-size:1.35rem;line-height:1.2;font-stretch:88%;font-weight:750;color:var(
 .tracos i.visto{opacity:1;transform:rotate(var(--r))}
 .contagem{margin-top:1.25rem;font-size:1.3rem;font-weight:700;color:var(--caneta)}
 
+.resultados{grid-column:1/-1;margin-top:1rem}
+.resultados h3{font-size:1.6rem;margin-bottom:.75rem}
+.resultados li{display:grid;grid-template-columns:minmax(0,1fr) 7.5rem 7.5rem 6.5rem;gap:.25rem 1.5rem;align-items:baseline;padding:.8rem 0;border-top:1px solid var(--caneta)}
+.resultados del{color:var(--vermelho);text-decoration-thickness:.09em}
+.resultados ins{color:var(--caneta);font-weight:800;text-decoration:none}
+.resultados del,.resultados ins{font-variant-numeric:tabular-nums;white-space:nowrap}
+
 /* limites */
 .limites{display:grid;gap:2rem}
 .limites dl{display:grid;gap:0;max-width:64rem}
@@ -194,6 +201,7 @@ h3{font-size:1.35rem;line-height:1.2;font-stretch:88%;font-weight:750;color:var(
   .passos::after{transform-origin:top;transform:scaleY(var(--andou,0))}
 }
 @media (max-width:640px){
+  .resultados li{grid-template-columns:auto auto 1fr}.resultados .o-que{grid-column:1/-1}
   .lista button{padding:.7rem .5rem}
   .palco{min-height:19rem}
   .nomes button{font-size:.86rem;font-stretch:62%}
