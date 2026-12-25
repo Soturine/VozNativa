@@ -38,11 +38,11 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 | T0 | P0 | abertura: fila, caminho de evidência da CI e branch | DONE | este documento |
 | T1 | P0 | leitura completa do desenvolvimento e fontes novas, por regra | DONE | `scripts/experiments/v031_doubled.py` |
 | T2 | P0 | plano congelado antes da correção | DONE | [PLAN.md](PLAN.md) |
-| T3 | P0 | repetição que é do texto não é corrigida sozinha | READY | 1ª tentativa reprovada; 2ª congelada em [PLAN_2.md](PLAN_2.md) |
-| T4 | P0 | leitura das correções e conferência: código congelado contra o novo, uma vez por metade | READY | `first`: reprovada; falta `second` |
+| T3 | P0 | repetição que é do texto não é corrigida sozinha | REPROVADA | duas tentativas, `1d8f2e8` e `c324d11` ([PLAN_2.md](PLAN_2.md)); retirada em `7e811a8` ([AUDIT](AUDIT.md)) |
+| T4 | P0 | leitura das correções e conferência: código congelado contra o novo, uma vez por metade | DONE | 2.916 correções lidas em `2b5cda7` e `5c36a33`; critérios 1, 2 e 3 reprovados nas duas |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
-| E1 | P0 | qualificação final, CI manual, merge, tag, pre-release e página | READY | — |
+| E1 | P0 | qualificação final, CI manual e merge; sem tag, porque o código é o da `0.29.0rc1` | READY | — |
 
 ## Log
 
@@ -51,3 +51,4 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 - 25/12/2026: T3, primeira tentativa. No desenvolvimento, por site (poupadas, deslizes mantidos, correções que estragam): Wikipédia 98,3%, 98,3%, 0,7%; Wikinotícias 87,5%, 99,0%, 0,3%; Wikisource 94,0%, 80,5%, 13,0%. Suíte: 2.043 passam, 3 pulados.
 - 25/12/2026: T4, metade `first`, **reprovada**: 442 de 499 repetições do texto poupadas (88,6%), 974 de 1.006 deslizes mantidos (96,8%), 57 de 1.031 correções ainda estragam (5,5%). Critérios 4 e 5 passaram.
 - 25/12/2026: T3, segunda tentativa, congelada com o [PLAN_2.md](PLAN_2.md). Mais 4.409 correções lidas em fontes fora da conferência. Suíte: 2.043 passam, 3 pulados.
+- 25/12/2026: T4, metade `second`, **reprovada**: 406 de 456 repetições do texto poupadas (89,0%), 922 de 955 deslizes mantidos (96,5%), 50 de 972 correções ainda estragam (5,1%). Era a última tentativa; a regra sai em `7e811a8`, sem ajuste. Critério 5 NOT_RUN: interrompido depois da decisão.

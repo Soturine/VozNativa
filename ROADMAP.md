@@ -487,6 +487,11 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] PROOFREAD: a palavra repetida que é do texto ("da da Rússia", "Morpho aega aega") deixa de ser apagada; reprovada na conferência e fora do código
 - [x] 1.184 correções em texto publicado lidas e registradas: a versão no ar estraga texto certo em 393
 
+## v0.31 — encerrada sem versão (`docs/releases/v0.31/`)
+- [ ] PROOFREAD: a mesma palavra repetida que é do texto; duas tentativas reprovadas na conferência (a segunda poupa 89,0% e ainda estraga em 5,1%) e fora do código
+- [x] mais 7.325 correções em texto publicado lidas e registradas; reconhecer exceções por sinais de superfície não basta
+- [ ] decisão do mantenedor: manter a correção automática ou passar toda palavra repetida a sugestão
+
 ## Research track — Optional Model / Adapter
 - [x] arquitetura e gates documentados
 - [ ] candidate generation + reranking

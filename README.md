@@ -161,7 +161,7 @@ O registro de corpora tem 48 fontes, 7 integradas à avaliação, cada uma com o
 
 ## Resultados
 
-Cada versão fixa o plano e os critérios antes da correção e é testada **uma vez** em texto que o projeto nunca tinha lido. O que não passa fica fora: a proteção, no comparador, de citações que atravessam parágrafos já foi reprovada em [duas rodadas](docs/releases/v0.28/AUDIT.md) e não entrou. Também continua aberto um limite medido na [v0.30](docs/releases/v0.30/AUDIT.md): a correção automática apaga a palavra repetida mesmo quando a repetição é do texto ("densidade dupla da da Rússia"). Em texto antigo, verso ou nome científico, confira essas correções.
+Cada versão fixa o plano e os critérios antes da correção e é testada **uma vez** em texto que o projeto nunca tinha lido. O que não passa fica fora: a proteção, no comparador, de citações que atravessam parágrafos já foi reprovada em [duas rodadas](docs/releases/v0.28/AUDIT.md) e não entrou. Também continua aberto um limite medido na [v0.30](docs/releases/v0.30/AUDIT.md) e na [v0.31](docs/releases/v0.31/AUDIT.md), que tentaram três regras sem passar na conferência: a correção automática apaga a palavra repetida mesmo quando a repetição é do texto ("densidade dupla da da Rússia"). Em texto antigo, verso ou nome científico, confira essas correções.
 
 | Medida em texto novo | Antes | Depois | Versão |
 |---|---|---|---|
