@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.35.0rc1 — release candidate (2026-12-25; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. There is no 0.34: its change failed the conference. Queue in `docs/releases/v0.35/EXECUTION_STATE.md`; plans frozen before each measure in `PLAN.md` and `PLAN_2.md`; results in `AUDIT.md`; the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Changed
+- A doubled word ("o o cliente") is suggested and never fixed automatically. In published pages a third of those fixes spoiled the text ("o dobro da da Rússia"), and three rules failed to tell them apart. In `diagnose` it goes from `formal_error` with `auto_fix` to `possible_contextual_error` with `suggest`.
+- `rewrite --mode PROOFREAD` names the doubled words it left in `left_to_a_person`, in the reason and, with `--text-only`, on stderr. No other automatic fix touches one of them.
+- `diagnose`: "Tem" for "há" is named only with a clear sign ("Tem gente que…", "Tem alguém aí?"), no longer in "Tem três filhos."
+
+### Added
+- The project page builds its data from the code and the README and publishes itself on every push to main that changes what it shows. A test fails a version whose README, Skill, changelog, roadmap or document index is behind.
+
+### Measured
+- "Tem" for "há", 230 warnings read before any result was counted: false ones gone 147 of 148 in articles and 18 of 18 in talk; 30 of the 38 kept that were read are right. Right ones lost: 27 of 37, a cost the maintainer accepted.
+- Doubled word, two conferences. The first failed: in 1 of 46,435 paragraphs the crase fix changed half of a doubled word. The second, on 5,099 new paragraphs, met every criterion: 2,082 automatic deletions become none and nothing else changes. No paragraph there had the defect of the first; that it is gone is shown by the paragraph that failed and by tests.
+- Ten sets already read: no error type changed; offline campaign 4,691 rows, none lost.
+
+### Not included
+- "Para mim" before an infinitive is still named as before.
+
 ## 0.33.0rc1 — release candidate (2026-12-25; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. There is no 0.30, 0.31 or 0.32: their changes failed the conference. Queue in `docs/releases/v0.33/EXECUTION_STATE.md`; plan frozen before the correction in `PLAN.md`; results in `AUDIT.md`; the cumulative promise matrix in `PROMISE_MATRIX.md`.
