@@ -39,7 +39,7 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 | T0 | P0 | abertura: fila, caminho de evidência da CI e branch | DONE | este documento |
 | T1 | P0 | varredura das correções automáticas em texto publicado e instrumento | DONE | `scripts/experiments/v032_impersonal.py` |
 | T2 | P0 | plano congelado antes da correção | DONE | [PLAN.md](PLAN.md) |
-| T3 | P0 | "fazer" e "haver": o plural certo não é corrigido sozinho | READY | — |
+| T3 | P0 | "fazer" e "haver": o plural certo não é corrigido sozinho | DONE | teste vermelho antes: 31 casos falham no código congelado |
 | T4 | P0 | leitura das correções e conferência: código congelado contra o novo, uma vez | READY | — |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |

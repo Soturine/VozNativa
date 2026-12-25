@@ -420,6 +420,13 @@ _FAZER_TIME = re.compile(
     r"\b(fazem|faziam|fizeram|farão)\s+((?:\d+|um|uma|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|vinte|"
     r"trinta|alguns|algumas|muitos|muitas|vários|várias|poucos|poucas|uns|umas)\s+(?:anos?|meses|mês|dias?|semanas?|"
     r"horas?|minutos?|décadas?|séculos?))\b", re.I)
+# v0.32 T3: a plural "fazer" with a length of time is wrong only when the time went by ("fazem dois anos que saiu"); with
+# somebody doing it the plural is right ("as mulheres fazem 30 anos", "os deputados fizeram um minuto de silêncio")
+_TIME_WENT_BY = re.compile(r"(?:\s+e\s+(?:mei[oa]|\w+\s+(?:anos?|mes(?:es)?|mês|dias?|semanas?|horas?|minutos?)))?,?\s+(?:que|desde)\b", re.I)
+_TIME_DONE = re.compile(r"\s+(?:antes|depois|atrás|de\s+(?!que\b)\w+)", re.I)
+_SOMEBODY_BEFORE = re.compile(r"(?:s|\b(?:que|quem|quando|ambos|gente))[ \t]+$", re.I)
+_PRONOUN_BEFORE = re.compile(r"\b(?:eles|elas|vocês|ambos|ambas)[ \t]+$", re.I)
+_CLAUSE_OPENS = re.compile(r"(?:^|[—–.!?:]\s*)(?:já[ \t]+)?$", re.I)
 _HAVER_EXIST = re.compile(
     r"\b(houveram|haviam|haverão|haveriam|hajam)\s+((?:\d+|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|"
     r"muitos|muitas|vários|várias|poucos|poucas|alguns|algumas|diversos|diversas|inúmeros|inúmeras|tantos|tantas)\b)",
@@ -428,6 +435,13 @@ _HAVER_EXIST = re.compile(
 # quantifier ("Houveram atrasos"); the exceptions are "houveram de/por bem" and the auxiliary + participle.
 _HAVER_ALWAYS = re.compile(r"\b(houveram|haverão|hajam)\s+(?!de\b|por\b)([^\W\d_]+)", re.I)
 _PARTICIPLE = re.compile(r"(?:ado|ada|ados|adas|ido|ida|idos|idas|ito|ita|eito|osto|erto)$", re.I)
+# v0.32 T3: "haver" that is not "existir": the wish "bem hajam", and the auxiliary, also with a word or a subject between
+# ("hajam concluído", "hajam legitimamente recusado", "hajam os alunos terminado", "haverão te ouvir")
+_WISH_BEFORE = re.compile(r"\b(?:bem|mal)[ \t]+$", re.I)
+_HAVER_AUXILIARY = re.compile(
+    r"\s+(?:(?:me|te|se|lhes?|nos|vos)\s+[^\W\d_]+[aeio]r\b"
+    r"|(?:[ao]s\s+[^\W\d_]+\s+|[^\W\d_]+mente\s+|(?:já|sempre|também|ainda|nunca|depois)\s+)?"
+    r"(?!devido\b|mercado\b|estado\b|lado\b)(?:[^\W\d_]+(?:ado|[ií]do)|visto|dito|feito|posto|escrito|aberto|vindo|ganho|gasto|pago)\b)", re.I)
 _HAVER_FIX = {"houveram": "houve", "haviam": "havia", "haverão": "haverá", "haveriam": "haveria", "hajam": "haja"}
 _FAZER_FIX = {"fazem": "faz", "faziam": "fazia", "fizeram": "fez", "farão": "fará"}
 _CRASE = re.compile(r"\bà\s+(partir\b|pé\b|cavalo\b|prazo\b|ele\b|eles\b|você\b|vocês\b|"
@@ -688,6 +702,18 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                 f"'{det} {noun}': plural determiner with a singular word (concordância nominal)")
         for m in _FAZER_TIME.finditer(s.text):
             verb = m.group(1)
+            before, after = text[max(0, s.start + m.start() - 60):s.start + m.start()], text[s.start + m.end():s.start + m.end() + 60]
+            went_by = _TIME_WENT_BY.match(after) and not _PRONOUN_BEFORE.search(before)
+            opens = bool(_CLAUSE_OPENS.search(s.text[:m.start()])) and verb.lower() in ("fazem", "faziam")
+            alone = opens and re.match(r"\s*(?:[.!?;]|$)", after)
+            one = m.group(2).split()[0].lower() in ("um", "uma", "1")       # a plural verb with a singular time has a subject
+            if not went_by and (one or not opens and (_TIME_DONE.match(after) or _SOMEBODY_BEFORE.search(before))):
+                continue
+            if not went_by and not alone and not artistic:
+                out.append(_d("possible_contextual_error", "impersonal_fazer", "minor", "medium", s.start + m.start(1),
+                              s.start + m.end(1), verb, f"'{verb} {m.group(2)}': if this is time that went by, 'fazer' stays in "
+                              "the singular; if somebody did it, the plural is right", "form only", "suggest"))
+                continue
             fix = _FAZER_FIX[verb.lower()]
             fix = fix.capitalize() if verb[:1].isupper() else fix
             add("impersonal_fazer", s.start + m.start(1), s.start + m.end(1), verb,
@@ -699,6 +725,8 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                 continue
             if re.search(r"\b[Ss]e\s+$", s.text[:m.start(1)]):
                 continue        # v0.20 C1: pronominal "haver-se" (behave): "com que se houveram os Ministros"
+            if _WISH_BEFORE.search(s.text[:m.start(1)]) or _HAVER_AUXILIARY.match(s.text[m.end(1):]):
+                continue
             seen_haver.add(m.start(1))
             verb = m.group(1)
             fix = _HAVER_FIX[verb.lower()]
