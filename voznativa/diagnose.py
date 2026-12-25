@@ -8,8 +8,8 @@ fixes, and only in a mode that authorises them.
 
 Classes (the addendum's seven):
 
-* ``formal_error``           clearly identifiable form error ("o o")
-* ``possible_contextual_error`` may be an error; a person decides
+* ``formal_error``           clearly identifiable form error ("à partir")
+* ``possible_contextual_error`` may be an error ("o o"); a person decides
 * ``internal_contradiction`` the document disagrees with itself
 * ``source_mismatch``        a value disagrees with an authorised source
 * ``legitimate_choice``      looks unusual, is legitimate (pre-reform spelling)
@@ -259,8 +259,11 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
                           f"'{m.group(1)}' repeated: a slip or a scientific name (genus and species)", "form only",
                           "suggest"))
         else:
-            out.append(_d("formal_error", "repeated_word", "minor", "high", m.start(), m.end(), m.group(0),
-                          f"'{m.group(1)}' repeated", "form only", "auto_fix", fix=m.group(1)))
+            # v0.35 T3 (decision of the maintainer): in published pages a third of the fixes made here spoiled the text ("a
+            # densidade é o dobro da da Rússia", "a obra de de Momper"), and in v0.30 and v0.31 no sign told them apart
+            out.append(_d("possible_contextual_error", "repeated_word", "minor", "medium", m.start(), m.end(), m.group(0),
+                          f"'{m.group(1)}' repeated: usually a slip, but the sentence may need both ('o dobro da da Rússia')",
+                          "form only", "suggest"))
 
     led = ledger_mod.build(text)
     for w in ledger_mod.weekday_conflicts(led):
@@ -548,6 +551,18 @@ _MENAS = re.compile(r"\b(menas)\b", re.I)
 _PARA_MIM = re.compile(r"\b(pr?a(?:ra)?\s+mim)\s+([^\W\d_]+(?:ar|er|ir|or))\b", re.I)
 # sentence-initial existential "ter" ("Tem muita gente na fila"); not "tem que/de", "tem razão".
 _TER_EXIST = re.compile(r"^(Tem|Tinha|Teve)\s+(?!que\b|de\b|razão\b|certeza\b|como\b|sido\b)([^\W\d_]+)")
+# v0.35 T3 (rule of v0.34, adopted by the maintainer): at the start of a sentence "Tem" is nearly always somebody having something
+# ("Tem uma licenciatura em Direito."). It is "haver" when what follows shows it: people, a bare noun with "que", something going
+# on, or a place that ends the sentence.
+_TER_SHOWS = re.compile(
+    r"^(?:Tem|Tinha|Teve)\s+(?!(?:[^\W\d_]*[ai]d(?:o|os|as)|visto|dito|feito|posto|escrito|vindo|aberto|coberto|descoberto|estado)\b)(?:"
+    r"(?:(?:muit|tant|pouc|algum|cert|out?r)[oa]s?\s+|(?:mais|bastante|até|também|ainda|só|sempre|aí|umas?|uns)\s+){0,2}"
+    r"(?:(?:gente|pessoas|algu[ée]m|ningu[ée]m|quem)\b|(?:vez(?:es)?|dias?|horas?|momentos?|lugar(?:es)?|casos?)\s+(?:que|em\s+que|onde)\b)"
+    r"|(?!(?:medo|receio|esperanças?|impressão|sensação|certeza|vontade|consciência|noção|ideia|mais|menos|muit[oa]|pouc[oa]|tudo|algo|direito|fé|"
+    r"tant[oa]|prova|cuidado|sorte|pena|ainda|também|agora|hoje|mesmo|então|inclusive|sempre|[oa]s?)\b)[^\W\d_]+\s+(?:que|querendo|achando|"
+    r"dizendo|falando|reclamando)\b"
+    r"|algo\s+(?:(?:de\s+|muito\s+)?(?:errado|estranho|diferente)|acontecendo|rolando|que)\b"
+    r"|(?:[^\W\d_]+\s+){1,5}?(?:aí|ali|aqui|lá|rolando|acontecendo)\s*(?:[,.!?…]|$))", re.I)
 _A_GENTE = re.compile(r"\b(a gente)\s+([^\W\d_]+mos)\b", re.I)
 _A_GENTE_NOT_VERB = frozenset({"mesmos", "todos", "ramos", "anos", "mesmas"})
 # v0.11 CP5 (V011-GAP-01): stressed 'nós'/'nóis' as subject with a third-person singular verb.
@@ -806,7 +821,7 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                           "'pra mim' is a widespread spoken form (and 'difícil para mim aceitar' is grammatical)",
                           "form only", "suggest" if not informal else "preserve"))
         m = _TER_EXIST.match(s.text)
-        if m and not artistic:
+        if m and not artistic and _TER_SHOWS.match(s.text):
             cls = "legitimate_choice" if informal else "style_preference"
             out.append(_d(cls, "ter_existential", "info", "medium", s.start + m.start(1), s.start + m.end(1),
                           m.group(1), "existential 'ter': common Brazilian Portuguese; formal writing tends to "

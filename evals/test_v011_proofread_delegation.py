@@ -24,7 +24,7 @@ EMAIL = ("Prezada Ana,\n\nInformamos que nós vai enviar a proposta revisada na 
          "Atenciosamente,\nEquipe Comercial")
 EMAIL_FIXED = EMAIL.replace("nós vai enviar", "nós vamos enviar")
 CHAT = "Oi, gente! Nós vai chegar umas oito, tá? Levo o refri."
-TYPO = "O relatório foi enviado para o o cliente, que não aprovou o orçamento."
+TYPO = "O relatório vale à partir de hoje para o cliente, que não aprovou o orçamento."
 
 
 class PlanListsTheError(unittest.TestCase):
@@ -71,7 +71,7 @@ class ProofreadDelegates(unittest.TestCase):
 
     def test_a_deterministic_fix_still_needs_no_model(self):
         code, out = self.run_cli(TYPO, candidate="o que o modelo escreveria")
-        self.assertNotIn("o o cliente", out["text"])
+        self.assertEqual(out["text"], TYPO.replace("à partir", "a partir"))
         self.assertIsNone(out["provider"])
 
     # V011-GAP-20 (prospective P01): an explicit request in PROOFREAD was not read when no formal error was

@@ -43,7 +43,8 @@ class DefaultFlow(unittest.TestCase):
         # Why the rule matters: patterns alone says no change, diagnose sees an auto_fix error.
         self.assertEqual(vn("patterns", str(ERROS))["decision"], "no_change_candidate")
         actions = {d["type"]: d.get("action") for d in vn("diagnose", str(ERROS))["diagnostics"]}
-        self.assertEqual(actions.get("repeated_word"), "auto_fix")
+        self.assertEqual(actions.get("crase"), "auto_fix")
+        self.assertEqual(actions.get("repeated_word"), "suggest")          # v0.35: a person decides
         self.assertEqual(actions.get("weekday_date_mismatch"), "suggest")
 
 

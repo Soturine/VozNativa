@@ -353,7 +353,7 @@ window.DEMO = {
   ]
  },
  "modes": {
-  "draft": "Vale ressaltar que o relatório foi enviado para o o cliente na sexta-feira, 13/11/2026.",
+  "draft": "Vale ressaltar que o desconto vale à partir de sexta-feira, 13/11/2026, para clientes antigos.",
   "modes": {
    "PRESERVE": {
     "rewrites": false,
@@ -368,7 +368,7 @@ window.DEMO = {
     "may": [
      "formal_error"
     ],
-    "text": "Vale ressaltar que o relatório foi enviado para o cliente na sexta-feira, 13/11/2026.",
+    "text": "Vale ressaltar que o desconto vale a partir de sexta-feira, 13/11/2026, para clientes antigos.",
     "by": "engine",
     "status": "no_deterministic_issues",
     "issues": []
@@ -380,7 +380,7 @@ window.DEMO = {
      "style",
      "formula"
     ],
-    "text": "O relatório foi enviado para o cliente na sexta-feira, 13/11/2026.",
+    "text": "O desconto vale a partir de sexta-feira, 13/11/2026, para clientes antigos.",
     "by": "hand",
     "status": "no_deterministic_issues",
     "issues": []
@@ -393,7 +393,7 @@ window.DEMO = {
      "formula",
      "destination"
     ],
-    "text": "Oi! O relatório foi enviado pro cliente na sexta, 13/11/2026.",
+    "text": "Oi! O desconto vale a partir de sexta, 13/11/2026, pra clientes antigos.",
     "by": "hand",
     "status": "no_deterministic_issues",
     "issues": []
@@ -414,8 +414,8 @@ window.DEMO = {
   ],
   "found": [
    {
-    "text": "o o",
-    "type": "repeated_word",
+    "text": "à",
+    "type": "crase",
     "status": "ERROR_CONFIRMED"
    }
   ]

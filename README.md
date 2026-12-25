@@ -99,8 +99,8 @@ Nada aqui chama um modelo:
 voznativa compare examples/quickstart/original.txt examples/quickstart/candidata-ruim.txt    # reprova: a negação sumiu
 voznativa plan examples/quickstart/original.txt      # o que cortar, e por quê
 voznativa plan examples/quickstart/email.txt         # "no_change": o e-mail já está bom
-voznativa diagnose examples/quickstart/erros.txt     # "o o" repetido; 13/11/2026 não é terça-feira
-voznativa rewrite examples/quickstart/erros.txt --mode PROOFREAD --text-only
+voznativa diagnose examples/quickstart/erros.txt     # "à partir"; "o o" repetido; 13/11/2026 não é terça-feira
+voznativa rewrite examples/quickstart/erros.txt --mode PROOFREAD --text-only    # corrige a crase; o resto é com você
 voznativa route examples/quickstart/email.txt        # gênero, estrutura e proteções
 voznativa integrity examples/quickstart/email.txt    # caracteres escondidos
 ```

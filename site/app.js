@@ -141,7 +141,7 @@
     faixa.setAttribute("aria-valuetext", nome); $(".regua").style.setProperty("--p", i / 5);
     $("#modo-descricao").textContent = descricao; $("#origem-modo").textContent = origem || (m.status === "no_deterministic_issues" ? A_MAO : "");
     $$("#permissoes li").forEach(li => li.classList.toggle("sim", pode.includes(li.dataset.id)));
-    const texto = id === "CREATE" ? "Notas: relatório, cliente, sexta-feira, 13/11/2026." : m.text || M.draft;
+    const texto = id === "CREATE" ? "Notas: desconto, clientes antigos, sexta-feira, 13/11/2026." : m.text || M.draft;
     escreve(textoModo, texto, {pino: ["sexta-feira, 13/11/2026", "sexta, 13/11/2026"].filter(f => texto.includes(f)).slice(0, 1), erro: id === "REVIEW" ? M.found.filter(f => f.status === "ERROR_CONFIRMED").map(f => " " + f.text + " ") : []});
   }
   faixa.addEventListener("input", () => modo(+faixa.value)); modo(2);

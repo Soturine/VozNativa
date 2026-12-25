@@ -31,9 +31,9 @@ GOOD = "O relatório trimestral será encaminhado até sexta-feira, 14/11/2025. 
 # what the visitor can break in the good candidate: (id, what it is, before, after)
 DAMAGE = (("acao", "a ação", "será encaminhado até", "vai até"), ("data", "a data", "14/11/2025", "15/11/2025"),
           ("negacao", "a negação", "não pode", "pode"), ("valor", "o valor", "12.000,00", "21.000,00"))
-DRAFT = "Vale ressaltar que o relatório foi enviado para o o cliente na sexta-feira, 13/11/2026."
-BY_HAND = {"POLISH": "O relatório foi enviado para o cliente na sexta-feira, 13/11/2026.",
-           "ADAPT": "Oi! O relatório foi enviado pro cliente na sexta, 13/11/2026."}
+DRAFT = "Vale ressaltar que o desconto vale à partir de sexta-feira, 13/11/2026, para clientes antigos."
+BY_HAND = {"POLISH": "O desconto vale a partir de sexta-feira, 13/11/2026, para clientes antigos.",
+           "ADAPT": "Oi! O desconto vale a partir de sexta, 13/11/2026, pra clientes antigos."}
 
 
 def _cli(*args: str) -> tuple[int, str]:

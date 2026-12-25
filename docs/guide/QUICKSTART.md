@@ -37,7 +37,7 @@ voznativa diagnose examples/quickstart/erros.txt  # exit 0
 voznativa rewrite examples/quickstart/erros.txt --mode PROOFREAD --text-only  # exit 3
 ```
 
-`plan` diz `edit` para o rascunho com fórmulas e `no_change` para o e-mail. `diagnose` acha "o o" repetido e terça-feira que não bate com 13/11/2026; `PROOFREAD` corrige só o erro formal e deixa a data para o autor.
+`plan` diz `edit` para o rascunho com fórmulas e `no_change` para o e-mail. `diagnose` acha "à partir", "o o" repetido e terça-feira que não bate com 13/11/2026. `PROOFREAD` corrige só a crase, avisa que deixou o "o o" e não mexe na data: a repetição às vezes é do texto ("o dobro da da Rússia"), e o autor decide.
 
 ## 4. Desfechos do `rewrite`
 

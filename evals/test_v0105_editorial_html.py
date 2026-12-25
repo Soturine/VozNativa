@@ -74,7 +74,7 @@ class EditorialHtml(unittest.TestCase):
 
     def test_proofread_records_the_applied_correction(self):
         run = self.cli("rewrite", "-", "--mode", "PROOFREAD", "--html-out", self.report,
-                       stdin="O relatório foi enviado para o o cliente.")
+                       stdin="O relatório vale à partir de hoje.")
         self.assertEqual(run.returncode, 3, run.stderr)
         self.assertIn("Correção formal detectada pelo PROOFREAD", self.html())
 

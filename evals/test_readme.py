@@ -96,9 +96,9 @@ class Quickstart(unittest.TestCase):
         self.assertEqual(json.loads(cli("plan", o)[1])["decision"], "edit")
         self.assertEqual(json.loads(cli("plan", str(QS / "email.txt"))[1])["decision"], "no_change")
         diag = json.loads(cli("diagnose", str(QS / "erros.txt"))[1])
-        self.assertEqual({d["type"] for d in diag["diagnostics"]}, {"repeated_word", "weekday_date_mismatch"})
+        self.assertEqual({d["type"] for d in diag["diagnostics"]}, {"crase", "repeated_word", "weekday_date_mismatch"})
         code, text = cli("rewrite", str(QS / "erros.txt"), "--mode", "PROOFREAD", "--text-only")
-        self.assertEqual(text.strip(), "O relatório foi enviado para o cliente na terça-feira, 13/11/2026.")
+        self.assertEqual(text.strip(), "O desconto vale a partir de terça-feira, 13/11/2026, para o o cliente antigo.")
         self.assertEqual(json.loads(cli("route", str(QS / "email.txt"))[1])["genre"]["value"], "email")
 
     def test_stub_provider_short_and_long(self):
