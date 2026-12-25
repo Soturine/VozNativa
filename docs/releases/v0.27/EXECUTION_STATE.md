@@ -48,7 +48,29 @@ Um dos conjuntos de conferência foi trocado antes de qualquer medida: [PLAN_2.m
 | T4 | P0 | leitura das citações quebradas e conferência: código congelado contra o novo, uma vez | DONE | duas: a primeira em "Conferência", a da terceira tentativa no [AUDIT](AUDIT.md) |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
-| E1 | P0 | qualificação final, CI manual e merge | IN_PROGRESS | — |
+| E1 | P0 | qualificação final, CI manual e merge | DONE | PR #32 → `main` `5156135`; CI manual #153 (8/8, `041638f`); tag `v0.27.0rc1` e pre-release |
+
+## Encerramento (24/12/2026)
+
+Trabalho encerrado e integrado. Resultado: candidata `0.27.0rc1`, não a 1.0 estável.
+
+| Item | Estado |
+|---|---|
+| Merge | PR #32 → `main` `5156135`; a diferença para a cabeça conferida pela CI manual #153 (8/8, `041638f`) está só em caminhos de evidência |
+| Tag e release | tag anotada `v0.27.0rc1` em `5156135`, autorizada pelo mantenedor; [pre-release](https://github.com/Soturine/VozNativa/releases/tag/v0.27.0rc1); Latest continua `v0.10.0`; sem PyPI |
+| Página | [soturine.github.io/VozNativa](https://soturine.github.io/VozNativa/), publicada pelo workflow `Pages`, só com disparo manual; endereço no About |
+| Branches e PRs | branch da rodada apagada (remota e local); as três worktrees da rodada removidas; nenhum PR aberto |
+| Conjuntos | todos os desta rodada passam a ser desenvolvimento; uma próxima conferência precisa de conjunto novo |
+| Próxima rodada | autorizada sem nova pergunta; começa pela pendência 2 |
+
+Pendências herdadas:
+
+1. **Revisão humana cega** e **holdout independente** (H1, H2): dependem de pessoas e separam a candidata da 1.0. O pacote está pronto em [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md); falta escolher quem responde e enviar.
+2. **Citação que atravessa parágrafos:** nenhuma é protegida. A regra testada protegia 45 de 52; falta reconhecer a aspa esquecida.
+3. **Um sinal solto entre espaços** ou uma frase colada sem a aspa que fecha: o trecho pode não ser lido como citação.
+4. **Trecho estrangeiro no meio de uma frase em português**, sem aspas: um erro posto nele ainda é corrigido (40 de 56, na v0.25). Nenhum dano em texto publicado.
+5. **Correção recusada pela trava derruba as outras** do mesmo texto: visto só com erro injetado em data.
+6. **Outros padrões registrados** e **herdados sem mudança**: os itens 5 e 6 da [v0.26](../v0.26/EXECUTION_STATE.md#encerramento-24122026).
 
 ## Conferência
 
@@ -78,3 +100,4 @@ Rodada uma vez em `news-fifteenth` e `mixed-quotes`, código congelado (`9a81369
 - 24/12/2026: T4. Conferência única nos cinco conjuntos novos. A T3a cumpre todos os critérios; a T3b falha no 3 e é retirada em `8ee2619`. O código que restou foi medido de novo nos cinco.
 - 24/12/2026: a qualificação local reprovou o pacote: três testes cobravam arquivos de `voznativa/`, que a suíte contra o wheel não tem. A CI #152 foi cancelada, os testes foram ajustados (`041638f`) e o pacote passou.
 - 24/12/2026: CI manual #153 em `041638f`, 8/8; registrada em `evals/qualification/external.json`. PR #32.
+- 24/12/2026: merge `5156135` (PR #32); tag `v0.27.0rc1` e pre-release publicadas; página atualizada; branch e worktrees removidas; seção "Encerramento" registrada.
