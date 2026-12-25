@@ -45,7 +45,28 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 | T4 | P0 | leitura dos avisos e conferência: código congelado contra o novo, uma vez | DONE | 492 avisos lidos em `ed05816`; critérios 3 e 5 reprovados |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
-| E1 | P0 | qualificação final, CI manual, merge; sem tag, porque o código é o da `0.33.0rc1` | READY | — |
+| E1 | P0 | qualificação final, CI manual, merge; sem tag, porque o código é o da `0.33.0rc1` | DONE | ver "Encerramento" |
+
+## Encerramento (25/12/2026)
+
+Trabalho encerrado e integrado, **sem versão nova**: as duas regras foram reprovadas e o produto é o da `0.33.0rc1`.
+
+| Item | Estado |
+|---|---|
+| Merge | PR #39 → `main` `b803591`; a diferença para a cabeça conferida pela CI manual #160 (8/8, `4e7ffb4`) está só em caminhos de evidência |
+| Tag e release | nenhuma; a pre-release mais nova continua `v0.33.0rc1` e a Latest, `v0.10.0` |
+| Página | sem mudança |
+| Branches e PRs | branch da rodada apagada (remota e local); as duas worktrees removidas; nenhum PR da rodada aberto |
+| Conjuntos | os 492 avisos lidos passam a ser desenvolvimento |
+
+A v0.35 não foi aberta: espera as duas decisões abaixo.
+
+Pendências herdadas:
+
+1. **Aviso de "ter" por "haver"** e **palavra repetida que é do texto:** aguardam a decisão do mantenedor ([auditoria desta rodada](AUDIT.md#decisão-que-cabe-ao-mantenedor), [auditoria da v0.31](../v0.31/AUDIT.md#decisão-que-cabe-ao-mantenedor)).
+2. **Aviso de "para mim" antes de infinitivo:** falta tratar a opinião em começo de oração e as palavras em -er e -or que não são verbos.
+3. **Revisão humana cega** e **holdout independente** (H1, H2): dependem de pessoas e separam a candidata da 1.0.
+4. **As demais** do "Encerramento" da [v0.33](../v0.33/EXECUTION_STATE.md#encerramento-25122026), sem mudança.
 
 ## Log
 
@@ -54,3 +75,4 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 - 25/12/2026: T4, leitura: 492 avisos do código congelado. "Ter": 1 certo em 150 nos artigos e 78 em 150 nas discussões. "Para mim": 30 certos em 192. Rótulos registrados antes de rodar o código novo.
 - 25/12/2026: T4, conferência, **reprovada**: "ter" mantém 16 de 79 avisos certos (mínimo 50%); "para mim" cala 89 de 162 falsos (mínimo 85%). Uma segunda versão não passa nem nos casos em que foi ajustada; por isso não houve segunda conferência. Critério 7 NOT_RUN.
 - 25/12/2026: CI manual #160 em `4e7ffb4`, 8/8. Suíte local: 2.048 passam, 3 pulados.
+- 25/12/2026: merge `b803591` (PR #39); branch e worktrees removidas; seção "Encerramento" registrada.
