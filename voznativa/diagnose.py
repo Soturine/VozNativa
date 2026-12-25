@@ -420,6 +420,13 @@ _FAZER_TIME = re.compile(
     r"\b(fazem|faziam|fizeram|farão)\s+((?:\d+|um|uma|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|vinte|"
     r"trinta|alguns|algumas|muitos|muitas|vários|várias|poucos|poucas|uns|umas)\s+(?:anos?|meses|mês|dias?|semanas?|"
     r"horas?|minutos?|décadas?|séculos?))\b", re.I)
+# v0.33 T3: a plural "fazer" with a length of time is wrong only when the time went by ("fazem dois anos que saiu"); with
+# somebody doing it the plural is right ("as mulheres fazem 30 anos", "os deputados fizeram um minuto de silêncio")
+_TIME_WENT_BY = re.compile(r"(?:\s+e\s+(?:mei[oa]|\w+\s+(?:anos?|mes(?:es)?|mês|dias?|semanas?|horas?|minutos?)))?,?\s+(?:que|desde)\b", re.I)
+_TIME_DONE = re.compile(r"\s+(?:antes|depois|atrás|de\s+(?!que\b)\w+)", re.I)
+_SOMEBODY_BEFORE = re.compile(r"(?:s|\b(?:que|quem|quando|ambos|gente))[ \t]+$", re.I)
+_PRONOUN_BEFORE = re.compile(r"\b(?:eles|elas|vocês|ambos|ambas)[ \t]+$", re.I)
+_CLAUSE_OPENS = re.compile(r"(?:^|[—–.!?:]\s*)(?:já[ \t]+)?$", re.I)
 _HAVER_EXIST = re.compile(
     r"\b(houveram|haviam|haverão|haveriam|hajam)\s+((?:\d+|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|"
     r"muitos|muitas|vários|várias|poucos|poucas|alguns|algumas|diversos|diversas|inúmeros|inúmeras|tantos|tantas)\b)",
@@ -428,6 +435,45 @@ _HAVER_EXIST = re.compile(
 # quantifier ("Houveram atrasos"); the exceptions are "houveram de/por bem" and the auxiliary + participle.
 _HAVER_ALWAYS = re.compile(r"\b(houveram|haverão|hajam)\s+(?!de\b|por\b)([^\W\d_]+)", re.I)
 _PARTICIPLE = re.compile(r"(?:ado|ada|ados|adas|ido|ida|idos|idas|ito|ita|eito|osto|erto)$", re.I)
+# v0.33 T3: "haver" that is not "existir": the wish "bem hajam", and the auxiliary, also with words between ("hajam concluído",
+# "hajam legitimamente recusado", "haviam alguns alunos saído", "haverão te ouvir", "houveram os reis de partir")
+_WISH_BEFORE = re.compile(r"\b(?:bem|mal)[ \t]+$", re.I)
+_HAVER_AUXILIARY = re.compile(
+    r"\s+(?:(?:me|te|se|lhes?|nos|vos)\s+[^\W\d_]+[aeio]r\b|d['’]"
+    r"|(?:[oa]s\s+(?:[^\W\d_]+s\s+){1,4}|(?:já|sempre|também|ainda|então|logo)\s+)?(?:de|que)\s+[^\W\d_]+[aeio]r\b"
+    r"|(?:[^\W\d_]+s\s+){0,3}(?:(?:[^\W\d_]+mente|já|sempre|também|ainda|nunca)\s+)?"
+    r"(?!(?:devido|mercado|estado|lado|sentido)\b)(?:[^\W\d_]+(?:ado|[ií]do)|[^\W\d_]*vindo|visto|dito|feito|posto|escrito|aberto|"
+    r"ganho|gasto|pago)\b)", re.I)
+# A slip agrees with a plural ("houveram atrasos"). Before a singular the plural verb has a subject, and "haver" is to get or to
+# have ("houveram vista da ilha", "que deste hajam privilégio"). These words say nothing about the number of what comes next.
+_NO_NUMBER = frozenset("a à ao até bem cerca com como de desde do durante em entre foram já logo mais na nem no não nele nela para pela pelo por quase "
+                       "que sem sempre sim sob sobre só tanto tão também um uma ainda aqui ali então hoje ontem agora lá nunca "
+                       "nenhum nenhuma muito muita pouco pouca bastante".split())
+_SINGULAR_GROUP = re.compile(r"\s+(?:a\s+(?!respeito\b|partir\b)|uma?\s+(?!s[ée]rie|por[çc][ãa]o|total|número|conjunto|punhado))[^\W\d_]+", re.I)
+# v0.33 T3: spelling older than the reforms. In such text "haver" is often to get or to have ("tudo o que houveram na viagem") and
+# nothing in the sentence settles it. Lower case only: names keep old spellings. One form near the verb is enough.
+_V, _L = "aeiouáéíóúâêôãõ", "[a-zà-ú]"
+_OLD_SPELLING = re.compile(
+    rf"(?<![^\W\d_])[^\W\d_]*[ſũẽĩ]|(?<![^\W_])(?:hum(?:as?|s)?|huns|hia|hiam|hir|he|ahi|alli|hontem|cousas?|dous|emfim|comtudo|egrejas?|"
+    rf"paes?|mãi|mui|foy|muyt[oa]s?|reys?|reyn[oa]s?|porêm|quasi|réos?|ceos?|tractad[oa]s?|sah[ie]{_L}*|cahi{_L}*|(?:puz|quiz)[eé][rs]{_L}*|"
+    rf"(?:for|er|tinh|havi|vinh|fizer|podi|dizi)ão|{_L}{{2,}}avão|{_L}{{2,}}aes|{_L}{{2,}}oens|"
+    rf"(?:{_L}*[{_V}](?!mm[eu]nt)(?:cc(?![eêiíãõ])|bb|dd|ff|gg|ll|mm|nn|pp|tt)[lr]?[{_V}]{_L}*?|{_L}*(?:th|ph)[lr]?[{_V}y]{_L}*?|"
+    rf"{_L}*mpt{_L}*?|(?:{_L}*[eio])?script{_L}*?|sc(?:ien|en){_L}*?)"
+    rf"(?:(?<=[{_V}])s?|[aeo]s?|[aei]r|[aeiou]m|ão|ões|al|aes|ou|[ei]u))(?![^\W_])")
+_NOT_OLD = frozenset("connosco commerce collage pizza villa ville cappella allegro opera staff office offline buffet all software hippie hobbies "
+                     "the then there these those other another others brother mother father they them that this with thesis theme three "
+                     "thriller through throne rappers rapper blogger grille belle nouvelle elle offshore account accounts "
+                     "smartphone smartphones iphone iphones phone phones reggae commodities".split())
+_OLD_NEAR = 1500                                                                # characters on each side of the verb
+
+
+def _old_spelling_near(text: str, at: int) -> str | None:
+    """A spelling older than the reforms close to ``at``, or None. Close, so that one old quotation does not mark a whole thesis."""
+    start, end = text.rfind(" ", 0, max(0, at - _OLD_NEAR)) + 1, text.find(" ", at + _OLD_NEAR)
+    return next((m.group(0) for m in _OLD_SPELLING.finditer(text[start:end if end > 0 else len(text)])
+                 if m.group(0) not in _NOT_OLD), None)
+
+
 _HAVER_FIX = {"houveram": "houve", "haviam": "havia", "haverão": "haverá", "haveriam": "haveria", "hajam": "haja"}
 _FAZER_FIX = {"fazem": "faz", "faziam": "fazia", "fizeram": "fez", "farão": "fará"}
 _CRASE = re.compile(r"\bà\s+(partir\b|pé\b|cavalo\b|prazo\b|ele\b|eles\b|você\b|vocês\b|"
@@ -688,6 +734,18 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                 f"'{det} {noun}': plural determiner with a singular word (concordância nominal)")
         for m in _FAZER_TIME.finditer(s.text):
             verb = m.group(1)
+            before, after = text[max(0, s.start + m.start() - 60):s.start + m.start()], text[s.start + m.end():s.start + m.end() + 60]
+            went_by = _TIME_WENT_BY.match(after) and not _PRONOUN_BEFORE.search(before)
+            opens = bool(_CLAUSE_OPENS.search(s.text[:m.start()])) and verb.lower() in ("fazem", "faziam")
+            alone = opens and re.match(r"\s*(?:[.!?;]|$)", after)
+            one = m.group(2).split()[0].lower() in ("um", "uma", "1")       # a plural verb with a singular time has a subject
+            if not went_by and (one or not opens and (_TIME_DONE.match(after) or _SOMEBODY_BEFORE.search(before))):
+                continue
+            if not went_by and not alone and not artistic:
+                out.append(_d("possible_contextual_error", "impersonal_fazer", "minor", "medium", s.start + m.start(1),
+                              s.start + m.end(1), verb, f"'{verb} {m.group(2)}': if this is time that went by, 'fazer' stays in "
+                              "the singular; if somebody did it, the plural is right", "form only", "suggest"))
+                continue
             fix = _FAZER_FIX[verb.lower()]
             fix = fix.capitalize() if verb[:1].isupper() else fix
             add("impersonal_fazer", s.start + m.start(1), s.start + m.end(1), verb,
@@ -699,10 +757,22 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                 continue
             if re.search(r"\b[Ss]e\s+$", s.text[:m.start(1)]):
                 continue        # v0.20 C1: pronominal "haver-se" (behave): "com que se houveram os Ministros"
+            rest, following = s.text[m.end(1):], m.group(2).lower()
+            if _WISH_BEFORE.search(s.text[:m.start(1)]) or _HAVER_AUXILIARY.match(rest):
+                continue
+            if not _HAVER_EXIST.match(m.group(0)) and (
+                    not following.endswith("s") and following not in _NO_NUMBER or _SINGULAR_GROUP.match(rest)):
+                continue
             seen_haver.add(m.start(1))
             verb = m.group(1)
             fix = _HAVER_FIX[verb.lower()]
             fix = fix.capitalize() if verb[:1].isupper() else fix
+            old = None if artistic else _old_spelling_near(text, s.start + m.start(1))
+            if old:
+                out.append(_d("possible_contextual_error", "existential_haver", "minor", "medium", s.start + m.start(1),
+                              s.start + m.end(1), verb, f"'{verb} {m.group(2)}' next to old spelling ('{old}'): 'haver' meaning "
+                              "'existir' stays in the singular; meaning to get or to have, the plural is right", "form only", "suggest"))
+                continue
             add("existential_haver", s.start + m.start(1), s.start + m.end(1), verb,
                 f"'{verb} {m.group(2)}': 'haver' meaning 'existir' is impersonal (singular)", fix)
         for m in _DAQUI_HA.finditer(s.text):

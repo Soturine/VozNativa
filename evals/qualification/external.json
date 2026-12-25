@@ -298,6 +298,16 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of the v0.32 round (PR #37); no product change since v0.29.0rc1; later commits only add evidence paths"
+      },
+      {
+        "run": 159,
+        "id": 51741519861,
+        "head_sha": "b42d64c1fb9f6af4ea3226a859c03df6cba8d7b8",
+        "branch": "evolution/v033-old-spelling",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of 0.33.0rc1 (PR #38); later commits only add evidence paths"
       }
     ],
     "history": [
