@@ -67,6 +67,15 @@
     "xg-0095:486",
     "xg-0098:426"
    ]
+  },
+  {
+   "sets": [
+    "news-seventeenth"
+   ],
+   "read_on": "2026-12-24",
+   "listed": 5,
+   "sha256": "a3844fbf53aacd280e941f0372b81e28ed6558be7219691de40b0ebdfe440ed7",
+   "not_quotations": []
   }
  ]
 }
