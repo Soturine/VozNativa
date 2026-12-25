@@ -338,6 +338,16 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of the v0.36 round (PR #41), 0.36.0rc1; later commits only add evidence paths"
+      },
+      {
+        "run": 163,
+        "id": 51854580171,
+        "head_sha": "204f827f6c509b8e7fbb540250e912430debb4ff",
+        "branch": "evolution/v037-tense-switch",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of the v0.37 round (PR #42), 0.37.0rc1; later commits only add evidence paths"
       }
     ],
     "history": [

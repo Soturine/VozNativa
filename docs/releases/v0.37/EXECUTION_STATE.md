@@ -46,3 +46,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 25/12/2026: T4. 427 avisos lidos às cegas. Os falsos somem todos (292 de 292), mas só 6 dos 13 certos continuam: o critério 3 pedia 60%. Reprovou. T5 aberta com plano próprio.
 - 25/12/2026: T5, regra nova congelada antes de abrir as páginas. Suíte: 2.073 passam, 3 pulados.
 - 25/12/2026: T5 cumprida. Rótulos registrados em `a83f38f`, antes da contagem. Falsos que somem: 296 de 296. Certos que continuam: 11 de 16. Mantidos lidos e certos: 51 de 60. Critérios 5 e 6 sem diferença. Ressalva: a ordem da lista entregava os mantidos no trecho final; a próxima conferência tem de embaralhar a lista depois do sorteio.
+- 25/12/2026: CI manual #163 em `204f827`, 8/8. Suíte local: 2.073 passam, 3 pulados. Qualificação local: tudo passa; `review:pty` não roda neste ambiente.
