@@ -38,8 +38,8 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 | T0 | P0 | abertura: fila, caminho de evidência da CI e branch | DONE | este documento |
 | T1 | P0 | leitura completa do desenvolvimento e fontes novas, por regra | DONE | `scripts/experiments/v031_doubled.py` |
 | T2 | P0 | plano congelado antes da correção | DONE | [PLAN.md](PLAN.md) |
-| T3 | P0 | repetição que é do texto não é corrigida sozinha | READY | — |
-| T4 | P0 | leitura das correções e conferência: código congelado contra o novo, uma vez por metade | READY | — |
+| T3 | P0 | repetição que é do texto não é corrigida sozinha | READY | 1ª tentativa reprovada; 2ª congelada em [PLAN_2.md](PLAN_2.md) |
+| T4 | P0 | leitura das correções e conferência: código congelado contra o novo, uma vez por metade | READY | `first`: reprovada; falta `second` |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
 | E1 | P0 | qualificação final, CI manual, merge, tag, pre-release e página | READY | — |
@@ -49,3 +49,5 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 - 25/12/2026: T0. Rodada aberta a partir de `main` `877c6c7`.
 - 25/12/2026: T1. As 898 correções que a regra da v0.30 mantinha no desenvolvimento lidas: 51 são do texto, não 12.
 - 25/12/2026: T3, primeira tentativa. No desenvolvimento, por site (poupadas, deslizes mantidos, correções que estragam): Wikipédia 98,3%, 98,3%, 0,7%; Wikinotícias 87,5%, 99,0%, 0,3%; Wikisource 94,0%, 80,5%, 13,0%. Suíte: 2.043 passam, 3 pulados.
+- 25/12/2026: T4, metade `first`, **reprovada**: 442 de 499 repetições do texto poupadas (88,6%), 974 de 1.006 deslizes mantidos (96,8%), 57 de 1.031 correções ainda estragam (5,5%). Critérios 4 e 5 passaram.
+- 25/12/2026: T3, segunda tentativa, congelada com o [PLAN_2.md](PLAN_2.md). Mais 4.409 correções lidas em fontes fora da conferência. Suíte: 2.043 passam, 3 pulados.

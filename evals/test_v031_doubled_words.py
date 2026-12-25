@@ -38,6 +38,22 @@ KEPT = {
     "word alone between marks": "O garoto passou assobiando (casa casa) e virou a esquina.",
     "verse": "Vinha o vento da serra\n\nCom vento vento e luar\n\nVinha a moça da terra\n\nCom vontade de cantar",
     "old verse": "Fez Santa Maria gran ben\n\na a moller que en Burgos non ouve quen a guardasse.",
+    "slash": "O curso deixa o/a aluno/a a uma distância segura da máquina.",
+    "letter in brackets": "Na nova grafia o texto regist(r)a a mudança com precisão.",
+    "letter written as an entity": "O programa n&atilde;o o deixou entrar na sala ontem.",
+    "end of an address": "Mande a mensagem para contato@exemplo.com com o nome do curso.",
+    "symbol before a full stop": "A energia do elétron é representada na fórmula por e e. O próton fica fora.",
+    "interval": "Calcule a integral no intervalo de a a b e desenhe a curva.",
+    "two columns": "Compare os comandos dos dois sistemas:\n\ndate\t   date   mostra a hora",
+    "loan spelt with common letters": "A variável é do tipo long long e ocupa oito bytes.",
+    "surname with an article": "O governo de de la Fuente enfrentou uma crise no primeiro ano.",
+    "that of, after a percentage": "O peso do filhote é de 10% do do adulto da mesma espécie.",
+    "that of, after as": "A língua da ilha difere tanto da língua do porto quanto da da serra.",
+    "must": "O general tinha de de alguma forma frear o avanço da tropa.",
+    "missing a": "O goleiro recebeu respiração boca boca ainda no gramado.",
+    "name of a game": "As crianças brincavam de esconde esconde no quintal da escola.",
+    "stops": "O ônibus para para um almoço rápido no meio da viagem.",
+    "social class": "O bairro é de classe média média, com casas de dois andares.",
     "refrain": "Vem a noite e o sino chama chama na capela.\n\nDorme a vila e o sino chama chama outra vez.",
 }
 FIXED = {
@@ -56,6 +72,10 @@ FIXED = {
     "of the, plural": "A lista dos dos candidatos saiu na segunda-feira.",
     "of before a name": "O congresso de de Lisboa reuniu quinhentas pessoas.",
     "day and number": "A sessão ficou para o dia dia 30 de março.",
+    "in order to": "O prefeito viajou para para assinar o contrato com o banco.",
+    "of before the name of a title": "Em 1720 ela casou com o Duque de de Borba, regente do reino.\n\nLuís de Borba morreu cedo.",
+    "one, before a full stop": "Dos três candidatos, só restou um um. O segundo desistiu.",
+    "beside a hyphen": "O pesquisador e e x-representante falou na abertura do encontro.",
     "after a full stop": "A reunião acabou. Em em seguida a diretora saiu.",
 }
 
