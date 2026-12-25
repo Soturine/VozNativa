@@ -54,3 +54,4 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 - 25/12/2026: T4, leitura do sorteio do Wikisource: 5 passagens, todas citações. A medida espera a leitura do terceiro conjunto.
 - 25/12/2026: T1 e T4, leitura do segundo conjunto dirigido do Wikisource: 101 passagens, 5 que não são citação. Os três conjuntos estão lidos e registrados; nenhum foi medido até este commit.
 - 25/12/2026: T4. Conferência única nos três conjuntos: 178 de 178 citações saem iguais (eram 40), 18 de 2.364 correções em prosa perdidas, nenhum resultado do `compare` muda. A T3 entra na versão.
+- 25/12/2026: qualificação local em `43bdb1c`: tudo passa, menos `review:pty`, que não roda aqui. CI manual #155 no mesmo commit, 8/8; registrada em `evals/qualification/external.json`. PR #34.
