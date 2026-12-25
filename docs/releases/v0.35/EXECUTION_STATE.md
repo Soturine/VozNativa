@@ -35,7 +35,27 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | S1 | P1 | página publicada sozinha a cada mudança na `main`, com versão, exemplos e medidas gerados do projeto; teste que reprova documento atrasado | DONE | `.github/workflows/pages.yml`, `evals/test_v035_in_step.py` |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; a conferência não o substitui |
-| E1 | P0 | qualificação final, CI manual, merge e, se passar, tag, pre-release e página | IN_PROGRESS | — |
+| E1 | P0 | qualificação final, CI manual, merge e, se passar, tag, pre-release e página | DONE | ver "Encerramento" |
+
+## Encerramento (25/12/2026)
+
+Trabalho encerrado, integrado e publicado como **`0.35.0rc1`**.
+
+| Item | Estado |
+|---|---|
+| Merge | PR #40 → `main` `cc189f1`; a diferença para a cabeça conferida pela CI manual #161 (8/8, `fac44e7`) está só em caminhos de evidência |
+| Tag e release | `v0.35.0rc1` em `cc189f1`, pre-release; a Latest continua `v0.10.0` |
+| Página | publicada sozinha pelo merge, sem disparo manual, e conferida: mostra `0.35.0rc1`, com os mesmos dados da `main` |
+| Branches e PRs | branch da rodada apagada (remota e local); as três worktrees removidas; nenhum PR aberto |
+| Conjuntos | as duas conferências passam a ser desenvolvimento, inclusive a metade `conf` dos livros do Project Gutenberg |
+
+A v0.36 não foi aberta. As pendências abaixo não estragam texto sozinhas, e as que separam a candidata da 1.0 dependem de pessoas.
+
+Pendências herdadas:
+
+1. **Revisão humana cega** e **holdout independente** (H1, H2). O pacote está pronto em [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md).
+2. **Aviso de "para mim" antes de infinitivo:** 162 de 192 avisos eram falsos na [v0.34](../v0.34/AUDIT.md). Só sugere; não muda texto.
+3. **As demais** do "Encerramento" da [v0.33](../v0.33/EXECUTION_STATE.md#encerramento-25122026), menos a palavra repetida, resolvida aqui.
 
 ## Log
 
@@ -46,3 +66,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 25/12/2026: T3, segunda tentativa, congelada com o [PLAN_2.md](PLAN_2.md) antes de abrir as fontes novas.
 - 25/12/2026: T4, segunda conferência, 5.099 parágrafos novos: 2.082 correções sozinhas passam a nenhuma e nada mais muda. Dez conjuntos já lidos, para as duas mudanças: nenhum tipo de erro deixa de ser apontado; R9 com 4.691 linhas, nenhuma perdida.
 - 25/12/2026: CI manual #161 em `fac44e7`, 8/8. Suíte local: 2.063 passam, 3 pulados.
+- 25/12/2026: merge `cc189f1` (PR #40), tag `v0.35.0rc1` e pre-release; a página se publicou sozinha; branch e worktrees removidas.
