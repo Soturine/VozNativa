@@ -1,0 +1,80 @@
+# Regras do `diagnose`: inventário
+
+> **Estado: vigente (desde a v0.39).** A coluna de ação é conferida por teste (`evals/test_v039_rule_inventory.py`): se o código mudar, o teste falha até esta página mudar.
+
+O que cada regra faz, em que condição, e o que já se mediu dela. **Todas as medidas são do próprio projeto**, lidas pelo agente que escreveu as regras; nenhuma é revisão humana nem holdout independente.
+
+## O que cada ação quer dizer
+
+| Ação | Quem muda o texto |
+|---|---|
+| `auto_fix` | o PROOFREAD (e os modos que o incluem) aplica sozinho |
+| `suggest` | ninguém; o aviso aparece e uma pessoa ou o agente decide |
+| `preserve` | ninguém; o achado explica por que a forma fica |
+| — | a regra não dá aviso |
+
+Seis regras corrigem sozinhas em registro formal; quatro delas, também quando o registro é desconhecido; em registro informal, só `daqui_ha`, que é grafia. Três travas valem para todas:
+
+- **dentro de citação**, `auto_fix` vira `suggest`, inclusive na que atravessa parágrafos;
+- **encostada numa palavra repetida** ("à à partir"), também;
+- **em texto literário**, vira `preserve`.
+
+## Formas da língua
+
+"Desconhecido" é o registro quando nem o pedido nem o gênero o mostram; é o caso mais comum.
+
+| Regra | Exemplo | Desconhecido | Formal | Informal | Literário |
+|---|---|---|---|---|---|
+| `crase` | A loja abre à partir das nove. | auto_fix | auto_fix | suggest | preserve |
+| `daqui_ha` | A obra termina daqui há dois meses. | auto_fix | auto_fix | auto_fix | preserve |
+| `nonstandard_subjunctive` | Espero que ele seje avisado hoje. | auto_fix | auto_fix | suggest | preserve |
+| `menas` | Havia menas gente na fila. | auto_fix | auto_fix | suggest | preserve |
+| `existential_haver` | Haviam muitas pessoas na fila. | suggest | auto_fix | suggest | preserve |
+| `impersonal_fazer` | Fazem dois anos que a loja abriu. | suggest | auto_fix | suggest | preserve |
+| `plural_agreement` | Chegaram os livro da biblioteca. | suggest | suggest | suggest | preserve |
+| `nos_agreement` | No fim, nós vai para casa. | suggest | suggest | suggest | preserve |
+| `a_gente_plural` | Hoje a gente vamos ao mercado. | suggest | suggest | suggest | preserve |
+| `para_mim_infinitive` | Ela trouxe o relatório para mim ler. | suggest | suggest | preserve | — |
+| `ter_existential` | Tem muita gente na fila. | suggest | suggest | preserve | — |
+| `repeated_word` | O gerente abriu a a porta. | suggest | suggest | suggest | — |
+
+A palavra repetida em texto literário não some: aparece como `repetition`, com `preserve`.
+
+## Coerência do texto
+
+| Regra | Exemplo | Desconhecido | Formal | Informal | Literário |
+|---|---|---|---|---|---|
+| `repeated_sentence` | O gerente abriu a porta da loja. Choveu. O gerente abriu a porta da loja. | suggest | suggest | suggest | preserve |
+| `weekday_date_mismatch` | A reunião será na segunda-feira, 25/12/2026. | suggest | suggest | suggest | suggest |
+| `acronym_redefined` | O Conselho Regional de Medicina (CRM) respondeu. Depois, o Cadastro de Registro de Marcas (CRM) mudou. | suggest | suggest | suggest | suggest |
+| `tense_switch` | Em 1920 ele fundou o jornal e contratou dois redatores. Em 1922 vende a empresa e viaja para Lisboa. Depois voltou e abriu uma livraria. | suggest | suggest | suggest | — |
+| `historical_spelling` | A pharmacia do theatro annunciou hontem que elle offerece um bello chapéo. | preserve | preserve | preserve | preserve |
+
+Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda da fonte, `suggest`) e `<tipo>_not_in_sources` (a fonte não fala dele; é informação, não erro).
+
+## O que se mediu
+
+**Acerto** é a parte dos avisos que estava certa em texto publicado. **Alcance** é quanto a regra acha de erros colocados de propósito em texto de verdade, em dez conjuntos.
+
+| Regra | Acerto | Alcance | De onde vem |
+|---|---|---|---|
+| `crase` | em 27.346 parágrafos, 6 correções automáticas, as 6 certas; 1 crase certa retirada em 251 textos novos, numa citação que hoje só recebe sugestão | 119 de 119; 203 de 206 em texto novo | [v0.24](../releases/v0.24/AUDIT.md), [v0.37](../releases/v0.37/AUDIT.md) |
+| `existential_haver` | 3 de 3 nos mesmos parágrafos | 14 de 16 | [v0.33](../releases/v0.33/AUDIT.md) |
+| `impersonal_fazer` | em registro formal, "fazer" e "haver" juntos estragavam 79 plurais certos de 354; agora 1 | sem caso nos dez conjuntos | [v0.33](../releases/v0.33/AUDIT.md) |
+| `plural_agreement` | **221 de 391 (57%)**; é a mais fraca que ainda fala muito | 298 de 349 (85%) | [v0.38](../releases/v0.38/AUDIT.md) |
+| `para_mim_infinitive` | calou 173 de 176 falsos sorteados | mantém 52 de 66 certos | [v0.36](../releases/v0.36/AUDIT.md) |
+| `ter_existential` | calou 165 de 166 falsos sorteados | mantém 10 de 37 certos; é preferência, não erro | [v0.35](../releases/v0.35/AUDIT.md) |
+| `tense_switch` | calou 296 de 296 falsos sorteados | mantém 11 de 16 certos | [v0.37](../releases/v0.37/AUDIT.md) |
+| `repeated_word` | cerca de dois terços; por isso só sugere | 308 de 363 (85%) | [v0.35](../releases/v0.35/AUDIT.md) |
+| `nos_agreement` | 1 aviso em 27.346 parágrafos, falso (um título) | **39 de 65 (60%)**: a lista de verbos é fechada | esta página |
+| `daqui_ha` | 1 aviso, certo | 2 de 2 | esta página |
+| `nonstandard_subjunctive` | 1 aviso, falso: o texto **falava da** palavra "seje" | 158 de 158 | esta página |
+| `menas` | 1 aviso, falso pelo mesmo motivo | sem caso | esta página |
+| `a_gente_plural` | nenhum aviso em texto publicado | sem caso | esta página |
+
+## O que o inventário mostra
+
+1. **O risco de estragar texto está concentrado em `crase`, `existential_haver` e `impersonal_fazer`**, que já foram conferidas em texto novo. `menas` e `nonstandard_subjunctive` corrigem sozinhas e quase não têm medida: em quase 30 mil parágrafos, cada uma falou uma vez, e as duas eram menção à palavra. Entre aspas a trava já segura.
+2. **O que se perde fica calado.** `nos_agreement` deixa passar 4 em 10 erros. É escolha: uma lista de verbos não acusa em falso, mas não conjuga.
+3. **O `diagnose` não é corretor ortográfico nem analisador sintático.** Ortografia comum ("excessão"), vírgula entre sujeito e verbo, regência fora da crase e concordância à distância não têm regra. Para isso existem ferramentas próprias.
+4. **`plural_agreement` tem uma correção pronta que reprovou por um aviso**; adotá-la é [decisão do mantenedor](../releases/v0.38/AUDIT.md#decisão-que-cabe-ao-mantenedor).
