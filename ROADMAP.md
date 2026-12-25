@@ -524,6 +524,9 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] a mudança sem marca nenhuma ("Ana abriu a porta. O vento entra forte.") deixa de ser apontada
 - [ ] para a estável: revisão humana cega, holdout independente
 
+## v0.38 — encerrada sem versão (`docs/releases/v0.38/`)
+- [ ] aviso de concordância de plural só para substantivo sem o plural: duas tentativas reprovadas, a segunda por um aviso (214 de 221 certos mantidos, limite de 97%); a adoção de `cf7188b` é decisão do mantenedor
+
 ## Research track — Optional Model / Adapter
 - [x] arquitetura e gates documentados
 - [ ] candidate generation + reranking

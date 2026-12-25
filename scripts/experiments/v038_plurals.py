@@ -5,8 +5,9 @@ Counts, in the Portuguese Wikipedia of 01/12/2026, every word in -s right after 
 and every verb written with an object pronoun ("ajudá-los"). Only pages already opened for this warning, or for an earlier one, are
 read: the pages of the second conference come after them in the same files and are never reached.
 
-``count`` writes the raw counts; ``build`` writes ``voznativa/data/plurals_pt_br.json``: words without accents and with single
-consonants, as the rule compares them, seen at least ``LEAST`` times. ``verbs`` are the forms of the verbs seen with a
+``count`` writes the raw counts; ``build`` writes ``plurals_pt_br.json`` in the same folder: words without accents and with single
+consonants, seen at least ``LEAST`` times. The rule that read it failed its conference and left the package
+(docs/releases/v0.38/AUDIT.md; code in ``cf7188b``); this file only repeats the counts. ``verbs`` are the forms of the verbs seen with a
 pronoun, and ``verb_after_os`` and ``verb_after_as`` the nouns that are more often that verb ("a filha as ajuda").
 
     python scripts/experiments/v038_plurals.py count --dir <folder outside the checkout>
@@ -27,7 +28,6 @@ from xml.etree import ElementTree
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT), str(HERE.parent), str(HERE)]
-OUT = ROOT / "voznativa" / "data" / "plurals_pt_br.json"
 LEAST = 3
 HALVES = 2
 # forms that the infinitive does not give
@@ -73,8 +73,19 @@ def _forms(verb: str) -> tuple[str, ...]:
     return stem + "e", re.sub("c$", "ç", re.sub("g$", "j", stem)) + "a", stem + "o"
 
 
+def _plain(word: str) -> str:
+    """No accents, single consonants, and the old spellings of the same sounds."""
+    from voznativa.text import fold
+    word = fold(word).replace("ph", "f").replace("th", "t").replace("y", "i")
+    return re.sub(r"ae(s?)$", r"ai\1", re.sub(r"([bcdfglmnprst])\1", r"\1", word))
+
+
+def _genders(det: str) -> tuple[str, ...]:
+    """The gender a plural determiner says; "tais" and "quaisquer" say none."""
+    return (("masculine",) if det.endswith(("os", "us")) else ("feminine",) if det.endswith(("as", "às")) else ("masculine", "feminine"))
+
+
 def _build(folder: Path) -> dict:
-    from voznativa.diagnose import _genders, _plain
     raw = json.loads((folder / "counts.json").read_text(encoding="utf-8"))
     genders = {"masculine": Counter(), "feminine": Counter()}
     for det, word, n in raw["plurals"]:
@@ -99,8 +110,9 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.command == "build":
         data = _build(a.dir)
-        OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
-        print({g: len(data[g].split()) for g in ("masculine", "feminine", "verbs")}, OUT.stat().st_size)
+        out = a.dir / "plurals_pt_br.json"
+        out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+        print({g: len(data[g].split()) for g in ("masculine", "feminine", "verbs")}, out.stat().st_size)
         return 0
     verbs, nouns = Counter(), Counter()
     with ProcessPoolExecutor(6) as pool:

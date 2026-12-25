@@ -32,7 +32,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | T2 | P0 | plano congelado antes da correção | DONE | [PLAN.md](PLAN.md) |
 | T3 | P0 | aviso de concordância de plural só para substantivo que perdeu o plural | REPROVOU na T4 | `evals/test_v038_plural_agreement.py` (`d8ea2ac`) |
 | T4 | P0 | leitura e conferência: código congelado contra o novo, uma vez | DONE: reprovou em cinco dos seis critérios | `evals/v038/LABELS.json`; [PLAN_2.md](PLAN_2.md#a-primeira-conferência-reprovou) |
-| T5 | P0 | segunda e última tentativa: listas tiradas do uso real, páginas `second` | regra congelada; falta a conferência | [PLAN_2.md](PLAN_2.md); `voznativa/data/plurals_pt_br.json`, gerado por `scripts/experiments/v038_plurals.py` |
+| T5 | P0 | segunda e última tentativa: listas tiradas do uso real, páginas `second` | DONE: reprovou no critério 3, por um aviso; a regra saiu | [AUDIT.md](AUDIT.md); regra em `cf7188b`; `evals/v038/LABELS_2.json` |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; a conferência não o substitui |
 | E1 | P0 | qualificação final, CI manual, merge e, se passar, tag e pre-release | READY | — |
@@ -43,3 +43,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 25/12/2026: T1. Na varredura da v0.37, 99 avisos de concordância de plural, cerca de 45 falsos. Desenvolvimento: 1.714 avisos distintos em 50 mil artigos e 50 mil páginas de discussão.
 - 25/12/2026: T3 congelada antes de abrir as fontes. Suíte: 2.078 passam, 3 pulados. Os 26 casos novos de silêncio falhavam no código congelado.
 - 25/12/2026: T4. 347 avisos lidos às cegas, 9 em dúvida; rótulos registrados em `d5b21d0`, antes da contagem. Reprovou: 71,7% e 55,6% dos falsos somem (limites de 75% e 60%), 95,9% dos certos ficam (97%), 82,1% dos mantidos estão certos (85%), e 15 de 349 deslizes injetados deixam de ser apontados.
+- 25/12/2026: T5. Regra refeita com contagens de uso, congelada em `cf7188b` antes de abrir as páginas `second`. 391 avisos lidos às cegas, 16 em dúvida; rótulos em `b3c030d`, antes da contagem. Cinco critérios cumpridos; o 3 deu 96,8% (214 de 221) para um limite de 97%. A regra sai, sem terceira tentativa.
