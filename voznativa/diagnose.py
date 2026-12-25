@@ -28,7 +28,10 @@ CREATE is the ``create`` task.
 """
 from __future__ import annotations
 
+import json
 import re
+from functools import lru_cache
+from pathlib import Path
 
 SCHEMA_VERSION = 2   # v0.10 CP4: every diagnostic also has ``status`` and ``recommend_edit``
 CLASSES = ("formal_error", "possible_contextual_error", "internal_contradiction", "source_mismatch",
@@ -643,101 +646,87 @@ _DIVINE_NAME = frozenset({"Deus", "Senhor", "Senhora", "Jesus", "Cristo"})
 _DERIVED_VERB = re.compile(r"(?:ifica|iza)$")
 
 
-# v0.38 T3: a plural determiner before a singular word is a slip only when that word is a noun with a plural in -s.
-_OBJECT_VERBS = """abandonar abraçar agradecer assinar despistar imitar temer vincular abrigar aceitar acertar acolher acompanhar aconselhar acusar ajudar adotar adorar afastar afetar afugentar agarrar
-    agradar aguardar alcançar alertar alimentar alterar amar amarrar ameaçar analisar animar apagar apanhar apoiar aplicar apreciar aprender
-    apresentar aprovar aproximar armazenar arrastar assassinar assombrar associar assustar atacar atender atingir atirar atrair autorizar avisar beijar
-    bloquear buscar capturar carregar castigar catalogar chamar classificar colocar combater combinar comandar comparar comprar
-    compreender condenar conduzir confirmar confrontar confundir conhecer conquistar conservar considerar contatar contratar controlar convencer
-    converter convidar convocar criticar cumprimentar curar defender definir deixar derrotar desafiar descartar descrever desenvolver designar
-    deslocar destacar detestar devolver diferenciar distribuir dividir dominar educar eliminar empurrar encaminhar encantar encher encontrar
-    enfrentar enganar ensinar enterrar entregar enviar envolver enxergar escolher esconder escrever esmagar espalhar esperar estabelecer
-    estimular estudar evitar examinar executar expulsar fabricar fascinar favorecer forçar fornecer ganhar garantir guardar guiar habilitar
-    honrar identificar ignorar iludir iluminar impedir importar impressionar impulsionar incentivar incomodar incorporar indicar influenciar
-    informar inspirar instalar integrar interpretar interrogar interromper intimidar introduzir invadir irritar isolar julgar juntar lançar
-    lavar lembrar levantar levar liberar libertar liderar ligar mandar manipular manter matar mencionar misturar modificar monitorar mostrar
-    motivar mover nomear notar obrigar observar odiar oferecer oprimir organizar orientar pagar pegar perder permitir perseguir perturbar
-    preferir prejudicar prender preocupar preparar preservar pressionar procurar processar proteger provocar punir puxar queimar receber
-    recolher recomendar reconhecer recrutar recuperar recusar reencontrar rejeitar remover reparar representar rescindir resgatar respeitar
-    responsabilizar restaurar retirar retratar reunir revelar revender roubar salvar seduzir segurar separar sequestrar seguir servir situar
-    soltar subjugar submeter superar surpreender tirar tocar tomar tornar torturar trair transferir transformar transportar tratar trocar unir
-    usar utilizar vencer vender vigiar visitar""".split()
-_TAKES_OBJECT = frozenset(
-    {f for v in _OBJECT_VERBS for f in ((v[:-2] + "a", re.sub("c$", "qu", re.sub("g$", "gu", v[:-2])).replace("ç", "c") + "e")
-                                        if v.endswith("ar") else (v[:-2] + "e",))}
-    | set("mantém detém contém retém obtém sustém entretém tem tenha mantenha detenha põe expõe impõe dispõe compõe opõe propõe repõe vê prevê "
-          "revê segue persegue impede despede descobre cobre encobre recobre fere sente veste serve prefere transfere distingue extingue "
-          "exige corrige dirige atinge aflige substitui constitui distribui inclui exclui destrói constrói possui atribui trai atrai contrai "
-          "distrai retrai coíbe proíbe oprime redime reprime trouxe manteve deteve obteve reteve teve houve pôde mantinha tinha continha "
-          "detinha retinha obtinha vinha dá deu leu viu lê crê faça traga diga veja ponha exponha conheça reconheça ofereça proteja prenda "
-          "defenda venda perca impeça persiga destrua inclua conduza".split())
-) - frozenset(     # the same word is a common noun: there the pronoun cannot be told from the article
-    "ajuda ameaça amarre busca canta captura carga causa cerca compra conquista conserva controle cura disputa ensina entrega escolta espera "
-    "destaque estima força forma guarda guia honra junta leve lista luta mande marca mostra mostre nota pague pegue perda procura prova queima queixa "
-    "reforma renda reserva respeite rouba salva sequestre toca tome toque trata trate troca troque usina uso venda visita corte combate "
-    "resgate transporte lance alcance saque retire tire base classe fase".split())
-_SUBJECT_IN_GEM = frozenset("agem reagem interagem exigem dirigem corrigem atingem fingem fogem surgem protegem elegem regem emergem divergem "
-                            "convergem restringem tingem infringem erigem redigem afligem".split())
-_NOUN_IN_R = frozenset("lugar altar militar celular colar dólar pilar par lar bar mar ar radar avatar exemplar familiar titular auxiliar popular "
-                       "similar escolar particular singular regular solar polar molar mulher poder dever talher ser caráter líder hambúrguer "
-                       "éter cadáver esfíncter prazer lazer saber haver parecer alvorecer amanhecer entardecer elixir faquir vizir mártir "
-                       "muar secular linear nuclear circular vulgar pomar luar jantar olhar pulsar quasar bazar hangar calcanhar paladar "
-                       "azar açúcar néctar revólver repórter pôster contêiner freezer pulôver suéter zíper super pôquer".split())
+# v0.38 T5: a plural determiner before a singular word is a slip when that word is a noun that makes a plural in -s in the gender of the
+# determiner. Which words do is counted from use (scripts/experiments/v038_plurals.py), not listed by hand.
+def _plain(word: str) -> str:
+    """The spelling the counts are compared in: no accents, single consonants, and the old spellings of the same sounds."""
+    from .text import fold
+    word = fold(word).replace("ph", "f").replace("th", "t").replace("y", "i")
+    return re.sub(r"ae(s?)$", r"ai\1", re.sub(r"([bcdfglmnprst])\1", r"\1", word))
+
+
+@lru_cache(maxsize=1)
+def _plurals() -> dict[str, frozenset]:
+    data = json.loads((Path(__file__).resolve().parent / "data" / "plurals_pt_br.json").read_text(encoding="utf-8"))
+    return {gender: frozenset(data[gender].split()) for gender in ("masculine", "feminine", "verbs", "verb_after_os", "verb_after_as")}
+
+
+def _has_plural(word: str, gender: str) -> bool:
+    word, known = _plain(word), _plurals()[gender]
+    ends = {"l": ("is", "eis", "s"), "m": ("ns",), "r": ("es", "s"), "n": ("s", "es")}
+    stem = word[:-1] if word[-1] in "lm" else word
+    return (any(stem + end in known for end in ends.get(word[-1], ("s",)))
+            or word.endswith("l") and (word[:-2] + "is" in known or word[:-2] + "eis" in known or word + "s" in known)
+            or word.endswith("ao") and (word[:-2] + "oes" in known or word[:-2] + "aes" in known))
+
+
+def _genders(det: str) -> tuple[str, ...]:
+    """The gender a plural determiner says; "tais" and "quaisquer" say none."""
+    return (("masculine",) if det.endswith(("os", "us")) else ("feminine",) if det.endswith(("as", "às")) else ("masculine", "feminine"))
+
+
 _ORDINAL = re.compile(r"^(?:primeir|segund|terceir|quart|quint|sext|sétim|oitav|non|décim|últim)[oa]$")
 _AND_ORDINAL = re.compile(r"\s*(?:,|e|ou)\s+(?:a\s+|o\s+)?(?:primeir|segund|terceir|quart|quint|sext|sétim|oitav|non|décim|últim)[oa]s?\b", re.I)
 _PARTICIPLE = re.compile(r"[ai]d[oa]$|^(?:vist|dit|tid|aceit|feit|escrit|descrit)[oa]$")
-# spellings that no Portuguese noun with a plural in -s has: a final consonant other than l, m, r; a doubled consonant; -ae; a letter
-# of another alphabet; a final -n, -i or -u without what Portuguese words have there ("os óblast", "os sámi", "as villae")
-_NOT_PORTUGUESE = re.compile(r"[bcdfghjkpqtvwyñ]$|([bdfghjklmnpqtvxz])\1|ae$|sh|q(?!u)|^(?!.*[áéíóúâêô]).*n$|ñ|[^a-zà-öø-ÿ]")
-_ENDS_IN_I = frozenset("táxi taxi júri juri álibi biquíni rubi javali abacaxi colibri jabuti safári caqui quati guri siri sagui bisturi esqui saci "
-                       "zumbi haraquiri bem-te-vi açaí caí tupi guarani souvenir cáqui lambari sapoti buriti parati aipi ali aqui".split())
-_ENDS_IN_U = frozenset("tatu peru urubu caju bambu menu tabu guru zebu iglu angu chuchu baiacu pirarucu cupuaçu babaçu hindu cru nu tutu "
-                       "canguru jacu mandacaru umbu sururu maracatu beiju bantu".split())
-_NO_PLURAL_IN_S = frozenset("media média maria sumo homo roma quéchua dezassete dezasseis dezanove dezoito".split())
-_MASCULINE_IN_A = re.compile(r"(?:[eoiu]ma|[gdr]ama|[ai]sma|[eâêa]n[cç]?[çi]a|ória|dada|década|una|ista|[eoai]ta|auta|cida|[íi]cola|arca|crata|iatra|pata|nauta)$|^(?:dia|guarda|colega|camarada|"
-                             r"guia|caça|mapa|belga|recruta|careca|gorila|tapa|cinema|panda|puma|delta|beta|gama|alfa|cara|sósia|xerife|vigia|"
-                             r"caixa|careta|crisma|samba|capixaba|persa|celta|indígena|judoca|carioca|troca|poupa|para|telha|extra|padrasta)$")
-_FEMININE_IN_O = frozenset("foto moto tribo libido soprano contralto modelo".split())
 _BARE_CONSTRUCTS = frozenset("caça limpa porta guarda salva para quebra conta lança bate beija saca".split())
-_NOT_AFTER_PRONOUN = frozenset("num numa nuns numas ele ela eles elas tudo nada algo porém inclusive conforme segundo contudo todavia portanto "
-                               "vai vou está estava são eram porque enquanto sim devido exceto excepto adentro você vocês nenhum sido".split())
+# after a determiner that can stand alone, a verb or an adverb that is spelled like a noun
+_NOT_AFTER_PRONOUN = frozenset("ele ela tudo nada algo logo sim vale merece porém inclusive conforme segundo contudo todavia portanto "
+                               "sobretudo acerca convosco conosco vai vou está estava são porque enquanto devido exceto excepto adentro num numa "
+                               "parte".split())
+_NO_PLURAL_IN_S = frozenset("media maria sumo homo roma daqui dali acerca art ref".split())
+# a word the counts do not have is still taken for a noun when its ending is one of a noun of that gender
+_NOUN_SHAPE = {"masculine": re.compile(r"(?:(?<!çã)o|vel|dor)$"), "feminine": re.compile(r"(?:ção|são|[çs]õe|dade|tude|ase|ose|ite|pole)$")}
 
 
 def _not_a_slip(det: str, previous: str, word: str, ahead: str) -> bool:
     """Whether ``word`` (lower case) after the plural determiner ``det`` is not a noun that lacks its plural: a verb, a word with no
     plural in -s, a cut word. ``previous`` is the word before the determiner and ``ahead`` the rest of the sentence."""
-    if _NOT_PORTUGUESE.search(word) or word in _NO_PLURAL_IN_S or re.match(r"['’]\w", ahead):
+    if word in _NO_PLURAL_IN_S or re.match(r"['’]\w|\s['’]em\b", ahead):
         return True
-    if (word[-1] in "ií" and word not in _ENDS_IN_I and not re.search(r"[aeou]i$", word)
-            or word[-1] in "uú" and word not in _ENDS_IN_U and not re.search(r"[aeiéoá]u$", word)):
-        return True
+    genders = _genders(det)
+    if word == "média" and "masculine" in genders:
+        return True                                                     # "os média", the European name of the press
     if _ORDINAL.match(word) and _AND_ORDINAL.match(ahead):
         return True                                                     # "as primeira e segunda curvas" agrees
-    if word in _BARE_CONSTRUCTS and re.match(r"\s+[^\W\d_]+s\b", ahead):
+    if word in _BARE_CONSTRUCTS and "masculine" in genders and re.match(r"\s+[^\W\d_]+s\b", ahead):
         return True                                                     # "os limpa vidros"
+    if word in ("video", "vídeo") and re.match(r"\s+(?:games|clips|clipes|aulas)\b", ahead):
+        return True
     if det == "poucos" and previous in ("aos", "uns"):
         return True                                                     # "aos poucos transformado"
-    if det in _PRONOUN_DETERMINERS:
-        if (word in _NOT_AFTER_PRONOUN or word in _SUBJECT_IN_GEM or word.endswith(("êm", "tém")) or det in ("todos", "todas") and word == "parte"
-                or re.search(r"[^\W\d_]{2}[aei]r$", word) and word not in _NOUN_IN_R):
-            return True                                                 # "outros exigem", "permitido a estes evitar"
-        if previous in ("por", "para", "segundo") and _PARTICIPLE.search(word):
-            return True                                                 # "por muitos vista como"
-    if re.search(r"[aei]rem$", word):
-        return True                                                     # "para os visitarem"
-    masculine = det.endswith("os")
-    if masculine and word.endswith("a") and not (det == "os" and word in _TAKES_OBJECT) and not _MASCULINE_IN_A.search(word) \
-            and not _ORDINAL.match(word):
-        return det in ("os", "dos", "aos", "nos", "pelos")              # "os flagra", "dos splanchna": no such noun
-    if det not in _SENTENCE_START_ONLY:
-        return False
-    if word.endswith("ou") or previous in _TER_HAVER and _PARTICIPLE.search(word):
-        return True                                                     # "Os avisou", "tinha os contatado"
-    if det == "as" and word.endswith("o") and word not in _FEMININE_IN_O and not _ORDINAL.match(word) and not word.endswith("ão"):
-        return True                                                     # "as considero"
-    if previous == "e" and re.search(r"[ae]$", word) and re.match(r"\s+a\s+[^\W\d_]+[aei]r\b", ahead):
+    if det in _PRONOUN_DETERMINERS and (word in _NOT_AFTER_PRONOUN
+                                        or previous in ("por", "para", "segundo") and _PARTICIPLE.search(word)):
+        return True                                                     # "por muitos vista como"
+    if previous in _TER_HAVER and _PARTICIPLE.search(word):
+        return True                                                     # "tinha os contatado"
+    if previous == "e" and det in _SENTENCE_START_ONLY and re.search(r"[ae]$", word) and re.match(r"\s+a\s+[^\W\d_]+[aei]r\b", ahead):
         return True                                                     # "entrega as passagens e as ajuda a fugir"
-    return word in _TAKES_OBJECT and previous not in _PREP_BEFORE_ARTICLE
+    article, pronoun = det in _SENTENCE_START_ONLY, det in _PRONOUN_DETERMINERS
+    if article and previous and previous not in _PREP_BEFORE_ARTICLE and _plain(word) in _plurals()[f"verb_after_{det}"]:
+        return True                                                     # "a filha as ajuda", but "muitas ajuda" is a slip
+    if any(_has_plural(word, g) for g in genders):
+        return False
+    if (article or pronoun) and _plain(word) in _plurals()["verbs"]:
+        return True                                                     # "a guia os abriga", "todos quero"
+    if any(_NOUN_SHAPE[g].search(word) for g in genders):
+        return False
+    if pronoun:
+        return True
+    if any(_has_plural(word, g) for g in ("masculine", "feminine")):
+        return False                                                    # a noun of the other gender: "seus parasita", "os maioria"
+    if article:                                                         # "as cangalha"; "os putti" and "as villae" are foreign
+        return word.endswith("ae") or not word.endswith(("a", "e") if det == "as" else "e")
+    return not (word.endswith("a") and genders == ("feminine",))        # "das antocianina"
 
 
 def _mid_sentence(text: str, i: int) -> bool:

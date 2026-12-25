@@ -32,7 +32,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | T2 | P0 | plano congelado antes da correção | DONE | [PLAN.md](PLAN.md) |
 | T3 | P0 | aviso de concordância de plural só para substantivo que perdeu o plural | REPROVOU na T4 | `evals/test_v038_plural_agreement.py` (`d8ea2ac`) |
 | T4 | P0 | leitura e conferência: código congelado contra o novo, uma vez | DONE: reprovou em cinco dos seis critérios | `evals/v038/LABELS.json`; [PLAN_2.md](PLAN_2.md#a-primeira-conferência-reprovou) |
-| T5 | P0 | segunda e última tentativa: listas tiradas do uso real, páginas `second` | READY | [PLAN_2.md](PLAN_2.md) |
+| T5 | P0 | segunda e última tentativa: listas tiradas do uso real, páginas `second` | regra congelada; falta a conferência | [PLAN_2.md](PLAN_2.md); `voznativa/data/plurals_pt_br.json`, gerado por `scripts/experiments/v038_plurals.py` |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; a conferência não o substitui |
 | E1 | P0 | qualificação final, CI manual, merge e, se passar, tag e pre-release | READY | — |
