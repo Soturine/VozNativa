@@ -45,3 +45,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 25/12/2026: T4 reprovada. Rótulos registrados em `2fa63b4`, antes da contagem. Artigos: 20 de 22 falsos somem (90,9%; mínimo 95%). Conversa: 112 de 122 (91,8%). Certos que continuam: 60 de 78. Mantidos lidos e certos: 52 de 62. Critérios 5 e 6 sem diferença.
 - 25/12/2026: T5 congelada antes de abrir as fontes novas; critérios iguais.
 - 25/12/2026: T5 cumprida. Rótulos registrados em `7c6e9cc`, antes da contagem. Falsos que somem: artigos 79 de 81, conversa 94 de 95. Certos que continuam: 52 de 66. Mantidos lidos e certos: 52 de 55. Critérios 5 e 6 sem diferença.
+- 25/12/2026: CI manual #162 em `b043f02`, 8/8. Suíte local: 2.068 passam, 3 pulados.
