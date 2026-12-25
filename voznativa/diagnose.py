@@ -557,6 +557,43 @@ _MENAS = re.compile(r"\b(menas)\b", re.I)
 # "pra mim fazer": the standard asks "para eu fazer", but "difícil para mim aceitar" is grammatical
 # (for me, to accept): never formal_error, only context-dependent or an informal variant.
 _PARA_MIM = re.compile(r"\b(pr?a(?:ra)?\s+mim)\s+([^\W\d_]+(?:ar|er|ir|or))\b", re.I)
+# v0.36 T3 (v0.34: 162 of 192 warnings were false): "para mim por e-mail" has no verb; "para mim, apagar isso é um absurdo" is
+# an opinion, with or without the comma; and after a judgement the infinitive is what is judged ("é difícil para mim aceitar").
+_NOT_INFINITIVE = frozenset("por qualquer quer sequer prazer lugar lazer par lar ar mar bar caráter regular".split())
+_VERB_IN_POR = re.compile(r"^(?:com|decom|recom|pro|ex|dis|indis|su|pressu|im|o|contra|re|trans|inter|de|sobre|justa|ante|pre)por$")
+_OPINION = re.compile(r"(?:^|[^\w\s%)\]]|\b(?:e|mas|que|porque|pois|pq|enfim|ou|se|como|assim|já|então|porém|logo|embora|ainda|apesar\s+de|"
+                      r"contanto|isso|quando|enquanto))\s*$", re.I)
+_JUDGEMENT = (r"\b(?:d?if[ií]c(?:il|eis)|dificílim[oa]|f[áa]c(?:il|eis)|(?:im)?poss[ií]ve(?:l|is)|important\w+|necess\w+|in[úu]til|[úu]til|boa|bom|"
+              r"ótim[oa]|melhor|pior|ruim|chat[oa]|trist\w+|dur[oa]|penos[oa]|dolor\w+|\w*agrad[áa]vel|estranh[oa]|natural|normal|comum|"
+              r"especial\w*|essencial|fundamental|crucial|interessante|\w+ificante|emocionante|indiferente|diferença|complicad[oa]|simples|"
+              r"honr\w+|prazer\w*|sonho|milagre|surpresa|desafi\w+|alegria|al[íi]vio|privil[ée]gio|orgulho|vergonh\w+|crime|tortura|"
+              r"sofrimento|felicidade|perfeit[oa]|suficiente|conveniente|cansativ[oa]|constrangedor\w*|repugnante|absurd[oa]|hilári[oa]|"
+              r"inviável|incrível|divertid[oa]|bacana|legal|clar[oa]|sentido|cabimento|produtiv[oa]|jornada|prioridade|necessidade|"
+              r"novidade|nov[oa]|desonest[oa]|amarg[oa]|inapropriad[oa]|esperanços[oa])\b")
+_JUDGED = re.compile(_JUDGEMENT, re.I)
+_SAYS_HOW = re.compile(r"\b(?:é|foi|era|eram|foram|são|será|serão|seria|seriam|fosse|for|ser|sendo|sido|está|estava|parec\w+|so[ao]\w*|fic\w+|"
+                       r"torn\w+|afigur\w+|faz|fez|fazia|faria|tem|ter|tinha|teria|ach[eoa]\w*|consider\w+|admiti\w+)\b", re.I)
+_WORD = r"[^\W\d_]+(?:-[^\W\d_]+)*"
+# "foi libertador para mim escrever": any adjective, close to the verb; not a participle ("fosse desbloqueada para mim recuperar")
+_IS_SO = re.compile(rf"\b(?:(?:é|são|era|eram|foi|foram|será|serão|seria|seriam|fosse|for|ser|sendo|sido|fic\w+|torn\w+|parec\w+|so[ao]\w*|"
+                    rf"afigur\w+)\s+(?:(?!que\b){_WORD}\s+){{0,3}}(?!que\b)(?!{_WORD}[ai]d[oa]s?\b){_WORD}|foi|sido|parec\w+)\s*$", re.I)
+_TOO = re.compile(rf"({_WORD})\s+demais\s*$", re.I)
+
+
+def _stands_for_para_eu(before: str, word: str) -> bool:
+    """Whether "para mim" + ``word``, after ``before`` in its sentence, may be "para eu" + infinitive."""
+    word = word.lower()
+    if (word in _NOT_INFINITIVE or word in _CRASE_NOMINAL or word.endswith("or") and not _VERB_IN_POR.match(word)
+            or _OPINION.search(before[-40:])):
+        return False
+    clause = re.split(r"[,;:()]", before[-300:])[-1]
+    too = _TOO.search(clause[-60:])
+    if too and not _JUDGED.search(too.group(1)):          # "grande demais para mim ler" asks for "eu"
+        return True
+    judged = _JUDGED.search(clause)
+    return not (judged and (_SAYS_HOW.search(clause) or _JUDGED.search(" ".join(clause.split()[-3:]))) or _IS_SO.search(clause[-120:]))
+
+
 # sentence-initial existential "ter" ("Tem muita gente na fila"); not "tem que/de", "tem razão".
 _TER_EXIST = re.compile(r"^(Tem|Tinha|Teve)\s+(?!que\b|de\b|razão\b|certeza\b|como\b|sido\b)([^\W\d_]+)")
 # v0.35 T3 (rule of v0.34, adopted by the maintainer): at the start of a sentence "Tem" is nearly always somebody having something
@@ -821,12 +858,12 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                 "Menos" if word[:1].isupper() else "menos")
         for m in _PARA_MIM.finditer(s.text):
             start, end = s.start + m.start(), s.start + m.end()
-            if artistic:
+            if artistic or not _stands_for_para_eu(s.text[:m.start()], m.group(2)):
                 continue
             cls = "legitimate_choice" if informal else "possible_contextual_error"
             out.append(_d(cls, "para_mim_infinitive", "info", "medium", start, end, m.group(0),
                           f"'{m.group(1)} {m.group(2)}': before an infinitive the standard uses 'eu' as its subject; "
-                          "'pra mim' is a widespread spoken form (and 'difícil para mim aceitar' is grammatical)",
+                          "'pra mim' is a widespread spoken form",
                           "form only", "suggest" if not informal else "preserve"))
         m = _TER_EXIST.match(s.text)
         if m and not artistic and _TER_SHOWS.match(s.text):
