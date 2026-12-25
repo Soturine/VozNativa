@@ -917,6 +917,8 @@ class _Parser(argparse.ArgumentParser):
     Subparsers inherit this class, so every command exits EXIT_USAGE instead."""
 
     def error(self, message):
+        from .redact import scrub_secrets
+        message = scrub_secrets(message)       # v0.39: it repeats what was typed, a key in the wrong place included
         self.print_usage(sys.stderr)
         self.exit(EXIT_USAGE, f"{self.prog}: error: {message}\n")
 

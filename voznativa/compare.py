@@ -627,7 +627,7 @@ def _quote_tokens(text: str) -> list[str]:
 
 
 def _contains_run(haystack: str, needle: str) -> bool:
-    return re.search(r"(?<![\w,;:()—–-])" + re.escape(needle) + r"(?![\w,;:()—–-])",
+    return needle in haystack and re.search(r"(?<![\w,;:()—–-])" + re.escape(needle) + r"(?![\w,;:()—–-])",
                      haystack) is not None
 
 

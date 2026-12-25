@@ -29,7 +29,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 |---|---|---|---|---|
 | C0 | P0 | reconciliação: `main`, branches, PRs, issues, releases, CI | DONE | `main` `832bc1a`, nenhum PR nem issue aberto, CI #163 |
 | C1 | P0 | citação entre parágrafos no `compare` | regra congelada; falta a conferência | [PLAN.md](PLAN.md); `evals/test_v039_quotation_across_paragraphs.py` |
-| C2 | P0 | privacidade: o que sai em erro, log, relatório e subprocesso | READY | — |
+| C2 | P0 | privacidade: o que sai em erro, log, relatório e subprocesso | DONE | 18 chamadas da linha de comando com segredos fictícios e falhas provocadas: um vazamento (erro de uso repetia a chave digitada), corrigido; `evals/test_v039_usage_error_secrets.py` |
 | C3 | P0 | invariantes por modo: números, unidades, nomes, negação, pontas do texto | READY | — |
 | C4 | P1 | inventário das regras do `diagnose`: ação, contexto exigido, acerto medido | READY | — |
 | C5 | P1 | pesquisa de ferramentas e benchmark pareado | READY | — |
@@ -45,3 +45,5 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 25/12/2026: C0. Mandato de consolidação recebido durante a v0.38, que foi concluída antes pelo plano dela.
 - 25/12/2026: C1. No desenvolvimento, de 414 citações claras com uma palavra apagada, o código congelado aponta 0 e o novo 413.
+- 25/12/2026: C2. O texto do usuário só aparece no próprio texto entregue. Não se promete achar todo segredo: o que não tem marca nem prefixo conhecido passa.
+- 25/12/2026: C1. Antes de ler qualquer texto da conferência, a busca de palavras ganhou um teste prévio que não muda resultado (17 s → 7 s em 10 mil palavras com 400 citações). A versão medida é a deste commit.
