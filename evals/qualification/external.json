@@ -308,6 +308,16 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of 0.33.0rc1 (PR #38); later commits only add evidence paths"
+      },
+      {
+        "run": 160,
+        "id": 51746139198,
+        "head_sha": "4e7ffb48232fd4544c4b73fcdb530564f5270534",
+        "branch": "evolution/v034-ter-existential",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of the v0.34 round (PR #39); no product change since v0.33.0rc1; later commits only add evidence paths"
       }
     ],
     "history": [
