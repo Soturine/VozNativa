@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.27.0rc1 — release candidate (2026-12-24; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.27/EXECUTION_STATE.md`; plan and its two amendments in `PLAN.md`, `PLAN_2.md` and `PLAN_3.md`; results in `AUDIT.md`; the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Fixed
+- A quotation opened by one kind of mark and closed by another (“assim") is a protected value. Before, PROOFREAD corrected it, `compare` rarely reported a change inside it, and the marks left over could protect the prose between two speeches instead.
+- Straight marks inside straight marks: the outer quotation is protected, not only pieces of it.
+
+### Added
+- Project page on GitHub Pages, with examples computed by the checker itself, and a rewritten README.
+
+### Measured
+- Third attempt; the first conference rejected the rule and the maintainer authorized another, on new sets. The shipped code in 315 texts never read before, frozen code against new, in quotations with mixed marks: protected 0 -> 90 of 90; word deleted reported 17 -> 87 of 87; altered by PROOFREAD when a word is doubled 65 -> 0 of 87; false quotation issue when only the prose after it changed 11 -> 0 of 43. Straight inside straight: protected 0 -> 17 of 17.
+- No genuine ordinary quotation loses a report. Offline campaign 1,842 of 1,842, no row lost.
+
+### Not included
+- Quotations that run over paragraphs. The rule failed its conference (one of three forgotten marks was joined to the next speech) and was taken out.
+
 ## 0.26.0rc1 — release candidate (2026-12-24; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.26/EXECUTION_STATE.md`; plan frozen before the correction in `PLAN.md`; results in `AUDIT.md`; the cumulative promise matrix in `PROMISE_MATRIX.md`.

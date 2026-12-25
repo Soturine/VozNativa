@@ -18,6 +18,8 @@ LINK = re.compile(r"\]\(([^)#\s]+)\)")
 CODE_PATH = re.compile(r"`((?:docs|references|scripts|evals|assets|agents|voznativa)/[\w./-]+\.\w+)`")
 
 
+@unittest.skipUnless((ROOT / "voznativa").is_dir(), "the suite runs against an installed wheel: the tree has no "
+                                                    "source package to install as a Skill")
 class InstalledSkill(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

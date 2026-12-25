@@ -132,13 +132,13 @@ def build_football() -> dict:
                       USED_NEWS + ("evals/v023/NEWS_TENTH_MANIFEST.json",))
 
 
-def _science_pool() -> list[str]:
-    saved = SCIENCE_OUT.with_name("pool.json")
+def _science_pool(out: Path = SCIENCE_OUT, window=SCIENCE_WINDOW) -> list[str]:
+    saved = out.with_name("pool.json")
     if saved.exists():
         return json.loads(saved.read_text(encoding="utf-8"))
     codes, offset = [], 0
     while True:
-        query = urllib.parse.urlencode({"collection": "scl", "from": SCIENCE_WINDOW[0], "until": SCIENCE_WINDOW[1],
+        query = urllib.parse.urlencode({"collection": "scl", "from": window[0], "until": window[1],
                                         "limit": 1000, "offset": offset})
         data = science.get(science.META + "identifiers/?" + query)
         codes += [o["code"] for o in data["objects"]]
@@ -149,12 +149,13 @@ def _science_pool() -> list[str]:
             return codes
 
 
-def build_science() -> dict:
-    old = [i for path in USED_SCIENCE for i in _items(path)]
+def build_science(out: Path = SCIENCE_OUT, window=SCIENCE_WINDOW, prefix="s10", name="SCIENCE_2015", used_paths=USED_SCIENCE,
+                  rule="scripts/v023_build_conference_corpora.py science") -> dict:
+    old = [i for path in used_paths for i in _items(path)]
     used_pid, used_doi = {i["pid"] for i in old}, {(i.get("doi") or "").lower() for i in old} - {""}
-    codes = _science_pool()
+    codes = _science_pool(out, window)
     random.Random(science.SEED).shuffle(codes)
-    cache = SCIENCE_OUT.with_name("decisions.jsonl")
+    cache = out.with_name("decisions.jsonl")
     decided = {}
     if cache.exists():
         decided = {d["code"]: d for d in map(json.loads, cache.read_text(encoding="utf-8").splitlines())}
@@ -183,20 +184,20 @@ def build_science() -> dict:
     items, manifest = [], []
     for n, (code, doi, final, version, text) in enumerate(kept, 1):
         it = item("scielo", "academic", "discussão de artigo científico", text, "cc_by", final, code)
-        it["id"] = f"s10-{n:04d}"
+        it["id"] = f"{prefix}-{n:04d}"
         items.append(it)
         manifest.append({"id": it["id"], "pid": code, "doi": doi, "license": f"CC-BY-{version}",
                          "words": it["words"], "band": it["band"], "sha256": it["sha256"]})
-    _write(SCIENCE_OUT, items)
+    _write(out, items)
     summary = {"pool": len(codes), "kept": len(items), "skipped": skipped, "words": sum(i["words"] for i in items)}
-    (MANIFESTS / "SCIENCE_2015_MANIFEST.json").write_text(json.dumps({
+    (MANIFESTS / f"{name}_MANIFEST.json").write_text(json.dumps({
         "kind": "voznativa.corpus_manifest", "source": "scielo-brasil-cc-by", "license": "CC-BY (version per item)",
         "role": "fresh_holdout",
         "attribution": "the authors of each article, SciELO Brasil (https://www.scielo.br); each item names its pid and DOI",
-        "selection": {"rule": "scripts/v023_build_conference_corpora.py science", "collection": "scl",
-                      "window": list(SCIENCE_WINDOW), "seed": science.SEED, "target": TARGET,
+        "selection": {"rule": rule, "collection": "scl",
+                      "window": list(window), "seed": science.SEED, "target": TARGET,
                       "min_words": science.MIN_WORDS, "max_words": science.MAX_WORDS,
-                      "excluded": "pid or DOI in " + ", ".join(USED_SCIENCE), **summary},
+                      "excluded": "pid or DOI in " + ", ".join(used_paths), **summary},
         "items": manifest}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return summary
 

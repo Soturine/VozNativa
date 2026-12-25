@@ -39,6 +39,8 @@ class Links(unittest.TestCase):
             for target in re.findall(r"\]\(([^)#\s]+)(?:#[^)]*)?\)", text):
                 if target.startswith(("http://", "https://", "mailto:")):
                     continue
+                if target.startswith("voznativa/") and not (ROOT / "voznativa").is_dir():
+                    continue                             # the suite runs against an installed wheel: no source package
                 with self.subTest(doc=doc.name, target=target):
                     self.assertTrue((doc.parent / target).exists(), f"{doc.name}: {target}")
 

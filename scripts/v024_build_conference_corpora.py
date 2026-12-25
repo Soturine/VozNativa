@@ -86,10 +86,14 @@ def _write(out: Path, items: list[dict]) -> None:
 
 
 def build_news(category="Categoria:Brasil", target=TARGET, out=NEWS_OUT, prefix="n11", name="NEWS_ELEVENTH",
-               role="fresh_holdout", used_paths=USED_NEWS, pool=None, form=None) -> dict:
+               role="fresh_holdout", used_paths=USED_NEWS, pool=None, form=None, after=None,
+               rule="scripts/v024_build_conference_corpora.py") -> dict:
+    """``after``: a page id; the walk starts at the page that follows it in the shuffled pool."""
     used = {i["pageid"] for path in used_paths for i in _items(path)}
     pool = news.members(category) if pool is None else pool
     random.Random(news.SEED).shuffle(pool)
+    if after:
+        pool = pool[pool.index(after) + 1:]
     kept, skipped = [], {"portugal": 0, "other_terms": 0, "short": 0, "used_before": 0,
                      **({"cut_text_without_the_form": 0} if form else {})}
     for start in range(0, len(pool), 20):
@@ -130,7 +134,7 @@ def build_news(category="Categoria:Brasil", target=TARGET, out=NEWS_OUT, prefix=
     (MANIFESTS / f"{name}_MANIFEST.json").write_text(json.dumps({
         "kind": "voznativa.corpus_manifest", "source": "wikinoticias", "license": "CC-BY-4.0", "role": role,
         "attribution": "Wikinotícias contributors, https://pt.wikinews.org (CC BY 4.0); each item names its revision",
-        "selection": {"rule": "scripts/v024_build_conference_corpora.py", "category": category,
+        "selection": {"rule": rule, "category": category, **({"after_page": after} if after else {}),
                       "seed": news.SEED, "target": target, "min_words": news.MIN_WORDS, "max_words": news.MAX_WORDS,
                       "excluded": "pages in " + ", ".join(used_paths), **summary},
         "items": manifest}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

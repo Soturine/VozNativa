@@ -238,6 +238,16 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of 0.26.0rc1 (PR #30); later commits only add evidence paths"
+      },
+      {
+        "run": 153,
+        "id": 51698455311,
+        "head_sha": "041638f951beb9ddf5a9bbb7b6c91307343b4fd8",
+        "branch": "evolution/v027-broken-quotes",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of 0.27.0rc1 (PR #32); #152 was cancelled before it finished, to fix three tests; later commits only add evidence paths"
       }
     ],
     "history": [

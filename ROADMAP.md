@@ -464,6 +464,14 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] pendência herdada: trecho estrangeiro no meio de uma frase em português, sem aspas
 - [ ] para a estável: revisão humana cega, holdout independente
 
+## v0.27.0 — release candidate `0.27.0rc1` (`docs/releases/v0.27/`)
+- [x] citação que abre com um sinal e fecha com outro é valor protegido, no `compare` e no PROOFREAD
+- [x] aspas retas dentro de aspas retas: vale a citação de fora
+- [x] página do projeto no GitHub Pages e README reescrito
+- [ ] citação que atravessa parágrafos: reprovada na conferência (uma aspa esquecida juntada a outra fala) e fora da versão
+- [ ] pendência herdada: trecho estrangeiro no meio de uma frase em português, sem aspas
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## Research track — Optional Model / Adapter
 - [x] arquitetura e gates documentados
 - [ ] candidate generation + reranking

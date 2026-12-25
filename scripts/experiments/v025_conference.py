@@ -36,10 +36,12 @@ sys.path.insert(0, str(ROOT))
 import v024_conference as v024
 
 CONFERENCE = ("news-thirteenth", "science-2025c", "foreign-wiki",
-              "news-fourteenth", "science-2025d", "long-quotes")       # the last three: v0.26
+              "news-fourteenth", "science-2025d", "long-quotes",       # v0.26
+              "news-fifteenth", "science-2023b", "mixed-quotes", "cross-quotes",      # v0.27
+              "news-sixteenth", "mixed-quotes-2", "nested-quotes")
 v024.CORPORA = {**v024.CORPORA, **{n: f"~/.voznativa/fire-trial-{n}/items.jsonl" for n in CONFERENCE}}
 v024.CONFERENCE = CONFERENCE
-v024.PLANNED = v024.PLANNED | {"science-2025c", "foreign-wiki", "science-2025d"}
+v024.PLANNED = v024.PLANNED | {"science-2025c", "foreign-wiki", "science-2025d", "science-2023b"}
 # not a month: a doubled month breaks a date, which the gate refuses to touch for a reason of its own
 _WORD = re.compile(r"(?<![\w'’-])(?!(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|"
                    r"dezembro)\b)[a-zà-ÿ]{4,12}(?= [a-zà-ÿ])")

@@ -1,0 +1,74 @@
+{
+ "kind": "voznativa.v027_labels",
+ "what": "quotations listed by scripts/experiments/v027_quotes.py and read before any version was measured; the listed text stays outside the repository",
+ "lists": [
+  {
+   "sets": [
+    "mixed-quotes",
+    "cross-quotes (xs-)"
+   ],
+   "read_on": "2026-12-24",
+   "listed": 112,
+   "sha256": "6123359e962622e551d50875b955703a4b3d6f101898493dc61b5cf2839de608",
+   "not_quotations": []
+  },
+  {
+   "sets": [
+    "news-fifteenth"
+   ],
+   "read_on": "2026-12-24",
+   "listed": 5,
+   "sha256": "1ee4cd9112b6f0d4089ca1113432c8fd4ebf28ba1857e1a74d32c50253928f3d",
+   "not_quotations": []
+  },
+  {
+   "sets": [
+    "cross-quotes-2 (xo-)"
+   ],
+   "read_on": "2026-12-24",
+   "listed": 15,
+   "sha256": "f3c8ba26040f83c7476be920dd59d72a8180e136e3658d47b9ab84758d365f2a",
+   "not_quotations": [
+    "xo-0003:3042",
+    "xo-0009:796",
+    "xo-0014:1559"
+   ]
+  },
+  {
+   "sets": [
+    "science-2023b"
+   ],
+   "read_on": "2026-12-24",
+   "listed": 1,
+   "sha256": "15d1524f2fe2f70ef7362eef74548d8165609923773fb5e718aa6f535af4a2f7",
+   "not_quotations": []
+  },
+  {
+   "sets": [
+    "nested-quotes"
+   ],
+   "read_on": "2026-12-24",
+   "listed": 18,
+   "sha256": "07bab8d30268b2eb6cf5d0fc1037de9a966cf34572eeb0a2c58593e660b1520d",
+   "not_quotations": []
+  },
+  {
+   "sets": [
+    "mixed-quotes-2"
+   ],
+   "read_on": "2026-12-24",
+   "listed": 81,
+   "sha256": "9ac9e3af05f8ac151d6e8c1b2d7a758b8f2c74f18f9b18a8c3014f76944c8128",
+   "not_quotations": []
+  },
+  {
+   "sets": [
+    "news-sixteenth"
+   ],
+   "read_on": "2026-12-24",
+   "listed": 7,
+   "sha256": "dc7ac4783851f9765c1db52f7b7106941148e0fb734a03e9b1b486fab714da4a",
+   "not_quotations": []
+  }
+ ]
+}

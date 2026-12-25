@@ -150,15 +150,92 @@ _PARAGRAPH = re.compile(r"(?:[^\n]|\n(?![ \t]*\n))+")
 _BLOCK_QUOTE = re.compile(r"(?m)^[ \t]*>[^\n]*")
 
 
+_QUOTE_MARK = re.compile(r"[“”«»\"]")
+_MARK_CLOSES = re.compile(r"[,;:)!?]|\.(?![\w.])")
+# the prose already says who spoke ("..., afirmou o ministro"): a mark still open before it was forgotten
+_ATTRIBUTION = re.compile(
+    r"[,.!?…–—-]\s*(?:(?:afirm|declar|explic|acrescent|complet|ressalt|destac|coment|enfatiz|observ|avali|lembr|relat|apont|"
+    r"inform|salient|sublinh|reiter|reforç|alert|critic|justific|fris|pontu|adiant|argument|pergunt|cont)(?:ou|a|aram|am)|"
+    r"diz|dizem|disse|disseram|escreve|escreveu|responde|respondeu|conclui|concluiu|defende|defendeu|garante|garantiu)\b")
+_CLOSING = {"“": "”", "«": "»", "\"": "\""}
+
+
+def _mark_role(text: str, i: int) -> str:
+    """Whether a quotation mark opens or closes. Curly and angle ones say it, but one stuck to the word before it and
+    followed by punctuation closes whatever its design (“assim“, disse); a straight one is read by its neighbours."""
+    before, after = text[i - 1:i] or " ", text[i + 1:i + 2] or " "
+    if text[i] in "”»":
+        return "close"
+    if _MARK_CLOSES.match(text, i + 1):
+        return "close"
+    if text[i] in "“«":
+        return "open"
+    if not after.isspace() and (before.isspace() or before in ":([—–" or not before.isalnum() and after.isalnum()):
+        return "open"
+    return "close" if not before.isspace() and not after.isalnum() else "unclear"
+
+
+def _without(text: str, start: int, end: int, spans: list[tuple[int, int]]) -> str:
+    """``text[start:end]`` with the ``spans`` blanked."""
+    out = text[start:end]
+    for a, b in spans:
+        out = out[:a - start] + " " * (b - a) + out[b - start:]
+    return out
+
+
+def _read_marks(text: str, start: int, end: int) -> tuple[list[tuple[int, int]], bool]:
+    """The marks of a paragraph read one by one (v0.27): the outermost pairs, whatever their design, and whether each
+    pair has one design and no mark is left over."""
+    marks = [(m.start(), _mark_role(text, m.start())) for m in _QUOTE_MARK.finditer(text, start, end)]
+    if any(role == "unclear" for _, role in marks):
+        return [], True
+    pairs, opened, regular = [], [], True
+    for n, (i, role) in enumerate(marks):
+        if role == "open":
+            top = text[opened[-1]] if opened else ""
+            starts_line = not text[text.rfind("\n", start, i) + 1 or start:i].strip()
+            if text[i] == top == "\"":
+                regular = False
+                if starts_line:                              # a straight mark that opens a line leaves the last one behind
+                    opened.pop()
+            if text[i] != top or top == "\"" or not starts_line:
+                opened.append(i)                             # else each line opens again («a / «b»), as verse once did
+        elif not opened:
+            regular = False
+        else:
+            wanted = _CLOSING[text[opened[-1]]]
+            if text[i] == "\"" != wanted and text[i - 1].isdigit() and n + 1 < len(marks) and text[marks[n + 1][0]] == wanted:
+                continue                                                   # “uma tela de 24" para a sala”
+            regular = regular and text[i] == wanted
+            first = opened.pop()
+            inside = [p for p in pairs if first < p[0] and text[p[0]] == "\""] if text[first] == text[i] == "\"" else ()
+            ends = {b - first for _, b in inside}            # "a "b?", pergunta. c": that says who asked b
+            if inside and any(m.start() not in ends for m in _ATTRIBUTION.finditer(_without(text, first, i, inside))):
+                continue                                     # "a obra atrasou, disse. O "velho" caiu": one was forgotten
+            pairs.append((first, i + 1))
+    for i in opened:                                         # “calma em uma “nova onda”: one mark closes both
+        inner = next((p for p in pairs if i < p[0] and text[p[0]] == text[i] != "\"" and text[p[1] - 1] == _CLOSING[text[i]]), None)
+        if inner and not _ATTRIBUTION.search(text, i, inner[0]):
+            pairs.append((i, inner[1]))
+    outer = [p for p in pairs if not any(q[0] < p[0] and p[1] < q[1] for q in pairs)]
+    return outer, regular and not opened
+
+
 def quotations(text: str) -> list[tuple[int, int]]:
     """Where the text quotes: between quotation marks, of any length inside a paragraph, or a line that starts with
-    ``>`` (v0.25). ``extract`` protects the first kind (v0.26)."""
+    ``>`` (v0.25). ``extract`` protects the first kind (v0.26). In a paragraph whose marks do not pair by design
+    (“assim", a mark forgotten), each mark is read by what it does (v0.27)."""
     found = [m.span() for m in _BLOCK_QUOTE.finditer(text)]
-    straight = [(p.start() + m.start(), p.start() + m.end()) for p in _PARAGRAPH.finditer(text)
-                if p.group(0).count('"') % 2 == 0 for m in _STRAIGHT_QUOTE.finditer(p.group(0))]
-    for span in [m.span() for m in _LONG_QUOTE.finditer(text)] + straight + [m.span() for m in _QUOTE.finditer(text)]:
-        if not any(a <= span[0] < b for a, b in found):
-            found.append(span)
+    for paragraph in _PARAGRAPH.finditer(text):
+        start, end = paragraph.span()
+        spans, regular = _read_marks(text, start, end)
+        if regular:
+            straight = _STRAIGHT_QUOTE.finditer(text, start, end) if paragraph.group(0).count('"') % 2 == 0 else ()
+            spans = [m.span() for ms in (_LONG_QUOTE.finditer(text, start, end), straight, _QUOTE.finditer(text, start, end))
+                     for m in ms]
+        for span in spans:
+            if not any(a <= span[0] < b for a, b in found):
+                found.append(span)
     return sorted(found)
 
 PATTERNS: list[tuple[str, re.Pattern]] = [
