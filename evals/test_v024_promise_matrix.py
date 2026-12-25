@@ -3,7 +3,7 @@ import re
 import unittest
 from pathlib import Path
 
-DOC = Path(__file__).resolve().parent.parent / "docs" / "releases" / "v0.29" / "PROMISE_MATRIX.md"      # the copy in force
+DOC = Path(__file__).resolve().parent.parent / "docs" / "releases" / "v0.33" / "PROMISE_MATRIX.md"      # the copy in force
 STATES = {"PASS", "TESTED_LOCAL", "MEASURED_SMALL", "PARTIAL", "FRESH_HOLDOUT", "BLOCKED", "NOT_RUN", "NOT_ADOPTED",
           "ACCEPTED_RISK", "N/A"}
 IDS = ([f"G{n}" for n in range(1, 10)] + [f"L{n:02}" for n in range(1, 36)] + [f"Q{n:02}" for n in range(1, 14)]

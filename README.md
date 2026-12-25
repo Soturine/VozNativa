@@ -161,10 +161,11 @@ O registro de corpora tem 48 fontes, 7 integradas à avaliação, cada uma com o
 
 ## Resultados
 
-Cada versão fixa o plano e os critérios antes da correção e é testada **uma vez** em texto que o projeto nunca tinha lido. O que não passa fica fora: a proteção, no comparador, de citações que atravessam parágrafos já foi reprovada em [duas rodadas](docs/releases/v0.28/AUDIT.md) e não entrou. Também continua aberto um limite medido na [v0.30](docs/releases/v0.30/AUDIT.md) e na [v0.31](docs/releases/v0.31/AUDIT.md), que tentaram três regras sem passar na conferência: a correção automática apaga a palavra repetida mesmo quando a repetição é do texto ("densidade dupla da da Rússia"). Em texto antigo, verso ou nome científico, confira essas correções. Com registro formal declarado, confira também "fazer" e "haver" no plural: "os deputados fizeram um minuto de silêncio" está certo e a versão atual troca por "fez" ([v0.32](docs/releases/v0.32/AUDIT.md)).
+Cada versão fixa o plano e os critérios antes da correção e é testada **uma vez** em texto que o projeto nunca tinha lido. O que não passa fica fora: a proteção, no comparador, de citações que atravessam parágrafos já foi reprovada em [duas rodadas](docs/releases/v0.28/AUDIT.md) e não entrou. Também continua aberto um limite medido na [v0.30](docs/releases/v0.30/AUDIT.md) e na [v0.31](docs/releases/v0.31/AUDIT.md), que tentaram três regras sem passar na conferência: a correção automática apaga a palavra repetida mesmo quando a repetição é do texto ("densidade dupla da da Rússia"). Em texto antigo, verso ou nome científico, confira essas correções.
 
 | Medida em texto novo | Antes | Depois | Versão |
 |---|---|---|---|
+| correções de "fazer" e "haver" que estragavam um plural certo, com registro formal | 79 de 354 | 1 de 236 | [0.33](docs/releases/v0.33/AUDIT.md) |
 | citações que atravessam parágrafos alteradas pela correção automática | 138 de 178 | 0 de 178 | [0.29](docs/releases/v0.29/AUDIT.md) |
 | citações com aspas misturadas (“assim") alteradas pela correção automática | 65 de 87 | 0 de 87 | [0.27](docs/releases/v0.27/AUDIT.md) |
 | palavra apagada dentro de citação longa, percebida | 6 de 83 | 83 de 83 | [0.26](docs/releases/v0.26/AUDIT.md) |
@@ -173,7 +174,7 @@ Cada versão fixa o plano e os critérios antes da correção e é testada **uma
 
 São mais de 2.000 testes, conferidos em Linux e Windows com Python 3.11, 3.12 e 3.13. Toda correção entra com um teste que falhava antes dela.
 
-Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto. Isso mostra que o código faz o que promete, não que leitores preferem o resultado. O estado de cada promessa está na [matriz](docs/releases/v0.29/PROMISE_MATRIX.md).
+Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto. Isso mostra que o código faz o que promete, não que leitores preferem o resultado. O estado de cada promessa está na [matriz](docs/releases/v0.33/PROMISE_MATRIX.md).
 
 ## Limites
 
@@ -183,7 +184,7 @@ Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto
 - **Não remove marca d'água estatística** nem diz que um texto não tem.
 - **PDF** não tem OCR nem edição de layout. **Word** cobre parágrafos de texto; tabelas, notas e revisões ficam intactas.
 
-**Estado:** `0.29.0rc1`, candidata a versão final. A última estável é a `0.10.0`. Para a 1.0 faltam duas coisas que código não resolve: [revisão humana cega](docs/releases/v0.24/HUMAN_REVIEW.md) e um conjunto de teste escrito por alguém de fora.
+**Estado:** `0.33.0rc1`, candidata a versão final. A última estável é a `0.10.0`. Para a 1.0 faltam duas coisas que código não resolve: [revisão humana cega](docs/releases/v0.24/HUMAN_REVIEW.md) e um conjunto de teste escrito por alguém de fora.
 
 ## Contribuir
 

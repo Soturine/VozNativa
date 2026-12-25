@@ -39,14 +39,15 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 | T0 | P0 | abertura: fila, caminho de evidência da CI e branch | DONE | este documento |
 | T1 | P0 | fontes novas e instrumento | DONE | `scripts/experiments/v033_old_spelling.py` |
 | T2 | P0 | plano congelado antes da correção | DONE | [PLAN.md](PLAN.md) |
-| T3 | P0 | "fazer" e "haver": o plural certo não é corrigido sozinho; em texto de grafia antiga, "haver" só é sugerido | DONE (1ª tentativa) | `evals/test_v033_old_spelling.py`; aguarda a conferência |
-| T4 | P0 | leitura das correções e conferência: código congelado contra o novo, uma vez | READY | — |
+| T3 | P0 | "fazer" e "haver": o plural certo não é corrigido sozinho; em texto de grafia antiga, "haver" só é sugerido | DONE | `928df4c`, na primeira tentativa; `evals/test_v033_old_spelling.py` |
+| T4 | P0 | leitura das correções e conferência: código congelado contra o novo, uma vez | DONE | todos os critérios cumpridos ([AUDIT](AUDIT.md)) |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
-| E1 | P0 | qualificação final, CI manual, merge e, se passar, tag, pre-release e página | READY | — |
+| E1 | P0 | qualificação final, CI manual, merge e, se passar, tag, pre-release e página | IN_PROGRESS | — |
 
 ## Log
 
 - 25/12/2026: T0. Rodada aberta a partir de `main` `54a86a1`.
 - 25/12/2026: T3, primeira tentativa, congelada antes de abrir as fontes da conferência; 51 casos de teste falham no código congelado. Suíte: 2.047 passam, 3 pulados. No desenvolvimento, "haver" em texto atual: 7 de 7 poupados, 341 de 346 deslizes ainda corrigidos; em texto antigo: 83 de 87 poupados, 104 de 110 deslizes ainda apontados, 31 deles agora como sugestão.
 - 25/12/2026: T4, leitura: 354 correções do código congelado (250 da Wikipédia, 104 de 642 livros), 79 estragam um plural certo (12 e 67). Rótulos registrados antes de rodar o código novo nelas. O critério 8 já foi medido e está cumprido: nenhum tipo de erro mudou nos dez conjuntos, R9 com 4.687 linhas iguais.
+- 25/12/2026: T4, conferência única, todos os critérios cumpridos. Texto atual: 12 de 12 plurais certos poupados, 233 de 238 deslizes ainda corrigidos. Texto antigo: 66 de 67 poupados, 32 de 37 deslizes ainda apontados. A T3 entra na versão.

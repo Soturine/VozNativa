@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.33.0rc1 — release candidate (2026-12-25; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. There is no 0.30, 0.31 or 0.32: their changes failed the conference. Queue in `docs/releases/v0.33/EXECUTION_STATE.md`; plan frozen before the correction in `PLAN.md`; results in `AUDIT.md`; the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Fixed
+- `diagnose` and PROOFREAD: with a formal register declared, a plural "fazer" or "haver" that is right is no longer put in the singular ("os deputados fizeram um minuto de silêncio", "alunos que hajam concluído o curso"). A slip ("fazem dois anos que saiu", "houveram atrasos") still is.
+
+### Changed
+- Next to spelling older than the reforms ("elle", "annos", "quaes"), "haver" is suggested and never fixed automatically: there it often means to get or to have.
+- "Fazer" with a length of time and no sign of who did it is a suggestion that explains the difference.
+
+### Measured
+- One conference, every automatic fix read before the new code was run; every criterion met, each source by itself. Current text (Wikipedia, 250 fixes): right plurals spared 12 of 12, slips still fixed 233 of 238. Old text (642 books of Project Gutenberg, 104 fixes): right plurals spared 66 of 67, slips still named 32 of 37, close to the 85% limit. No new fix and no new notice in 605 cases.
+- Ten sets already read: no error type changed; offline campaign 4,691 rows, none lost.
+
+### Not included
+- Old text in an edition with modern spelling gives no sign, and "haver" is still fixed there.
+- A doubled word that belongs to the text is still removed (v0.30 and v0.31 failed their conferences).
+
 ## 0.29.0rc1 — release candidate (2026-12-25; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. There is no 0.28: its change failed the conference. Queue in `docs/releases/v0.29/EXECUTION_STATE.md`; plan frozen before the correction in `PLAN.md`; results in `AUDIT.md`; the cumulative promise matrix in `PROMISE_MATRIX.md`.

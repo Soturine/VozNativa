@@ -496,6 +496,12 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [x] varredura das correções automáticas em texto publicado: além da palavra repetida, o dano está em "fazer" e "haver" com registro formal declarado
 - [ ] PROOFREAD: o plural certo ("fizeram um minuto de silêncio") não passa ao singular; duas tentativas reprovadas por causa de texto antigo, fora do código
 
+## v0.33.0 — release candidate `0.33.0rc1` (`docs/releases/v0.33/`)
+- [x] PROOFREAD: o plural certo de "fazer" e "haver" não passa ao singular; perto de grafia antiga, "haver" é só sugerido
+- [x] conferência única em 354 correções de texto novo, com critério por fonte: todos cumpridos
+- [ ] palavra repetida que é do texto: aguarda decisão do mantenedor
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## Research track — Optional Model / Adapter
 - [x] arquitetura e gates documentados
 - [ ] candidate generation + reranking
