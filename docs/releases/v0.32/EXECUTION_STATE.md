@@ -52,3 +52,4 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 - 25/12/2026: T4, metade `conf`, **reprovada**: 196 correções lidas em `3a923ef`, 42 estragam plural certo. "Fazer": 13 de 13 poupados. "Haver": 6 de 29 (mínimo 35%); 23 de 176 correções ainda estragam (máximo 8%).
 - 25/12/2026: T3, segunda tentativa, congelada com o [PLAN_2.md](PLAN_2.md).
 - 25/12/2026: T4, segunda conferência, **reprovada**: 232 correções lidas em `e063f10`, 66 estragam plural certo. "Haver": 30 de 52 poupados (mínimo 60%); deslizes 156 de 166 (mínimo 95%); 22 de 178 ainda estragam (máximo 8%). Todo o dano restante está nas páginas digitalizadas de texto antigo. A regra sai em `1b00796`. Critério 6 NOT_RUN.
+- 25/12/2026: CI manual #158 em `1d20c8b`, 8/8. Suíte local: 2.040 passam, 3 pulados.

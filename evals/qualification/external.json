@@ -288,6 +288,16 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of the v0.31 round (PR #36); no product change since v0.29.0rc1; later commits only add evidence paths"
+      },
+      {
+        "run": 158,
+        "id": 51734273271,
+        "head_sha": "1d20c8bc08e0f741c6084c0b48222a4865727981",
+        "branch": "evolution/v032-impersonal-verbs",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of the v0.32 round (PR #37); no product change since v0.29.0rc1; later commits only add evidence paths"
       }
     ],
     "history": [
