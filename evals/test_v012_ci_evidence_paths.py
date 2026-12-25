@@ -124,8 +124,9 @@ class V012EvidencePaths(unittest.TestCase):
         self.assertTrue(is_evidence("docs/releases/v0.36/EXECUTION_STATE.md"))
         self.assertTrue(is_evidence("docs/releases/v0.37/EXECUTION_STATE.md"))
         self.assertTrue(is_evidence("docs/releases/v0.38/EXECUTION_STATE.md"))
+        self.assertTrue(is_evidence("docs/releases/v0.39/EXECUTION_STATE.md"))
         for path in ("docs/releases/v0.36/AUDIT.md", "docs/releases/v0.36/PLAN.md", "docs/releases/v0.37/AUDIT.md", "docs/releases/v0.37/PLAN.md",
-                     "docs/releases/v0.38/AUDIT.md", "docs/releases/v0.38/PLAN.md"):
+                     "docs/releases/v0.38/AUDIT.md", "docs/releases/v0.38/PLAN.md", "docs/releases/v0.39/AUDIT.md", "docs/releases/v0.39/PLAN.md"):
             with self.subTest(path=path):
                 self.assertFalse(is_evidence(path))
 

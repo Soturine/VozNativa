@@ -24,7 +24,7 @@ from pathlib import Path
 from . import ledger as ledger_mod
 from . import spans as spans_mod
 from . import signals
-from .spans import HARD_TYPES
+from .spans import HARD_TYPES, across_paragraphs, quotations
 from .text import STOPWORDS, canonical, contains_word, content_stems, fold, normalize_surface, stem, words
 
 _STOP_FOLDED = frozenset(fold(w) for w in STOPWORDS)
@@ -547,7 +547,8 @@ def _span_issues(src, out) -> list[dict]:
             issues.append(_issue("span_repeated", "major",
                                  f"{span.type} '{span.text}' appears {count}x, source has {before[key]}x",
                                  type=span.type, text=span.text, key=key))
-    return _span_forms(issues, src, out) + _quote_form_issues(src, out)
+    issues = _span_forms(issues, src, out) + _quote_form_issues(src, out)
+    return _across_paragraphs_issues(src, out, issues)
 
 
 # v0.11 A-19 (labelled live outputs, AUDIT): a critical span alert is also raised when the
@@ -659,6 +660,57 @@ def _quote_form_issues(src, out) -> list[dict]:
     return issues
 
 
+def _marked(passage: str) -> str:
+    """The words of a quotation with the marks inside it, whatever their design; a mark that only opens a paragraph again is left out."""
+    inner = re.sub(r"(\n[ \t]*\n\s*)[“«\"]", r"\1", passage[1:-1])
+    return " ".join('"' if t in "“”«»\"" else t for t in re.findall(r"\w+|[,;:()—–-]|[“”«»\"]", inner.lower()))
+
+
+def _across_paragraphs_issues(src, out, known: list[dict]) -> list[dict]:
+    """v0.39: a quotation that runs over paragraphs ("“Um. / “Dois.”, disse") is no protected value, since a mark somebody
+    forgot to close reads the same. The words of the passage are looked for in the other text instead: when they are not
+    there in the same order, or are there without the marks, that is a question for the reviewer, never a failure.
+
+    The last paragraph of such a passage opens and closes, so it is a protected value by itself, and the numbers and dates
+    of the others are values too. When the paragraphs are joined, one quotation holds them all: none of them is lost."""
+    passages = across_paragraphs(src.text)
+    if not passages:
+        return known
+    said = [fold(i["text"]) for i in known if i.get("type") == "quote" and i["severity"] in ("major", "critical")]
+    words = " ".join(_quote_tokens(out.text))
+    quoted = [out.text[a:b] for a, b in across_paragraphs(out.text) + quotations(out.text)]
+    unmarked, marked = [" ".join(_quote_tokens(q)) for q in quoted], [_marked(q) for q in quoted]
+    issues = list(known)
+    for a, b in passages:
+        passage, tokens = src.text[a:b], _quote_tokens(src.text[a:b])
+        whole = " ".join(tokens)
+        if whole and any(_contains_run(q, whole) for q in unmarked):
+            if not any(_marked(passage) in q for q in marked):
+                continue                                # a quotation inside it lost its marks: what is lost stays lost
+            # its values are now inside one quotation, whose words were just checked
+            inside = Counter(s.key for s in src.spans if a <= s.start < b
+                             and (s.type != "quote" or re.search(r"\n[ \t]*\n\s*$", src.text[a:s.start])))
+            issues = [dict(i, severity="info", rewording="paragraphs_of_a_quotation_joined")
+                      if i["code"] == "span_missing" and "key" in i and i["expected_count"] - i["actual_count"] <= inside[i["key"]]
+                      else i for i in issues]
+            continue
+        if not tokens or any(s in fold(passage) for s in said):
+            continue
+        start = " ".join(passage.split()[:8])
+        if _contains_run(words, whole):
+            issues.append(_issue("maybe_quotation_unmarked", "major", f"passage that may be a quotation over paragraphs lost its marks: {start}…",
+                                 type="quote", text=start, rewording="maybe_quotation"))
+            continue
+        low, high = 0, len(tokens)                      # the longest start of the passage the other text still has
+        while high - low > 1:
+            middle = (low + high) // 2
+            low, high = (middle, high) if _contains_run(words, " ".join(tokens[:middle])) else (low, middle)
+        issues.append(_issue("maybe_quotation_changed", "major",
+                             f"passage that may be a quotation over paragraphs changed near '{' '.join(tokens[max(0, low - 3):low + 3])}': {start}…",
+                             type="quote", text=start, near=" ".join(tokens[max(0, low - 3):low + 3]), rewording="maybe_quotation"))
+    return issues
+
+
 def _span_forms(issues: list[dict], src, out) -> list[dict]:
     """Demote span alerts whose content is kept in another form:
 
@@ -684,6 +736,12 @@ def _span_forms(issues: list[dict], src, out) -> list[dict]:
             exact = " ".join(_quote_tokens(item["text"][1:-1]))
             if exact and _contains_run(source_exact, exact):
                 demote(i, "info", "quote_marks_on_source_words")
+                # v0.39: the values among those words are still there, now inside the quotation
+                inside = Counter(s.key for s in spans_mod.extract(item["text"][1:-1]))
+                for k, lost in enumerate(result):
+                    if lost["code"] == "span_missing" and "key" in lost and \
+                            lost["expected_count"] - lost["actual_count"] <= inside[lost["key"]]:
+                        demote(k, "info", "quote_marks_on_source_words")
             elif inner and _contains_run(source_words, inner):
                 # same words, other accents or inner punctuation ("Não, espere." / "Não espere."):
                 # the form of the speech changed, which can change what it says
@@ -2483,6 +2541,8 @@ _REWORDING_QUESTIONS = {
                                    "pontuação dentro delas muda o que a fala diz?",
     "boundary_only": "as palavras e a ordem são as mesmas; só a pontuação ou o limite das frases mudou. A "
                      "causa, a negação ou a condição passou a valer para outra afirmação? Se sim, é violation",
+    "maybe_quotation": "a passagem abre aspas num parágrafo e as fecha em outro. É citação? Então as palavras dela "
+                       "não podem mudar (violation). É só uma aspa esquecida? Então vale como prosa",
     "omission_under_request": "o pedido autoriza deixar este dado de fora? Só com trecho do pedido que o "
                               "permita (omitted_by_request); se o dado é essencial ao que foi pedido, é violation",
 }
