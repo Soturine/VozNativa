@@ -38,13 +38,13 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | T0 | P0 | abertura: fila, caminho de evidência da CI e branch | DONE | este documento |
-| T1 | P0 | décimo quinto conjunto, por regra antes de qualquer texto | READY | `scripts/v028_build_conference_corpora.py` |
+| T1 | P0 | décimo quinto conjunto, por regra antes de qualquer texto | DONE | `scripts/v028_build_conference_corpora.py` |
 | T2 | P0 | plano congelado antes da correção | DONE | [PLAN.md](PLAN.md) |
-| T3 | P0 | citação entre parágrafos, com reconhecimento da aspa esquecida | DONE | segunda e última tentativa, `734c95e` ([PLAN_3](PLAN_3.md)) |
-| T4 | P0 | leitura das passagens e conferência: código congelado contra o novo, uma vez | IN_PROGRESS | `cross-news` reprovou a primeira tentativa; a segunda espera os outros conjuntos |
+| T3 | P0 | citação entre parágrafos, com reconhecimento da aspa esquecida | REPROVADA | duas tentativas, `c7824ea` e `734c95e`; retirada em `1cb0731` ([AUDIT](AUDIT.md)) |
+| T4 | P0 | leitura das passagens e conferência: código congelado contra o novo, uma vez | DONE | `cross-news`, `cross-voices`, `news-seventeenth` e `cross-source`; `source-random` fica sem leitura |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
-| E1 | P0 | qualificação final, CI manual, merge, tag, pre-release e página | READY | — |
+| E1 | P0 | qualificação final, CI manual e merge; sem tag, porque o código é o da `0.27.0rc1` | IN_PROGRESS | — |
 
 ## Log
 
@@ -53,3 +53,4 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 - 24/12/2026: T4. `cross-news` (66 notícias, 84 passagens lidas) conferido uma vez: a primeira tentativa é reprovada nos critérios 2 e 3. O conjunto passa a ser desenvolvimento; os outros continuam sem leitura. Segunda e última tentativa em [PLAN_3](PLAN_3.md).
 - 24/12/2026: T3, segunda tentativa em `734c95e`. Nos 49 conjuntos já lidos: 74 das 86 citações de forma clara protegidas inteiras; das 80 junções, uma errada (`lit-0118`); nenhuma aspa esquecida registrada é juntada; na forma duvidosa, 62 de 65 citações saem iguais do PROOFREAD com uma palavra dobrada. R9 sem linha perdida em `cross-quotes`, `cross-xn`, `literary` e `cross-news`. Suíte: 2.042 passam, 3 pulados.
 - 24/12/2026: T4, segunda tentativa. `cross-voices` (100 textos, 118 passagens lidas, 27 que não são citação) cumpre os sete critérios: palavra apagada apontada em 78 de 82; 2 das 27 juntadas; 86 junções, 2 erradas (97,7%); nenhum alerta ao unir parágrafos entre as 81 protegidas; nenhuma citação protegida alterada pelo PROOFREAD. `news-seventeenth` (120 notícias, 5 passagens) não tem citação entre parágrafos, e nada muda nela. Faltam `cross-source` e `source-random`.
+- 24/12/2026: T4. `cross-source` (100 textos, 101 passagens lidas, 14 que não são citação) reprova a segunda tentativa no critério 1: palavra apagada apontada em 63 de 79 (79,7%; o mínimo é 80%). A regra sai em `1cb0731`, sem ajuste e sem terceira tentativa.
