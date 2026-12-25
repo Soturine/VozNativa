@@ -83,7 +83,7 @@ def functions() -> dict:
     wrong = "Fazem dois anos que o contrato venceu, e tem muita gente esperando."
     old = "A pharmacia do Sr. Annibal abre as portas às sete horas."
     hidden = "O pagamento cai na conta do forn\u0435cedor até sexta\u200b, sem falta."
-    quoted = "A diretora disse: “ninguém avisou os pais\", e pediu desculpas."
+    quoted = "A diretora disse: “ninguém avisou os pais”, e pediu desculpas."
     unquoted = quoted.replace("ninguém", "alguém")
     atlas = {}
     for place in ("Belém, PA", "São Paulo, SP"):

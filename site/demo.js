@@ -433,8 +433,8 @@ window.DEMO = {
    ]
   },
   "quotation": {
-   "before": "A diretora disse: “ninguém avisou os pais\", e pediu desculpas.",
-   "after": "A diretora disse: “alguém avisou os pais\", e pediu desculpas.",
+   "before": "A diretora disse: “ninguém avisou os pais”, e pediu desculpas.",
+   "after": "A diretora disse: “alguém avisou os pais”, e pediu desculpas.",
    "status": "fail",
    "issues": [
     {
