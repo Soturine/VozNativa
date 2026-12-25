@@ -1,0 +1,925 @@
+{
+ "kind": "voznativa.corpus_manifest",
+ "source": "wikisource-pt",
+ "license": "public domain works; transcription CC-BY-SA-4.0",
+ "role": "targeted_holdout",
+ "attribution": "Wikisource contributors, https://pt.wikisource.org; each item names its revision",
+ "selection": {
+  "rule": "scripts/v029_build_conference_corpora.py cross-source-2",
+  "dump": "f0c03305246abff7581172052b4573396919928d",
+  "seed": 7,
+  "target": 100,
+  "per_work": 2,
+  "excluded": "pages in evals/v020/HISTORY_MANIFEST.json, evals/v027/CROSS_QUOTES_SOURCE_MANIFEST.json",
+  "pool": 1279,
+  "read": 706,
+  "kept": 100,
+  "skipped": {
+   "no_passage": 500,
+   "work_full": 106
+  },
+  "words": 31281
+ },
+ "items": [
+  {
+   "id": "xv-0001",
+   "pageid": 30377,
+   "revid": 76188,
+   "title": "Futura notícia",
+   "words": 307,
+   "band": "medio",
+   "sha256": "f006f0d238921f7aee5e11a8638bf0d7aeca113975480781b44090eec8f37b08"
+  },
+  {
+   "id": "xv-0002",
+   "pageid": 13505,
+   "revid": 248982,
+   "title": "As Pupilas do Senhor Reitor/XXXVII",
+   "words": 181,
+   "band": "medio",
+   "sha256": "27e640b5a6a708bc4c1997ad8dfd641d196cac3d3016195fb7e9282970700f14"
+  },
+  {
+   "id": "xv-0003",
+   "pageid": 252833,
+   "revid": 550126,
+   "title": "João Ferreira de Almeida (1819)/Genesis/XXLVII",
+   "words": 152,
+   "band": "medio",
+   "sha256": "c8e6fa47c7be24419d41b98d0e047f5afb3d625e7c6a4cc233cfc5660bad945c"
+  },
+  {
+   "id": "xv-0004",
+   "pageid": 212900,
+   "revid": 455320,
+   "title": "Likutey Moharan/Parte 1/Torá 66",
+   "words": 387,
+   "band": "medio",
+   "sha256": "fa00979700e986bd82f95a075319555c39fe8499e266e4000623633cfb638140"
+  },
+  {
+   "id": "xv-0005",
+   "pageid": 28987,
+   "revid": 263248,
+   "title": "Olhos (Raul Pompeia)",
+   "words": 387,
+   "band": "medio",
+   "sha256": "66d11dc2e55fb8a4eaadddde012bf5938e60f4559344908461709822c0ddfb67"
+  },
+  {
+   "id": "xv-0006",
+   "pageid": 16210,
+   "revid": 338728,
+   "title": "Triste Fim de Policarpo Quaresma/III/IV",
+   "words": 650,
+   "band": "medio",
+   "sha256": "e0bce79059d89134a535d98336b677840e7baeb9048a8c3a957b93584277ce32"
+  },
+  {
+   "id": "xv-0007",
+   "pageid": 15104,
+   "revid": 108564,
+   "title": "A Conquista/XXV",
+   "words": 579,
+   "band": "medio",
+   "sha256": "5396de80efff195d1aa767ac1d4fdc840b621f160b21156ec42c0dcdfdf631c5"
+  },
+  {
+   "id": "xv-0008",
+   "pageid": 186904,
+   "revid": 397588,
+   "title": "Constituição portuguesa de 1838",
+   "words": 82,
+   "band": "curto",
+   "sha256": "e9b9f7135ee155b1d8a8f91ae001263c110f9532ac71307f7b75595d6f33a39f"
+  },
+  {
+   "id": "xv-0009",
+   "pageid": 231438,
+   "revid": 495072,
+   "title": "Mina de Diamante do Sincorá",
+   "words": 404,
+   "band": "medio",
+   "sha256": "433d3ac10db38b82088023fcab033fc5a70eb09c04e213c27d157bf683ee8336"
+  },
+  {
+   "id": "xv-0010",
+   "pageid": 31984,
+   "revid": 80378,
+   "title": "Folhas de uma Velha Carteira",
+   "words": 396,
+   "band": "medio",
+   "sha256": "ad14cc719e5576a6aa33c492c618a79c522a9e30340974b9c4ff4a34ba2371e2"
+  },
+  {
+   "id": "xv-0011",
+   "pageid": 243239,
+   "revid": 523921,
+   "title": "Guia e Manual do Cultivador/I/II-V",
+   "words": 286,
+   "band": "medio",
+   "sha256": "a0e82e6e4ab667c40d3cd0c81fb46a74179078225a53bc3b734f5f6f6946ad9a"
+  },
+  {
+   "id": "xv-0012",
+   "pageid": 5357,
+   "revid": 557678,
+   "title": "A missão de Purna",
+   "words": 105,
+   "band": "curto",
+   "sha256": "1d5f7491476decd8e3ebec8060e0b94a29494226fdfb1f92ebab1671dd71e28e"
+  },
+  {
+   "id": "xv-0013",
+   "pageid": 34411,
+   "revid": 331812,
+   "title": "Lei Federal do Brasil 9472 de 1997",
+   "words": 355,
+   "band": "medio",
+   "sha256": "e27f86345b92d08c7db7e17516ad5a858006637c3e8ee95df8899e4dcee8e582"
+  },
+  {
+   "id": "xv-0014",
+   "pageid": 183657,
+   "revid": 348745,
+   "title": "Memória sobre a ilha Terceira/V/IV/IX",
+   "words": 613,
+   "band": "medio",
+   "sha256": "164e7fccd7089612320eed9e2848a22320a17c23642598113daddcc23cb48d9a"
+  },
+  {
+   "id": "xv-0015",
+   "pageid": 18147,
+   "revid": 446645,
+   "title": "Uma Campanha Alegre/II/VII",
+   "words": 141,
+   "band": "curto",
+   "sha256": "73e301019248d6bb30127f5f5ce94ee7760f548e30c507de35b9a1c2b4d82ec9"
+  },
+  {
+   "id": "xv-0016",
+   "pageid": 212863,
+   "revid": 458234,
+   "title": "Likutey Moharan/Parte 1/Torá 29",
+   "words": 327,
+   "band": "medio",
+   "sha256": "36c2a4f14a23fb84b6b4a04fe7489abbcbb30d2983ba39fb994f65fefca0e7f7"
+  },
+  {
+   "id": "xv-0017",
+   "pageid": 30938,
+   "revid": 77038,
+   "title": "Lágrimas Abençoadas/I/XXII",
+   "words": 171,
+   "band": "medio",
+   "sha256": "2013b7592b50db2e9ea1da40df28a79e2dd89c1967a88c4132e789c05bef8215"
+  },
+  {
+   "id": "xv-0018",
+   "pageid": 33967,
+   "revid": 84716,
+   "title": "Dona Guidinha do Poço/II/I",
+   "words": 223,
+   "band": "medio",
+   "sha256": "d4b28ecc8c6d2c36716c4d70bfe027832a2e04826bed1c1ceece86a1f71f7659"
+  },
+  {
+   "id": "xv-0019",
+   "pageid": 124110,
+   "revid": 202294,
+   "title": "Uma Família Ingleza/XXIX",
+   "words": 166,
+   "band": "medio",
+   "sha256": "0c9f32aa034179c01ede32832ed7104ead6e46ca20db1be526efa49d5e0f347b"
+  },
+  {
+   "id": "xv-0020",
+   "pageid": 252834,
+   "revid": 550127,
+   "title": "João Ferreira de Almeida (1819)/Genesis/XXLVIII",
+   "words": 237,
+   "band": "medio",
+   "sha256": "834e8589c8d4b8b1ea9a0c60f29f2263046ccbf7b53c33eb2f3e3c2016cc2286"
+  },
+  {
+   "id": "xv-0021",
+   "pageid": 18189,
+   "revid": 50483,
+   "title": "A Retirada da Laguna/VIII",
+   "words": 191,
+   "band": "medio",
+   "sha256": "68f72592082b32b9f463447f67f16bfe3c9d241b3c029323c983b5f362740fd0"
+  },
+  {
+   "id": "xv-0022",
+   "pageid": 119046,
+   "revid": 509873,
+   "title": "A órfã na sepultura",
+   "words": 141,
+   "band": "curto",
+   "sha256": "cfd1eabccb6b2c1a098571e6aea5ec7cc95422a66d1678cf85b99c86bf513447"
+  },
+  {
+   "id": "xv-0023",
+   "pageid": 244079,
+   "revid": 525991,
+   "title": "Os Luso-Arabes/II-IX",
+   "words": 87,
+   "band": "curto",
+   "sha256": "325d9330083eef800a161894178dd3d025e097b2fa64972896f54d3d8d6726ae"
+  },
+  {
+   "id": "xv-0024",
+   "pageid": 124075,
+   "revid": 202224,
+   "title": "Uma Família Ingleza/V",
+   "words": 226,
+   "band": "medio",
+   "sha256": "35e32f4927319fec0dfdbf96e38de60e11c916b3466236326c44605b944760e1"
+  },
+  {
+   "id": "xv-0025",
+   "pageid": 51216,
+   "revid": 116055,
+   "title": "Os Noivos/III",
+   "words": 83,
+   "band": "curto",
+   "sha256": "0a164c2abafb784ea293f7b62dd7ff935cac911175d265be3cce827672f1cb8d"
+  },
+  {
+   "id": "xv-0026",
+   "pageid": 32800,
+   "revid": 81615,
+   "title": "Galeria dos Brasileiros Ilustres/Visconde de Pedra Branca",
+   "words": 520,
+   "band": "medio",
+   "sha256": "04349477b8fca3102d866b2ed10ca4749db0d6f78e0c60f21f0773488fc317ed"
+  },
+  {
+   "id": "xv-0027",
+   "pageid": 138355,
+   "revid": 544886,
+   "title": "Críton",
+   "words": 536,
+   "band": "medio",
+   "sha256": "54713af099b2798d73491522afee3affeb534d787ad7352257984a7354313e32"
+  },
+  {
+   "id": "xv-0028",
+   "pageid": 16028,
+   "revid": 316568,
+   "title": "O Coruja/II/VII",
+   "words": 166,
+   "band": "medio",
+   "sha256": "cdcd31eec106c7d737e59ae31d5a375935ad227532217aaa876803dc35454cba"
+  },
+  {
+   "id": "xv-0029",
+   "pageid": 213361,
+   "revid": 455536,
+   "title": "A Verdadeira Cabala por Dun Aryeh (Grupo Alufim Azus D'Kedusha)/História - Os alunos que estudam filosofia",
+   "words": 91,
+   "band": "curto",
+   "sha256": "cec40fd64f266ad10c9e07da417d732eab97597f21711c31d6701b84db3ca449"
+  },
+  {
+   "id": "xv-0030",
+   "pageid": 254540,
+   "revid": 555259,
+   "title": "Chuang Tzŭ (Giles)/Capítulo 31. O velho pescador",
+   "words": 255,
+   "band": "medio",
+   "sha256": "1562bb36bf563b7dc9ff35e83d00b875120381f287afbee13d8985a7addc0d83"
+  },
+  {
+   "id": "xv-0031",
+   "pageid": 30420,
+   "revid": 76231,
+   "title": "Novidades",
+   "words": 131,
+   "band": "curto",
+   "sha256": "2350115cc5bb11e0d33d84b0c4cbe19a20dbdd8219e01fa991bc55fd41322846"
+  },
+  {
+   "id": "xv-0032",
+   "pageid": 11383,
+   "revid": 394966,
+   "title": "Protocolo Modificativo ao Acordo Ortográfico da Língua Portuguesa",
+   "words": 110,
+   "band": "curto",
+   "sha256": "85578ebddb63f3e3d9e68187ad4f6ec75a98827b33bceb6dedafa6a68cf1418a"
+  },
+  {
+   "id": "xv-0033",
+   "pageid": 117128,
+   "revid": 186090,
+   "title": "A Casadinha de Fresco/II",
+   "words": 96,
+   "band": "curto",
+   "sha256": "fc81dd0957f078964a0f557a68543cd5a024dbc2e7389134758ac7ff3b1966af"
+  },
+  {
+   "id": "xv-0034",
+   "pageid": 20864,
+   "revid": 57809,
+   "title": "História do Futuro/I/XII",
+   "words": 894,
+   "band": "longo",
+   "sha256": "6f9db40668639120ef904ccfe6ebcb0230d9f71a1689407f60b68c329f1df633"
+  },
+  {
+   "id": "xv-0035",
+   "pageid": 143094,
+   "revid": 261353,
+   "title": "Ato Complementar Número Sete",
+   "words": 309,
+   "band": "medio",
+   "sha256": "50eea75211833d9226a468c9186db403e3084fc022635ef854e11edb26a1e28b"
+  },
+  {
+   "id": "xv-0036",
+   "pageid": 183654,
+   "revid": 348596,
+   "title": "Memória sobre a ilha Terceira/V/IV/VI",
+   "words": 365,
+   "band": "medio",
+   "sha256": "78619933c06991a5b8faf5e8f1a6a89cd68606c456b4dc79faa649805d68babc"
+  },
+  {
+   "id": "xv-0037",
+   "pageid": 244073,
+   "revid": 525984,
+   "title": "Os Luso-Arabes/II-III",
+   "words": 336,
+   "band": "medio",
+   "sha256": "de4d92f7a591ac4a54aa5d689e6c25d158770984ceaf949c4a154cbc95d6b0e3"
+  },
+  {
+   "id": "xv-0038",
+   "pageid": 213432,
+   "revid": 455607,
+   "title": "A Verdadeira Cabala por Dun Aryeh (Grupo Alufim Azus D'Kedusha)/A Bênção de Menashe e Ephraim",
+   "words": 80,
+   "band": "curto",
+   "sha256": "47643d083524cd036d4d5c0d4b5dd547cdbf5f110eef138d7274a3a2804f3ddc"
+  },
+  {
+   "id": "xv-0039",
+   "pageid": 17101,
+   "revid": 48615,
+   "title": "A Dama do Pé-de-Cabra/II/II",
+   "words": 181,
+   "band": "medio",
+   "sha256": "57674fd6d356b722cf2cfdf0420f4659892a3ec1fcb5bc463293343747d98924"
+  },
+  {
+   "id": "xv-0040",
+   "pageid": 30988,
+   "revid": 77088,
+   "title": "Lágrimas Abençoadas/III/XXIV",
+   "words": 803,
+   "band": "longo",
+   "sha256": "6e5573c912b4dbbc2f0b8924fadf228f7c6e0181716a195012d9e6ef8ead11de"
+  },
+  {
+   "id": "xv-0041",
+   "pageid": 14436,
+   "revid": 43108,
+   "title": "Cartas Chilenas/IV",
+   "words": 141,
+   "band": "curto",
+   "sha256": "1972811d7bf53415f66bb4bad5bdcb7888a6a2c5666b72e881bcea4e86eb27d8"
+  },
+  {
+   "id": "xv-0042",
+   "pageid": 16307,
+   "revid": 238575,
+   "title": "A Condessa Vésper/As memórias de um condenado",
+   "words": 822,
+   "band": "longo",
+   "sha256": "c9560f66a5135018615e6196d85e51512d5382a975ed87391d43d29274554ed6"
+  },
+  {
+   "id": "xv-0043",
+   "pageid": 51244,
+   "revid": 116114,
+   "title": "A Filha de Maria Angu/III",
+   "words": 84,
+   "band": "curto",
+   "sha256": "18c6d5f40263e5a9f344733ece6f5c78a236e20ea7ad63f01691fc9c43b1a3db"
+  },
+  {
+   "id": "xv-0044",
+   "pageid": 254537,
+   "revid": 555256,
+   "title": "Chuang Tzŭ (Giles)/Capítulo 28. Independência",
+   "words": 221,
+   "band": "medio",
+   "sha256": "2cc45fee4e227917f1cae8e791320496fb167278031a5039f86ca98f9b3ed3c2"
+  },
+  {
+   "id": "xv-0045",
+   "pageid": 39058,
+   "revid": 95726,
+   "title": "O pinheiro ambicioso",
+   "words": 285,
+   "band": "medio",
+   "sha256": "65b220d589a1953d6205f684de77c223cb08a305bb78204ec77213ad425c44a2"
+  },
+  {
+   "id": "xv-0046",
+   "pageid": 2321,
+   "revid": 10657,
+   "title": "Ubirajara/II",
+   "words": 361,
+   "band": "medio",
+   "sha256": "a75bb6cffc74097355a146c448c3f17b18f1b0c0227e11a28483902d847587b7"
+  },
+  {
+   "id": "xv-0047",
+   "pageid": 258698,
+   "revid": 565288,
+   "title": "Medida Provisória nº 869, de 27 de Dezembro de 2018",
+   "words": 87,
+   "band": "curto",
+   "sha256": "bc2e3c86016c8573c98a747ebe71c4ed25aac70944639da6441b68baa3b4f4be"
+  },
+  {
+   "id": "xv-0048",
+   "pageid": 5355,
+   "revid": 190977,
+   "title": "O Pólo",
+   "words": 83,
+   "band": "curto",
+   "sha256": "ee7edf7044998eb7c6de67fd6ce50a017d6daf721a6d9356ff71778cbf368e6a"
+  },
+  {
+   "id": "xv-0049",
+   "pageid": 30391,
+   "revid": 76202,
+   "title": "Cada raça tem um calino",
+   "words": 90,
+   "band": "curto",
+   "sha256": "482361f5562e77105c7094c871b8900d80defb578649b35d454ede9362745451"
+  },
+  {
+   "id": "xv-0050",
+   "pageid": 15967,
+   "revid": 46633,
+   "title": "O Homem/XIX",
+   "words": 144,
+   "band": "curto",
+   "sha256": "fdc707c18286d7768b3f9e3387d0f5a5dcdf72801f3108fb0a2cb669a105d3f5"
+  },
+  {
+   "id": "xv-0051",
+   "pageid": 118012,
+   "revid": 187756,
+   "title": "Carta de Poder de D. João III a Martim Afonso de Sousa",
+   "words": 449,
+   "band": "medio",
+   "sha256": "064aabf5800f7837c84d12f1676804454e0b0d186ba56bc546e132a487aef7ac"
+  },
+  {
+   "id": "xv-0052",
+   "pageid": 7991,
+   "revid": 257462,
+   "title": "Refutação de todas as heresias/I/XXIII",
+   "words": 502,
+   "band": "medio",
+   "sha256": "d780e3abdfb7559d83e442903e5494449e3037e2272a29d7e9e98f82e7f0f4a6"
+  },
+  {
+   "id": "xv-0053",
+   "pageid": 142584,
+   "revid": 546956,
+   "title": "História da Mitologia/XXVII",
+   "words": 847,
+   "band": "longo",
+   "sha256": "d89e27d06a0a2eb94de675aed42c7241b28e420f6ef56c1d1392a700d01fe63e"
+  },
+  {
+   "id": "xv-0054",
+   "pageid": 11955,
+   "revid": 35643,
+   "title": "Rufina (VII)",
+   "words": 535,
+   "band": "medio",
+   "sha256": "fe84e3fc5dc101045735dfd38fa754f0268922f449931f025e860af41a123d50"
+  },
+  {
+   "id": "xv-0055",
+   "pageid": 2328,
+   "revid": 10655,
+   "title": "Ubirajara/VIII",
+   "words": 229,
+   "band": "medio",
+   "sha256": "f25634dfe379ef393564b81238127e702c03ba60bba2120c33cc55f3a42c1080"
+  },
+  {
+   "id": "xv-0056",
+   "pageid": 15525,
+   "revid": 46044,
+   "title": "Os Dois Amores/XXXV",
+   "words": 161,
+   "band": "medio",
+   "sha256": "cc44a744fd0277d9b9b924f050b45d7418f7d19a428f3bfe33c911ab9f9ee7e5"
+  },
+  {
+   "id": "xv-0057",
+   "pageid": 118011,
+   "revid": 461436,
+   "title": "Carta de Grandes Poderes de D. João III a Martim Afonso de Sousa",
+   "words": 780,
+   "band": "medio",
+   "sha256": "d3482a3cb43aedfefd4f2e99ade5841bda01e68d6bf7ca5de523f3f1f674ec90"
+  },
+  {
+   "id": "xv-0058",
+   "pageid": 17442,
+   "revid": 49387,
+   "title": "O Brasil Anedótico/CCL",
+   "words": 258,
+   "band": "medio",
+   "sha256": "1fb01b81349600d6cc4a085b679d660f4bdbd91b2372582032f7a2e4d9c037ca"
+  },
+  {
+   "id": "xv-0059",
+   "pageid": 16457,
+   "revid": 47238,
+   "title": "O Primo Basílio/III",
+   "words": 682,
+   "band": "medio",
+   "sha256": "58fffdbff74431ab1d44ead7c268a70b25d09d531335acf38c0ec9817af8197b"
+  },
+  {
+   "id": "xv-0060",
+   "pageid": 37283,
+   "revid": 349907,
+   "title": "Constituição do estado do Rio Grande do Sul/IV",
+   "words": 120,
+   "band": "curto",
+   "sha256": "6bf9e233b7d970cb2402dd01b60e08369688aefa8d306caf1fa6b43a883c5061"
+  },
+  {
+   "id": "xv-0061",
+   "pageid": 9763,
+   "revid": 29658,
+   "title": "Os Sertões/A Luta/II",
+   "words": 653,
+   "band": "medio",
+   "sha256": "e60967544a90188d019866abac90fde380830862010cbd9fe87d63e23bfec4e4"
+  },
+  {
+   "id": "xv-0062",
+   "pageid": 16456,
+   "revid": 47237,
+   "title": "O Primo Basílio/II",
+   "words": 150,
+   "band": "curto",
+   "sha256": "664741d9e8cb04ad3fa4cb48d8ef69ef50423829812abb98c4f8f970c6b1423e"
+  },
+  {
+   "id": "xv-0063",
+   "pageid": 15931,
+   "revid": 508847,
+   "title": "O Mulato (edição posterior)/V",
+   "words": 240,
+   "band": "medio",
+   "sha256": "c8b0737e3e3d3a4cac9249ed1f0fd6b80a3d2378b9ea1769bdcd26ff7e5a514c"
+  },
+  {
+   "id": "xv-0064",
+   "pageid": 15994,
+   "revid": 46648,
+   "title": "Filomena Borges/VII",
+   "words": 463,
+   "band": "medio",
+   "sha256": "397c73a264694e97425a8cf76d92b095230455b981381b86eabfc7ddaf4f1c0d"
+  },
+  {
+   "id": "xv-0065",
+   "pageid": 21433,
+   "revid": 263271,
+   "title": "Violeta",
+   "words": 430,
+   "band": "medio",
+   "sha256": "ee4bb9a972881941e39faa20073ecaae7a2c45084258d253de00cbed31e896c3"
+  },
+  {
+   "id": "xv-0066",
+   "pageid": 36396,
+   "revid": 92309,
+   "title": "Lei Federal do Brasil 8078 de 1990/VI",
+   "words": 137,
+   "band": "curto",
+   "sha256": "494d975def64f341d6b5c4c8b77ed043af36a2fc51c84577db5ddacc673e3f0e"
+  },
+  {
+   "id": "xv-0067",
+   "pageid": 252262,
+   "revid": 548956,
+   "title": "I TÓPICO",
+   "words": 365,
+   "band": "medio",
+   "sha256": "64578eb1019a851fd0c0dd6d82326b2cbb4cc9960de873a036cef49b544f1495"
+  },
+  {
+   "id": "xv-0068",
+   "pageid": 11962,
+   "revid": 35650,
+   "title": "Um Homem Perfeito (II)",
+   "words": 170,
+   "band": "medio",
+   "sha256": "afadb4512f7b816d6e0a3b53d0630d1ed999d17ae1bbe1f263dbb7bc9aaa8d7c"
+  },
+  {
+   "id": "xv-0069",
+   "pageid": 16027,
+   "revid": 316567,
+   "title": "O Coruja/II/VI",
+   "words": 463,
+   "band": "medio",
+   "sha256": "910df4a72678380e976e0241b34d89b7ed3a01c1bfd90b7c0409bc6f454620eb"
+  },
+  {
+   "id": "xv-0070",
+   "pageid": 9690,
+   "revid": 29507,
+   "title": "Os Sertões/O Homem/V",
+   "words": 210,
+   "band": "medio",
+   "sha256": "4e4927488e956de86bba15ef54e6448918a832f5b399c6a28f31cd6cd623aa05"
+  },
+  {
+   "id": "xv-0071",
+   "pageid": 7956,
+   "revid": 249946,
+   "title": "Viagem de um Vencido",
+   "words": 246,
+   "band": "medio",
+   "sha256": "c3d382c779e518afbcc4921241a623b7b730d672ca93e292d249210e88e7333f"
+  },
+  {
+   "id": "xv-0072",
+   "pageid": 243247,
+   "revid": 523951,
+   "title": "Guia e Manual do Cultivador/II/II-IX",
+   "words": 82,
+   "band": "curto",
+   "sha256": "68d8860dbe457094741974574b6de889831d8c6c36e283cf97072abb53692a34"
+  },
+  {
+   "id": "xv-0073",
+   "pageid": 20048,
+   "revid": 54323,
+   "title": "Paulo/XVIII",
+   "words": 787,
+   "band": "medio",
+   "sha256": "36accfe1a0a50ecd20e499b5c817600f8f884ce72b12e833cac8dfa2cd84e80c"
+  },
+  {
+   "id": "xv-0074",
+   "pageid": 3914,
+   "revid": 329159,
+   "title": "Lei Complementar Estadual do Ceará 18 de 1999",
+   "words": 140,
+   "band": "curto",
+   "sha256": "fdc06a9793fbf8c351735b3ac908742c9488190eab7bbaab46acf0fa52ea6ea3"
+  },
+  {
+   "id": "xv-0075",
+   "pageid": 9445,
+   "revid": 27640,
+   "title": "Voto facultativo",
+   "words": 549,
+   "band": "medio",
+   "sha256": "2ab3a3d17a5439ead6b0b84e370ec0100b54b63ff893752c6a8a4adc41247333"
+  },
+  {
+   "id": "xv-0076",
+   "pageid": 134473,
+   "revid": 332527,
+   "title": "Decreto Federal do Brasil 5296 de 2004",
+   "words": 230,
+   "band": "medio",
+   "sha256": "b8473bffc4122b3b5e68936f975b47d491677cf577a47aa620065a737d37bdd7"
+  },
+  {
+   "id": "xv-0077",
+   "pageid": 15887,
+   "revid": 46489,
+   "title": "O moço loiro/VII",
+   "words": 387,
+   "band": "medio",
+   "sha256": "0564e96c24634459ae910a64df40851cc228dc16eeab174c67e1a471140763d0"
+  },
+  {
+   "id": "xv-0078",
+   "pageid": 28970,
+   "revid": 263217,
+   "title": "Conto de Fadas",
+   "words": 537,
+   "band": "medio",
+   "sha256": "28f955e1d8d9eaeddb1da1dff0531409dc8b68ad054d3f16646babc573404b67"
+  },
+  {
+   "id": "xv-0079",
+   "pageid": 186774,
+   "revid": 455413,
+   "title": "Tradução:Relato de Contos por Rebbe Nachman de Breslov/3",
+   "words": 175,
+   "band": "medio",
+   "sha256": "0d09b9356666d419869150e85f7504b36deb879c2f3a84664c2d027edbca2281"
+  },
+  {
+   "id": "xv-0080",
+   "pageid": 31981,
+   "revid": 80375,
+   "title": "Por Quê ?",
+   "words": 301,
+   "band": "medio",
+   "sha256": "dc86cabac0a22735c559d068f7fe77ae5b4a9d8f5631242686c411d2115d27d0"
+  },
+  {
+   "id": "xv-0081",
+   "pageid": 48309,
+   "revid": 249788,
+   "title": "Diário Íntimo (Lima Barreto)",
+   "words": 158,
+   "band": "medio",
+   "sha256": "43bdfe50e5f659966e3a322467d035320977e070f620e154f422199c4872de0a"
+  },
+  {
+   "id": "xv-0082",
+   "pageid": 21564,
+   "revid": 59811,
+   "title": "Vida do Padre José de Anchieta/IV/VII",
+   "words": 241,
+   "band": "medio",
+   "sha256": "d0f6ee4411c2761802a3e6b014fc052af5a8bcc2592c82ef4bf36eb070c463ef"
+  },
+  {
+   "id": "xv-0083",
+   "pageid": 133646,
+   "revid": 230274,
+   "title": "História da Origem e Estabelecimento da Inquisição em Portugal (grafia atualizada-a)/Tomo III",
+   "words": 719,
+   "band": "medio",
+   "sha256": "5d1678a24522fad843080fe9ac205f5207be830df11ec816febafa37498a4980"
+  },
+  {
+   "id": "xv-0084",
+   "pageid": 31848,
+   "revid": 79876,
+   "title": "Galeria dos Brasileiros Ilustres/Fr. Francisco do Monte Alverne",
+   "words": 278,
+   "band": "medio",
+   "sha256": "ee133e7c6d9ec0240c85d49c411e6a87d48cd02adab8b6263bb945ed82d6b109"
+  },
+  {
+   "id": "xv-0085",
+   "pageid": 8302,
+   "revid": 414098,
+   "title": "Caim (Ruy Barbosa)",
+   "words": 138,
+   "band": "curto",
+   "sha256": "98714b9edbeb1dc7026bf40be3c484cfe32d1ba8ac801037594b4b5347b48169"
+  },
+  {
+   "id": "xv-0086",
+   "pageid": 15534,
+   "revid": 46053,
+   "title": "Os Dois Amores/XLIV",
+   "words": 284,
+   "band": "medio",
+   "sha256": "7177e191d23aa274e9d30189e70d1846f04d05a0877064bea078eab1b03df313"
+  },
+  {
+   "id": "xv-0087",
+   "pageid": 29096,
+   "revid": 530328,
+   "title": "O Gramático",
+   "words": 145,
+   "band": "curto",
+   "sha256": "27ef074310b5eb8359df5595ef3bc0714c4ac852e16c0fd78e464b027ee82076"
+  },
+  {
+   "id": "xv-0088",
+   "pageid": 39060,
+   "revid": 95728,
+   "title": "João e os seus camaradas",
+   "words": 95,
+   "band": "curto",
+   "sha256": "c823ee761b4755213b13a6717e5aafa4d8359e3345b4c0ad39282defcc67124e"
+  },
+  {
+   "id": "xv-0089",
+   "pageid": 15940,
+   "revid": 508855,
+   "title": "O Mulato (edição posterior)/XIV",
+   "words": 165,
+   "band": "medio",
+   "sha256": "1609c8b33186bc32f2b768be93bba1bcd8f3aee260335ffd5651eb3a5e3049ce"
+  },
+  {
+   "id": "xv-0090",
+   "pageid": 17735,
+   "revid": 108508,
+   "title": "A Condessa Vésper/XLIV",
+   "words": 559,
+   "band": "medio",
+   "sha256": "54b78fca7c591f938858beeffb6d9875690f940b773ddb6bda7e46d80f0252ae"
+  },
+  {
+   "id": "xv-0091",
+   "pageid": 37282,
+   "revid": 93259,
+   "title": "Constituição do estado do Rio Grande do Sul/III",
+   "words": 123,
+   "band": "curto",
+   "sha256": "2120f08ccfb5ad96742636881092191d39100fb719a90f7aff1097eb554a43a3"
+  },
+  {
+   "id": "xv-0092",
+   "pageid": 138991,
+   "revid": 498924,
+   "title": "Contos de Andersen/O tronco voador",
+   "words": 473,
+   "band": "medio",
+   "sha256": "081c772b9613ab3ecec0c938dd8546ffedce40f2126d332e421fcb965d014761"
+  },
+  {
+   "id": "xv-0093",
+   "pageid": 121204,
+   "revid": 394280,
+   "title": "Gética",
+   "words": 171,
+   "band": "medio",
+   "sha256": "ef781e03ac42788a58035c168af76e855fc68e25d66be46cff207cdc772c7378"
+  },
+  {
+   "id": "xv-0094",
+   "pageid": 182063,
+   "revid": 344985,
+   "title": "Questão de vaidade/II",
+   "words": 368,
+   "band": "medio",
+   "sha256": "4ca231296d8406ed754cb713bb081ef66c50e28c6e1d99673563491f1685fc72"
+  },
+  {
+   "id": "xv-0095",
+   "pageid": 192272,
+   "revid": 414192,
+   "title": "A escusa",
+   "words": 214,
+   "band": "medio",
+   "sha256": "c2e18aba1dafa4d83b5768f1e2522221bd7ffb0d7942376d77fb8896cf41203f"
+  },
+  {
+   "id": "xv-0096",
+   "pageid": 32838,
+   "revid": 332529,
+   "title": "Decreto Federal do Brasil 6339 de 2008",
+   "words": 145,
+   "band": "curto",
+   "sha256": "e61cdee28c787d3dc2eeaab532a0ba4882561c96c78962d06f2a483455225581"
+  },
+  {
+   "id": "xv-0097",
+   "pageid": 30368,
+   "revid": 76179,
+   "title": "Carta de um pai de família ao doutor chefe de polícia",
+   "words": 728,
+   "band": "medio",
+   "sha256": "799520003f52f3b222f317feaab82c7a6b0ec1ce91f8f437ccc7d4b748b6c77f"
+  },
+  {
+   "id": "xv-0098",
+   "pageid": 17102,
+   "revid": 48616,
+   "title": "A Dama do Pé-de-Cabra/II/III",
+   "words": 325,
+   "band": "medio",
+   "sha256": "58db9963d4edb4941eace5dc5c4795eb5894b4f0b282f5cd1faf6474871522ce"
+  },
+  {
+   "id": "xv-0099",
+   "pageid": 11957,
+   "revid": 35645,
+   "title": "Um Grande Egoísta",
+   "words": 378,
+   "band": "medio",
+   "sha256": "08b2dbc4f89503f5d7341dc887c3c6714c05cdc64556b3b7206bba9b595160f8"
+  },
+  {
+   "id": "xv-0100",
+   "pageid": 33985,
+   "revid": 84714,
+   "title": "Dona Guidinha do Poço/IV/VII",
+   "words": 228,
+   "band": "medio",
+   "sha256": "dc569a9a14d03341ed04d7c2b7f0bc6994dcff74478656b7498a3cdea930270f"
+  }
+ ]
+}

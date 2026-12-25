@@ -49,6 +49,21 @@
    "listed": 5,
    "sha256": "99f8c388e62ed526ba9b935c7da7882f74513acee2625bfa49a8a00d6a0edb72",
    "not_quotations": []
+  },
+  {
+   "sets": [
+    "cross-source-2"
+   ],
+   "read_on": "2026-12-25",
+   "listed": 101,
+   "sha256": "1ebd2dd8ff07390c4da7a2e6a6c8ad562dc03cbed8b554acb04a9236f90e48a2",
+   "not_quotations": [
+    "xv-0034:2451",
+    "xv-0059:1513",
+    "xv-0073:243",
+    "xv-0088:176",
+    "xv-0098:206"
+   ]
   }
  ]
 }
