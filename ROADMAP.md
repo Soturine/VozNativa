@@ -519,6 +519,11 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] o deslize em começo de oração ("para mim fazer isso, preciso de ajuda") deixa de ser apontado
 - [ ] para a estável: revisão humana cega, holdout independente
 
+## v0.37.0 — release candidate `0.37.0rc1` (`docs/releases/v0.37/`)
+- [x] aviso de mudança de tempo verbal só quando a frase conta, no presente, um acontecimento da mesma cena passada
+- [ ] a mudança sem marca nenhuma ("Ana abriu a porta. O vento entra forte.") deixa de ser apontada
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## Research track — Optional Model / Adapter
 - [x] arquitetura e gates documentados
 - [ ] candidate generation + reranking

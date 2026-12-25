@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.37.0rc1 — release candidate (2026-12-25; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.37/EXECUTION_STATE.md`; plans frozen before each measure in `PLAN.md`, `PLAN_2.md` and `PLAN_3.md`; results in `AUDIT.md`; the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Changed
+- `diagnose`: "narration switches from preterite to present" is named only when the sentence tells an event of the same past scene ("Davi vendeu o hotel. Em 1946 Davi se casa com uma pianista."). It is no longer named for a description ("O município foi criado em 1990. Faz limite com três cidades.") nor for a word that is not a verb in the present ("durante", "não"). It was, and still is, only a suggestion.
+
+### Measured
+- Two conferences on Wikipedia articles and talk pages, every warning read and labelled before any result was counted. The first failed: 6 of 13 right warnings kept, under the 60% asked. The second, on pages nobody had opened for this warning, met every criterion: 296 of 296 false ones gone; 11 of 16 right ones kept; 51 of the 60 kept that were read are right. No new warning, and nothing else changes in the diagnosis.
+- The second reading was only partly blind: near the end of the list, its order gave away which warnings the new rule keeps. In the mixed part, 13 of 17 kept are right.
+- Ten sets already read: no error type changed; offline campaign 4,691 rows, none lost.
+
+### Not included
+- A switch with no mark of time and no repeated subject ("Ana abriu a porta. O vento entra forte.") is no longer named.
+
 ## 0.36.0rc1 — release candidate (2026-12-25; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.36/EXECUTION_STATE.md`; plans frozen before each measure in `PLAN.md` and `PLAN_2.md`; results in `AUDIT.md`; the cumulative promise matrix in `PROMISE_MATRIX.md`.
