@@ -44,7 +44,28 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 | T4 | P0 | leitura das passagens e conferência: código congelado contra o novo, uma vez | DONE | todos os critérios cumpridos ([AUDIT](AUDIT.md)) |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | pacote pronto: [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado; o T1 não o substitui |
-| E1 | P0 | qualificação final, CI manual, merge, tag, pre-release e página | IN_PROGRESS | — |
+| E1 | P0 | qualificação final, CI manual, merge, tag, pre-release e página | DONE | ver "Encerramento" |
+
+## Encerramento (25/12/2026)
+
+Versão publicada como candidata. A Latest continua `v0.10.0`.
+
+| Item | Estado |
+|---|---|
+| Merge | PR #34 → `main` `058f12f`; a diferença para a cabeça conferida pela CI manual #155 (8/8, `43bdb1c`) está só em caminhos de evidência |
+| Tag e pre-release | `v0.29.0rc1` em `058f12f`; não há `0.28` |
+| Página | publicada em `058f12f` e conferida no ar |
+| Branches e PRs | branch da rodada apagada (remota e local); as duas worktrees removidas; nenhum PR aberto |
+| Conjuntos | `cross-voices-2`, `cross-source-2` e `source-random` passam a ser desenvolvimento |
+
+Pendências herdadas:
+
+1. **Revisão humana cega** e **holdout independente** (H1, H2): dependem de pessoas e separam a candidata da 1.0. O pacote está pronto em [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md).
+2. **Trecho estrangeiro no meio de uma frase em português**, sem aspas: um erro posto nele ainda é corrigido (40 de 56, na v0.25). Primeiro item da próxima rodada, porque é a última correção automática conhecida que altera texto alheio.
+3. **`compare` na citação que atravessa parágrafos:** sem proteção; reprovado duas vezes na v0.28.
+4. **Dois falsos alarmes com correção automática**, um caso cada: "serem os homens homens" e "daqui há de levar".
+5. **Dois tracinhos (`″`) no lugar da aspa** e a aspa de abrir no fim da frase, comuns na Global Voices.
+6. **Um sinal solto entre espaços**, a **correção recusada que derruba as outras** e os padrões herdados: itens 3, 5 e 6 da [v0.27](../v0.27/EXECUTION_STATE.md#encerramento-24122026), sem mudança.
 
 ## Log
 
@@ -55,3 +76,4 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 - 25/12/2026: T1 e T4, leitura do segundo conjunto dirigido do Wikisource: 101 passagens, 5 que não são citação. Os três conjuntos estão lidos e registrados; nenhum foi medido até este commit.
 - 25/12/2026: T4. Conferência única nos três conjuntos: 178 de 178 citações saem iguais (eram 40), 18 de 2.364 correções em prosa perdidas, nenhum resultado do `compare` muda. A T3 entra na versão.
 - 25/12/2026: qualificação local em `43bdb1c`: tudo passa, menos `review:pty`, que não roda aqui. CI manual #155 no mesmo commit, 8/8; registrada em `evals/qualification/external.json`. PR #34.
+- 25/12/2026: merge `058f12f` (PR #34); tag `v0.29.0rc1` e pre-release publicadas; página atualizada; branch e worktrees removidas; seção "Encerramento" registrada.
