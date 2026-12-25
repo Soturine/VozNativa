@@ -10,11 +10,19 @@ DESCRIBES = ("O município foi criado em 1990. Faz limite com três cidades.", "
              "O filme foi lançado em 2011. O filme faz parte de uma trilogia iniciada em 2008.", "A banda gravou o disco. Atualmente, ela toca em festas.",
              "A ponte foi erguida em 1950. A ponte, reformada em 1988, é classificada como histórica.", "O clube venceu a copa. Desde 2002, disputa a segunda divisão.",
              "O sino foi fundido em 1870. O campo, descoberto em 1988, é classificado como raro.", "Ele nasceu no porto. É o filho mais velho da casa.",
-             "O bairro cresceu muito. Quando chove, a água entra nas casas.", "O aparelho chegou ontem. Ele vem de fábrica com dois cabos.")
+             "O bairro cresceu muito. Quando chove, a água entra nas casas.", "O aparelho chegou ontem. Ele vem de fábrica com dois cabos.",
+             "O curso começou pequeno. O programa, fundado em 1988, realiza trocas entre duas escolas.",
+             "Ele escreveu três ensaios. Em Notas do Campo (1922) ele faz uma crítica à teoria.",
+             "O barco foi entregue ontem. Ele chega aos 23 nós em velocidade máxima.",
+             "O santo viveu na serra. A festa é em julho, mas em 27 de julho é celebrado também na vila.",
+             "O museu abriu as portas. O museu integra a rede de casas históricas.",
+             "Marta sai de casa e o carro quebrou. No dia seguinte, Marta encontra a chave.")
 SWITCH = ("Ana abriu a porta. Ana entra na sala e acende a luz.", "Davi vendeu o hotel. Em 1946 Davi se casa com uma pianista.",
           "O rei morreu na praia. No ano seguinte, o filho assume o trono.", "O senado chamou o general do exílio. Ele escolhe um velho amigo como ajudante.",
           "A lei criou a vila. Em 1876, a vila é elevada a cidade.", "O jornal fechou as portas. Pouco depois, surge uma revista no mesmo prédio.",
-          "O tenente voltou da guerra. Dois meses depois, é transferido para o norte.", "Ela passou a juventude no interior. Os músicos visitam a cantora em 1993.")
+          "O tenente voltou da guerra. Dois meses depois, é transferido para o norte.", "Ela passou a juventude no interior. Os músicos visitam a cantora em 1993.",
+          "Ela estreou no palco em 2004. Em 2006, a atriz interpreta uma rainha.", "O grupo lançou um disco. Em 22 de maio, lança mais um.",
+          "O teatro fechou por um ano. Em novembro, o prefeito organiza uma festa.", "O porto cresceu. Com a obra, a vila passa a receber navios maiores.")
 
 
 def _named(text, context=None):
