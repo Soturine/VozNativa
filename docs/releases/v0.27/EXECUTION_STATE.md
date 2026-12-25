@@ -76,3 +76,5 @@ Rodada uma vez em `news-fifteenth` e `mixed-quotes`, código congelado (`9a81369
 - 24/12/2026: página e README publicados pela PR #31 (`820b13a`), a pedido do mantenedor, e trazidos de volta para esta branch.
 - 24/12/2026: T3a, terceira tentativa em `56f2996`. Um acerto no desenvolvimento, registrado no [PLAN_3](PLAN_3.md) antes de qualquer conjunto novo ser listado.
 - 24/12/2026: T4. Conferência única nos cinco conjuntos novos. A T3a cumpre todos os critérios; a T3b falha no 3 e é retirada em `8ee2619`. O código que restou foi medido de novo nos cinco.
+- 24/12/2026: a qualificação local reprovou o pacote: três testes cobravam arquivos de `voznativa/`, que a suíte contra o wheel não tem. A CI #152 foi cancelada, os testes foram ajustados (`041638f`) e o pacote passou.
+- 24/12/2026: CI manual #153 em `041638f`, 8/8; registrada em `evals/qualification/external.json`. PR #32.
