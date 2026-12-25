@@ -53,3 +53,4 @@ O da v0.22: três ou mais falsos alarmes, correção automática que estraga tex
 - 25/12/2026: T3 em `63ed208`: 332 das 1.230 correções retiradas no desenvolvimento, todas de repetição intencional. Suíte: 2.041 passam, 3 pulados.
 - 25/12/2026: T4. As 1.184 correções da conferência lidas e registradas em `f7a704e`: 393 são do texto. O código novo poupa 295 (75,1%; o mínimo era 90%), e 98 das 874 correções que ainda faz estragam texto certo (11,2%; o máximo era 2%). A regra sai em `2b31fa4`, sem ajuste.
 - 25/12/2026: releitura das correções mantidas no desenvolvimento: a estimativa de 1,3% de dano estava errada (ver [AUDIT](AUDIT.md)).
+- 25/12/2026: CI manual #156 em `a92cca1`, 8/8. Suíte local: 2.038 passam, 3 pulados.
