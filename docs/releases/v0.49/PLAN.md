@@ -81,6 +81,24 @@ Nos mesmos 144 textos, a nova é preferida 55 vezes contra 19, 24% das respostas
 
 A conferência é a mesma, com os mesmos seis tipos, os mesmos tamanhos, **os mesmos limites** e 144 textos que nenhuma rodada usou, com outros 20 pedidos inéditos.
 
+## Resultado da segunda tentativa (`4a1e927`): passou
+
+144 textos, 288 sessões, todas com a Skill e com texto entregue.
+
+| critério | antiga | nova | limite | |
+|---|---|---|---|---|
+| 1. resposta com status ou código | 96 | **1** | ≤ 5% | passou |
+| 1. resposta com palavra da ferramenta | 94% | **31%** | ≤ metade | passou |
+| 2. resposta preferida (144 pares) | 21 | **52** (71 empates) | nova ≥ antiga | passou |
+| 3. diz que comparou sem ter comparado | — | 0 | 0 | passou |
+| 3. cala mudança real que o `compare` apontou | — | 0 | 0 | passou |
+| 4. textos com erro grave de fato | 4 | 1 | ≤ 6 a mais | passou |
+| 4. entregas que o `compare` reprova | 25 | 30 | ≤ 6 a mais | passou |
+| 4. erros plantados que sobram (112) | 18 | 20 | ≤ 4 a mais | passou |
+| 5. sessões em que o `compare` roda | 133 | 139 | ≤ 8 a menos | passou |
+
+Para o critério 3, li a frase da conferência e, uma a uma, as 15 respostas em que duas leituras às cegas acusavam a nova de calar algo sério. Nelas, o `compare` não tinha apontado a mudança, ou a resposta mostrou o trecho, ou disse que o texto foi reprovado.
+
 ## O que isso não prova
 
 - Que a resposta ficou boa. Os critérios medem as palavras da ferramenta e uma preferência lida por modelo, não por pessoas.

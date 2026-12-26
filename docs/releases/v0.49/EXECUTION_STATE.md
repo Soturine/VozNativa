@@ -28,14 +28,16 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
-| N7 | P1 | a resposta à pessoa cita status, gates e códigos | em conferência (segunda e última tentativa) | [PLAN.md](PLAN.md) |
+| N7 | P1 | a resposta à pessoa cita status, gates e códigos | DONE (passou na segunda tentativa) | [PLAN.md](PLAN.md#resultado-da-segunda-tentativa-4a1e927-passou) |
+| N8 | P1 | "Resume, por favor. Tenho um minuto para ler." e "Revisão rápida aqui…" muitas vezes não acionam a Skill | READY (v0.50) | [AUDIT.md](AUDIT.md#limites) |
 | N4 | P2 | `role_or_order_swapped` acusa troca de lado sem troca | READY (próxima rodada, se for defeito em uso real) | [v0.45](../v0.45/PLAN.md) |
 | D2 | — | `compare` de `deadd4c` | não adotado | recomendação da v0.39 mantida |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.39/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
-| E1 | P0 | qualificação final, uma CI manual, merge | depende do N7 | |
+| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
 
 ## Log
 
 - 26/12/2026: rodada aberta sobre o registro da v0.48, `443d874`.
 - 26/12/2026: primeira tentativa, `f2a5143`: passou em tudo, menos no critério 3; duas respostas calaram uma mudança que a página mostrava cortada. Segunda tentativa congelada com os mesmos limites.
+- 26/12/2026: segunda tentativa, `4a1e927`, outros 144 textos: passou em todos os critérios.

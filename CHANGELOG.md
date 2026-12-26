@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.49.0rc1 — release candidate (2026-12-26; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. There is no 0.48: its change failed the conference twice and left the code (`docs/releases/v0.48/AUDIT.md`). Queue in `docs/releases/v0.49/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `compare --plain`: the same alerts in everyday Portuguese. The first line is the result (IGUAL, REPROVADO, CONFERIR, SEM APONTAMENTO); then what to fix, what to read again, what was left out on request, and the sentence that ends the reply. A long sentence is cut where the two sides differ. The JSON and the exit codes do not change.
+
+### Changed
+- The Skill reads that page and answers the person without statuses, gates or alert codes. When a point is still open, it shows the passage to check and no longer says that nothing changed.
+- The Skill also compares new texts (summaries, messages, plain-language versions), which it sometimes skipped because they are not "an edit".
+
+### Measured
+- 144 texts not used before, 20 new requests, one real session with each version of the Skill: replies with a status or an alert code went from 96 to 1; replies with any word of the tool, from 94% to 31%. Read blind twice, the new reply was preferred 52 times and the old one 21.
+- The delivered text did not get worse beyond the limits set before: 1 text with a serious error of fact against 4, 30 deliveries that `compare` still fails against 25, 20 planted slips left against 18 (of 112).
+- It took four conferences. The first of this round failed because two replies silenced a real change: the page showed only the beginning of a long sentence.
+- Two common requests ("Resume, por favor. Tenho um minuto para ler." and "Revisão rápida aqui: só o que estiver errado.") often do not trigger the Skill (10 of 14 sessions), in both versions.
+
 ## 0.47.0rc1 — release candidate (2026-12-26; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. There is no 0.46: its change failed the conference twice and left the code (`docs/releases/v0.46/AUDIT.md`). Queue in `docs/releases/v0.47/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
