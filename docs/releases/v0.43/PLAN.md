@@ -47,4 +47,25 @@ Textos da metade reservada que não entraram em conferência anterior, sorteados
 
 Se um critério falhar, a mudança que falhou sai ou tem uma segunda tentativa, com textos novos.
 
+## Primeira tentativa: reprovada no critério 6
+
+| critério | 0.42 | nova | limite | |
+|---|---|---|---|---|
+| 1. sessões com comando barrado (56) | 32 | 0 | ≤ 3 | passou |
+| 2. sessões com `compare` | 47 | 52 | ≥ 46 | passou |
+| 3. média de palavras em A | 132,5 | 93,5 (71%) | ≤ 80% | passou |
+| 3. textos acima de 150 palavras | 7 | 2 | ≤ 2 | passou |
+| 4. preferência do juiz em A | 1 | 11 (12 empates) | não perde | passou |
+| 5. textos com erro real em A e C | 1 | 1 | ≤ 2 a mais | passou |
+| 6. erros corrigidos em B (64) | 63 | 62 | ≤ 2 a menos | passou |
+| 6. outros trechos mexidos em B | 51 | 68 | ≤ 4 a mais | **reprovou** |
+
+As duas versões trocam palavra certa por outra quando o pedido é só corrigir ("tormentas" por "tempestades", "solicita" por "pede"). Um texto mal traduzido concentrou quase metade das trocas.
+
+## Segunda e última tentativa
+
+A Skill ganha uma regra para pedido de correção: **"Sem erro, sem troca"**. Cada mudança conserta uma regra que o original quebra; o que é gosto vai na resposta, não no arquivo. No desenvolvimento, em 32 textos com 128 erros plantados (16 deles os da conferência reprovada, que viraram desenvolvimento), os outros trechos mexidos caíram de 82 para 47. Ficaram 6 erros, contra 5, todos dentro de falas citadas. A primeira redação da regra deixou três sessões sem `compare`; a final manda rodá-lo sempre.
+
+Conferência com textos novos, sorteados depois deste commit, com redações novas em A e B (`conf4`): A 24, B **24** (96 erros), C 16; 64 textos. Os critérios são os mesmos, com os mesmos limites absolutos: no critério 1, no máximo 3 de 64; no 6, no máximo 2 corrigidos a menos de 96 e no máximo 4 trechos a mais. O 6 fica mais severo, porque há mais textos para a mesma folga. Se reprovar, a mudança que falhou sai.
+
 O que isso não prova: um modelo só, um host só (Claude Code). Outro host pode ter outra regra de permissão.
