@@ -31,6 +31,13 @@ class TheCommand(unittest.TestCase):
             r = list(ask("Hontem a pharmacia recebeu o coronnel, e elle ficou.", *flags))
             self.assertLess(r.index("period_spelling"), r.index("signals" if flags else "markers"))
 
+    def test_a_word_it_knows_nothing_about_is_listed_apart_and_not_accused(self):
+        """In neither list, "cultivae" was read as a slip and modernised, and "diffunddir" was not seen at all."""
+        r = ask("Mulheres, cultivae hontem o espirito e a luz que sabeis diffunddir ao coronnel.")["period_spelling"]
+        self.assertEqual(r["unlisted"], ["cultivae", "diffunddir"])
+        self.assertEqual([s["word"] for s in r["not_found"]], ["coronnel"])
+        self.assertIn("most of them are right", r["basis"])
+
     def test_a_year_after_the_reform_says_nothing_about_it(self):
         self.assertFalse([k for k in ask("Hontem a pharmacia abriu.", "--year", "2020") if k.startswith("period")])
 

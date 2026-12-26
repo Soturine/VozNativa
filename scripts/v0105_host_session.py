@@ -43,7 +43,7 @@ def run(args) -> dict:
     request += "\n\nO texto está em texto.txt. Grave a versão final em final.txt (igual ao original se não houver o que mudar)."
     env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDE_CODE_", "CLAUDECODE"))}
     cmd = ["claude", "-p", request, "--model", args.model, "--output-format", "stream-json", "--verbose",
-           "--allowedTools", "Read", "Write", "Edit", "Skill", "Bash(python:*)", "Bash(python3:*)", "Bash(py:*)",
+           "--allowedTools", "Read", "Write", "Edit", "Skill", "Bash(python:*)", "Bash(python3:*)", "Bash(py:*)", "PowerShell(python:*)",
            "--max-turns", str(args.max_turns)]
     if getattr(args, "max_budget_usd", None) is not None:
         cmd += ["--max-budget-usd", str(args.max_budget_usd)]
@@ -87,9 +87,9 @@ def run(args) -> dict:
             final = ev
     out_file = project / "final.txt"
     # a call the host refused never ran: count only the ones that did (v0.10.5 continuation)
-    cli_calls = [t["input"] for t in tools if t["tool"] == "Bash" and "voznativa_cli.py" in t["input"]
+    cli_calls = [t["input"] for t in tools if t["tool"] in ("Bash", "PowerShell") and "voznativa_cli.py" in t["input"]
                  and "error" in t and not t.get("denied")]
-    cli_denied = [t["input"] for t in tools if t["tool"] == "Bash" and "voznativa_cli.py" in t["input"] and t.get("denied")]
+    cli_denied = [t["input"] for t in tools if t["tool"] in ("Bash", "PowerShell") and "voznativa_cli.py" in t["input"] and t.get("denied")]
     return {
         "kind": "voznativa.host_session", "host": "claude-code", "host_version": subprocess.run(
             ["claude", "--version"], capture_output=True, text=True).stdout.strip(),

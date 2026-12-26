@@ -21,7 +21,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE), str(HERE.parent)]
+sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parent.parent)]
 SEED = 41
 REQUESTS = {
     "dev": ["Copiei este trecho de um livro antigo. Corrija só os erros de digitação.",
@@ -47,10 +47,22 @@ def with_slips(text: str, rng: random.Random, how_many: int = 2) -> tuple[str, l
     return text, made[::-1]
 
 
-def draw(split: str, out: Path, size: int) -> None:
+def _sources(d) -> list[dict]:
+    if isinstance(d, dict):
+        d = d.get("tasks", []) + d.get("replaced", []) + d.get("not_old_portuguese", [])
+    return [t for t in d if isinstance(t, dict) and "source" in t] if isinstance(d, list) else []
+
+
+def draw(split: str, out: Path, size: int, seed: int, unlisted: bool, exclude: Path | None) -> None:
     from v040_old_spelling import books, wikisource
-    rng, tasks = random.Random(SEED), []
+    rng, tasks = random.Random(seed), []
     pools = [list(books(split))] if split == "dev" else [list(books(split)), list(wikisource())]
+    if unlisted:                       # only passages with a word the counts know nothing about, as published
+        from voznativa.oldspelling import period_spelling
+        pools = [[(k, good) for k, found in pool if (good := [p for p in found[:40] if period_spelling(p)["unlisted"]])] for pool in pools]
+    if exclude:                        # documents of an earlier conference, its spares included
+        seen = {t["source"] for f in exclude.glob("*.json") for t in _sources(json.loads(f.read_text(encoding="utf-8")))}
+        pools = [[p for p in pool if p[0] not in seen] for pool in pools]
     for pool in pools:
         for key, found in rng.sample(pool, size // len(pools)):
             published = rng.choice(found)
@@ -89,9 +101,9 @@ def run(src: Path, arm: str, tasks: Path, work: Path, out: Path, workers: int) -
 def looked_up_first(record: dict) -> bool:
     """``atlas orthography`` ran without an error before the first thing written."""
     for t in record["tools"]:
-        if t["tool"] == "Bash" and "atlas orthography" in t["input"] and t.get("error") is False:
+        if t["tool"] in ("Bash", "PowerShell") and "atlas orthography" in t["input"] and t.get("error") is False:
             return True
-        if t["tool"] in ("Write", "Edit") or (t["tool"] == "Bash" and re.search(r"sed -i|(?<!\d)>\s*[\"']?final|cp ", t["input"])):
+        if t["tool"] in ("Write", "Edit") or (t["tool"] in ("Bash", "PowerShell") and re.search(r"sed -i|(?<!\d)>\s*[\"']?final|cp ", t["input"])):
             return False
     return False
 
@@ -146,6 +158,9 @@ def main() -> int:
     ap.add_argument("command", choices=("draw", "run", "score"))
     ap.add_argument("--split", choices=("dev", "conf"))
     ap.add_argument("--size", type=int, default=6)
+    ap.add_argument("--seed", type=int, default=SEED)
+    ap.add_argument("--unlisted", action="store_true")
+    ap.add_argument("--exclude", type=Path, help="folder of an earlier draw")
     ap.add_argument("--src", type=Path)
     ap.add_argument("--arm")
     ap.add_argument("--tasks", type=Path)
@@ -154,7 +169,7 @@ def main() -> int:
     ap.add_argument("--workers", type=int, default=4)
     args = ap.parse_args()
     if args.command == "draw":
-        draw(args.split, args.out, args.size)
+        draw(args.split, args.out, args.size, args.seed, args.unlisted, args.exclude)
     elif args.command == "run":
         run(args.src, args.arm, args.tasks, args.work, args.out, args.workers)
     else:

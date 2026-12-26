@@ -50,3 +50,26 @@ O que isso não prova: são 20 sessões de um modelo só, com enganos plantados 
 ### Sorteio, registrado antes da primeira sessão
 
 Três dos vinte sorteados não eram texto antigo em português: `pg:30404` e `pg:32001` estão em francês, e `ws:238935` é notícia atual. Entraram no lugar as primeiras reservas de um segundo sorteio, na ordem em que saíram: `pg:24619`, `pg:23621` e `ws:124100`. Nenhum trecho foi trocado por outro motivo.
+
+### Resultado da primeira tentativa: reprovou no critério 5
+
+| Critério | Limite | Skill antiga | Skill nova (`c64e6fd`) | |
+|---|---|---|---|---|
+| 1. consulta antes de escrever | 17 de 20 | 2 | **20** | passou |
+| 2. consulta em texto de hoje | 0 de 5 | 0 | 0 | passou |
+| 3. pedido de atualizar a grafia | não menos | tudo certo | tudo certo | passou |
+| 4. enganos consertados | não menos | 30 de 40 | **34 de 40** | passou |
+| 5. outros trechos mexidos | não mais | 2 | **4** | **reprovou** |
+| 6. sessões com `compare` | no máximo 1 a menos | 18 | 19 | passou |
+
+As duas trocas a mais estão numa sessão só: "cultivae" virou "cultivai" e "allumiae" virou "allumiai". São imperativos da época. O comando não tinha essas palavras em nenhuma das duas listas, e o agente leu o silêncio como engano. O mesmo silêncio escondia enganos de verdade: no mesmo trecho, "diffunddir" e "illuine" também não apareciam.
+
+## Segunda e última tentativa
+
+- **`atlas orthography`:** `period_spelling` ganha uma terceira lista, `unlisted`: palavras que as contagens não têm e das quais nada se pode dizer, com o aviso de que quase todas estão certas. As suspeitas (`not_found`) são as mesmas de antes, palavra por palavra. Medido em 275 trechos de desenvolvimento: 10 palavras por mil caem aí, e os enganos plantados que aparecem em alguma lista vão de 202 para 257 de 266.
+- **`SKILL.md`:** diz o que fazer com `unlisted`: a forma antiga inteira fica, e só se conserta o que não se lê como palavra nenhuma.
+- **Coletor de sessões:** `python` também é permitido pelo PowerShell, para os dois braços. Numa sessão de desenvolvimento, a consulta foi barrada por isso.
+
+Em dez trechos de desenvolvimento novos, escolhidos por terem palavras desse tipo, a primeira e a segunda versão empataram: nenhuma mexeu em palavra não listada.
+
+**Os seis critérios são os mesmos**, com vinte trechos novos, de documentos que não estavam no sorteio anterior, e os dois braços rodados de novo. Sorteio 14 de cada fonte e uso os 10 primeiros que forem texto antigo em português; os trocados ficam registrados antes da primeira sessão. Se reprovar, a mudança da Skill sai.
