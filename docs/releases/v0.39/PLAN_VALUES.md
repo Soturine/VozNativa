@@ -40,3 +40,35 @@ Uma vez, o código de `518d486` contra o novo.
 5. **R9:** nenhuma linha perdida em dez conjuntos já lidos e nos novos.
 
 **Falhou um, a parte que falhou sai** (uma classe pelo critério 1; o conjunto todo pelos outros). No máximo duas tentativas, a segunda com textos novos.
+
+---
+
+# Primeira tentativa: reprovada em 11 classes de 20
+
+Em 25/12/2026, 1.321 trocas em textos novos (`98fde6d` contra `518d486`). A regra passou a apontar quase tudo que antes era silêncio, mas o critério era 95% por classe, e só metade chegou lá:
+
+| Classe | casos | antes | depois |
+|---|---|---|---|
+| mês | 76 | 12 | 71 (93%) |
+| estação | 80 | 7 | 74 (93%) |
+| ordinal, masculino e feminino | 157 | 29 | 139 (89%) |
+| ponto cardeal | 80 | 33 | 72 (90%) |
+| lado | 59 | 13 | 48 (81%) |
+| máxima e mínima | 45 | 3 | 39 (87%) |
+| superior e inferior | 48 | 6 | 43 (90%) |
+| dentro e fora | 80 | 6 | 75 (94%) |
+| parentesco | 42 | 2 | 36 (86%) |
+| taxa por tempo | 62 | 4 | 55 (89%) |
+| taxa com barra | 40 | 0 | 32 (80%) |
+
+Passaram: parte do dia, maior e menor, melhor e pior, acima e abaixo, "pode-se" e "deve-se", unidades. **Grafia equivalente: das 380, 246 eram reprovadas e agora 1.** Nas 120 reescritas, 9 alertas novos, 2 deles sem motivo.
+
+# Segunda tentativa, a última
+
+Fixada antes de sortear os textos dela.
+
+**O que muda.** A regra olhava se o membro sumiu da vizinhança. Quando o texto já cita os dois ("a Primeira… e a Segunda Guerra"), nada some. Agora ela **conta**: na frase alinhada um membro aparece menos vezes no texto todo, e outro da mesma classe aparece mais. As taxas por tempo e por medida ("por dia", "/kg") passam a ser uma classe só. "A segundo plano" e "cada dia mais" deixam de contar como taxa.
+
+**Conjuntos.** Os da primeira tentativa viram desenvolvimento. Conferência: outra parte da Wikipédia (`pages-articles6`, primeira parte) e as páginas do Wikivoyage que o primeiro sorteio não usou, com 120 reescritas novas. `v039_values.py build --draw 2`.
+
+**Critérios:** os mesmos cinco, sem mudança. Falhou uma classe, ela sai; falhou outro critério, sai a regra das classes. As unidades são conferidas pelos mesmos critérios.

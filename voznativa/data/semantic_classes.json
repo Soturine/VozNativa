@@ -262,7 +262,7 @@
     ]
   },
   "rates": {
-    "_doc": "v0.39: 'por mês', 'ao mês', 'a cada mês', 'todo mês' and '/mês' say what 'mensal' says; each group joins the group of the qualifier set 'frequency' that holds the named word, or opens one",
+    "_doc": "v0.39: 'por mês', 'ao mês', 'a cada mês', 'todo mês' and '/mês' say what 'mensal' says; each group joins the group of the qualifier set 'frequency' that holds the named word, or opens one; the same groups open the closed set 'rate'",
     "diário": ["dia", "dias"],
     "semanal": ["semana", "semanas"],
     "quinzenal": ["quinzena", "quinzenas"],
@@ -280,7 +280,7 @@
     "month": ["janeiro", "fevereiro", "março|marco", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],
     "season": ["primavera", "verão", "outono", "inverno"],
     "part_of_day": ["(?:de|da|na|pela|esta|nesta|toda|cada|uma|todas as|pelas|às) manhãs?", "(?:à|de|da|na|pela|esta|nesta|toda|cada|uma|todas as|pelas|às) tardes?(?! demais)", "(?:à|de|da|na|pela|esta|nesta|toda|cada|uma|todas as|pelas|às) noites?", "(?:de|da|na|pela|esta|nesta|toda|cada|uma|todas as|pelas|às) madrugadas?"],
-    "ordinal": ["primeir[oa]s?", "(?<=[oa] )segund[oa]s?|(?<=[oa]s )segund[oa]s", "(?<=[oa] )terceir[oa]", "(?<=[oa] )quart[oa]", "(?<=[oa] )quint[oa]", "(?<=[oa] )sext[oa]", "sétim[oa]", "oitav[oa]", "(?<=[oa] )non[oa]", "décim[oa]", "últim[oa]s?", "penúltim[oa]s?"],
+    "ordinal": ["primeir[oa]s?", "(?<=[oaà] )segund[oa]s?|(?<=[oaà]s )segund[oa]s", "(?<=[oaà] )terceir[oa]", "(?<=[oaà] )quart[oa]", "(?<=[oaà] )quint[oa]", "(?<=[oaà] )sext[oa]", "sétim[oa]", "oitav[oa]", "(?<=[oaà] )non[oa]", "décim[oa]", "últim[oa]s?", "penúltim[oa]s?"],
     "cardinal_point": ["norte(?!-)", "sul(?!-)", "leste(?!-)", "oeste", "nordeste", "noroeste", "sudeste", "sudoeste"],
     "side": ["direit[oa]s?", "esquerd[oa]s?"],
     "vertical": ["acima", "abaixo"],
@@ -291,7 +291,7 @@
     "in_or_out": ["dentro", "fora"],
     "may_or_must": ["pode(?:m|ria|riam)?-se", "deve(?:m|ria|riam)?-se"],
     "relative": ["filho", "filha", "pai", "mãe", "irmão", "irmã", "avô", "avó", "tio", "tia", "neto", "neta", "sobrinho", "sobrinha", "marido", "esposa"],
-    "counted_by": ["por (?:quilo|kg|quilograma)s?", "por (?:grama|g)", "por (?:miligrama|mg)", "por (?:litro|l)", "por (?:mililitro|ml)", "por (?:hectare|ha)", "por (?:quilômetro|km)", "por (?:metro|m)", "por (?:metro quadrado|m²|m2)", "por (?:metro cúbico|m³|m3)", "por (?:cm³|cm3|centímetro cúbico)", "por (?:cm²|cm2|centímetro quadrado)", "por (?:km²|km2|quilômetro quadrado)", "por tonelada|por t", "por pessoa", "por habitante"]
+    "rate": ["por (?:quilo|kg|quilograma)s?", "por (?:grama|g)", "por (?:miligrama|mg)", "por (?:litro|l)", "por (?:mililitro|ml)", "por (?:hectare|ha)", "por (?:quilômetro|km)", "por (?:metro|m)", "por (?:metro quadrado|m²|m2)", "por (?:metro cúbico|m³|m3)", "por (?:cm³|cm3|centímetro cúbico)", "por (?:cm²|cm2|centímetro quadrado)", "por (?:km²|km2|quilômetro quadrado)", "por tonelada|por t", "por pessoa", "por habitante"]
   },
   "noun_readings": {
     "_doc": "words that are also nouns; after a determiner, preposition or number they are read as nouns and not counted ('o manual', 'no final', 'o total de')",

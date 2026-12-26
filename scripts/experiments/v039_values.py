@@ -26,6 +26,7 @@ from xml.etree import ElementTree
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 DUMPS = {"voyage": "ptwikivoyage-20261201-pages-articles.xml.bz2", "wiki": "ptwiki-20261201-pages-articles5.xml-p4380805p5024908.bz2"}
+DUMPS_2 = {"voyage": DUMPS["voyage"], "wiki": "ptwiki-20261201-pages-articles6.xml-p5024909p6524908.bz2"}   # second attempt
 SEED, PER_CLASS, PAGES, REWRITES, WITH_A_FORM = 39, 40, 60000, 120, 90
 _MONTHS = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split()
 _N = r"\d+(?:[.,]\d+)?"
@@ -100,16 +101,19 @@ def _text(source: str):
             yield line
 
 
-def build(out: Path) -> None:
+def build(out: Path, draw: int) -> None:
     out.mkdir(parents=True, exist_ok=True)
-    rng, rows = random.Random(SEED), []
-    for corpus, name in DUMPS.items():
+    rng, rows, used = random.Random(SEED + draw - 1), [], set()
+    if draw == 2:                                                                    # the pages the first draw used
+        first = out.parent / "v039-values"
+        used = {j["id"] for f in ("jobs.json", "to-rewrite.json") for j in json.loads((first / f).read_text(encoding="utf-8"))}
+    for corpus, name in (DUMPS if draw == 1 else DUMPS_2).items():
         n = 0
         for _, page in ElementTree.iterparse(bz2.open(Path("~/.voznativa/dumps-20261201").expanduser() / name)):
             if page.tag.endswith("}page"):
                 if page.find("{*}ns").text == "0" and page.find("{*}redirect") is None:
                     found = list(_text(page.find("{*}revision/{*}text").text or ""))
-                    if found:
+                    if found and f"{corpus}:{page.find('{*}id').text}" not in used:
                         n += 1
                         rows.append({"id": f"{corpus}:{page.find('{*}id').text}", "rev": page.find("{*}revision/{*}id").text,
                                      "text": rng.choice(found)})
@@ -235,12 +239,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("what", choices=("build", "rewrite", "measure", "summary"))
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--draw", type=int, choices=(1, 2), default=1)
     ap.add_argument("--code")
     ap.add_argument("--name")
     ap.add_argument("--labels", type=Path)
     args = ap.parse_args()
     if args.what == "build":
-        build(args.out)
+        build(args.out, args.draw)
     elif args.what == "rewrite":
         rewrite(args.out)
     elif args.what == "measure":
