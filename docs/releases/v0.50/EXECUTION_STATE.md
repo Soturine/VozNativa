@@ -42,3 +42,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 26/12/2026: rodada aberta sobre o registro da v0.49, `5237283`.
 - 26/12/2026: primeira conferência em `cdf99c0` reprovou no critério 1; pedidos da segunda registrados em `f7db298`, antes da nova descrição.
 - 26/12/2026: segunda tentativa, `500de26`: passou nos cinco critérios. O disco encheu durante a medição; 58 sessões refeitas, por horário.
+- 26/12/2026: CI manual [#173](https://github.com/Soturine/VozNativa/actions/runs/52021520364) sobre `e12cf81`: 8 de 8. Suíte local: 2.191 testes, 3 pulados.
