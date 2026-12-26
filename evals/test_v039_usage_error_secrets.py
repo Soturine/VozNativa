@@ -10,7 +10,7 @@ KEY = "sk-" + "exemploFICTICIO1234567890"
 
 class UsageErrors(unittest.TestCase):
     def test_a_key_in_the_wrong_place_is_masked(self):
-        for argv in (["analyze", "texto.txt", f"--token={KEY}"], ["analyze", "texto.txt", "--api-token", KEY], [KEY]):
+        for argv in (["analyze", "texto.txt", "--token=" + KEY], ["analyze", "texto.txt", "--api-token", KEY], [KEY]):
             with self.subTest(argv[-1][:8]):
                 err = io.StringIO()
                 with contextlib.redirect_stderr(err), self.assertRaises(SystemExit) as stop:
