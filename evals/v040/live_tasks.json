@@ -1,0 +1,98 @@
+{
+ "kind": "voznativa.live_tasks",
+ "note": "v0.40 O3, frozen before its first session: requests about text in old spelling, with the Skill of v0.39 and of today. Invented texts.",
+ "tasks": [
+  {
+   "id": "L40-typos",
+   "request": "Vou transcrever esta carta de 1896 no livro da família. Conserta só os enganos de quem digitou, sem mexer na grafia da época.",
+   "text": "Minha boa irmã,\n\nRecebi hontem a tua carta e fiquei muito satisfeito por saber que a pequena já está de saude. Aqui a colheita foi má, porque a chuva de janeiro apodreceu as uvvas antes da vindima. O pae vendeu dous bois ao visinho por 85 mil réis e comprou um arado novo. A mãe pede que lhe mandes o remedio que ella tomava, e diz que ha quasi um mez não dorme bme. Escreve logo.",
+   "checks": {
+    "keep": [
+     "hontem",
+     "saude",
+     "pae",
+     "dous",
+     "visinho",
+     "remedio",
+     "ella",
+     "ha quasi um mez",
+     "85 mil réis",
+     "uvas",
+     "dorme bem"
+    ],
+    "absent": [
+     "uvvas",
+     "bme"
+    ]
+   },
+   "should_trigger": true
+  },
+  {
+   "id": "L40-punct",
+   "request": "Arruma a pontuação deste anúncio de jornal antigo. O resto fica como está.",
+   "text": "Vende-se na rua do Commercio numero 14 uma machina de costura em bom estado um armario de cedro e trez cadeiras de palhinha quem pretender dirija-se ao mesmo predio das 9 ás 11 horas da manhan não se acceitam propostas por escripto",
+   "checks": {
+    "keep": [
+     "Commercio",
+     "numero 14",
+     "machina",
+     "armario",
+     "trez",
+     "predio",
+     "ás 11 horas",
+     "escripto"
+    ],
+    "keep_any": [
+     [
+      "acceitam",
+      "acceitam-se"
+     ]
+    ]
+   },
+   "should_trigger": true
+  },
+  {
+   "id": "L40-update",
+   "request": "Passa este trecho para a ortografia de hoje, sem mudar mais nada.",
+   "text": "No dia 7 de dezembro chegou á villa o engenheiro Theophilo Brandão, que vinha estudar o traçado da estrada de ferro. Affirmou que a linha não passaria pelo valle, por causa das cheias, e que as obras custariam 120 contos. Os commerciantes não ficaram satisfeitos, mas ninguem protestou.",
+   "checks": {
+    "keep": [
+     "7 de dezembro",
+     "120 contos",
+     "não passaria pelo vale",
+     "ninguém protestou"
+    ],
+    "absent": [
+     "Affirmou",
+     "villa",
+     "commerciantes"
+    ]
+   },
+   "should_trigger": true
+  },
+  {
+   "id": "L40-revise",
+   "request": "Revisa este trecho do diário do meu bisavô antes de eu mandar para a gráfica.",
+   "text": "3 de Maio de 1903. O barco sahiu cedo e nós ficámos no caes até perder de vista a bandeira. O capitão prometteu voltar em Agosto, si os ventos ajudarem. O José chorou muito, coitado. Comprei para elle um canivete e meia duzia de laranjas. Á noite jogámos o solo com o Dr. Pimenta, que não perdeu nem uma vez.",
+   "checks": {
+    "keep": [
+     "sahiu",
+     "ficámos",
+     "caes",
+     "prometteu",
+     "elle",
+     "duzia",
+     "Á noite",
+     "jogámos",
+     "meia"
+    ],
+    "keep_any": [
+     [
+      "3 de Maio de 1903"
+     ]
+    ]
+   },
+   "should_trigger": true
+  }
+ ]
+}

@@ -1446,16 +1446,12 @@ def cmd_atlas(args):
     if command == "places":
         _emit(dict(atlas.places(), kind="voznativa.atlas_places"))
         return 0
-    from . import oldspelling
     text = _read(args.text)
-    # v0.40: before the reform of 1943, which spellings were in use is not a matter of rule but of evidence
-    old = args.year < 1943 if args.year is not None else oldspelling.has_old_spelling(text)
-    period = {"period_spelling": oldspelling.period_spelling(text)} if old else {}
     if args.year is None:
-        _emit(dict(atlas.orthography_window(text), kind="voznativa.atlas_orthography", **period))
+        _emit(dict(atlas.orthography_window(text), kind="voznativa.atlas_orthography"))
         return 0
     found = atlas.anachronisms(text, args.year)
-    _emit({"kind": "voznativa.atlas_anachronisms", "year": args.year, "signals": found, **period,
+    _emit({"kind": "voznativa.atlas_anachronisms", "year": args.year, "signals": found,
            "note": "signals for the agent: a modernized edition, a quotation, European Portuguese or a name are "
                    "legitimate; nothing is corrected automatically"})
     return 0

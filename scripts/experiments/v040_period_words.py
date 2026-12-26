@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v0.40 (O2): which spellings were in use in old books, and which still are. Counted, not listed by hand.
+"""v0.40: which spellings were in use in old books, and which still are. Counted, not listed by hand.
 
 * old: books of Project Gutenberg in Portuguese whose hash is even (``v040_old_spelling.even``); the others are for the conference;
 * current: running prose of the Portuguese Wikipedia, dump of 01/12/2026.
@@ -77,30 +77,17 @@ def count(out: Path) -> None:
     (out / "counts.json").write_text(json.dumps({"n_books": n, "books": books, "old": old, "now": now}, ensure_ascii=False), encoding="utf-8")
 
 
-LEVELS = (40, 150, 600)                                                     # how common: see ``score``
-
-
 def lists(books: dict, old: dict, now: dict) -> dict[str, list[str]]:
     """``period``: in two books or more, ten times as frequent there as today, and the same word as one of today in another spelling;
-    ``rare``: the same, with no such word (literary words, mostly); ``current``: ten times or more in today's prose. The digit after
-    the name says how common the word is, from 0 to 3."""
+    ``current``: ten times or more in today's prose."""
     from voznativa.oldspelling import key
-    so, sn, out = sum(old.values()), sum(now.values()), {}
+    so, sn = sum(old.values()), sum(now.values())
 
     def ratio(w):
         return (old.get(w, 0) / so) / ((now.get(w, 0) + .5) / sn)
-
-    def put(name, w):
-        score = 3 * books.get(w, 0) + min(now.get(w, 0), 3000) / 10
-        out.setdefault(f"{name}{sum(score >= level for level in LEVELS)}", []).append(w)
     current = [w for w in now if now[w] >= 10 and "'" not in w and ratio(w) < 10]
     keys = {key(w) for w in current}
-    for w in current:
-        put("current", w)
-    for w in old:
-        if books[w] >= 2 and "'" not in w and ratio(w) >= 10:
-            put("period" if key(w) in keys else "rare", w)
-    return {name: sorted(ws) for name, ws in sorted(out.items())}
+    return {"current": sorted(current), "period": sorted(w for w in old if books[w] >= 2 and "'" not in w and ratio(w) >= 10 and key(w) in keys)}
 
 
 def build(out: Path, data: Path) -> None:
@@ -111,7 +98,7 @@ def build(out: Path, data: Path) -> None:
         "source": f"{c['n_books']} books in Portuguese of Project Gutenberg (most of them of the 19th century, more from Portugal than from Brazil); "
                   "ptwiki 20261201; word counts only",
         "evidence": {"level": "counted", "basis": "word counts in published text, not reviewed by a person",
-                     "use": "compare: spelling_modernized; atlas orthography: period_spelling"},
+                     "use": "compare: spelling_modernized"},
         **{name: " ".join(ws) for name, ws in found.items()}}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print({name: len(ws) for name, ws in found.items()}, data.stat().st_size, "bytes")
 

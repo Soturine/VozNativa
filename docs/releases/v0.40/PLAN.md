@@ -99,3 +99,31 @@ As suspeitas falsas têm três causas: grafia dos séculos XVI a XVIII, que quas
 3. Palavra de até cinco letras só é suspeita perto de uma palavra bem comum.
 
 **Textos novos:** outro trecho de cada livro da metade da conferência, diferente do já usado, e 300 outras páginas do Wikisource. As listas de palavras não mudam. Critérios iguais: 6, 7 e 8. O critério 8 usa as grafias antigas já lidas na O1. Se falhar, a O2 sai e não há terceira tentativa.
+
+### Resultado da segunda tentativa: reprovou no critério 8, e a O2 saiu
+
+Código `f55b182`, congelado antes dos textos.
+
+| Critério | Limite | Livros | Wikisource |
+|---|---|---|---|
+| 6. suspeitas por mil palavras | 5 | 2,70 | 3,50 |
+| 7. erros plantados achados | 65% | 271 de 377 (72%) | 266 de 372 (72%) |
+| 7. a palavra certa entre as próximas | 80% | 251 de 271 (93%) | 249 de 266 (94%) |
+| 8. grafias antigas acusadas | 1% | **10 de 712 (1,4%)** | |
+
+As dez: "acupava", "adromeceu", "cazar", "coniuncto", "edictora", "edtor", "emperador", "fiees", "habitacões", "trascendentes". Pelo menos quatro são enganos da própria fonte ("acupava", "adromeceu", "edtor", "habitacões"), justamente o que a O2 procura. Mas eu li todas como "a mesma palavra em outra grafia", sem separar engano de grafia antiga, e separar agora seria mudar a conta depois de ver o número. **A O2 sai.** O próximo plano que ler grafias precisa ter um rótulo para engano da fonte.
+
+As listas de palavras ficaram, reduzidas ao que a O1 usa; nos 120 pares e nos 184 erros plantados, o resultado é idêntico, byte a byte, ao do código medido.
+
+### Decisão que cabe ao mantenedor (D3)
+
+| Caminho | O que acontece |
+|---|---|
+| deixar como está | ninguém diz ao agente se "coronnel" é grafia de época; ele decide de memória, e em 1911 errou |
+| adotar a O2 de `f55b182` | em texto antigo, o `atlas orthography` lista as grafias atestadas e as suspeitas, com a palavra próxima; acha 72% dos erros, com 3 suspeitas por mil palavras; nada é corrigido |
+
+Recomendo adotar.
+
+## O3, fixada antes da primeira sessão
+
+Quatro pedidos sobre texto antigo inventado (`evals/v040/live_tasks.json`): consertar só enganos, só pontuar, atualizar a grafia e revisar sem dizer o quê. Três braços: Skill da v0.39, Skill de agora e sem Skill; uma sessão de `haiku` por braço. Conto as conferências mecânicas e leio os textos. É descritivo: 12 sessões não provam ganho.
