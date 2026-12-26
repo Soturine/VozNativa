@@ -34,6 +34,8 @@ Textos da metade reservada que não entraram em conferência anterior, sorteados
 - **B.** 16 textos com quatro erros plantados em cada, com quatro redações não usadas (`scripts/experiments/v043_skill_proofread.py`);
 - **C.** 16 pedidos comuns, 8 resumos e 8 explicações para leigo, com as redações da conferência da v0.42.
 
+**Sorteio, registrado antes da primeira sessão:** os primeiros de cada lista, sem troca. A: `n17-0085`, `nf-0052`, `n10-0108`, `mr-0008`, `n9-0046`, `n14-0009`, `n6-0091`, `news-0106`, `n9-0031`, `xp-0066`, `xp-0013`, `n8-0022`, `n7-0035`, `n7-0118`, `n8-0051`, `n5-0098`, `n16-0025`, `n12-0005`, `n14-0106`, `mr-0037`, `n12-0088`, `n5-0055`, `n9-0097`, `mr-0056`. B: `n17-0068`, `news-0020`, `n10-0001`, `n10-0069`, `n11-0011`, `news-0003`, `n7-0096`, `fb-0030`, `n12-0042`, `n8-0060`, `n5-0054`, `n6-0001`, `n13-0053`, `n7-0094`, `n9-0037`, `n13-0057`. C: `n8-0023`, `n14-0113`, `n6-0047`, `nt-0070`, `n9-0092`, `xn-0013`, `n6-0023`, `n13-0021`, `s16-0094`, `sg-0048`, `s13-0043`, `s6-0101`, `sci-0088`, `s12-0095`, `s4-0058`, `sci-0030`.
+
 ### Critérios
 
 1. Sessões com comando barrado: **no máximo 3 de 56** com a Skill nova. Se a antiga tiver menos de 12, não há o que provar, e reprova.
