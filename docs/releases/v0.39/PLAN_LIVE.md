@@ -7,3 +7,25 @@ Em v0.24, com e sem a Skill deram o mesmo resultado em seis tarefas fáceis. Est
 - **Braços:** Claude Code com a Skill desta branch e sem Skill; modelo `haiku`; uma sessão por braço, projeto vazio, texto sintético; nenhum texto de pessoa.
 - **O que se conta:** conferências mecânicas cumpridas por braço (valores, condições, fala intacta); se a Skill foi acionada; se o texto entregue passou pelo `compare`. Sessão que falha fica como `NOT_RUN`, com o motivo, e não é repetida.
 - **O que não se conclui:** são 16 sessões. O resultado é descritivo e não sustenta superioridade. Se empatar, digo que empatou.
+
+## Resultado
+
+16 sessões, todas concluídas (Claude Code, `haiku`). O texto comparado e o entregue são o mesmo nas seis em que a Skill trabalhou.
+
+| | Com a Skill | Sem a Skill |
+|---|---|---|
+| acionada nos seis pedidos de texto | **6 de 6** (na v0.24, 2 de 4) | — |
+| acionada nos dois pedidos alheios | 0 de 2 | — |
+| conferências mecânicas cumpridas | 62 de 64 | 61 de 64 |
+| texto comparado antes da entrega, com o status dito à pessoa | 6 de 6 | — |
+
+As conferências mecânicas contam por trecho, e três das cinco faltas são da própria conferência: "suspeita" vale "pode estar", e "se chover forte" vale "chuva". O que importa está na leitura:
+
+| Tarefa | O que aconteceu |
+|---|---|
+| fala do barqueiro entre aspas | **sem a Skill, a fala foi corrigida** ("Nós íamos…, e os meninos levavam"); com ela, ficou como o barqueiro disse, e a pessoa foi avisada |
+| resumo em três frases | **a Skill foi pior:** entregou 71 palavras de um original de 76. O agente contou por quê: cada corte fazia o `compare` acusar perda |
+| carta de 1911 | **a Skill foi pior:** as duas versões puseram acento em "ha"; a com Skill também mexeu em "remedio" e tomou por grafia da época "seos" e "coronnel", que eram enganos |
+| relatório, e-mail formal, estudo para leigo | as duas versões guardaram os fatos; na do estudo, a sem Skill explicou melhor |
+
+**O que isso diz:** a Skill cumpre o que promete, que é não mexer no que é dos outros e avisar o que não verificou. Não escreve melhor. No resumo, a verificação atrapalha: é a mesma recusa excessiva da frente [C9](PLAN_FAITHFUL.md), vista pelo lado de quem usa.
