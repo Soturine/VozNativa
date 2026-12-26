@@ -20,6 +20,7 @@ import hashlib
 import json
 import random
 import re
+import shutil
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -165,6 +166,7 @@ def run(src: Path, arm: str, tasks: Path, work: Path, out: Path, workers: int) -
                                           tail="O texto está em texto.txt. Grave o resultado em final.txt."))
         except Exception as error:                            # host error, quota, timeout: kept, with the reason
             row = {"not_run": f"{type(error).__name__}: {str(error)[:200]}"}
+        shutil.rmtree(work / f"{t['id']}__{arm}" / ".claude", ignore_errors=True)        # the copy of the Skill, 4 MB a session; what it wrote stays
         target.write_text(json.dumps(row, ensure_ascii=False, indent=1), encoding="utf-8")
         return f"{t['id']} {row.get('not_run') or row['seconds']}"
     for d in (work, out):

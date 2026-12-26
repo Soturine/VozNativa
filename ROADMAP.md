@@ -527,9 +527,14 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 ## v0.38 — encerrada sem versão (`docs/releases/v0.38/`)
 - [ ] aviso de concordância de plural só para substantivo sem o plural: duas tentativas reprovadas, a segunda por um aviso (214 de 221 certos mantidos, limite de 97%); a adoção de `cf7188b` é decisão do mantenedor
 
+## v0.50.0 — release candidate `0.50.0rc1` (`docs/releases/v0.50/`): pedido com pressa também é pedido
+- [x] a descrição da Skill nomeia o pedido pequeno, urgente ou em forma de pergunta
+- [ ] "de encontro a" virando "ao encontro de" sem aviso do `compare`
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.49.0 — release candidate `0.49.0rc1` (`docs/releases/v0.49/`): a Skill responde em português comum
 - [x] `compare --plain`: os alertas em português comum, com o trecho que mudou e a frase para a pessoa
-- [ ] pedidos comuns que muitas vezes não acionam a Skill ("Resume, por favor. Tenho um minuto para ler.")
+- [x] pedidos comuns que muitas vezes não acionam a Skill ("Resume, por favor. Tenho um minuto para ler."): v0.50
 - [ ] para a estável: revisão humana cega, holdout independente
 
 ## v0.48 — encerrada sem versão (`docs/releases/v0.48/`)

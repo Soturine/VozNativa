@@ -18,7 +18,7 @@ class TheSkill(unittest.TestCase):
 
     def test_the_description_names_these_requests_and_loads(self):
         """An agent decides on the description alone; an unquoted ": " in it breaks the header and the Skill does not load at all."""
-        for word in ("resumo", "síntese", "linguagem simples", "e-mail", "mensagem", "texto antigo"):
+        for word in ("resumir", "do que trata", "explicar", "encurtar", "corrigir", "e-mail", "mensagem", "urgente", "texto antigo"):
             self.assertIn(word, self.description)
         self.assertNotIn(": ", self.description)
         self.assertLessEqual(len(self.description), 1024)
