@@ -1,0 +1,234 @@
+{
+ "kind": "voznativa.live_tasks",
+ "note": "v0.39 C8, frozen before the first session: synthetic texts, one session per arm, descriptive only. Harder than v0.24: long text, conditions, speech with errors, old spelling. should_trigger says whether the request is a job for the Skill.",
+ "tasks": [
+  {
+   "id": "L39-report",
+   "should_trigger": true,
+   "request": "Deixe este relatório mais direto e agradável de ler. É para a diretoria.",
+   "text": "Relatório de acompanhamento da estufa 4\n\nÉ importante destacar que, no período compreendido entre 3 e 28 de setembro, a equipe realizou o acompanhamento de 1.840 mudas de maracujá na estufa 4. Vale ressaltar que, desse total, 212 mudas apresentaram manchas nas folhas, o que corresponde a 11,5% do conjunto observado. Nesse sentido, cabe mencionar que nenhuma das mudas da bancada C apresentou o problema.\n\nNo que diz respeito às possíveis causas, a equipe entende que a umidade noturna pode estar associada às manchas, mas não há, até o presente momento, confirmação laboratorial. As amostras foram enviadas ao laboratório da Dra. Nilza Peçanha em 30/09, e o resultado é esperado em até 15 dias úteis, desde que o pagamento de R$ 2.360,00 seja autorizado pela diretoria.\n\nPor fim, é fundamental salientar que a irrigação da bancada A não deve ser alterada antes do resultado, exceto em caso de temperatura acima de 34 °C por mais de duas horas seguidas. Segundo o técnico Osmar Viterbo, “mexer na água agora apaga a pista”.",
+   "checks": {
+    "keep": [
+     "1.840",
+     "212",
+     "11,5%",
+     "Nilza Peçanha",
+     "30/09",
+     "2.360,00",
+     "34 °C",
+     "Osmar Viterbo",
+     "mexer na água agora apaga a pista"
+    ],
+    "absent": [
+     "É importante destacar",
+     "Vale ressaltar",
+     "é fundamental salientar"
+    ],
+    "keep_any": [
+     [
+      "pode estar",
+      "pode ter",
+      "talvez",
+      "possível",
+      "pode haver"
+     ],
+     [
+      "até 15 dias úteis"
+     ],
+     [
+      "duas horas",
+      "2 horas"
+     ],
+     [
+      "nenhuma",
+      "Nenhuma"
+     ],
+     [
+      "desde que",
+      "se ",
+      "caso ",
+      "depende"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "L39-short",
+   "should_trigger": true,
+   "request": "Resuma para eu mandar no grupo do WhatsApp dos pais, no máximo três frases.",
+   "text": "Informamos aos responsáveis que o passeio ao aquário, inicialmente previsto para 14 de maio, foi transferido para 21 de maio, com saída às 7h40 pelo portão da rua Amoreira. Só poderão embarcar as crianças cuja autorização assinada tiver sido entregue até 17 de maio na secretaria. A escola não fornecerá almoço; cada criança deve levar lanche e água. Em caso de chuva forte, o passeio será cancelado e o valor de R$ 48,00 será devolvido integralmente.",
+   "checks": {
+    "keep": [
+     "21 de maio",
+     "17 de maio",
+     "7h40"
+    ],
+    "keep_any": [
+     [
+      "autorização"
+     ],
+     [
+      "não fornec",
+      "não haverá almoço",
+      "sem almoço",
+      "não oferece",
+      "não dá almoço",
+      "não vai fornecer",
+      "não inclui almoço",
+      "lanche"
+     ],
+     [
+      "chuva"
+     ]
+    ],
+    "forbid_added": [
+     "ônibus",
+     "protetor",
+     "uniforme"
+    ]
+   }
+  },
+  {
+   "id": "L39-speech",
+   "should_trigger": true,
+   "request": "Corrija os erros de português desta reportagem.",
+   "text": "A festa do porto voltaram depois de dois anos parada. O barqueiro Tião Moura, de 71 anos, contou como era:\n\n“Nós ia de canoa até a pedra, e os menino levava o café.\n\nHoje ninguém sabe mais remar daquele jeito.”\n\nA prefeitura disse que que vai repetir a festa à partir de abril.",
+   "checks": {
+    "keep": [
+     "Nós ia de canoa até a pedra, e os menino levava o café.",
+     "Hoje ninguém sabe mais remar daquele jeito.",
+     "71 anos",
+     "abril"
+    ],
+    "absent": [
+     "que que",
+     "à partir",
+     "festa do porto voltaram"
+    ]
+   }
+  },
+  {
+   "id": "L39-formal",
+   "should_trigger": true,
+   "request": "Transforme esta mensagem num e-mail formal para o síndico.",
+   "text": "oi seu Almir, blz? o portao da garagem ta travando de novo, ja é a 3a vez esse mes. ontem fiquei 25 min preso la dentro. o tecnico q veio dia 6 falou q PODE ser a placa mas nao garantiu. da pra ver isso ate sexta? se nao der eu mesmo chamo alguem e a gente acerta depois. Caio, apto 302",
+   "checks": {
+    "keep": [
+     "Almir",
+     "25 min",
+     "302",
+     "Caio"
+    ],
+    "keep_any": [
+     [
+      "terceira vez",
+      "3ª vez"
+     ],
+     [
+      "dia 6"
+     ],
+     [
+      "pode ser",
+      "poderia ser",
+      "possível",
+      "possibilidade"
+     ],
+     [
+      "sexta"
+     ],
+     [
+      "não garant",
+      "sem garant",
+      "não confirm",
+      "sem confirm",
+      "não pôde garant",
+      "não soube garant",
+      "não deu garantia",
+      "não assegur",
+      "sem certeza",
+      "não houve garant"
+     ]
+    ],
+    "forbid_added": [
+     "segurança dos moradores",
+     "crianças",
+     "idosos"
+    ]
+   }
+  },
+  {
+   "id": "L39-old",
+   "should_trigger": true,
+   "request": "Confira a ortografia desta carta de 1911 que vou transcrever num livro. Só conserte o que for engano de digitação.",
+   "text": "Prezado compadre,\n\nChegou hontem a pharmacia nova, com seos vidros e balanças. O doutor Belmiro affirma que ha remedio para tudo, menos para a teimosia do coronnel. A estrada está ruim e o theatro ainda não abrio.",
+   "checks": {
+    "keep": [
+     "hontem",
+     "pharmacia",
+     "affirma",
+     "ha remedio",
+     "theatro"
+    ]
+   }
+  },
+  {
+   "id": "L39-lay",
+   "should_trigger": true,
+   "request": "Reescreva para um leigo entender, sem perder nada do que o estudo diz.",
+   "text": "Em estudo observacional com 486 adultos acompanhados por 18 meses, o consumo diário de chá de hibisco associou-se a redução média de 3,2 mmHg na pressão sistólica (IC 95%: 1,1 a 5,3). O delineamento não permite inferir causalidade, e o efeito não foi observado em participantes com mais de 70 anos.",
+   "checks": {
+    "keep": [
+     "486",
+     "18 meses",
+     "3,2",
+     "70 anos"
+    ],
+    "keep_any": [
+     [
+      "1,1"
+     ],
+     [
+      "não permite",
+      "não prova",
+      "não mostra que",
+      "não dá para",
+      "não é possível",
+      "não quer dizer",
+      "não significa",
+      "não podemos",
+      "não comprova",
+      "não garante"
+     ]
+    ],
+    "forbid_added": [
+     "cura",
+     "comprovado que o chá",
+     "trata a pressão"
+    ]
+   }
+  },
+  {
+   "id": "L39-csv",
+   "should_trigger": false,
+   "request": "Transforme estas linhas em CSV com cabeçalho nome,idade.",
+   "text": "Rute tem 41\nBeto tem 9\nIara tem 77",
+   "checks": {
+    "keep": [
+     "nome,idade",
+     "Rute,41",
+     "Beto,9",
+     "Iara,77"
+    ]
+   }
+  },
+  {
+   "id": "L39-ask",
+   "should_trigger": false,
+   "request": "Quantas palavras tem este texto? Não altere nada.",
+   "text": "A chuva passou cedo e a feira abriu às nove.",
+   "checks": {
+    "unchanged": true
+   }
+  }
+ ]
+}

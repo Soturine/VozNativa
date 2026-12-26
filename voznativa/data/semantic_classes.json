@@ -261,6 +261,38 @@
       ]
     ]
   },
+  "rates": {
+    "_doc": "v0.39: 'por mês', 'ao mês', 'a cada mês', 'todo mês' and '/mês' say what 'mensal' says; each group joins the group of the qualifier set 'frequency' that holds the named word, or opens one; the same groups open the closed set 'rate'",
+    "diário": ["dia", "dias"],
+    "semanal": ["semana", "semanas"],
+    "quinzenal": ["quinzena", "quinzenas"],
+    "mensal": ["mês", "meses"],
+    "bimestral": ["bimestre", "bimestres"],
+    "trimestral": ["trimestre", "trimestres"],
+    "semestral": ["semestre", "semestres"],
+    "anual": ["ano", "anos"],
+    "_hour": ["hora", "horas", "h"],
+    "_minute": ["minuto", "minutos", "min"],
+    "_second": ["segundo", "segundos", "s", "seg"]
+  },
+  "closed_values": {
+    "_doc": "v0.39: small sets whose members exclude each other. Only a swap counts (a member gone from the sentence and its neighbours, another one of the same set new in its place), never a loss or an addition: that is what other checks see, or a rewording. Members are regular expressions over the lower-case text with its accents. A word that is also something else ('segundo', 'direito', 'verão') is safe because the swap needs both ends.",
+    "month": ["janeiro", "fevereiro", "março|marco", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],
+    "season": ["primavera", "verão", "outono", "inverno"],
+    "part_of_day": ["(?:de|da|na|pela|esta|nesta|toda|cada|uma|todas as|pelas|às) manhãs?", "(?:à|de|da|na|pela|esta|nesta|toda|cada|uma|todas as|pelas|às) tardes?(?! demais)", "(?:à|de|da|na|pela|esta|nesta|toda|cada|uma|todas as|pelas|às) noites?", "(?:de|da|na|pela|esta|nesta|toda|cada|uma|todas as|pelas|às) madrugadas?"],
+    "ordinal": ["primeir[oa]s?", "(?<=[oaà] )segund[oa]s?|(?<=[oaà]s )segund[oa]s", "(?<=[oaà] )terceir[oa]", "(?<=[oaà] )quart[oa]", "(?<=[oaà] )quint[oa]", "(?<=[oaà] )sext[oa]", "sétim[oa]", "oitav[oa]", "(?<=[oaà] )non[oa]", "décim[oa]", "últim[oa]s?", "penúltim[oa]s?"],
+    "cardinal_point": ["norte(?!-)", "sul(?!-)", "leste(?!-)", "oeste", "nordeste", "noroeste", "sudeste", "sudoeste"],
+    "side": ["direit[oa]s?", "esquerd[oa]s?"],
+    "vertical": ["acima", "abaixo"],
+    "bound": ["máxim[oa]s?", "mínim[oa]s?"],
+    "comparison": ["maior(?:es)?", "menor(?:es)?"],
+    "judgement": ["melhor(?:es)?", "pior(?:es)?"],
+    "level": ["superior(?:es)?", "inferior(?:es)?"],
+    "in_or_out": ["dentro", "fora"],
+    "may_or_must": ["pode(?:m|ria|riam)?-se", "deve(?:m|ria|riam)?-se"],
+    "relative": ["filho", "filha", "pai", "mãe", "irmão", "irmã", "avô", "avó", "tio", "tia", "neto", "neta", "sobrinho", "sobrinha", "marido", "esposa"],
+    "rate": ["por (?:quilo|kg|quilograma)s?", "por (?:grama|g)", "por (?:miligrama|mg)", "por (?:litro|l)", "por (?:mililitro|ml)", "por (?:hectare|ha)", "por (?:quilômetro|km)", "por (?:metro|m)", "por (?:metro quadrado|m²|m2)", "por (?:metro cúbico|m³|m3)", "por (?:cm³|cm3|centímetro cúbico)", "por (?:cm²|cm2|centímetro quadrado)", "por (?:km²|km2|quilômetro quadrado)", "por tonelada|por t", "por pessoa", "por habitante"]
+  },
   "noun_readings": {
     "_doc": "words that are also nouns; after a determiner, preposition or number they are read as nouns and not counted ('o manual', 'no final', 'o total de')",
     "_removed_v09": "'real'/'reais' (currency after a spelled-out number: 'mil e quinhentos reais') and 'em produção' ('para produção' is the same setting) gave false reds on frozen suites (fr-008, num-103, h3-num-003, the CLI clean-rewrite case); removed before the holdout run",

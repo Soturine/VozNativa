@@ -24,7 +24,7 @@ from pathlib import Path
 from . import ledger as ledger_mod
 from . import spans as spans_mod
 from . import signals
-from .spans import HARD_TYPES
+from .spans import HARD_TYPES, UNITS, across_paragraphs, quotations
 from .text import STOPWORDS, canonical, contains_word, content_stems, fold, normalize_surface, stem, words
 
 _STOP_FOLDED = frozenset(fold(w) for w in STOPWORDS)
@@ -547,7 +547,8 @@ def _span_issues(src, out) -> list[dict]:
             issues.append(_issue("span_repeated", "major",
                                  f"{span.type} '{span.text}' appears {count}x, source has {before[key]}x",
                                  type=span.type, text=span.text, key=key))
-    return _span_forms(issues, src, out) + _quote_form_issues(src, out)
+    issues = _span_forms(issues, src, out) + _quote_form_issues(src, out)
+    return _across_paragraphs_issues(src, out, issues)
 
 
 # v0.11 A-19 (labelled live outputs, AUDIT): a critical span alert is also raised when the
@@ -626,7 +627,7 @@ def _quote_tokens(text: str) -> list[str]:
 
 
 def _contains_run(haystack: str, needle: str) -> bool:
-    return re.search(r"(?<![\w,;:()—–-])" + re.escape(needle) + r"(?![\w,;:()—–-])",
+    return needle in haystack and re.search(r"(?<![\w,;:()—–-])" + re.escape(needle) + r"(?![\w,;:()—–-])",
                      haystack) is not None
 
 
@@ -659,6 +660,57 @@ def _quote_form_issues(src, out) -> list[dict]:
     return issues
 
 
+def _marked(passage: str) -> str:
+    """The words of a quotation with the marks inside it, whatever their design; a mark that only opens a paragraph again is left out."""
+    inner = re.sub(r"(\n[ \t]*\n\s*)[“«\"]", r"\1", passage[1:-1])
+    return " ".join('"' if t in "“”«»\"" else t for t in re.findall(r"\w+|[,;:()—–-]|[“”«»\"]", inner.lower()))
+
+
+def _across_paragraphs_issues(src, out, known: list[dict]) -> list[dict]:
+    """v0.39: a quotation that runs over paragraphs ("“Um. / “Dois.”, disse") is no protected value, since a mark somebody
+    forgot to close reads the same. The words of the passage are looked for in the other text instead: when they are not
+    there in the same order, or are there without the marks, that is a question for the reviewer, never a failure.
+
+    The last paragraph of such a passage opens and closes, so it is a protected value by itself, and the numbers and dates
+    of the others are values too. When the paragraphs are joined, one quotation holds them all: none of them is lost."""
+    passages = across_paragraphs(src.text)
+    if not passages:
+        return known
+    said = [fold(i["text"]) for i in known if i.get("type") == "quote" and i["severity"] in ("major", "critical")]
+    words = " ".join(_quote_tokens(out.text))
+    quoted = [out.text[a:b] for a, b in across_paragraphs(out.text) + quotations(out.text)]
+    unmarked, marked = [" ".join(_quote_tokens(q)) for q in quoted], [_marked(q) for q in quoted]
+    issues = list(known)
+    for a, b in passages:
+        passage, tokens = src.text[a:b], _quote_tokens(src.text[a:b])
+        whole = " ".join(tokens)
+        if whole and any(_contains_run(q, whole) for q in unmarked):
+            if not any(_marked(passage) in q for q in marked):
+                continue                                # a quotation inside it lost its marks: what is lost stays lost
+            # its values are now inside one quotation, whose words were just checked
+            inside = Counter(s.key for s in src.spans if a <= s.start < b
+                             and (s.type != "quote" or re.search(r"\n[ \t]*\n\s*$", src.text[a:s.start])))
+            issues = [dict(i, severity="info", rewording="paragraphs_of_a_quotation_joined")
+                      if i["code"] == "span_missing" and "key" in i and i["expected_count"] - i["actual_count"] <= inside[i["key"]]
+                      else i for i in issues]
+            continue
+        if not tokens or any(s in fold(passage) for s in said):
+            continue
+        start = " ".join(passage.split()[:8])
+        if _contains_run(words, whole):
+            issues.append(_issue("maybe_quotation_unmarked", "major", f"passage that may be a quotation over paragraphs lost its marks: {start}…",
+                                 type="quote", text=start, rewording="maybe_quotation"))
+            continue
+        low, high = 0, len(tokens)                      # the longest start of the passage the other text still has
+        while high - low > 1:
+            middle = (low + high) // 2
+            low, high = (middle, high) if _contains_run(words, " ".join(tokens[:middle])) else (low, middle)
+        issues.append(_issue("maybe_quotation_changed", "major",
+                             f"passage that may be a quotation over paragraphs changed near '{' '.join(tokens[max(0, low - 3):low + 3])}': {start}…",
+                             type="quote", text=start, near=" ".join(tokens[max(0, low - 3):low + 3]), rewording="maybe_quotation"))
+    return issues
+
+
 def _span_forms(issues: list[dict], src, out) -> list[dict]:
     """Demote span alerts whose content is kept in another form:
 
@@ -684,6 +736,12 @@ def _span_forms(issues: list[dict], src, out) -> list[dict]:
             exact = " ".join(_quote_tokens(item["text"][1:-1]))
             if exact and _contains_run(source_exact, exact):
                 demote(i, "info", "quote_marks_on_source_words")
+                # v0.39: the values among those words are still there, now inside the quotation
+                inside = Counter(s.key for s in spans_mod.extract(item["text"][1:-1]))
+                for k, lost in enumerate(result):
+                    if lost["code"] == "span_missing" and "key" in lost and \
+                            lost["expected_count"] - lost["actual_count"] <= inside[lost["key"]]:
+                        demote(k, "info", "quote_marks_on_source_words")
             elif inner and _contains_run(source_words, inner):
                 # same words, other accents or inner punctuation ("Não, espere." / "Não espere."):
                 # the form of the speech changed, which can change what it says
@@ -1708,6 +1766,9 @@ def _event_anchors(text: str) -> dict[str, set]:
         # the token is this verb; one shared stem is what `add` requires.
         if v.start in covered or v.end in covered or fold(v.form) in _STOP_FOLDED:
             continue
+        # v0.39 (C3): "mensais" and "hectares" end like verbs; a unit or a frequency is a value, compared as one
+        if fold(v.form) in UNITS or _semantic_classes()["qualifier_words"].get(fold(v.form), ("",))[0] == "frequency":
+            continue
         # A weak ending ("-o", "-e", "-a") accepted only from context reads "durante" as
         # "durantar" and "prazo" as "prazar": not an anchor.
         if all(a["source"] == "regular" and a["ending"] in WEAK_ENDINGS for a in v.analyses):
@@ -1784,6 +1845,23 @@ def _semantic_classes() -> dict:
                     phrases.append((re.compile(rf"(?<!\w){re.escape(key)}(?!\w)"), (name, g)))
                 else:
                     words[key] = (name, g)
+    count, rates = len(data["qualifier_sets"]["frequency"]), []
+    for word, units in data["rates"].items():
+        if word == "_doc":
+            continue
+        hit = words.get(fold(word)) or ("frequency", count)
+        count += word.startswith("_")
+        # "ao dia 5", "ao mês de maio", "a cada dia mais" and "em segundo plano" are not rates; "por hora de voo" is
+        counted = "por" if "dia" in units else "por|a cada"
+        after = r"(?!\w)(?!\s(?:\d|mais\b|menos\b|que\b|seguinte|anterior|passad|inteir|tod[oa]\b))"
+        said = "|".join(re.escape(u) for u in units)
+        rate = rf"(?:{counted})\s(?:{said}){after}"
+        if not word.startswith("_"):
+            rate += rf"|(?:tod[oa]|tod[oa]s [oa]s|ao)\s(?:{said}){after}(?!\sde\s(?:\d|hoje|ontem|jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez))"
+        phrases.append((re.compile(rf"(?<!\w)(?:{fold(rate)})"), hit))
+        rates.append("|".join([rate, *(re.escape(w) for g in data["qualifier_sets"]["frequency"] if word in g for w in g)]))
+    closed = {name: [re.compile(rf"(?<![\w-])(?:{member})(?!\w)") for member in members]
+              for name, members in {**data["closed_values"], "rate": rates + data["closed_values"]["rate"]}.items() if name != "_doc"}
     events = {lemma: name for name, lemmas in data["event_classes"].items() for lemma in lemmas}
     governors = {lemma: name for name, lemmas in data["status_governors"].items() if not name.startswith("_")
                  for lemma in lemmas}
@@ -1791,6 +1869,7 @@ def _semantic_classes() -> dict:
              for form in items}
     return {"qualifier_words": words, "qualifier_phrases": phrases, "events": events, "governors": governors,
             "forms": forms,
+            "closed": closed,
             "noun_readings": frozenset(fold(w) for w in data["noun_readings"]["words"])}
 
 
@@ -1798,11 +1877,55 @@ _NOUN_CUES = frozenset(fold(w) for w in "o a os as um uma uns umas no na nos nas
                        "pelos pelas este esta esse essa aquele aquela seu sua meu minha nosso nossa num numa".split())
 
 
+# v0.39: the bar of a rate, after a unit or a value ("R$ 30/mês", "80 km/h", "5 mg/kg/dia"); "e/ou" and "9/6" are not one
+_BAR_RATE = re.compile(r"(?<=[\w²³%])\s?/\s?((?:h|hora|min|minuto|s|seg|segundo|dia|semana|m[eê]s|ano|kg|g|mg|ml|l|ha|hectare|tonelada|t|"
+                       r"[kc]?m[²³23]?|habitante|pessoa)(?![\w-]))", re.I)
+_BAR_SAID = r" por \1 "
+# a month inside a date is already a value, compared there
+_DATED_MONTH = re.compile(r"\d{1,2}[º°]?\s+de\s+[^\W\d_]+|[^\W\d_]+\s+de\s+\d{4}", re.I)
+
+
+@lru_cache(maxsize=4096)
+def _closed_values(text: str) -> dict[str, dict[int, tuple[int, str]]]:
+    """The members of closed sets a passage names: ``{set: {member: (how many times, how it is written)}}`` (v0.39)."""
+    low = " ".join(_BAR_RATE.sub(_BAR_SAID, text).lower().split())
+    undated = _DATED_MONTH.sub(" ", low)
+    found = {}
+    for name, members in _semantic_classes()["closed"].items():
+        hits = {}
+        for g, pattern in enumerate(members):
+            said = pattern.findall(undated if name == "month" else low)
+            if said:
+                hits[g] = (len(said), said[0])
+        if hits:
+            found[name] = hits
+    return found
+
+
+def _closed_value_issues(s_text: str, o_text: str, original: str, candidate: str) -> list[dict]:
+    """``closed_value_changed`` (v0.39 C3): a month, a season, an ordinal, a rate... gave its place to another one of its set.
+    "em agosto" -> "em maio" and "R$ 30 por mês" -> "por ano" passed in silence. The sentence names a member that the text as a
+    whole now names fewer times, and its counterpart one that the text names more times: two members that were both there
+    ("a Primeira e a Segunda Guerra") hide nothing, and a loss or an addition alone is not a swap."""
+    said, says = _closed_values(s_text), _closed_values(o_text)
+    issues = []
+    for name in sorted(said.keys() & says.keys()):
+        before, after = _closed_values(original).get(name, {}), _closed_values(candidate).get(name, {})   # none: "maio de / 1860" cut in two
+        gone = [word for g, (_, word) in said[name].items() if after.get(g, (0,))[0] < before.get(g, (0,))[0]]
+        new = [word for g, (_, word) in says[name].items() if after.get(g, (0,))[0] > before.get(g, (0,))[0]]
+        if gone and new:
+            issues.append(_issue("closed_value_changed", "major",
+                                 f"'{gone[0]}' gave its place to '{new[0]}', another value of the same kind ({name})",
+                                 value_set=name, source_value=gone[0], candidate_value=new[0], source_sentence=s_text,
+                                 candidate_sentence=o_text))
+    return issues
+
+
 def _qualifiers(text: str) -> set[tuple[str, int]]:
     """(set, group) of the operational qualifiers in a sentence; a word that is
     also a noun is skipped after a determiner, a preposition or a number."""
     table = _semantic_classes()
-    tokens = [fold(t) for t in re.findall(r"[^\W_]+(?:-[^\W_]+)*", text)]
+    tokens = [fold(t) for t in re.findall(r"[^\W_]+(?:-[^\W_]+)*", _BAR_RATE.sub(_BAR_SAID, text))]
     found = set()
     for k, token in enumerate(tokens):
         hit = table["qualifier_words"].get(token)
@@ -1851,6 +1974,7 @@ def _class_issues(src, out, alignment) -> list[dict]:
       candidate brings a different class ("assinou" -> "recebeu", "aprovou" ->
       "analisou"); a synonym in the same class is not a change, and a verb
       outside the classes abstains (``predicate_replaced`` stays info);
+    * ``closed_value_changed`` (v0.39): see ``_closed_value_issues``;
     * ``fact_status_changed``: the candidate adds a verb that turns the event
       into an intention, attempt, request or proposal ("concluiu" ->
       "pretende concluir", "pagou" -> "solicitou o pagamento").
@@ -1893,6 +2017,8 @@ def _class_issues(src, out, alignment) -> list[dict]:
             issues.append(_issue("qualifier_added", "major",
                                  f"the candidate adds a qualifier of kind '{name}' the original does not have",
                                  qualifier_set=name, **common))
+
+        issues += _closed_value_issues(s_text, o_text, src.text, out.text)
 
         e_src, e_out_near = _verb_classes(s_text, table["events"]), _verb_classes(o_near, table["events"])
         e_new = _verb_classes(o_text, table["events"]) - _verb_classes(s_near, table["events"])
@@ -2483,6 +2609,8 @@ _REWORDING_QUESTIONS = {
                                    "pontuação dentro delas muda o que a fala diz?",
     "boundary_only": "as palavras e a ordem são as mesmas; só a pontuação ou o limite das frases mudou. A "
                      "causa, a negação ou a condição passou a valer para outra afirmação? Se sim, é violation",
+    "maybe_quotation": "a passagem abre aspas num parágrafo e as fecha em outro. É citação? Então as palavras dela "
+                       "não podem mudar (violation). É só uma aspa esquecida? Então vale como prosa",
     "omission_under_request": "o pedido autoriza deixar este dado de fora? Só com trecho do pedido que o "
                               "permita (omitted_by_request); se o dado é essencial ao que foi pedido, é violation",
 }

@@ -63,10 +63,13 @@ class OutsideIt(unittest.TestCase):
         self.assertEqual(fixed(text.replace("obra", "obra à partir de ontem")), text.replace("obra", "obra a partir de ontem"))
 
 
-class CompareStaysAsItWas(unittest.TestCase):
+class CompareDoesNotProtectIt(unittest.TestCase):
     def test_the_passage_is_not_a_protected_value(self):
+        """v0.39: a change in it is now a question (``maybe_quotation_changed``), still not a lost value."""
         clean = around(FORMS["opens once"].format(*PARTS))
-        self.assertEqual([i for i in compare(clean, clean.replace("duas vezes", "de novo"))["issues"] if i.get("type") == "quote"], [])
+        report = compare(clean, clean.replace("duas vezes", "de novo"))
+        self.assertEqual({(i["code"], i["severity"]) for i in report["issues"] if i.get("type") == "quote"},
+                         {("maybe_quotation_changed", "major")})
 
 
 class LongDocuments(unittest.TestCase):

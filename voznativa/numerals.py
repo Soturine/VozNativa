@@ -83,6 +83,8 @@ def find(text: str) -> list[tuple[int, int, Decimal]]:
         j = i + 1
         while j < len(tokens):
             nxt, last = tokens[j][0], tokens[j - 1][0]
+            if text[tokens[j - 1][2]:tokens[j][1]].strip():
+                break  # v0.39: "eram dois. Mil pessoas"
             if nxt in SCALES or nxt in DOZEN:  # "dois mil", "duas dúzias"
                 j += 1
             elif nxt == "e" and j + 1 < len(tokens) and _joins(last, tokens[j + 1][0]):
@@ -91,8 +93,8 @@ def find(text: str) -> list[tuple[int, int, Decimal]]:
                 break
         words = [t[0] for t in tokens[i:j]]
         previous = tokens[i - 1][0] if i else ""
-        if words[0] in SCALES and previous.isdigit():
-            i = j  # "5 milhões", "3 mil": the scale belongs to the digit
+        if words[0] in SCALES and previous.isdigit() and not text[tokens[i - 1][2]:tokens[i][1]].strip():
+            i = j  # "5 milhões", "3 mil": the scale belongs to the digit; not in "em 2019, mil pessoas" (v0.39)
             continue
         if words == ["cento"]:
             i = j  # "por cento"; cento is a numeral only in compounds (cento e vinte)

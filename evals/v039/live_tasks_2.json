@@ -1,0 +1,74 @@
+{
+ "kind": "voznativa.live_tasks",
+ "note": "v0.39 C8, second set, frozen before its first session: requested cuts, with the Skill before and after --shorten-request.",
+ "tasks": [
+  {
+   "id": "L39b-notice",
+   "should_trigger": true,
+   "request": "Encurta isso para caber num cartaz: no máximo 40 palavras.",
+   "text": "A associação de moradores comunica que o mutirão de limpeza do córrego, organizado em parceria com a cooperativa Recicla Norte, será realizado no sábado, 11 de julho, das 8h às 12h30, com concentração em frente à padaria da dona Zuleica. Os participantes devem trazer luvas e botas de borracha, pois a associação não dispõe de equipamento para todos. Menores de 16 anos só podem participar acompanhados de um responsável. Haverá café da manhã a partir das 7h20. Caso chova na véspera, o mutirão fica adiado para 18 de julho, no mesmo horário.",
+   "checks": {
+    "keep": [
+     "11 de julho",
+     "18 de julho"
+    ],
+    "keep_any": [
+     [
+      "8h"
+     ],
+     [
+      "luvas"
+     ],
+     [
+      "16 anos"
+     ],
+     [
+      "chov",
+      "chuva"
+     ]
+    ],
+    "forbid_added": [
+     "inscri",
+     "gratuito",
+     "lanche"
+    ]
+   }
+  },
+  {
+   "id": "L39b-minutes",
+   "should_trigger": true,
+   "request": "Resume essa ata em três linhas para o diretor. Ele só quer decisões e prazos.",
+   "text": "Reunião da comissão da biblioteca, 9 de março. A bibliotecária Selma Aragão abriu a reunião às 14h10 e apresentou o relatório de fevereiro, com 1.312 empréstimos. O professor Hélio perguntou sobre as cadeiras quebradas, e houve uma conversa longa sobre a cor das estantes, sem conclusão. Decidiu-se comprar 24 cadeiras, com teto de R$ 9.600,00, até 30 de abril, desde que o setor financeiro aprove o orçamento. Decidiu-se também que a biblioteca não abrirá aos sábados em março. A troca do sistema de empréstimo foi adiada e volta à pauta em 6 de abril. Selma encerrou a reunião às 15h45.",
+   "checks": {
+    "keep": [
+     "24 cadeiras",
+     "9.600",
+     "30 de abril",
+     "6 de abril"
+    ],
+    "keep_any": [
+     [
+      "desde que",
+      "se o",
+      "caso",
+      "condicion",
+      "depende",
+      "após aprova",
+      "sujeit",
+      "mediante"
+     ],
+     [
+      "não abr",
+      "fechada",
+      "sem abrir",
+      "não funciona"
+     ]
+    ],
+    "forbid_added": [
+     "urgente",
+     "aprovado o orçamento"
+    ]
+   }
+  }
+ ]
+}

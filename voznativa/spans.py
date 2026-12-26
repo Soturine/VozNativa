@@ -55,13 +55,30 @@ UNITS = {
     "centimetro": "cm", "centimetros": "cm", "milimetro": "mm", "milimetros": "mm", "litro": "l", "litros": "l",
     "mililitro": "ml", "mililitros": "ml", "graus celsius": "c", "grau celsius": "c",
     "req/s": "rps", "rps": "rps", "requisicoes por segundo": "rps", "requisicao por segundo": "rps",
+    # v0.39 (C3): "50 m²" passed as "50 km²", and "50 metros quadrados" failed; the name and the symbol are one unit
+    "m²": "m2", "m2": "m2", "metro quadrado": "m2", "metros quadrados": "m2", "km²": "km2", "km2": "km2",
+    "quilometro quadrado": "km2", "quilometros quadrados": "km2", "cm²": "cm2", "cm2": "cm2", "centimetro quadrado": "cm2",
+    "centimetros quadrados": "cm2", "mm²": "mm2", "mm2": "mm2", "m³": "m3", "m3": "m3", "metro cubico": "m3",
+    "metros cubicos": "m3", "cm³": "cm3", "cm3": "cm3", "centimetro cubico": "cm3", "centimetros cubicos": "cm3",
+    "ha": "ha", "hectare": "ha", "hectares": "ha", "t": "t", "tonelada": "t", "toneladas": "t", "acre": "acre", "acres": "acre",
+    "alqueire": "alqueire", "alqueires": "alqueire", "arroba": "arroba", "arrobas": "arroba", "milha": "mi", "milhas": "mi",
+    "polegada": "in", "polegadas": "in", "pes": "ft", "volt": "v", "volts": "v", "v": "v", "watt": "w", "watts": "w", "w": "w",
+    "kw": "kw", "quilowatt": "kw", "quilowatts": "kw", "caloria": "cal", "calorias": "cal", "cal": "cal", "kcal": "kcal",
+    "quilocaloria": "kcal", "quilocalorias": "kcal",
     "x": "x", "vezes": "times", "pontos": "pt", "pp": "pp", "usuarios": "users",
 }
 _UNIT_ALT = (r"requisi[cç](?:ões|oes|ão|ao) por segundo|milissegundos?|segundos?|minutos?|horas?|"
+             r"(?:quil[oô]|cent[ií])?metros? (?:quadrados?|c[uú]bicos?)|hectares?|toneladas?|acres?|alqueires?|arrobas?|milhas?|"
+             r"polegadas?|pés|volts?|(?:quilo)?watts?|(?:quilo)?calorias?|[kcm]?m[²³]|[kcm]?m2|c?m3|kcal|cal|kw|ha|"
              r"miligramas?|quilogramas?|gramas?|quilos?|quil[oô]metros?|cent[ií]metros?|mil[ií]metros?|metros?|"
              r"mililitros?|litros?|graus? celsius|"
              r"dias?|semanas?|m[eê]s|meses|anos?|req/s|rps|kib|mib|gib|kb|mb|gb|tb|km|cm|mm|kg|mg|ml|"
-             r"[°º]c|graus|ms|seg|min|h|s|m|g|l|x|vezes|pontos|pp")
+             r"[°º]c|graus|ms|seg|min|h|s|m|g|l|t|v|w|x|vezes|pontos|pp")
+# v0.39 (C3): what may follow a unit after a bar ("km/h", "mg/kg", "g/cm³"). The unit is still the unit; what it is counted
+# by is compared with the words that say the same ("por hora"), in ``compare``.
+_PER = (r"(?:h|hora|min|s|seg|dia|semana|sem|m[eê]s|ano|kg|g|mg|ml|dl|l|ha|[kcm]?m[²³]|[kcm]?m2|c?m3|km|cm|m|hab|habitantes?|"
+        r"pessoas?)(?!\w)")
+_UNIT_ENDS = rf"(?!\w)(?!/(?!\s?{_PER}))"
 
 WEEKDAYS = {"segunda": "mon", "terca": "tue", "quarta": "wed", "quinta": "thu", "sexta": "fri",
             "sabado": "sat", "domingo": "sun"}
@@ -310,7 +327,7 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
     ("identifier", re.compile(r"(?<![\w.,])(?:1[5-9]|20)\d{2}[a-h](?![\w])")),
     ("quantity", _PAIR_LEFT),
     ("quantity", re.compile(
-        rf"{_AFTER_X}(?:{_NUM})(?:\s+(?:{_MULT_ALT})\b)?\s?(?:{_UNIT_ALT})(?![\w/])", re.I)),
+        rf"{_AFTER_X}(?:{_NUM})(?:\s+(?:{_MULT_ALT})\b)?(?:\s+de(?=\s))?\s?(?:{_UNIT_ALT}){_UNIT_ENDS}", re.I)),
     # v0.10.5: the old spelling of the ordinal ("a 7a companhia", "o 1o lugar", Gutenberg texts)
     ("ordinal", re.compile(r"\b\d+[ºª°]|\b\d{1,3}(?:a|o|as|os)\b(?=\s)")),
     # v0.15 F4 (fresh science discussions): the mirror of "L1": letters glued after a number name a thing
@@ -399,7 +416,7 @@ def _key(kind: str, raw: str) -> str:
         m = re.search(_NUM, raw)
         return f"percent:{_dec(m.group(0))}"
     if kind == "quantity":
-        m = re.match(rf"({_NUM})(?:\s+({_MULT_ALT})\b)?\s?(.+)$", raw.strip(), re.I)
+        m = re.match(rf"({_NUM})(?:\s+({_MULT_ALT})\b)?(?:\s+de\s)?\s?(.+)$", raw.strip(), re.I)
         if m:
             value = _scaled(m.group(1), m.group(2))
             unit_raw = "x" if m.group(3).strip() in {"×", "a"} else m.group(3)   # v0.23 T4: "2×2", "por 1 a 0"
@@ -480,7 +497,7 @@ class _Occupied:
 
 
 _CURRENCY_AFTER = re.compile(r"\s+(?:de\s+)?(reais|real|d[oó]lares|d[oó]lar|euros|euro)\b", re.I)
-_UNIT_AFTER = re.compile(rf"\s+({_UNIT_ALT})(?![\w/])", re.I)
+_UNIT_AFTER = re.compile(rf"\s+({_UNIT_ALT}){_UNIT_ENDS}", re.I)
 # v0.11: "e meio" / "e meia" after a value adds half of its last unit ("2 milhões e meio", "2 horas e meia");
 # it used to be left out of the span, so cutting it read as the same value. "meio ambiente" is a noun.
 _HALF_AFTER = re.compile(r"\s+e\s+mei[oa]\b(?!\s+ambiente)", re.I)
@@ -489,7 +506,7 @@ _HALF_AFTER = re.compile(r"\s+e\s+mei[oa]\b(?!\s+ambiente)", re.I)
 _CLOCK_BEFORE = re.compile(r"(?:^|\W)(?:[àa]s|à|das?|pelas?)\s+$", re.I)  # "à uma", "da uma", "pela uma"
 # v0.11 debt: a lone "um"/"uma" is an article for ``numerals``; before a unit ("uma hora", "um quilo") or as the hour
 # after à/da/pela ("à uma e meia") it is the number one
-_ONE = re.compile(rf"\b(?P<one>um|uma)\b(?=\s+(?:{_UNIT_ALT})(?![\w/]))|(?<!\w)(?:à|da|pela)\s+(?P<hour>uma)\b", re.I)
+_ONE = re.compile(rf"\b(?P<one>um|uma)\b(?=\s+(?:{_UNIT_ALT}){_UNIT_ENDS})|(?<!\w)(?:à|da|pela)\s+(?P<hour>uma)\b", re.I)
 _CLOCK_AFTER = re.compile(r"(?P<h>\s+horas?)?(?P<half>\s+e\s+meia\b)?"
                           r"(?:\s+da\s+(?P<part>manh[ãa]|tarde|noite|madrugada)\b)?", re.I)
 

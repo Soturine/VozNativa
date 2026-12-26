@@ -1,0 +1,45 @@
+"""v0.39 C4: the inventory of the diagnose rules (docs/evaluation/DIAGNOSE_RULES.md) says what the code does."""
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+import voznativa.diagnose as module
+from voznativa.diagnose import diagnose
+
+DOC = ROOT / "docs" / "evaluation" / "DIAGNOSE_RULES.md"
+FORMAL = {"register": {"value": "professional-formal", "source": "explicit"}}
+CONTEXTS = ({}, FORMAL, {"register": {"value": "casual", "source": "explicit"}},
+            {"genre": {"value": "literary", "source": "explicit"}})
+ROW = re.compile(r"^\| `(\w+)` \| ([^|]+) \| (\S+) \| (\S+) \| (\S+) \| (\S+) \|$", re.M)
+
+
+def _action(kind, text, context):
+    return next((d["action"] for d in diagnose(text, context)["diagnostics"] if d["type"] == kind), "—")
+
+
+class Inventory(unittest.TestCase):
+    rows = ROW.findall(DOC.read_text(encoding="utf-8"))
+
+    def test_the_table_says_what_the_code_does(self):
+        self.assertEqual(len(self.rows), 17)
+        for kind, example, *said in self.rows:
+            with self.subTest(kind):
+                self.assertEqual([_action(kind, example.strip(), c) for c in CONTEXTS], said)
+
+    def test_no_rule_of_the_code_is_left_out(self):
+        source = Path(module.__file__).read_text(encoding="utf-8")
+        kinds = set(re.findall(r'\badd\("(\w+)"', source)) | set(re.findall(r'_d\((?:"\w+"|cls), "(\w+)"', source))
+        self.assertEqual(kinds - {"repetition"}, {r[0] for r in self.rows})
+
+    def test_nothing_is_fixed_alone_inside_a_quotation(self):
+        for kind, example, *_ in self.rows:
+            with self.subTest(kind):
+                self.assertNotEqual(_action(kind, f"O cartaz dizia: “{example.strip()}” Ninguém reparou.", FORMAL), "auto_fix")
+
+
+if __name__ == "__main__":
+    unittest.main()
