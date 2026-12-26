@@ -65,7 +65,7 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | `para_mim_infinitive` | calou 173 de 176 falsos sorteados | mantém 52 de 66 certos | [v0.36](../releases/v0.36/AUDIT.md) |
 | `ter_existential` | calou 165 de 166 falsos sorteados | mantém 10 de 37 certos; é preferência, não erro | [v0.35](../releases/v0.35/AUDIT.md) |
 | `tense_switch` | calou 296 de 296 falsos sorteados | mantém 11 de 16 certos | [v0.37](../releases/v0.37/AUDIT.md) |
-| `repeated_word` | cerca de dois terços; por isso só sugere | 308 de 363 (85%) | [v0.35](../releases/v0.35/AUDIT.md) |
+| `repeated_word` | cerca de dois terços; por isso só sugere | 308 de 363 (85%) antes da v0.39, que passou a ver "disse que que há": em texto novo, 50 de 55 deslizes, com 50 de 51 avisos certos | [v0.35](../releases/v0.35/AUDIT.md), [v0.39](../releases/v0.39/PLAN_QUE.md) |
 | `nos_agreement` | 1 aviso em 27.346 parágrafos, falso (um título) | **39 de 65 (60%)**: a lista de verbos é fechada | esta página |
 | `daqui_ha` | 1 aviso, certo | 2 de 2 | esta página |
 | `nonstandard_subjunctive` | 1 aviso, falso: o texto **falava da** palavra "seje" | 158 de 158 | esta página |

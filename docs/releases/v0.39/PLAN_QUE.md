@@ -31,3 +31,16 @@ Fontes locais nunca abertas para este par: a parte 4 da Wikipédia (60 mil artig
 | 4. correção automática que muda | nenhuma |
 
 Vale com 50 ocorrências ou mais. Falhou um, a regra sai. Duas tentativas no máximo, a segunda com fontes novas.
+
+## Resultado: passou na primeira tentativa
+
+Regra `dab7ce9`; 111.565 páginas, 92 ocorrências. Li todas antes de rodar a regra: 55 são deslize; 37 são da fala ou ficaram em dúvida (`evals/v039/QUE_LABELS.json`).
+
+| Critério | Resultado |
+|---|---|
+| 1. dos avisos novos, são deslize | **50 de 51 (98,0%)**; o outro é um caso de dúvida ("a gastrite indica que que está desequilibrado") |
+| 2. dos deslizes, são apontados | **50 de 55 (90,9%)**; dos cinco calados, três estão em frase com interrogação, um abre a frase e um vem depois de "o" |
+| 3. outro aviso que muda | nenhum |
+| 4. correção automática que muda | nenhuma |
+
+Metade da conferência é transcrição de podcast (Wikiversidade), onde a forma da fala aparece muito. Quem leu foi o agente que escreveu a regra: a lista não dizia o que ela apontava, mas o leitor a conhecia.
