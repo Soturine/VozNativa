@@ -8,13 +8,17 @@ Passages in old spelling, updated by a small model ("atualize só a ortografia")
 
     python -X utf8 scripts/experiments/v040_old_spelling.py collect --split dev --out <dir outside the checkout>
     python -X utf8 scripts/experiments/v040_old_spelling.py rewrite --out <dir>                          # `claude -p`, haiku
-    python -X utf8 scripts/experiments/v040_old_spelling.py measure --code <checkout> --name <n> --out <dir>
+    python -X utf8 scripts/experiments/v040_old_spelling.py words --out <dir>                            # the changed words, to read
+    python -X utf8 scripts/experiments/v040_old_spelling.py plant --out <dir>                            # errors put in on purpose
+    python -X utf8 scripts/experiments/v040_old_spelling.py measure --code <checkout> --name <n> --out <dir> [--pairs planted-old]
+    python -X utf8 scripts/experiments/v040_old_spelling.py slips --code <checkout> --split conf --out <dir>              # O2
 """
 from __future__ import annotations
 
 import argparse
 import bz2
 import csv
+import difflib
 import hashlib
 import json
 import random
@@ -103,6 +107,92 @@ def rewrite(out: Path) -> None:
     print(len(pairs), "pairs")
 
 
+TOKEN = re.compile(r"[^\W\d_]+(?:['’\-][^\W\d_]+)*|\d+|[^\w\s]")
+
+
+def changed_words(original: str, changed: str) -> list[tuple[str, str]]:
+    """What a word became, by position; ('a b', 'ab') when the number of words is not the same."""
+    a, b, out = TOKEN.findall(original), TOKEN.findall(changed), []
+    for op, i, j, k, m in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if op == "replace" and j - i == m - k:
+            out += list(zip(a[i:j], b[k:m]))
+        elif op != "equal":
+            out.append((" ".join(a[i:j]), " ".join(b[k:m])))
+    return out
+
+
+def words(out: Path) -> None:
+    """The list to read, in an order of its own and with nothing the code says."""
+    pairs = json.loads((out / "pairs.json").read_text(encoding="utf-8"))
+    seen = sorted({w for p in pairs for w in changed_words(p["original"], p["changed"])},
+                  key=lambda w: hashlib.sha256("|".join(w).encode()).hexdigest())
+    (out / "words.json").write_text(json.dumps(seen, ensure_ascii=False), encoding="utf-8")
+    print(len(seen), "different pairs")
+
+
+# one error of each kind per text at most, put in the same words of the original and of the updated text
+PLANTS = {
+    "number": (r"\b(?:dois|dous|tres|três|quatro|cinco|seis|sete|oito|nove|dez|doze|vinte|trinta|cem|mil)\b", lambda m: "onze"),
+    "digits": (r"\b\d{1,4}\b", lambda m: str(int(m.group(0)) + 7)),
+    "negation": (r"\b(?:não|naõ) ", lambda m: ""),
+    "name": (r"(?<=[a-zà-ú,] )(?:Pedro|João|José|Maria|Antonio|Antônio|António|Francisco|Lisboa|Portugal|Paris|Roma|Coimbra|Porto|França|Hespanha|Espanha|"
+             r"Brazil|Brasil|Manuel|Manoel|Luiz|Luís|Carlos)\b", lambda m: "Gualberto"),
+    "date": (r"\b(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\b", lambda m: "maio" if m.group(0) != "maio" else "abril"),
+    "clause": (r"(?<=\w),? (?:e|que|mas|porque) [^.,;:!?]{25,90}(?=[.;!?])", lambda m: ""),
+}
+
+
+def plant(out: Path) -> None:
+    pairs = json.loads((out / "pairs.json").read_text(encoding="utf-8"))
+    old, new = [], []
+    for p in pairs:
+        for kind, (pattern, change) in PLANTS.items():
+            a, b = re.search(pattern, p["original"], re.I), re.search(pattern, p["changed"], re.I)
+            if a and b:
+                old.append({"id": p["id"], "kind": kind, "original": p["original"], "changed": p["original"][:a.start()] + change(a) + p["original"][a.end():]})
+                new.append({"id": p["id"], "kind": kind, "original": p["original"], "changed": p["changed"][:b.start()] + change(b) + p["changed"][b.end():]})
+    (out / "planted-old.json").write_text(json.dumps(old, ensure_ascii=False), encoding="utf-8")
+    (out / "planted-new.json").write_text(json.dumps(new, ensure_ascii=False), encoding="utf-8")
+    print(dict(Counter(o["kind"] for o in old)))
+
+
+def slip(word: str, rng: random.Random) -> str:
+    i, c, kind = rng.randrange(1, len(word)), rng.choice("abcdefghilmnoprstuv"), rng.randrange(4)
+    return (word[:i] + word[i + 1:] if kind == 0 else word[:i] + word[i - 1] + word[i:] if kind == 1 else
+            word[:i - 1] + word[i] + word[i - 1] + word[i + 1:] if kind == 2 else word[:i] + c + word[i + 1:])
+
+
+def slips(out: Path, code: str, split: str) -> None:
+    """O2: suspicions in text as published, and slips of one letter put in one word of twenty."""
+    sys.path[:0] = [code, str(HERE)]
+    from voznativa.oldspelling import period_spelling
+    rng, report = random.Random(SEED), {}
+    texts = {"books": [rng.choice(found) for _, found in books(split)]}
+    if split == "conf":
+        pages = [rng.choice(found) for _, found in wikisource()]
+        rng.shuffle(pages)
+        texts["wikisource"] = pages[:300]
+    for source, rows in texts.items():
+        n = planted = hit = right = 0
+        said, missed = [], []
+        for t in rows:
+            n += len(re.findall(r"[^\W\d_]+", t))
+            before = {s["word"] for s in period_spelling(t)["not_found"]}
+            said += sorted(before)
+            for m in re.finditer(r"(?<![’'\-\w])[a-zà-ú]{5,}(?![’'\-\w])", t):
+                if rng.random() < .05 and (bad := slip(m.group(0), rng)) != m.group(0):
+                    planted += 1
+                    near = next((s["near"] for s in period_spelling(t[:m.start()] + bad + t[m.end():])["not_found"] if s["word"] == bad), None)
+                    hit += near is not None
+                    right += near is not None and m.group(0) in near
+                    if near is None:
+                        missed.append((m.group(0), bad))
+        report[source] = {"texts": len(rows), "words": n, "suspicions": len(said), "per_thousand": round(1000 * len(said) / n, 2),
+                          "planted": planted, "found": hit, "right_word_near": right, "said": said, "missed": missed}
+        print(source, {k: v for k, v in report[source].items() if k not in ("said", "missed")}, flush=True)
+    (out / f"slips-{split}.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def _start(code):
     sys.path[:0] = [code]
 
@@ -124,7 +214,7 @@ def measure(out: Path, code: str, name: str, pairs_file: str) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=("collect", "rewrite", "measure"))
+    ap.add_argument("command", choices=("collect", "rewrite", "words", "plant", "measure", "slips"))
     ap.add_argument("--split", choices=("dev", "conf"))
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--code")
@@ -135,6 +225,10 @@ def main() -> int:
         collect(a.split, a.out)
     elif a.command == "rewrite":
         rewrite(a.out)
+    elif a.command in ("words", "plant"):
+        {"words": words, "plant": plant}[a.command](a.out)
+    elif a.command == "slips":
+        slips(a.out, a.code, a.split)
     else:
         measure(a.out, a.code, a.name, a.pairs)
     return 0

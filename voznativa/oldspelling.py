@@ -1,0 +1,169 @@
+"""Old spelling by evidence (v0.40): which forms were in use in old books, and which are the same word as a form of today.
+
+The two lists are counted from published text (``scripts/experiments/v040_period_words.py``), never written by hand, and hold word
+forms only. Nothing here corrects a text: ``respelled`` tells ``compare`` that two spellings are one word, and ``period_spelling``
+tells the agent which words of an old text nobody seems to have written that way.
+"""
+from __future__ import annotations
+
+import difflib
+import json
+import re
+from functools import lru_cache
+from pathlib import Path
+
+_TOKEN = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*")
+_LETTERS = "abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúç"
+# the past of today is "-ram"; "-rão" was both that past and the future, so changing one into the other may change the time
+_PAST_OR_FUTURE = re.compile(r"[aei]r(?:ão|aõ)$")
+_ENDING = re.compile(r"(?:[aeo]?s|[aeoiu]|[ae]?m|[aei]?r|vam?|ram?|rão|rem|ndo|d[ao]s?|ou|ei|mos|te|sse|ssem|iam?|ão|aõ|ões|l|[ae]is)?$")
+_BASIS = ("word counts of 313 old books in Portuguese (most of them of the 19th century, more from Portugal than from Brazil) and of today's "
+          "prose; a rare word, a name or another language may be missing, so 'not_found' is a suspicion to check, never an error")
+
+
+@lru_cache(maxsize=1)
+def _words() -> dict[str, tuple[str, int]]:
+    """Word -> (``period``, ``rare`` or ``current``; how common, from 0 to 3)."""
+    data = json.loads((Path(__file__).resolve().parent / "data" / "period_words_pt_br.json").read_text(encoding="utf-8"))
+    return {w: (name, n) for name in ("period", "rare", "current") for n in range(4) for w in data[f"{name}{n}"].split()}
+
+
+# order matters: a silent consonant is dropped after the digraphs, and vowels are the last
+_CONSONANTS = tuple((re.compile(p), r) for p, r in (
+    (r"['’\-]", ""), (r"ph", "f"), (r"th", "t"), (r"rh", "r"), (r"[cp](?=[tç]|c[ei])", ""), (r"([bcdfglmnpt])\1", r"\1")))
+_SOUNDS = tuple((re.compile(p), r) for p, r in (
+    (r"y", "i"), (r"coe", "que"), (r"ch", "k"), (r"qu(?=[eiao])", "k"), (r"gu(?=[ei])", "g"),
+    (r"s?ç", "s"), (r"[sx]?c(?=[ei])", "s"), (r"c", "k"), (r"h", ""), (r"g(?=[ei])|j", "j"), (r"(?<=[aeiou])x(?=[^aeiou])", "s"),
+    (r"[kp](?=[ts])", ""), (r"[mg](?=n)", ""), (r"b(?=d)", ""), (r"[sz]", "s"), (r"w", "v"), (r"(?:ao|am|om)$", "am"), (r"n$", "m"),
+    (r"m(?=[^aeioum])", "n"), (r"eia", "ea"), (r"o[ui]", "o"), (r"(?:aens|aes)$", "ais"), (r"(?:oens|oes)$", "ois"), (r"e", "i"), (r"o", "u"),
+    (r"(.)\1+", r"\1")))
+
+
+def _folded(word: str) -> str:
+    from .text import fold
+    return fold(word.lower().replace("ç", "\0")).replace("\0", "ç")
+
+
+@lru_cache(maxsize=65536)
+def _bare(word: str) -> str:
+    """Without accents, etymological digraphs, silent and doubled consonants: 'acção' and 'ação', 'Theodora' and 'Teodora'."""
+    w = _folded(word)
+    for pattern, new in _CONSONANTS:
+        w = pattern.sub(new, w)
+    return w
+
+
+@lru_cache(maxsize=65536)
+def key(word: str) -> str:
+    """One key for the spellings a word has had: 'machina' and 'máquina', 'animaes' and 'animais', 'n'uma' and 'numa'."""
+    w = _bare(word)
+    for pattern, new in _SOUNDS:
+        w = pattern.sub(new, w)
+    return w
+
+
+def same_word(old: str, new: str) -> bool:
+    """Whether ``new`` is the word ``old`` in a later spelling. A word still in use ("cem", "esta") is the same one only when its
+    consonants are all that changed ("acção", "ação"): by the sound alone "cem" would be "sem", and by the accent "esta" would be "está"."""
+    if old.lower() == new.lower() or key(old) != key(new):
+        return False
+    if _PAST_OR_FUTURE.search(old.lower()) and new.lower().endswith("ram"):
+        return False
+    if _words().get(old.lower(), ("",))[0] != "current":
+        return True
+    return _bare(old) == _bare(new) and _folded(old) != _folded(new)
+
+
+def has_old_spelling(text: str) -> bool:
+    """Whether a lower-case word of ``text`` is an old spelling by its form ("pharmacia", "hontem") and by the count. A text of today
+    typed without accents ("voce tambem") is not old: accents alone say nothing."""
+    from .diagnose import _NOT_OLD, _OLD_SPELLING
+    return any(w.group(0) not in _NOT_OLD and w.group(0) not in ("hum", "he") and _words().get(w.group(0), ("",))[0] == "period"
+               for w in _OLD_SPELLING.finditer(text))
+
+
+def _neighbours(word: str):
+    for i in range(len(word) + 1):
+        a, b = word[:i], word[i:]
+        if b:
+            yield a + b[1:]
+        if len(b) > 1:
+            yield a + b[1] + b[0] + b[2:]
+        for c in _LETTERS:
+            if b:
+                yield a + c + b[1:]
+            yield a + c + b
+
+
+def _inflection(a: str, b: str) -> bool:
+    """Whether two words differ only in the ending of a noun or a verb: a rare form of a known word, not a slip."""
+    n = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+    return n >= 3 and n >= len(a) - 3 and bool(_ENDING.fullmatch(a[n:]) and _ENDING.fullmatch(b[n:]))
+
+
+def _near(word: str) -> list[str]:
+    """Common words one letter away from a word nobody seems to have written, the most common first."""
+    known, found = _words(), {}
+    for x in _neighbours(word):
+        level = known.get(x, ("", 0))[1]
+        if level and x != word and _folded(x) != _folded(word) and not _inflection(word, x) and (level > 1 or key(x) != key(word)):
+            found[x] = level
+    return sorted(found, key=lambda x: (-found[x], x))
+
+
+def period_spelling(text: str) -> dict:
+    """For an old text: ``in_use``, the old spellings of it that books of the time have; ``not_found``, words that neither they nor
+    today's prose have, one letter away from a common one."""
+    known, in_use, not_found = _words(), [], []
+    for m in re.finditer(r"(?<![’'\-\w])[^\W\d_]+(?![’'\-\w])", text):
+        w = m.group(0)
+        if not w.islower() or w in in_use or any(w == s["word"] for s in not_found):
+            continue
+        kind = known.get(w, known.get(re.sub("aõ$", "ão", w), ("",)))[0]
+        if kind == "period":
+            in_use.append(w)
+        elif not kind and len(w) >= 4 and (near := _near(w)):
+            not_found.append({"word": w, "near": near[:3]})
+    return {"in_use": in_use, "not_found": not_found, "basis": _BASIS}
+
+
+def respelled(original: str, candidate: str, keep: list[tuple[int, int]] = ()) -> tuple[str, list[tuple[str, str]], list[tuple[int, int, int]]]:
+    """``original`` with the words the candidate only spells in a newer way spelled as there; the pairs; and the pieces
+    ``(start in the result, start in the original, length in the original)`` that lead an offset back. ``keep``: spans never touched."""
+    a, b = list(_TOKEN.finditer(original)), list(_TOKEN.finditer(candidate))
+    aw, bw = [m.group(0) for m in a], [m.group(0) for m in b]
+    new: dict[int, str] = {}
+    left_a: list[int] = []
+    left_b: list[int] = []
+    for op, i, j, k, m in difflib.SequenceMatcher(None, aw, bw, autojunk=False).get_opcodes():
+        if op == "equal":
+            continue
+        free = list(range(k, m))
+        for x in range(i, j):
+            y = next((y for y in free if same_word(aw[x], bw[y])), None)
+            if y is None:
+                left_a.append(x)
+            else:
+                new[x] = bw[y]
+                free.remove(y)
+        left_b += free
+    by_key: dict[str, list[int]] = {}
+    for y in left_b:
+        by_key.setdefault(key(bw[y]), []).append(y)
+    for x in left_a:                                                    # a word that also moved
+        y = next((y for y in by_key.get(key(aw[x]), ()) if same_word(aw[x], bw[y])), None)
+        if y is not None:
+            new[x] = bw[y]
+            by_key[key(aw[x])].remove(y)
+    out, at, size, back, pairs = [], 0, 0, [], []
+    for x in sorted(new):
+        start, end = a[x].span()
+        if any(s < end and start < e for s, e in keep):
+            continue
+        out += [original[at:start], new[x]]
+        size += start - at
+        back.append((size, start, end - start))
+        size += len(new[x])
+        at = end
+        pairs.append((aw[x], new[x]))
+    return "".join(out) + original[at:], pairs, back

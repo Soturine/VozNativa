@@ -21,7 +21,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE)]
+sys.path[:0] = [str(HERE), str(HERE.parents[1])]
 from v040_old_spelling import HOME, even  # noqa: E402
 
 WORD = re.compile(r"[^\W\d_]+(?:[’'][^\W\d_]+)*")
@@ -77,28 +77,43 @@ def count(out: Path) -> None:
     (out / "counts.json").write_text(json.dumps({"n_books": n, "books": books, "old": old, "now": now}, ensure_ascii=False), encoding="utf-8")
 
 
-def split_lists(books: dict, old: dict, now: dict) -> tuple[list[str], list[str]]:
-    """``period``: in two books or more and ten times as frequent there as today. ``current``: ten times or more in today's prose."""
-    so, sn = sum(old.values()), sum(now.values())
+LEVELS = (40, 150, 600)                                                     # how common: see ``score``
+
+
+def lists(books: dict, old: dict, now: dict) -> dict[str, list[str]]:
+    """``period``: in two books or more, ten times as frequent there as today, and the same word as one of today in another spelling;
+    ``rare``: the same, with no such word (literary words, mostly); ``current``: ten times or more in today's prose. The digit after
+    the name says how common the word is, from 0 to 3."""
+    from voznativa.oldspelling import key
+    so, sn, out = sum(old.values()), sum(now.values()), {}
 
     def ratio(w):
         return (old.get(w, 0) / so) / ((now.get(w, 0) + .5) / sn)
-    period = sorted(w for w in old if books[w] >= 2 and "'" not in w and ratio(w) >= 10)
-    current = sorted(w for w in now if now[w] >= 10 and "'" not in w and ratio(w) < 10)
-    return period, current
+
+    def put(name, w):
+        score = 3 * books.get(w, 0) + min(now.get(w, 0), 3000) / 10
+        out.setdefault(f"{name}{sum(score >= level for level in LEVELS)}", []).append(w)
+    current = [w for w in now if now[w] >= 10 and "'" not in w and ratio(w) < 10]
+    keys = {key(w) for w in current}
+    for w in current:
+        put("current", w)
+    for w in old:
+        if books[w] >= 2 and "'" not in w and ratio(w) >= 10:
+            put("period" if key(w) in keys else "rare", w)
+    return {name: sorted(ws) for name, ws in sorted(out.items())}
 
 
 def build(out: Path, data: Path) -> None:
     c = json.loads((out / "counts.json").read_text(encoding="utf-8"))
-    period, current = split_lists(c["books"], c["old"], c["now"])
+    found = lists(c["books"], c["old"], c["now"])
     data.write_text(json.dumps({
         "kind": "voznativa.period_words", "schema_version": 1,
         "source": f"{c['n_books']} books in Portuguese of Project Gutenberg (most of them of the 19th century, more from Portugal than from Brazil); "
                   "ptwiki 20261201; word counts only",
         "evidence": {"level": "counted", "basis": "word counts in published text, not reviewed by a person",
                      "use": "compare: spelling_modernized; atlas orthography: period_spelling"},
-        "period": " ".join(period), "current": " ".join(current)}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
-    print(len(period), "period,", len(current), "current,", data.stat().st_size, "bytes")
+        **{name: " ".join(ws) for name, ws in found.items()}}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print({name: len(ws) for name, ws in found.items()}, data.stat().st_size, "bytes")
 
 
 def main() -> int:

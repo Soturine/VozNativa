@@ -22,6 +22,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from . import ledger as ledger_mod
+from . import oldspelling
 from . import spans as spans_mod
 from . import signals
 from .spans import HARD_TYPES, UNITS, across_paragraphs, quotations
@@ -79,6 +80,9 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = (), omis
     if normalize_surface(original) == normalize_surface(candidate):
         return _report("identical", [], original, candidate)
 
+    written, updated, back = original, None, []
+    if oldspelling.has_old_spelling(original):
+        original, updated, back = _updated_spelling(original, candidate, protect)
     src = ledger_mod.build(original, protect)
     out = ledger_mod.build(candidate, protect)
     issues: list[dict] = []
@@ -104,10 +108,13 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = (), omis
     issues += _length_issues(original, candidate)
     issues += _structure_issues(src, out)
     issues += _regional_referent_issues(original, candidate)
-    issues += _spelling_regime_issues(original, candidate)
+    issues += [i for i in _spelling_regime_issues(written, candidate) if not updated or i["code"] != "spelling_modernized"]
     issues = _discourse_issues(original, candidate, issues)
     if omission_allowed and len(candidate.split()) < len(original.split()):
         issues = _omission_under_request(_precision_reduced(issues, original, candidate))
+    if back:
+        issues = [_as_written(i, original, written, back, candidate) for i in issues]
+    issues += updated or []
 
     if any(i["severity"] == "critical" for i in issues):
         status = "fail"
@@ -1155,7 +1162,42 @@ def _regional_referent_issues(original: str, candidate: str) -> list[dict]:
                    text=s["from"], replacement=s["to"], pack=s["pack"]) for s in referent_swaps(original, candidate)]
 
 
-def _spelling_key(word: str) -> str:
+def _updated_spelling(original: str, candidate: str, protect) -> tuple[str, list[dict], list[tuple[int, int, int]]]:
+    """v0.40: ``original`` with the old spellings the candidate only updated spelled as there, so that every check below compares one
+    word with itself; the question that lists them; and the way back to the original's offsets. A quotation, a protected term, code
+    and addresses keep their letters."""
+    keep = quotations(original) + across_paragraphs(original) + [m.span() for p in protect if p for m in re.finditer(re.escape(p), original)]
+    keep += [(s.start, s.end) for s in ledger_mod.build(original).spans
+             if s.type in ("code_block", "inline_code", "command", "path", "identifier", "version", "email", "url")]
+    text, pairs, back = oldspelling.respelled(original, candidate, keep)
+    if not pairs:
+        return original, [], []
+    pairs = list(dict.fromkeys(pairs))
+    shown = ", ".join(f"{a} -> {b}" for a, b in pairs[:12]) + (f" and {len(pairs) - 12} more" if len(pairs) > 12 else "")
+    return text, [_issue("spelling_modernized", "major",
+                         f"the spelling of an old text was updated ({shown}): restore it unless the request asks to update the spelling",
+                         words=sorted({a for a, _ in pairs}), pairs=[list(p) for p in pairs], rewording="spelling_updated")], back
+
+
+def _as_written(value, text: str, written: str, back: list[tuple[int, int, int]], candidate: str):
+    """The passages of ``text`` (the original with its spelling updated) an issue cites, as they are ``written``."""
+    if isinstance(value, dict):
+        return {k: _as_written(v, text, written, back, candidate) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_as_written(v, text, written, back, candidate) for v in value]
+    if not isinstance(value, str) or " " not in value or value in candidate or value in written or (at := text.find(value)) < 0:
+        return value
+
+    def offset(i: int) -> int:
+        start, first, length = max((b for b in back if b[0] <= i), default=(0, 0, 0))
+        nxt = next((b for b in back if b[0] > i), None)
+        size = len(text) if nxt is None else nxt[0]
+        after = (len(written) if nxt is None else nxt[1]) - (size - i)      # what follows a word is the same in both texts
+        return max(after, first + length) if i > start or not length else first
+    return written[offset(at):offset(at + len(value))]
+
+
+def _regime_key(word: str) -> str:
     """One key for the spellings of a word across regimes: 'Pharmacia', 'idéia', 'freqüente' -> their modern forms."""
     w = fold(word).lower()
     for old, new in (("ph", "f"), ("th", "t"), ("y", "i")):
@@ -1173,14 +1215,14 @@ def _spelling_regime_issues(original: str, candidate: str) -> list[dict]:
         return {w for h in orthography(text) if h["valid_until"] is not None for w in h["words"]}
 
     def keys(text):
-        return {_spelling_key(t) for t in re.findall(r"[^\W\d_]+", text)}
+        return {_regime_key(t) for t in re.findall(r"[^\W\d_]+", text)}
 
     before, after = old_forms(original), old_forms(candidate)
     if not before and not after:
         return []
     low_before, low_after = {w.lower() for w in before}, {w.lower() for w in after}
-    modernized = sorted({w for w in before if w.lower() not in low_after and _spelling_key(w) in keys(candidate)})
-    archaized = sorted({w for w in after if w.lower() not in low_before and _spelling_key(w) in keys(original)})
+    modernized = sorted({w for w in before if w.lower() not in low_after and _regime_key(w) in keys(candidate)})
+    archaized = sorted({w for w in after if w.lower() not in low_before and _regime_key(w) in keys(original)})
     issues = []
     if modernized:
         issues.append(_issue("spelling_modernized", "info",
@@ -2611,6 +2653,7 @@ _REWORDING_QUESTIONS = {
                      "causa, a negação ou a condição passou a valer para outra afirmação? Se sim, é violation",
     "maybe_quotation": "a passagem abre aspas num parágrafo e as fecha em outro. É citação? Então as palavras dela "
                        "não podem mudar (violation). É só uma aspa esquecida? Então vale como prosa",
+    "spelling_updated": "a grafia antiga foi atualizada. O pedido autoriza atualizar a ortografia? Se não autoriza, é violation",
     "omission_under_request": "o pedido autoriza deixar este dado de fora? Só com trecho do pedido que o "
                               "permita (omitted_by_request); se o dado é essencial ao que foi pedido, é violation",
 }
