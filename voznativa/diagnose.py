@@ -94,11 +94,13 @@ NEVER_AUTO = ("facts", "plot", "causality", "intent", "commitments")
 # Spaces only between the two words: a heading followed by a paragraph that starts with
 # the same word ("Registro\n\nRegistro é...") is not a typo (v0.7.0 CP9D, human-text check).
 _REPEATED_WORD = re.compile(r"(?<![\w-])([^\W\d_]{1,12})[ \t]+\1\b", re.I | re.U)
+# v0.39 C10: the spoken "que que" ("o que que é", "por que que", "Que que há?"); anywhere else the pair is a slip
+_BEFORE_SPOKEN_QUE = re.compile(r"(?:^|[.!?:;…\n\"“‘«(—–]|\b(?:o|do|no|ao|pelo|por))[ \t]*$", re.I)
 _ACRONYM_DEF = re.compile(r"([A-ZÁÉÍÓÚÂÊÔÃÕÇ][\w ÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç-]{3,80}?)\s*\(([A-Z]{2,8})\)")
 # Reduplication that is Portuguese, not a typo.
 LEGIT_REPEATS = {"bem", "muito", "pouco", "corre", "pisca", "quase", "agora", "não", "nao", "sim", "já", "ja",
                  "logo", "devagar", "bate", "pega", "lambe", "puxa", "mata", "quebra", "tão", "tao", "mais",
-                 "se", "que",   # "se se deixar" (conjunction + reflexive), "o que que é" (colloquial)
+                 "se",          # "se se deixar" (conjunction + reflexive)
                  "bla", "blá", "ai", "ok", "ha", "há", "he", "hum", "oi", "ei", "tchau", "bora", "pois", "tá", "ta"}
 
 
@@ -251,7 +253,9 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
         # v0.20 M4 (seventh conference set, "os telefones e e-mails"): the second word starts a hyphenated compound
         # ("e-mails", "pré-escola"), so it is a different word; the auto-fix would delete the conjunction
         compound = text[m.end():m.end() + 1] == "-"
-        if (word in LEGIT_REPEATS or symbol or label or name_follows or symbol_before or name_in_bracket or run or compound
+        spoken = word == "que" and (artistic or informal or _BEFORE_SPOKEN_QUE.search(text[:m.start()])
+                                    or re.match(r"[^.!?…\n]*\?", text[m.end():]))
+        if (word in LEGIT_REPEATS or spoken or symbol or label or name_follows or symbol_before or name_in_bracket or run or compound
                 or (m.group(1)[:1].isupper() and second[:1].isupper())):
             # reduplicated names ("Dee Dee", "Boutros Boutros-Ghali"), grammatical pairs, symbols ("x x")
             continue
