@@ -46,3 +46,25 @@ Se um critério falhar, a regra sai ou tem uma segunda tentativa, com textos nov
 - Os enganos de A e B são plantados, e o de digitação é sempre troca de letras vizinhas, o tipo que a regra trata. Letra a mais, a menos ou trocada por outra continua dando alerta.
 - C mede se a regra acerta quando decide, não quantos enganos ela deixa passar.
 - Quem lê as formas é quem escreveu a regra.
+
+## Primeira tentativa (`9f9b5a5`): sem amostra para o critério 1
+
+O plano dizia que sobravam 300 textos. **Não conferi antes de escrever, e sobravam 137.** Neles a versão antiga dá alerta em 11, abaixo do mínimo de 20, e pelo próprio plano isso reprova.
+
+| critério | antiga | nova | limite | |
+|---|---|---|---|---|
+| 1. textos com alerta (137) | 11 | 1 | ≤ um terço, com 20 ou mais na antiga | **reprovou**: não há o que provar |
+| 2. alerta só na nova | — | 0 | 0 | passou |
+| 3. mudanças de sentido perdidas (124) | — | 0 | 0 | passou |
+| 4. mudança sozinha com alerta diferente | — | 0 | 0 | passou |
+| 5. formas que não servem (100 lidas de 101) | — | 4 | ≤ 10% | passou |
+| 5. delas, as que apagam alerta | — | 0 | 0 | passou |
+| 6. tempo, melhor de cinco | 1,17 s | 1,17 s | ≤ 15% a mais | passou |
+
+As quatro formas: "caliber", "troops" e "letters", em inglês, e "caolho", que falta na lista.
+
+## Segunda e última tentativa
+
+**O código é o mesmo.** Muda a amostra de A e B: todos os textos científicos da metade reservada que não entraram na v0.42 nem na v0.43. São 760, contados desta vez. É um gênero que a regra não viu nessa conferência, e mais difícil para ela: em 400 textos científicos de desenvolvimento, os alertas foram de 27 para 5.
+
+Os critérios 1 a 4 são os mesmos. Os critérios 5 e 6 não são refeitos: valem os da primeira, porque o código não mudou. Se reprovar, a regra sai.

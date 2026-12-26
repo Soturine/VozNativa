@@ -65,13 +65,13 @@ def one(job: tuple[str, str, str, str]) -> dict:
     return row
 
 
-def draw(split: str, n: int, seed: int, exclude: list[Path]) -> list[tuple[str, str, str]]:
+def draw(split: str, n: int, seed: int, exclude: list[Path], sources=("news", "essay")) -> list[tuple[str, str, str]]:
     """Texts whose slips are outside quotations: inside one, a change of letters is an alert on purpose."""
     from v042_skill_real_text import pool
     from v043_skill_proofread import plant
     from voznativa.spans import across_paragraphs, quotations
     used = {t["source"] for f in exclude for t in json.loads(f.read_text(encoding="utf-8"))["tasks"]}
-    rows = [r for source in ("news", "essay") for r in pool(source, split, 90, 220) if r[0] not in used]
+    rows = [r for source in sources for r in pool(source, split, 90, 220) if r[0] not in used]
     random.Random(seed).shuffle(rows)
     out = []
     for key, text in rows:
@@ -89,9 +89,9 @@ def draw(split: str, n: int, seed: int, exclude: list[Path]) -> list[tuple[str, 
     return out
 
 
-def run(src: Path, split: str, n: int, seed: int, out: Path, exclude: list[Path]) -> None:
+def run(src: Path, split: str, n: int, seed: int, out: Path, exclude: list[Path], sources=("news", "essay")) -> None:
     _paths(src)
-    jobs = [(str(src), *r) for r in draw(split, n, seed, exclude)]
+    jobs = [(str(src), *r) for r in draw(split, n, seed, exclude, sources)]
     with ProcessPoolExecutor(5) as pool:
         rows = list(pool.map(one, jobs, chunksize=10))
     out.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -195,12 +195,13 @@ def main() -> None:
     ap.add_argument("--skip", type=int, default=0, help="words of the talk pages to pass over first")
     ap.add_argument("--from", dest="source", type=Path, help="the file `talk` wrote, for `words`")
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--sources", nargs="*", default=["news", "essay"])
     ap.add_argument("--exclude", type=Path, nargs="*", default=[])
     ap.add_argument("--old", type=Path)
     ap.add_argument("--new", type=Path)
     args = ap.parse_args()
     if args.command == "run":
-        run(args.src.resolve(), args.split, args.texts, args.seed, args.out, args.exclude)
+        run(args.src.resolve(), args.split, args.texts, args.seed, args.out, args.exclude, args.sources)
     elif args.command == "words":
         words(args.split, args.out, args.source)
     elif args.command == "talk":
