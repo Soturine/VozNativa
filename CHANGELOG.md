@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.43.0rc1 — release candidate (2026-12-26; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.43/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Changed
+- The Skill runs each command alone and reads the `status` in the JSON. It used to ask for the exit code, so agents wrote compound commands that the host refuses or asks the person about.
+- A text requested as short, brief or quick has at most three sentences, besides greeting and signature. A size given by the person wins.
+- When the request is to correct, each change must fix something that breaks a rule. Matters of taste go in the reply, not in the file.
+- The engine is the same as in 0.42.0rc1.
+
+### Measured
+- Sixty-four public texts not used before, one live session per version, one model and one host. Sessions with a refused command 0 (30 before); short texts 85 words on average (134 before), and the judge preferred the new ones 12 to 0, with 12 ties; texts with a real error 1 in each version.
+- In 24 texts with 96 planted slips, both versions fixed 92. The four left are inside quoted speech, and the person is told.
+- The first attempt failed one of the six criteria (it changed more places that were not wrong) and was changed. The second shows no loss there, not a gain: 33 places against 37.
+
+### Known issue
+- `compare` can report a critical failure when the edit only fixes a slip next to a date ("julho de de 2020"). It is the first item of the next round.
+
 ## 0.42.0rc1 — release candidate (2026-12-26; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.42/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
