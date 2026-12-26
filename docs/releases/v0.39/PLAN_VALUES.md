@@ -72,3 +72,30 @@ Fixada antes de sortear os textos dela.
 **Conjuntos.** Os da primeira tentativa viram desenvolvimento. Conferência: outra parte da Wikipédia (`pages-articles6`, primeira parte) e as páginas do Wikivoyage que o primeiro sorteio não usou, com 120 reescritas novas. `v039_values.py build --draw 2`.
 
 **Critérios:** os mesmos cinco, sem mudança. Falhou uma classe, ela sai; falhou outro critério, sai a regra das classes. As unidades são conferidas pelos mesmos critérios.
+
+## Resultado da segunda tentativa: passou
+
+Código novo `537fa8d`, congelado `518d486`, textos nunca vistos.
+
+| Critério | Resultado |
+|---|---|
+| 1. cada classe com 20 casos ou mais aponta 95% das trocas | todas entre **96,7% e 100%** |
+| 2. grafia equivalente quase nunca alerta (até 5%) | 1 alerta novo em 341 (0,3%); as reprovações que havia ali acabaram |
+| 3. nas 120 reescritas, os alertas novos têm motivo | nenhum alerta novo, nenhum perdido |
+| 4. nada que já era visto se perde | só saíram os alertas das grafias equivalentes |
+| 5. R9 e suítes | 4.691 linhas em dez conjuntos já lidos, nenhuma perdida |
+
+| Classe | antes | depois |
+|---|---|---|
+| mês | 9 de 60 | 58 de 60 |
+| estação | 9 de 58 | 58 de 58 |
+| ordinal | 32 de 128 | 128 de 128 |
+| ponto cardeal | 39 de 80 | 80 de 80 |
+| lado | 4 de 42 | 42 de 42 |
+| dentro e fora | 7 de 80 | 80 de 80 |
+| "pode-se" e "deve-se" | 0 de 53 | 53 de 53 |
+| taxa por tempo | 3 de 56 | 56 de 56 |
+| taxa com barra | 1 de 41 | 41 de 41 |
+| unidades | 164 de 183 | 182 de 183 |
+
+**O R9 achou uma quebra**, e não uma linha errada: num texto literário, uma data cortada pela linha ("dezembro de / 1860") derrubava o `compare`. Foi corrigida em `060569e`, com teste, e o R9 acima já é o do código corrigido. A correção não muda nenhum resultado das tabelas: antes dela o programa parava.

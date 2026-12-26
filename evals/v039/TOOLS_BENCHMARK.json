@@ -1,0 +1,207 @@
+{
+ "kind": "voznativa.v039_tools_benchmark",
+ "words": {
+  "news-seventeenth": 30479,
+  "science-2025d": 74713,
+  "speech-2024": 29515
+ },
+ "seconds": {
+  "voznativa": 22.3,
+  "languagetool": 401.0
+ },
+ "slips": {
+  "nos_agreement": {
+   "n": 50,
+   "voznativa": 27,
+   "languagetool": 49,
+   "either": 50,
+   "covered_by_voznativa": true
+  },
+  "plural_agreement": {
+   "n": 120,
+   "voznativa": 107,
+   "languagetool": 91,
+   "either": 115,
+   "covered_by_voznativa": true
+  },
+  "crase": {
+   "n": 50,
+   "voznativa": 50,
+   "languagetool": 50,
+   "either": 50,
+   "covered_by_voznativa": true
+  },
+  "existential_haver": {
+   "n": 6,
+   "voznativa": 4,
+   "languagetool": 3,
+   "either": 5,
+   "covered_by_voznativa": true
+  },
+  "repeated_word": {
+   "n": 120,
+   "voznativa": 95,
+   "languagetool": 120,
+   "either": 120,
+   "covered_by_voznativa": true
+  },
+  "nonstandard_subjunctive": {
+   "n": 63,
+   "voznativa": 63,
+   "languagetool": 63,
+   "either": 63,
+   "covered_by_voznativa": true
+  },
+  "typo": {
+   "n": 120,
+   "voznativa": 0,
+   "languagetool": 119,
+   "either": 119,
+   "covered_by_voznativa": false
+  },
+  "missing_accent": {
+   "n": 120,
+   "voznativa": 0,
+   "languagetool": 119,
+   "either": 119,
+   "covered_by_voznativa": false
+  },
+  "verb_agreement": {
+   "n": 55,
+   "voznativa": 0,
+   "languagetool": 45,
+   "either": 45,
+   "covered_by_voznativa": false
+  },
+  "gender_agreement": {
+   "n": 120,
+   "voznativa": 0,
+   "languagetool": 113,
+   "either": 113,
+   "covered_by_voznativa": false
+  },
+  "mas_mais": {
+   "n": 108,
+   "voznativa": 0,
+   "languagetool": 33,
+   "either": 33,
+   "covered_by_voznativa": false
+  },
+  "ha_a": {
+   "n": 8,
+   "voznativa": 0,
+   "languagetool": 3,
+   "either": 3,
+   "covered_by_voznativa": false
+  }
+ },
+ "alerts_as_published": {
+  "voznativa": {
+   "n": 10,
+   "per_1000_words": 0.07,
+   "kinds": {
+    "plural_agreement": 8,
+    "repeated_word": 2
+   }
+  },
+  "languagetool": {
+   "n": 3094,
+   "per_1000_words": 22.97,
+   "kinds": {
+    "MORFOLOGIK_RULE_PT_BR": 1751,
+    "SPACE_BEFORE_PUNCTUATION2": 575,
+    "PARENTESESE_AND_QUOTES_SPACING": 266,
+    "UPPERCASE_AFTER_COMMA": 43,
+    "ESPACO_DUPLO": 41,
+    "UPPERCASE_SENTENCE_START": 33,
+    "VERB_COMMA_CONJUNCTION": 27,
+    "AO90_CARDINAL_POINTS_CASING": 23,
+    "UNPAIRED_BRACKETS": 21,
+    "NUMBER_ABREVIATION": 19,
+    "DEGREE_SYMBOL_WITH_DEGREE_TYPE": 18,
+    "GENERAL_NUMBER_AGREEMENT_ERRORS": 17,
+    "NUMERO_NEGATIVO_SINAL_DE_MENOS": 16,
+    "SEPARADORES_DE_ESTADOS_BRASILEIROS_MEIA_RISCA_PARENTESES": 14,
+    "MORFOLOGIK_RULE_PT_BR_DIALECT": 12
+   },
+   "categories": {
+    "CASING": 146,
+    "CONTRACTIONS": 1,
+    "MISC": 16,
+    "TYPOS": 1764,
+    "MULTITOKEN_SPELLING": 11,
+    "TYPOGRAPHY": 937,
+    "GRAMMAR": 67,
+    "CONFUSED_WORDS": 24,
+    "PUNCTUATION": 96,
+    "COMPOUNDING": 16,
+    "REPETITIONS": 2,
+    "MISSPELLING": 3,
+    "SEMANTICS": 5,
+    "SYNTAX": 1,
+    "STYLE": 5
+   }
+  }
+ },
+ "read": {
+  "languagetool": {
+   "false": 48,
+   "right": 29,
+   "doubt": 3,
+   "wilson_right": [
+    0.277,
+    0.488
+   ]
+  },
+  "voznativa": {
+   "right": 5,
+   "doubt": 1,
+   "false": 4,
+   "wilson_right": [
+    0.267,
+    0.811
+   ]
+  }
+ },
+ "read_by_kind": {
+  "languagetool:CASING": {
+   "right": 2,
+   "false": 3
+  },
+  "languagetool:COMPOUNDING": {
+   "doubt": 1
+  },
+  "languagetool:CONFUSED_WORDS": {
+   "right": 1
+  },
+  "languagetool:GRAMMAR": {
+   "right": 2
+  },
+  "languagetool:MULTITOKEN_SPELLING": {
+   "false": 1
+  },
+  "languagetool:PUNCTUATION": {
+   "false": 3,
+   "right": 1
+  },
+  "languagetool:STYLE": {
+   "false": 1
+  },
+  "languagetool:TYPOGRAPHY": {
+   "right": 23,
+   "doubt": 2,
+   "false": 1
+  },
+  "languagetool:TYPOS": {
+   "false": 39
+  },
+  "voznativa:plural_agreement": {
+   "doubt": 1,
+   "right": 3,
+   "false": 4
+  },
+  "voznativa:repeated_word": {
+   "right": 2
+  }
+ }
+}
