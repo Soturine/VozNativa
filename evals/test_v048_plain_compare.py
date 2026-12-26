@@ -1,0 +1,146 @@
+"""v0.48: `compare --plain` tells the alerts in everyday Portuguese, none added and none hidden; the JSON record does not change."""
+import contextlib
+import io
+import json
+import re
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts" / "experiments"))
+
+from voznativa import compare as engine
+from voznativa.cli import main
+from voznativa.compare import compare
+from voznativa.plain import _MARKS, _WHAT, EXCERPT, page
+from voznativa.signals import lexicon
+
+SOURCE = "A feira de orquídeas abre às 9h no parque. A chuva pode atrapalhar a montagem. O viveiro doou 40 mudas."
+CODE = re.compile(r"\b[a-z]+_[a-z_]+\b|\b(?:marker|critical|major|review|fail)\b")
+
+
+def told(candidate, source=SOURCE, asked=False):
+    return page(compare(source, candidate, omission_allowed=asked), asked)
+
+
+class ThePage(unittest.TestCase):
+    def test_a_value_that_changed_comes_first_with_the_two_sides(self):
+        said = told(SOURCE.replace("9h", "10h"))
+        self.assertTrue(said.startswith("REPROVADO"))
+        first = said.split("Conserte: ")[1].split("\n\n")[0]
+        self.assertIn('está no original e não no texto: "9h"', first)
+        self.assertIn('está no texto e não no original: "10h"', first)
+
+    def test_a_claim_that_changed_shows_the_word_and_the_two_sentences(self):
+        said = told(SOURCE.replace("pode atrapalhar", "vai atrapalhar"))
+        self.assertIn('força da afirmação (certeza, possibilidade, obrigação): saiu "pode"', said)
+        self.assertIn("no original: \"A chuva pode atrapalhar a montagem.\" | no texto: \"A chuva vai atrapalhar a montagem.\"", said)
+
+    def test_the_excerpt_shows_the_word_even_at_the_end_of_a_long_sentence(self):
+        long = "A associação dos produtores de flores da serra, " + "que reúne viveiros de muitos lugares diferentes, " * 6 + "disse que a chuva pode atrapalhar a feira."
+        said = told(long.replace("pode atrapalhar", "vai atrapalhar"), source=long)
+        self.assertIn("a chuva pode atrapalhar", said)
+        self.assertTrue(all(len(q) <= EXCERPT + 2 for q in re.findall(r'"([^"]*)"', said)))
+
+    def test_no_alert_is_hidden(self):
+        """Every critical and major alert has its phrase in the page."""
+        candidate = "O viveiro vendeu 70 vasos. A feira não abre às 8h, segundo o prefeito, por causa da chuva. Vá cedo e leve a família."
+        report = compare(SOURCE, candidate)
+        from voznativa.plain import _what
+        said = page(report)
+        for issue in report["issues"]:
+            if issue["severity"] != "info":
+                self.assertIn(_what(issue) if issue["code"] not in ("span_missing", "span_added", "span_repeated") else issue["text"], said)
+
+    def test_the_words_are_not_the_tool_s(self):
+        for candidate in (SOURCE.replace("9h", "10h"), "O viveiro vendeu 70 vasos, e a feira não abre.", SOURCE.replace("doou", "entregou"), SOURCE):
+            self.assertNotRegex(told(candidate), CODE)
+
+    def test_a_quotation_that_was_rewritten_is_called_a_quotation(self):
+        source = 'O viveirista contou: "a gente rega de manhã e reza de tarde para não gear nas mudas novas". A feira abre no sábado.'
+        said = told(source.replace("reza de tarde", "pede à tarde"), source=source)
+        self.assertIn("citação: as palavras entre aspas não são mais as da pessoa citada", said)
+        self.assertIn("reza de tarde", said)
+
+    def test_what_the_request_lets_out_is_listed_apart(self):
+        said = told("A feira de orquídeas abre às 9h no parque.", asked=True)
+        self.assertIn('Ficou de fora, como o pedido permite: "40"', said)
+        self.assertNotIn("Conserte", said)
+
+    def test_the_end_of_the_reply_never_promises_the_meaning(self):
+        for candidate, end in ((SOURCE.replace("9h", "10h"), "falta conferir"), (SOURCE.replace("doou", "entregou"), "não garante o sentido"), (SOURCE, "igual ao original")):
+            self.assertIn(end, told(candidate).splitlines()[-1])
+
+    def test_every_status_has_a_first_line_and_an_end(self):
+        for status in ("identical", "fail", "review_required", "no_deterministic_issues", "human_review_claimed", "accepted_by_llm", "accepted_by_human"):
+            lines = page({"status": status, "issues": []}).splitlines()
+            self.assertTrue(lines[0] and lines[-1], status)
+
+
+class TheVocabulary(unittest.TestCase):
+    def test_every_alert_the_engine_writes_has_a_phrase(self):
+        source = "".join(Path(engine.__file__).with_name(f).read_text(encoding="utf-8") for f in ("compare.py", "discourse.py"))
+        codes = set(re.findall(r'_issue\(\s*"([a-z_]+)"', source)) | set(re.findall(r'"code": "([a-z_]+)"', source)) | {"recipient_changed", "recipient_dropped"}
+        self.assertEqual(sorted(codes - set(_WHAT)), [])
+
+    def test_every_category_of_marker_has_a_name(self):
+        silent = {"metadiscourse", "negation_concord", "idiom"}                 # informational: never shown
+        self.assertEqual(sorted(set(lexicon()["categories"]) - set(_MARKS) - silent), [])
+
+    def test_an_unknown_alert_is_told_and_not_dropped(self):
+        said = page({"status": "fail", "issues": [{"code": "something_new", "severity": "critical", "message": "a thing happened"}]})
+        self.assertIn("outro ponto a conferir: a thing happened", said)
+
+
+class TheCommand(unittest.TestCase):
+    def test_the_exit_code_and_the_json_do_not_change(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b = Path(tmp, "a.txt"), Path(tmp, "b.txt")
+            a.write_text(SOURCE, encoding="utf-8")
+            b.write_text(SOURCE.replace("9h", "10h"), encoding="utf-8")
+            said = {}
+            for flag in ((), ("--plain",)):
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    self.assertEqual(main(["compare", str(a), str(b), *flag]), 1)
+                said[flag] = out.getvalue()
+        self.assertEqual(json.loads(said[()]), json.loads(json.dumps(compare(SOURCE, SOURCE.replace("9h", "10h")))))
+        self.assertTrue(said[("--plain",)].startswith("REPROVADO"))
+
+
+@unittest.skipUnless((ROOT / "SKILL.md").exists(), "the wheel has no SKILL.md at the root")
+class TheSkill(unittest.TestCase):
+    def test_the_everyday_steps_ask_for_the_plain_page(self):
+        essential = re.search(r"## O essencial.*?(?=\n## )", (ROOT / "SKILL.md").read_text(encoding="utf-8"), re.S).group(0)
+        for command in re.findall(r"`\$VN compare [^`]+`", essential):
+            self.assertIn("--plain", command)
+        self.assertIn("**A resposta à pessoa**", essential)
+        self.assertNotIn("o texto, o status e o relatório", essential)
+
+
+@unittest.skipUnless((ROOT / "scripts" / "experiments" / "v048_reply.py").exists(), "scripts are not in the wheel")
+class TheConference(unittest.TestCase):
+    def read(self, reply, ran=True):
+        import v048_reply
+        call = ["python x/scripts/voznativa_cli.py compare texto.txt final.txt"] if ran else []
+        return v048_reply.reading({"final_text": "A feira abre às 9h no parque da cidade.", "result_text": reply, "cli_calls": call})
+
+    def test_the_text_repeated_in_the_reply_is_not_counted(self):
+        self.assertEqual(self.read("Pronto:\n\nA feira abre às 9h no parque da cidade.")["words"], 1)
+
+    def test_tool_words_are_seen_and_plain_ones_are_not(self):
+        self.assertEqual(self.read("O gate deu `review_required`.")["speak"], ["status", "code", "step"])
+        self.assertEqual(self.read("Comparei com o original e não achei fato mudado.")["speak"], [])
+
+    def test_a_promise_is_told_from_its_denial(self):
+        self.assertTrue(self.read("Ficou curto e mantive o sentido.")["promise"])
+        self.assertIsNone(self.read("A comparação não garante que o sentido foi mantido.")["promise"])
+
+    def test_saying_that_the_check_did_not_run(self):
+        said = self.read("Não rodei a comparação automática.", ran=False)
+        self.assertEqual((said["says_not"], said["ran"]), (True, False))
+
+
+if __name__ == "__main__":
+    unittest.main()

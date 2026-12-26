@@ -71,6 +71,15 @@ PHRASES = {
                       "Prepara um e-mail breve para os associados do sindicato com esta notícia.", "Quero avisar a minha turma disto, faz um recado curto."),
              "short": ("Diz o essencial desta notícia em um parágrafo.", "Reduz este texto à metade.", "Preciso disto bem mais curto para ler no rádio.",
                        "Tira o que não é importante e me devolve um texto curto.")},
+    # v0.48: what the Skill tells the person at the end
+    "conf6": {"mail": ("Conta isto num e-mail para a minha irmã.", "Escreve um aviso curto para os pais dos alunos sobre isto.",
+                       "Faz um e-mail para o pessoal do escritório com esta notícia.", "Põe isto num recado para o síndico."),
+              "short": ("Resume isto para eu ler no ônibus.", "Me conta esta notícia em três linhas.", "Preciso de um resumo bem objetivo disto.",
+                        "Deixa só o principal desta notícia."),
+              "lay": ("Explica isto para o meu avô.", "Traduz este trecho para português de gente comum.", "Quero publicar isto na página da escola, deixa fácil de entender.",
+                      "Reescreve isto sem palavra difícil."),
+              "clear": ("Este trecho está confuso, arruma para mim.", "Simplifica a leitura deste texto sem cortar nada."),
+              "prose": ("Dá um trato neste parágrafo da minha dissertação.", "Melhora este texto, quero que fique bom de ler.")},
 }
 
 
