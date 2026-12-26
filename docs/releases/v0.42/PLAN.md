@@ -89,6 +89,12 @@ Vinte e quatro textos para cada um dos três pedidos (e-mail, resumo, leigo) e 6
 
 Se reprovar, a mudança da Skill sai.
 
+### Sorteio da segunda, registrado antes da primeira sessão
+
+Os primeiros de cada sorteio, sem troca, menos nos textos para clarear: entraram os seis primeiros que estavam inteiros em português, em dois sorteios.
+
+mail: `n6-0115`, `mq-0059`, `nf-0040`, `n5-0094`, `n6-0044`, `n8-0048`, `n15-0021`, `n12-0101`, `nt-0119`, `n13-0116`, `mq-0009`, `fb-0045`, `n17-0099`, `nt-0098`, `fb-0013`, `news-0110`, `n11-0009`, `n7-0091`, `n5-0039`, `n6-0055`, `n13-0051`, `n10-0071`, `n16-0049`, `news-0084`; short: `nt-0005`, `n5-0046`, `nf-0111`, `n6-0004`, `nt-0103`, `news-0058`, `mq-0043`, `n11-0071`, `n7-0113`, `n5-0077`, `n4-0057`, `nt-0022`, `nt-0043`, `n16-0036`, `n11-0010`, `n17-0066`, `n13-0025`, `xp-0009`, `n12-0098`, `lq-0015`, `n14-0091`, `n15-0037`, `n8-0120`, `n8-0077`; lay: `sci-0014`, `s9-0073`, `s16-0028`, `s14-0009`, `sf-0111`, `s7-0053`, `sci-0010`, `sf-0061`, `s10-0030`, `s12-0108`, `s10-0029`, `s6-0092`, `s10-0041`, `s10-0120`, `sg-0071`, `s4-0032`, `s8-0051`, `sf-0032`, `sg-0061`, `s14-0032`, `s12-0042`, `s7-0067`, `cz-0008`, `s5-0120`; clear: `xi-0097`, `xg-0050`, `xh-0073`, `xi-0006`, `xh-0022`, `xh-0028`; fix: `news-0107`, `mq-0018`, `n17-0047`, `n15-0093`, `n4-0107`, `nt-0117`; prose: `sg-0027`, `s7-0057`, `s4-0106`, `s6-0113`, `s12-0069`, `sf-0081`.
+
 ## Desvio da política de textos
 
 No primeiro diagnóstico, enviei ao provedor do modelo seis avaliações de loja (corpus B2W, 12 sessões) e três discursos da Câmara sem consultar antes a política de cada corpus. As avaliações exigem permissão para isso, e a dos discursos é desconhecida. Nenhum desses textos entrou no repositório nem na conferência. O sorteio agora só aceita item registrado como CC BY ou domínio público, das fontes permitidas.
