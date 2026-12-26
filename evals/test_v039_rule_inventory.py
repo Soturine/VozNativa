@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+import voznativa.diagnose as module
 from voznativa.diagnose import diagnose
 
 DOC = ROOT / "docs" / "evaluation" / "DIAGNOSE_RULES.md"
@@ -30,7 +31,7 @@ class Inventory(unittest.TestCase):
                 self.assertEqual([_action(kind, example.strip(), c) for c in CONTEXTS], said)
 
     def test_no_rule_of_the_code_is_left_out(self):
-        source = (ROOT / "voznativa" / "diagnose.py").read_text(encoding="utf-8")
+        source = Path(module.__file__).read_text(encoding="utf-8")
         kinds = set(re.findall(r'\badd\("(\w+)"', source)) | set(re.findall(r'_d\((?:"\w+"|cls), "(\w+)"', source))
         self.assertEqual(kinds - {"repetition"}, {r[0] for r in self.rows})
 

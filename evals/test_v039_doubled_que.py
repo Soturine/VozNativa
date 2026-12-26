@@ -1,5 +1,5 @@
 """v0.39 (C10): "disse que que há" was never named, for the sake of "o que que é isso?". Now only the spoken form is left alone."""
-import pytest
+import unittest
 
 from voznativa.diagnose import diagnose, proofread
 
@@ -14,18 +14,23 @@ def named(text, context=None):
     return [d for d in diagnose(text, context)["diagnostics"] if d["type"] == "repeated_word"]
 
 
-@pytest.mark.parametrize("text", SPOKEN)
-def test_the_spoken_form_is_left_alone(text):
-    assert named(text) == []
+class DoubledQue(unittest.TestCase):
+    def test_the_spoken_form_is_left_alone(self):
+        for text in SPOKEN:
+            with self.subTest(text):
+                self.assertEqual(named(text), [])
+
+    def test_the_slip_is_suggested_and_never_fixed(self):
+        for text in SLIPS:
+            with self.subTest(text):
+                self.assertEqual([d["action"] for d in named(text)], ["suggest"])
+                self.assertEqual(proofread(text, diagnose(text), "PROOFREAD")["text"], text)
+
+    def test_informal_and_literary_text_are_left_alone(self):
+        for context in ({"register": {"value": "colloquial", "source": "explicit"}}, {"genre": {"value": "literary", "source": "explicit"}}):
+            with self.subTest(context):
+                self.assertEqual(named(SLIPS[0], context), [])
 
 
-@pytest.mark.parametrize("text", SLIPS)
-def test_the_slip_is_suggested_and_never_fixed(text):
-    found = named(text)
-    assert [d["action"] for d in found] == ["suggest"]
-    assert proofread(text, diagnose(text), "PROOFREAD")["text"] == text
-
-
-def test_informal_and_literary_text_are_left_alone():
-    for context in ({"register": {"value": "colloquial", "source": "explicit"}}, {"genre": {"value": "literary", "source": "explicit"}}):
-        assert named(SLIPS[0], context) == []
+if __name__ == "__main__":
+    unittest.main()
