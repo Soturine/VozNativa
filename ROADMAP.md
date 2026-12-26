@@ -527,6 +527,17 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 ## v0.38 — encerrada sem versão (`docs/releases/v0.38/`)
 - [ ] aviso de concordância de plural só para substantivo sem o plural: duas tentativas reprovadas, a segunda por um aviso (214 de 221 certos mantidos, limite de 97%); a adoção de `cf7188b` é decisão do mantenedor
 
+## v0.39.0 — release candidate `0.39.0rc1` (`docs/releases/v0.39/`): consolidação
+- [x] citação que atravessa parágrafos conferida no `compare`: mudança vira pergunta
+- [x] mês, estação, lado, ordinal, taxa e "pode-se"/"deve-se" conferidos na reescrita
+- [x] "disse que que há" apontado; "o que que é" da fala fica como está
+- [x] corte pedido vira pergunta (`compare --shorten-request`), e valor trocado continua reprovando
+- [x] inventário das regras do `diagnose`, com acerto e alcance medidos
+- [x] comparação com o LanguageTool; não adotado
+- [ ] reescrita fiel que o `compare` recusa: duas tentativas reprovadas; a adoção de `deadd4c` é decisão do mantenedor
+- [ ] vocabulário de 1929 a 1993, Distrito Federal e conversa: sem fonte utilizável, com o motivo de cada uma
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## Research track — Optional Model / Adapter
 - [x] arquitetura e gates documentados
 - [ ] candidate generation + reranking

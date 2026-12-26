@@ -161,10 +161,17 @@ O registro de corpora tem 48 fontes, 7 integradas à avaliação, cada uma com o
 
 ## Resultados
 
-Cada versão fixa o plano e os critérios antes da correção e é testada **uma vez** em texto que o projeto nunca tinha lido. O que não passa fica fora: a proteção, no comparador, de citações que atravessam parágrafos já foi reprovada em [duas rodadas](docs/releases/v0.28/AUDIT.md) e não entrou. Quando nenhuma regra separa o erro do que é do texto, a decisão fica com você: a palavra repetida ("o o cliente") é só sugerida, porque às vezes a frase precisa das duas ("o dobro da da Rússia"), e o aviso de "Tem" no lugar de "Há" só aparece com sinal claro ([v0.35](docs/releases/v0.35/AUDIT.md)). O mesmo vale para "para mim" antes de verbo: "mandou o contrato para mim assinar" é apontado, "é difícil para mim aceitar" não ([v0.36](docs/releases/v0.36/AUDIT.md)). E a mudança de tempo verbal só é apontada quando a frase conta um acontecimento da mesma cena: "Davi vendeu o hotel. Em 1946 se casa" sim, "O município foi criado em 1990. Faz limite com três cidades" não ([v0.37](docs/releases/v0.37/AUDIT.md)).
+Cada versão fixa o plano e os critérios antes da mudança e é testada **uma vez** em texto que o projeto nunca tinha lido. **O que não passa sai do produto, e o registro fica.** Exemplos:
+
+- A proteção de citações que atravessam parágrafos reprovou em [duas rodadas](docs/releases/v0.28/AUDIT.md) e só entrou na [0.39](docs/releases/v0.39/AUDIT.md), com outra ideia: perguntar em vez de adivinhar onde a citação acaba.
+- A mudança que faria o comparador aceitar mais reescritas boas salvou um terço delas. O plano pedia metade, e ela [ficou de fora](docs/releases/v0.39/PLAN_FAITHFUL.md).
+- Quando nenhuma regra separa o erro do que é do texto, a decisão fica com você. "O o cliente" é só sugerido, porque às vezes a frase precisa das duas palavras: "o dobro da da Rússia".
 
 | Medida em texto novo | Antes | Depois | Versão |
 |---|---|---|---|
+| palavra apagada numa citação que atravessa parágrafos, percebida | 0 de 153 | 153 de 153 | [0.39](docs/releases/v0.39/AUDIT.md) |
+| mês trocado por outro, percebido | 9 de 60 | 58 de 60 | [0.39](docs/releases/v0.39/PLAN_VALUES.md) |
+| "deve-se" no lugar de "pode-se", percebido | 0 de 53 | 53 de 53 | [0.39](docs/releases/v0.39/PLAN_VALUES.md) |
 | avisos de mudança de tempo verbal que estavam errados, nos que foram lidos | 296 de 300 | 9 de 60 | [0.37](docs/releases/v0.37/AUDIT.md) |
 | avisos de "para mim" antes de verbo que estavam errados, nos que foram lidos | 176 de 242 | 3 de 55 | [0.36](docs/releases/v0.36/AUDIT.md) |
 | palavra repetida apagada sem perguntar | 2.082 | 0 | [0.35](docs/releases/v0.35/AUDIT.md) |
@@ -178,17 +185,19 @@ Cada versão fixa o plano e os critérios antes da correção e é testada **uma
 
 São mais de 2.000 testes, conferidos em Linux e Windows com Python 3.11, 3.12 e 3.13. Toda correção entra com um teste que falhava antes dela.
 
-Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto. Isso mostra que o código faz o que promete, não que leitores preferem o resultado. O estado de cada promessa está na [matriz](docs/releases/v0.37/PROMISE_MATRIX.md).
+Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto. Isso mostra que o código faz o que promete, não que leitores preferem o resultado. O estado de cada promessa está na [matriz](docs/releases/v0.39/PROMISE_MATRIX.md).
 
 ## Limites
 
 - **Não prova que o sentido é igual.** Quando nada é encontrado, a resposta ainda é "falta um juiz". Troca de pronome e boa parte dos antônimos passam.
+- **É severo.** Em textos de um modelo pequeno, o comparador recusa cerca de uma reescrita em cada três, e a maioria das recusadas é boa. Você recebe o original em vez de um risco.
+- **Não é corretor ortográfico.** Letra trocada e acento perdido não são com ele; o [LanguageTool](docs/releases/v0.39/BENCHMARK.md) acha quase todos.
 - **Não promete passar em detector de IA** nem atribui autoria. O projeto mede detectores; não ensina a contorná-los.
 - **Não envia seu texto a ninguém** por conta própria. Se você ligar um modelo externo, o texto vai para ele.
 - **Não remove marca d'água estatística** nem diz que um texto não tem.
 - **PDF** não tem OCR nem edição de layout. **Word** cobre parágrafos de texto; tabelas, notas e revisões ficam intactas.
 
-**Estado:** `0.37.0rc1`, candidata a versão final. A última estável é a `0.10.0`. Para a 1.0 faltam duas coisas que código não resolve: [revisão humana cega](docs/releases/v0.24/HUMAN_REVIEW.md) e um conjunto de teste escrito por alguém de fora.
+**Estado:** `0.39.0rc1`, candidata a versão final. A última estável é a `0.10.0`. Para a 1.0 faltam duas coisas que código não resolve: [revisão humana cega](docs/releases/v0.39/HUMAN_REVIEW.md) e um conjunto de teste escrito por alguém de fora.
 
 ## Contribuir
 

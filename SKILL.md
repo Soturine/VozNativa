@@ -3,7 +3,7 @@ name: voznativa
 description: Revisa, corrige, simplifica, reescreve, adapta, audita e cria textos em português brasileiro sem mudar fatos, negação, condições, exceções, prazos ou compromissos, respeitando o gênero, o público e a voz do autor. Use sempre que o usuário pedir para revisar, melhorar, deixar mais claro ou conciso, corrigir erros, atualizar a ortografia, simplificar para leigos, adaptar a um canal (WhatsApp, e-mail, rede social, documentação, acadêmico, jurídico) ou a um público, humanizar texto de IA, escrever a partir de notas ou de um repositório, verificar se uma reescrita mudou o significado de um texto em PT-BR, ou conferir um texto contra as normas ou instruções de um destino (revista, edital, ABNT, modelo de documento). Também decide quando a resposta certa é não mudar (poema, texto já bom).
 license: MIT
 metadata:
-  version: "0.37.0rc1"
+  version: "0.39.0rc1"
   language: pt-BR
 ---
 
@@ -58,6 +58,8 @@ Grave textos em arquivos UTF-8 e passe o caminho. No PowerShell 5.1, não use pi
 | 3 | `no_deterministic_issues` | Os gates não acharam problema, o que não prova equivalência. Faça a etapa 6. |
 
 **Pedido de encurtar:** com `--shorten-request`, o que ficou de fora vira pergunta em vez de reprovação, e `requested_omission.left_out` lista os valores que saíram. Corte de verdade; não devolva o texto quase inteiro só para calar os alertas. Confira que nada do que ficou mudou (condição, prazo, negação, valor), entregue como candidata e diga em uma linha o que saiu, para a pessoa pedir de volta.
+
+**Citação que passa de um parágrafo para outro:** `maybe_quotation_changed` e `maybe_quotation_unmarked` (major) são perguntas. Se a passagem é citação, devolva as palavras dela como estavam; se é prosa com uma aspa esquecida, a edição pode ficar, e você diz isso à pessoa.
 
 `predicate_missing` (major) indica que a ação ou o compromisso da frase original sumiu e restou só um verbo leve ("será enviado" → "vai até"): devolva a ação em vez de argumentar. `predicate_replaced` (info) não reprova, mas na etapa 6 confira se o verbo novo é a mesma ação. `recipient_dropped`/`recipient_changed` (major): quem recebe ("ao cliente", "para a diretoria") sumiu ou mudou; `agent_recipient_swapped` (major): quem dá e quem recebe trocaram; `event_converted` (major): o verbo virou o inverso com o mesmo sujeito ("comprou" → "vendeu"). Restaure em vez de argumentar. `qualifier_dropped`/`qualifier_changed`/`qualifier_added` (major): um qualificador operacional sumiu, virou o contrário ou apareceu ("envio automático" → "envio", "presencial" → "online", "custo" → "custo estimado"); `event_changed` (major): o verbo virou outra ação ("assinou" → "leu"); `fact_status_changed` (major): o que aconteceu virou intenção, tentativa, pedido ou proposta ("concluiu" → "pretende concluir", "pagou" → "solicitou o pagamento"); `aspect_changed` (major): "passou a", "voltou a" apareceram ou sumiram. Restaure também nesses casos. Nenhum desses sinais aparecer não prova que o evento foi mantido.
 

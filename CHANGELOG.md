@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.39.0rc1 — release candidate (2026-12-25; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. There is no 0.38: its change failed the conference. This round is a consolidation, not one rule: queue in `docs/releases/v0.39/EXECUTION_STATE.md`, results in `AUDIT.md`, the cumulative promise matrix, now with fidelity mode by mode, in `PROMISE_MATRIX.md`. Every plan was frozen before its code, and every label before any count.
+
+### Added
+- `compare`: a quotation that opens in one paragraph and closes in another. When its words are not in the other text in the same order, `maybe_quotation_changed` asks and points to where the change starts; `maybe_quotation_unmarked` when only the marks are gone. Both are `major`: a question, never a failure.
+- `compare`: values that have only a few options (months, seasons, compass points, sides, ordinals, rates by time, "pode-se"/"deve-se"). A swap used to pass in silence.
+- `compare` and `judge-prompt`: `--shorten-request "<the user's words>"`. What a requested cut leaves out becomes a question and is listed in `requested_omission`; a changed value still fails, and nothing is approved by it.
+- `diagnose`: "disse que que há" is named as a doubled word, only suggested. The spoken "o que que é" is left alone.
+
+### Fixed
+- "Em 2019, mil pessoas": the thousand after a year and a comma was not read, so changing it to "milhões" passed in silence.
+- "80 km/h" and "80 quilômetros por hora" are the same value; joining the paragraphs of a quotation no longer fails (111 of 167 to 6 of 167).
+- A date cut by the end of a line no longer stops `compare`.
+- A usage error no longer repeats what was typed, which could be a key.
+- `atlas suggest`: a name that is not a referent is said to be so, and a form points to its referent.
+
+### Measured
+- Quotations across paragraphs, 200 passages read first: a removed word named in 153 of 153, none before; no question in 863 prose changes of the set drawn at random.
+- Closed values, second conference: 96.7% to 100% of the swaps named, class by class; one new alert in 341 equal spellings.
+- "Que que": 50 of 51 new warnings right, 50 of 55 slips named.
+- Beside LanguageTool, on planted slips of the six kinds VozNativa covers: 85% against 92%; on published text, 0.07 against 22.97 alerts per thousand words. LanguageTool is not adopted.
+- Twenty live sessions: the Skill triggered in 8 of 10 text requests and in 0 of 2 others. It kept a speech that the model alone corrected, and did worse on a summary and an old letter.
+- Offline campaign: 4,691 rows of ten sets already read, none lost.
+
+### Not included
+- A change that let `compare` accept more faithful rewrites failed twice (47 to 29 and 65 to 44 refused; the plan asked for half). About one rewrite in three of a small model is still refused, most of them faithful.
+- No usable source was found for regional vocabulary from 1929 to 1993, for the Federal District or for conversation; `SOURCES.md` says why, one by one.
+
 ## 0.37.0rc1 — release candidate (2026-12-25; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.37/EXECUTION_STATE.md`; plans frozen before each measure in `PLAN.md`, `PLAN_2.md` and `PLAN_3.md`; results in `AUDIT.md`; the cumulative promise matrix in `PROMISE_MATRIX.md`.

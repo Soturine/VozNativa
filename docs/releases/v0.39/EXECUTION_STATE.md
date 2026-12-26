@@ -28,13 +28,13 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | C0 | P0 | reconciliação: `main`, branches, PRs, issues, releases, CI | DONE | `main` `832bc1a`, nenhum PR nem issue aberto, CI #163 |
-| C1 | P0 | citação entre parágrafos no `compare` | regra congelada; falta a conferência | [PLAN.md](PLAN.md); `evals/test_v039_quotation_across_paragraphs.py` |
+| C1 | P0 | citação entre parágrafos no `compare` | DONE (passou na primeira) | [PLAN.md](PLAN.md) |
 | C2 | P0 | privacidade: o que sai em erro, log, relatório e subprocesso | DONE | 18 chamadas da linha de comando com segredos fictícios e falhas provocadas: um vazamento (erro de uso repetia a chave digitada), corrigido; `evals/test_v039_usage_error_secrets.py` |
 | C3 | P0 | invariantes por modo: números, unidades, nomes, negação, pontas do texto | DONE (passou na segunda tentativa) | [PLAN_VALUES.md](PLAN_VALUES.md) |
 | C4 | P1 | inventário das regras do `diagnose`: ação, contexto exigido, acerto medido | DONE | [DIAGNOSE_RULES.md](../../evaluation/DIAGNOSE_RULES.md), conferido por `evals/test_v039_rule_inventory.py` |
 | C5 | P1 | pesquisa de ferramentas e benchmark pareado | DONE (LanguageTool não adotado) | [BENCHMARK.md](BENCHMARK.md) |
 | C6 | P1 | corpora e atlas: lacunas de 1929 a 1993, DF, conversa | DONE (nenhuma fonte utilizável) | [SOURCES.md](SOURCES.md) |
-| C7 | P2 | matriz única reconciliada, README, SKILL e docs | em curso: espera o C1 | `../v012-integral-evidence/tools/matrix39.py` gera a matriz; o `AUDIT.md` está em rascunho |
+| C7 | P2 | matriz única reconciliada, README, SKILL e docs | DONE | [PROMISE_MATRIX.md](PROMISE_MATRIX.md) |
 | C8 | P2 | instalação limpa, sessões reais, pacote de revisão | DONE | [PLAN_LIVE.md](PLAN_LIVE.md), [HUMAN_REVIEW.md](HUMAN_REVIEW.md) |
 | C9 | P0 | reescrita fiel que o `compare` reprova | FAILED duas vezes; a mudança saiu | [PLAN_FAITHFUL.md](PLAN_FAITHFUL.md) |
 | C10 | P1 | "disse que que há" | DONE (passou na primeira) | [PLAN_QUE.md](PLAN_QUE.md) |
@@ -56,3 +56,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 25/12/2026: C8. Skill acionada em 8 de 10 pedidos de texto e em 0 de 2 alheios. Um resumo que não encurtava mostrou que o `compare` não recebia o pedido; agora recebe (`--shorten-request`).
 - 25/12/2026: o portão de privacidade acusa `token={KEY}` no commit `518d486`: é nome de variável de teste, com valor fictício. A linha atual não tem mais esse formato.
 - 25/12/2026: C1. A coleta de `cross-source-3` e `source-random-2` está em curso. Depois dela: ler, gravar os rótulos num commit, medir (`v027_quotes.py`, `v039_prose.py`), decidir pelos critérios do [PLAN.md](PLAN.md).
+- 25/12/2026: C1 passou nos seis critérios. Rótulos em `2fdc354`, antes da medida. Palavra apagada apontada em 153 de 153, contra nenhuma no código congelado.

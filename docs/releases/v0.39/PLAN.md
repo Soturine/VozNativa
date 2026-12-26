@@ -44,3 +44,28 @@ Uma vez, código congelado contra o novo, somando os três conjuntos.
 As passagens com aspa esquecida passam a gerar pergunta quando a prosa delas muda. É consequência aceita, e publico quantas são.
 
 **Falhou um, a mudança sai.** No máximo duas tentativas, a segunda só com conjuntos novos e plano novo.
+
+## Resultado: passou na primeira tentativa
+
+Três conjuntos novos, 200 passagens lidas antes de medir (`evals/v039/LABELS.json`): 32 não são citação, porque faltou uma aspa e entrou prosa, e 10 me deixaram em dúvida. `cross-source-3` fechou com 84 textos, e não 100, porque as páginas com essa forma acabaram. Congelado: `832bc1a`. Regra: `518d486`. O código final da rodada, medido à parte, dá os mesmos números.
+
+| Critério | Congelado | Novo |
+|---|---|---|
+| 1. mudança dentro da citação, apontada | | |
+| palavra apagada | 0 de 153 | **153 de 153** |
+| palavra trocada | 0 de 153 | **153 de 153** |
+| número | 0 de 63 | **63 de 63** |
+| acento | 0 de 129 | **129 de 129** |
+| vírgula | 0 de 139 | **139 de 139** |
+| aspas tiradas | 16 de 155 | **154 de 155** |
+| 2. citação igual, ou prosa vizinha alterada (até 2%) | 0 de 163 | 0 de 163 |
+| 3. juntar os parágrafos reprova (até 10%) | 111 de 167 (66%) | **6 de 167 (3,6%)** |
+| 4. prosa fora de citação, no conjunto sorteado (até 2%) | 0 | 0 de 863 |
+| 5. alerta antigo que some ou muda de gravidade | | nenhum |
+| 6. R9 | | 4.691 linhas em dez conjuntos já lidos e 1.338 nos três novos, nenhuma perdida; três erros injetados que passavam agora são apontados |
+
+Sem as dez em dúvida, tudo igual: 100% em cada tipo, e 150 de 151 nas aspas tiradas.
+
+**O custo aceito:** quando o autor esqueceu uma aspa, mudar a prosa ao lado gera pergunta em 70 de 90 casos. É pergunta, não reprovação. Nos dois conjuntos dirigidos, escolhidos por terem essa forma, a prosa comum gerou 16 perguntas em 547 mudanças; li as 16, e quase todas estão ao lado de uma aspa sem par. No conjunto sorteado, nenhuma.
+
+**Os seis textos em que juntar os parágrafos ainda reprova** são, na maioria, versículos numerados e texto partido em linhas curtas: a negação ou a possibilidade muda de frase quando as linhas se juntam.
