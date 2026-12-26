@@ -28,15 +28,16 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
-| N5 | P1 | corte pedido não vira falha por causa de um valor novo; valor citado não é "novo" | IN_PROGRESS | [PLAN.md](PLAN.md) |
+| N5 | P1 | corte pedido não vira falha por causa de um valor novo; valor citado não é "novo" | FAILED duas vezes; código retirado; retomado na v0.47 | [AUDIT.md](AUDIT.md) |
 | N4 | P2 | `role_or_order_swapped` acusa troca de lado sem troca | READY (próxima rodada, se for defeito em uso real) | [v0.45](../v0.45/PLAN.md) |
 | D2 | — | `compare` de `deadd4c` | não adotado | recomendação da v0.39 mantida |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.39/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY (depois da conferência) | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | não se aplica (sem versão) | — |
 
 ## Log
 
 - 26/12/2026: rodada aberta sobre `2b87f72`.
 - 26/12/2026: primeira tentativa, `f7f4401`: reprovou nos critérios 1 (73 textos reprovados, limite 62) e 3 (uma alteração escapou).
 - 26/12/2026: segunda tentativa congelada, com os mesmos limites, antes de medir os 153 textos novos.
+- 26/12/2026: segunda tentativa, `ceb72d5`: 44 textos reprovados (limite 43) e 3 só na nova. Código retirado. **Rodada encerrada sem versão.** A v0.47 abre em seguida pelo mesmo defeito.

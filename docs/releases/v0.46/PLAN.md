@@ -89,3 +89,18 @@ Os 228 textos já medidos passaram a ser de desenvolvimento. Mudou:
 **Os critérios e os limites são os mesmos.** Uma precisão no critério 3: a troca conta como apontada se for falha o valor que entrou **ou** o que saiu. O script só procurava o que entrou, e acusava perda em "15 de setembro" → "16 de setembro" mesmo com o "15 de setembro" apontado como falha.
 
 Se reprovar, a mudança sai, e a v0.46 fecha sem versão.
+
+### Resultado da segunda tentativa (`ceb72d5`): reprovou
+
+| critério | antiga | nova | limite | |
+|---|---|---|---|---|
+| 1. textos reprovados (153) | 54 | 44 | ≤ 43 | **reprovou** por um |
+| 1. falhas no total | 714 | 113 | ≤ 476 | passou |
+| 2. reprovado só na nova | — | 3 | 0 | **reprovou** |
+| 3. alteração plantada que escapa (619) | — | 0 | 0 | passou |
+| 4. sem pedido de corte (373 textos, 1.340 alterações) | 239 | 239, nenhuma perdida | iguais | passou |
+| 6. tempo, melhor de cinco | 1,06 s | 1,06 s | ≤ 15% a mais | passou |
+
+O critério 5, de leitura, não foi feito: a regra já estava fora.
+
+Os três textos reprovados só na nova são versões da mesma notícia. Todos dizem "os dois", no sentido de "ambos", e a fonte só tem "dois" numa citação. Um dos dois pontos de "mais rigor" desta tentativa passou a tratar isso como número inventado.

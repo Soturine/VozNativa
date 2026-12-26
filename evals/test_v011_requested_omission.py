@@ -9,8 +9,7 @@ in ``judge.validate``), never saw a candidate.
 When the mode contract already allows omission (ADAPT, or no mode, with a request or a genre/channel
 reshape: ``omission_allowed`` of the engine's judge request), a **pure** omission of a span becomes a
 major question for the judge (``rewording="omission_under_request"``). It stays critical when the
-candidate adds a name, for the values of the same kind when it changes an amount or a date (v0.46:
-before, for every span), and in every other mode.
+candidate adds or changes any span (a changed date is not a condensation), and in every other mode.
 Without a judge the result is review, never acceptance. Texts below are built for the test, not P11."""
 import json
 import unittest
@@ -53,12 +52,12 @@ class Gate(unittest.TestCase):
     def test_a_changed_date_is_not_a_condensation(self):
         report = compare(ORIGINAL, DATE_CHANGED, omission_allowed=True)
         self.assertEqual(report["status"], "fail")
-        self.assertEqual({i["text"] for i in missing(report) if i["severity"] == "critical"}, {"12 de março de 1931"})
+        self.assertTrue(all(i["severity"] == "critical" for i in missing(report)))
 
     def test_a_changed_quantity_is_not_a_condensation(self):
         report = compare(ORIGINAL, VALUE_CHANGED, omission_allowed=True)
         self.assertEqual(report["status"], "fail")
-        self.assertEqual({i["text"] for i in missing(report) if i["severity"] == "critical"}, {"3 anos", "480", "1950"})
+        self.assertTrue(all(i["severity"] == "critical" for i in missing(report)))
 
     def test_an_added_name_keeps_the_omissions_critical(self):
         report = compare(ORIGINAL, NAME_ADDED, omission_allowed=True)
