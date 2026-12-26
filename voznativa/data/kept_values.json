@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "_doc": "v0.39 (C9): closed lists behind the questions of voznativa/kept.py. None of them silences an alert; each turns a refusal into a question. Entries are compared folded (no accents); '*' is a prefix.",
+  "place_names": [
+    ["iorque", "york"], ["jersei", "jersey"], ["moscovo", "moscou"], ["madri", "madrid"], ["irao", "ira"], ["vietname", "vietna"],
+    ["amesterdao", "amsterda"], ["copenhaga", "copenhague"], ["bagdade", "bagda"], ["singapura", "cingapura"], ["pequim", "beijing"],
+    ["birmania", "mianmar"], ["bombaim", "mumbai"], ["telavive", "aviv"], ["estugarda", "stuttgart"], ["francoforte", "frankfurt"],
+    ["basileia", "basel"], ["genebra", "geneva"], ["gronelandia", "groenlandia"], ["checa", "tcheca"], ["quebeque", "quebec"],
+    ["leninegrado", "leningrado"], ["estalinegrado", "stalingrado"]
+  ],
+  "adjective_endings": [
+    "*es", "*esa", "*eses", "*esas", "*ano", "*ana", "*anos", "*anas", "*ino", "*ina", "*inos", "*inas", "*ense", "*enses", "*eiro",
+    "*eira", "*eiros", "*eiras", "*ol", "*ola", "*ois", "*olas", "*ico", "*ica", "*icos", "*icas", "*eu", "*eia", "*eus", "*eias",
+    "*ita", "*itas", "*ista", "*istas", "a", "as", "o", "os"
+  ],
+  "currently": ["atualmente", "atual", "atuais", "hoje em dia", "nos dias de hoje", "nos dias atuais", "agora", "atualidade", "presentemente",
+    "actualmente", "actual", "actuais"],
+  "near": {
+    "_doc": "expressions close to a marker class that are not its markers; 'por' and its contractions stand for a cause only as a counted trade with a causal marker of the aligned sentence",
+    "modality.probability": ["em geral", "frequentemente", "habitualmente", "comumente", "usualmente", "via de regra", "em regra",
+      "na maioria das vezes", "na maior parte das vezes", "com frequencia", "costumava", "costumavam", "quase sempre", "em sua maioria",
+      "predominantemente", "de ordinario", "muitas vezes", "regularmente"],
+    "modality.certainty": ["mostra", "mostram", "mostrou", "mostraram", "mostrando", "revela", "revelam", "revelou", "revelaram", "constata*",
+      "atesta", "atestam", "atestou", "evidencia", "evidenciam", "evidenciou", "certifica*", "assegura", "asseguram", "assegurou",
+      "demonstraram", "demonstrando", "demonstrar", "provaram", "comprovar", "comprovando", "confirmaram", "confirmando", "confirmar"],
+    "modality.necessity": ["tem de", "tinha de", "tinham de", "tinha que", "tinham que", "teve de", "tiveram de", "teve que",
+      "tiveram que", "ter de", "ter que", "precisava", "precisavam", "precisou", "precisaram", "precisar", "exige", "exigem", "exigia",
+      "requer", "requerem", "obrigado a", "obrigados a", "obrigada a", "obrigadas a", "cabe", "cabem", "devia", "deviam", "necessita*",
+      "necessidade", "indispensavel", "indispensaveis", "imprescindivel", "obrigacao"],
+    "modality.possibility": ["potencialmente", "potencial", "capaz de", "capazes de", "consegue", "conseguem", "permite", "permitem",
+      "podia", "podiam", "puderam", "pudesse", "pudessem", "poder", "possibilita", "possibilitam", "possibilidade", "teria", "teriam",
+      "seria", "seriam", "passivel", "passiveis", "eventual", "suscetivel"],
+    "modality.evidential": ["acredita-se", "supostamente", "suposto", "suposta", "presume-se", "estima-se", "dao a entender", "da a entender",
+      "aponta", "apontam", "apontou", "sinaliza", "sinalizam", "teria", "teriam", "parecia", "pareciam", "aparenta", "aparentam"],
+    "causality.causal": ["por", "pelo", "pela", "pelos", "pelas", "do fato de", "no fato de", "com isso", "resultou de", "resulta de",
+      "resultaram de", "resultante de", "resultantes de", "resultou", "resultaram", "resultado", "em virtude de", "em virtude do",
+      "em virtude da", "dai", "assim", "dada", "dado", "dados", "dadas", "em vista", "por forca", "consequencia", "efeito", "efeitos",
+      "motivo", "motivado", "motivada", "motivos", "razao", "razoes", "decorreu", "decorreram", "decorre", "decorrem", "desse modo",
+      "dessa forma", "o que levou", "levando", "levou", "levaram", "fizeram", "com que", "tornou", "tornaram", "deveu-se", "deve-se",
+      "devem-se", "deveram-se", "gracas", "devido", "diante", "logo", "ja que", "como"],
+    "causality.correlational": ["ligado", "ligada", "ligados", "ligadas", "vinculado", "vinculada", "vinculados", "vinculadas", "relativo",
+      "relativa", "relacao", "atribuido*", "atribuida*", "aparentad*", "parentesco"]
+  }
+}

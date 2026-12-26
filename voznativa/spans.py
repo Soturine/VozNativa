@@ -120,10 +120,10 @@ def _dec(raw: str) -> str:
     "1.500" -> 1500 (dot + three digits is a thousands separator in PT-BR),
     "1.500,25" -> 1500.25, "3,5" -> 3.5, "2.75" -> 2.75.
     """
-    s = raw.strip().replace(" ", "")
+    s = re.sub(r"\s", "", raw)
     if "," in s:
         s = s.replace(".", "").replace(",", ".")
-    elif re.fullmatch(r"\d{1,3}(?:\.\d{3})+", s):
+    elif re.fullmatch(r"(?!0)\d{1,3}(?:\.\d{3})+", s):        # v0.39: "0.124" is a decimal
         s = s.replace(".", "")
     try:
         value = Decimal(s).normalize()
@@ -144,7 +144,8 @@ def _scaled(number: str, multiplier: str | None) -> str:
         return base
 
 
-_NUM = r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?"
+# v0.39 (C9): a space also separates thousands ("12 500 metros"), as the metric convention writes them
+_NUM = r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|[1-9]\d{0,2}(?:[ \u00a0\u2009\u202f]\d{3})+(?!\d)(?:,\d+)?|\d+(?:[.,]\d+)?"
 
 # v0.23 T4 (v0.22 conference, "venceu por 1x0"): numbers glued by "x" (a score, a work schedule, a size) had no span:
 # changing one passed, and only spacing them failed. The left side is read as "1 x" always was, so that swapping the
@@ -152,7 +153,28 @@ _NUM = r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?"
 _AFTER_X = r"(?:(?<![\w.,])|(?<=\d[xX×]))"
 _PAIR_LEFT = re.compile(
     rf"{_AFTER_X}(?:{_NUM})\s?[xX×](?=\s?\d+(?:[.,]\d+)?(?:[xX×]\d|\s?(?:mm|cm|dm|km|m|h)\b|(?!\w)))|"
-    rf"(?<=\bpor )\d{{1,2}} a(?= \d{{1,2}}(?![\w.,/]*\d)(?!\s?(?:%|(?:{_UNIT_ALT})\b))(?!\w))")
+    rf"(?<=\bpor )\d{{1,2}}(?: a(?= )|\s?[-–])(?=\s?\d{{1,2}}(?![\w.,/]*\d)(?!\s?(?:%|(?:{_UNIT_ALT})\b))(?!\w))|"
+    r"(?<![\w.,/-])\d{1,2} a(?= 0(?![\w.,/%]| ?[%°º]))")
+# v0.39 (C9): "nos anos 80" names the 1980s, as "nos anos 1980" and "na década de 1980" do
+_DECADE = re.compile(r"\b(?:(?:[nd]?os|aos|pelos|d?esses|n?aqueles|daqueles)\s+anos(?:\s+de)?|d[ée]cadas?\s+de)\s+"
+                     r"(?P<v>[1-9]0)\b(?!\s*(?:%|por cento|[ºª°])|[.,]\d)", re.I)
+# the days of one date said together: "3 e 4 de agosto de 2015" and "3 de agosto e 4 de agosto de 2015"
+_DAY = r"(?:\d{1,2}(?:\.?[ºª°])?|1o)"
+_AND_DAY = rf"\s*(?:,|\s(?:e|a|ou|até|até\s+[ao]|e\s+o|ao)(?=\s))\s*(?:dia\s+)?{_DAY}"
+_DAY_OF_A_LIST = re.compile(rf"(?<![\w.,/-]){_DAY}(?=(?:{_AND_DAY}){{1,6}}\s+de\s+(?:{_MONTH_ALT})\b)", re.I)
+_MONTH_AHEAD = re.compile(rf"(?:{_AND_DAY}){{1,6}}(\s+de\s+(?:{_MONTH_ALT})\b(?:\s+de\s+\d{{4}}\b)?)", re.I)
+_YEAR_AHEAD = re.compile(rf"\s*(?:e|a|ou|até|até\s+[ao]|e\s+o|ao)\s+(?:o\s+)?(?:dia\s+)?{_DAY}\s+de\s+(?:{_MONTH_ALT})(\s+de\s+\d{{4}})\b", re.I)
+
+
+def _whole_date(text: str, start: int, end: int) -> str:
+    """The date at ``text[start:end]`` with the month and the year that the next date of the same phrase gives it."""
+    raw = text[start:end]
+    if re.fullmatch(_DAY, raw, re.I):
+        raw += _MONTH_AHEAD.match(text, end).group(1)
+    if not re.search(r"\d{4}", raw):
+        year = _YEAR_AHEAD.match(text, end)
+        raw += year.group(1) if year else ""
+    return raw
 
 _CLOCK_FULL = re.compile(r"\b(?:(?P<h>\d{1,3})h\s?(?P<m>[0-5]?\d)(?:\s?min(?:utos)?|m)(?:\s?(?P<s>[0-5]?\d)\s?s(?:eg)?)?|"
                          r"(?P<m2>\d{1,3})\s?min\s?(?P<s2>[0-5]?\d)\s?s(?:eg)?|(?P<h3>\d{2,3})h(?P<m3>[0-5]\d))(?!\w)", re.I)
@@ -277,6 +299,19 @@ def across_paragraphs(text: str) -> list[tuple[int, int]]:
             opened = inside[0]
     return found
 
+
+# v0.39 (C9): "na sexta posição", "na segunda rodada", "na Segunda Guerra": the word numbers what follows. Nouns that
+# ordinals usually count, and endings no verb has; anything else keeps the reading of the day ("na segunda começa a obra").
+_NOT_AN_ORDINAL = (
+    r"(?!\s+(?:[^\W\d_]{2,}(?:ção|ssão|dade|ência|ância|tura)|posi[cç][ãa]o|divisão|versão|vez|temporada|escolha|noite|semana|guerra|"
+    r"parte|fase|etapa|rodada|série|metade|casa|via|turma|linha|página|fileira|volta|tentativa|colocad[ao]|dinastia|república|"
+    r"maior|menor|melhor|pior|mais|menos|principal|cidade|vida|língua|esposa|mulher|filha|irmã|equipe|partida|corrida|prova|"
+    r"batalha|onda|leva|fila|classe|categoria|copa|liga|obra|peça|faixa|música|pessoa|potência|base|camada|estrofe|sinfonia|"
+    r"vitória|derrota|medalha|visita|viagem|aula|cirurgia|dose|quinzena|década|vaga|força|igreja|carta|ordem|coluna|"
+    r"passagem|imagem|mensagem|contagem|chamada|entrada|parada|escala|marcha|causa|pergunta|questão|razão)\b)"
+    r"(?<!(?-i:[STQ]egunda)(?=\s+(?-i:[A-ZÀ-Ý])))(?<!(?-i:Terça|Sexta)(?=\s+(?-i:[A-ZÀ-Ý])))"
+    r"(?<!(?-i:Quarta|Quinta)(?=\s+(?-i:[A-ZÀ-Ý])))")
+
 PATTERNS: list[tuple[str, re.Pattern]] = [
     ("code_block", re.compile(r"(```|~~~)[^\n]*\n.*?\n\s*\1", re.S)),
     ("inline_code", re.compile(r"`[^`\n]+`")),
@@ -290,8 +325,12 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
     ("date", re.compile(r"\b\d{4}-\d{2}-\d{2}\b")),
     ("date", re.compile(r"\b\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}\b")),
     ("date", re.compile(
-        rf"\b(?:\d{{1,2}}|1º|1°)\s+de\s+(?:{_MONTH_ALT})(?:\s+de\s+\d{{4}})?\b", re.I)),
+        rf"\b{_DAY}\s+de\s+(?:{_MONTH_ALT})(?:\s+de\s+\d{{4}})?\b", re.I)),
+    ("date", _DAY_OF_A_LIST),
     ("date", re.compile(rf"\b(?:{_MONTH_ALT})\s+de\s+\d{{4}}\b", re.I)),
+    # v0.39: "em janeiro 1946", with nothing after it that the number could count
+    ("date", re.compile(rf"\b(?:{_MONTH_ALT})\s+(?:1[5-9]|20)\d{{2}}(?=\s*(?:[,.;:)\]]|$)|\s+(?:e|a|até|ou|para|quando|por|pel[ao]|"
+                        rf"n[ao]|em|o|os|as|foi|com)\b)", re.I)),
     ("date", re.compile(r"\b(?:0?[1-9]|[12]\d|3[01])/(?:0?[1-9]|1[0-2])\b(?!/)")),
     # "2 da tarde" is 14:00, the same time as "14h" (H4: false red when a
     # rewrite switched between the two clock styles).
@@ -299,7 +338,7 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
     # v0.22 (transcribed speech): "14h30min" is the clock time "14h30"; it had no span at all, so changing or cutting it
     # passed. With hours above 23 or with seconds ("26h15min", "2min10s") it is a duration, compared the same way.
     ("time", _CLOCK_FULL),
-    ("time", re.compile(r"\b(?:[01]?\d|2[0-3])(?::[0-5]\d|h[0-5]\d|h(?:rs?)?)(?![\w:])", re.I)),
+    ("time", re.compile(r"\b(?:[01]?\d|2[0-3])(?::[0-5]\d(?:\s?h(?:s|rs?)?)?|h[0-5]\d|h(?:rs?)?)(?![\w:])", re.I)),
     # "N horas" is a clock time only after às/das/pelas; "leva 2 horas" is a duration.
     ("time", re.compile(r"\b(?:[àa]s|das|pelas)\s+(?P<v>(?:[01]?\d|2[0-3])\s+horas)\b", re.I)),
     ("path", re.compile(
@@ -329,11 +368,12 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
     ("quantity", re.compile(
         rf"{_AFTER_X}(?:{_NUM})(?:\s+(?:{_MULT_ALT})\b)?(?:\s+de(?=\s))?\s?(?:{_UNIT_ALT}){_UNIT_ENDS}", re.I)),
     # v0.10.5: the old spelling of the ordinal ("a 7a companhia", "o 1o lugar", Gutenberg texts)
-    ("ordinal", re.compile(r"\b\d+[ºª°]|\b\d{1,3}(?:a|o|as|os)\b(?=\s)")),
+    ("ordinal", re.compile(r"\b\d+\.?[ºª°]|\b\d{1,3}(?:a|o|as|os)\b(?=\s)")),
     # v0.15 F4 (fresh science discussions): the mirror of "L1": letters glued after a number name a thing
     # ("imagens 2D e 3D", "4K", "1080p"); "2D" -> "9D" passed with no alert. Placed after quantities and ordinals,
     # which keep their own reading where they overlap (the first pattern wins).
     ("identifier", re.compile(r"(?<![\w.,])\d{1,4}[A-Za-z]{1,3}(?![\w])")),
+    ("number", _DECADE),
     ("number", re.compile(rf"{_AFTER_X}(?:{_NUM})(?:\s+(?:{_MULT_ALT})\b)?(?![\w])", re.I)),
     ("number", re.compile(r"\b(?:dobro|metade|triplo)\b", re.I)),
     # Multiplier verbs state a value ("a receita triplicou" = x3; ho-007).
@@ -346,8 +386,8 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
         r"\bdobr(?:a|ou|aram|am|ará|arão|aria|ariam)\b(?!\s+(?:[ao]s?|um|uma|seu|sua|meu|minha)\b)", re.I)),
     ("weekday", re.compile(r"\b(?:segunda|ter[cç]a|quarta|quinta|sexta)-feira\b|\bs[aá]bado\b|\bdomingo\b", re.I)),
     ("weekday", re.compile(
-        r"\b(?:at[eé]|na|nesta|pr[oó]xima|esta|toda|de|pra|para)\s+(?:a\s+)?(?P<v>segunda|ter[cç]a|quarta|quinta|sexta)\b",
-        re.I)),
+        r"\b(?:at[eé]|na|nesta|pr[oó]xima|esta|toda|de|pra|para)\s+(?:a\s+)?(?P<v>segunda|ter[cç]a|quarta|quinta|sexta)\b"
+        + _NOT_AN_ORDINAL, re.I)),
     # Chat style drops the preposition ("reunião segue quinta às 10h"); a clock
     # time right after the bare day name makes it a weekday, not an ordinal.
     ("weekday", re.compile(
@@ -383,7 +423,7 @@ def _key(kind: str, raw: str) -> str:
     if kind == "url":
         return "url:" + raw.rstrip("/")
     if kind == "quote":
-        inner = raw[1:-1]
+        inner = raw[1:-1].strip("'’‘ ")
         return "quote:" + re.sub(r"\s+", " ", fold(inner)).strip()
     if kind == "date":
         return "date:" + _date_key(raw)
@@ -419,7 +459,7 @@ def _key(kind: str, raw: str) -> str:
         m = re.match(rf"({_NUM})(?:\s+({_MULT_ALT})\b)?(?:\s+de\s)?\s?(.+)$", raw.strip(), re.I)
         if m:
             value = _scaled(m.group(1), m.group(2))
-            unit_raw = "x" if m.group(3).strip() in {"×", "a"} else m.group(3)   # v0.23 T4: "2×2", "por 1 a 0"
+            unit_raw = "x" if m.group(3).strip() in {"×", "a", "-", "–"} else m.group(3)   # v0.23 T4: "2×2", "por 1 a 0", "por 5-4"
         else:  # number word + unit ("dois anos")
             word, unit_raw = raw.strip().split(None, 1)
             value = str(NUMBER_WORDS.get(fold(word), fold(word)))
@@ -506,7 +546,8 @@ _HALF_AFTER = re.compile(r"\s+e\s+mei[oa]\b(?!\s+ambiente)", re.I)
 _CLOCK_BEFORE = re.compile(r"(?:^|\W)(?:[àa]s|à|das?|pelas?)\s+$", re.I)  # "à uma", "da uma", "pela uma"
 # v0.11 debt: a lone "um"/"uma" is an article for ``numerals``; before a unit ("uma hora", "um quilo") or as the hour
 # after à/da/pela ("à uma e meia") it is the number one
-_ONE = re.compile(rf"\b(?P<one>um|uma)\b(?=\s+(?:{_UNIT_ALT}){_UNIT_ENDS})|(?<!\w)(?:à|da|pela)\s+(?P<hour>uma)\b", re.I)
+_ONE = re.compile(rf"\b(?P<one>um|uma)\b(?=\s+(?:{_UNIT_ALT}){_UNIT_ENDS})(?!\s+segundo\s+(?!(?:e|a|ou|de|depois|antes|após|para|por|"
+                  rf"que|em|n[ao]|mais|sequer|atrás|apenas|só|até|com|sem|ao)\b)\w)|(?<!\w)(?:à|da|pela)\s+(?P<hour>uma)\b", re.I)
 _CLOCK_AFTER = re.compile(r"(?P<h>\s+horas?)?(?P<half>\s+e\s+meia\b)?"
                           r"(?:\s+da\s+(?P<part>manh[ãa]|tarde|noite|madrugada)\b)?", re.I)
 
@@ -579,13 +620,13 @@ def _date_key(raw: str) -> str:
     m = re.fullmatch(r"(\d{1,2})/(\d{1,2})", low)
     if m:
         return f"----{int(m.group(2)):02d}-{int(m.group(1)):02d}"
-    m = re.fullmatch(r"(\d{1,2}|1º|1°)\s+de\s+(\w+)(?:\s+de\s+(\d{4}))?", low)
+    m = re.fullmatch(r"(\d{1,2})(?:\.?[ºª°oa])?\s+de\s+(\w+)(?:\s+de\s+(\d{4}))?", low)
     if m:
-        day = 1 if not m.group(1).isdigit() else int(m.group(1))
+        day = int(m.group(1))
         month = MONTHS.get(m.group(2), 0)
         year = m.group(3) or "----"
         return f"{year}-{month:02d}-{day:02d}"
-    m = re.fullmatch(r"(\w+)\s+de\s+(\d{4})", low)
+    m = re.fullmatch(r"(\w+)\s+(?:de\s+)?(\d{4})", low)
     if m:
         return f"{m.group(2)}-{MONTHS.get(m.group(1), 0):02d}"
     return low
@@ -689,7 +730,7 @@ def extract(text: str, include_entities: bool = True, protect: list[str] | tuple
                 end = start + len(raw)
             if start == end or occupied.overlaps(start, end):
                 continue
-            key_raw = raw
+            key_raw = _whole_date(text, start, end) if kind == "date" else "19" + raw if pattern is _DECADE else raw
             half = _HALF_AFTER.match(text, end) if kind in ("number", "money", "quantity") else None
             if half and not occupied.overlaps(end, half.end()) and re.search(_NUM, raw):
                 key_raw, end = _plus_half(raw), half.end()
