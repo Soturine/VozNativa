@@ -42,3 +42,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 26/12/2026: rodada aberta a partir de `main` `7112a84`. Diagnóstico em textos reais: em e-mails e resumos, a Skill foi usada em 7 de 16 e o `compare` em nenhum.
 - 26/12/2026: primeira tentativa, `889769d`: reprovou nos critérios 1, 2, 3 e 5.
 - 26/12/2026: segunda tentativa, `82e86ca`, com 90 textos novos: passou nos seis critérios.
+- 26/12/2026: CI manual [#168](https://github.com/Soturine/VozNativa/actions/runs/51921132937) sobre `495ef71`: 8 de 8. Suíte local: 2.135 testes, 3 pulados.
