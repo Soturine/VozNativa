@@ -73,3 +73,5 @@ As duas trocas a mais estão numa sessão só: "cultivae" virou "cultivai" e "al
 Em dez trechos de desenvolvimento novos, escolhidos por terem palavras desse tipo, a primeira e a segunda versão empataram: nenhuma mexeu em palavra não listada.
 
 **Os seis critérios são os mesmos**, com vinte trechos novos, de documentos que não estavam no sorteio anterior, e os dois braços rodados de novo. Sorteio 14 de cada fonte e uso os 10 primeiros que forem texto antigo em português; os trocados ficam registrados antes da primeira sessão. Se reprovar, a mudança da Skill sai.
+
+**Sorteio, registrado antes da primeira sessão:** dos 28 sorteados, um não servia: `ws:14796` é edição em ortografia atual. Entraram os dez primeiros de cada fonte, fora ele: `pg:17534`, `pg:28902`, `pg:24245`, `pg:41389`, `pg:32295`, `pg:21950`, `pg:39107`, `pg:63258`, `pg:14622`, `pg:67725`, `ws:221336`, `ws:180440`, `ws:145450`, `ws:159930`, `ws:129494`, `ws:213731`, `ws:158514`, `ws:141231`, `ws:197988`, `ws:204443`.
