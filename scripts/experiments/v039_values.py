@@ -27,7 +27,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 DUMPS = {"voyage": "ptwikivoyage-20261201-pages-articles.xml.bz2", "wiki": "ptwiki-20261201-pages-articles5.xml-p4380805p5024908.bz2"}
 DUMPS_2 = {"voyage": DUMPS["voyage"], "wiki": "ptwiki-20261201-pages-articles6.xml-p5024909p6524908.bz2"}   # second attempt
-SEED, PER_CLASS, PAGES, REWRITES, WITH_A_FORM = 39, 40, 60000, 120, 90
+DUMPS_3 = {"voyage": DUMPS["voyage"], "wiki": "ptwiki-20261201-pages-articles6.xml-p6524909p8024908.bz2"}   # PLAN_FAITHFUL.md
+DRAWS = {1: (DUMPS, 120, 90), 2: (DUMPS_2, 120, 90), 3: (DUMPS_3, 200, 100)}   # dumps, rewrites, how many of them with a form
+EARLIER = {1: (), 2: ("v039-values",), 3: ("v039-values", "v039-values2")}
+SEED, PER_CLASS, PAGES = 39, 40, 60000
 _MONTHS = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split()
 _N = r"\d+(?:[.,]\d+)?"
 
@@ -104,10 +107,10 @@ def _text(source: str):
 def build(out: Path, draw: int) -> None:
     out.mkdir(parents=True, exist_ok=True)
     rng, rows, used = random.Random(SEED + draw - 1), [], set()
-    if draw == 2:                                                                    # the pages the first draw used
-        first = out.parent / "v039-values"
-        used = {j["id"] for f in ("jobs.json", "to-rewrite.json") for j in json.loads((first / f).read_text(encoding="utf-8"))}
-    for corpus, name in (DUMPS if draw == 1 else DUMPS_2).items():
+    dumps, rewrites, with_a_form = DRAWS[draw]
+    for before in EARLIER[draw]:                                                     # the pages an earlier draw used
+        used |= {j["id"] for f in ("jobs.json", "to-rewrite.json") for j in json.loads((out.parent / before / f).read_text(encoding="utf-8"))}
+    for corpus, name in dumps.items():
         n = 0
         for _, page in ElementTree.iterparse(bz2.open(Path("~/.voznativa/dumps-20261201").expanduser() / name)):
             if page.tag.endswith("}page"):
@@ -139,9 +142,9 @@ def build(out: Path, draw: int) -> None:
                     hits[corpus] += 1
             print(what, kind, dict(hits), flush=True)
     forms = [r for r in rows if any(p.search(r["text"]) for p, _ in list(SWAPS.values()) + list(SAME.values()))]
-    chosen = {r["id"]: r for r in forms[:WITH_A_FORM]}
+    chosen = {r["id"]: r for r in forms[:with_a_form]}
     for r in rows:
-        if len(chosen) == REWRITES:
+        if len(chosen) == rewrites:
             break
         chosen.setdefault(r["id"], r)
     (out / "jobs.json").write_text(json.dumps(jobs, ensure_ascii=False), encoding="utf-8")
@@ -239,7 +242,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("what", choices=("build", "rewrite", "measure", "summary"))
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--draw", type=int, choices=(1, 2), default=1)
+    ap.add_argument("--draw", type=int, choices=(1, 2, 3), default=1)
     ap.add_argument("--code")
     ap.add_argument("--name")
     ap.add_argument("--labels", type=Path)

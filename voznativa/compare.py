@@ -1910,7 +1910,7 @@ def _closed_value_issues(s_text: str, o_text: str, original: str, candidate: str
     said, says = _closed_values(s_text), _closed_values(o_text)
     issues = []
     for name in sorted(said.keys() & says.keys()):
-        before, after = _closed_values(original)[name], _closed_values(candidate)[name]
+        before, after = _closed_values(original).get(name, {}), _closed_values(candidate).get(name, {})   # none: "maio de / 1860" cut in two
         gone = [word for g, (_, word) in said[name].items() if after.get(g, (0,))[0] < before.get(g, (0,))[0]]
         new = [word for g, (_, word) in says[name].items() if after.get(g, (0,))[0] > before.get(g, (0,))[0]]
         if gone and new:
