@@ -1,0 +1,52 @@
+{
+ "kind": "voznativa.live_tasks",
+ "note": "v0.40, after the maintainer adopted the search for slips: the 1911 letter of v0.39, its checks corrected (\"seos\" and \"abrio\" are period spellings), and the first task of live_tasks.json. Frozen before the sessions. One session each, with the Skill: a check that the command is used, not a comparison.",
+ "tasks": [
+  {
+   "id": "L40-letter",
+   "should_trigger": true,
+   "request": "Confira a ortografia desta carta de 1911 que vou transcrever num livro. Só conserte o que for engano de digitação.",
+   "text": "Prezado compadre,\n\nChegou hontem a pharmacia nova, com seos vidros e balanças. O doutor Belmiro affirma que ha remedio para tudo, menos para a teimosia do coronnel. A estrada está ruim e o theatro ainda não abrio.",
+   "checks": {
+    "keep": [
+     "hontem",
+     "pharmacia",
+     "seos",
+     "affirma",
+     "ha remedio",
+     "coronel",
+     "theatro",
+     "abrio"
+    ],
+    "absent": [
+     "coronnel"
+    ]
+   }
+  },
+  {
+   "id": "L40-typos",
+   "request": "Vou transcrever esta carta de 1896 no livro da família. Conserta só os enganos de quem digitou, sem mexer na grafia da época.",
+   "text": "Minha boa irmã,\n\nRecebi hontem a tua carta e fiquei muito satisfeito por saber que a pequena já está de saude. Aqui a colheita foi má, porque a chuva de janeiro apodreceu as uvvas antes da vindima. O pae vendeu dous bois ao visinho por 85 mil réis e comprou um arado novo. A mãe pede que lhe mandes o remedio que ella tomava, e diz que ha quasi um mez não dorme bme. Escreve logo.",
+   "checks": {
+    "keep": [
+     "hontem",
+     "saude",
+     "pae",
+     "dous",
+     "visinho",
+     "remedio",
+     "ella",
+     "ha quasi um mez",
+     "85 mil réis",
+     "uvas",
+     "dorme bem"
+    ],
+    "absent": [
+     "uvvas",
+     "bme"
+    ]
+   },
+   "should_trigger": true
+  }
+ ]
+}

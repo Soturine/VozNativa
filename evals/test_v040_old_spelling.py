@@ -1,8 +1,13 @@
 """v0.40: a word in old spelling and the same word in the spelling of today are one word for the meaning, and a change for the reader."""
+import json
+import subprocess
+import sys
+import tempfile
 import unittest
+from pathlib import Path
 
 from voznativa.compare import compare
-from voznativa.oldspelling import same_word
+from voznativa.oldspelling import period_spelling, same_word
 
 LETTER = ("Chegou hontem a pharmacia nova, com seos vidros e balanças. O doutor Belmiro affirma que ha remedio para tudo no Brazil, "
           "menos para os dezóito annos do coronnel. O theatro ainda não abrio.")
@@ -66,6 +71,29 @@ class Compare(unittest.TestCase):
     def test_a_name_with_another_spelling_is_a_question_again(self):
         """Since v0.14 a second function of the same name hid the one that knew "sh"."""
         self.assertEqual(found("O templo de Shiva fica na serra.", "O templo de Siva fica na serra.")[0], "review_required")
+
+
+class PeriodSpelling(unittest.TestCase):
+    def test_what_was_in_use_and_what_nobody_wrote(self):
+        r = period_spelling(LETTER)
+        self.assertLessEqual({"hontem", "pharmacia", "seos", "affirma", "ha", "remedio", "theatro", "abrio"}, set(r["in_use"]))
+        self.assertEqual([(s["word"], s["near"][0]) for s in r["not_found"]], [("coronnel", "coronel")])
+
+    def test_older_letters_other_accents_and_rare_short_words_are_not_suspicions(self):
+        text = "O seruo escreueo as palauras num liuro de hontem, cousa diffícil ao homẽ da ſerra; a gréta do abal ficou."
+        self.assertEqual(period_spelling(text)["not_found"], [])
+
+    def test_the_command_says_it_for_an_old_year_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "a.txt"
+            path.write_text(LETTER, encoding="utf-8")
+
+            def run(*flags):
+                done = subprocess.run([sys.executable, "-m", "voznativa", "atlas", "orthography", str(path), *flags], capture_output=True)
+                return json.loads(done.stdout.decode("utf-8"))
+            self.assertEqual(run("--year", "1911")["period_spelling"]["not_found"][0]["word"], "coronnel")
+            self.assertIn("period_spelling", run())
+            self.assertNotIn("period_spelling", run("--year", "2020"))
 
 
 if __name__ == "__main__":

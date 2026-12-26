@@ -1,7 +1,8 @@
 """Old spelling by evidence (v0.40): which forms were in use in old books, and which are the same word as a form of today.
 
 The two lists are counted from published text (``scripts/experiments/v040_period_words.py``), never written by hand, and hold word
-forms only. Nothing here corrects a text: ``respelled`` tells ``compare`` that two spellings are one word.
+forms only. Nothing here corrects a text: ``respelled`` tells ``compare`` that two spellings are one word, and ``period_spelling``
+tells the agent which words of an old text nobody seems to have written that way.
 """
 from __future__ import annotations
 
@@ -12,15 +13,20 @@ from functools import lru_cache
 from pathlib import Path
 
 _TOKEN = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*")
+_VOWELS = "aeiouáéíóúâêôãõ"
+_LETTERS = "abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúç"
 # the past of today is "-ram"; "-rão" was both that past and the future, so changing one into the other may change the time
 _PAST_OR_FUTURE = re.compile(r"[aei]r(?:ão|aõ)$")
+_ENDING = re.compile(r"(?:[aeo]?s|[aeoiu]|[ae]?m|[aei]?r|vam?|ram?|rão|rem|ndo|d[ao]s?|ou|ei|mos|te|sse|ssem|iam?|ão|aõ|ões|l|[ae]is)?$")
+_BASIS = ("word counts of 313 old books in Portuguese (most of them of the 19th century, more from Portugal than from Brazil) and of today's "
+          "prose; a rare word, a name or another language may be missing, so 'not_found' is a suspicion to check, never an error")
 
 
 @lru_cache(maxsize=1)
-def _words() -> dict[str, str]:
-    """Word -> ``period`` or ``current``."""
+def _words() -> dict[str, tuple[str, int]]:
+    """Word -> (``period``, ``rare`` or ``current``; how common, from 0 to 3)."""
     data = json.loads((Path(__file__).resolve().parent / "data" / "period_words_pt_br.json").read_text(encoding="utf-8"))
-    return {w: name for name in ("period", "current") for w in data[name].split()}
+    return {w: (name, n) for name in ("period", "rare", "current") for n in range(4) for w in data[f"{name}{n}"].split()}
 
 
 # order matters: a silent consonant is dropped after the digraphs, and vowels are the last
@@ -64,7 +70,7 @@ def same_word(old: str, new: str) -> bool:
         return False
     if _PAST_OR_FUTURE.search(old.lower()) and new.lower().endswith("ram"):
         return False
-    if _words().get(old.lower()) != "current":
+    if _words().get(old.lower(), ("",))[0] != "current":
         return True
     return _bare(old) == _bare(new) and _folded(old) != _folded(new)
 
@@ -73,8 +79,67 @@ def has_old_spelling(text: str) -> bool:
     """Whether a lower-case word of ``text`` is an old spelling by its form ("pharmacia", "hontem") and by the count. A text of today
     typed without accents ("voce tambem") is not old: accents alone say nothing."""
     from .diagnose import _NOT_OLD, _OLD_SPELLING
-    return any(w.group(0) not in _NOT_OLD and w.group(0) not in ("hum", "he") and _words().get(w.group(0)) == "period"
+    return any(w.group(0) not in _NOT_OLD and w.group(0) not in ("hum", "he") and _words().get(w.group(0), ("",))[0] == "period"
                for w in _OLD_SPELLING.finditer(text))
+
+
+def _neighbours(word: str):
+    for i in range(len(word) + 1):
+        a, b = word[:i], word[i:]
+        if b:
+            yield a + b[1:]
+        if len(b) > 1:
+            yield a + b[1] + b[0] + b[2:]
+        for c in _LETTERS:
+            if b:
+                yield a + c + b[1:]
+            yield a + c + b
+
+
+def _inflection(a: str, b: str) -> bool:
+    """Whether two words differ only in the ending of a noun or a verb: a rare form of a known word, not a slip."""
+    n = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+    return n >= 3 and n >= len(a) - 3 and bool(_ENDING.fullmatch(a[n:]) and _ENDING.fullmatch(b[n:]))
+
+
+def _near(word: str) -> list[str]:
+    """Common words one letter away from a word nobody seems to have written, the most common first."""
+    known, found = _words(), {}
+    for x in _neighbours(word):
+        level = known.get(x, ("", 0))[1]
+        if level > (len(word) < 6) and x != word and _folded(x) != _folded(word) and not _inflection(word, x) and (level > 1 or key(x) != key(word)):
+            found[x] = level
+    return sorted(found, key=lambda x: (-found[x], x))
+
+
+@lru_cache(maxsize=1)
+def _unaccented() -> frozenset:
+    return frozenset(_folded(w) for w in _words())
+
+
+def _is_known(word: str) -> bool:
+    """Whether the counts have the word, as it is, with other accents, or in the letters of before the 19th century ("palauras", "ſeruo"),
+    which they barely cover."""
+    if _folded(word) in _unaccented() or re.search("[ſẽĩũỹʼ]", word):
+        return True
+    known = _words()
+    return any(w in known for w in (re.sub("aõ$", "ão", word), re.sub(f"u(?=r?[{_VOWELS}])", "v", word), re.sub(f"^v(?=[^{_VOWELS}])", "u", word),
+                                    re.sub("(?<=[aeiou])i(?=[aeou])", "j", word)))
+
+
+def period_spelling(text: str) -> dict:
+    """For an old text: ``in_use``, the old spellings of it that books of the time have; ``not_found``, words that neither they nor
+    today's prose have, one letter away from a common one."""
+    known, in_use, not_found = _words(), [], []
+    for m in re.finditer(r"(?<![’'\-\w])[^\W\d_]+(?![’'\-\w])", text):
+        w = m.group(0)
+        if not w.islower() or w in in_use or any(w == s["word"] for s in not_found):
+            continue
+        if known.get(w, known.get(re.sub("aõ$", "ão", w), ("",)))[0] == "period":
+            in_use.append(w)
+        elif len(w) >= 4 and not _is_known(w) and (near := _near(w)):
+            not_found.append({"word": w, "near": near[:3]})
+    return {"in_use": in_use, "not_found": not_found, "basis": _BASIS}
 
 
 def respelled(original: str, candidate: str, keep: list[tuple[int, int]] = ()) -> tuple[str, list[tuple[str, str]], list[tuple[int, int, int]]]:
