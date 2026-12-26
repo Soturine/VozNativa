@@ -68,3 +68,15 @@ As quatro formas: "caliber", "troops" e "letters", em inglês, e "caolho", que f
 **O código é o mesmo.** Muda a amostra de A e B: todos os textos científicos da metade reservada que não entraram na v0.42 nem na v0.43. São 760, contados desta vez. É um gênero que a regra não viu nessa conferência, e mais difícil para ela: em 400 textos científicos de desenvolvimento, os alertas foram de 27 para 5.
 
 Os critérios 1 a 4 são os mesmos. Os critérios 5 e 6 não são refeitos: valem os da primeira, porque o código não mudou. Se reprovar, a regra sai.
+
+### Resultado da segunda tentativa: passou
+
+| critério | antiga | nova (`9f9b5a5`) | limite | |
+|---|---|---|---|---|
+| 1. textos com alerta (760) | 47 | **8** | ≤ 15 | passou |
+| 2. alerta só na nova | — | 0 | 0 | passou |
+| 3. mudanças de sentido perdidas (670) | — | 0 | 0 | passou |
+| 4. mudança sozinha com alerta diferente | — | 0 | 0 | passou |
+| 5 e 6 | | | | valem os da primeira: passaram |
+
+Dos oito que sobraram, cinco são `role_or_order_swapped`, alerta de que as mesmas palavras trocaram de lado.

@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.45.0rc1 — release candidate (2026-12-26; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. There is no 0.44: its rule failed one criterion twice and left the code (`docs/releases/v0.44/AUDIT.md`). Queue in `docs/releases/v0.45/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Changed
+- `compare` no longer takes three kinds of slip put right for a change of meaning: a small word written twice ("julho de de 2020"), a noun without the "s" its determiner asks for ("as causa") and two neighbouring letters swapped ("infomrou"). The pairs are listed in the report as `slip_mended` (info), and every other check runs as before.
+- Quotations, protected terms, code, addresses and names keep raising an alert when their letters change. So do slips of other kinds: a letter missing, added or changed.
+
+### Measured
+- 760 science texts not used before, with planted slips, where the edit only fixes them: 47 got a false alert, now 8. With a change of meaning beside the slip, none of 670 went unnoticed.
+- 1.9 million words of Wikipedia talk pages not read before: of 100 words the rule took for slips, 4 were not, and none of those silenced an alert.
+- The first attempt had too few texts to prove the first criterion (137, not the 300 planned) and was run again with the same code.
+- Ordinary comparisons take the same time.
+
 ## 0.43.0rc1 — release candidate (2026-12-26; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.43/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
