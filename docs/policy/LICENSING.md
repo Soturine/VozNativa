@@ -15,6 +15,7 @@
 | Packs de evidência (`voznativa/data/regional_packs/`, packs temporais e de comunidade) | MIT para a curadoria | **fatos e contagens** de fontes citadas; nenhum texto das fontes é reproduzido |
 | Corpora externos | licença de cada fonte (tabela §3) | o VozNativa não os redistribui; a política por operação está em `voznativa/corpus/policy.py` (v0.6.0) |
 | Derivados de corpora (estatísticas, índices) | condicionados à licença da fonte | publicados só quando a política permite `EXPORT_STATISTICS` |
+| Listas de palavras contadas (`voznativa/data/plurals_pt_br.json`, `voznativa/data/period_words_pt_br.json`) | MIT para a seleção | só formas de palavras, contadas em livros do Project Gutenberg e na Wikipédia em português (CC BY-SA); nenhuma frase das fontes; a fonte está dita em cada arquivo |
 | Modelos externos | licença de cada modelo | nenhum é distribuído |
 | Skills de terceiros usadas em benchmark | licença de cada skill | buscadas por commit em tempo de execução, nunca versionadas |
 | Relatórios de avaliação e saídas de ferramentas (`evals/assurance/runs/`, `benchmarks/runs/`) | MIT para o registro | contêm saídas de modelos e ferramentas sobre textos do projeto; sem texto de corpus |
@@ -29,7 +30,7 @@ Código, corpora, modelos e datasets têm licenças independentes. A licença do
 2. a redistribuição é permitida para o uso pretendido;
 3. a atribuição exigida está no `NOTICE` ou junto do artefato.
 
-Hoje **nenhum** texto, léxico, modelo ou dataset de terceiros está incluído no repositório.
+Hoje **nenhum** texto, léxico, modelo ou dataset de terceiros está incluído no repositório. As duas listas de palavras contadas do quadro acima são estatística de uso feita pelo projeto, e não cópia de um léxico.
 
 ## 3. Inventário (verificado em 2026-10-19; atualizado em 2026-10-20)
 

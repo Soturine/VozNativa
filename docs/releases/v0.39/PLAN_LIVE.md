@@ -28,6 +28,8 @@ As conferências mecânicas contam por trecho, e três das cinco faltas são da 
 | carta de 1911 | **a Skill foi pior:** as duas versões puseram acento em "ha"; a com Skill também mexeu em "remedio" e tomou por grafia da época "seos" e "coronnel", que eram enganos |
 | relatório, e-mail formal, estudo para leigo | as duas versões guardaram os fatos; na do estudo, a sem Skill explicou melhor |
 
+> **Correção de 26/12/2026 (v0.40).** A linha da carta de 1911 está errada: "seos" aparece em 14 livros da época e "abrio" em 51 (Project Gutenberg, 654 livros em português), então são grafias legítimas, e não enganos. Só "coronnel" era engano. Relendo: cada versão trocou três formas da época, e só a sem Skill consertou "coronnel". As duas erraram, e o leitor também. A [v0.40](../v0.40/PLAN.md) trata disso.
+
 **O que isso diz:** a Skill cumpre o que promete, que é não mexer no que é dos outros e avisar o que não verificou. Não escreve melhor. No resumo, a verificação atrapalha: é a mesma recusa excessiva da frente [C9](PLAN_FAITHFUL.md), vista pelo lado de quem usa.
 
 ## Segundo conjunto, por causa do resumo

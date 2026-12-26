@@ -358,6 +358,16 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of the v0.39 consolidation round (PR #43), 0.39.0rc1; later commits only add evidence paths"
+      },
+      {
+        "run": 166,
+        "id": 51899718610,
+        "head_sha": "d41160b53060421d75ce0f149995861b2dcce577",
+        "branch": "evolution/v0.40",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of the v0.40 round (PR #44), 0.40.0rc1; #165 was cancelled before it because the code changed; later commits only add evidence paths"
       }
     ],
     "history": [

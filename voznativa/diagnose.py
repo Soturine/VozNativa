@@ -28,7 +28,10 @@ CREATE is the ``create`` task.
 """
 from __future__ import annotations
 
+import json
 import re
+from functools import lru_cache
+from pathlib import Path
 
 SCHEMA_VERSION = 2   # v0.10 CP4: every diagnostic also has ``status`` and ``recommend_edit``
 CLASSES = ("formal_error", "possible_contextual_error", "internal_contradiction", "source_mismatch",
@@ -647,6 +650,89 @@ _DIVINE_NAME = frozenset({"Deus", "Senhor", "Senhora", "Jesus", "Cristo"})
 _DERIVED_VERB = re.compile(r"(?:ifica|iza)$")
 
 
+# v0.38 T5: a plural determiner before a singular word is a slip when that word is a noun that makes a plural in -s in the gender of the
+# determiner. Which words do is counted from use (scripts/experiments/v038_plurals.py), not listed by hand.
+def _plain(word: str) -> str:
+    """The spelling the counts are compared in: no accents, single consonants, and the old spellings of the same sounds."""
+    from .text import fold
+    word = fold(word).replace("ph", "f").replace("th", "t").replace("y", "i")
+    return re.sub(r"ae(s?)$", r"ai\1", re.sub(r"([bcdfglmnprst])\1", r"\1", word))
+
+
+@lru_cache(maxsize=1)
+def _plurals() -> dict[str, frozenset]:
+    data = json.loads((Path(__file__).resolve().parent / "data" / "plurals_pt_br.json").read_text(encoding="utf-8"))
+    return {gender: frozenset(data[gender].split()) for gender in ("masculine", "feminine", "verbs", "verb_after_os", "verb_after_as")}
+
+
+def _has_plural(word: str, gender: str) -> bool:
+    word, known = _plain(word), _plurals()[gender]
+    ends = {"l": ("is", "eis", "s"), "m": ("ns",), "r": ("es", "s"), "n": ("s", "es")}
+    stem = word[:-1] if word[-1] in "lm" else word
+    return (any(stem + end in known for end in ends.get(word[-1], ("s",)))
+            or word.endswith("l") and (word[:-2] + "is" in known or word[:-2] + "eis" in known or word + "s" in known)
+            or word.endswith("ao") and (word[:-2] + "oes" in known or word[:-2] + "aes" in known))
+
+
+def _genders(det: str) -> tuple[str, ...]:
+    """The gender a plural determiner says; "tais" and "quaisquer" say none."""
+    return (("masculine",) if det.endswith(("os", "us")) else ("feminine",) if det.endswith(("as", "às")) else ("masculine", "feminine"))
+
+
+_ORDINAL = re.compile(r"^(?:primeir|segund|terceir|quart|quint|sext|sétim|oitav|non|décim|últim)[oa]$")
+_AND_ORDINAL = re.compile(r"\s*(?:,|e|ou)\s+(?:a\s+|o\s+)?(?:primeir|segund|terceir|quart|quint|sext|sétim|oitav|non|décim|últim)[oa]s?\b", re.I)
+_PARTICIPLE = re.compile(r"[ai]d[oa]$|^(?:vist|dit|tid|aceit|feit|escrit|descrit)[oa]$")
+_BARE_CONSTRUCTS = frozenset("caça limpa porta guarda salva para quebra conta lança bate beija saca".split())
+# after a determiner that can stand alone, a verb or an adverb that is spelled like a noun
+_NOT_AFTER_PRONOUN = frozenset("ele ela tudo nada algo logo sim vale merece porém inclusive conforme segundo contudo todavia portanto "
+                               "sobretudo acerca convosco conosco vai vou está estava são porque enquanto devido exceto excepto adentro num numa "
+                               "parte".split())
+_NO_PLURAL_IN_S = frozenset("media maria sumo homo roma daqui dali acerca art ref".split())
+# a word the counts do not have is still taken for a noun when its ending is one of a noun of that gender
+_NOUN_SHAPE = {"masculine": re.compile(r"(?:(?<!çã)o|vel|dor)$"), "feminine": re.compile(r"(?:ção|são|[çs]õe|dade|tude|ase|ose|ite|pole)$")}
+
+
+def _not_a_slip(det: str, previous: str, word: str, ahead: str) -> bool:
+    """Whether ``word`` (lower case) after the plural determiner ``det`` is not a noun that lacks its plural: a verb, a word with no
+    plural in -s, a cut word. ``previous`` is the word before the determiner and ``ahead`` the rest of the sentence."""
+    if word in _NO_PLURAL_IN_S or re.match(r"['’]\w|\s['’]em\b", ahead):
+        return True
+    genders = _genders(det)
+    if word == "média" and "masculine" in genders:
+        return True                                                     # "os média", the European name of the press
+    if _ORDINAL.match(word) and _AND_ORDINAL.match(ahead):
+        return True                                                     # "as primeira e segunda curvas" agrees
+    if word in _BARE_CONSTRUCTS and "masculine" in genders and re.match(r"\s+[^\W\d_]+s\b", ahead):
+        return True                                                     # "os limpa vidros"
+    if word in ("video", "vídeo") and re.match(r"\s+(?:games|clips|clipes|aulas)\b", ahead):
+        return True
+    if det == "poucos" and previous in ("aos", "uns"):
+        return True                                                     # "aos poucos transformado"
+    if det in _PRONOUN_DETERMINERS and (word in _NOT_AFTER_PRONOUN
+                                        or previous in ("por", "para", "segundo") and _PARTICIPLE.search(word)):
+        return True                                                     # "por muitos vista como"
+    if previous in _TER_HAVER and _PARTICIPLE.search(word):
+        return True                                                     # "tinha os contatado"
+    if previous == "e" and det in _SENTENCE_START_ONLY and re.search(r"[ae]$", word) and re.match(r"\s+a\s+[^\W\d_]+[aei]r\b", ahead):
+        return True                                                     # "entrega as passagens e as ajuda a fugir"
+    article, pronoun = det in _SENTENCE_START_ONLY, det in _PRONOUN_DETERMINERS
+    if article and previous and previous not in _PREP_BEFORE_ARTICLE and _plain(word) in _plurals()[f"verb_after_{det}"]:
+        return True                                                     # "a filha as ajuda", but "muitas ajuda" is a slip
+    if any(_has_plural(word, g) for g in genders):
+        return False
+    if (article or pronoun) and _plain(word) in _plurals()["verbs"]:
+        return True                                                     # "a guia os abriga", "todos quero"
+    if any(_NOUN_SHAPE[g].search(word) for g in genders):
+        return False
+    if pronoun:
+        return True
+    if any(_has_plural(word, g) for g in ("masculine", "feminine")):
+        return False                                                    # a noun of the other gender: "seus parasita", "os maioria"
+    if article:                                                         # "as cangalha"; "os putti" and "as villae" are foreign
+        return word.endswith("ae") or not word.endswith(("a", "e") if det == "as" else "e")
+    return not (word.endswith("a") and genders == ("feminine",))        # "das antocianina"
+
+
 def _mid_sentence(text: str, i: int) -> bool:
     before = text[:i]
     stripped = before.rstrip()
@@ -794,6 +880,8 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
             if (not noun.isalpha() or not noun.islower() or len(word) < 3 or word in _NOT_A_NOUN
                     or word.endswith(("s", "x", "z")) or _NUMBER_WORDS.search(word) or _ANGLICISM_END.search(word)
                     or s.text[tokens[k].end():tokens[k + 1].start()].strip()):
+                continue
+            if _not_a_slip(low, tokens[k - 1].group(0).lower() if k else "", word, s.text[tokens[k + 1].end():]):
                 continue
             start, end = s.start + tokens[k].start(), s.start + tokens[k + 1].end()
             add("plural_agreement", start, end, text[start:end],

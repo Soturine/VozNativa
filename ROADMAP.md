@@ -527,6 +527,12 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 ## v0.38 — encerrada sem versão (`docs/releases/v0.38/`)
 - [ ] aviso de concordância de plural só para substantivo sem o plural: duas tentativas reprovadas, a segunda por um aviso (214 de 221 certos mantidos, limite de 97%); a adoção de `cf7188b` é decisão do mantenedor
 
+## v0.40.0 — release candidate `0.40.0rc1` (`docs/releases/v0.40/`): plural e grafia antiga
+- [x] aviso de "os livro" só para substantivo sem plural (decisão do mantenedor; reprovou na v0.38 por um aviso)
+- [x] palavra em grafia antiga e nova comparada como a mesma; a atualização vira pergunta com a lista das trocas
+- [x] engano de digitação em texto antigo: reprovou num critério e entrou por decisão do mantenedor; só lista suspeitas
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.39.0 — release candidate `0.39.0rc1` (`docs/releases/v0.39/`): consolidação
 - [x] citação que atravessa parágrafos conferida no `compare`: mudança vira pergunta
 - [x] mês, estação, lado, ordinal, taxa e "pode-se"/"deve-se" conferidos na reescrita

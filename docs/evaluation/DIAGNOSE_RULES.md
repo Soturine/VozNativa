@@ -61,7 +61,7 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | `crase` | em 27.346 parágrafos, 6 correções automáticas, as 6 certas; 1 crase certa retirada em 251 textos novos, numa citação que hoje só recebe sugestão | 119 de 119; 203 de 206 em texto novo | [v0.24](../releases/v0.24/AUDIT.md), [v0.37](../releases/v0.37/AUDIT.md) |
 | `existential_haver` | 3 de 3 nos mesmos parágrafos | 14 de 16 | [v0.33](../releases/v0.33/AUDIT.md) |
 | `impersonal_fazer` | em registro formal, "fazer" e "haver" juntos estragavam 79 plurais certos de 354; agora 1 | sem caso nos dez conjuntos | [v0.33](../releases/v0.33/AUDIT.md) |
-| `plural_agreement` | **221 de 391 (57%)**; é a mais fraca que ainda fala muito | 298 de 349 (85%) | [v0.38](../releases/v0.38/AUDIT.md) |
+| `plural_agreement` | era 221 de 391 (57%); com a regra adotada na v0.40, 127 de 140 avisos lidos (91%) | 298 de 349 (85%), igual antes e depois; em texto publicado, perde 7 de 221 certos | [v0.38](../releases/v0.38/AUDIT.md) |
 | `para_mim_infinitive` | calou 173 de 176 falsos sorteados | mantém 52 de 66 certos | [v0.36](../releases/v0.36/AUDIT.md) |
 | `ter_existential` | calou 165 de 166 falsos sorteados | mantém 10 de 37 certos; é preferência, não erro | [v0.35](../releases/v0.35/AUDIT.md) |
 | `tense_switch` | calou 296 de 296 falsos sorteados | mantém 11 de 16 certos | [v0.37](../releases/v0.37/AUDIT.md) |
@@ -77,4 +77,4 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 1. **O risco de estragar texto está concentrado em `crase`, `existential_haver` e `impersonal_fazer`**, que já foram conferidas em texto novo. `menas` e `nonstandard_subjunctive` corrigem sozinhas e quase não têm medida: em quase 30 mil parágrafos, cada uma falou uma vez, e as duas eram menção à palavra. Entre aspas a trava já segura.
 2. **O que se perde fica calado.** `nos_agreement` deixa passar 4 em 10 erros. É escolha: uma lista de verbos não acusa em falso, mas não conjuga.
 3. **O `diagnose` não é corretor ortográfico nem analisador sintático.** Ortografia comum ("excessão"), vírgula entre sujeito e verbo, regência fora da crase e concordância à distância não têm regra. Para isso existem ferramentas próprias.
-4. **`plural_agreement` tem uma correção pronta que reprovou por um aviso**; adotá-la é [decisão do mantenedor](../releases/v0.38/AUDIT.md#decisão-que-cabe-ao-mantenedor).
+4. **`plural_agreement` usa uma regra que reprovou por um aviso** e foi adotada por [decisão do mantenedor](../releases/v0.38/AUDIT.md#decisão-que-cabe-ao-mantenedor) (v0.40): some com 149 de 170 avisos falsos e perde 7 de 221 certos.

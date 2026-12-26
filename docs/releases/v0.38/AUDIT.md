@@ -41,6 +41,8 @@ O aviso nunca muda o texto: só sugere. Os caminhos são dois:
 | deixar como está | 170 dos 391 avisos lidos na segunda conferência são falsos |
 | adotar a regra de `cf7188b` | somem 149 dos 170 falsos sorteados e 7 dos 221 certos |
 
+> **Decidido em 26/12/2026:** o mantenedor adotou a regra de `cf7188b`, sabendo que ela reprovou no critério 3 por um aviso. Entra na [v0.40](../v0.40/PLAN.md). O resultado acima não muda: a conferência continua reprovada.
+
 Recomendo adotar. Não faço isso sozinho, porque seria baixar um critério depois de ver o resultado.
 
 ## O que esta rodada não prova

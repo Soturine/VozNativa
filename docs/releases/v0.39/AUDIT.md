@@ -50,7 +50,7 @@ O custo: se o autor esqueceu uma aspa, mexer na prosa ao lado costuma gerar perg
 Claude Code, `haiku`, textos inventados, pedidos gravados antes. A Skill foi acionada em **8 de 10** pedidos de texto e em nenhum dos 2 alheios.
 
 - **Ganho visto:** sem a Skill, o modelo corrigiu a fala de um entrevistado entre aspas; com ela, não.
-- **Perda vista:** num resumo e numa carta de 1911, o texto com a Skill saiu pior.
+- **Perda vista:** num resumo, o texto com a Skill saiu pior. (Este registro dizia o mesmo de uma carta de 1911; a [leitura estava errada](PLAN_LIVE.md), corrigida em 26/12/2026: as duas versões erraram.)
 - **No resto, empate.** São 20 sessões: descrevem, não provam.
 
 ## Regressão
