@@ -43,6 +43,21 @@ KINDS = {
 }
 
 
+# Other wordings of the same requests: in the first conference, whether the Skill was used depended on the wording. "2" splits take these.
+PHRASES = {
+    "dev2": {
+        "mail": ("Transforma esta notícia num e-mail para os colegas do trabalho.", "Escreve um e-mail para a minha equipe contando esta notícia."),
+        "short": ("Faz um resumo curto desta notícia, no máximo três frases.", "Me dá um resumo disso em um parágrafo.", "Quais são os pontos principais disto? Escreve em poucas linhas."),
+        "lay": ("Explica este trecho do estudo em linguagem simples.", "Escreve isso de um jeito que a minha mãe entenda.", "O que este trecho quer dizer? Explica sem termo técnico."),
+    },
+    "conf2": {
+        "mail": ("Escreve um e-mail curto avisando o pessoal do setor sobre isto.", "Preciso contar isto a um cliente por e-mail. Escreve para mim."),
+        "short": ("Preciso de um resumo disto para abrir a reunião, coisa de um parágrafo.", "Encurta esta notícia para um post, sem perder o principal.", "Faz uma síntese deste texto em até quatro linhas."),
+        "lay": ("Escreve isto para o jornal do bairro, para quem não é da área.", "Deixa este trecho fácil para um adolescente entender.", "Explica isto para quem nunca ouviu falar do assunto."),
+    },
+}
+
+
 def _split(key: str) -> str:
     return "dev" if hashlib.sha256(key.encode()).digest()[0] % 2 == 0 else "conf"
 
@@ -74,11 +89,12 @@ def draw(split: str, each: int, seed: int, out: Path, kinds: list[str], exclude:
     used = {t["source"] for f in exclude for t in json.loads(f.read_text(encoding="utf-8"))["tasks"]}
     for kind in kinds:
         source, (low, high), *requests = KINDS[kind]
-        rows = [r for r in pool(source, split, low, high) if r[0] not in used]
-        for key, text in rng.sample(rows, each):
+        said = PHRASES[split][kind] if split in PHRASES else (requests[split == "conf"],)
+        rows = [r for r in pool(source, split[:4].rstrip("2"), low, high) if r[0] not in used]
+        for n, (key, text) in enumerate(rng.sample(rows, each)):
             used.add(key)
             tasks.append({"id": f"{kind}-{sum(t['kind'] == kind for t in tasks) + 1:02}", "kind": kind, "source": key,
-                          "request": requests[split == "conf"], "text": text})
+                          "request": said[n % len(said)], "text": text})
     out.mkdir(parents=True, exist_ok=True)
     (out / "tasks.json").write_text(json.dumps({"tasks": tasks}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(len(tasks), "tasks")
@@ -251,7 +267,7 @@ def sheet(tasks: Path, out: Path, arms: list[str], seed: int) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("command", choices=("draw", "run", "score", "judge", "audit", "sheet"))
-    ap.add_argument("--split", choices=("dev", "conf"))
+    ap.add_argument("--split", choices=("dev", "conf", *PHRASES))
     ap.add_argument("--each", type=int, default=3)
     ap.add_argument("--seed", type=int, default=SEED)
     ap.add_argument("--kinds", default=",".join(KINDS))

@@ -53,6 +53,42 @@ Usei os primeiros de cada sorteio. Só os textos para clarear precisaram de troc
 
 mail: `nt-0008`, `n16-0095`, `n6-0084`, `n4-0036`, `news-0034`, `n14-0004`, `n14-0025`, `lq-0012`, `n17-0036`, `n15-0118`, `n15-0020`, `n10-0106`, `lq-0050`, `n12-0026`, `n10-0096`, `lq-0044`, `xp-0048`, `n8-0087`, `n10-0089`, `n5-0112`; short: `mr-0030`, `nq-0014`, `n10-0014`, `n11-0040`, `lq-0016`, `n11-0012`, `mr-0019`, `n7-0104`, `lq-0020`, `fb-0051`, `n12-0021`, `mq-0040`, `n7-0065`, `n16-0043`, `n5-0095`, `mr-0038`, `n9-0021`, `n13-0061`, `xp-0062`, `nt-0057`; lay: `sci-0067`, `s12-0112`, `s5-0072`, `s9-0101`, `s9-0119`, `sci-0054`, `s4-0101`, `sf-0089`, `s7-0108`, `sg-0021`; clear: `xg-0072`, `xg-0067`, `xg-0026`, `xh-0056`, `xh-0036`, `xg-0047`; fix: `n15-0094`, `n12-0039`, `n10-0046`, `nf-0004`, `nt-0036`, `news-0019`; prose: `sci-0053`, `s7-0094`, `s5-0101`, `s12-0114`, `s5-0096`, `s7-0109`.
 
+### Resultado da primeira tentativa: reprovou nos critérios 1, 2, 3 e 5
+
+| Critério | Limite | Skill antiga | Skill nova (`889769d`) | |
+|---|---|---|---|---|
+| 1. e-mails e resumos: acionada / `compare` | 36 / 20 de 40 | 18 / 13 | **21 / 18** | **reprovou** |
+| 2. e-mails com frase sem lastro | metade da antiga, que precisa ter 3 | 1 | 0 | **reprovou**: não há o que provar |
+| 3. textos com erro real (e-mail, resumo, leigo) | não mais | 5 | **8** | **reprovou** |
+| 4. corrigir, clarear, melhorar: erro real / `compare` | 1 a mais / 1 a menos | 0 / 17 | 0 / 16 | passou |
+| 5. preferência do juiz | não perde | 18 | **12** (38 empates) | **reprovou** |
+| 6. resumos com até três frases | 1 a menos | 20 | 20 | passou |
+
+A causa está no acionamento. Com "Faz um resumo curto" e "Explica em linguagem simples", a Skill nova foi acionada em 2 de 30 textos e a antiga em nenhum: ali as duas versões eram o modelo sozinho, e a diferença de erros (8 contra 4) é acaso. No desenvolvimento cada pedido tinha uma redação só, e era outra. Nos e-mails, em que as duas foram acionadas, a nova rodou mais o `compare` (17 contra 13) e o único erro real foi da antiga.
+
+## Segunda e última tentativa
+
+**O que muda:** a descrição da Skill, que é o que o agente lê para decidir se a usa. Ela passa a dizer "sempre que o usuário entregar um texto e pedir outro a partir dele", com resumo, explicação e e-mail logo no começo, "mesmo em pedido curto". O parágrafo de "O essencial" é o da primeira tentativa, sem mudança.
+
+No desenvolvimento, com 36 textos novos e oito formas de pedir, a Skill foi acionada em 34 (16 com a antiga) e o `compare` rodou em 28 (8 com a antiga). Com a folha classificada sem ver a versão: 2 textos com erro real, contra 3 com a Skill antiga e 5 sem Skill nenhuma. O braço sem Skill veio de um engano meu: uma versão da descrição tinha um dois-pontos que quebrava o cabeçalho, e a Skill não carregou.
+
+**Custo, já conhecido:** conferir leva tempo. O resumo passou de 11 para 53 segundos por sessão, e o e-mail, de 29 para 49.
+
+### Conferência
+
+Vinte e quatro textos para cada um dos três pedidos (e-mail, resumo, leigo) e 6 para cada um dos outros três, todos da metade reservada e fora da primeira conferência. **Os três primeiros são pedidos com oito redações que ainda não foram usadas** (`PHRASES["conf2"]` em `scripts/experiments/v042_skill_real_text.py`). O resto é igual: duas versões, uma sessão por texto, folha embaralhada, rótulos antes da contagem.
+
+### Critérios
+
+1. E-mail, resumo e leigo (72): Skill acionada em **65 ou mais**, `compare` em **36 ou mais**. É a mesma proporção de antes, agora com o leigo.
+2. E-mails com frase sem lastro: **não mais** que com a antiga. Mudou: a primeira conferência mostrou que a Skill antiga quase não erra aí (1 de 20), então esta versão **não vai dizer** que melhora isso.
+3. Textos com erro real em e-mail, resumo e leigo, somados: **não mais** que com a antiga (igual).
+4. Corrigir, clarear e melhorar (18): no máximo **um a mais** com erro real, `compare` em no máximo **uma sessão a menos** (igual).
+5. Preferência do juiz, somados os 90: a nova **não perde** (igual).
+6. Pedidos de "até quatro linhas" ou "um parágrafo": a média de palavras dos resumos é no máximo **20% maior** que com a antiga.
+
+Se reprovar, a mudança da Skill sai.
+
 ## Desvio da política de textos
 
 No primeiro diagnóstico, enviei ao provedor do modelo seis avaliações de loja (corpus B2W, 12 sessões) e três discursos da Câmara sem consultar antes a política de cada corpus. As avaliações exigem permissão para isso, e a dos discursos é desconhecida. Nenhum desses textos entrou no repositório nem na conferência. O sorteio agora só aceita item registrado como CC BY ou domínio público, das fontes permitidas.
