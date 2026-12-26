@@ -1,0 +1,52 @@
+# Plano da v0.42: a Skill em pedidos do dia a dia
+
+Pedido do mantenedor, em 26/12/2026: abrir a v0.42 testando a Skill com textos reais.
+
+## O que se viu antes de mudar
+
+Textos públicos (Wikinotícias, SciELO, Global Voices) com seis pedidos comuns: corrigir, contar por e-mail, resumir, explicar para leigo, deixar mais claro, melhorar a redação. Sessões de `haiku`; outro modelo (`sonnet`) comparou os resultados sem saber de qual versão eram, nas duas ordens.
+
+**No conjunto, a Skill protege.** Em 24 textos, o juiz apontou erro em 8 com a Skill da `0.41.0rc1` e em 16 com o modelo sozinho.
+
+**Onde ela falha: pedido que faz outro texto a partir deste.**
+
+| E-mails e resumos com a Skill da 0.41 (16 textos) | |
+|---|---|
+| Skill acionada | 7 |
+| `compare` rodado | 0 |
+
+Nos e-mails sobra frase que o original não sustenta: "se houver ações ou orientações, eu repasso", "achei curioso que…", "quem quiser pode manifestar apoio". Nos resumos, a ligação de causa inventada ("já que", "porque"). A palavra "resumir" não estava na descrição da Skill.
+
+A primeira leitura do juiz contava detalhe como erro. A régua desta rodada só aponta erro que faria o leitor acreditar em algo falso, com os trechos citados, e só vale o que aparece em duas leituras do mesmo resultado.
+
+## O que muda
+
+Só o `SKILL.md`; o motor não muda.
+
+- **Descrição:** cita "resumir" e "transformar um texto em e-mail ou mensagem".
+- **"O essencial":** um parágrafo para esses pedidos. "**Sem lastro, sem frase**": cada frase precisa de um trecho do original que a sustente, e cada ligação de causa também. Depois, um `compare`, para consertar só fato mudado, sem voltar às palavras do original para calar alerta.
+
+Três redações foram testadas no desenvolvimento. A primeira fez a Skill ser acionada, mas ainda deixou opinião em 2 de 4 e-mails, e saiu. A segunda trouxe o lastro. A terceira, congelada aqui, incluiu a ligação de causa: Skill acionada em 16 de 16 e `compare` em 11 de 16. **Nos resumos, o desenvolvimento não mostrou menos erros.**
+
+## Conferência
+
+Textos da metade reservada, com os pedidos escritos de outro jeito: 20 e-mails, 20 resumos, 10 explicações para leigo e 6 de cada um dos outros três pedidos. São 68 textos, uma sessão por texto com a Skill da `0.41.0rc1` e uma com a deste commit. Sorteio só depois deste commit; troco apenas texto que não esteja em português ou esteja quebrado, e registro antes da primeira sessão.
+
+Os erros confirmados nas duas leituras vão para uma folha embaralhada, sem a versão. Eu marco cada um como real ou não, e se é frase sem lastro (conselho, opinião, promessa, conclusão), **antes** de contar por versão.
+
+### Critérios
+
+1. E-mails e resumos com a Skill nova: acionada em **36 ou mais de 40**, e `compare` rodado em **20 ou mais**.
+2. E-mails com frase sem lastro: **no máximo metade** dos da Skill antiga. Se a antiga tiver menos de 3, não há o que provar, e o critério reprova.
+3. Textos com erro real em e-mail, resumo e leigo, somados: **não mais** que com a antiga.
+4. Corrigir, clarear e melhorar (18 textos): no máximo **um a mais** com erro real, e o `compare` em no máximo **uma sessão a menos**.
+5. Preferência do juiz, somados os 68: a nova **não perde** para a antiga.
+6. Resumos com no máximo três frases, como o pedido manda: no máximo **um a menos** que com a antiga.
+
+Se um critério falhar, a mudança sai ou tem uma segunda tentativa, com textos novos. Sessão que não termina conta como falha no critério 1.
+
+O que isso não prova: um modelo escreve e outro, da mesma família, aponta os erros; quem escreveu a instrução escreveu os pedidos e classifica a folha.
+
+## Desvio da política de textos
+
+No primeiro diagnóstico, enviei ao provedor do modelo seis avaliações de loja (corpus B2W, 12 sessões) e três discursos da Câmara sem consultar antes a política de cada corpus. As avaliações exigem permissão para isso, e a dos discursos é desconhecida. Nenhum desses textos entrou no repositório nem na conferência. O sorteio agora só aceita item registrado como CC BY ou domínio público, das fontes permitidas.
