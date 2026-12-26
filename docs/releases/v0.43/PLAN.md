@@ -1,0 +1,48 @@
+# Plano da v0.43: comando que roda de primeira e texto curto de verdade
+
+Aberta em 26/12/2026, logo depois da v0.42, por ordem permanente do mantenedor. Alvo: o que as sessões reais da v0.42 mostraram de errado.
+
+## O que se viu antes de mudar
+
+**1. O host barra metade das sessões.** Em 275 sessões reais em que a Skill foi usada, 143 tiveram um comando dela recusado. A causa é a nossa instrução: ela mandava "agir pelo código de saída", e o agente acrescentava `; echo "EXIT=$?"` ou cortava a saída com `| head`. O host não libera comando composto. Numa sessão ao vivo com uma pessoa, isso vira pedido de autorização; na nossa medição, uma volta perdida. O código não faz falta: o `status` está no começo do JSON.
+
+**2. "Curto" sai longo.** Em pedidos de e-mail curto, recado ou mensagem rápida, a Skill da `0.42.0rc1` escreveu em média 135 palavras, com casos acima de 200.
+
+**3. "Corrija os erros" não é defeito.** A v0.42 deixou essa dúvida na fila, porque o juiz preferia a Skill antiga. Medido agora com 64 erros plantados em 16 textos reais:
+
+| | modelo sozinho | Skill 0.42 |
+|---|---|---|
+| erros corrigidos | 64 | 61 |
+| outros trechos mexidos | 43 | 14 |
+
+Os três que ficaram estavam dentro de citações, e a Skill avisou a pessoa. O juiz preferia quem mexia mais.
+
+## O que muda
+
+Só o `SKILL.md`:
+
+- **"Rode cada comando sozinho":** a linha começa em `python` e termina no último argumento. A tabela de resultado passa a ser lida pelo `status`.
+- **"Pediram curto, breve ou rápido?":** no máximo três frases, sem contar saudação e assinatura. Tamanho dito pela pessoa vale mais.
+
+No desenvolvimento, em 16 pedidos curtos, um limite de 80 palavras não segurou (média de 111, com caso de 169). O de três frases deu 91. Comando barrado: nenhum em 84 sessões com a instrução nova.
+
+## Conferência
+
+Textos da metade reservada que não entraram em conferência anterior, sorteados depois deste commit; as duas versões rodam ao mesmo tempo, uma sessão por texto:
+
+- **A.** 24 pedidos curtos, com quatro redações não usadas (`PHRASES["conf3"]`);
+- **B.** 16 textos com quatro erros plantados em cada, com quatro redações não usadas (`scripts/experiments/v043_skill_proofread.py`);
+- **C.** 16 pedidos comuns, 8 resumos e 8 explicações para leigo, com as redações da conferência da v0.42.
+
+### Critérios
+
+1. Sessões com comando barrado: **no máximo 3 de 56** com a Skill nova. Se a antiga tiver menos de 12, não há o que provar, e reprova.
+2. Sessões com `compare`: no máximo **uma a menos** que com a antiga.
+3. Em A, média de palavras: **no máximo 80%** da antiga, e no máximo **2 textos** acima de 150 palavras.
+4. Em A, preferência do juiz: a nova **não perde**.
+5. Em A e C, textos com erro real, lidos às cegas como na v0.42: no máximo **2 a mais**. A folga existe porque as duas versões erram pouco e um ou dois casos são acaso; esta versão não diz que melhora isso.
+6. Em B, erros corrigidos: no máximo **2 a menos** de 64; outros trechos mexidos: no máximo **4 a mais**.
+
+Se um critério falhar, a mudança que falhou sai ou tem uma segunda tentativa, com textos novos.
+
+O que isso não prova: um modelo só, um host só (Claude Code). Outro host pode ter outra regra de permissão.
