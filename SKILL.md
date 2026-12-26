@@ -3,7 +3,7 @@ name: voznativa
 description: Revisa, corrige, resume, explica, reescreve, adapta, audita e cria textos em português brasileiro sem mudar fatos, negação, condições, exceções, prazos ou compromissos, respeitando o gênero, o público e a voz do autor. Use sempre que o usuário entregar um texto e pedir outro a partir dele (resumo, síntese ou pontos principais, explicação em linguagem simples ou para leigos, e-mail, mensagem ou post contando o que ele diz), mesmo em pedido curto. Use também para revisar, melhorar, deixar mais claro ou conciso, corrigir erros, revisar ou transcrever texto antigo sem perder a grafia da época, atualizar a ortografia, adaptar a um canal ou público (WhatsApp, documentação, acadêmico, jurídico), humanizar texto de IA, escrever a partir de notas ou de um repositório, verificar se uma reescrita mudou o significado, ou conferir um texto contra as normas de um destino (revista, edital, ABNT, modelo de documento). Também decide quando a resposta certa é não mudar (poema, texto já bom).
 license: MIT
 metadata:
-  version: "0.42.0rc1"
+  version: "0.43.0rc1"
   language: pt-BR
 ---
 

@@ -70,4 +70,21 @@ Conferência com textos novos, sorteados depois deste commit, com redações nov
 
 **Sorteio da segunda, registrado antes da primeira sessão:** A: `n10-0092`, `n5-0069`, `n7-0102`, `n14-0048`, `n17-0105`, `n9-0105`, `n11-0030`, `nt-0081`, `news-0095`, `n16-0114`, `n11-0099`, `n15-0049`, `nt-0032`, `n16-0030`, `lq-0008`, `n17-0048`, `xp-0014`, `nt-0013`, `n16-0088`, `nf-0017`, `lq-0011`, `nf-0042`, `cn-0009`, `n11-0083`. B: `nf-0120`, `xp-0032`, `n5-0042`, `n7-0115`, `n13-0062`, `n5-0023`, `news-0076`, `n17-0046`, `n10-0028`, `xp-0012`, `xn-0003`, `fb-0026`, `n12-0024`, `news-0069`, `n12-0050`, `n16-0094`, `n11-0043`, `mr-0031`, `n17-0005`, `n4-0051`, `n15-0102`, `fb-0057`, `n15-0043`, `mq-0010`. C: `n15-0034`, `n12-0023`, `n8-0052`, `n5-0065`, `n9-0011`, `n9-0107`, `n12-0058`, `n14-0042`, `s4-0017`, `sg-0114`, `s11-0029`, `s6-0100`, `s8-0030`, `s13-0048`, `s5-0044`, `s5-0095`.
 
+### Resultado da segunda tentativa: passou nos seis critérios
+
+| critério | 0.42 | nova (`bf73c81`) | limite | |
+|---|---|---|---|---|
+| 1. sessões com comando barrado (64) | 30 | **0** | ≤ 3 | passou |
+| 2. sessões com `compare` | 55 | **59** | ≥ 54 | passou |
+| 3. média de palavras em A | 133,9 | **84,9** (63%) | ≤ 80% | passou |
+| 3. textos acima de 150 palavras | 6 | **0** | ≤ 2 | passou |
+| 4. preferência do juiz em A (12 empates) | 0 | **12** | não perde | passou |
+| 5. textos com erro real em A e C | 1 | 1 | ≤ 2 a mais | passou |
+| 6. erros corrigidos em B (96) | 92 | 92 | ≤ 2 a menos | passou |
+| 6. outros trechos mexidos em B | 37 | 33 | ≤ 4 a mais | passou |
+
+Os quatro erros que ficaram são os mesmos nas duas versões. Todos estão em falas citadas, e a Skill avisou a pessoa. Dos 18 trechos da folha, classifiquei 2 como erro real antes de abrir a chave, um de cada versão.
+
+A diferença em "outros trechos" é pequena: 33 contra 37. A regra "Sem erro, sem troca" evitou a piora que reprovou a primeira tentativa, mas esta conferência **não** prova que ela melhora a 0.42.
+
 O que isso não prova: um modelo só, um host só (Claude Code). Outro host pode ter outra regra de permissão.

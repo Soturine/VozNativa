@@ -527,10 +527,16 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 ## v0.38 — encerrada sem versão (`docs/releases/v0.38/`)
 - [ ] aviso de concordância de plural só para substantivo sem o plural: duas tentativas reprovadas, a segunda por um aviso (214 de 221 certos mantidos, limite de 97%); a adoção de `cf7188b` é decisão do mantenedor
 
+## v0.43.0 — release candidate `0.43.0rc1` (`docs/releases/v0.43/`): comando que roda de primeira e texto curto de verdade
+- [x] nenhum comando da Skill barrado pelo host em 64 sessões (antes 30)
+- [x] texto pedido como curto tem no máximo três frases
+- [ ] `compare` acusa falha crítica quando a mudança só corrige um engano
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.42.0 — release candidate `0.42.0rc1` (`docs/releases/v0.42/`): resumo, e-mail e linguagem simples
 - [x] a Skill é usada e confere quando o pedido faz outro texto a partir do original (passou na segunda tentativa)
-- [ ] "corrija os erros": a Skill deixa passar erro que ela poderia pegar
-- [ ] e-mail pedido como "curto" sai longo
+- [x] "corrija os erros": refutado na v0.43; o que a Skill deixa está em fala citada, e ela avisa
+- [x] e-mail pedido como "curto" sai longo (v0.43)
 - [ ] para a estável: revisão humana cega, holdout independente
 
 ## v0.41.0 — release candidate `0.41.0rc1` (`docs/releases/v0.41/`): a Skill consulta antes de corrigir texto antigo
