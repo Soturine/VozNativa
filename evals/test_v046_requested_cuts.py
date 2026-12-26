@@ -1,0 +1,70 @@
+"""v0.46: a value the source has inside a quotation is not new, and one new value does not turn the cuts asked for into failures."""
+import unittest
+
+from voznativa.compare import compare
+from voznativa.spans import extract
+
+NEWS = ('A prefeitura de Itapuã do Norte abriu 340 vagas em creches na segunda-feira (4). Segundo a secretária Dalva Nogueira, o cadastro '
+        'fecha em 12 de março. "Pelo menos 58 famílias esperam vaga há dois anos", disse a secretária. O Conselho Tutelar e a Câmara Municipal '
+        'acompanham o caso. As aulas começam às 7h30 no bairro Pedreira e às 13h no bairro Laranjal.')
+
+
+def found(report, severity):
+    return [(i["code"], i.get("text")) for i in report["issues"] if i["severity"] == severity]
+
+
+class ValuesInsideAQuotation(unittest.TestCase):
+    def test_indirect_speech_does_not_invent_the_number(self):
+        short = "A prefeitura abriu 340 vagas em creches na segunda-feira (4). A secretária disse que pelo menos 58 famílias esperam vaga há dois anos."
+        report = compare(NEWS, short, omission_allowed=True)
+        self.assertEqual(found(report, "critical"), [])
+        taken = [i for i in report["issues"] if i.get("rewording") == "value_from_a_quotation"]
+        self.assertEqual({i["text"] for i in taken}, {"58", "dois anos"})
+        self.assertTrue(all("inside a quotation" in i["message"] for i in taken))
+
+    def test_the_value_must_be_the_one_quoted(self):
+        short = "A prefeitura abriu 340 vagas em creches. A secretária disse que pelo menos 85 famílias esperam vaga."
+        self.assertIn(("span_added", "85"), found(compare(NEWS, short, omission_allowed=True), "critical"))
+
+    def test_a_quoted_value_put_in_the_place_of_another_is_a_change(self):
+        short = "A prefeitura abriu 58 creches na segunda-feira (4) e fecha o cadastro em 12 de março."
+        self.assertIn(("span_added", "58"), found(compare(NEWS, short, omission_allowed=True), "critical"))
+
+    def test_without_a_request_the_quotation_that_left_is_still_a_failure(self):
+        self.assertEqual(compare('Ele disse: "faltam 58 vagas na escola".', "Ele disse que faltam 58 vagas na escola.")["status"], "fail")
+
+
+class OneNewValue(unittest.TestCase):
+    def test_cuts_of_another_kind_stay_questions(self):
+        short = "A prefeitura abriu 340 vagas em 9 creches na segunda-feira (4)."
+        report = compare(NEWS, short, omission_allowed=True)
+        critical = found(report, "critical")
+        self.assertIn(("span_added", "9"), critical)
+        self.assertFalse([c for c in critical if c[1] in ("Dalva", "Nogueira", "Conselho", "12 de março", "7h30")], critical)
+
+    def test_a_name_that_is_not_in_the_source_keeps_every_cut_a_failure(self):
+        short = "A prefeitura abriu 340 vagas em creches na segunda-feira (4), segundo Norberto Quilante."
+        critical = found(compare(NEWS, short, omission_allowed=True), "critical")
+        self.assertTrue({"12 de março", "Conselho Tutelar"} & {c[1] for c in critical}, critical)
+
+    def test_a_value_of_the_same_kind_that_left_may_have_been_replaced(self):
+        for old, new, kept in (("340 vagas", "430 vagas", "340"), ("12 de março", "21 de março", "12 de março"), ("segunda-feira", "terça-feira", "segunda-feira")):
+            with self.subTest(new):
+                short = NEWS.replace(old, new).replace(" O Conselho Tutelar e a Câmara Municipal acompanham o caso.", "")
+                critical = found(compare(NEWS, short, omission_allowed=True), "critical")
+                self.assertIn(("span_missing", kept), critical)
+
+
+class WhatAValueIs(unittest.TestCase):
+    def test_a_number_that_ends_the_sentence_is_not_a_version(self):
+        self.assertEqual([s.type for s in extract("O total chega a 14.308.215.")], ["number"])
+        self.assertEqual([s.type for s in extract("Instale a 14.308.215.1 hoje.")][0], "version")
+        self.assertEqual(compare("O total chega a 14.308.215.", "O total chega a 14.308.215 casos.")["summary"]["critical"], 0)
+
+    def test_a_day_of_the_week_before_its_date(self):
+        self.assertIn("weekday:wed", [s.key for s in extract("Nessa quarta (3), o museu reabriu.")])
+        self.assertFalse([s for s in extract("Essa é a quarta (e última) edição.") if s.type == "weekday"])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -311,7 +311,7 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
     ("money", re.compile(rf"\b(?:{_NUM})(?:\s+(?:{_MULT_ALT})\b)?\s+(?:de\s+)?(?:reais|real|d[oó]lares|euros)\b", re.I)),
     ("percent", re.compile(rf"(?<![\w.,])(?:{_NUM})\s?%|\b(?:{_NUM})\s+por\s+cento\b", re.I)),
     # v0.11: "2.000.000" is a PT-BR number with thousands separators, not a version (it never matched "2 milhões")
-    ("version", re.compile(r"(?<![\w.])(?!\d{1,3}(?:\.\d{3}){2,}(?![\w.-]))v?\d+(?:\.\d+){2,}(?:-[0-9A-Za-z.]+)?\b|\bv\d+(?:\.\d+)?\b")),
+    ("version", re.compile(r"(?<![\w.])(?!\d{1,3}(?:\.\d{3}){2,}(?![\w-]|\.\w))v?\d+(?:\.\d+){2,}(?:-[0-9A-Za-z.]+)?\b|\bv\d+(?:\.\d+)?\b")),
     ("identifier", re.compile(r"\b[A-Z][A-Z0-9]+(?:[-_][A-Z0-9]+)*[-_]\d+[A-Z0-9]*\b")),
     ("identifier", re.compile(r"\b(?:HTTP|RFC|ISO|NBR|ABNT|CVE|PEP|ADR|LGPD|PL|PR|CPU|GPU)\s?-?\d[\d.:/-]*\b")),
     ("identifier", re.compile(r"(?<![\w.])(?:[a-z]+(?:_[a-z0-9]+)+|[a-z]+(?:[A-Z][a-z0-9]+)+)(?:\(\))?(?![\w])")),
@@ -361,7 +361,7 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
     ("weekday", re.compile(
         r"(?<![\w-])(?<!\b[aoAO]\s)(?<!\b[aoAO]s\s)(?<!\bum\s)(?<!\buma\s)(?<!\bd[aoe]\s)(?<!\bn[ao]\s)"
         r"(?P<v>segunda|ter[cç]a|quarta|quinta|sexta)"
-        r"(?=\s*(?:[.,;:!?)]|$)|\s+(?:no|na|nos|nas|em|e|ou|que|pela|pelo|cedo|[àa]\s+(?:tarde|noite)|de\s+manh[ãa])\b)",
+        r"(?=\s*(?:[.,;:!?)]|\(\d{1,2}\)|$)|\s+(?:no|na|nos|nas|em|e|ou|que|pela|pelo|cedo|[àa]\s+(?:tarde|noite)|de\s+manh[ãa])\b)",
         re.I)),
     ("relative_time", re.compile(
         r"\b(?:depois de amanh[aã]|anteontem|amanh[aã]|hoje|ontem|semana que vem|pr[oó]xima semana|"
