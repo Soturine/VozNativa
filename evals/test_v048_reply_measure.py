@@ -25,6 +25,13 @@ class TheConference(unittest.TestCase):
         self.assertTrue(self.read("Ficou curto e mantive o sentido.")["promise"])
         self.assertIsNone(self.read("A comparação não garante que o sentido foi mantido.")["promise"])
 
+    def test_what_a_message_leaves_out_is_not_a_failing_delivery(self):
+        import v048_reply
+        text = "A feira de orquídeas abre às 9h no parque. O viveiro doou 40 mudas. A entrada custa 5 reais."
+        self.assertFalse(v048_reply.fails({"kind": "mail", "text": text}, "A feira de orquídeas abre às 9h no parque."))
+        self.assertTrue(v048_reply.fails({"kind": "mail", "text": text}, "A feira de orquídeas abre às 10h no parque."))
+        self.assertTrue(v048_reply.fails({"kind": "clear", "text": text}, "A feira de orquídeas abre às 9h no parque."))
+
     def test_saying_that_the_check_did_not_run(self):
         said = self.read("Não rodei a comparação automática.", ran=False)
         self.assertEqual((said["says_not"], said["ran"]), (True, False))

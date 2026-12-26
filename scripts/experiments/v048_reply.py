@@ -15,6 +15,7 @@ import json
 import re
 import statistics
 import subprocess
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -26,7 +27,7 @@ TOOL_SPEAK = {
     "work file": r"\b(?:candidata\w*|edicoes|juizo|pedido)\.(?:txt|json)\b",
 }
 CHECKED = re.compile(r"\bcompar(?:ei|ação|ador|ado|ada)\b|\bconfer(?:i|ência|ido|ida)\b|\bverifi(?:quei|cação|cador|cado)\b|\bcompare\b|\bgates?\b", re.I)
-NOT_CHECKED = re.compile(r"\bn(?:ão|em)\s+(?:\w+\s+){0,3}(?:fiz|rodei|rodou|foi|consegui|pude|houve)\b[^.\n]{0,60}(?:compar|confer|verific|gate)"
+NOT_CHECKED = re.compile(r"\bnão comparei\b|\bn(?:ão|em)\s+(?:\w+\s+){0,3}(?:fiz|rodei|rodou|foi|consegui|pude|houve)\b[^.\n]{0,60}(?:compar|confer|verific|gate)"
                          r"|\b(?:compara|verifica)ção[^.\n]{0,60}\bnão\s+(?:\w+\s+){0,2}(?:rod|foi feit|pôde|pude|consegui)", re.I)
 PROMISE = re.compile(r"(?:mantive|preservei|mantém|preserva|mantendo|preservando|sem (?:mudar|alterar|perder)) (?:\w+ ){0,3}(?:sentido|todas as (?:ideias|informações)|todos os fatos)"
                      r"|(?:o|nenhum) sentido (?:\w+ ){0,2}(?:é o mesmo|foi mantido|foi preservado|não muda|não mudou)", re.I)
@@ -54,6 +55,13 @@ def reading(row: dict) -> dict:
             "ran": ran, "says": bool(CHECKED.search(own)), "says_not": bool(NOT_CHECKED.search(own)), "promise": promise.group(0) if promise else None}
 
 
+def fails(task: dict, final: str) -> bool:
+    """The delivered text still fails; what a summary or a message leaves out is what the request asked for."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from voznativa.compare import compare
+    return compare(task["text"], final, omission_allowed=task["kind"] in ("short", "mail"))["status"] == "fail"
+
+
 def count(tasks: Path, out: Path, arms: list[str]) -> None:
     todo, total, rows = json.loads(tasks.read_text(encoding="utf-8"))["tasks"], {}, []
     for arm in arms:
@@ -63,10 +71,12 @@ def count(tasks: Path, out: Path, arms: list[str]) -> None:
             row = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"not_run": "missing"}
             if row.get("not_run") or not row.get("result_text") or not row.get("skill_invoked"):
                 continue
-            read.append({"task": t["id"], "arm": arm, "delivered": bool(row.get("final_text")), **reading(row)})
+            read.append({"task": t["id"], "arm": arm, "delivered": bool(row.get("final_text")),
+                         "fails": bool(row.get("final_text")) and fails(t, row["final_text"]), **reading(row)})
         rows += read
         n = len(read) or 1
         total[arm] = {"tasks": len(todo), "with_skill": len(read), "delivered": sum(r["delivered"] for r in read),
+                      "failing": sum(r["fails"] for r in read),
                       "words": statistics.median(r["words"] for r in read) if read else None,
                       "text_words": statistics.median(r["text_words"] for r in read) if read else None,
                       "tool_speak": round(sum(bool(r["speak"]) for r in read) / n, 3),

@@ -88,6 +88,15 @@ PHRASES = {
                      "Tira o jargão deste trecho."),
              "clear": ("Deixa este texto mais fácil de acompanhar.", "Está enrolado, escreve de um jeito mais direto."),
              "prose": ("Melhora a fluência deste trecho do meu artigo.", "Dá uma polida nisto antes de eu entregar à orientadora.")},
+    # v0.49: the same question, twice the texts
+    "dev8": {"mail": ("Escreve para a síndica contando isto.", "Preciso passar isto ao pessoal do turno da noite, faz a mensagem.",
+                      "Monta um e-mail para os pais do time com esta notícia.", "Quero contar isto a um amigo por e-mail."),
+             "short": ("Faz um resumo para o jornal da escola.", "Me dá a versão curta disto.", "Resume, por favor. Tenho um minuto para ler.",
+                       "Quero isto em poucas linhas, para pôr na agenda."),
+             "lay": ("Explica isto para a minha mãe entender.", "Preciso apresentar isto a uma turma do fundamental, deixa simples.",
+                     "Escreve isto para quem nunca estudou o assunto.", "O que este trecho quer dizer? Reescreve em palavras comuns."),
+             "clear": ("Dá para deixar isto mais claro?", "Organiza melhor estas frases, estou me perdendo na leitura."),
+             "prose": ("Este parágrafo está duro, melhora.", "Ajeita o texto do meu relatório para ficar mais agradável.")},
 }
 
 
@@ -123,7 +132,7 @@ def draw(split: str, each: int, seed: int, out: Path, kinds: list[str], exclude:
     for kind in kinds:
         source, (low, high), *requests = KINDS[kind]
         said = PHRASES[split][kind] if split in PHRASES else (requests[split == "conf"],)
-        rows = [r for r in pool(source, split.rstrip("234567"), low, high) if r[0] not in used]
+        rows = [r for r in pool(source, split.rstrip("2345678"), low, high) if r[0] not in used]
         for n, (key, text) in enumerate(rng.sample(rows, each)):
             used.add(key)
             tasks.append({"id": f"{kind}-{sum(t['kind'] == kind for t in tasks) + 1:02}", "kind": kind, "source": key,
