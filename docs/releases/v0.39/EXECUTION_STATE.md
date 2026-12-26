@@ -30,13 +30,16 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | C0 | P0 | reconciliação: `main`, branches, PRs, issues, releases, CI | DONE | `main` `832bc1a`, nenhum PR nem issue aberto, CI #163 |
 | C1 | P0 | citação entre parágrafos no `compare` | regra congelada; falta a conferência | [PLAN.md](PLAN.md); `evals/test_v039_quotation_across_paragraphs.py` |
 | C2 | P0 | privacidade: o que sai em erro, log, relatório e subprocesso | DONE | 18 chamadas da linha de comando com segredos fictícios e falhas provocadas: um vazamento (erro de uso repetia a chave digitada), corrigido; `evals/test_v039_usage_error_secrets.py` |
-| C3 | P0 | invariantes por modo: números, unidades, nomes, negação, pontas do texto | regra congelada; falta a conferência | [PLAN_VALUES.md](PLAN_VALUES.md); `evals/test_v039_closed_values.py`; `scripts/experiments/v039_invariants.py` |
+| C3 | P0 | invariantes por modo: números, unidades, nomes, negação, pontas do texto | DONE (passou na segunda tentativa) | [PLAN_VALUES.md](PLAN_VALUES.md) |
 | C4 | P1 | inventário das regras do `diagnose`: ação, contexto exigido, acerto medido | DONE | [DIAGNOSE_RULES.md](../../evaluation/DIAGNOSE_RULES.md), conferido por `evals/test_v039_rule_inventory.py` |
-| C5 | P1 | pesquisa de ferramentas e benchmark pareado | READY | — |
-| C6 | P1 | corpora e atlas: lacunas de 1929 a 1993, DF, conversa | READY | — |
-| C7 | P2 | matriz única reconciliada, README, SKILL e docs | READY | — |
-| C8 | P2 | instalação limpa, dogfood e ativação | READY | — |
+| C5 | P1 | pesquisa de ferramentas e benchmark pareado | DONE (LanguageTool não adotado) | [BENCHMARK.md](BENCHMARK.md) |
+| C6 | P1 | corpora e atlas: lacunas de 1929 a 1993, DF, conversa | DONE (nenhuma fonte utilizável) | [SOURCES.md](SOURCES.md) |
+| C7 | P2 | matriz única reconciliada, README, SKILL e docs | em curso: espera o C1 | `../v012-integral-evidence/tools/matrix39.py` gera a matriz; o `AUDIT.md` está em rascunho |
+| C8 | P2 | instalação limpa, sessões reais, pacote de revisão | DONE | [PLAN_LIVE.md](PLAN_LIVE.md), [HUMAN_REVIEW.md](HUMAN_REVIEW.md) |
+| C9 | P0 | reescrita fiel que o `compare` reprova | FAILED duas vezes; a mudança saiu | [PLAN_FAITHFUL.md](PLAN_FAITHFUL.md) |
+| C10 | P1 | "disse que que há" | DONE (passou na primeira) | [PLAN_QUE.md](PLAN_QUE.md) |
 | D1 | — | adotar a regra de plural de `cf7188b` | decisão do mantenedor | [AUDIT da v0.38](../v0.38/AUDIT.md#decisão-que-cabe-ao-mantenedor) |
+| D2 | — | adotar o `compare` de `deadd4c`, que salva um terço das reescritas fiéis | decisão do mantenedor | [PLAN_FAITHFUL.md](PLAN_FAITHFUL.md#decisão-que-cabe-ao-mantenedor-d2) |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
 | E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
@@ -47,3 +50,9 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 25/12/2026: C1. No desenvolvimento, de 414 citações claras com uma palavra apagada, o código congelado aponta 0 e o novo 413.
 - 25/12/2026: C2. O texto do usuário só aparece no próprio texto entregue. Não se promete achar todo segredo: o que não tem marca nem prefixo conhecido passa.
 - 25/12/2026: C1. Antes de ler qualquer texto da conferência, a busca de palavras ganhou um teste prévio que não muda resultado (17 s → 7 s em 10 mil palavras com 400 citações). A versão medida é a deste commit.
+- 25/12/2026: C3 passou na segunda conferência. O R9 achou uma quebra (data cortada pela linha), corrigida com teste.
+- 25/12/2026: C9 falhou nas duas tentativas (47 → 29 e 65 → 44; o plano pedia metade). O código voltou, menos dois defeitos de leitura com teste próprio.
+- 25/12/2026: C10 saiu do benchmark: 50 de 51 avisos novos certos, 50 de 55 deslizes apontados.
+- 25/12/2026: C8. Skill acionada em 8 de 10 pedidos de texto e em 0 de 2 alheios. Um resumo que não encurtava mostrou que o `compare` não recebia o pedido; agora recebe (`--shorten-request`).
+- 25/12/2026: o portão de privacidade acusa `token={KEY}` no commit `518d486`: é nome de variável de teste, com valor fictício. A linha atual não tem mais esse formato.
+- 25/12/2026: C1. A coleta de `cross-source-3` e `source-random-2` está em curso. Depois dela: ler, gravar os rótulos num commit, medir (`v027_quotes.py`, `v039_prose.py`), decidir pelos critérios do [PLAN.md](PLAN.md).
