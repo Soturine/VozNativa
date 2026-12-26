@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.50.0rc1 — release candidate (2026-12-26; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.50/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Changed
+- The description of the Skill, which is what the agent reads to decide whether to use it, now names what people ask in a hurry (a sentence, bullet points, what it is about, help to understand, only the mistakes), says that a small or urgent request is also for it, and says what it is not for (looking up a fact, translating, converting a file). The engine and the commands do not change.
+
+### Measured
+- 16 hurried requests written before the change, 128 real sessions with each version, on news not used before: the Skill was used in 117 instead of 104. In 12 usual requests it was used in 48 of 48 sessions, as before; in 8 requests that are not for it, in 0 of 40.
+- The delivered text did not get better in this conference: `compare` fails 13 of 64 texts with either version, 3 have a serious error of fact with either, and the median session takes 31 seconds instead of 30.
+- It took two conferences. In the first one the total passed, but two of the 16 requests used the Skill in fewer than half of the sessions. In the second one the disk filled up, and 58 sessions were run again, chosen by time and not by result.
+- Known: "Tira só os erros de digitação." still leaves the Skill out in half of the sessions.
+
 ## 0.49.0rc1 — release candidate (2026-12-26; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. There is no 0.48: its change failed the conference twice and left the code (`docs/releases/v0.48/AUDIT.md`). Queue in `docs/releases/v0.49/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

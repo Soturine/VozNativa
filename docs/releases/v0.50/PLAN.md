@@ -66,6 +66,20 @@ O que afasta as perguntas de dado solto ("Em que ano isto aconteceu?") afasta ta
 
 A segunda conferência usa os 16 pedidos com pressa e os 8 alheios de `conf2`, com notícias que nem as rodadas anteriores nem esta usaram, e **os mesmos cinco critérios**. Só muda o tamanho do acionamento: 8 textos por pedido com pressa (128 sessões por versão), porque com 5 um pedido que funciona 3 vezes em 4 cairia abaixo da metade por acaso uma vez em dez. Alheios (40), comuns (48) e sessões inteiras (64 textos) ficam iguais. Se um critério falhar, a mudança sai e a rodada fecha sem versão.
 
+## Resultado da segunda tentativa (`500de26`): passou
+
+| critério | antiga | nova | limite | |
+|---|---|---|---|---|
+| 1. acionada em pedidos com pressa (128) | 104 (81%) | **117 (91%)** | ≥ 85% | passou |
+| 1. pedido mais fraco | 0 de 8 | 4 de 8 | não abaixo da metade | passou, no limite |
+| 2. acionada em pedidos alheios (40) | 0 | 0 | ≤ 2 | passou |
+| 3. acionada em pedidos comuns (48) | 48 | 48 | ≥ 46 | passou |
+| 4. textos que o `compare` reprova (64) | 13 | 13 | ≤ 13 | passou, no limite |
+| 4. textos com erro grave de fato (64) | 3 | 3 | ≤ 5 | passou |
+| 5. mediana da sessão | 29,8 s | 30,9 s | ≤ 59,6 s | passou |
+
+**Parte das sessões foi refeita, e a regra não olhou o resultado.** O disco encheu durante a conferência. As 58 sessões terminadas a partir de 66 segundos antes do primeiro erro de espaço foram separadas e refeitas, nas duas versões, com todas as leituras de erro. Das 46 de acionamento, a primeira repetição também foi invalidada: uma limpeza minha rodava ao mesmo tempo e apagou pastas em uso. Nessa repetição, a nova ficou em 45 de 48 nos pedidos comuns, abaixo do limite; nas três sessões que faltaram, a pasta estava vazia, sem a Skill e sem o texto. Na repetição final, conferi que a Skill estava na pasta das 46. Com as sessões originais, antes de separar qualquer uma, o critério 3 daria 47 e os critérios 1 e 2 dariam os mesmos números.
+
 ## O que isso não prova
 
 - Um único agente e um único modelo (`haiku`) decidem. Outro agente lê a mesma descrição de outro jeito.

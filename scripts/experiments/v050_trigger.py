@@ -15,6 +15,7 @@ import argparse
 import json
 import os
 import random
+import shutil
 import subprocess
 import sys
 import threading
@@ -141,6 +142,7 @@ def run(which: str, arm: str, src: Path, each: int, exclude: list[Path], seed: i
             row = decide(src, work / f"{name}__{arm}", text, request)
         except Exception as error:
             row = {"not_run": f"{type(error).__name__}: {str(error)[:200]}"}
+        shutil.rmtree(work / f"{name}__{arm}", ignore_errors=True)         # 4 MB a session: thousands of them filled the disk once
         target.write_text(json.dumps({"request": request, "source": key, **row}, ensure_ascii=False, indent=1), encoding="utf-8")
     with ThreadPoolExecutor(workers) as pool_:
         list(pool_.map(one, jobs))

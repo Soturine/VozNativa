@@ -28,16 +28,17 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
-| N8 | P1 | pedidos com pressa, pequenos ou em forma de pergunta não acionam a Skill | segunda conferência (a primeira, em `cdf99c0`, reprovou no critério 1) | [PLAN.md](PLAN.md) |
+| N8 | P1 | pedidos com pressa, pequenos ou em forma de pergunta não acionam a Skill | DONE (passou na segunda tentativa) | [PLAN.md](PLAN.md#resultado-da-segunda-tentativa-500de26-passou) |
 | N9 | P2 | algumas respostas comparam e ainda escrevem "não comparei com o original" | READY | [v0.49](../v0.49/AUDIT.md#limites) |
 | N4 | P2 | `role_or_order_swapped` acusa troca de lado sem troca | READY (se for defeito em uso real) | [v0.45](../v0.45/PLAN.md) |
 | N10 | P1 | "vai de encontro a" (contraria) virou "vai ao encontro de" (concorda) numa correção, e o `compare` não avisou | READY: primeiro item da v0.51 | uma das 64 sessões inteiras da primeira conferência; reproduzido com frase inventada |
 | D2 | — | `compare` de `deadd4c` | não adotado | recomendação da v0.39 mantida |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.39/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
-| E1 | P0 | qualificação final, uma CI manual, merge | depende do N8 | |
+| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
 
 ## Log
 
 - 26/12/2026: rodada aberta sobre o registro da v0.49, `5237283`.
 - 26/12/2026: primeira conferência em `cdf99c0` reprovou no critério 1; pedidos da segunda registrados em `f7db298`, antes da nova descrição.
+- 26/12/2026: segunda tentativa, `500de26`: passou nos cinco critérios. O disco encheu durante a medição; 58 sessões refeitas, por horário.
