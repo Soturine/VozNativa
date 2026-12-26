@@ -19,6 +19,8 @@ _FIRST_LINE = {
     "accepted_by_human": "ACEITO por uma pessoa, com assinatura.",
 }
 _FIX = "Conserte: o texto volta a dizer o que o original diz, a não ser que a própria pessoa tenha pedido esta mudança:"
+_READ = ("Releia cada ponto ao lado do original. Trocar palavras ou cortar o que o pedido manda pode ficar; "
+         "conserte se mudou quem fez ou disse, quanto, quando, ou se é certo ou só possível:")
 _SAY = {
     "identical": "O texto ficou igual ao original.",
     "fail": "Comparei com o original e falta conferir: … (o trecho que ficou sem conserto e o que pode ter mudado nele)",
@@ -83,6 +85,9 @@ _WHAT = {
     "structure_changed": "mudou o número de listas, títulos ou tabelas",
     "paragraphs_changed": "mudou o número de parágrafos",
 }
+# The order of the second list: first what most often hides a change of fact, last what a rewriting always sets off.
+_ORDER = ("attribution", "agent", "fact", "event", "closed", "recipient", "referent", "relation", "modality", "negation", "causality", "commitment", "span_added",
+          "qualifier", "condition", "quantifier", "tense", "role", "possible_addition")
 _ONLY_NAMED = {"span_missing", "span_added", "span_repeated"}
 _QUOTATION = {"span_missing": "no original", "span_added": "no texto"}
 
@@ -144,19 +149,26 @@ def _listed(names: list[str]) -> str:
     return "; ".join(names[:LISTED]) + (f"; e mais {len(names) - LISTED}" if len(names) > LISTED else "")
 
 
+def _rank(issue: dict) -> int:
+    return next((n for n, start in enumerate(_ORDER) if issue["code"].startswith(start)), len(_ORDER))
+
+
 def _points(issues: list[dict]) -> list[str]:
     """One line for each thing that may have changed; values and names of the same kind share a line, and so does the same doubt."""
-    lines, named, grouped = [], {}, {}
+    grouped: dict[tuple[str, bool], list[str]] = {}
     for issue in issues:
         if issue.get("type") == "quote" and issue["code"] in _QUOTATION:
-            grouped.setdefault("citação: as palavras entre aspas não são mais as da pessoa citada, ou ela saiu", []).append(
+            grouped.setdefault(("citação: as palavras entre aspas não são mais as da pessoa citada, ou ela saiu", False), []).append(
                 f"{_QUOTATION[issue['code']]}: {_quoted(issue['text'])}")
         elif issue["code"] in _ONLY_NAMED:
-            named.setdefault(_WHAT[issue["code"]], []).append(_quoted(issue["text"]))
+            grouped.setdefault((_WHAT[issue["code"]], True), []).append(_quoted(issue["text"]))
         else:
-            grouped.setdefault(_what(issue), []).append(" | ".join(_where(issue)))
-    lines += [f"- {what}: {_listed(names)}" for what, names in named.items()]
-    for what, places in grouped.items():
+            grouped.setdefault((_what(issue), False), []).append(" | ".join(_where(issue)))
+    lines = []
+    for (what, one_line), places in grouped.items():
+        if one_line:
+            lines.append(f"- {what}: {_listed(places)}")
+            continue
         places = [p for p in dict.fromkeys(places) if p]
         lines += [f"- {what}"] + [f"    {p}" for p in places[:LISTED]] + ([f"    e mais {len(places) - LISTED}"] if len(places) > LISTED else [])
     return lines
@@ -172,7 +184,7 @@ def page(report: dict, left_out_on_request: bool = False) -> str:
     if first:
         out += ["", _FIX] + _points(first)
     if rest:
-        out += ["", "Leia também. Na maioria é efeito da reescrita; conserte só o que mudou um fato:"] + _points(rest)
+        out += ["", _READ] + _points(sorted(rest, key=_rank))
     if asked and left_out_on_request:
         out += ["", "Ficou de fora, como o pedido permite: " + _listed([_quoted(i["text"]) for i in asked if i.get("text")])]
     out += ["", "Para terminar a resposta a quem pediu o texto, que não viu esta página: " + _SAY.get(status, _SAY["other"])]

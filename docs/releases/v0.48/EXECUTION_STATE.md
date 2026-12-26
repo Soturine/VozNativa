@@ -40,3 +40,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 26/12/2026: rodada aberta sobre o registro da v0.47, `8ba1ff1`.
 - 26/12/2026: a regra do N6 saiu no desenvolvimento, antes de qualquer conferência. O alvo passou a ser o N7.
+- 26/12/2026: primeira tentativa, `eaba804`: a resposta melhorou em todos os critérios, mas 5 textos com erro grave contra 1 (limite: 3 a mais). Segunda tentativa congelada com os mesmos limites.

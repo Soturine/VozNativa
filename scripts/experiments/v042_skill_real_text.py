@@ -80,6 +80,14 @@ PHRASES = {
                       "Reescreve isto sem palavra difícil."),
               "clear": ("Este trecho está confuso, arruma para mim.", "Simplifica a leitura deste texto sem cortar nada."),
               "prose": ("Dá um trato neste parágrafo da minha dissertação.", "Melhora este texto, quero que fique bom de ler.")},
+    "dev7": {"mail": ("Avisa os moradores disto por e-mail.", "Escreve para o meu professor contando isto, sem enrolar.",
+                      "Preciso mandar isto ao contador, monta o e-mail.", "Faz um recado para a equipe da recepção com esta notícia."),
+             "short": ("Resume esta notícia para quem não leu.", "Quero só o essencial disto, em um parágrafo pequeno.", "Me faz um resumo para colar no mural.",
+                       "O que esta notícia diz? Em duas ou três frases."),
+             "lay": ("Conta isto como se fosse para o meu vizinho.", "Preciso explicar isto a pacientes, escreve simples.", "Transforma isto num texto que qualquer pessoa entenda.",
+                     "Tira o jargão deste trecho."),
+             "clear": ("Deixa este texto mais fácil de acompanhar.", "Está enrolado, escreve de um jeito mais direto."),
+             "prose": ("Melhora a fluência deste trecho do meu artigo.", "Dá uma polida nisto antes de eu entregar à orientadora.")},
 }
 
 
@@ -115,7 +123,7 @@ def draw(split: str, each: int, seed: int, out: Path, kinds: list[str], exclude:
     for kind in kinds:
         source, (low, high), *requests = KINDS[kind]
         said = PHRASES[split][kind] if split in PHRASES else (requests[split == "conf"],)
-        rows = [r for r in pool(source, split.rstrip("23456"), low, high) if r[0] not in used]
+        rows = [r for r in pool(source, split.rstrip("234567"), low, high) if r[0] not in used]
         for n, (key, text) in enumerate(rng.sample(rows, each)):
             used.add(key)
             tasks.append({"id": f"{kind}-{sum(t['kind'] == kind for t in tasks) + 1:02}", "kind": kind, "source": key,

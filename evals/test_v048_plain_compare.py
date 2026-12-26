@@ -64,6 +64,12 @@ class ThePage(unittest.TestCase):
         self.assertIn("citação: as palavras entre aspas não são mais as da pessoa citada", said)
         self.assertIn("reza de tarde", said)
 
+    def test_who_said_it_comes_before_what_a_rewriting_always_sets_off(self):
+        source = "O viveiro doou 40 mudas à escola da vila. A feira de orquídeas pode atrasar uma semana."
+        said = told("Segundo a prefeita, as mudas doadas somam 40. Traga água, chapéu e disposição para caminhar bastante.", source=source)
+        self.assertLess(said.index("quem disse"), said.index("trecho do original sem par"))
+        self.assertNotIn("Na maioria", said)
+
     def test_what_the_request_lets_out_is_listed_apart(self):
         said = told("A feira de orquídeas abre às 9h no parque.", asked=True)
         self.assertIn('Ficou de fora, como o pedido permite: "40"', said)

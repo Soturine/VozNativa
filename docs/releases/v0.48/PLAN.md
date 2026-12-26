@@ -43,6 +43,35 @@ Depois deste commit, `v042_skill_real_text.py` e `v043_skill_proofread.py` sorte
 
 Se um critério falhar, a mudança sai ou tem uma segunda tentativa, com textos novos.
 
+## Primeira tentativa (`eaba804`): reprovou no critério 4
+
+72 textos, 144 sessões; 71 entregas com a antiga e 72 com a nova.
+
+| critério | antiga | nova | limite | |
+|---|---|---|---|---|
+| 1. resposta com status ou código (69 e 70) | 43 | 1 | ≤ 5% | passou |
+| 1. resposta com palavra da ferramenta | 91% | 29% | ≤ metade | passou |
+| 2. resposta preferida (67 pares) | 7 | 24 (36 empates) | nova ≥ antiga | passou |
+| 4. textos com erro grave de fato | 1 | 5 | ≤ 3 a mais | **reprovou** |
+| 4. entregas que o `compare` reprova | 14 | 12 | ≤ 3 a mais | passou |
+| 4. erros plantados que sobram (56) | 9 | 7 | ≤ 2 a mais | passou |
+| 5. sessões em que o `compare` roda | 65 | 63 | ≤ 4 a menos | passou |
+
+O critério 3, de leitura, não foi fechado, porque a tentativa já tinha reprovado.
+
+Os cinco erros nasceram na escrita, antes da página: uma sessão não chegou a usar a Skill e outra não rodou o `compare`. Nas três que leram a página, a Skill descartou tudo de uma vez. A página dizia "na maioria é efeito da reescrita", e isso convida a ignorar o ponto que importa.
+
+## Segunda e última tentativa
+
+Os 72 textos passaram a ser de desenvolvimento. Mudou só a página:
+
+- **sai a frase tranquilizadora.** No lugar dela, a página diz o que pode ficar (troca de palavra, corte pedido) e o que se conserta: quem fez ou disse, quanto, quando, certo ou só possível;
+- **a ordem.** Primeiro o que costuma esconder uma mudança de fato (quem disse, certeza, negação, causa); por último, frase sem par e tamanho, que toda reescrita provoca.
+
+Nos mesmos 72 textos, a nova passa a ter 10 entregas reprovadas (a antiga tem 14), nenhuma resposta com status ou código, 38% com alguma palavra da ferramenta, e é preferida 28 vezes contra 8.
+
+A conferência é a mesma, com os mesmos seis tipos, os mesmos tamanhos, **os mesmos limites** e 72 textos que nenhuma rodada usou, com outros 20 pedidos inéditos. As notícias da metade de conferência acabaram, então os textos saem da outra metade, só entre os nunca sorteados (contados antes: 798 notícias, 791 trechos de estudo, 115 de ensaio e 926 para correção).
+
 ## O que isso não prova
 
 - Que a resposta ficou boa. Os critérios medem as palavras da ferramenta e uma preferência lida por modelo, não por pessoas.

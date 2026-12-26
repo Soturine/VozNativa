@@ -34,6 +34,8 @@ REQUESTS = {
               "Pode corrigir a ortografia e a concordância aqui?"),
     "conf5": ("Tira os erros de digitação e de gramática daqui.", "Confere o português disto antes de eu mandar.",
               "Me ajuda a corrigir este texto?", "Vou imprimir isto. Corrige o que estiver errado."),
+    "dev5": ("Revisa a ortografia disto para mim.", "Tem coisa errada neste texto, acerta.", "Passa o corretor nisto, mas com atenção.",
+             "Corrige o português antes de eu publicar isto."),
 }
 
 
