@@ -28,15 +28,16 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
-| N5 | P1 | corte pedido não vira falha por causa de um valor novo; valor citado não é "novo" | IN_PROGRESS | [PLAN.md](PLAN.md) |
+| N5 | P1 | corte pedido não vira falha por causa de um valor novo; valor citado não é "novo" | DONE (passou na segunda tentativa) | [PLAN.md](PLAN.md#resultado-da-segunda-tentativa-c467763-passou) |
 | N6 | P2 | falhas de causa, negação e modo em texto encurtado: separar as falsas | READY (próxima rodada) | [v0.46](../v0.46/PLAN.md) |
 | N4 | P2 | `role_or_order_swapped` acusa troca de lado sem troca | READY (próxima rodada, se for defeito em uso real) | [v0.45](../v0.45/PLAN.md) |
 | D2 | — | `compare` de `deadd4c` | não adotado | recomendação da v0.39 mantida |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.39/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY (depois da conferência) | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
 
 ## Log
 
 - 26/12/2026: rodada aberta sobre o registro da v0.46, `2337756`.
 - 26/12/2026: primeira tentativa, `70791f2`: 62 → 37 textos reprovados, mas duas alterações plantadas escaparam (critério 3). Segunda tentativa congelada com os mesmos limites.
+- 26/12/2026: segunda tentativa, `c467763`, outras 160 sessões: passou nos seis critérios.

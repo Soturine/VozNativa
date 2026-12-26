@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.47.0rc1 — release candidate (2026-12-26; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. There is no 0.46: its change failed the conference twice and left the code (`docs/releases/v0.46/AUDIT.md`). Queue in `docs/releases/v0.47/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Changed
+- `compare --shorten-request`: one new value no longer turns every cut into a failure. It keeps as failures only the cuts of its own kind (amounts or dates), the ones it may have replaced. A name with no trace in the source still does it for all of them.
+- A value the source has only inside a quotation is a question with a true message, no longer "not in the source", when some word next to it came along.
+- The same goes for a name in another form ("SP" for "São Paulo", "Chile" for "chileno", a doubled letter) and for a blank left between brackets ("[Cargo]").
+- "1º de janeiro" and "1 de janeiro", "24/04" and "24 de abril" are the same date; "1ª" for "primeira" is a question. "Nesta segunda (6/10)" is read as a day of the week, and "14.308.215." at the end of a sentence as a number.
+
+### Fixed
+- "9 milhões" -> "10 milhões" passed as rounding under a requested cut. One figure has nothing to round.
+
+### Measured
+- 160 news texts not used before, one real session of the Skill on each: of the 159 shortened texts, `compare` failed 61 and now fails 42; the failures it lists went from 608 to 212.
+- None of 627 planted changes (a number, a day, a name) went unnoticed, and no text fails only in the new version. Of 49 values and names that became questions, all say what the source says.
+- The first attempt let two planted changes through and was run again, corrected, on 160 other texts.
+- 42 texts still fail. Some have real errors, others get alerts of cause, negation or modality that the cut itself sets off.
+
 ## 0.45.0rc1 — release candidate (2026-12-26; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. There is no 0.44: its rule failed one criterion twice and left the code (`docs/releases/v0.44/AUDIT.md`). Queue in `docs/releases/v0.45/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

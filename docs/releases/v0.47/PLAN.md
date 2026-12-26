@@ -91,3 +91,20 @@ As 160 sessões passaram a ser de desenvolvimento. Mudou:
 **Amostra nova:** outras 160 notícias que nenhuma rodada usou, 80 e-mails ou recados e 80 resumos, com oito pedidos inéditos, uma sessão da Skill da `0.45.0rc1` em cada. Saem da metade "dev" do acervo, porque da outra sobram poucas (a divisão serve para não repetir texto, e estes nunca foram usados): há 928 para resumo e 958 para e-mail.
 
 **Os critérios e os limites são os mesmos.** Se reprovar, a mudança sai, e a v0.47 fecha sem versão.
+
+### Resultado da segunda tentativa (`c467763`): passou
+
+As 160 sessões entregaram texto; 159 ficaram mais curtas que a notícia.
+
+| critério | antiga | nova | limite | |
+|---|---|---|---|---|
+| 1. textos reprovados (159) | 61 | **42** | ≤ 48 | passou |
+| 1. falhas no total | 608 | **212** | ≤ 405 | passou |
+| 2. reprovado só na nova | — | 0 | 0 | passou |
+| 3. alteração plantada que escapa (627) | — | 0 | 0 | passou |
+| 4. sem pedido de corte (160 textos, 641 alterações) | 148 | 148, nenhuma perdida | iguais | passou |
+| 5. valores e nomes que não dizem o mesmo que a fonte (49 lidos) | — | 0 | ≤ 10% | passou |
+| 5. valor errado nos 19 textos que deixaram de ser reprovados | — | 0 | 0 | passou |
+| 6. tempo, melhor de cinco | 1,06 s | 1,08 s | ≤ 15% a mais | passou |
+
+Dos 49, 20 são valores tirados de citação, 8 são siglas e 21 são lacunas a preencher.
