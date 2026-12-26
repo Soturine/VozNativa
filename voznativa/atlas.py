@@ -340,6 +340,10 @@ def _place_match(a: dict, place: dict | None) -> str | None:
     return None
 
 
+def _names(a: dict, referent: str) -> bool:
+    return referent in (a["referent_id"], a["referent"]) or fold(referent) in fold(a["referent"])
+
+
 def query(form: str | None = None, referent: str | None = None, place: str | None = None, period=None,
           modality: str | None = None, directory: Path | None = None) -> dict:
     """What the atlas holds for a form or referent in a place and period, and what it cannot say."""
@@ -349,7 +353,7 @@ def query(form: str | None = None, referent: str | None = None, place: str | Non
     for a in attestations(directory):
         if form and fold(a["form"]) != fold(form):
             continue
-        if referent and referent not in (a["referent_id"], a["referent"]) and fold(referent) not in fold(a["referent"]):
+        if referent and not _names(a, referent):
             continue
         if modality and a["modality"] != modality:
             continue
@@ -388,6 +392,12 @@ def suggest(referent: str, place: str | None, period=None, directory: Path | Non
            "status": "abstain", "form": None, "evidence": [], "reasons": list(result["gaps"]), "note": NON_EXCLUSIVE}
     if place is None:
         out["reasons"].append("no place requested: VozNativa never infers a region from the text or the author")
+        return out
+    everywhere = attestations(directory)
+    if not any(_names(a, referent) for a in everywhere):                   # v0.39: not the same as missing evidence
+        of = sorted({a["referent_id"] for a in everywhere if fold(a["form"]) == fold(referent)})
+        out["reasons"] = [f"{referent!r} is a form, not a referent: ask for {' or '.join(of)}" if of else
+                          f"no referent called {referent!r}: `atlas coverage` lists the ones the atlas has"]
         return out
     if not usable:
         out["reasons"].append(f"no E2+ attestation with a share for this referent in {place}")
