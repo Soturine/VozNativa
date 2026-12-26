@@ -1,0 +1,183 @@
+{
+ "_doc": "v0.40 O1 conference: what each changed word of the 120 updated passages is, read before the new code ran on them. Every pair not listed here (793 of 836) was read as the same word in a later spelling. other: another word; doubt: an archaic or damaged form, or a form whose number or meaning the old spelling does not settle; not_counted: only the capital, a mark, or words joined or split.",
+ "pairs_read": 836,
+ "other": [
+  [
+   "aficadamente",
+   "afincadamente"
+  ],
+  [
+   "elles",
+   "elas"
+  ],
+  [
+   "d’elle",
+   "dela"
+  ],
+  [
+   "esquecêra-se",
+   "esqueceu-se"
+  ],
+  [
+   "inficionão",
+   "infeccionam"
+  ],
+  [
+   "não póde",
+   "pode"
+  ]
+ ],
+ "doubt": [
+  [
+   "Deron",
+   "Deram"
+  ],
+  [
+   "contém",
+   "contêm"
+  ],
+  [
+   "ten",
+   "tem"
+  ],
+  [
+   "si",
+   "se"
+  ],
+  [
+   "esso",
+   "isso"
+  ],
+  [
+   "per",
+   "por"
+  ],
+  [
+   "leixou",
+   "deixou"
+  ],
+  [
+   "collejo",
+   "colégio"
+  ],
+  [
+   "remesea",
+   "remessa"
+  ],
+  [
+   "d'oiro",
+   "d'ouro"
+  ],
+  [
+   "improper",
+   "impróprio"
+  ],
+  [
+   "som",
+   "são"
+  ],
+  [
+   "aõ",
+   "ão"
+  ],
+  [
+   "san",
+   "sã"
+  ],
+  [
+   "aljofre",
+   "aljôfar"
+  ],
+  [
+   "polla",
+   "pela"
+  ],
+  [
+   "snr",
+   "sr"
+  ],
+  [
+   "tem",
+   "têm"
+  ]
+ ],
+ "not_counted": [
+  [
+   "d'onde",
+   "de onde"
+  ],
+  [
+   "em o",
+   "no"
+  ],
+  [
+   "E ’",
+   "É"
+  ],
+  [
+   "E '",
+   "É"
+  ],
+  [
+   "Arte",
+   "arte"
+  ],
+  [
+   "d’um",
+   "de um"
+  ],
+  [
+   "“",
+   ""
+  ],
+  [
+   "Nas",
+   "nas"
+  ],
+  [
+   "frêras co'elle",
+   "freiras com ele"
+  ],
+  [
+   "Villas ,",
+   "vilas"
+  ],
+  [
+   "A",
+   "a"
+  ],
+  [
+   "Poetas",
+   "poetas"
+  ],
+  [
+   "de o",
+   "do"
+  ],
+  [
+   "estam a rredor delle tres donzellas",
+   "estão arredor dele três donzelas"
+  ],
+  [
+   "com",
+   "contudo"
+  ],
+  [
+   "^ a",
+   "ª"
+  ],
+  [
+   "tudo",
+   "não"
+  ],
+  [
+   "de a",
+   "da"
+  ],
+  [
+   "Julho",
+   "julho"
+  ]
+ ],
+ "same": 793
+}
