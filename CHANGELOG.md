@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.41.0rc1 — release candidate (2026-12-26; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.41/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Changed
+- The Skill looks spellings up (`atlas orthography`) **before** it corrects an old text, and does not update the spelling unless the request says so. The step used to be far from what agents follow, and "revise" could be read as "modernise".
+- `atlas orthography`: `period_spelling` comes first in the answer and has a third list, `unlisted`: words the counts do not have, most of them right ("cultivae"), some of them slips ("diffunddir"). The suspicions in `not_found` are the same as before.
+
+### Fixed
+- `atlas orthography`: when a text is not recognised as old and no year is given, the answer says that nothing was looked up. It used to leave the search out in silence.
+- Live-session records: the hash of the Skill no longer includes the `__pycache__` that the session itself creates.
+
+### Measured
+- Twenty passages of old books not used before, two planted slips in each, one live session per version: looked up first in 20 of 20 (2 of 20 before); period spellings changed without being asked, none (4 before); slips repaired, 32 of 40 (31 before), which is no real gain.
+- The first attempt failed one of the six criteria and was changed; the second passed them all, on new passages.
+- Five texts of today and one request to update the spelling: same results as before.
+
 ## 0.40.0rc1 — release candidate (2026-12-26; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.40/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

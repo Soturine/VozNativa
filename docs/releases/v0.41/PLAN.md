@@ -75,3 +75,18 @@ Em dez trechos de desenvolvimento novos, escolhidos por terem palavras desse tip
 **Os seis critérios são os mesmos**, com vinte trechos novos, de documentos que não estavam no sorteio anterior, e os dois braços rodados de novo. Sorteio 14 de cada fonte e uso os 10 primeiros que forem texto antigo em português; os trocados ficam registrados antes da primeira sessão. Se reprovar, a mudança da Skill sai.
 
 **Sorteio, registrado antes da primeira sessão:** dos 28 sorteados, um não servia: `ws:14796` é edição em ortografia atual. Entraram os dez primeiros de cada fonte, fora ele: `pg:17534`, `pg:28902`, `pg:24245`, `pg:41389`, `pg:32295`, `pg:21950`, `pg:39107`, `pg:63258`, `pg:14622`, `pg:67725`, `ws:221336`, `ws:180440`, `ws:145450`, `ws:159930`, `ws:129494`, `ws:213731`, `ws:158514`, `ws:141231`, `ws:197988`, `ws:204443`.
+
+### Resultado da segunda tentativa: passou nos seis critérios
+
+| Critério | Limite | Skill antiga | Skill nova (`3e6ef00`) | |
+|---|---|---|---|---|
+| 1. consulta antes de escrever | 17 de 20 | 2 | **20** | passou |
+| 2. consulta em texto de hoje | 0 de 5 | 0 | 0 | passou |
+| 3. pedido de atualizar a grafia | não menos | tudo certo | tudo certo | passou |
+| 4. enganos consertados | não menos | 31 de 40 | **32 de 40** | passou |
+| 5. outros trechos mexidos | não mais | 8 | **4** | passou |
+| 6. sessões com `compare` | no máximo 1 a menos | 18 | 20 | passou |
+
+Li os outros trechos mexidos. Os quatro da Skill nova são enganos da própria edição: uma vírgula que faltava, um apóstrofo solto, "ca tinga" e "fangue". Dos oito da antiga, quatro são desse tipo e quatro mexem na grafia sem pedido ("impaciência", "espírito", "assegurámos", e "tem" no lugar de "têm").
+
+Dos oito enganos que a Skill nova deixou, quatro formam outra palavra ("setes", "miga", "cera", "catedral") e um foi dito à pessoa como dúvida ("conceedendo"). Nos outros três o agente errou: deixou "ollhos" e trocou "jaenllas" por "jaenellas", que o comando apontava, e afirmou que "suppondaes", da lista de desconhecidas, era grafia da época.

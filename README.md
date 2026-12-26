@@ -60,7 +60,7 @@ Em nenhum deles ela muda sozinha um fato, uma causa, uma intenção ou um compro
 - **Reconhece o contexto**: gênero, canal, registro, época e variedade. Quando não sabe, diz que não sabe e protege mais.
 - **Aprende a sua voz** a partir de amostras, por canal, sem guardar o texto.
 - **Só usa palavra regional com prova.** Um atlas com fonte, lugar e período diz onde "macaxeira" está atestada; sem registro, ela se abstém.
-- **Respeita grafia antiga.** "Pharmacia" num texto de 1920 não é erro. Se a reescrita atualizar a grafia, você recebe a lista do que mudou.
+- **Respeita grafia antiga.** "Pharmacia" num texto de 1920 não é erro. Antes de corrigir, a Skill consulta como se escrevia na época. Se a reescrita atualizar a grafia, você recebe a lista do que mudou.
 - **Divide documentos longos** em partes. Código e tabelas nunca vão para o modelo, e o documento inteiro é conferido no fim.
 - **Lê e reescreve Word** numa cópia, sem gravar no original. Extrai e anota PDF.
 - **Acha caracteres escondidos**: espaço invisível, letra de outro alfabeto, marca de direção.
@@ -170,6 +170,7 @@ Cada versão fixa o plano e os critérios antes da mudança e é testada **uma v
 
 | Medida em texto novo | Antes | Depois | Versão |
 |---|---|---|---|
+| textos antigos em que a Skill consulta a grafia da época antes de corrigir | 2 de 20 | 20 de 20 | [0.41](docs/releases/v0.41/AUDIT.md) |
 | textos antigos com só a grafia atualizada que recebiam alerta falso | 54 de 97 | 6 de 97 | [0.40](docs/releases/v0.40/AUDIT.md) |
 | avisos de plural ("os livro") que estavam errados, nos que foram lidos | 170 de 391 | 13 de 140 | [0.40](docs/releases/v0.40/AUDIT.md) |
 | palavra apagada numa citação que atravessa parágrafos, percebida | 0 de 153 | 153 de 153 | [0.39](docs/releases/v0.39/AUDIT.md) |
@@ -188,7 +189,7 @@ Cada versão fixa o plano e os critérios antes da mudança e é testada **uma v
 
 São mais de 2.000 testes, conferidos em Linux e Windows com Python 3.11, 3.12 e 3.13. Toda correção entra com um teste que falhava antes dela.
 
-Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto. Isso mostra que o código faz o que promete, não que leitores preferem o resultado. O estado de cada promessa está na [matriz](docs/releases/v0.40/PROMISE_MATRIX.md).
+Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto. Isso mostra que o código faz o que promete, não que leitores preferem o resultado. O estado de cada promessa está na [matriz](docs/releases/v0.41/PROMISE_MATRIX.md).
 
 ## Limites
 
@@ -200,7 +201,7 @@ Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto
 - **Não remove marca d'água estatística** nem diz que um texto não tem.
 - **PDF** não tem OCR nem edição de layout. **Word** cobre parágrafos de texto; tabelas, notas e revisões ficam intactas.
 
-**Estado:** `0.40.0rc1`, candidata a versão final. A última estável é a `0.10.0`. Para a 1.0 faltam duas coisas que código não resolve: [revisão humana cega](docs/releases/v0.39/HUMAN_REVIEW.md) e um conjunto de teste escrito por alguém de fora.
+**Estado:** `0.41.0rc1`, candidata a versão final. A última estável é a `0.10.0`. Para a 1.0 faltam duas coisas que código não resolve: [revisão humana cega](docs/releases/v0.39/HUMAN_REVIEW.md) e um conjunto de teste escrito por alguém de fora.
 
 ## Contribuir
 
