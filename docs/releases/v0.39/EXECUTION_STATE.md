@@ -42,7 +42,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | D2 | — | adotar o `compare` de `deadd4c`, que salva um terço das reescritas fiéis | decisão do mantenedor | [PLAN_FAITHFUL.md](PLAN_FAITHFUL.md#decisão-que-cabe-ao-mantenedor-d2) |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.24/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #164, 8/8; merge `21fdb2f` (PR #43); tag `v0.39.0rc1` |
 
 ## Log
 
@@ -59,3 +59,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 25/12/2026: C1 passou nos seis critérios. Rótulos em `2fdc354`, antes da medida. Palavra apagada apontada em 153 de 153, contra nenhuma no código congelado.
 - 26/12/2026: E1. A qualificação reprovou o empacotamento: seis arquivos de teste novos usavam `pytest`, tinham teste solto ou liam o código pela pasta do projeto, e a CI não os rodaria. Convertidos para `unittest`, com os mesmos casos, e uma trava (`evals/test_v039_tests_run_under_unittest.py`). Repetida, passou.
 - 26/12/2026: CI manual #164 em `3b9949e`, 8/8. Suíte local: 2.108 testes passam, 3 pulados. Qualificação local: nada reprova; `review:pty` não roda neste ambiente.
+- 26/12/2026: merge `21fdb2f` (PR #43), tag `v0.39.0rc1` e pre-release; a página se publicou sozinha; branches e worktrees removidas. Rodada encerrada. Para retomar: decisões D1 e D2, que cabem ao mantenedor; H1 e H2 dependem de pessoas.
