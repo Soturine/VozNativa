@@ -46,3 +46,7 @@ Os trechos só são sorteados depois deste commit.
 Se um critério falhar, a mudança da Skill sai ou tem uma segunda tentativa, com textos novos. Uma sessão que não terminar conta como falha no critério 1 e fica no registro.
 
 O que isso não prova: são 20 sessões de um modelo só, com enganos plantados por programa. Quem escreveu a instrução também escreveu os pedidos.
+
+### Sorteio, registrado antes da primeira sessão
+
+Três dos vinte sorteados não eram texto antigo em português: `pg:30404` e `pg:32001` estão em francês, e `ws:238935` é notícia atual. Entraram no lugar as primeiras reservas de um segundo sorteio, na ordem em que saíram: `pg:24619`, `pg:23621` e `ws:124100`. Nenhum trecho foi trocado por outro motivo.
