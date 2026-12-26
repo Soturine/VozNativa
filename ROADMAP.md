@@ -527,6 +527,12 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 ## v0.38 — encerrada sem versão (`docs/releases/v0.38/`)
 - [ ] aviso de concordância de plural só para substantivo sem o plural: duas tentativas reprovadas, a segunda por um aviso (214 de 221 certos mantidos, limite de 97%); a adoção de `cf7188b` é decisão do mantenedor
 
+## v0.42.0 — release candidate `0.42.0rc1` (`docs/releases/v0.42/`): resumo, e-mail e linguagem simples
+- [x] a Skill é usada e confere quando o pedido faz outro texto a partir do original (passou na segunda tentativa)
+- [ ] "corrija os erros": a Skill deixa passar erro que ela poderia pegar
+- [ ] e-mail pedido como "curto" sai longo
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.41.0 — release candidate `0.41.0rc1` (`docs/releases/v0.41/`): a Skill consulta antes de corrigir texto antigo
 - [x] a consulta à grafia da época é o primeiro passo da Skill em texto antigo (passou na segunda tentativa)
 - [x] `atlas orthography` diz quando não procurou e lista à parte as palavras que não conhece

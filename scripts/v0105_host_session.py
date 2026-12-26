@@ -40,7 +40,8 @@ def run(args) -> dict:
         settings = {"hooks": {"Stop": [{"hooks": [{"type": "command", "command": "python .claude/hooks/stop.py"}]}]}}
         (project / ".claude" / "settings.json").write_text(json.dumps(settings), encoding="utf-8")
     request = args.request + ("\n\nUse a skill voznativa." if args.explicit else "")
-    request += "\n\nO texto está em texto.txt. Grave a versão final em final.txt (igual ao original se não houver o que mudar)."
+    request += "\n\n" + (getattr(args, "tail", None) or
+                          "O texto está em texto.txt. Grave a versão final em final.txt (igual ao original se não houver o que mudar).")
     env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDE_CODE_", "CLAUDECODE"))}
     cmd = ["claude", "-p", request, "--model", args.model, "--output-format", "stream-json", "--verbose",
            "--allowedTools", "Read", "Write", "Edit", "Skill", "Bash(python:*)", "Bash(python3:*)", "Bash(py:*)", "PowerShell(python:*)",

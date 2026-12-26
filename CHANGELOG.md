@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.42.0rc1 — release candidate (2026-12-26; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.42/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Changed
+- The Skill is now used when the request makes another text out of the given one: a summary, an e-mail telling a piece of news, an explanation in plain words. Its description did not name these requests clearly, and the agent often answered alone, without checking anything.
+- For these requests every sentence needs a passage of the original behind it. Advice, opinions, promises and causal links that the original does not make are left out, and `compare` runs before delivery.
+- The engine is the same as in 0.41.0rc1.
+
+### Measured
+- Ninety public texts not used before, one live session per version, request wordings not used before. In 72 e-mails, summaries and plain-language texts: Skill used in 72 (41 before), `compare` run in 59 (26 before), texts with a factual error 2 (14 before). A second model named the errors; the author of the change labelled them without seeing the version.
+- In eight requests that are not for this Skill (code, translation, counting, English), it was not used, as before.
+- The first attempt failed four of the six criteria and was changed.
+
+### Known cost
+- A summary takes 92 seconds instead of 23 on average. "Short" e-mails got longer (180 words, 158 before), and the judge liked the old e-mails more often (9 to 5), as well as the old corrections (4 to 0, six texts).
+
 ## 0.41.0rc1 — release candidate (2026-12-26; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.41/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
