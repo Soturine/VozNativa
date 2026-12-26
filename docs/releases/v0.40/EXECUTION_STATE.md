@@ -47,3 +47,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 26/12/2026: O3. 12 sessões, empate: 39 de 39 em cada braço.
 - 26/12/2026: a CI #165, sobre `4335288`, foi cancelada: o código ia mudar com a D3.
 - 26/12/2026: D3 adotada em `4cdea14`, com o código medido em `f55b182`. Duas sessões reais: textos certos, mas a Skill não rodou o comando em nenhuma.
+- 26/12/2026: CI manual [#166](https://github.com/Soturine/VozNativa/actions/runs/51899718610) sobre `d41160b`: 8 de 8. Suíte local: 2.126 testes, 3 pulados.
