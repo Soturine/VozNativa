@@ -108,7 +108,8 @@ def _found(row: tuple[str, str]) -> tuple[int, list]:
         return 0, []
     words, hits = list(re.finditer(r"(?<![\w'’-])[^\W\d_]+(?![\w'’-])", text)), []
     for m in words:
-        if new := slip_of(m.group(0)):
+        new = slip_of(m.group(0))
+        if new and oldspelling.mended(text, text[:m.start()] + new + text[m.end():])[1]:      # the whole decision, not only the word
             a, b = max(0, m.start() - 60), m.end() + 50
             before, after = text[a:m.start()], text[m.end():b]
             here, there = before + m.group(0) + after, before + new + after
@@ -120,13 +121,13 @@ def _found(row: tuple[str, str]) -> tuple[int, list]:
     return len(words), hits
 
 
-def talk(split: str, total: int, out: Path) -> None:
+def talk(split: str, total: int, out: Path, skip: int = 0) -> None:
     """Paragraphs of the pages where readers and editors of the Portuguese Wikipedia talk to each other: people typing in a hurry."""
     _paths(HERE.parent.parent)
     from v030_doubled import _clean
     from v036_para_mim import FILES, HOME, SECOND
     source, name, spaces = next(f for f in (FILES if split == "dev" else SECOND) if f[0] == "talk")
-    root, found, size = None, {}, 0
+    root, found, size, passed = None, {}, 0, 0
     for event, page in ElementTree.iterparse(bz2.open(HOME / name), events=("start", "end")):
         root = page if root is None else root
         if event == "start" or not page.tag.endswith("}page"):
@@ -136,13 +137,17 @@ def talk(split: str, total: int, out: Path) -> None:
             for k, p in enumerate(_clean(page.findtext("{*}revision/{*}text") or "").split("\n\n")):
                 n = len(p.split())
                 if 15 <= n <= 300 and p[:60] not in found:                   # a notice pasted on many pages counts once
+                    if passed < skip:                                        # what an earlier round read
+                        passed += n
+                        found[p[:60]] = None
+                        continue
                     found[p[:60]] = (f"talk:{number}:{k}", p)
                     size += n
         root.clear()
         if size >= total:
             break
-    out.write_text(json.dumps(list(found.values()), ensure_ascii=False), encoding="utf-8")
-    print(len(found), "paragraphs", size, "words")
+    out.write_text(json.dumps([v for v in found.values() if v], ensure_ascii=False), encoding="utf-8")
+    print(sum(v is not None for v in found.values()), "paragraphs", size, "words")
 
 
 def words(split: str, out: Path, texts: Path | None = None) -> None:
@@ -187,6 +192,7 @@ def main() -> None:
     ap.add_argument("--texts", type=int, default=400)
     ap.add_argument("--seed", type=int, default=44)
     ap.add_argument("--words", type=int, default=1_500_000, help="how much of the talk pages to read")
+    ap.add_argument("--skip", type=int, default=0, help="words of the talk pages to pass over first")
     ap.add_argument("--from", dest="source", type=Path, help="the file `talk` wrote, for `words`")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--exclude", type=Path, nargs="*", default=[])
@@ -198,7 +204,7 @@ def main() -> None:
     elif args.command == "words":
         words(args.split, args.out, args.source)
     elif args.command == "talk":
-        talk(args.split, args.words, args.out)
+        talk(args.split, args.words, args.out, args.skip)
     else:
         print(json.dumps(count(args.old, args.new), ensure_ascii=False, indent=1))
 
