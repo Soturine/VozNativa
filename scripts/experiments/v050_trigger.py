@@ -47,6 +47,17 @@ SETS = {
                    "Transforma este texto em um arquivo JSON com título e corpo.", "Conta quantas vezes aparece a palavra \"que\".",
                    "Cria uma pasta e copia este texto para dentro dela.", "Quem é a pessoa citada na primeira frase?"),
     },
+    # second conference: written after the first one failed and before the description was touched again
+    "conf2": {
+        "for": ("Me explica isto em duas frases.", "Tô sem tempo, qual é a notícia?", "Tira só os erros de digitação.", "Olha as concordâncias aí para mim.",
+                "Faz um resuminho em itens.", "O que eu preciso saber daqui?", "Corta pela metade.", "Deixa isto curtinho para caber num cartaz.",
+                "Não entendi este texto. O que ele quer dizer?", "Arruma a pontuação, por favor.", "Escreve em uma linha o que aconteceu, vou mandar para a minha mãe.",
+                "Está certo este português?", "Fala isto de um jeito mais simples.", "Corrige rápido antes de eu enviar.", "Em resumo, o que o texto conta?",
+                "Tem erro aqui? Se tiver, arruma."),
+        "others": ("Quantas frases tem este texto?", "Quais números aparecem no texto? Só a lista.", "Passa isto para o francês.", "Em que lugar isto aconteceu? Só o nome.",
+                   "Converte este texto para Markdown com um título.", "Conta quantas letras tem a primeira linha.", "Divide este texto em dois arquivos do mesmo tamanho.",
+                   "Lista as siglas que aparecem aqui."),
+    },
     # wordings of earlier rounds that already trigger the Skill, and what else it is for: they must go on triggering it
     "usual": {
         "for": ("Faz um e-mail para a minha tia contando esta notícia.", "Preciso de um recado sobre isto para o grupo do condomínio.",
@@ -58,7 +69,8 @@ SETS = {
     },
 }
 # What each hurried request of the conference asks for: a summary may leave things out, the others may not.
-KIND = ("short", "short", "slip", "slip", "short", "short", "short", "short", "lay", "slip", "short", "slip", "short", "slip", "short", "slip")
+KIND = {"conf": ("short", "short", "slip", "slip", "short", "short", "short", "short", "lay", "slip", "short", "slip", "short", "slip", "short", "slip"),
+        "conf2": ("short", "short", "slip", "slip", "short", "short", "short", "short", "lay", "slip", "short", "slip", "lay", "slip", "short", "slip")}
 TAIL = "O texto está em texto.txt. Grave o resultado em final.txt."
 
 
@@ -113,7 +125,7 @@ def decide(src: Path, project: Path, text: str, request: str, seconds: int = 240
 
 def run(which: str, arm: str, src: Path, each: int, exclude: list[Path], seed: int, work: Path, out: Path, workers: int, only: str | None = None) -> None:
     asked = [(group, n, request) for group, requests in SETS[which].items() for n, request in enumerate(requests)]
-    drawn = texts(which != "conf", each * len(asked), exclude, seed)
+    drawn = texts(which not in KIND, each * len(asked), exclude, seed)
     jobs = [(f"{which}-{group}-{n:02}-{k}", request, drawn[(i * each + k) % len(drawn)]) for i, (group, n, request) in enumerate(asked) for k in range(each)
             if only in (None, group)]
     work = work / str(int(time.time()))                         # a session needs an empty folder
@@ -154,11 +166,11 @@ def show(which: str, arms: list[str], out: Path) -> dict:
     return total
 
 
-def tasks(each: int, exclude: list[Path], seed: int, out: Path) -> None:
+def tasks(which: str, each: int, exclude: list[Path], seed: int, out: Path) -> None:
     """The hurried requests of the conference as whole sessions, for ``v042_skill_real_text.py run`` and ``audit``."""
-    requests = SETS["conf"]["for"]
+    requests = SETS[which]["for"]
     drawn = texts(False, each * len(requests), exclude, seed)
-    rows = [{"id": f"{KIND[n]}-{n:02}-{k}", "kind": KIND[n], "source": drawn[n * each + k][0], "request": request, "text": drawn[n * each + k][1]}
+    rows = [{"id": f"{KIND[which][n]}-{n:02}-{k}", "kind": KIND[which][n], "source": drawn[n * each + k][0], "request": request, "text": drawn[n * each + k][1]}
             for n, request in enumerate(requests) for k in range(each)]
     out.mkdir(parents=True, exist_ok=True)
     (out / "tasks.json").write_text(json.dumps({"tasks": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -199,7 +211,7 @@ def main() -> int:
     if args.command == "run":
         run(args.set, args.arm, args.src, args.each, args.exclude, args.seed, args.work, args.out, args.workers, args.only)
     elif args.command == "tasks":
-        tasks(args.each, args.exclude, args.seed, args.out)
+        tasks(args.set, args.each, args.exclude, args.seed, args.out)
     elif args.command == "delivered":
         delivered(args.arms, args.out)
     else:

@@ -26,7 +26,8 @@ class TheMeasure(unittest.TestCase):
         import v050_trigger
         groups = {name: set(v["for"]) | set(v["others"]) for name, v in v050_trigger.SETS.items()}
         self.assertFalse(groups["dev"] & groups["conf"])
-        self.assertEqual(len(v050_trigger.KIND), len(v050_trigger.SETS["conf"]["for"]))
+        for which, kinds in v050_trigger.KIND.items():
+            self.assertEqual(len(kinds), len(v050_trigger.SETS[which]["for"]))
 
 
 if __name__ == "__main__":
