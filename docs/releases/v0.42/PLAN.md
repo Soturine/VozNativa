@@ -47,6 +47,12 @@ Se um critério falhar, a mudança sai ou tem uma segunda tentativa, com textos 
 
 O que isso não prova: um modelo escreve e outro, da mesma família, aponta os erros; quem escreveu a instrução escreveu os pedidos e classifica a folha.
 
+### Sorteio, registrado antes da primeira sessão
+
+Usei os primeiros de cada sorteio. Só os textos para clarear precisaram de troca: seis dos sete sorteados traziam trechos em outra língua. Entraram os cinco primeiros de um segundo sorteio que estavam inteiros em português.
+
+mail: `nt-0008`, `n16-0095`, `n6-0084`, `n4-0036`, `news-0034`, `n14-0004`, `n14-0025`, `lq-0012`, `n17-0036`, `n15-0118`, `n15-0020`, `n10-0106`, `lq-0050`, `n12-0026`, `n10-0096`, `lq-0044`, `xp-0048`, `n8-0087`, `n10-0089`, `n5-0112`; short: `mr-0030`, `nq-0014`, `n10-0014`, `n11-0040`, `lq-0016`, `n11-0012`, `mr-0019`, `n7-0104`, `lq-0020`, `fb-0051`, `n12-0021`, `mq-0040`, `n7-0065`, `n16-0043`, `n5-0095`, `mr-0038`, `n9-0021`, `n13-0061`, `xp-0062`, `nt-0057`; lay: `sci-0067`, `s12-0112`, `s5-0072`, `s9-0101`, `s9-0119`, `sci-0054`, `s4-0101`, `sf-0089`, `s7-0108`, `sg-0021`; clear: `xg-0072`, `xg-0067`, `xg-0026`, `xh-0056`, `xh-0036`, `xg-0047`; fix: `n15-0094`, `n12-0039`, `n10-0046`, `nf-0004`, `nt-0036`, `news-0019`; prose: `sci-0053`, `s7-0094`, `s5-0101`, `s12-0114`, `s5-0096`, `s7-0109`.
+
 ## Desvio da política de textos
 
 No primeiro diagnóstico, enviei ao provedor do modelo seis avaliações de loja (corpus B2W, 12 sessões) e três discursos da Câmara sem consultar antes a política de cada corpus. As avaliações exigem permissão para isso, e a dos discursos é desconhecida. Nenhum desses textos entrou no repositório nem na conferência. O sorteio agora só aceita item registrado como CC BY ou domínio público, das fontes permitidas.
