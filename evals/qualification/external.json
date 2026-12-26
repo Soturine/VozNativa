@@ -348,6 +348,16 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of the v0.37 round (PR #42), 0.37.0rc1; later commits only add evidence paths"
+      },
+      {
+        "run": 164,
+        "id": 51889898759,
+        "head_sha": "3b9949ecc286ee2b9173cef5b9e6d12e936670ab",
+        "branch": "evolution/consolidation",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of the v0.39 consolidation round (PR #43), 0.39.0rc1; later commits only add evidence paths"
       }
     ],
     "history": [
