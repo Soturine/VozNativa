@@ -7,8 +7,15 @@ reader has to look at first, the rest grouped by what may have changed, and the 
 from __future__ import annotations
 
 import re
+import unicodedata
 
 EXCERPT, LISTED = 170, 12
+
+
+def _plain(word: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", word.lower()) if not unicodedata.combining(c))
+
+
 _FIRST_LINE = {
     "identical": "IGUAL: os dois textos são o mesmo.",
     "fail": "REPROVADO: pode haver mudança de fato; conserte antes de entregar.",
@@ -23,10 +30,15 @@ _READ = ("Releia cada ponto ao lado do original. Trocar palavras ou cortar o que
          "conserte se mudou quem fez ou disse, quanto, quando, ou se é certo ou só possível:")
 _SAY = {
     "identical": "O texto ficou igual ao original.",
-    "fail": "Comparei com o original e falta conferir: … (o trecho que ficou sem conserto e o que pode ter mudado nele)",
-    "review_required": ("Comparei com o original e não achei fato mudado; isso não garante o sentido, então leia antes de usar. "
-                        "(Se um ponto acima for mudança de verdade e ficou no texto, diga antes o trecho e o que mudou.)"),
+    "fail": "Comparei com o original e falta conferir este trecho: \"…\".",
+    "review_required": "Comparei com o original. Ao ler, confira este trecho: \"…\". A comparação não garante o sentido.",
     "other": "Comparei com o original e não achei fato mudado; isso não garante o sentido, então leia antes de usar.",
+}
+# What goes in the place of "…"; said before the sentence, so that it is not copied with it.
+_FILL = {
+    "fail": "Antes de responder, escolha o trecho que ficou sem conserto; na resposta, diga também o que pode ter mudado nele.",
+    "review_required": ("Antes de responder, escolha o ponto acima que mais pode enganar quem lê e pegue as palavras do texto; "
+                        "se ele mudou de verdade e ficou, conte também o que mudou."),
 }
 _MARKS = {
     "negation": "negação", "modality": "força da afirmação (certeza, possibilidade, obrigação)", "causality": "ligação de causa",
@@ -92,21 +104,29 @@ _ONLY_NAMED = {"span_missing", "span_added", "span_repeated"}
 _QUOTATION = {"span_missing": "no original", "span_added": "no texto"}
 
 
-def _cut(text: str, around: str = "") -> str:
-    """At most ``EXCERPT`` characters, whole words, with the word the alert is about inside."""
+def _nearest(text: str, other: str) -> int:
+    """Where the piece of ``text`` with the most words of the other side starts: a long sentence is not cut where nothing was compared."""
+    there = set(re.findall(r"\w{4,}", other.lower()))
+    words = [(m.start(), m.end(), m.group(0).lower()) for m in re.finditer(r"\w{4,}", text)]
+    held = [(len({w for a, b, w in words if start <= a and b <= start + EXCERPT and w in there}), -start) for start, _, _ in words]
+    return -max(held)[1] if held and max(held)[0] else 0
+
+
+def _cut(text: str, around: str = "", other: str = "") -> str:
+    """At most ``EXCERPT`` characters, whole words, with the word the alert is about inside, or else what the other side also says."""
     text = " ".join(str(text).split())
     if len(text) <= EXCERPT:
         return text
     at = re.search(rf"(?<!\w){re.escape(around)}(?!\w)", text, re.I) if around else None
-    start = max(0, min(at.start() - EXCERPT // 2, len(text) - EXCERPT)) if at else 0
+    start = max(0, min(at.start() - EXCERPT // 2 if at else _nearest(text, other), len(text) - EXCERPT))
     piece = text[start:start + EXCERPT]
     if start:
-        piece = "…" + piece.split(" ", 1)[-1]
+        piece = "…" + (piece if text[start - 1] == " " else piece.split(" ", 1)[-1])
     return piece if start + EXCERPT >= len(text) else piece.rsplit(" ", 1)[0] + "…"
 
 
-def _quoted(text: str, around: str = "") -> str:
-    text = _cut(text, around)
+def _quoted(text: str, around: str = "", other: str = "") -> str:
+    text = _cut(text, around, other)
     whole = len(text) > 1 and text[0] in "\"“”«" and text[-1] in "\"“”»" and not re.search(r'["“”«»]', text[1:-1])
     return text if whole else f'"{text}"'
 
@@ -129,6 +149,12 @@ def _what(issue: dict) -> str:
     return f"{mark}: {'entrou' if issue.get('after', 0) > issue.get('before', 0) else 'saiu'}{' ' + words if words else ''}"
 
 
+def _turning(issue: dict, sentence: str | None) -> str:
+    """The word of ``sentence`` around which the two sides traded places; the alert keeps only its beginning, without accents."""
+    pivot = issue.get("pivot")
+    return next((w for w in re.findall(r"\w+", sentence or "") if pivot and _plain(w).startswith(pivot)), "")
+
+
 def _where(issue: dict) -> list[str]:
     """The passage on each side, when the alert has one."""
     at, held = issue.get("location") or {}, issue.get("where") or {}
@@ -141,7 +167,10 @@ def _where(issue: dict) -> list[str]:
     elif alone and not source:
         source = alone
     word = (issue.get("examples") or [issue.get("text") or ""])[0]
-    return [f"{side}: {_quoted(said, word)}" for side, said in (("no original", source), ("no texto", text)) if said]
+    turn = _turning(issue, source)
+    return ([f"veja o que está antes e depois de {_quoted(turn)}"] if turn else []) + [
+        f"{side}: {_quoted(said, _turning(issue, said) or word, other or '')}"
+        for side, said, other in (("no original", source, text), ("no texto", text, source)) if said]
 
 
 def _listed(names: list[str]) -> str:
@@ -187,5 +216,6 @@ def page(report: dict, left_out_on_request: bool = False) -> str:
         out += ["", _READ] + _points(sorted(rest, key=_rank))
     if asked and left_out_on_request:
         out += ["", "Ficou de fora, como o pedido permite: " + _listed([_quoted(i["text"]) for i in asked if i.get("text")])]
-    out += ["", "Frase para copiar no fim da resposta a quem pediu o texto, que não viu esta página: " + _SAY.get(status, _SAY["other"])]
+    out += ["", _FILL[status]] if status in _FILL else [""]
+    out += ["Frase para copiar no fim da resposta a quem pediu o texto, que não viu esta página: " + _SAY.get(status, _SAY["other"])]
     return "\n".join(out)

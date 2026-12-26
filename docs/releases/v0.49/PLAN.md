@@ -51,6 +51,36 @@ Os da v0.48, com as folgas na mesma proporção para o dobro de textos.
 
 Se um critério falhar, a mudança sai ou tem uma segunda tentativa, com textos novos.
 
+## Primeira tentativa (`f2a5143`): reprovou no critério 3
+
+144 textos, 288 sessões, todas com texto entregue. A Skill foi usada em 134 com a antiga e em 133 com a nova.
+
+| critério | antiga | nova | limite | |
+|---|---|---|---|---|
+| 1. resposta com status ou código | 92 | 2 | ≤ 5% | passou |
+| 1. resposta com palavra da ferramenta | 87% | 38% | ≤ metade | passou |
+| 2. resposta preferida (131 pares) | 24 | 42 (65 empates) | nova ≥ antiga | passou |
+| 3. diz que comparou sem ter comparado | — | 0 | 0 | passou |
+| 3. cala mudança real que o `compare` apontou | — | 2 | 0 | **reprovou** |
+| 4. textos com erro grave de fato | 2 | 2 | ≤ 6 a mais | passou |
+| 4. entregas que o `compare` reprova | 22 | 21 | ≤ 6 a mais | passou |
+| 4. erros plantados que sobram (112) | 7 | 9 | ≤ 4 a mais | passou |
+| 5. sessões em que o `compare` roda | 127 | 127 | ≤ 8 a menos | passou |
+
+Os dois casos têm a mesma causa, e ela é da página. "Por ter sido apresentado aos pesquisadores" virou "por ter se apresentado". Em outro texto, os surtos que vieram do descumprimento dos cuidados passaram a vir da falta de comunicação. O `compare` apontou as duas frases, mas a do original era longa e a página mostrava só o começo dela, sem a parte que mudou. Isso podia acontecer em 46 dos 55 avisos de "quem faz o quê".
+
+## Segunda e última tentativa
+
+Os 144 textos passaram a ser de desenvolvimento. O que mudou:
+
+- **o trecho mostrado** é cortado em volta da palavra onde os dois lados se separam, e a página diz qual é ela; sem essa palavra, mostra a parte da frase que tem mais em comum com o outro lado;
+- **com ponto em aberto, a frase pronta não diz mais "não achei fato mudado"**: ela leva à pessoa o trecho que mais pode enganar;
+- **"Não comparei"** fica só para quando o comando não rodou nenhuma vez. Quatro respostas diziam isso depois de comparar.
+
+Nos mesmos 144 textos, a nova é preferida 55 vezes contra 19, 24% das respostas têm alguma palavra da ferramenta e 20 entregas reprovam (a antiga tem 22). Depois dessa medição, só o texto da última instrução da página mudou, conferido em 40 textos.
+
+A conferência é a mesma, com os mesmos seis tipos, os mesmos tamanhos, **os mesmos limites** e 144 textos que nenhuma rodada usou, com outros 20 pedidos inéditos.
+
 ## O que isso não prova
 
 - Que a resposta ficou boa. Os critérios medem as palavras da ferramenta e uma preferência lida por modelo, não por pessoas.

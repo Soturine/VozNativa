@@ -97,6 +97,14 @@ PHRASES = {
                      "Escreve isto para quem nunca estudou o assunto.", "O que este trecho quer dizer? Reescreve em palavras comuns."),
              "clear": ("Dá para deixar isto mais claro?", "Organiza melhor estas frases, estou me perdendo na leitura."),
              "prose": ("Este parágrafo está duro, melhora.", "Ajeita o texto do meu relatório para ficar mais agradável.")},
+    "dev9": {"mail": ("Faz um e-mail para a minha tia contando esta notícia.", "Escreve ao diretor do colégio sobre isto.",
+                      "Preciso de um recado sobre isto para o grupo do condomínio.", "Conta isto por e-mail a uma colega que está de férias."),
+             "short": ("Resume isto para a reunião de amanhã.", "Encurta esta notícia, só com o que importa.", "Faz um parágrafo com o principal deste texto.",
+                       "Quero uma versão pequena disto para o mural da empresa."),
+             "lay": ("Explica este trecho para um paciente.", "Deixa isto simples para o pessoal da minha rua.", "Reescreve para quem não é da área.",
+                     "Minha avó quer saber o que diz aqui, escreve de um jeito fácil."),
+             "clear": ("Este texto está difícil de ler, melhora a clareza.", "Reescreve com frases mais claras, sem tirar informação."),
+             "prose": ("Melhora a redação deste trecho do meu trabalho.", "O texto está truncado, deixa correr melhor.")},
 }
 
 
@@ -132,7 +140,7 @@ def draw(split: str, each: int, seed: int, out: Path, kinds: list[str], exclude:
     for kind in kinds:
         source, (low, high), *requests = KINDS[kind]
         said = PHRASES[split][kind] if split in PHRASES else (requests[split == "conf"],)
-        rows = [r for r in pool(source, split.rstrip("2345678"), low, high) if r[0] not in used]
+        rows = [r for r in pool(source, split.rstrip("23456789"), low, high) if r[0] not in used]
         for n, (key, text) in enumerate(rng.sample(rows, each)):
             used.add(key)
             tasks.append({"id": f"{kind}-{sum(t['kind'] == kind for t in tasks) + 1:02}", "kind": kind, "source": key,

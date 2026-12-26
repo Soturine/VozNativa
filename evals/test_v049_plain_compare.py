@@ -41,6 +41,25 @@ class ThePage(unittest.TestCase):
         self.assertIn("a chuva pode atrapalhar", said)
         self.assertTrue(all(len(q) <= EXCERPT + 2 for q in re.findall(r'"([^"]*)"', said)))
 
+    def test_the_excerpt_of_a_long_sentence_shows_where_the_two_sides_differ(self):
+        """v0.49: the first conference showed only the beginning of the original, and the change was at its end."""
+        long = ("A associação reúne viveiros de serra, produtores de mudas, floricultores de quatro municípios, dois jardins botânicos, uma escola agrícola "
+                "e um colecionador, incluído na lista por ter sido apresentado aos sócios pelo antigo tesoureiro da associação.")
+        text = "O colecionador entrou na lista por ter se apresentado aos sócios da associação."
+        swapped = {"code": "role_or_order_swapped", "severity": "major", "location": {"source_sentence": long, "candidate_sentence": text}}
+        for issue in ({**swapped, "pivot": "apres"}, swapped):               # with the word the alert is about, and without it
+            with self.subTest(pivot=issue.get("pivot")):
+                said = page({"status": "review_required", "issues": [issue]})
+                self.assertIn("por ter sido apresentado aos sócios", said)
+                self.assertIn(text, said)
+        self.assertIn('antes e depois de "apresentado"', page({"status": "review_required", "issues": [{**swapped, "pivot": "apres"}]}))
+
+    def test_with_points_open_the_last_line_does_not_say_that_nothing_changed(self):
+        said = told(SOURCE + " O jardim botânico empresta ferramentas, vasos e adubo aos expositores estreantes.")
+        self.assertTrue(said.startswith("CONFERIR"), said[:40])
+        self.assertNotIn("não achei fato mudado", said)
+        self.assertTrue(said.endswith('confira este trecho: "…". A comparação não garante o sentido.'), said[-120:])
+
     def test_no_alert_is_hidden(self):
         """Every critical and major alert has its phrase in the page."""
         candidate = "O viveiro vendeu 70 vasos. A feira não abre às 8h, segundo o prefeito, por causa da chuva. Vá cedo e leve a família."
