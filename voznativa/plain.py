@@ -77,6 +77,7 @@ _WHAT = {
     "referent_introduced": "entrou um nome que o original não menciona",
     "regional_referent_changed": "{text} virou {replacement}, que em outra região é outra coisa",
     "tense_changed": "mudou o tempo do verbo ({lemma})",
+    "lookalike_swapped": "{before} virou {after}: são parecidas e dizem coisas diferentes; veja qual o original quis dizer",
     "verb_form_changed": "mudou a forma do verbo ({before} → {after})",
     "quote_form_changed": "a citação mudou de acento ou de pontuação ({text})",
     "maybe_quotation_changed": "mudou um trecho que pode ser citação ({text})",
@@ -98,7 +99,7 @@ _WHAT = {
     "paragraphs_changed": "mudou o número de parágrafos",
 }
 # The order of the second list: first what most often hides a change of fact, last what a rewriting always sets off.
-_ORDER = ("attribution", "agent", "fact", "event", "closed", "recipient", "referent", "relation", "modality", "negation", "causality", "commitment", "span_added",
+_ORDER = ("attribution", "agent", "fact", "event", "closed", "lookalike", "recipient", "referent", "relation", "modality", "negation", "causality", "commitment", "span_added",
           "qualifier", "condition", "quantifier", "tense", "role", "possible_addition")
 _ONLY_NAMED = {"span_missing", "span_added", "span_repeated"}
 _QUOTATION = {"span_missing": "no original", "span_added": "no texto"}
