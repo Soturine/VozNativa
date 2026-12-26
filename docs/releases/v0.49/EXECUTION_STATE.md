@@ -34,7 +34,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | D2 | — | `compare` de `deadd4c` | não adotado | recomendação da v0.39 mantida |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.39/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #172 8/8; PR #50; merge `25d9c11`; tag e pre-release `v0.49.0rc1` |
 
 ## Log
 
@@ -42,3 +42,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 26/12/2026: primeira tentativa, `f2a5143`: passou em tudo, menos no critério 3; duas respostas calaram uma mudança que a página mostrava cortada. Segunda tentativa congelada com os mesmos limites.
 - 26/12/2026: segunda tentativa, `4a1e927`, outros 144 textos: passou em todos os critérios.
 - 26/12/2026: CI manual [#172](https://github.com/Soturine/VozNativa/actions/runs/51984689785) sobre `4cdbbb0`: 8 de 8. Suíte local: 2.189 testes, 3 pulados.
+- 26/12/2026: PR #50 integrado em `25d9c11`; tag e pre-release `v0.49.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.50 abre em seguida pelo N8.
