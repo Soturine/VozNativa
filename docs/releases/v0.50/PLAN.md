@@ -45,6 +45,27 @@ Outros 16 pedidos com pressa e 8 alheios, escritos antes de qualquer mudança na
 
 Sessão que o host não rodou é refeita; não conta como sessão sem a Skill. Se um critério falhar, a mudança sai ou tem uma segunda tentativa, com pedidos novos.
 
+## Segunda tentativa
+
+**A primeira conferência reprovou no critério 1.** A nova foi acionada em 70 de 80 sessões com pressa (a antiga, em 53), acima do mínimo de 68, mas dois dos 16 pedidos ficaram em 2 de 5: "Põe isto em três tópicos." e "Preciso entender isto em um minuto.". Os outros critérios passaram: 0 de 40 alheios; 48 de 48 comuns nas duas versões; 15 textos reprovados pelo `compare` contra 27; 3 textos com erro grave de fato contra 1, dois deles de sessões que não usaram a Skill; mediana de 36 segundos contra 24.
+
+Os pedidos novos (`conf2`) foram escritos e registrados em `f7db298`, antes de mexer outra vez na descrição. Os da primeira conferência viraram desenvolvimento. Redações medidas nos mesmos textos, 4 por pedido:
+
+| descrição | com pressa (128) | alheios (64) |
+|---|---|---|
+| a da primeira conferência | 112 | 3 |
+| mais "em tópicos" e "ajudar a entender" | 119 | 7 |
+| a anterior, mais "chame antes de abrir o texto" | 114 | 8 |
+| **mais "apontar erros" e "não serve para achar um dado, traduzir ou converter arquivo"** | **121** | **5** |
+| a anterior sem "ajudar a entender" | 94 | 0 |
+| a escolhida, com "um dado (data, nome)" | 114 | 0 |
+| a escolhida, com a frase do que não serve em outro lugar | 113 | 0 |
+| "um dado (data, nome)" e "revisar" | 112 | 0 |
+
+O que afasta as perguntas de dado solto ("Em que ano isto aconteceu?") afasta também pedidos com pressa. Fica a que mais atende quem tem pressa; acionar numa pergunta solta só custa tempo. Ela pode reprovar no critério 2, e o limite não muda. Os 12 pedidos comuns acionaram em 24 de 24.
+
+A segunda conferência usa os 16 pedidos com pressa e os 8 alheios de `conf2`, com notícias que nem as rodadas anteriores nem esta usaram, e **os mesmos cinco critérios**. Só muda o tamanho do acionamento: 8 textos por pedido com pressa (128 sessões por versão), porque com 5 um pedido que funciona 3 vezes em 4 cairia abaixo da metade por acaso uma vez em dez. Alheios (40), comuns (48) e sessões inteiras (64 textos) ficam iguais. Se um critério falhar, a mudança sai e a rodada fecha sem versão.
+
 ## O que isso não prova
 
 - Um único agente e um único modelo (`haiku`) decidem. Outro agente lê a mesma descrição de outro jeito.
