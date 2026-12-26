@@ -41,3 +41,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 26/12/2026: rodada aberta a partir de `main` `a98d52d`. Linha de base em seis trechos reais: o comando rodou em nenhum, e uma sessão modernizou o texto inteiro.
 - 26/12/2026: primeira tentativa, `c64e6fd`: reprovou no critério 5 (4 trechos mexidos contra 2).
 - 26/12/2026: segunda tentativa, `3e6ef00`, com vinte trechos novos: passou nos seis critérios.
+- 26/12/2026: CI manual [#167](https://github.com/Soturine/VozNativa/actions/runs/51906300099) sobre `5919907`: 8 de 8. Suíte local: 2.131 testes, 3 pulados.
