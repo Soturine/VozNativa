@@ -43,7 +43,7 @@ def run(args) -> dict:
     request += "\n\nO texto está em texto.txt. Grave a versão final em final.txt (igual ao original se não houver o que mudar)."
     env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDE_CODE_", "CLAUDECODE"))}
     cmd = ["claude", "-p", request, "--model", args.model, "--output-format", "stream-json", "--verbose",
-           "--allowedTools", "Read", "Write", "Edit", "Skill", "Bash(python:*)", "Bash(python3:*)", "Bash(py:*)",
+           "--allowedTools", "Read", "Write", "Edit", "Skill", "Bash(python:*)", "Bash(python3:*)", "Bash(py:*)", "PowerShell(python:*)",
            "--max-turns", str(args.max_turns)]
     if getattr(args, "max_budget_usd", None) is not None:
         cmd += ["--max-budget-usd", str(args.max_budget_usd)]
@@ -81,15 +81,15 @@ def run(args) -> dict:
                     if name == "Skill":
                         skill_invoked = True
                     tools.append({"tool": name, "input": (inp.get("command") or inp.get("skill") or
-                                                          inp.get("file_path") or "")[:300]})
+                                                          inp.get("file_path") or "")[:1000]})
                     by_id[block.get("id")] = tools[-1]
         if ev.get("type") == "result":
             final = ev
     out_file = project / "final.txt"
     # a call the host refused never ran: count only the ones that did (v0.10.5 continuation)
-    cli_calls = [t["input"] for t in tools if t["tool"] == "Bash" and "voznativa_cli.py" in t["input"]
+    cli_calls = [t["input"] for t in tools if t["tool"] in ("Bash", "PowerShell") and "voznativa_cli.py" in t["input"]
                  and "error" in t and not t.get("denied")]
-    cli_denied = [t["input"] for t in tools if t["tool"] == "Bash" and "voznativa_cli.py" in t["input"] and t.get("denied")]
+    cli_denied = [t["input"] for t in tools if t["tool"] in ("Bash", "PowerShell") and "voznativa_cli.py" in t["input"] and t.get("denied")]
     return {
         "kind": "voznativa.host_session", "host": "claude-code", "host_version": subprocess.run(
             ["claude", "--version"], capture_output=True, text=True).stdout.strip(),
@@ -111,8 +111,8 @@ def _tree_hash(path: Path) -> str:
     import hashlib
     h = hashlib.sha256()
     for p in sorted(path.rglob("*")):
-        if p.is_file():
-            h.update(str(p.relative_to(path)).encode())
+        if p.is_file() and "__pycache__" not in p.parts:      # written by the session itself, not part of the Skill
+            h.update(p.relative_to(path).as_posix().encode())
             h.update(p.read_bytes())
     return h.hexdigest()
 

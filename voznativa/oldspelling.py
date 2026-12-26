@@ -19,7 +19,8 @@ _LETTERS = "abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúç"
 _PAST_OR_FUTURE = re.compile(r"[aei]r(?:ão|aõ)$")
 _ENDING = re.compile(r"(?:[aeo]?s|[aeoiu]|[ae]?m|[aei]?r|vam?|ram?|rão|rem|ndo|d[ao]s?|ou|ei|mos|te|sse|ssem|iam?|ão|aõ|ões|l|[ae]is)?$")
 _BASIS = ("word counts of 313 old books in Portuguese (most of them of the 19th century, more from Portugal than from Brazil) and of today's "
-          "prose; a rare word, a name or another language may be missing, so 'not_found' is a suspicion to check, never an error")
+          "prose; a rare word, a name or another language may be missing, so 'not_found' is a suspicion to check, "
+          "never an error; the counts say nothing about 'unlisted' words, and most of them are right")
 
 
 @lru_cache(maxsize=1)
@@ -129,17 +130,20 @@ def _is_known(word: str) -> bool:
 
 def period_spelling(text: str) -> dict:
     """For an old text: ``in_use``, the old spellings of it that books of the time have; ``not_found``, words that neither they nor
-    today's prose have, one letter away from a common one."""
-    known, in_use, not_found = _words(), [], []
+    today's prose have, one letter away from a common one; ``unlisted``, words the counts do not have and nothing can be said about."""
+    known, in_use, not_found, unlisted = _words(), [], [], []
     for m in re.finditer(r"(?<![’'\-\w])[^\W\d_]+(?![’'\-\w])", text):
         w = m.group(0)
-        if not w.islower() or w in in_use or any(w == s["word"] for s in not_found):
+        if not w.islower() or w in in_use or w in unlisted or any(w == s["word"] for s in not_found):
             continue
         if known.get(w, known.get(re.sub("aõ$", "ão", w), ("",)))[0] == "period":
             in_use.append(w)
-        elif len(w) >= 4 and not _is_known(w) and (near := _near(w)):
-            not_found.append({"word": w, "near": near[:3]})
-    return {"in_use": in_use, "not_found": not_found, "basis": _BASIS}
+        elif len(w) >= 4 and not _is_known(w):
+            if near := _near(w):
+                not_found.append({"word": w, "near": near[:3]})
+            else:
+                unlisted.append(w)
+    return {"not_found": not_found, "unlisted": unlisted, "in_use": in_use, "basis": _BASIS}
 
 
 def respelled(original: str, candidate: str, keep: list[tuple[int, int]] = ()) -> tuple[str, list[tuple[str, str]], list[tuple[int, int, int]]]:

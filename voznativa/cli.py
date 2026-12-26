@@ -1452,10 +1452,13 @@ def cmd_atlas(args):
     old = args.year < 1943 if args.year is not None else oldspelling.has_old_spelling(text)
     period = {"period_spelling": oldspelling.period_spelling(text)} if old else {}
     if args.year is None:
-        _emit(dict(atlas.orthography_window(text), kind="voznativa.atlas_orthography", **period))
+        if not old:      # said, so that it is not read as "no slip found"
+            period = {"period_spelling": None, "period_spelling_note": "not looked up: no old spelling was recognised by its form. If the text is "
+                                                                       "from before 1943, run it again with --year and an approximate year"}
+        _emit({"kind": "voznativa.atlas_orthography", **period, **atlas.orthography_window(text)})
         return 0
     found = atlas.anachronisms(text, args.year)
-    _emit({"kind": "voznativa.atlas_anachronisms", "year": args.year, "signals": found, **period,
+    _emit({"kind": "voznativa.atlas_anachronisms", "year": args.year, **period, "signals": found,
            "note": "signals for the agent: a modernized edition, a quotation, European Portuguese or a name are "
                    "legitimate; nothing is corrected automatically"})
     return 0
