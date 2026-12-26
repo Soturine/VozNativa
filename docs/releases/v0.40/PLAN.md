@@ -1,0 +1,68 @@
+# Plano congelado da v0.40: a regra de plural e o texto em grafia antiga
+
+Fixado em 26/12/2026, antes do código das frentes O1 e O2 e antes de abrir qualquer texto da conferência.
+
+## P1. Regra de plural
+
+Decisão do mantenedor, e não resultado: a regra de `cf7188b` reprovou na [v0.38](../v0.38/AUDIT.md) por um aviso e entra porque ele decidiu assim. Ela some com 149 de 170 avisos falsos, perde 7 de 221 certos e só sugere. Não há medida nova nem ajuste: o que se confere é que nada mais muda.
+
+## O problema da grafia antiga, medido
+
+Numa sessão real da v0.39, pedi que só os enganos de digitação de uma carta de 1911 fossem corrigidos. As duas versões do agente trocaram grafia de época, e a minha leitura também errou: tomei "seos" e "abrio" por enganos. Eles aparecem em 14 e em 51 de 654 livros antigos.
+
+Depois peguei 60 trechos de livros antigos com só a grafia atualizada por um modelo pequeno, nada mais:
+
+| O que o `compare` responde hoje | Textos |
+|---|---|
+| reprova | 18 |
+| pergunta | 20 |
+| nada | 22 |
+
+Quase todo alerta é falso: "Brazil" sumiu e "Brasil" foi inventado; "hontem" virou uma data nova, "ontem"; "dezóito" sumiu. E a troca em si, que é o que a pessoa precisa saber, só é citada em 7 textos. As duas falhas têm a mesma causa: **o programa não sabe que são a mesma palavra, nem quais grafias existiram.**
+
+## A hipótese
+
+Contar resolve melhor do que listar, como a v0.38 mostrou. Duas listas, tiradas do uso (`scripts/experiments/v040_period_words.py`):
+
+- **da época:** formas de dois livros ou mais do Project Gutenberg, dez vezes mais comuns ali do que hoje;
+- **de hoje:** formas comuns na prosa da Wikipédia de 12/2026.
+
+**O1, no `compare`.** Se a palavra que saiu é a mesma que entrou, em grafia mais nova, o sentido é comparado como se elas fossem iguais, e **a troca aparece numa pergunta só** (`spelling_modernized`, `major`, com os pares). Limites:
+
+- só em texto com grafia antiga; em texto de hoje nada muda;
+- palavra que ainda se usa ("cem", "esta") só é a mesma quando muda apenas consoante muda ou dobrada ("acção"): pelo som, "cem" seria "sem";
+- futuro que vira passado ("acharão", "acharam") continua apontado como mudança de tempo;
+- citação, termo protegido, código e endereço não entram: ali a grafia é intocável.
+
+**O2, no `atlas orthography`.** Para texto antigo, a resposta passa a dizer quais palavras são grafia de época atestada e quais não aparecem em lugar nenhum, mas estão a uma letra de outra conhecida ("coronnel", "coronel"). É suspeita, com a palavra próxima; nada é corrigido.
+
+**O3, na Skill.** Antes de corrigir texto antigo, consultar a O2; tratar `spelling_modernized` como pergunta: ninguém pediu para atualizar, volta a grafia.
+
+**De passagem:** `compare.py` define `_spelling_key` duas vezes desde a v0.14, e a segunda apagou a que reconhecia "Shiva" e "Siva" como o mesmo nome. Volta, com teste.
+
+## Conjuntos
+
+- **Desenvolvimento:** metade dos livros do Project Gutenberg em português (313, por hash). As listas saem só deles.
+- **Conferência:** 60 trechos da outra metade dos livros e 60 do Wikisource em português, um por documento, com a grafia atualizada pelo mesmo modelo e o mesmo pedido. Para a O2, um trecho de cada livro da outra metade e 300 do Wikisource.
+
+**Leitura antes da medida.** De cada palavra trocada nos 120 pares, registro se é a mesma palavra em grafia nova ou outra palavra, sem ver o que o código decide. O registro vai para o repositório antes de o código novo rodar nesses textos.
+
+## Critérios
+
+**O1**
+
+1. Textos em que só a grafia mudou e o código congelado (`0.39.0rc1`) dá alerta: **80% ou mais** ficam só com a pergunta de grafia.
+2. Textos em que alguma palavra virou outra e o congelado dá alerta: **nenhum** fica sem alerta.
+3. Das trocas de grafia lidas, **90% ou mais** estão na pergunta; dos pares citados na pergunta, **98% ou mais** são mesmo a mesma palavra.
+4. Erros plantados nos textos atualizados (número, nome, negação, data trocados ou apagados): **95% ou mais** dos que são apontados quando plantados no texto sem atualização continuam apontados, sem contar a pergunta de grafia.
+5. R9 nos conjuntos já lidos: nenhuma linha perdida. Nas 440 reescritas de texto atual já guardadas da v0.39: nenhuma diferença.
+
+**O2**, em cada uma das duas fontes
+
+6. **Até 5 suspeitas por mil palavras** de texto publicado.
+7. De erros de digitação plantados (uma letra a mais, a menos, trocada ou invertida), **65% ou mais** aparecem, e em **80% ou mais** destes a palavra certa está entre as próximas.
+8. Das grafias antigas lidas na O1, **até 1%** é acusada.
+
+Falhou um critério da O1, a O1 sai; falhou um da O2, a O2 sai. No máximo duas tentativas, a segunda com textos novos. A O3 é descritiva: quatro pedidos novos sobre texto antigo, com a Skill de antes e a de agora, gravados antes da primeira sessão.
+
+Quem escreve a regra e lê os pares é o mesmo agente: a avaliação é exploratória.
