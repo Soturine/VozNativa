@@ -78,7 +78,7 @@ Requer Python 3.11 ou mais novo e uma única dependência, PyYAML. O pacote aind
 | Codex | `git clone https://github.com/Soturine/VozNativa.git ~/.agents/skills/voznativa` |
 | Gemini CLI | `gemini skills install https://github.com/Soturine/VozNativa --consent` |
 
-Depois é só pedir: *"revise este e-mail sem mudar os prazos"*. A pasta precisa se chamar `voznativa`. O teste de ponta a ponta no Gemini CLI ainda não foi feito ([estado por agente](docs/guide/AGENT_SKILL.md)).
+Depois é só pedir: *"revise este e-mail sem mudar os prazos"* ou *"resume esta notícia para o grupo"*. A pasta precisa se chamar `voznativa`. O teste de ponta a ponta no Gemini CLI ainda não foi feito ([estado por agente](docs/guide/AGENT_SKILL.md)).
 
 **Na linha de comando**
 
@@ -170,6 +170,7 @@ Cada versão fixa o plano e os critérios antes da mudança e é testada **uma v
 
 | Medida em texto novo | Antes | Depois | Versão |
 |---|---|---|---|
+| e-mails, resumos e explicações para leigo com erro de fato, feitos por um agente com a Skill | 14 de 72 | 2 de 72 | [0.42](docs/releases/v0.42/AUDIT.md) |
 | textos antigos em que a Skill consulta a grafia da época antes de corrigir | 2 de 20 | 20 de 20 | [0.41](docs/releases/v0.41/AUDIT.md) |
 | textos antigos com só a grafia atualizada que recebiam alerta falso | 54 de 97 | 6 de 97 | [0.40](docs/releases/v0.40/AUDIT.md) |
 | avisos de plural ("os livro") que estavam errados, nos que foram lidos | 170 de 391 | 13 de 140 | [0.40](docs/releases/v0.40/AUDIT.md) |
@@ -189,7 +190,7 @@ Cada versão fixa o plano e os critérios antes da mudança e é testada **uma v
 
 São mais de 2.000 testes, conferidos em Linux e Windows com Python 3.11, 3.12 e 3.13. Toda correção entra com um teste que falhava antes dela.
 
-Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto. Isso mostra que o código faz o que promete, não que leitores preferem o resultado. O estado de cada promessa está na [matriz](docs/releases/v0.41/PROMISE_MATRIX.md).
+Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto. Isso mostra que o código faz o que promete, não que leitores preferem o resultado. O estado de cada promessa está na [matriz](docs/releases/v0.42/PROMISE_MATRIX.md).
 
 ## Limites
 
@@ -201,7 +202,7 @@ Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto
 - **Não remove marca d'água estatística** nem diz que um texto não tem.
 - **PDF** não tem OCR nem edição de layout. **Word** cobre parágrafos de texto; tabelas, notas e revisões ficam intactas.
 
-**Estado:** `0.41.0rc1`, candidata a versão final. A última estável é a `0.10.0`. Para a 1.0 faltam duas coisas que código não resolve: [revisão humana cega](docs/releases/v0.39/HUMAN_REVIEW.md) e um conjunto de teste escrito por alguém de fora.
+**Estado:** `0.42.0rc1`, candidata a versão final. A última estável é a `0.10.0`. Para a 1.0 faltam duas coisas que código não resolve: [revisão humana cega](docs/releases/v0.39/HUMAN_REVIEW.md) e um conjunto de teste escrito por alguém de fora.
 
 ## Contribuir
 
