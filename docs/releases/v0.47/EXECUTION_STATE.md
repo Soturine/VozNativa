@@ -41,3 +41,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 26/12/2026: rodada aberta sobre o registro da v0.46, `2337756`.
 - 26/12/2026: primeira tentativa, `70791f2`: 62 → 37 textos reprovados, mas duas alterações plantadas escaparam (critério 3). Segunda tentativa congelada com os mesmos limites.
 - 26/12/2026: segunda tentativa, `c467763`, outras 160 sessões: passou nos seis critérios.
+- 26/12/2026: CI manual [#171](https://github.com/Soturine/VozNativa/actions/runs/51948446295) sobre `f4d17eb`: 8 de 8. Suíte local: 2.167 testes, 3 pulados.
