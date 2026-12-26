@@ -21,7 +21,6 @@ from decimal import ROUND_FLOOR, ROUND_HALF_UP, Decimal, InvalidOperation
 from functools import lru_cache
 from pathlib import Path
 
-from . import kept as kept_mod
 from . import ledger as ledger_mod
 from . import spans as spans_mod
 from . import signals
@@ -107,8 +106,6 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = (), omis
     issues += _regional_referent_issues(original, candidate)
     issues += _spelling_regime_issues(original, candidate)
     issues = _discourse_issues(original, candidate, issues)
-    issues = kept_mod.soften(issues, src, out, lambda sentence, from_source: _counterpart(src, out, alignment, sentence, from_source),
-                             lambda label, sign: _pairs_that_changed(src, out, alignment, label, sign))
     if omission_allowed and len(candidate.split()) < len(original.split()):
         issues = _omission_under_request(_precision_reduced(issues, original, candidate))
 
@@ -135,27 +132,6 @@ def _key_value(issue: dict) -> tuple[str, Decimal] | None:
         return ":".join(parts[:at] + parts[at + 1:]), Decimal(parts[at])
     except InvalidOperation:
         return None
-
-
-def _counterpart(src, out, alignment, sentence: str, from_source: bool) -> str | None:
-    """The sentence of the other text aligned to ``sentence``."""
-    for i, j, sim in alignment:
-        if j is not None and sim >= ALIGN_MIN_SIMILARITY:
-            a, b = src.entries[i].sentence.text, out.entries[j].sentence.text
-            if (a if from_source else b) == sentence:
-                return b if from_source else a
-    return None
-
-
-def _pairs_that_changed(src, out, alignment, label: str, sign: int) -> list[tuple[str, str, int]]:
-    """Every aligned pair that gained (``sign`` > 0) or lost occurrences of a marker, with how many."""
-    pairs = []
-    for i, j, sim in alignment:
-        if j is not None and sim >= ALIGN_MIN_SIMILARITY:
-            local = (_bucket(out.entries[j].signal_counts()).get(label, 0) - _bucket(src.entries[i].signal_counts()).get(label, 0))
-            if local * sign > 0:
-                pairs.append((src.entries[i].sentence.text, out.entries[j].sentence.text, local))
-    return pairs
 
 
 def _coarsens(value: Decimal, reduced: Decimal) -> bool:
@@ -423,14 +399,6 @@ def _negated_anchors(entry) -> list[str]:
     return anchors
 
 
-def _under_implicit_negative(entry, anchor: str) -> bool:
-    """v0.39: "incapaz de abrir" already denies the word that "não consegue abrir" denies."""
-    stems, *_ = _implicit_negation()
-    tokens = [fold(w) for w in words(entry.sentence.text)]
-    return any(stem(t) == anchor and any(w.startswith(p[:-1]) if p.endswith("*") else w == p for w in tokens[max(0, k - 3):k] for p in stems)
-               for k, t in enumerate(tokens))
-
-
 def _kept_anchor_flipped(s_entry, c_entry, delta: int) -> bool:
     """A negation added to (or removed from) a word both sentences keep: "não duráveis" -> "duráveis",
     "pode" -> "não pode". A rewording changes the anchor itself ("obstam" -> "não deixam", "não ignoro" ->
@@ -439,7 +407,7 @@ def _kept_anchor_flipped(s_entry, c_entry, delta: int) -> bool:
     other_stems = set(content_stems(negated_to.sentence.text))
     still_negated = Counter(_negated_anchors(negated_to))
     for anchor in _negated_anchors(negated_from):
-        if anchor in other_stems and not still_negated[anchor] and not _under_implicit_negative(negated_to, anchor):
+        if anchor in other_stems and not still_negated[anchor]:
             return True
         still_negated[anchor] -= 1
     return False
@@ -2229,7 +2197,7 @@ def _polarity_issues(src, out, alignment) -> list[dict]:
 def _negated_pole(entry, label: str) -> int:
     """Markers of a polarity label with a negation head at most three words before them ("não permitiu")."""
     text = entry.sentence.text
-    heads = [m.end for m in entry.markers if m.category == "negation" and fold(m.phrase) in _NEG_HEADS | {"sem"}]   # "sem sucesso"
+    heads = [m.end for m in entry.markers if m.category == "negation" and fold(m.phrase) in _NEG_HEADS]
     return sum(1 for m in entry.markers if m.label == label
                and any(h <= m.start and len(words(text[h:m.start])) <= 3 for h in heads))
 
@@ -2643,26 +2611,6 @@ _REWORDING_QUESTIONS = {
                      "causa, a negação ou a condição passou a valer para outra afirmação? Se sim, é violation",
     "maybe_quotation": "a passagem abre aspas num parágrafo e as fecha em outro. É citação? Então as palavras dela "
                        "não podem mudar (violation). É só uma aspa esquecida? Então vale como prosa",
-    "fewer_mentions": "o valor continua no texto, dito menos vezes. A menção que saiu repetia a mesma informação? Se ela dava "
-                      "outro dado (\"17 casos e 17 erros\"), é violation",
-    "inside_another_value": "o número continua dentro de outro valor (o ano de uma data). A menção que saiu repetia a mesma "
-                            "informação? Se não, é violation",
-    "date_in_parts": "a data perdeu ou ganhou o ano, que o texto diz em outro lugar. É o mesmo ano? Se não, é violation",
-    "decimal_mark": "os algarismos são os mesmos e o separador mudou (ponto ou vírgula). É a mesma grandeza, ou o valor ficou "
-                    "mil vezes maior ou menor (violation)?",
-    "one_or_article": "\"um\" ou \"uma\" saiu ou virou artigo; a quantidade continua clara?",
-    "both": "\"ambos\" retoma os mesmos dois?",
-    "quote_marks_removed": "as palavras continuam sem as aspas. As aspas marcavam só um termo, ou uma fala ou ressalva que se perdeu "
-                           "(violation)?",
-    "ordinal_in_words": "o ordinal está por extenso no outro texto. É a mesma posição, da mesma coisa?",
-    "definite_count": "\"os dois\" retoma quem o texto já nomeou, ou traz uma quantidade que o outro texto não dá?",
-    "times_counted_otherwise": "o mesmo número conta as mesmas ocorrências, com outro substantivo?",
-    "today_or_currently": "\"hoje\" quer dizer \"atualmente\" aqui, e não este dia?",
-    "name_as_adjective": "o adjetivo designa o mesmo lugar ou povo que o nome do original?",
-    "name_shortened": "o nome ficou mais curto. O leitor ainda sabe de quem ou do que se trata, sem confundir com outro?",
-    "noun_not_a_marker": "\"prova\" aqui é exame ou competição, e não comprovação?",
-    "close_expression": "o marcador deu lugar a uma expressão próxima. A força da afirmação (causa, certeza, dever, possibilidade) é a "
-                        "mesma? Se ficou mais forte ou mais fraca, é violation",
     "omission_under_request": "o pedido autoriza deixar este dado de fora? Só com trecho do pedido que o "
                               "permita (omitted_by_request); se o dado é essencial ao que foi pedido, é violation",
 }

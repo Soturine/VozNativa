@@ -65,3 +65,23 @@ O que sobrou mostra as mesmas causas em formas que a primeira não cobria. Mudam
 - **marcadores:** a conta passa a ser feita em **cada** par de frases que mudou, e não só no primeiro. É mais exigente. As listas de expressões próximas ganham as contrações ("resulta da") e as formas que faltavam.
 
 **Textos:** 200 reescritas de páginas que nenhum sorteio usou, tiradas de `pages-articles4` e do Wikivoyage, com o mesmo modelo, o mesmo pedido e a mesma leitura antes da medida. Os critérios são os mesmos cinco. Se falhar, a mudança sai, menos os defeitos de leitura que têm teste próprio ("em 2019, mil pessoas" e a quebra na data cortada pela linha).
+
+## Segunda tentativa: também não passou. A mudança saiu
+
+Código `deadd4c`, com 200 reescritas novas. O congelado reprova 72, que li antes de rodar o novo: **65 fiéis, 5 com o sentido mudado, 2 em dúvida** (`evals/v039/FAITHFUL_LABELS_2.json`).
+
+| Critério | Resultado |
+|---|---|
+| 1. fiéis reprovadas caem pela metade | **falhou:** 65 → 44 (32% a menos) |
+| 2. mudou o sentido: nenhuma sai sem alerta, até 20% descem para pergunta | no limite: 0 sem alerta, 1 de 5 desceu (os dois nomes de uma marinha trocaram de lugar) |
+| 3. trocas plantadas: nenhuma some, até 2% descem | passou: 5 de 1.001 |
+
+O código do `compare` voltou ao `060569e`. Ficaram os dois defeitos de leitura com teste próprio: a data cortada pela linha e "em 2019, mil pessoas", cujo "mil" não era lido, de modo que trocá-lo passava em silêncio (`evals/test_v039_scale_after_a_number.py`).
+
+### O que isso ensina
+
+As causas não são poucas, como a hipótese dizia. Cada sorteio traz formas novas: "posição 166" e "166ª posição", "Benim" e "Benin", "EUA" e "Estados Unidos", "três" anunciando uma lista de três. Resolver por lista rende um terço, e a lista seguinte renderá menos. O caminho que resta é outro: **quem julga a equivalência é o juiz, e não uma regra.** Hoje a reprovação não chega a ele. Mudar isso é decisão de produto, porque troca segurança por aproveitamento, e não cabe nesta rodada.
+
+### Decisão que cabe ao mantenedor (D2)
+
+Adotar o código de `deadd4c` mesmo assim. **A favor:** em texto novo salva 21 de 65 reescritas fiéis (e 18 de 47 no primeiro sorteio), não silenciou nenhuma mudança de sentido e nenhuma troca plantada, e a suíte passava inteira. **Contra:** falhou o critério fixado antes, duas vezes, e acrescenta um módulo e três listas para manter.

@@ -94,8 +94,7 @@ def find(text: str) -> list[tuple[int, int, Decimal]]:
         words = [t[0] for t in tokens[i:j]]
         previous = tokens[i - 1][0] if i else ""
         if words[0] in SCALES and previous.isdigit() and not text[tokens[i - 1][2]:tokens[i][1]].strip():
-            i = j  # not in "em 2019, mil pessoas" (v0.39)
-            # "5 milhões", "3 mil": the scale belongs to the digit
+            i = j  # "5 milhões", "3 mil": the scale belongs to the digit; not in "em 2019, mil pessoas" (v0.39)
             continue
         if words == ["cento"]:
             i = j  # "por cento"; cento is a numeral only in compounds (cento e vinte)

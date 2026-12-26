@@ -21,11 +21,9 @@ def extract(text: str) -> list[dict]:
 
 def guard(original: str, candidate: str) -> dict:
     """Protected-content summary. ``ok`` means no deterministic span violation;
-    a value said fewer times is one here (no judge will read it), and ``ok``
-    never means the candidate is semantically equivalent (see ``status``)."""
+    it never means the candidate is semantically equivalent (see ``status``)."""
     report = compare(original, candidate)
-    span_issues = [i for i in report["issues"] if i["code"] in _SPAN_CODES and (i["severity"] == "critical" or
-                                                                                         i.get("rewording") == "fewer_mentions")]
+    span_issues = [i for i in report["issues"] if i["code"] in _SPAN_CODES and i["severity"] == "critical"]
     missing = [{"type": i["type"], "text": i["text"], "expected_count": i["expected_count"],
                 "actual_count": i["actual_count"]} for i in span_issues if i["code"] == "span_missing"]
     added = [{"type": i["type"], "text": i["text"]} for i in span_issues if i["code"] == "span_added"]
