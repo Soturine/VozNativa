@@ -42,3 +42,26 @@ Nenhum tipo de alerta deixa de existir, e nenhum critério de reprovação muda 
 5. **Citação entre parágrafos (C1):** a conferência dela é feita com o código da C1; no fim, o código final repete a medida e nada pode piorar.
 
 Falhou um, a mudança sai. No máximo duas tentativas, a segunda com textos novos.
+
+## Primeira tentativa: não passou
+
+Código novo `5265673`, congelado `060569e` (o `537fa8d` com a correção de uma quebra que o R9 achou). Foram 200 reescritas novas, e o congelado reprova 61. Li as 61 antes de rodar o novo: **47 fiéis, 10 com o sentido mudado, 4 em dúvida** (`evals/v039/FAITHFUL_LABELS.json`).
+
+| Critério | Resultado |
+|---|---|
+| 1. fiéis reprovadas caem pela metade | **falhou:** 47 → 29 (38% a menos) |
+| 2. mudou o sentido: nenhuma sai sem alerta, até 20% descem para pergunta | passou: 0 sem alerta, 1 de 10 desceu ("passaram de um ano" → "passaram de ano") |
+| 3. trocas plantadas: nenhuma some, até 2% descem | passou: 17 de 3.476 desceram (0,5%) |
+
+A única que ficou sem alerta tem a mesma data escrita de outro jeito ("1 de julho", "1.º de julho").
+
+## Segunda tentativa, fixada antes de escrever o código
+
+O que sobrou mostra as mesmas causas em formas que a primeira não cobria. Mudam:
+
+- **mesma grafia:** o ano abreviado ("2017–18", "1891–2"), a segunda década de uma lista ("anos 40 aos 60"), o ponto final dentro das aspas;
+- **continua no texto:** o ordinal por extenso ("1.ª etapa" e "primeira etapa"), a data que retoma o ano ("novembro do mesmo ano"), "os dois" que retoma quem já foi citado, "duas vezes" e "dois adiamentos", o valor que estava dentro das aspas retiradas;
+- **nomes:** o adjetivo pátrio nos dois sentidos ("Peru" e "peruana", "Holandês" e "Holanda"), o plural em minúscula, a consoante muda ("Actor" e "Ator"), a palavra traduzida de um nome de instituição ("University" e "Universidade");
+- **marcadores:** a conta passa a ser feita em **cada** par de frases que mudou, e não só no primeiro. É mais exigente. As listas de expressões próximas ganham as contrações ("resulta da") e as formas que faltavam.
+
+**Textos:** 200 reescritas de páginas que nenhum sorteio usou, tiradas de `pages-articles4` e do Wikivoyage, com o mesmo modelo, o mesmo pedido e a mesma leitura antes da medida. Os critérios são os mesmos cinco. Se falhar, a mudança sai, menos os defeitos de leitura que têm teste próprio ("em 2019, mil pessoas" e a quebra na data cortada pela linha).

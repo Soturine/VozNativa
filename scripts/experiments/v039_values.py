@@ -28,8 +28,9 @@ ROOT = HERE.parents[1]
 DUMPS = {"voyage": "ptwikivoyage-20261201-pages-articles.xml.bz2", "wiki": "ptwiki-20261201-pages-articles5.xml-p4380805p5024908.bz2"}
 DUMPS_2 = {"voyage": DUMPS["voyage"], "wiki": "ptwiki-20261201-pages-articles6.xml-p5024909p6524908.bz2"}   # second attempt
 DUMPS_3 = {"voyage": DUMPS["voyage"], "wiki": "ptwiki-20261201-pages-articles6.xml-p6524909p8024908.bz2"}   # PLAN_FAITHFUL.md
-DRAWS = {1: (DUMPS, 120, 90), 2: (DUMPS_2, 120, 90), 3: (DUMPS_3, 200, 100)}   # dumps, rewrites, how many of them with a form
-EARLIER = {1: (), 2: ("v039-values",), 3: ("v039-values", "v039-values2")}
+DUMPS_4 = {"voyage": DUMPS["voyage"], "wiki": "ptwiki-20261201-pages-articles4.xml-p1629225p2880804.bz2"}     # its second attempt
+DRAWS = {1: (DUMPS, 120, 90), 2: (DUMPS_2, 120, 90), 3: (DUMPS_3, 200, 100), 4: (DUMPS_4, 200, 100)}   # dumps, rewrites, how many of them with a form
+EARLIER = {1: (), 2: ("v039-values",), 3: ("v039-values", "v039-values2"), 4: ("v039-values", "v039-values2", "v039-faithful")}
 SEED, PER_CLASS, PAGES = 39, 40, 60000
 _MONTHS = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split()
 _N = r"\d+(?:[.,]\d+)?"
@@ -242,7 +243,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("what", choices=("build", "rewrite", "measure", "summary"))
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--draw", type=int, choices=(1, 2, 3), default=1)
+    ap.add_argument("--draw", type=int, choices=(1, 2, 3, 4), default=1)
     ap.add_argument("--code")
     ap.add_argument("--name")
     ap.add_argument("--labels", type=Path)
