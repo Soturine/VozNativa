@@ -42,3 +42,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 26/12/2026: rodada aberta a partir de `main` `78f81d0`. Diagnóstico: em 143 de 275 sessões reais o host barrou um comando da Skill.
 - 26/12/2026: primeira tentativa, `bf2fec1`: reprovou no critério 6.
 - 26/12/2026: segunda tentativa, `bf73c81`, com 64 textos novos: passou nos seis critérios.
+- 26/12/2026: CI manual [#169](https://github.com/Soturine/VozNativa/actions/runs/51932570614) sobre `df8fa86`: 8 de 8. Suíte local: 2.141 testes, 3 pulados.
