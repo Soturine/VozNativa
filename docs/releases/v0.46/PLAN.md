@@ -51,3 +51,41 @@ Se um critério falhar, a mudança sai ou tem uma segunda tentativa, com textos 
 - Que não há mais falha falsa em texto encurtado. Sobram as de causa, de negação e de modo ("deve", "pode"), que esta versão não toca.
 - As alterações plantadas são simples. Um valor certo ligado ao fato errado, com palavras vizinhas parecidas, vira pergunta, não falha.
 - Quem lê os valores é quem escreveu a regra.
+
+## Primeira tentativa (`f7f4401`): reprovou
+
+| critério | antiga | nova | limite | |
+|---|---|---|---|---|
+| 1. textos reprovados (167) | 78 | 73 | ≤ 62 | **reprovou** |
+| 1. falhas no total | 739 | 490 | ≤ 492 | passou |
+| 2. reprovado só na nova | — | 0 | 0 | passou |
+| 3. alteração plantada que escapa (658) | — | 1 | 0 | **reprovou** |
+| 4. sem pedido de corte (428 textos, 1.512 alterações) | 244 | 244, nenhuma perdida | iguais | passou |
+
+Os critérios 5 e 6 não chegaram a ser medidos.
+
+**Por que rendeu pouco.** Em 19 dos 73 textos só havia cortes, mantidos como falha por um nome "novo". Li todos os nomes: vários não eram inventados. Eram "SP" onde a fonte diz "São Paulo", "Chile" onde diz "chileno", "Ancelotti" onde escreve "Ancelloti", e "[Cargo]", uma lacuna que a Skill deixa para a pessoa preencher. Também havia valores que a fonte tem escritos de outro jeito: "1 de janeiro" e "1º de janeiro" eram duas datas diferentes para o `compare`, assim como "24/04" e "24 de abril".
+
+**O que escapou.** "05" virou "6" num texto em que a fonte também tem "06". A versão antiga não via a troca; reprovava por acaso, por causa de outro valor novo.
+
+## Segunda e última tentativa
+
+Os 228 textos já medidos passaram a ser de desenvolvimento. Mudou:
+
+- **O mesmo nome em outra forma** (sigla de um nome da fonte, sigla de estado, país dito pelo gentílico, a mesma grafia sem letra dobrada) e **lacuna entre colchetes** viram pergunta com mensagem própria e não seguram mais os cortes. Nome sem rastro na fonte continua segurando todos.
+- **Datas e ordinais iguais.** "1º de janeiro" = "1 de janeiro", "24/04" = "24 de abril"; "1ª rodada" por "primeira rodada" é pergunta. Isto vale também sem pedido de corte.
+- **Dia da semana** antes de "entre", "após" ou de uma data entre parênteses.
+- **Mais rigor em dois pontos.** Ao lado de algo novo, um valor repetido mais vezes que na fonte conta como possível troca. E valor citado com outras palavras em volta deixou de ser perdoado por uma regra da v0.11.
+
+| desenvolvimento | antiga | nova |
+|---|---|---|
+| textos reprovados, com pedido (228) | 96 | 72 |
+| falhas no total | 936 | 447 |
+| alterações plantadas que escapam (922) | — | 0 |
+| sem pedido (508 textos, 1.840 alterações) | 305 | 305, nenhuma perdida |
+
+**Amostra nova:** os textos encurtados que a Skill escreveu em `v042-dev`, `v042-dev2`, `v042-dev3`, `v042-dev4a`, `v042-dev5`, `v043-dev1` e `v043-dev3`. São 153 textos de 46 fontes, contados antes, nenhuma delas entre as 228 medidas. Serviram para escrever a Skill, nunca para esta regra. São menos fontes, com mais versões de cada uma: os textos não são independentes.
+
+**Os critérios e os limites são os mesmos.** Uma precisão no critério 3: a troca conta como apontada se for falha o valor que entrou **ou** o que saiu. O script só procurava o que entrou, e acusava perda em "15 de setembro" → "16 de setembro" mesmo com o "15 de setembro" apontado como falha.
+
+Se reprovar, a mudança sai, e a v0.46 fecha sem versão.

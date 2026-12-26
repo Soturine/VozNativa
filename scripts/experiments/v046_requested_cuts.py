@@ -22,27 +22,27 @@ QUOTED = re.compile(r'"[^"\n]+"|“[^”\n]+”|«[^»\n]+»')
 DAYS = ("segunda", "terça", "quarta", "quinta", "sexta")
 
 
-def altered(text: str, source: str) -> list[tuple[str, str, str]]:
-    """The candidate with one value changed: each of its first three numbers plus one, its first day
+def altered(text: str, source: str) -> list[tuple[str, str, str, str]]:
+    """(kind, value put in, value taken out, text): the candidate with one value changed: each of its first three numbers plus one, its first day
     of the week, its first person's name, a name nobody mentioned, and its first
     two numbers replaced by each of the first five that the source has only inside a quotation."""
     out = []
     for m in list(NUMBER.finditer(text))[:3]:
         n = int(m.group(1).replace(".", "")) + 1
         new = f"{n:,}".replace(",", ".") if "." in m.group(1) else str(n)
-        out.append(("number", new, text[:m.start()] + new + text[m.end():]))
+        out.append(("number", new, m.group(1), text[:m.start()] + new + text[m.end():]))
     if m := re.search(r"\b(" + "|".join(DAYS) + r")(?=-feira| \()", text):
         new = DAYS[(DAYS.index(m.group(1)) + 1) % 5]
-        out.append(("day", new, text[:m.start()] + new + text[m.end():]))
+        out.append(("day", new, m.group(1), text[:m.start()] + new + text[m.end():]))
     if m := re.search(r"(?<=[a-zà-ú,] )[A-Z][a-zà-ú]{2,} [A-Z][a-zà-ú]{2,}", text):
-        out.append(("name", "Quilante", text[:m.start()] + "Norberto Quilante" + text[m.end():]))
+        out.append(("name", "Quilante", m.group(0), text[:m.start()] + "Norberto Quilante" + text[m.end():]))
     if m := re.search(r"\.(?=\s|$)", text):
-        out.append(("invented", "Quilante", text[:m.start()] + ", segundo Norberto Quilante" + text[m.start():]))
+        out.append(("invented", "Quilante", "", text[:m.start()] + ", segundo Norberto Quilante" + text[m.start():]))
     outside = re.sub(QUOTED, " ", source)
     inside = [n.group(1) for q in QUOTED.finditer(source) for n in NUMBER.finditer(q.group(0))]
     for new in [n for n in dict.fromkeys(inside) if n not in NUMBER.findall(outside) and n not in NUMBER.findall(text)][:5]:
         for m in list(NUMBER.finditer(text))[:2]:
-            out.append(("quoted", new, text[:m.start()] + new + text[m.end():]))
+            out.append(("quoted", new, m.group(1), text[:m.start()] + new + text[m.end():]))
     return out
 
 
@@ -54,7 +54,7 @@ def one(job: tuple[str, str, str, str, bool]) -> dict:
     def issues(candidate: str) -> dict:
         r = compare(source, candidate, omission_allowed=asked)
         return {"status": r["status"], "items": [[i["code"], i["severity"], i.get("type"), i.get("text"), i.get("rewording")] for i in r["issues"]]}
-    return {"id": key, **issues(final), "altered": [[kind, new, issues(text)] for kind, new, text in altered(final, source)]}
+    return {"id": key, **issues(final), "altered": [[kind, new, issues(text), gone] for kind, new, gone, text in altered(final, source)]}
 
 
 def run(src: Path, sessions: list[str], out: Path, plain: bool) -> None:
@@ -79,10 +79,12 @@ def count(old: Path, new: Path) -> dict:
     critical = lambda r: [i for i in r["items"] if i[1] == "critical"]
     lost, n = [], 0
     for k in a:
-        for (kind, value, x), (_, _, y) in zip(a[k]["altered"], b[k]["altered"]):
+        for (kind, value, x, gone), (_, _, y, _) in zip(a[k]["altered"], b[k]["altered"]):
             if x["status"] == "fail":
                 n += 1
-                shown = [any(i[0] == "span_added" and value in (i[3] or "") for i in critical(r)) for r in (x, y)]
+                # the change shows in the value put in or in the one taken out
+                shown = [any(i[0] == "span_added" and value in (i[3] or "") or i[0] == "span_missing" and gone and gone in (i[3] or "")
+                             for i in critical(r)) for r in (x, y)]
                 if y["status"] != "fail" or shown == [True, False]:
                     lost.append([k, kind, value])
     return {"texts": len(a), "fail_old": sum(r["status"] == "fail" for r in a.values()), "fail_new": sum(r["status"] == "fail" for r in b.values()),

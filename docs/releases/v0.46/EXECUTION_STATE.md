@@ -38,3 +38,5 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 ## Log
 
 - 26/12/2026: rodada aberta sobre `2b87f72`.
+- 26/12/2026: primeira tentativa, `f7f4401`: reprovou nos critérios 1 (73 textos reprovados, limite 62) e 3 (uma alteração escapou).
+- 26/12/2026: segunda tentativa congelada, com os mesmos limites, antes de medir os 153 textos novos.

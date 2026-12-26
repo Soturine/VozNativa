@@ -361,7 +361,7 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
     ("weekday", re.compile(
         r"(?<![\w-])(?<!\b[aoAO]\s)(?<!\b[aoAO]s\s)(?<!\bum\s)(?<!\buma\s)(?<!\bd[aoe]\s)(?<!\bn[ao]\s)"
         r"(?P<v>segunda|ter[cç]a|quarta|quinta|sexta)"
-        r"(?=\s*(?:[.,;:!?)]|\(\d{1,2}\)|$)|\s+(?:no|na|nos|nas|em|e|ou|que|pela|pelo|cedo|[àa]\s+(?:tarde|noite)|de\s+manh[ãa])\b)",
+        r"(?=\s*(?:[.,;:!?)]|\(\d{1,2}(?:/\d{1,2})?\)|$)|\s+(?:no|na|nos|nas|em|e|ou|que|pela|pelo|entre|após|cedo|[àa]\s+(?:tarde|noite)|de\s+manh[ãa])\b)",
         re.I)),
     ("relative_time", re.compile(
         r"\b(?:depois de amanh[aã]|anteontem|amanh[aã]|hoje|ontem|semana que vem|pr[oó]xima semana|"
@@ -578,8 +578,8 @@ def _date_key(raw: str) -> str:
         return f"{year}-{int(m.group(2)):02d}-{int(m.group(1)):02d}"
     m = re.fullmatch(r"(\d{1,2})/(\d{1,2})", low)
     if m:
-        return f"----{int(m.group(2)):02d}-{int(m.group(1)):02d}"
-    m = re.fullmatch(r"(\d{1,2}|1º|1°)\s+de\s+(\w+)(?:\s+de\s+(\d{4}))?", low)
+        return f"-----{int(m.group(2)):02d}-{int(m.group(1)):02d}"  # v0.46: as "24 de abril", the same date
+    m = re.fullmatch(r"(\d{1,2}|1o|1º|1°)\s+de\s+(\w+)(?:\s+de\s+(\d{4}))?", low)
     if m:
         day = 1 if not m.group(1).isdigit() else int(m.group(1))
         month = MONTHS.get(m.group(2), 0)
