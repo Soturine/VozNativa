@@ -174,87 +174,15 @@ def respelled(original: str, candidate: str, keep: list[tuple[int, int]] = ()) -
         if y is not None:
             new[x] = bw[y]
             by_key[key(aw[x])].remove(y)
-    pieces = [(*a[x].span(), new[x]) for x in sorted(new)]
-    return _with(original, pieces, keep)
-
-
-def _with(original: str, pieces: list[tuple[int, int, str]], keep) -> tuple[str, list[tuple[str, str]], list[tuple[int, int, int]]]:
-    """``original`` with each piece ``(start, end, new text)`` in its place, the pairs, and the way back."""
     out, at, size, back, pairs = [], 0, 0, [], []
-    for start, end, new in pieces:
+    for x in sorted(new):
+        start, end = a[x].span()
         if any(s < end and start < e for s, e in keep):
             continue
-        out += [original[at:start], new]
+        out += [original[at:start], new[x]]
         size += start - at
         back.append((size, start, end - start))
-        size += len(new)
+        size += len(new[x])
         at = end
-        pairs.append((original[start:end], new))
+        pairs.append((aw[x], new[x]))
     return "".join(out) + original[at:], pairs, back
-
-
-# words that nobody doubles on purpose ("muito muito", "não não" and "que que" of speech are not here)
-_NEVER_DOUBLED = frozenset("a o as os de da do das dos em na no nas nos ao aos à às e um uma com por para pelo pela pelos pelas".split())
-
-
-# "os caso", "as causa": after one of these a noun without its "s" is a slip, and nothing else reads that way
-_PLURAL_BEFORE = frozenset("os as dos das nos nas aos às pelos pelas uns umas esses essas estes estas seus suas alguns algumas muitos muitas".split())
-_PLAIN = str.maketrans("áàâãéêíóôõúü", "aaaaeeiooouu")
-
-
-@lru_cache(maxsize=1)
-def _by_beginning() -> dict[str, list[tuple[str, str]]]:
-    """The known words by their first four letters, without accents and as they are."""
-    out: dict[str, list[tuple[str, str]]] = {}
-    for w in _words():
-        plain = w.translate(_PLAIN)
-        out.setdefault(plain[:4], []).append((plain, w))
-    return out
-
-
-def _has_relative(word: str) -> bool:
-    """Whether a known word has the stem of ``word`` and another ending of a noun or a verb."""
-    folded = _folded(word)
-    stems = {folded[:n] for n in range(max(4, len(word) - 5), len(word) + 1) if _ENDING.fullmatch(word[n:])}
-    return any(plain.startswith(stem) and _ENDING.fullmatch(w[len(stem):]) for plain, w in _by_beginning().get(folded[:4], ()) for stem in stems)
-
-
-@lru_cache(maxsize=65536)
-def slip_of(word: str) -> str | None:
-    """The word of today that ``word`` is with two letters side by side swapped ("infomrou"), when nobody seems to have written
-    ``word`` or another form of it ("acusasse" is of "acusar", not a slip of "causasse"); None if a second word is one letter away.
-
-    A letter missing, added or changed is not enough: the counts lack many real words, and "remição" would be "remoção"."""
-    if len(word) < 5 or not word.islower():
-        return None
-    known = _words()
-    if not any(known.get(word[:i] + word[i + 1] + word[i] + word[i + 2:], ("",))[0] == "current" for i in range(len(word) - 1)):
-        return None
-    near = {x for x in _neighbours(word) if known.get(x, ("",))[0] == "current"}
-    return near.pop() if len(near) == 1 and not _is_known(word) and not _has_relative(word) else None
-
-
-def mended(original: str, candidate: str, keep=lambda: ()) -> tuple[str, list[tuple[str, str]], list[tuple[int, int, int]]]:
-    """Like ``respelled``, for a text of today: the slips the candidate put right, and no other change. A slip is a small word written
-    twice in a row, a noun without the "s" its article asks for ("as causa"), or a word that does not exist, with two letters swapped, and the candidate has them in order (``slip_of``).
-    ``keep`` gives the spans never touched, and is only asked when there is a slip."""
-    a, b = list(_TOKEN.finditer(original)), list(_TOKEN.finditer(candidate))
-    aw, bw = [m.group(0) for m in a], [m.group(0) for m in b]
-    pieces = []
-    for op, i, j, k, m in difflib.SequenceMatcher(None, aw, bw, autojunk=False).get_opcodes():
-        if op == "equal":
-            continue
-        free = list(range(k, m))
-        for x in range(i, j):
-            plural = x > 0 and aw[x - 1].lower() in _PLURAL_BEFORE and original[a[x - 1].end():a[x].start()] == " " and aw[x].islower()
-            y = next((y for y in free if bw[y] == slip_of(aw[x]) or plural and bw[y] == aw[x] + "s" and y and bw[y - 1] == aw[x - 1]), None)
-            if y is not None:
-                pieces.append((*a[x].span(), bw[y]))
-                free.remove(y)
-                continue
-            for first, second in ((x - 1, x), (x, x + 1)):
-                if 0 <= first and second < len(a) and aw[first].lower() == aw[second] and aw[second] in _NEVER_DOUBLED \
-                        and re.fullmatch(r"[ \t]+", original[a[first].end():a[second].start()]):
-                    pieces.append((a[first].start(), a[second].end(), aw[first]))
-                    break
-    return _with(original, sorted(set(pieces)), keep()) if pieces else (original, [], [])

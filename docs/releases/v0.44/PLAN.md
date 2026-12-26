@@ -74,3 +74,19 @@ Conferência nova, sorteada depois deste commit:
 Critérios 1, 2, 3 e 4: iguais. Critério 5: no máximo **10%** das formas lidas não são engano, e nenhuma dessas apaga um alerta. Critério 6: igual, pelo melhor tempo de cinco rodadas alternadas.
 
 Se reprovar, a regra sai.
+
+### Resultado da segunda tentativa: reprovou no critério 5
+
+| critério | antiga | nova (`94a31d2`) | limite | |
+|---|---|---|---|---|
+| 1. textos com alerta (400) | 43 | **1** | ≤ 14 | passou |
+| 2. alerta só na nova | — | 0 | 0 | passou |
+| 3. mudanças de sentido perdidas (375) | — | 0 | 0 | passou |
+| 4. mudança sozinha com alerta diferente | — | 0 | 0 | passou |
+| 5. formas que não servem | — | 6 de 19 | ≤ 10% | **reprovou** |
+| 5. delas, as que apagam alerta | — | 0 | 0 | passou |
+| 6. tempo, melhor de cinco | 1,30 s | 1,29 s | ≤ 15% a mais | passou |
+
+Das 19 formas, lidas todas, cinco estão em frases em espanhol, italiano ou inglês ("criticarme", "barriera", "proceed", "cuales", "unclear"). A sexta é engano, mas com a correção errada: "opcao" é "opção", e a regra diria "opaco".
+
+A regra sai, como o plano mandava.
