@@ -6,7 +6,8 @@ Release candidate, not stable: blind human review and an independent holdout rem
 
 ### Added
 - `compare`: in a text with old spelling, a word and the same word in the spelling of today ("pharmacia", "hontem", "Brazil") are compared as one. The change is one question, `spelling_modernized` (`major`), with the pairs. It used to fail as a lost value or an invented name, or, when only accents changed ("ha remedio"), to say nothing. Quotations, protected terms, code and addresses keep their letters.
-- The Skill says what to do with that question.
+- `atlas orthography`: for an old text, `period_spelling` lists the spellings that books of the time have ("abrio", "seos") and the words that look like typing slips, with the near word ("coronnel": "coronel"). It only lists. **Adopted by the maintainer's decision:** it missed one criterion, accusing 1.4% of the spellings read (10 of 712) over a limit of 1%.
+- The Skill says what to do with that question and when to run that command.
 
 ### Changed
 - `diagnose`: the plural-agreement warning ("os livro") is no longer given before a verb ("a guia os abriga"), a foreign plural or "aos poucos". **Adopted by the maintainer's decision:** in v0.38 it missed one criterion by one warning. It is still only a suggestion.
@@ -18,10 +19,8 @@ Release candidate, not stable: blind human review and an independent holdout rem
 - Old spelling, 120 passages of documents not used before, words read and labelled first: of 54 where only the spelling changed and `compare` raised false alerts, 48 now get only the question. 924 of 1,015 updates are in it, and none of the 931 pairs it cites is another word. Planted errors still named: 173 of 174.
 - Text of today: 760 stored rewrites give identical reports. Offline campaign: 4,691 rows of ten sets already read, none lost.
 - Plural warning (v0.38): 149 of 170 false ones gone, 7 of 221 right ones lost.
-- Twelve live sessions on old texts: a tie, with and without the Skill.
-
-### Not included
-- Telling a typing slip from a period spelling ("coronnel", "abrio"): it found 72% of planted slips with about 3 suspicions per thousand words, but accused 1.4% of the spellings read, over the 1% limit.
+- Typing slips in old text: 72% of planted ones found, with about 3 suspicions per thousand words. An empty list does not mean a clean text: words of up to three letters are not checked, and "uvvas" is missed.
+- Twelve live sessions on old texts: a tie, with and without the Skill. Two more after the slip search was adopted: right texts, but the Skill did not run the command in either.
 
 ## 0.39.0rc1 — release candidate (2026-12-25; not on PyPI)
 

@@ -530,7 +530,7 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 ## v0.40.0 — release candidate `0.40.0rc1` (`docs/releases/v0.40/`): plural e grafia antiga
 - [x] aviso de "os livro" só para substantivo sem plural (decisão do mantenedor; reprovou na v0.38 por um aviso)
 - [x] palavra em grafia antiga e nova comparada como a mesma; a atualização vira pergunta com a lista das trocas
-- [ ] engano de digitação em texto antigo: reprovou num critério; a adoção de `f55b182` é decisão do mantenedor
+- [x] engano de digitação em texto antigo: reprovou num critério e entrou por decisão do mantenedor; só lista suspeitas
 - [ ] para a estável: revisão humana cega, holdout independente
 
 ## v0.39.0 — release candidate `0.39.0rc1` (`docs/releases/v0.39/`): consolidação

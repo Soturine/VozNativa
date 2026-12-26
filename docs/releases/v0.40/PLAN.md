@@ -124,6 +124,8 @@ As listas de palavras ficaram, reduzidas ao que a O1 usa; nos 120 pares e nos 18
 
 Recomendo adotar.
 
+**Decidido em 26/12/2026: adotada.** Entra o código de `f55b182`, o que foi medido, sem ajuste. O critério 8 continua reprovado (1,4% contra 1%). As listas voltam ao tamanho medido, e o resultado da O1 é o mesmo, salvo a frase da mensagem.
+
 ## O3, fixada antes da primeira sessão
 
 Quatro pedidos sobre texto antigo inventado (`evals/v040/live_tasks.json`): consertar só enganos, só pontuar, atualizar a grafia e revisar sem dizer o quê. Três braços: Skill da v0.39, Skill de agora e sem Skill; uma sessão de `haiku` por braço. Conto as conferências mecânicas e leio os textos. É descritivo: 12 sessões não provam ganho.
@@ -131,3 +133,7 @@ Quatro pedidos sobre texto antigo inventado (`evals/v040/live_tasks.json`): cons
 ### Resultado da O3: empate
 
 12 sessões concluídas. As conferências mecânicas deram 39 de 39 em cada braço, e a Skill foi acionada nas 8 em que estava instalada. Lendo os textos: os três braços consertaram só "uvvas" e "bme", guardaram a grafia do anúncio e do diário e atualizaram o trecho pedido sem mudar valor nem negação. A Skill deixou "Theophilo" como estava, porque nome é da pessoa; sem ela, virou "Teófilo", com aviso. Nenhuma versão é melhor que a outra em quatro pedidos.
+
+### Depois da adoção da O2: o comando não foi usado
+
+Duas sessões com a Skill de `4cdea14` (`evals/v040/live_tasks_2.json`), para ver se ela roda o `atlas orthography` antes de corrigir. **Não rodou em nenhuma**, embora a Skill tenha sido acionada nas duas. As conferências dos textos passaram, 9 de 9 e 13 de 13. Depois das sessões, a instrução ganhou só uma frase: lista vazia não quer dizer texto limpo.
