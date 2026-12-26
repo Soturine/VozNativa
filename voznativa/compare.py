@@ -83,6 +83,8 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = (), omis
     written, updated, back = original, None, []
     if oldspelling.has_old_spelling(original):
         original, updated, back = _updated_spelling(original, candidate, protect)
+    else:
+        original, updated, back = _mended_slips(original, candidate, protect)
     src = ledger_mod.build(original, protect)
     out = ledger_mod.build(candidate, protect)
     issues: list[dict] = []
@@ -108,7 +110,7 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = (), omis
     issues += _length_issues(original, candidate)
     issues += _structure_issues(src, out)
     issues += _regional_referent_issues(original, candidate)
-    issues += [i for i in _spelling_regime_issues(written, candidate) if not updated or i["code"] != "spelling_modernized"]
+    issues += [i for i in _spelling_regime_issues(written, candidate) if i["code"] != "spelling_modernized" or all(u["code"] != i["code"] for u in updated or [])]
     issues = _discourse_issues(original, candidate, issues)
     if omission_allowed and len(candidate.split()) < len(original.split()):
         issues = _omission_under_request(_precision_reduced(issues, original, candidate))
@@ -1162,14 +1164,28 @@ def _regional_referent_issues(original: str, candidate: str) -> list[dict]:
                    text=s["from"], replacement=s["to"], pack=s["pack"]) for s in referent_swaps(original, candidate)]
 
 
+def _letters_that_stay(original: str, protect) -> list[tuple[int, int]]:
+    """A quotation, a protected term, code and addresses keep their letters."""
+    keep = quotations(original) + across_paragraphs(original) + [m.span() for p in protect if p for m in re.finditer(re.escape(p), original)]
+    return keep + [(s.start, s.end) for s in spans_mod.extract(original, include_entities=False)
+                   if s.type in ("code_block", "inline_code", "command", "path", "identifier", "version", "email", "url")]
+
+
+def _mended_slips(original: str, candidate: str, protect) -> tuple[str, list[dict], list[tuple[int, int, int]]]:
+    """v0.45: the same for a text of today: a slip the candidate put right ("julho de de 2020", "provavlemente") is not a change of
+    meaning. What was put right is listed, and every other check runs as before."""
+    text, pairs, back = oldspelling.mended(original, candidate, lambda: _letters_that_stay(original, protect))
+    if not pairs:
+        return original, [], []
+    pairs = list(dict.fromkeys(pairs))
+    return text, [_issue("slip_mended", "info", "slips put right (" + ", ".join(f"{a} -> {b}" for a, b in pairs[:12]) + ")",
+                         pairs=[list(p) for p in pairs])], back
+
+
 def _updated_spelling(original: str, candidate: str, protect) -> tuple[str, list[dict], list[tuple[int, int, int]]]:
     """v0.40: ``original`` with the old spellings the candidate only updated spelled as there, so that every check below compares one
-    word with itself; the question that lists them; and the way back to the original's offsets. A quotation, a protected term, code
-    and addresses keep their letters."""
-    keep = quotations(original) + across_paragraphs(original) + [m.span() for p in protect if p for m in re.finditer(re.escape(p), original)]
-    keep += [(s.start, s.end) for s in ledger_mod.build(original).spans
-             if s.type in ("code_block", "inline_code", "command", "path", "identifier", "version", "email", "url")]
-    text, pairs, back = oldspelling.respelled(original, candidate, keep)
+    word with itself; the question that lists them; and the way back to the original's offsets."""
+    text, pairs, back = oldspelling.respelled(original, candidate, _letters_that_stay(original, protect))
     if not pairs:
         return original, [], []
     pairs = list(dict.fromkeys(pairs))
