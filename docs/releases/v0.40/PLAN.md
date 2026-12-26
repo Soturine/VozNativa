@@ -66,3 +66,36 @@ Contar resolve melhor do que listar, como a v0.38 mostrou. Duas listas, tiradas 
 Falhou um critério da O1, a O1 sai; falhou um da O2, a O2 sai. No máximo duas tentativas, a segunda com textos novos. A O3 é descritiva: quatro pedidos novos sobre texto antigo, com a Skill de antes e a de agora, gravados antes da primeira sessão.
 
 Quem escreve a regra e lê os pares é o mesmo agente: a avaliação é exploratória.
+
+## Resultado da O1: passou na primeira tentativa
+
+Código `020c839`; rótulos em `0dc20b2`, antes da medida. Li os 836 pares diferentes de palavras dos 120 textos: 793 são a mesma palavra, 6 viraram outra, 18 ficaram em dúvida e 19 não contam (só maiúscula, ou palavras juntadas e separadas).
+
+| Critério | Limite | Resultado |
+|---|---|---|
+| 1. só a grafia mudou: fica só a pergunta | 80% | **48 de 54** (89%) |
+| 2. alguma palavra virou outra: fica sem alerta | nenhum | **0 de 4** |
+| 3. trocas de grafia que estão na pergunta | 90% | **924 de 1.015** (91%) |
+| 3. pares citados que são a mesma palavra | 98% | **931 de 931** |
+| 4. erros plantados que continuam apontados | 95% | **173 de 174** |
+| 5. R9 em dez conjuntos; reescritas de hoje | nenhuma diferença | **nenhuma linha muda; 760 de 760 iguais** (o plano dizia 440; medi todas as guardadas) |
+
+O que o critério 2 não diz: nos dois textos em que "elles" virou "elas" e "d'elle" virou "dela", a pergunta de grafia aparece, mas **não aponta a troca de pessoa**. O código de antes também não a apontava: reprovava por causa dos nomes. É uma lacuna antiga, que a grafia escondia.
+
+## Primeira tentativa da O2: não passou
+
+| Critério | Limite | Livros | Wikisource |
+|---|---|---|---|
+| 6. suspeitas por mil palavras | 5 | 4,95 | **5,92** |
+| 7. erros plantados achados | 65% | 285 de 404 (71%) | 283 de 392 (72%) |
+| 7. a palavra certa entre as próximas | 80% | 269 de 285 (94%) | 264 de 283 (93%) |
+
+As suspeitas falsas têm três causas: grafia dos séculos XVI a XVIII, que quase não há nas listas ("palauras", "ſica", "homẽ"); a mesma palavra com outro acento ("diffícil", "gréta"); e palavra curta e rara, perto de muitas outras ("tello", "abal").
+
+## Segunda tentativa da O2, fixada antes do código e dos textos
+
+1. Palavra com "ſ", til sobre "e", "i" ou "u", ou que só troca "u" por "v" e "i" por "j" de uma conhecida, não é suspeita.
+2. Palavra igual a uma conhecida, menos o acento, também não.
+3. Palavra de até cinco letras só é suspeita perto de uma palavra bem comum.
+
+**Textos novos:** outro trecho de cada livro da metade da conferência, diferente do já usado, e 300 outras páginas do Wikisource. As listas de palavras não mudam. Critérios iguais: 6, 7 e 8. O critério 8 usa as grafias antigas já lidas na O1. Se falhar, a O2 sai e não há terceira tentativa.

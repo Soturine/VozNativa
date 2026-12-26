@@ -79,6 +79,10 @@ class PeriodSpelling(unittest.TestCase):
         self.assertLessEqual({"hontem", "pharmacia", "seos", "affirma", "ha", "remedio", "theatro", "abrio"}, set(r["in_use"]))
         self.assertEqual([(s["word"], s["near"][0]) for s in r["not_found"]], [("coronnel", "coronel")])
 
+    def test_older_letters_other_accents_and_rare_short_words_are_not_suspicions(self):
+        text = "O seruo escreueo as palauras num liuro de hontem, cousa diffícil ao homẽ da ſerra; a gréta do abal ficou."
+        self.assertEqual(period_spelling(text)["not_found"], [])
+
     def test_the_command_says_it_for_an_old_year_only(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "a.txt"

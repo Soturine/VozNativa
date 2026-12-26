@@ -162,7 +162,7 @@ def slip(word: str, rng: random.Random) -> str:
             word[:i - 1] + word[i] + word[i - 1] + word[i + 1:] if kind == 2 else word[:i] + c + word[i + 1:])
 
 
-def slips(out: Path, code: str, split: str) -> None:
+def slips(out: Path, code: str, split: str, draw: int) -> None:
     """O2: suspicions in text as published, and slips of one letter put in one word of twenty."""
     sys.path[:0] = [code, str(HERE)]
     from voznativa.oldspelling import period_spelling
@@ -172,6 +172,10 @@ def slips(out: Path, code: str, split: str) -> None:
         pages = [rng.choice(found) for _, found in wikisource()]
         rng.shuffle(pages)
         texts["wikisource"] = pages[:300]
+        if draw == 2:                                                           # other passages of the same books, other pages
+            first = set(texts["books"])
+            left = [[t for t in found if t not in first] for _, found in books(split)]
+            texts = {"books": [rng.choice(found) for found in left if found], "wikisource": pages[300:600]}
     for source, rows in texts.items():
         n = planted = hit = right = 0
         said, missed = [], []
@@ -190,7 +194,56 @@ def slips(out: Path, code: str, split: str) -> None:
         report[source] = {"texts": len(rows), "words": n, "suspicions": len(said), "per_thousand": round(1000 * len(said) / n, 2),
                           "planted": planted, "found": hit, "right_word_near": right, "said": said, "missed": missed}
         print(source, {k: v for k, v in report[source].items() if k not in ("said", "missed")}, flush=True)
-    (out / f"slips-{split}.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / f"slips-{split}-{draw}.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def score(out: Path, labels: Path) -> None:
+    """The criteria of PLAN.md for O1 (1 to 4) and the old spellings O2 accuses (8)."""
+    def load(name):
+        return json.loads((out / f"{name}.json").read_text(encoding="utf-8"))
+    read = json.loads(labels.read_text(encoding="utf-8"))
+    other, unsure, skip = ({tuple(w) for w in read[k]} for k in ("other", "doubt", "not_counted"))
+
+    def alerts(r):
+        return Counter(f"{i['code']}:{i.get('type')}" for i in r["issues"] if i["severity"] != "info" and i["code"] != "spelling_modernized")
+
+    def bare(w):
+        return w.strip("’'").replace("’", "'").lower()
+    rows, c, same_said, same_all, wrong = list(zip(load("pairs"), load("frozen"), load("new"))), Counter(), 0, 0, []
+    for p, old, new in rows:
+        ws = changed_words(p["original"], p["changed"])
+        said = {tuple(bare(w) for w in q) for i in new["issues"] if i["code"] == "spelling_modernized" for q in i.get("pairs") or []}
+        named = [(a, b) for a, b in said]
+        kind = "other" if any(w in other for w in ws) else "doubt" if any(w in unsure for w in ws) else "spelling"
+        if alerts(old):
+            c[kind, "alert before"] += 1
+            left = alerts(new)
+            c[kind, "only the question" if not left and said else "still alerts" if left else "silent"] += 1
+            if left or not said:
+                print(kind, p["id"], dict(left), "said" if said else "not said")
+        for w in dict.fromkeys(ws):
+            if w in other or w in unsure or w in skip or w[0].lower() == w[1].lower():
+                continue
+            pieces = {bare(x) for x in re.split(r"-", w[0])} | {bare(w[0])}
+            same_all += 1
+            if any(a in pieces for a, _ in said):
+                same_said += 1
+            else:
+                c["missed", w] += 1
+        real = {tuple(bare(x) for x in w) for w in ws if w in other}
+        wrong += [n for n in named if n in real]
+        c["named"] += len(named)
+    print({k: v for k, v in c.items() if k[0] != "missed"})
+    print(f"3. updates in the question: {same_said} of {same_all}; named pairs that are another word: {len(wrong)} of {c['named']} {wrong}")
+    print("missed:", [w for k, w in (x for x in c if x[0] == "missed")])
+    base, got = {p["id"]: n for p, _, n in rows}, Counter()
+    for a, b, x, y in zip(load("planted-old"), load("planted-new"), load("p-old"), load("p-new")):
+        if alerts(x):
+            ok = bool(alerts(y) - alerts(base[a["id"]]))
+            got[a["kind"], ok] += 1
+            if not ok:
+                print("planted, not named:", a["kind"], a["id"], dict(alerts(x)), dict(alerts(y)))
+    print("4. planted:", sum(v for (_, ok), v in got.items() if ok), "of", sum(got.values()), dict(got))
 
 
 def _start(code):
@@ -214,10 +267,12 @@ def measure(out: Path, code: str, name: str, pairs_file: str) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=("collect", "rewrite", "words", "plant", "measure", "slips"))
+    ap.add_argument("command", choices=("collect", "rewrite", "words", "plant", "measure", "score", "slips"))
     ap.add_argument("--split", choices=("dev", "conf"))
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--labels", type=Path)
     ap.add_argument("--code")
+    ap.add_argument("--draw", type=int, default=1, choices=(1, 2))
     ap.add_argument("--name")
     ap.add_argument("--pairs", default="pairs")
     a = ap.parse_args()
@@ -227,8 +282,10 @@ def main() -> int:
         rewrite(a.out)
     elif a.command in ("words", "plant"):
         {"words": words, "plant": plant}[a.command](a.out)
+    elif a.command == "score":
+        score(a.out, a.labels)
     elif a.command == "slips":
-        slips(a.out, a.code, a.split)
+        slips(a.out, a.code, a.split, a.draw)
     else:
         measure(a.out, a.code, a.name, a.pairs)
     return 0

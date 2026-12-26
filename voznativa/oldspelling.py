@@ -13,6 +13,7 @@ from functools import lru_cache
 from pathlib import Path
 
 _TOKEN = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*")
+_VOWELS = "aeiouáéíóúâêôãõ"
 _LETTERS = "abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúç"
 # the past of today is "-ram"; "-rão" was both that past and the future, so changing one into the other may change the time
 _PAST_OR_FUTURE = re.compile(r"[aei]r(?:ão|aõ)$")
@@ -106,9 +107,24 @@ def _near(word: str) -> list[str]:
     known, found = _words(), {}
     for x in _neighbours(word):
         level = known.get(x, ("", 0))[1]
-        if level and x != word and _folded(x) != _folded(word) and not _inflection(word, x) and (level > 1 or key(x) != key(word)):
+        if level > (len(word) < 6) and x != word and _folded(x) != _folded(word) and not _inflection(word, x) and (level > 1 or key(x) != key(word)):
             found[x] = level
     return sorted(found, key=lambda x: (-found[x], x))
+
+
+@lru_cache(maxsize=1)
+def _unaccented() -> frozenset:
+    return frozenset(_folded(w) for w in _words())
+
+
+def _is_known(word: str) -> bool:
+    """Whether the counts have the word, as it is, with other accents, or in the letters of before the 19th century ("palauras", "ſeruo"),
+    which they barely cover."""
+    if _folded(word) in _unaccented() or re.search("[ſẽĩũỹʼ]", word):
+        return True
+    known = _words()
+    return any(w in known for w in (re.sub("aõ$", "ão", word), re.sub(f"u(?=r?[{_VOWELS}])", "v", word), re.sub(f"^v(?=[^{_VOWELS}])", "u", word),
+                                    re.sub("(?<=[aeiou])i(?=[aeou])", "j", word)))
 
 
 def period_spelling(text: str) -> dict:
@@ -119,10 +135,9 @@ def period_spelling(text: str) -> dict:
         w = m.group(0)
         if not w.islower() or w in in_use or any(w == s["word"] for s in not_found):
             continue
-        kind = known.get(w, known.get(re.sub("aõ$", "ão", w), ("",)))[0]
-        if kind == "period":
+        if known.get(w, known.get(re.sub("aõ$", "ão", w), ("",)))[0] == "period":
             in_use.append(w)
-        elif not kind and len(w) >= 4 and (near := _near(w)):
+        elif len(w) >= 4 and not _is_known(w) and (near := _near(w)):
             not_found.append({"word": w, "near": near[:3]})
     return {"in_use": in_use, "not_found": not_found, "basis": _BASIS}
 
