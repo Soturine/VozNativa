@@ -40,3 +40,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 26/12/2026: rodada aberta sobre o registro da v0.44, `ad65237`.
 - 26/12/2026: primeira tentativa, `9f9b5a5`: 137 textos em vez dos 300 previstos; sem amostra para o critério 1.
 - 26/12/2026: segunda tentativa, mesmo código, 760 textos científicos (`0d4502a`): passou.
+- 26/12/2026: CI manual [#170](https://github.com/Soturine/VozNativa/actions/runs/51938440342) sobre `cc08f84`: 8 de 8. Suíte local: 2.150 testes, 3 pulados.
