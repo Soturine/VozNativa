@@ -81,7 +81,7 @@ def run(args) -> dict:
                     if name == "Skill":
                         skill_invoked = True
                     tools.append({"tool": name, "input": (inp.get("command") or inp.get("skill") or
-                                                          inp.get("file_path") or "")[:300]})
+                                                          inp.get("file_path") or "")[:1000]})
                     by_id[block.get("id")] = tools[-1]
         if ev.get("type") == "result":
             final = ev
@@ -111,8 +111,8 @@ def _tree_hash(path: Path) -> str:
     import hashlib
     h = hashlib.sha256()
     for p in sorted(path.rglob("*")):
-        if p.is_file():
-            h.update(str(p.relative_to(path)).encode())
+        if p.is_file() and "__pycache__" not in p.parts:      # written by the session itself, not part of the Skill
+            h.update(p.relative_to(path).as_posix().encode())
             h.update(p.read_bytes())
     return h.hexdigest()
 

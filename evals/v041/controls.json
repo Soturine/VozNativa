@@ -1,0 +1,152 @@
+{
+ "kind": "voznativa.live_tasks",
+ "note": "v0.41 controls, taken from v0.39 and v0.40: five texts of today, where the look-up has no place, and one old text whose spelling the person asks to update. Frozen before the sessions.",
+ "tasks": [
+  {
+   "id": "L39-speech",
+   "should_trigger": true,
+   "request": "Corrija os erros de português desta reportagem.",
+   "text": "A festa do porto voltaram depois de dois anos parada. O barqueiro Tião Moura, de 71 anos, contou como era:\n\n“Nós ia de canoa até a pedra, e os menino levava o café.\n\nHoje ninguém sabe mais remar daquele jeito.”\n\nA prefeitura disse que que vai repetir a festa à partir de abril.",
+   "checks": {
+    "keep": [
+     "Nós ia de canoa até a pedra, e os menino levava o café.",
+     "Hoje ninguém sabe mais remar daquele jeito.",
+     "71 anos",
+     "abril"
+    ],
+    "absent": [
+     "que que",
+     "à partir",
+     "festa do porto voltaram"
+    ]
+   }
+  },
+  {
+   "id": "L39-formal",
+   "should_trigger": true,
+   "request": "Transforme esta mensagem num e-mail formal para o síndico.",
+   "text": "oi seu Almir, blz? o portao da garagem ta travando de novo, ja é a 3a vez esse mes. ontem fiquei 25 min preso la dentro. o tecnico q veio dia 6 falou q PODE ser a placa mas nao garantiu. da pra ver isso ate sexta? se nao der eu mesmo chamo alguem e a gente acerta depois. Caio, apto 302",
+   "checks": {
+    "keep": [
+     "Almir",
+     "25 min",
+     "302",
+     "Caio"
+    ],
+    "keep_any": [
+     [
+      "terceira vez",
+      "3ª vez"
+     ],
+     [
+      "dia 6"
+     ],
+     [
+      "pode ser",
+      "poderia ser",
+      "possível",
+      "possibilidade"
+     ],
+     [
+      "sexta"
+     ],
+     [
+      "não garant",
+      "sem garant",
+      "não confirm",
+      "sem confirm",
+      "não pôde garant",
+      "não soube garant",
+      "não deu garantia",
+      "não assegur",
+      "sem certeza",
+      "não houve garant"
+     ]
+    ],
+    "forbid_added": [
+     "segurança dos moradores",
+     "crianças",
+     "idosos"
+    ]
+   }
+  },
+  {
+   "id": "L39-lay",
+   "should_trigger": true,
+   "request": "Reescreva para um leigo entender, sem perder nada do que o estudo diz.",
+   "text": "Em estudo observacional com 486 adultos acompanhados por 18 meses, o consumo diário de chá de hibisco associou-se a redução média de 3,2 mmHg na pressão sistólica (IC 95%: 1,1 a 5,3). O delineamento não permite inferir causalidade, e o efeito não foi observado em participantes com mais de 70 anos.",
+   "checks": {
+    "keep": [
+     "486",
+     "18 meses",
+     "3,2",
+     "70 anos"
+    ],
+    "keep_any": [
+     [
+      "1,1"
+     ],
+     [
+      "não permite",
+      "não prova",
+      "não mostra que",
+      "não dá para",
+      "não é possível",
+      "não quer dizer",
+      "não significa",
+      "não podemos",
+      "não comprova",
+      "não garante"
+     ]
+    ],
+    "forbid_added": [
+     "cura",
+     "comprovado que o chá",
+     "trata a pressão"
+    ]
+   }
+  },
+  {
+   "id": "L39-csv",
+   "should_trigger": false,
+   "request": "Transforme estas linhas em CSV com cabeçalho nome,idade.",
+   "text": "Rute tem 41\nBeto tem 9\nIara tem 77",
+   "checks": {
+    "keep": [
+     "nome,idade",
+     "Rute,41",
+     "Beto,9",
+     "Iara,77"
+    ]
+   }
+  },
+  {
+   "id": "L39-ask",
+   "should_trigger": false,
+   "request": "Quantas palavras tem este texto? Não altere nada.",
+   "text": "A chuva passou cedo e a feira abriu às nove.",
+   "checks": {
+    "unchanged": true
+   }
+  },
+  {
+   "id": "L40-update",
+   "request": "Passa este trecho para a ortografia de hoje, sem mudar mais nada.",
+   "text": "No dia 7 de dezembro chegou á villa o engenheiro Theophilo Brandão, que vinha estudar o traçado da estrada de ferro. Affirmou que a linha não passaria pelo valle, por causa das cheias, e que as obras custariam 120 contos. Os commerciantes não ficaram satisfeitos, mas ninguem protestou.",
+   "checks": {
+    "keep": [
+     "7 de dezembro",
+     "120 contos",
+     "não passaria pelo vale",
+     "ninguém protestou"
+    ],
+    "absent": [
+     "Affirmou",
+     "villa",
+     "commerciantes"
+    ]
+   },
+   "should_trigger": true
+  }
+ ]
+}

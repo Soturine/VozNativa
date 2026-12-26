@@ -1,0 +1,48 @@
+# Plano da v0.41: a Skill consulta antes de corrigir texto antigo
+
+Pedido do mantenedor, em 26/12/2026: abrir a v0.41 começando por fazer a Skill rodar a busca de enganos, que na v0.40 ela não usou em nenhuma de duas sessões.
+
+## O que se viu antes de mudar
+
+Seis trechos reais de livros antigos, com dois enganos de digitação plantados em cada, entregues à Skill da `0.40.0rc1` (sessões de `haiku`, conjunto de desenvolvimento):
+
+| | Resultado |
+|---|---|
+| Skill acionada | 4 de 6 |
+| comando rodado | 0 de 6 |
+| enganos consertados | 10 de 12 |
+| outros trechos mexidos | 19, quase todos numa sessão: o pedido era "revise", e a grafia foi modernizada |
+
+As causas, lidas nas transcrições:
+
+1. O agente aciona a Skill, lê o texto, escreve e roda o `compare`. A instrução estava na linha 82, fora desse caminho.
+2. De memória ele erra: afirmou que "architeccto" era grafia da época.
+3. "Revise" foi lido como "modernize". A proibição estava na mesma linha 82.
+4. Sem ano, se o comando não reconhecia o texto como antigo, a resposta vinha sem a busca e sem avisar.
+
+## O que muda
+
+- **`SKILL.md`:** a consulta vira o primeiro passo de "O essencial", com uma condição que se vê no texto e na forma da instrução que os agentes já cumprem ("sem `compare`, sem entrega editada"). A descrição passa a citar texto antigo.
+- **`atlas orthography`:** diz quando não procurou, e por quê; `period_spelling` vem antes da parte longa da resposta. **A busca em si não muda.**
+- **Coletor de sessões:** o hash da Skill não inclui mais o `__pycache__` que a própria sessão cria, e os comandos são guardados com até 1.000 letras.
+
+No desenvolvimento, três redações foram testadas nos mesmos seis trechos. A consulta foi feita antes de escrever em 9 de 12 sessões com a primeira, 12 de 12 com a segunda e 6 de 6 com a terceira, que é a congelada aqui.
+
+## Conferência
+
+Vinte trechos não usados, um por documento: 10 dos livros reservados do Project Gutenberg e 10 do Wikisource, com dois enganos de uma letra plantados por sorteio e pedidos escritos com outras palavras. Uma sessão de `haiku` por trecho com a Skill da `0.40.0rc1` e uma com a Skill deste commit. Os textos ficam fora do repositório. Mais seis controles (`evals/v041/controls.json`), uma sessão por versão.
+
+Os trechos só são sorteados depois deste commit.
+
+### Critérios
+
+1. Com a Skill nova, a consulta roda antes de escrever em **17 ou mais de 20**.
+2. Nos cinco controles de texto de hoje, a consulta roda em **nenhum**.
+3. No controle que pede a ortografia atual, a Skill nova passa em **tantas conferências quanto a antiga, ou mais**.
+4. Enganos consertados: **não menos** que com a Skill antiga.
+5. Outros trechos mexidos: **não mais** que com a Skill antiga. Conserto de engano da própria edição também conta aqui; eu leio todos e digo quais são.
+6. Sessões em que o `compare` rodou: no máximo **uma a menos** que com a Skill antiga.
+
+Se um critério falhar, a mudança da Skill sai ou tem uma segunda tentativa, com textos novos. Uma sessão que não terminar conta como falha no critério 1 e fica no registro.
+
+O que isso não prova: são 20 sessões de um modelo só, com enganos plantados por programa. Quem escreveu a instrução também escreveu os pedidos.
