@@ -35,3 +35,14 @@ As conferências mecânicas contam por trecho, e três das cinco faltas são da 
 O resumo falhou por uma lacuna do produto. O motor já trata o que o pedido de encurtar deixa de fora como pergunta, e não como reprovação, desde a v0.11. O comando `compare`, que o agente usa, não tinha como receber esse pedido. Agora tem: `--shorten-request`. **O que mudou de valor continua reprovando, e nada disso aprova um texto** (`evals/test_v039_shorten_request.py`).
 
 Fixado antes das sessões: duas tarefas novas de corte (`evals/v039/live_tasks_2.json`), com a Skill de antes e a de agora, uma sessão cada. Conto as conferências mecânicas, o tamanho do texto entregue e se a opção foi usada. É descritivo: quatro sessões não provam ganho.
+
+### Resultado do segundo conjunto
+
+| | Skill de antes | Skill de agora |
+|---|---|---|
+| ata em três linhas | 44 palavras; `compare` disse `fail`, e o agente explicou por conta própria que eram omissões pedidas | 41 palavras; usou a opção, `review_required` sem item crítico, e contou o que saiu |
+| cartaz de até 40 palavras | 39 palavras; **a Skill não foi acionada** e nada foi comparado | igual |
+
+Os dois textos de cada tarefa são bons, e as conferências mecânicas empatam (15 de 17; as duas faltas são "menores de 16" e "chuva" com maiúscula). **A opção não melhorou o texto: melhorou a resposta**, que deixou de contrariar o próprio agente. É o que se pode dizer com quatro sessões.
+
+Somando os dois conjuntos, a Skill foi acionada em **8 de 10** pedidos de texto e em nenhum dos 2 alheios. "Encurta isso para caber num cartaz" não a acionou, nas duas vezes. A descrição não muda por causa disso: na v0.24, uma descrição mais larga acionou a Skill onde não devia.
