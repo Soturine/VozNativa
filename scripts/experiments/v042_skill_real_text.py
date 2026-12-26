@@ -67,6 +67,10 @@ PHRASES = {
                        "Escreve um comunicado breve para os funcionários com base nisto.", "Manda isto para a família num recado curto."),
               "short": ("Resume isto em um parágrafo só.", "Me diz em poucas frases o que aconteceu.", "Faz uma versão curta desta notícia para o boletim interno.",
                         "Condensa este texto em umas cinco linhas.")},
+    "dev6": {"mail": ("Escreve um e-mail enxuto para o conselho da escola sobre isto.", "Passa isto para um colega em poucas linhas.",
+                      "Prepara um e-mail breve para os associados do sindicato com esta notícia.", "Quero avisar a minha turma disto, faz um recado curto."),
+             "short": ("Diz o essencial desta notícia em um parágrafo.", "Reduz este texto à metade.", "Preciso disto bem mais curto para ler no rádio.",
+                       "Tira o que não é importante e me devolve um texto curto.")},
 }
 
 
@@ -102,7 +106,7 @@ def draw(split: str, each: int, seed: int, out: Path, kinds: list[str], exclude:
     for kind in kinds:
         source, (low, high), *requests = KINDS[kind]
         said = PHRASES[split][kind] if split in PHRASES else (requests[split == "conf"],)
-        rows = [r for r in pool(source, split.rstrip("2345"), low, high) if r[0] not in used]
+        rows = [r for r in pool(source, split.rstrip("23456"), low, high) if r[0] not in used]
         for n, (key, text) in enumerate(rng.sample(rows, each)):
             used.add(key)
             tasks.append({"id": f"{kind}-{sum(t['kind'] == kind for t in tasks) + 1:02}", "kind": kind, "source": key,

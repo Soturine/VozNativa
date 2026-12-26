@@ -59,6 +59,20 @@ class OneNewValue(unittest.TestCase):
         alone = compare(source, "A prefeitura abriu vagas em creches em 2024 e 2024.", omission_allowed=True)
         self.assertEqual(alone["status"], "review_required")  # as before v0.47
 
+    def test_a_value_of_the_source_put_among_the_words_of_another(self):
+        source = ("Das 3 milhões de doses que o governo comprou, um pouco mais de 2 milhões chegaram ontem ao porto de Itaguari. "
+                  '"Até setembro, 160 milhões de pessoas devem receber uma dose", disse a ministra Dalva Nogueira em visita ao Conselho Tutelar.')
+        right = "Das 3 milhões de doses, pouco mais de 2 milhões chegaram ao porto. Até setembro, 160 milhões de pessoas devem receber uma dose."
+        self.assertEqual(compare(source, right, omission_allowed=True)["status"], "review_required")
+        wrong = compare(source, right.replace("mais de 2 milhões", "mais de 3 milhões"), omission_allowed=True)
+        self.assertIn(("span_missing", "2 milhões"), found(wrong, "critical"))
+
+    def test_one_figure_has_nothing_to_round(self):
+        source = "A cidade tem mais de 9 milhões de veículos, segundo a Secretaria de Trânsito e o Instituto de Estudos do bairro da Lapa."
+        for new, status in (("10 milhões", "fail"), ("9 milhões", "review_required")):
+            with self.subTest(new):
+                self.assertEqual(compare(source, f"A cidade tem mais de {new} de veículos.", omission_allowed=True)["status"], status)
+
     def test_a_value_of_the_same_kind_that_left_may_have_been_replaced(self):
         for old, new, kept in (("340 vagas", "430 vagas", "340"), ("12 de março", "21 de março", "12 de março"), ("segunda-feira", "terça-feira", "segunda-feira")):
             with self.subTest(new):

@@ -39,3 +39,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 ## Log
 
 - 26/12/2026: rodada aberta sobre o registro da v0.46, `2337756`.
+- 26/12/2026: primeira tentativa, `70791f2`: 62 → 37 textos reprovados, mas duas alterações plantadas escaparam (critério 3). Segunda tentativa congelada com os mesmos limites.

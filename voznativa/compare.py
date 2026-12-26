@@ -113,7 +113,7 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = (), omis
     issues += [i for i in _spelling_regime_issues(written, candidate) if i["code"] != "spelling_modernized" or all(u["code"] != i["code"] for u in updated or [])]
     issues = _discourse_issues(original, candidate, issues)
     if omission_allowed and len(candidate.split()) < len(original.split()):
-        issues = _omission_under_request(_precision_reduced(issues, original, candidate))
+        issues = _omission_under_request(_precision_reduced(issues, original, candidate), src, out)
     if back:
         issues = [_as_written(i, original, written, back, candidate) for i in issues]
     issues += updated or []
@@ -145,8 +145,9 @@ def _key_value(issue: dict) -> tuple[str, Decimal] | None:
 
 def _coarsens(value: Decimal, reduced: Decimal) -> bool:
     """``reduced`` is ``value`` rounded to the nearest, or truncated, at a coarser place than ``value``
-    has: 1247 -> 1200, 1000 or 1250; 3.2 -> 3; 12.4 -> 12. Not 1300 (neither), 1248 (as precise)."""
-    if reduced == value or reduced <= 0 or value <= 0:
+    has: 1247 -> 1200, 1000 or 1250; 3.2 -> 3; 12.4 -> 12. Not 1300 (neither), 1248 (as precise), nor
+    9 -> 10 (v0.47: one figure has nothing to round)."""
+    if reduced == value or reduced <= 0 or value <= 0 or len(value.normalize().as_tuple().digits) < 2:
         return False
     place = Decimal(1).scaleb(reduced.normalize().as_tuple().exponent)
     if value % place == 0:      # the original is already as coarse: another value, not a reduction
@@ -188,7 +189,24 @@ def _precision_reduced(issues: list[dict], original: str, candidate: str) -> lis
     return result
 
 
-def _omission_under_request(issues: list[dict]) -> list[dict]:
+def _value_took_its_place(lost: dict, src, out) -> bool:
+    """Whether another value of the source now stands among the words of the one that left: "2 milhões chegaram ontem" ->
+    "3 milhões chegaram ontem", when the source also says "3 milhões de doses" (v0.47)."""
+    kind = next((k for k in (_AMOUNTS, _MOMENTS) if lost.get("type") in k), None)
+    if kind is None:
+        return False
+    was = [_words_beside(src.text, s) for s in src.spans if s.key == lost.get("key")]
+    for s in out.spans:
+        own = [_words_beside(src.text, t) for t in src.spans if t.key == s.key]
+        if s.type in kind and own and was:
+            here = _words_beside(out.text, s)
+            there = max(len(here & w) for w in was)
+            if there > 1 and there > max(len(here & w) for w in own):
+                return True
+    return False
+
+
+def _omission_under_request(issues: list[dict], src, out) -> list[dict]:
     """v0.11 (V011-GAP-22, prospective P11): under a mode contract that allows omission, a span left out is a
     question (does the request cover it?), not a proven violation. When the candidate adds or changes an amount or
     a moment ("1931" -> "1932", "3 anos" -> "4 anos"), a lost span of the same kind may have been replaced and keeps
@@ -203,10 +221,12 @@ def _omission_under_request(issues: list[dict]) -> list[dict]:
     if None in changed:
         return issues
     # beside something new, a value said once more than in the source ("2023 e 2024" -> "2024 e 2024") may also stand for another
-    if changed or any(i.get("rewording") in ("value_from_a_quotation", "name_in_another_form", "blank_to_fill") for i in issues):
+    news = bool(changed) or any(i.get("rewording") in ("value_from_a_quotation", "name_in_another_form", "blank_to_fill") for i in issues)
+    if news:
         changed |= {kind(i) for i in issues if i["code"] == "span_repeated" or i.get("rewording") == "repeated_source_value"} - {None}
     return [dict(i, severity="major", rewording="omission_under_request")
-            if i["code"] == "span_missing" and i["severity"] == "critical" and kind(i) not in changed else i for i in issues]
+            if i["code"] == "span_missing" and i["severity"] == "critical" and kind(i) not in changed
+            and not (news and _value_took_its_place(i, src, out)) else i for i in issues]
 
 
 # v0.10 CP6 (V010-GAP-05, rest of V09-GAP-07): two coordinated actions, "foi revisado e enviado",
