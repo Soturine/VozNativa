@@ -190,16 +190,23 @@ def _precision_reduced(issues: list[dict], original: str, candidate: str) -> lis
 
 def _omission_under_request(issues: list[dict]) -> list[dict]:
     """v0.11 (V011-GAP-22, prospective P11): under a mode contract that allows omission, a span left out is a
-    question (does the request cover it?), not a proven violation. Only a pure omission: when the candidate
-    adds or changes any span ("1931" -> "1932", "3 anos" -> "4 anos", a new name), it is not a condensation
-    and every lost span keeps its severity; nor is a text that is not shorter (the caller checks: a value
+    question (does the request cover it?), not a proven violation. When the candidate adds or changes an amount or
+    a moment ("1931" -> "1932", "3 anos" -> "4 anos"), a lost span of the same kind may have been replaced and keeps
+    its severity (v0.47: before, every lost span did, and one new number made the names left out failures). Anything
+    else added (a new name, a quotation) is not a condensation and every lost span keeps its severity; nor is
+    a text that is not shorter a condensation (the caller checks: a value
     replaced by a word the ledger does not extract leaves only a "missing" span). The judge must still justify
     each omission with a quoted basis in the request (judge.validate); without a judge the result is review."""
-    changed = any(i["code"] == "span_added" and i["severity"] != "info" and not i.get("rewording") for i in issues)
-    if changed:
+    def kind(issue):
+        return next((k for k in (_AMOUNTS, _MOMENTS) if issue.get("type") in k), None)
+    changed = {kind(i) for i in issues if i["code"] == "span_added" and i["severity"] != "info" and not i.get("rewording")}
+    if None in changed:
         return issues
+    # beside something new, a value said once more than in the source ("2023 e 2024" -> "2024 e 2024") may also stand for another
+    if changed or any(i.get("rewording") in ("value_from_a_quotation", "name_in_another_form", "blank_to_fill") for i in issues):
+        changed |= {kind(i) for i in issues if i["code"] == "span_repeated" or i.get("rewording") == "repeated_source_value"} - {None}
     return [dict(i, severity="major", rewording="omission_under_request")
-            if i["code"] == "span_missing" and i["severity"] == "critical" else i for i in issues]
+            if i["code"] == "span_missing" and i["severity"] == "critical" and kind(i) not in changed else i for i in issues]
 
 
 # v0.10 CP6 (V010-GAP-05, rest of V09-GAP-07): two coordinated actions, "foi revisado e enviado",
@@ -563,6 +570,9 @@ def _span_issues(src, out) -> list[dict]:
 # v0.11 A-19 (labelled live outputs, AUDIT): a critical span alert is also raised when the
 # same content changes only in form. Each class below names the change; content changes
 # keep their severity. ``rewording`` says which class demoted an alert.
+_AMOUNTS = frozenset({"number", "quantity", "money", "percent", "ordinal", "version"})
+_MOMENTS = frozenset({"date", "time", "weekday", "relative_time"})
+_VALUES = _AMOUNTS | _MOMENTS
 _ROMAN = re.compile(r"M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})")
 _ROMAN_VALUES = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}
 
@@ -610,11 +620,14 @@ def _spelling_key(name: str) -> str:
     return re.sub(r"(\w)\1+", r"\1", key)
 
 
+_NAME_RUN = re.compile(r"[A-ZÀ-Ý][\wÀ-ÿ]+(?:\s+(?:(?:de|da|do|das|dos|em|e|para)\s+)?[A-ZÀ-Ý][\wÀ-ÿ]+)+")
+
+
 def _acronym_runs(text: str) -> set[str]:
     """Initials of each run of capitalised words, connectors skipped
     ("Biblioteca Virtual em Saúde" -> "BVS")."""
     runs = set()
-    for run in re.finditer(r"[A-ZÀ-Ý][\wÀ-ÿ]+(?:\s+(?:(?:de|da|do|das|dos|em|e|para)\s+)?[A-ZÀ-Ý][\wÀ-ÿ]+)+", text):
+    for run in _NAME_RUN.finditer(text):
         initials = "".join(w[0] for w in run.group(0).split() if w[0].isupper())
         runs.add(fold(initials))
     return runs
@@ -623,7 +636,7 @@ def _acronym_runs(text: str) -> set[str]:
 def _acronym_words(text: str, acronym: str) -> set[str]:
     """Folded words of the capitalised runs of ``text`` whose initials spell ``acronym``."""
     found = set()
-    for run in re.finditer(r"[A-ZÀ-Ý][\wÀ-ÿ]+(?:\s+(?:(?:de|da|do|das|dos|em|e|para)\s+)?[A-ZÀ-Ý][\wÀ-ÿ]+)+", text):
+    for run in _NAME_RUN.finditer(text):
         if fold("".join(w[0] for w in run.group(0).split() if w[0].isupper())) == fold(acronym):
             found |= {fold(w) for w in run.group(0).split()}
     return found
@@ -720,6 +733,45 @@ def _across_paragraphs_issues(src, out, known: list[dict]) -> list[dict]:
     return issues
 
 
+_ORDINALS = "primeir segund terceir quart quint sext setim oitav non decim".split()
+_STATES = dict(p.split(":") for p in (
+    "AC:Acre,AL:Alagoas,AP:Amapá,AM:Amazonas,BA:Bahia,CE:Ceará,DF:Distrito Federal,ES:Espírito Santo,GO:Goiás,MA:Maranhão,MT:Mato Grosso,"
+    "MS:Mato Grosso do Sul,MG:Minas Gerais,PA:Pará,PB:Paraíba,PR:Paraná,PE:Pernambuco,PI:Piauí,RJ:Rio de Janeiro,RN:Rio Grande do Norte,"
+    "RS:Rio Grande do Sul,RO:Rondônia,RR:Roraima,SC:Santa Catarina,SP:São Paulo,SE:Sergipe,TO:Tocantins,EUA:Estados Unidos,"
+    "ONU:Nações Unidas").split(","))
+_OF_A_PLACE = r"(?:an[oa]|en[oa]|in[oa]|ens[e]|[eê]s|es[ae]|eir[oa])s?"
+
+
+def _name_said_otherwise(name: str, source: str) -> str | None:
+    """What the source has in the place of a name it does not have: the full form of an acronym ("SP": "São Paulo", "PF":
+    "Polícia Federal"), another spelling ("Ancelotti": "Ancelloti") or the word for who comes from there ("Chile": "chileno")."""
+    if name.isupper():
+        if name in _STATES:
+            return _STATES[name] if contains_word(source, _STATES[name]) else None
+        return next((run for run in (m.group(0) for m in _NAME_RUN.finditer(source))
+                     if fold("".join(w[0] for w in run.split() if w[0].isupper())) == fold(name)), None)
+    if same := next((w for w in re.findall(r"(?<!\w)[A-ZÀ-Ý][^\W\d_]+", source) if len(w) > 4 and _spelling_key(w) == _spelling_key(name)), None):
+        return same
+    root = fold(name).rstrip("aeo")
+    if len(root) < 4 or " " in name:
+        return None
+    return next((m.group(0) for m in re.finditer(r"(?<!\w)[^\W\d_]+", source)
+                 if m.group(0).islower() and re.fullmatch(re.escape(root) + "i?" + _OF_A_PLACE, fold(m.group(0)))), None)
+
+
+def _in_brackets(text: str, at: int) -> bool:
+    line = text[text.rfind("\n", 0, at) + 1:at]
+    return line.rfind("[") > line.rfind("]") and "]" in text[at:].split("\n", 1)[0]
+
+
+def _words_beside(text: str, span) -> set[str]:
+    """The content words and the other numbers within four words of a value, on either side of it, in the same sentence."""
+    before = re.split(r"[.!?;]\s", text[:span.start])[-1].split()[-4:]
+    after = re.split(r"[.!?;](?:\s|$)", text[span.end:])[0].split()[:4]
+    near = " ".join(before + after)
+    return set(content_stems(near)) | set(re.findall(r"\d[\d.,]*\d|[a-zµ]+/[a-z]+", near))
+
+
 def _span_forms(issues: list[dict], src, out) -> list[dict]:
     """Demote span alerts whose content is kept in another form:
 
@@ -772,6 +824,46 @@ def _span_forms(issues: list[dict], src, out) -> list[dict]:
                 demote(j, "major", "numeral_form")
                 break
 
+    # v0.47: "1ª rodada" for "primeira rodada", or the reverse: the same place in the order, in figures or in words
+    for k in missing + added:
+        item = result[k]
+        if item.get("type") != "ordinal" or not (m := re.fullmatch(r"(\d{1,2})([ºª°oa])", item.get("text") or "")) or not 1 <= int(m.group(1)) <= 10:
+            continue
+        word = _ORDINALS[int(m.group(1)) - 1] + ("a" if m.group(2) in "ªa" else "o")
+        more, less = (out.text, src.text) if item["code"] == "span_missing" else (src.text, out.text)
+        if len(re.findall(rf"(?<!\w){word}(?!\w)", fold(more))) > len(re.findall(rf"(?<!\w){word}(?!\w)", fold(less))):
+            demote(k, "major", "numeral_form")
+
+    # v0.47: a quotation is one span, so a value it states ("Pelo menos 58 famílias esperam") was "not in the source" when the
+    # candidate tells it in its own words. It is there, if some word next to it came along ("340 vagas" -> "58 vagas" is a
+    # change, whatever is quoted elsewhere): whether it still says the same is the question.
+    fresh = {result[j]["key"] for j in added if result[j].get("type") in _VALUES and "key" in result[j] and not result[j].get("rewording")}
+    quoted = [(s.key, _words_beside(src.text[a + 1:b - 1], s)) for a, b in quotations(src.text) if fresh
+              for s in spans_mod.extract(src.text[a + 1:b - 1], include_entities=False) if s.key in fresh]
+    elsewhere = set()  # a value quoted about something else
+    for j in added:
+        key = result[j].get("key")
+        beside = [stems for k, stems in quoted if k == key]
+        if key not in fresh or not beside:
+            continue
+        if not all(any(stems & _words_beside(out.text, s) for stems in beside) for s in out.spans if s.key == key):
+            if re.search(r"\d", result[j]["text"]):  # "os dois" may only refer back to two people
+                elsewhere.add(j)
+        else:
+            demote(j, "major", "value_from_a_quotation",
+                   message=f"{result[j]['type']} '{result[j]['text']}' is in the source only inside a quotation; check that it says the same here")
+
+    # v0.47: "SP" for the source's "São Paulo", "Chile" for its "chileno" and "[Cargo]", a blank left for the person, are not
+    # names somebody made up, so they do not keep every cut a failure. They are still questions.
+    for j in added:
+        if result[j].get("type") != "entity" or result[j].get("rewording"):
+            continue
+        name = result[j]["text"]
+        if said := _name_said_otherwise(name, src.text):
+            demote(j, "major", "name_in_another_form", message=f"'{name}' is not in the source, which has '{said}'; check that it is the same")
+        elif all(_in_brackets(out.text, a) for a, _ in _whole_word_matches(out.text, name)):
+            demote(j, "major", "blank_to_fill", message=f"'{name}' is in a blank between brackets; it has to be filled in before the text is used")
+
     # v0.11 (prospective P16): "Chegando o filho a esta idade" -> "Aos oito": the candidate repeats a value
     # the source states ("oito anos"), resolving a reference. A number added with a value the source has is
     # a question, not a new fact, unless another value went missing (then it may be a substitution).
@@ -779,7 +871,7 @@ def _span_forms(issues: list[dict], src, out) -> list[dict]:
     numeric = ("number", "quantity", "money", "percent")
     for j in added:
         item = result[j]
-        if item.get("type") != "number" or item.get("rewording") or item["severity"] != "critical":
+        if item.get("type") != "number" or item.get("rewording") or item["severity"] != "critical" or j in elsewhere:
             continue
         value = _text_values(item.get("text") or "")
         lost = set().union(*[_text_values(result[i].get("text") or "") for i in missing
@@ -2660,6 +2752,8 @@ _REWORDING_QUESTIONS = {
     "added_in_gloss": "a negação dentro da glosa explica o mesmo fato ou acrescenta outro?",
     "antonym_with_negation": "o antônimo negado diz o mesmo que o termo do original?",
     "spelling_variant": "é o mesmo nome com outra grafia, ou outra pessoa/lugar?",
+    "value_from_a_quotation": "o valor diz aqui o mesmo que na citação da fonte?",
+    "name_in_another_form": "o nome designa a mesma pessoa, o mesmo lugar ou o mesmo órgão que a fonte cita?",
     "acronym": "a sigla designa a mesma entidade e o leitor a entende sem a forma por extenso?",
     "numeral_form": "mesmo valor; a convenção (romano em nome de papa, rei, século) importa aqui?",
     "repeated_source_value": "o número acrescentado retoma um valor que o original já dá (\"esta idade\" -> "
