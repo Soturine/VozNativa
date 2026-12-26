@@ -24,7 +24,7 @@ from pathlib import Path
 from . import ledger as ledger_mod
 from . import spans as spans_mod
 from . import signals
-from .spans import HARD_TYPES, across_paragraphs, quotations
+from .spans import HARD_TYPES, UNITS, across_paragraphs, quotations
 from .text import STOPWORDS, canonical, contains_word, content_stems, fold, normalize_surface, stem, words
 
 _STOP_FOLDED = frozenset(fold(w) for w in STOPWORDS)
@@ -1766,6 +1766,9 @@ def _event_anchors(text: str) -> dict[str, set]:
         # the token is this verb; one shared stem is what `add` requires.
         if v.start in covered or v.end in covered or fold(v.form) in _STOP_FOLDED:
             continue
+        # v0.39 (C3): "mensais" and "hectares" end like verbs; a unit or a frequency is a value, compared as one
+        if fold(v.form) in UNITS or _semantic_classes()["qualifier_words"].get(fold(v.form), ("",))[0] == "frequency":
+            continue
         # A weak ending ("-o", "-e", "-a") accepted only from context reads "durante" as
         # "durantar" and "prazo" as "prazar": not an anchor.
         if all(a["source"] == "regular" and a["ending"] in WEAK_ENDINGS for a in v.analyses):
@@ -1842,6 +1845,18 @@ def _semantic_classes() -> dict:
                     phrases.append((re.compile(rf"(?<!\w){re.escape(key)}(?!\w)"), (name, g)))
                 else:
                     words[key] = (name, g)
+    count = len(data["qualifier_sets"]["frequency"])
+    for word, units in data["rates"].items():
+        if word == "_doc":
+            continue
+        hit = words.get(fold(word)) or ("frequency", count)
+        count += word.startswith("_")
+        said = "|".join(re.escape(fold(u)) for u in units)
+        # "ao dia 5", "ao mês de maio" and "a cada dia mais" are not rates
+        phrases.append((re.compile(rf"(?<!\w)(?:por|a cada|tod[oa]|tod[oa]s [oa]s|ao|a)\s(?:{said})(?!\w)"
+                                   r"(?!\s(?:\d|de\b|mais\b|menos\b|que\b|seguinte|anterior|passad|inteir|tod[oa]\b))"), hit))
+    closed = {name: [re.compile(rf"(?<![\w-])(?:{member})(?!\w)") for member in members]
+              for name, members in data["closed_values"].items() if name != "_doc"}
     events = {lemma: name for name, lemmas in data["event_classes"].items() for lemma in lemmas}
     governors = {lemma: name for name, lemmas in data["status_governors"].items() if not name.startswith("_")
                  for lemma in lemmas}
@@ -1849,6 +1864,7 @@ def _semantic_classes() -> dict:
              for form in items}
     return {"qualifier_words": words, "qualifier_phrases": phrases, "events": events, "governors": governors,
             "forms": forms,
+            "closed": closed,
             "noun_readings": frozenset(fold(w) for w in data["noun_readings"]["words"])}
 
 
@@ -1856,11 +1872,49 @@ _NOUN_CUES = frozenset(fold(w) for w in "o a os as um uma uns umas no na nos nas
                        "pelos pelas este esta esse essa aquele aquela seu sua meu minha nosso nossa num numa".split())
 
 
+# v0.39: the bar of a rate, after a unit or a value ("R$ 30/mês", "80 km/h", "5 mg/kg/dia"); "e/ou" and "9/6" are not one
+_BAR_RATE = re.compile(r"(?<=[\w²³%])\s?/\s?(?=(?:h|hora|min|minuto|s|seg|segundo|dia|semana|m[eê]s|ano|kg|g|mg|ml|l|ha|hectare|tonelada|t|"
+                       r"[kc]?m[²³23]?|habitante|pessoa)(?![\w-]))", re.I)
+# a month inside a date is already a value, compared there
+_DATED_MONTH = re.compile(r"\d{1,2}[º°]?\s+de\s+[^\W\d_]+|[^\W\d_]+\s+de\s+\d{4}", re.I)
+
+
+@lru_cache(maxsize=4096)
+def _closed_values(text: str) -> dict[str, dict[int, str]]:
+    """The members of closed sets a passage names: ``{set: {member: how it is written}}`` (v0.39)."""
+    low = " ".join(_BAR_RATE.sub(" por ", text).lower().split())
+    undated = _DATED_MONTH.sub(" ", low)
+    found = {}
+    for name, members in _semantic_classes()["closed"].items():
+        hits = {g: m.group(0) for g, pattern in enumerate(members)
+                if (m := pattern.search(undated if name == "month" else low))}
+        if hits:
+            found[name] = hits
+    return found
+
+
+def _closed_value_issues(s_text: str, o_text: str, s_near: str, o_near: str) -> list[dict]:
+    """``closed_value_changed`` (v0.39 C3): a month, a season, an ordinal, a cardinal point... gave its place to another one of
+    its set. "em agosto" -> "em maio" and "o primeiro lote" -> "o segundo lote" passed in silence."""
+    said, says = _closed_values(s_text), _closed_values(o_text)
+    issues = []
+    for name in sorted(said.keys() & says.keys()):
+        near_src, near_out = _closed_values(s_near).get(name, {}), _closed_values(o_near).get(name, {})
+        gone = [word for g, word in said[name].items() if g not in near_out]
+        new = [word for g, word in says[name].items() if g not in near_src]
+        if gone and new:
+            issues.append(_issue("closed_value_changed", "major",
+                                 f"'{gone[0]}' gave its place to '{new[0]}', another value of the same kind ({name})",
+                                 value_set=name, source_value=gone[0], candidate_value=new[0], source_sentence=s_text,
+                                 candidate_sentence=o_text))
+    return issues
+
+
 def _qualifiers(text: str) -> set[tuple[str, int]]:
     """(set, group) of the operational qualifiers in a sentence; a word that is
     also a noun is skipped after a determiner, a preposition or a number."""
     table = _semantic_classes()
-    tokens = [fold(t) for t in re.findall(r"[^\W_]+(?:-[^\W_]+)*", text)]
+    tokens = [fold(t) for t in re.findall(r"[^\W_]+(?:-[^\W_]+)*", _BAR_RATE.sub(" por ", text))]
     found = set()
     for k, token in enumerate(tokens):
         hit = table["qualifier_words"].get(token)
@@ -1909,6 +1963,7 @@ def _class_issues(src, out, alignment) -> list[dict]:
       candidate brings a different class ("assinou" -> "recebeu", "aprovou" ->
       "analisou"); a synonym in the same class is not a change, and a verb
       outside the classes abstains (``predicate_replaced`` stays info);
+    * ``closed_value_changed`` (v0.39): see ``_closed_value_issues``;
     * ``fact_status_changed``: the candidate adds a verb that turns the event
       into an intention, attempt, request or proposal ("concluiu" ->
       "pretende concluir", "pagou" -> "solicitou o pagamento").
@@ -1951,6 +2006,8 @@ def _class_issues(src, out, alignment) -> list[dict]:
             issues.append(_issue("qualifier_added", "major",
                                  f"the candidate adds a qualifier of kind '{name}' the original does not have",
                                  qualifier_set=name, **common))
+
+        issues += _closed_value_issues(s_text, o_text, s_near, o_near)
 
         e_src, e_out_near = _verb_classes(s_text, table["events"]), _verb_classes(o_near, table["events"])
         e_new = _verb_classes(o_text, table["events"]) - _verb_classes(s_near, table["events"])

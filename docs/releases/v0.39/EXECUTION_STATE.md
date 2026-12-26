@@ -30,7 +30,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | C0 | P0 | reconciliação: `main`, branches, PRs, issues, releases, CI | DONE | `main` `832bc1a`, nenhum PR nem issue aberto, CI #163 |
 | C1 | P0 | citação entre parágrafos no `compare` | regra congelada; falta a conferência | [PLAN.md](PLAN.md); `evals/test_v039_quotation_across_paragraphs.py` |
 | C2 | P0 | privacidade: o que sai em erro, log, relatório e subprocesso | DONE | 18 chamadas da linha de comando com segredos fictícios e falhas provocadas: um vazamento (erro de uso repetia a chave digitada), corrigido; `evals/test_v039_usage_error_secrets.py` |
-| C3 | P0 | invariantes por modo: números, unidades, nomes, negação, pontas do texto | READY | — |
+| C3 | P0 | invariantes por modo: números, unidades, nomes, negação, pontas do texto | regra congelada; falta a conferência | [PLAN_VALUES.md](PLAN_VALUES.md); `evals/test_v039_closed_values.py`; `scripts/experiments/v039_invariants.py` |
 | C4 | P1 | inventário das regras do `diagnose`: ação, contexto exigido, acerto medido | DONE | [DIAGNOSE_RULES.md](../../evaluation/DIAGNOSE_RULES.md), conferido por `evals/test_v039_rule_inventory.py` |
 | C5 | P1 | pesquisa de ferramentas e benchmark pareado | READY | — |
 | C6 | P1 | corpora e atlas: lacunas de 1929 a 1993, DF, conversa | READY | — |
