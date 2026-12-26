@@ -79,21 +79,18 @@ class SkillMatchesCli(unittest.TestCase):
             for flag in re.findall(r"(?<![\w-])(--[a-z][\w-]*)", re.sub(r"'[^']*'", "", line)):
                 self.assertIn(flag, known, f"README documents unknown flag {flag} for {name}")
 
-    def test_exit_code_table_matches_cli(self):
-        for code, status in re.findall(r"^\| (\d) \| `([a-z_]+)`", SKILL, re.M):
-            self.assertEqual(cli.EXIT_BY_STATUS[status], int(code), status)
-
-    def test_every_cli_status_is_in_the_exit_table(self):
-        # v0.11 semantic read: the test above checks the table against the CLI, never the other way, and passes
-        # with an empty table. Every status the CLI can return must be in a row with its code (`accepted_*`
-        # covers the accepted statuses).
-        rows = re.findall(r"^\| (\d) \| (`[^|]+)\|", SKILL, re.M)
-        self.assertGreaterEqual(len(rows), 4)
-        for status, code in cli.EXIT_BY_STATUS.items():
+    def test_the_status_table_and_the_cli_name_the_same_statuses(self):
+        # v0.43: the table lost its exit-code column (agents appended `; echo $?`, which hosts refuse), so it is read by `status`.
+        # Checked both ways: a table that lost a row, or that names a status the CLI does not return, fails (`accepted_*` covers those).
+        table = re.search(r"^\| Status \| O que fazer \|\n\|[-|]+\|\n((?:\|.*\n)+)", SKILL, re.M).group(1)
+        named = [n for row in table.splitlines() for n in re.findall(r"`([a-z_*]+)`", row.split("|")[1])]
+        fits = lambda name, status: re.fullmatch(name.replace("*", "[a-z_]+"), status)
+        for status in cli.EXIT_BY_STATUS:
             with self.subTest(status=status):
-                self.assertTrue(any(int(c) == code and any(re.fullmatch(name.replace("*", "[a-z_]+"), status)
-                                                           for name in re.findall(r"`([a-z_*]+)`", cell))
-                                    for c, cell in rows), status)
+                self.assertTrue(any(fits(n, status) for n in named), status)
+        for name in named:
+            with self.subTest(name=name):
+                self.assertTrue(any(fits(name, s) for s in cli.EXIT_BY_STATUS), name)
 
     def test_no_script_shadows_the_package(self):
         # scripts/voznativa.py shadowed the package for code run from scripts/ (found on Linux).
