@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.40.0rc1 — release candidate (2026-12-26; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.40/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `compare`: in a text with old spelling, a word and the same word in the spelling of today ("pharmacia", "hontem", "Brazil") are compared as one. The change is one question, `spelling_modernized` (`major`), with the pairs. It used to fail as a lost value or an invented name, or, when only accents changed ("ha remedio"), to say nothing. Quotations, protected terms, code and addresses keep their letters.
+- The Skill says what to do with that question.
+
+### Changed
+- `diagnose`: the plural-agreement warning ("os livro") is no longer given before a verb ("a guia os abriga"), a foreign plural or "aos poucos". **Adopted by the maintainer's decision:** in v0.38 it missed one criterion by one warning. It is still only a suggestion.
+
+### Fixed
+- `compare`: a name with "sh" in another spelling ("Shiva", "Siva") is a question again. A second function of the same name had hidden the first since v0.14.
+
+### Measured
+- Old spelling, 120 passages of documents not used before, words read and labelled first: of 54 where only the spelling changed and `compare` raised false alerts, 48 now get only the question. 924 of 1,015 updates are in it, and none of the 931 pairs it cites is another word. Planted errors still named: 173 of 174.
+- Text of today: 760 stored rewrites give identical reports. Offline campaign: 4,691 rows of ten sets already read, none lost.
+- Plural warning (v0.38): 149 of 170 false ones gone, 7 of 221 right ones lost.
+- Twelve live sessions on old texts: a tie, with and without the Skill.
+
+### Not included
+- Telling a typing slip from a period spelling ("coronnel", "abrio"): it found 72% of planted slips with about 3 suspicions per thousand words, but accused 1.4% of the spellings read, over the 1% limit.
+
 ## 0.39.0rc1 — release candidate (2026-12-25; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. There is no 0.38: its change failed the conference. This round is a consolidation, not one rule: queue in `docs/releases/v0.39/EXECUTION_STATE.md`, results in `AUDIT.md`, the cumulative promise matrix, now with fidelity mode by mode, in `PROMISE_MATRIX.md`. Every plan was frozen before its code, and every label before any count.

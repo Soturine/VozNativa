@@ -1175,7 +1175,8 @@ def _updated_spelling(original: str, candidate: str, protect) -> tuple[str, list
     pairs = list(dict.fromkeys(pairs))
     shown = ", ".join(f"{a} -> {b}" for a, b in pairs[:12]) + (f" and {len(pairs) - 12} more" if len(pairs) > 12 else "")
     return text, [_issue("spelling_modernized", "major",
-                         f"the spelling of an old text was updated ({shown}): restore it unless the request asks to update the spelling",
+                         f"the spelling of an old text was updated ({shown}): restore it, unless the request asks to update "
+                         "the spelling or the word was a slip",
                          words=sorted({a for a, _ in pairs}), pairs=[list(p) for p in pairs], rewording="spelling_updated")], back
 
 

@@ -127,3 +127,7 @@ Recomendo adotar.
 ## O3, fixada antes da primeira sessão
 
 Quatro pedidos sobre texto antigo inventado (`evals/v040/live_tasks.json`): consertar só enganos, só pontuar, atualizar a grafia e revisar sem dizer o quê. Três braços: Skill da v0.39, Skill de agora e sem Skill; uma sessão de `haiku` por braço. Conto as conferências mecânicas e leio os textos. É descritivo: 12 sessões não provam ganho.
+
+### Resultado da O3: empate
+
+12 sessões concluídas. As conferências mecânicas deram 39 de 39 em cada braço, e a Skill foi acionada nas 8 em que estava instalada. Lendo os textos: os três braços consertaram só "uvvas" e "bme", guardaram a grafia do anúncio e do diário e atualizaram o trecho pedido sem mudar valor nem negação. A Skill deixou "Theophilo" como estava, porque nome é da pessoa; sem ela, virou "Teófilo", com aviso. Nenhuma versão é melhor que a outra em quatro pedidos.

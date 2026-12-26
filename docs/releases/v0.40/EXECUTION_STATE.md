@@ -29,9 +29,10 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | P1 | P1 | regra de plural de `cf7188b` | DONE (decisão do mantenedor) | [AUDIT da v0.38](../v0.38/AUDIT.md#decisão-que-cabe-ao-mantenedor); `evals/test_v038_plural_agreement.py` |
-| O1 | P0 | `compare`: a mesma palavra em grafia antiga e nova | READY | [PLAN.md](PLAN.md) |
-| O2 | P1 | grafia atestada na época ou engano de digitação | READY | [PLAN.md](PLAN.md) |
-| O3 | P1 | Skill: conferir grafia de época antes de corrigir; sessões reais | READY | [PLAN.md](PLAN.md) |
+| O1 | P0 | `compare`: a mesma palavra em grafia antiga e nova | DONE (passou na primeira) | [PLAN.md](PLAN.md#resultado-da-o1-passou-na-primeira-tentativa) |
+| O2 | P1 | grafia atestada na época ou engano de digitação | FAILED (duas tentativas; saiu) | [PLAN.md](PLAN.md#resultado-da-segunda-tentativa-reprovou-no-critério-8-e-a-o2-saiu) |
+| O3 | P1 | Skill: grafia de época; sessões reais | DONE (empate) | [AUDIT.md](AUDIT.md) |
+| D3 | — | adotar a O2 de `f55b182` | decisão do mantenedor | [PLAN.md](PLAN.md#decisão-que-cabe-ao-mantenedor-d3) |
 | D2 | — | `compare` de `deadd4c` | não adotado | recomendação da [v0.39](../v0.39/AUDIT.md#decisões-que-cabem-ao-mantenedor) mantida |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.39/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
@@ -41,3 +42,6 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 26/12/2026: rodada aberta a partir de `main` `d61d201`. Regra de plural reaplicada sem conflito.
 - 26/12/2026: a leitura da carta de 1911 na v0.39 estava errada: "seos" e "abrio" são grafias atestadas (14 e 51 livros). Registro corrigido.
+- 26/12/2026: O1. Plano em `e156f0e`, código em `020c839`, rótulos em `0dc20b2`. Passou nos cinco critérios. O R9 foi refeito: a primeira execução foi descartada porque a pasta mudou enquanto ela rodava.
+- 26/12/2026: O2 reprovou nas duas tentativas (`020c839`, `f55b182`) e saiu em `6d2509c`; as listas ficaram com o que a O1 usa, e o resultado da O1 não mudou.
+- 26/12/2026: O3. 12 sessões, empate: 39 de 39 em cada braço.
