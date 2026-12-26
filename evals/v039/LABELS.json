@@ -1,0 +1,82 @@
+{
+ "kind": "voznativa.v039_labels",
+ "what": "passages listed by scripts/experiments/v027_quotes.py and read by the agent that wrote the rule (EXPLORATORY), before any version was measured on these sets; not a quotation: a mark was forgotten and prose, or somebody else's speech, was taken in; in_doubt: read as marked, and the count is also published without them; the listed text stays outside the repository",
+ "lists": [
+  {
+   "sets": [
+    "cross-voices-3"
+   ],
+   "read_on": "2026-12-25",
+   "listed": 111,
+   "sha256": "6de6343471efd9d0c7b5f75b96d3f0ec41c726902001c5a23b9d1825e9d4e18b",
+   "not_quotations": [
+    "xi-0004:761",
+    "xi-0006:538",
+    "xi-0007:328",
+    "xi-0009:490",
+    "xi-0010:1339",
+    "xi-0011:870",
+    "xi-0016:632",
+    "xi-0017:781",
+    "xi-0021:435",
+    "xi-0023:1788",
+    "xi-0026:526",
+    "xi-0027:646",
+    "xi-0029:1122",
+    "xi-0039:748",
+    "xi-0046:606",
+    "xi-0047:305",
+    "xi-0050:684",
+    "xi-0056:433",
+    "xi-0059:776",
+    "xi-0067:285",
+    "xi-0092:522",
+    "xi-0097:473",
+    "xi-0099:746"
+   ],
+   "in_doubt": [
+    "xi-0038:1687",
+    "xi-0054:545",
+    "xi-0057:996",
+    "xi-0069:878",
+    "xi-0085:947",
+    "xi-0095:525"
+   ]
+  },
+  {
+   "sets": [
+    "cross-source-3"
+   ],
+   "read_on": "2026-12-25",
+   "listed": 84,
+   "sha256": "cbc2cb5a402d8d5afcdb0b937281229d3d7ee850f36c8380499665e9a25bd2a6",
+   "not_quotations": [
+    "xz-0002:577",
+    "xz-0011:179",
+    "xz-0021:198",
+    "xz-0026:1552",
+    "xz-0031:0",
+    "xz-0038:233",
+    "xz-0052:80",
+    "xz-0055:652",
+    "xz-0081:153"
+   ],
+   "in_doubt": [
+    "xz-0016:440",
+    "xz-0036:277",
+    "xz-0056:122",
+    "xz-0082:137"
+   ]
+  },
+  {
+   "sets": [
+    "source-random-2"
+   ],
+   "read_on": "2026-12-25",
+   "listed": 5,
+   "sha256": "92997511060ba45708030c6c2bea738469419fac2de51ea25b66440fd533ddeb",
+   "not_quotations": [],
+   "in_doubt": []
+  }
+ ]
+}

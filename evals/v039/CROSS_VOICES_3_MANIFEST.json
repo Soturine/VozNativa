@@ -1,0 +1,819 @@
+{
+ "kind": "voznativa.corpus_manifest",
+ "source": "globalvoices-pt",
+ "license": "CC-BY-3.0",
+ "role": "targeted_holdout",
+ "attribution": "Global Voices em Português and its authors and translators, https://pt.globalvoices.org (CC BY 3.0); each item names its page",
+ "selection": {
+  "rule": "scripts/v039_build_conference_corpora.py cross-voices-3",
+  "before": "2026-12-01",
+  "seed": 7,
+  "target": 100,
+  "pool": 7906,
+  "with_the_form": 111,
+  "kept": 100,
+  "words": 28887
+ },
+ "items": [
+  {
+   "id": "xi-0001",
+   "post": 1470,
+   "url": "https://pt.globalvoices.org/2008/12/02/rd-do-congo-cartunistas-satirizam-a-politica-congolesa/",
+   "words": 81,
+   "band": "curto",
+   "sha256": "1bc7fae6bb5839364038247313e877f3bc52f028cfff037688571aea04637b0a"
+  },
+  {
+   "id": "xi-0002",
+   "post": 275,
+   "url": "https://pt.globalvoices.org/2007/08/25/russia-mamae-estamos-no-inferno/",
+   "words": 227,
+   "band": "medio",
+   "sha256": "cf0333d809d9b7eb3f27f5e5ba7531ec2ae076d1c7e8cb090261b064526c4a0e"
+  },
+  {
+   "id": "xi-0003",
+   "post": 36320,
+   "url": "https://pt.globalvoices.org/2012/11/07/investigacao-assassinato-sagar-runi-jornalistas/",
+   "words": 284,
+   "band": "medio",
+   "sha256": "622b75090d0584379d85050a85fb2e74d1bea24833c2f9a09eddd1b252f4ccde"
+  },
+  {
+   "id": "xi-0004",
+   "post": 1425,
+   "url": "https://pt.globalvoices.org/2008/10/28/ira-blogando-da-menor-escola-do-mundo/",
+   "words": 231,
+   "band": "medio",
+   "sha256": "9fdb8d472300c3b2296d5c6d8f355c5a09e7f1e9d0b97659e450b519a7f98319"
+  },
+  {
+   "id": "xi-0005",
+   "post": 1272,
+   "url": "https://pt.globalvoices.org/2008/09/03/arabia-saudita-sem-petroleo-de-graca-para-puff-diddy/",
+   "words": 238,
+   "band": "medio",
+   "sha256": "78b7b0a054e7bf60d0ed64046c95f47d54600ccd6b07e20ec76b3489a8566d06"
+  },
+  {
+   "id": "xi-0006",
+   "post": 123972,
+   "url": "https://pt.globalvoices.org/2026/11/25/os-esforcos-continuos-para-que-o-ecocidio-seja-reconhecido-pelo-tribunal-penal-internacional/",
+   "words": 248,
+   "band": "medio",
+   "sha256": "e48e06738844d17c13fe7620ce3a9574f47819c3a244fe645dfd3bbf146caa50"
+  },
+  {
+   "id": "xi-0007",
+   "post": 318,
+   "url": "https://pt.globalvoices.org/2007/09/01/feliz-dia-do-blogue-2007/",
+   "words": 141,
+   "band": "curto",
+   "sha256": "72ded12dda1c57280738ef9725d00a21147d023b0e3890ccc15e40e20bced463"
+  },
+  {
+   "id": "xi-0008",
+   "post": 1459,
+   "url": "https://pt.globalvoices.org/2008/11/29/mocambique-diferentes-formas-de-usar-camisinhas/",
+   "words": 247,
+   "band": "medio",
+   "sha256": "8fd43c001d99bbc2148032ebd10d536fbc3c81df10a678b38127e4046615b701"
+  },
+  {
+   "id": "xi-0009",
+   "post": 112390,
+   "url": "https://pt.globalvoices.org/2024/07/01/maja-milinkovic-a-cantora-que-mescla-o-fado-portugues-com-a-musica-sevdah-da-bosnia/",
+   "words": 208,
+   "band": "medio",
+   "sha256": "d75a9ac93d20e12206e22b1c980149f5c35b3d9c9d167d89815916331db7d4cc"
+  },
+  {
+   "id": "xi-0010",
+   "post": 62,
+   "url": "https://pt.globalvoices.org/2007/06/29/trinidad-e-tobago-guiana-o-plano-terrorista-do-jfk/",
+   "words": 375,
+   "band": "medio",
+   "sha256": "b77dccb576689679e92ad60a4357f088f20d4f704cb8335cc4d5d28d2392c1c7"
+  },
+  {
+   "id": "xi-0011",
+   "post": 63,
+   "url": "https://pt.globalvoices.org/2007/07/03/alberto-fujimori-preso-no-chile-concorrendo-no-japao-sonhando-com-o-peru/",
+   "words": 292,
+   "band": "medio",
+   "sha256": "523c671a5ef2b9fe19bfee9b9d258c9fd0275eb21f2bb95279f384423a9d121e"
+  },
+  {
+   "id": "xi-0012",
+   "post": 1414,
+   "url": "https://pt.globalvoices.org/2008/10/24/croacia-carro-bomba-mata-os-jornalistas-ivo-pukanic-e-niko-franjic/",
+   "words": 249,
+   "band": "medio",
+   "sha256": "0151ca01f07c008e9309aa6d3c3bc770e8a355a83cf37aa6a7bb31c1b9ce6e4c"
+  },
+  {
+   "id": "xi-0013",
+   "post": 1456,
+   "url": "https://pt.globalvoices.org/2008/11/27/india-twittando-o-terror/",
+   "words": 206,
+   "band": "medio",
+   "sha256": "446c2722850055e6f2c8a6da96b0869de685a4d26f176e443d5353e9b0f34227"
+  },
+  {
+   "id": "xi-0014",
+   "post": 1021,
+   "url": "https://pt.globalvoices.org/2008/05/09/iraque-parem-o-massacre-na-cidade-de-sadr/",
+   "words": 396,
+   "band": "medio",
+   "sha256": "32dd1008a9dc3d3903196c6d0e71c649324bf8269e86006f29f4a166df99a897"
+  },
+  {
+   "id": "xi-0015",
+   "post": 271,
+   "url": "https://pt.globalvoices.org/2007/08/24/bangladesh-sob-toque-de-recolher/",
+   "words": 201,
+   "band": "medio",
+   "sha256": "f3785d60fca2367b4e9cdda576239911ecfdc052c62c9f7e5091572e5087ff24"
+  },
+  {
+   "id": "xi-0016",
+   "post": 100181,
+   "url": "https://pt.globalvoices.org/2022/07/11/daniel-majling-em-entrevista-o-escritor-eslovaco-fala-sobre-literatura-russa-e-a-atual-cultura-do-cancelamento/",
+   "words": 490,
+   "band": "medio",
+   "sha256": "44c2c5f1b5285de814a3c77e5b4910cd16e187820d800c46b4f579895cba7182"
+  },
+  {
+   "id": "xi-0017",
+   "post": 5241,
+   "url": "https://pt.globalvoices.org/2009/12/12/filipinas-blogueiros-protestam-contra-lei-marcial/",
+   "words": 333,
+   "band": "medio",
+   "sha256": "11f08c58a1067209ff91835db885932c1933be19e253cef36fa5b7ab664e2252"
+  },
+  {
+   "id": "xi-0018",
+   "post": 66,
+   "url": "https://pt.globalvoices.org/2007/07/04/marrocos-a-semana-em-fotos/",
+   "words": 348,
+   "band": "medio",
+   "sha256": "3e0c059f3698c67e4015fa8ba1461c9106c9effc13063ae534c454e1852c137f"
+  },
+  {
+   "id": "xi-0019",
+   "post": 961,
+   "url": "https://pt.globalvoices.org/2008/04/24/egito-pessoas-desaparecendo/",
+   "words": 150,
+   "band": "curto",
+   "sha256": "3fefbccb5acbb93761e100aa1fc735e320a405559e2ffbb794eab7581530ad37"
+  },
+  {
+   "id": "xi-0020",
+   "post": 2346,
+   "url": "https://pt.globalvoices.org/2009/03/17/angola-celebrando-o-mes-da-mulher-angolana-com-poesia/",
+   "words": 391,
+   "band": "medio",
+   "sha256": "2f88c3d9df0eef715ff23ba0d4ebaff792d81a2d22457ea30aa002a136fa9cda"
+  },
+  {
+   "id": "xi-0021",
+   "post": 93467,
+   "url": "https://pt.globalvoices.org/2021/07/15/programa-de-vacinas-gratuitas-aumentara-o-indice-de-vacinacao-contra-covid-19-na-india/",
+   "words": 627,
+   "band": "medio",
+   "sha256": "69faf6c68bd4f94c9be8df0224a7da379ed99465309a9092cde731ee47a1deee"
+  },
+  {
+   "id": "xi-0022",
+   "post": 105005,
+   "url": "https://pt.globalvoices.org/2023/02/12/2022-foi-um-ano-amargo-para-os-quadrinhos-europeus/",
+   "words": 463,
+   "band": "medio",
+   "sha256": "22714f7211527d75b094315b8cfde0ffb282d1b431aa5297b7a42fbc38fc91bd"
+  },
+  {
+   "id": "xi-0023",
+   "post": 1297,
+   "url": "https://pt.globalvoices.org/2008/09/09/angola-caos-e-esperanca-marcam-primeira-eleicao-em-16-anos/",
+   "words": 631,
+   "band": "medio",
+   "sha256": "ac65673e86bccfa8c6ff08f205a7a9f06a447be389765b145e48be4e8dde38bf"
+  },
+  {
+   "id": "xi-0024",
+   "post": 419,
+   "url": "https://pt.globalvoices.org/2007/10/03/comentarios-de-blogueiros-sobre-a-conferencia-web2fordev/",
+   "words": 285,
+   "band": "medio",
+   "sha256": "6d4b5e789343d3be831e148bdc1a1075854d154bfb43c357fe376997d219f2f8"
+  },
+  {
+   "id": "xi-0025",
+   "post": 1436,
+   "url": "https://pt.globalvoices.org/2008/11/13/republica-democratica-do-congo-blogando-da-zona-de-guerra/",
+   "words": 272,
+   "band": "medio",
+   "sha256": "e8ccfcaf394e8368df7a4d5a5515922d8dae33c08b59fca08896a9744a0a8868"
+  },
+  {
+   "id": "xi-0026",
+   "post": 17550,
+   "url": "https://pt.globalvoices.org/2011/03/24/bahrein-numeros-vem-a-tona-em-busca-de-unidade/",
+   "words": 337,
+   "band": "medio",
+   "sha256": "e5ec967a6fef9428acc4360518efab9d0afe8b49c8260731420a5a56b800659d"
+  },
+  {
+   "id": "xi-0027",
+   "post": 346,
+   "url": "https://pt.globalvoices.org/2007/09/05/honduras-furacao-felix-cria-uma-tempestade-na-blogosfera/",
+   "words": 558,
+   "band": "medio",
+   "sha256": "c53fdc6fa96adf4acd6446769e3b1e1c0b9da3ad584336d71d87e45fd88764e4"
+  },
+  {
+   "id": "xi-0028",
+   "post": 3036,
+   "url": "https://pt.globalvoices.org/2009/05/15/nova-lei-aumenta-a-vigilancia-sobre-as-mineradoras-norte-americanas-na-rd-do-congo/",
+   "words": 216,
+   "band": "medio",
+   "sha256": "2efb782773bab325139ba02af83b24ae87d0a44cd9e10c6979a7f0faeeb5a768"
+  },
+  {
+   "id": "xi-0029",
+   "post": 40589,
+   "url": "https://pt.globalvoices.org/2013/02/20/one-billion-rising-dia-global-accao-violencia-contra-mulheres/",
+   "words": 300,
+   "band": "medio",
+   "sha256": "cf0703b19f984db14bdf12a19da0c62694d5f8f2a98b0025a4b185b39cb39f9a"
+  },
+  {
+   "id": "xi-0030",
+   "post": 117814,
+   "url": "https://pt.globalvoices.org/2025/05/05/quando-o-agente-da-ice-no-aeroporto-ecoa-o-slogan-de-trump-uma-jornalista-brasileira-na-fronteira-dos-eua/",
+   "words": 211,
+   "band": "medio",
+   "sha256": "99bdf409b6afe58d802a55ed33c1cb6d301e8c6d823db9d28a05246fae1b48b0"
+  },
+  {
+   "id": "xi-0031",
+   "post": 1271,
+   "url": "https://pt.globalvoices.org/2008/09/03/mexico-imagens-da-marcha-contra-a-violencia/",
+   "words": 210,
+   "band": "medio",
+   "sha256": "2d38d350370323a9958140eb5f3eb367a9113ee067b768bcdf8cc1a62a26fad1"
+  },
+  {
+   "id": "xi-0032",
+   "post": 1242,
+   "url": "https://pt.globalvoices.org/2008/08/27/china-matador-de-policiais-que-virou-heroi-online-vai-a-julgamento/",
+   "words": 191,
+   "band": "medio",
+   "sha256": "236cee4a078b5aabb4fc7829b5979b933a608abd5a1ea1bc87a301c035149d2a"
+  },
+  {
+   "id": "xi-0033",
+   "post": 1537,
+   "url": "https://pt.globalvoices.org/2009/01/28/madagascar-protestos-e-a-historia-se-repete-como-no-teatro/",
+   "words": 170,
+   "band": "medio",
+   "sha256": "2df83dc06bfe1be3cfc8ab763b104b7abdc0a5d10fcb5f39958309d5b4fbfe5b"
+  },
+  {
+   "id": "xi-0034",
+   "post": 111438,
+   "url": "https://pt.globalvoices.org/2024/04/10/a-13a-vez-e-o-encanto-jogos-africanos-terminam-em-gana/",
+   "words": 87,
+   "band": "curto",
+   "sha256": "60366f4f06b09ceec22974b14c523b62a2e3c307016fa828ef4df3bfd7c35b28"
+  },
+  {
+   "id": "xi-0035",
+   "post": 1415,
+   "url": "https://pt.globalvoices.org/2008/10/24/blogueira-egipcia-nora-younis-recebe-o-premio-human-rights-first/",
+   "words": 223,
+   "band": "medio",
+   "sha256": "5f1e0a52a0d4b19e2e4d2a29a74780310f16f03fb347042ee6636a91c2b0f0ad"
+  },
+  {
+   "id": "xi-0036",
+   "post": 48,
+   "url": "https://pt.globalvoices.org/2007/06/28/ira-um-rosto-ensanguentado-simboliza-a-violenta-repressao-as-mulheres/",
+   "words": 354,
+   "band": "medio",
+   "sha256": "444a52d2173dadbd22e8cdd0fe00148b898a781c7a28a61e5d9560900803a7e4"
+  },
+  {
+   "id": "xi-0037",
+   "post": 19893,
+   "url": "https://pt.globalvoices.org/2011/04/28/paquistao-a-luta-contra-o-taliba-e-os-avioes-robos/",
+   "words": 529,
+   "band": "medio",
+   "sha256": "b68955bb0ac1dd489ed0a36ec2df19b698f3101f5b058844a7f260a4d4d569c1"
+  },
+  {
+   "id": "xi-0038",
+   "post": 1059,
+   "url": "https://pt.globalvoices.org/2008/05/27/malaui-varias-pessoas-presas-sob-alegacao-de-plano-para-derrubar-presidente/",
+   "words": 358,
+   "band": "medio",
+   "sha256": "ec0fe0da07dfc0901822182de22fe7d3c073e35fccd448b075ff1a66f6c7103c"
+  },
+  {
+   "id": "xi-0039",
+   "post": 57626,
+   "url": "https://pt.globalvoices.org/2015/03/11/gritos-de-apelo-a-justica-durante-%e2%80%8emarchagillescistac-em-maputo/",
+   "words": 289,
+   "band": "medio",
+   "sha256": "c61ccc833a1b19cbbaeaaa84e55c972a2223f3fd61dba8c83a7d4850c7a22d76"
+  },
+  {
+   "id": "xi-0040",
+   "post": 161,
+   "url": "https://pt.globalvoices.org/2007/07/31/arabias-cantoras-sendo-banidas-da-siria-e-terroristas-arabes-em-todos-os-aeroportos/",
+   "words": 271,
+   "band": "medio",
+   "sha256": "75183e4ea385506fe70dfd480324b46bcd0557a4031bf5f9d8a7b089023a54e3"
+  },
+  {
+   "id": "xi-0041",
+   "post": 40354,
+   "url": "https://pt.globalvoices.org/2013/03/04/supremo-tribunal-autoriza-casais-gays-a-criarem-filhos-na-italia/",
+   "words": 274,
+   "band": "medio",
+   "sha256": "56a603631ffb52195bf7ec1566106080814c5a97bcdbd0a0b2ac25ba7a80364b"
+  },
+  {
+   "id": "xi-0042",
+   "post": 1525,
+   "url": "https://pt.globalvoices.org/2009/01/23/angola-novos-aeroportos-trazem-contradicoes-e-polemica/",
+   "words": 342,
+   "band": "medio",
+   "sha256": "cd85cd55ceac8a8451cbff9c9575ca3e8b35999ecf331df4f70abe8e6c4b5359"
+  },
+  {
+   "id": "xi-0043",
+   "post": 175,
+   "url": "https://pt.globalvoices.org/2007/08/03/projetos-do-rising-voices-estendidos-as-comunidades-sub-representadas-rising-voices-outreach-projects-comeca-a-trabalhar/",
+   "words": 307,
+   "band": "medio",
+   "sha256": "95eaefcfdaeae8bcf5d496ba4c11752f97dc3255f8a1a664b46f5d62989315bf"
+  },
+  {
+   "id": "xi-0044",
+   "post": 686,
+   "url": "https://pt.globalvoices.org/2007/12/23/estagiarios-do-tbcs-falam-sobre-o-desenvolvimento-de-serra-leoa/",
+   "words": 263,
+   "band": "medio",
+   "sha256": "fcc7b174a13437e6b68c61db88b13cdbee2c38b3350708cccfaa4d53ee308682"
+  },
+  {
+   "id": "xi-0045",
+   "post": 1143,
+   "url": "https://pt.globalvoices.org/2008/07/15/marrocos-corpos-em-mudanca/",
+   "words": 421,
+   "band": "medio",
+   "sha256": "a0e697de15add7168a9939b57b98879b436f100b27bb3256ae87cfc4b13d8451"
+  },
+  {
+   "id": "xi-0046",
+   "post": 68940,
+   "url": "https://pt.globalvoices.org/2017/09/22/seguem-acumulando-se-os-casos-de-espionagem-governamental-no-mexico/",
+   "words": 582,
+   "band": "medio",
+   "sha256": "05836dcdc81e02d05df818403189bfeb89b27640f6c61aa9b842fa13b1cc55ca"
+  },
+  {
+   "id": "xi-0047",
+   "post": 67,
+   "url": "https://pt.globalvoices.org/2007/07/05/quirguistao-de-pesquisas-nacionais-a-uma-espia-no-parlamento/",
+   "words": 289,
+   "band": "medio",
+   "sha256": "bac865cf076dcccd93ec377eac9316318bcba201a408389650406dbbae63d242"
+  },
+  {
+   "id": "xi-0048",
+   "post": 1327,
+   "url": "https://pt.globalvoices.org/2008/09/17/india-reflexoes-sobre-as-explosoes-em-serie-em-delhi/",
+   "words": 147,
+   "band": "curto",
+   "sha256": "bdd01a6aa389d79cdaa885e30202e134fefa225e3acbb1a87b41464a93dc6b08"
+  },
+  {
+   "id": "xi-0049",
+   "post": 90809,
+   "url": "https://pt.globalvoices.org/2021/02/15/comentarios-misoginos-de-chefe-do-comite-olimpico-destacam-persistente-machismo-no-japao/",
+   "words": 125,
+   "band": "curto",
+   "sha256": "127874eaea2ad9b7d57f0ada23f4ae5677c2d5b7a9b2ba8a73eb1397682c30e9"
+  },
+  {
+   "id": "xi-0050",
+   "post": 99124,
+   "url": "https://pt.globalvoices.org/2022/05/23/podem-os-paises-da-africa-lusofona-tornarem-se-solucao-para-a-crise-energetica-na-europa/",
+   "words": 406,
+   "band": "medio",
+   "sha256": "a8ad8ed079f721a34a694c85f895f1bc10c5d2d5494d8eb0260f0d22f6d7f8be"
+  },
+  {
+   "id": "xi-0051",
+   "post": 1498,
+   "url": "https://pt.globalvoices.org/2008/12/18/bangladesh-blogueiros-revelam-o-falso-taj-mahal/",
+   "words": 198,
+   "band": "medio",
+   "sha256": "2cbeef82de8f72c93c3a0ddb655af053c66f060f665d823f0e316e9848315b23"
+  },
+  {
+   "id": "xi-0052",
+   "post": 407,
+   "url": "https://pt.globalvoices.org/2007/09/28/mianmar-soldados-recuam-em-mandalay/",
+   "words": 341,
+   "band": "medio",
+   "sha256": "d5ae24bd527e144fcf8a1cdaab7102d40b93a1da5b7fd760609c9a639580a2f8"
+  },
+  {
+   "id": "xi-0053",
+   "post": 6746,
+   "url": "https://pt.globalvoices.org/2010/03/04/republica-dominicana-os-personagens-coloridos-do-carnaval/",
+   "words": 343,
+   "band": "medio",
+   "sha256": "2b82ebc124ae336934e2ed98b53f86a0b1ff107cf8608481ed37fa80a3a5dc89"
+  },
+  {
+   "id": "xi-0054",
+   "post": 1098,
+   "url": "https://pt.globalvoices.org/2008/06/18/iraque-preto-e-a-cor-do-luto/",
+   "words": 176,
+   "band": "medio",
+   "sha256": "1210c011bd6f5f03c9b2895f542b3336be1958cfcafe51ae4438673479cd94c5"
+  },
+  {
+   "id": "xi-0055",
+   "post": 1173,
+   "url": "https://pt.globalvoices.org/2008/07/21/arabia-saudita-segregacao-na-lista-de-blogues/",
+   "words": 342,
+   "band": "medio",
+   "sha256": "48cc8643c7da56d9340167ec263ea75b7e30b6d25a883ce10881bae2b1f3f790"
+  },
+  {
+   "id": "xi-0056",
+   "post": 53550,
+   "url": "https://pt.globalvoices.org/2014/07/25/tres-ativistas-anti-copa-acusam-o-brasil-de-perseguicao-politica-e-em-vao-procuraram-asilo-no-consulado-do-uruguai/",
+   "words": 251,
+   "band": "medio",
+   "sha256": "58ba9bf7950c3ca2e939de88f497776ec1a35d609e6c6547b34043a908a44b1d"
+  },
+  {
+   "id": "xi-0057",
+   "post": 174,
+   "url": "https://pt.globalvoices.org/2007/08/13/cambodja-comentaristas-da-net-reagem-ao-novo-partido-dos-direitos-humanos-de-kem-sokha/",
+   "words": 282,
+   "band": "medio",
+   "sha256": "80b4c50cf8bec1f1d6416260cb7204c94f95562962fd5f51a77ec42fbfba7152"
+  },
+  {
+   "id": "xi-0058",
+   "post": 1058,
+   "url": "https://pt.globalvoices.org/2008/05/28/ex-presidente-do-malaui-sob-prisao-domiciliar/",
+   "words": 327,
+   "band": "medio",
+   "sha256": "dcec38e0b55fe7bd425949928811e630def460efab5bfbc8e1b703fabf80212f"
+  },
+  {
+   "id": "xi-0059",
+   "post": 113908,
+   "url": "https://pt.globalvoices.org/2024/11/04/moradores-de-aruba-protestam-contra-o-crescimento-insustentavel-do-setor-hoteleiro-e-turistico/",
+   "words": 553,
+   "band": "medio",
+   "sha256": "433a55e487e190c566bdd76dcf1f90ba2f79258c171699249f0f0c136d2bf502"
+  },
+  {
+   "id": "xi-0060",
+   "post": 1105,
+   "url": "https://pt.globalvoices.org/2008/06/18/marrocos-sobre-jornais-e-paginas-na-web/",
+   "words": 297,
+   "band": "medio",
+   "sha256": "c8295f041cb48c49dc09ca1489af12b57ed6799079a41135a7b0a7aab8a5b164"
+  },
+  {
+   "id": "xi-0061",
+   "post": 1313,
+   "url": "https://pt.globalvoices.org/2008/09/12/china-video-com-as-palavras-mais-procuradas-de-2008/",
+   "words": 84,
+   "band": "curto",
+   "sha256": "e409348fed6b5d9c38a7cf9377d3085974a3dfe96faf388a9589126352b0642f"
+  },
+  {
+   "id": "xi-0062",
+   "post": 1482,
+   "url": "https://pt.globalvoices.org/2008/12/05/paquistao-mais-de-20-mortos-em-explosao-de-carro-bomba-em-peshawar/",
+   "words": 230,
+   "band": "medio",
+   "sha256": "1cdc95ee63a5e56ec4ba00a28f720cbcdca29111fe2897cea32ba33dd4eea7eb"
+  },
+  {
+   "id": "xi-0063",
+   "post": 9302,
+   "url": "https://pt.globalvoices.org/2010/06/20/brasil-incendio-no-rio-de-janeiro-mobiliza-campanha-online/",
+   "words": 210,
+   "band": "medio",
+   "sha256": "59b8d4f3bff2638cec75ffc079b9bb9b5b66acc7e261fcc5cc0ee8bc4b38ea90"
+  },
+  {
+   "id": "xi-0064",
+   "post": 16347,
+   "url": "https://pt.globalvoices.org/2011/02/05/egito-guerra-contra-a-imprensa-e-defensores-dos-direitos-humanos/",
+   "words": 262,
+   "band": "medio",
+   "sha256": "08cf2f0b0d8dfeab51f7b6e03870c7248ed55ab22a5a164eebcccaadac0dbc54"
+  },
+  {
+   "id": "xi-0065",
+   "post": 1339,
+   "url": "https://pt.globalvoices.org/2008/09/23/paquistao-outro-1109-nos-estamos-queimando/",
+   "words": 282,
+   "band": "medio",
+   "sha256": "36c673adb4dcfa9561280ecf637d320a0a4f192b29e84b70e80ca966ba018b2e"
+  },
+  {
+   "id": "xi-0066",
+   "post": 6380,
+   "url": "https://pt.globalvoices.org/2010/02/19/blogueiros-americanos-sobre-o-sequestro-de-orfaos-haitianos/",
+   "words": 186,
+   "band": "medio",
+   "sha256": "a185286ceef1c158ad87d5b0248349924b1241039cae285af16c07e8bea941d3"
+  },
+  {
+   "id": "xi-0067",
+   "post": 47365,
+   "url": "https://pt.globalvoices.org/2013/10/08/remocoes-forcadas-rio-de-janeiro-copa-olimpiadas/",
+   "words": 197,
+   "band": "medio",
+   "sha256": "981c53a7fc72d77239fd16d76aee0e6436c071d0f4fb2fd14c3bf977df49bdf9"
+  },
+  {
+   "id": "xi-0068",
+   "post": 614,
+   "url": "https://pt.globalvoices.org/2007/11/30/no-olho-do-furacao-blogueiras-de-bangladesh-contam/",
+   "words": 457,
+   "band": "medio",
+   "sha256": "37a87204925724808ce974cce85f2f78af58566360e00ab8f78d934ec641dc62"
+  },
+  {
+   "id": "xi-0069",
+   "post": 99907,
+   "url": "https://pt.globalvoices.org/2022/07/10/tradicoes-culinarias-bulgaras-como-forma-de-restaurar-memoria-cultural-ervas-selvagens/",
+   "words": 300,
+   "band": "medio",
+   "sha256": "021381fffe0077106f7de5d1a00d17c480b66f2e3a9c21f946890474304bf6e7"
+  },
+  {
+   "id": "xi-0070",
+   "post": 136,
+   "url": "https://pt.globalvoices.org/2007/07/31/arabeyes-sou-prostituto-profissional/",
+   "words": 249,
+   "band": "medio",
+   "sha256": "626b52e8b4eed8a226acba40c5145ff8c212ad8b751a1b6a455a1d03d1afae39"
+  },
+  {
+   "id": "xi-0071",
+   "post": 203,
+   "url": "https://pt.globalvoices.org/2007/08/11/japao-62-anos-depois-ainda-na-lembranca/",
+   "words": 123,
+   "band": "curto",
+   "sha256": "2dcf6b1cf0afc762bb0a532245323ba2131e8db43ffc5b82ca893739cd55fb82"
+  },
+  {
+   "id": "xi-0072",
+   "post": 1517,
+   "url": "https://pt.globalvoices.org/2009/01/11/filipinas-o-fenomeno-dos-videos-de-protesto-no-youtube/",
+   "words": 241,
+   "band": "medio",
+   "sha256": "bdaa31d8425d98668b06e7c3effaa50acc7520f4ce79c55955705dd9ceffeb10"
+  },
+  {
+   "id": "xi-0073",
+   "post": 488,
+   "url": "https://pt.globalvoices.org/2007/10/18/americas-a-saida-de-bola-das-eliminatorias-da-copa/",
+   "words": 554,
+   "band": "medio",
+   "sha256": "42068d2ca1791cca73e7941018f0531c8530b7bb8ab0c3f5b558acb6195e22ca"
+  },
+  {
+   "id": "xi-0074",
+   "post": 213,
+   "url": "https://pt.globalvoices.org/2007/08/13/coreia-segundo-encontro-entre-a-coreia-do-norte-e-a-do-sul/",
+   "words": 285,
+   "band": "medio",
+   "sha256": "94d696afc5b57a320db8bfd8e4723e889a60de017ee7319f3d6fcd451663122c"
+  },
+  {
+   "id": "xi-0075",
+   "post": 427,
+   "url": "https://pt.globalvoices.org/2007/10/06/quando-os-lideres-da-coreia-do-sul-e-do-norte-se-encontram/",
+   "words": 271,
+   "band": "medio",
+   "sha256": "512ca4c09ea7f1c7031d570004beaa775820a28f0b6b1482b2ef888ed51e4bab"
+  },
+  {
+   "id": "xi-0076",
+   "post": 1331,
+   "url": "https://pt.globalvoices.org/2008/09/18/egito-quem-e-este-povo-na-assembleia-do-povo/",
+   "words": 97,
+   "band": "curto",
+   "sha256": "b17a002075231d639803768644cea021dfcde0e6d5ff20a6d4b18e8521051c73"
+  },
+  {
+   "id": "xi-0077",
+   "post": 240,
+   "url": "https://pt.globalvoices.org/2007/08/18/medellin-colombia-a-receita/",
+   "words": 315,
+   "band": "medio",
+   "sha256": "544a1fc2c762c718064d4534628704c6b8e48a1f0364bbc1494e66232a36a40d"
+  },
+  {
+   "id": "xi-0078",
+   "post": 87282,
+   "url": "https://pt.globalvoices.org/2020/07/19/conheca-lami-tsai-wei-hung-ativista-linguistica-do-sakizaya/",
+   "words": 205,
+   "band": "medio",
+   "sha256": "615a083699992ae485c0c4fc2cc025857e15056b7b16f6eaeeb5c2041b2bf762"
+  },
+  {
+   "id": "xi-0079",
+   "post": 283,
+   "url": "https://pt.globalvoices.org/2007/08/27/coreia-coreanos-em-utoro/",
+   "words": 83,
+   "band": "curto",
+   "sha256": "67900bb4edd97aa0677d815298e0f9c427737ab5d6bd5a607fcdaf7f311ab544"
+  },
+  {
+   "id": "xi-0080",
+   "post": 102565,
+   "url": "https://pt.globalvoices.org/2022/10/06/discurso-de-odio-e-desinformacao-ressurgem-na-servia-pouco-antes-da-europride-de-belgrado-2022/",
+   "words": 147,
+   "band": "curto",
+   "sha256": "7cf491acaab04bad0442091f05641f2036c2c8ceb4b0a8a694f83a1827b4a81d"
+  },
+  {
+   "id": "xi-0081",
+   "post": 1274,
+   "url": "https://pt.globalvoices.org/2008/09/04/jordania-o-videoblog-da-rainha-rania/",
+   "words": 326,
+   "band": "medio",
+   "sha256": "f2a6db3a08e21b7b0f7c18edd04e3fb54d22dde6a9899a2468921bea6b88eca4"
+  },
+  {
+   "id": "xi-0082",
+   "post": 268,
+   "url": "https://pt.globalvoices.org/2007/08/23/india-orkut-e-a-morte-de-um-adolescente/",
+   "words": 351,
+   "band": "medio",
+   "sha256": "1d77577ce96cfb7a9bb87d325f64c823385834b7973754e40b1fc443496e012f"
+  },
+  {
+   "id": "xi-0083",
+   "post": 92,
+   "url": "https://pt.globalvoices.org/2007/07/14/750000-mortes-anuais-causadas-pela-poluicao/",
+   "words": 101,
+   "band": "curto",
+   "sha256": "9d9243f850b5cbacde38723d05e423034d9866a430259ad642070dd32f8c5f9b"
+  },
+  {
+   "id": "xi-0084",
+   "post": 923,
+   "url": "https://pt.globalvoices.org/2008/04/12/tailandia-video-lesa-majestade-autocensurado-no-youtube/",
+   "words": 116,
+   "band": "curto",
+   "sha256": "4b540864e21c94d7d3d0cec862ef766d2db6c24729d53b311f5125bebc88e55f"
+  },
+  {
+   "id": "xi-0085",
+   "post": 108,
+   "url": "https://pt.globalvoices.org/2007/07/18/bangladesh-formula-do-menos-dois-em-realizacao/",
+   "words": 269,
+   "band": "medio",
+   "sha256": "b52af0b7e2c7c4810086f652816c5ea3d9b367bc82b24a61bad710a4728de0fb"
+  },
+  {
+   "id": "xi-0086",
+   "post": 2041,
+   "url": "https://pt.globalvoices.org/2009/03/06/bahrain-advogada-de-defesa-descarta-caso-de-estupro-como-diversao-inocente/",
+   "words": 333,
+   "band": "medio",
+   "sha256": "d1835508e789f958b42109264adf9df61ca102f71509f5ec72a5906b8445e5c8"
+  },
+  {
+   "id": "xi-0087",
+   "post": 133,
+   "url": "https://pt.globalvoices.org/2007/07/25/colombia-show-da-moda-colombiana-de-frente-e-verso/",
+   "words": 209,
+   "band": "medio",
+   "sha256": "76c9cc3068e999ac69dee2c2a4023f8d4fa283fd3355b83b3990a2f27487d0b4"
+  },
+  {
+   "id": "xi-0088",
+   "post": 935,
+   "url": "https://pt.globalvoices.org/2008/04/16/israel-juventude-beduina-usa-im-para-driblar-as-proibicoes-culturais/",
+   "words": 508,
+   "band": "medio",
+   "sha256": "028f32e58cf225df937ad0fde80f91dc1d81fc8a78704756fbffb3d882cbe477"
+  },
+  {
+   "id": "xi-0089",
+   "post": 250,
+   "url": "https://pt.globalvoices.org/2007/08/20/peru-blogueiros-de-ica/",
+   "words": 172,
+   "band": "medio",
+   "sha256": "2d5bc4b2ce4728dfea7a059d72522f59b9ec92e36f2b15232c6d5013b01059d4"
+  },
+  {
+   "id": "xi-0090",
+   "post": 130,
+   "url": "https://pt.globalvoices.org/2007/07/24/bolivia-comicio-historico-em-la-paz-da-oportunidades-para-jornalismo-20/",
+   "words": 398,
+   "band": "medio",
+   "sha256": "463e5c237aa1fec0f6849c378638a1d7bc05943f6925935526e6f1fa69939019"
+  },
+  {
+   "id": "xi-0091",
+   "post": 5957,
+   "url": "https://pt.globalvoices.org/2010/01/23/butao-china-sobre-guerras-ciberneticas-e-fronteiricas/",
+   "words": 317,
+   "band": "medio",
+   "sha256": "c7cf8bc2929a688b53d6209789c3bde0ed6a04255ded329c7af405516a022c83"
+  },
+  {
+   "id": "xi-0092",
+   "post": 95353,
+   "url": "https://pt.globalvoices.org/2021/11/03/na-macedonia-do-norte-ativistas-de-direitos-animais-sao-ameacados-por-denunciar-possivel-trafico-de-filhote-de-leao/",
+   "words": 305,
+   "band": "medio",
+   "sha256": "dd051445530c91e8518d3db9e328d4cbdb20e499c41a956c36f9de16edeb6f7f"
+  },
+  {
+   "id": "xi-0093",
+   "post": 195,
+   "url": "https://pt.globalvoices.org/2007/08/10/colombia-a-caminhada-de-moncayo-para-a-libertacao-de-refens/",
+   "words": 419,
+   "band": "medio",
+   "sha256": "9c1294161dc7ff06fdf0abd904fd8a4fca013dbdb035d6b75bc4398eb8ff9023"
+  },
+  {
+   "id": "xi-0094",
+   "post": 1043,
+   "url": "https://pt.globalvoices.org/2008/05/21/venezuela-o-ultimo-livro-de-samuel-villegas/",
+   "words": 482,
+   "band": "medio",
+   "sha256": "562a66def61d26d086c9fe670dd67928a40baa629d03021214c1101319a76459"
+  },
+  {
+   "id": "xi-0095",
+   "post": 153,
+   "url": "https://pt.globalvoices.org/2007/07/30/china-blogar-para-sonhar/",
+   "words": 144,
+   "band": "curto",
+   "sha256": "c164fa22e4283147935631e42c8c84d77b9d51d943c4d096843598d9381fffba"
+  },
+  {
+   "id": "xi-0096",
+   "post": 4672,
+   "url": "https://pt.globalvoices.org/2009/11/14/nepal-a-revolucao-do-biogas/",
+   "words": 322,
+   "band": "medio",
+   "sha256": "04b7e363805ee2721c0449163679297d2770b6ad10845053647e464b2865cc34"
+  },
+  {
+   "id": "xi-0097",
+   "post": 6643,
+   "url": "https://pt.globalvoices.org/2010/03/07/silence-speaks-narrativa-e-multimidia-no-congo/",
+   "words": 300,
+   "band": "medio",
+   "sha256": "dfbe042889fe8f6c4bc839799910d1b2b26a1269c45c5353a668509227b9a7fc"
+  },
+  {
+   "id": "xi-0098",
+   "post": 181,
+   "url": "https://pt.globalvoices.org/2007/08/07/colombia-festivais-de-arte-poesia-e-flores-em-medellin/",
+   "words": 273,
+   "band": "medio",
+   "sha256": "21ae05966b21245870ea27933d15e038fb2d5aa973deb055a47c383cf59c84d8"
+  },
+  {
+   "id": "xi-0099",
+   "post": 68,
+   "url": "https://pt.globalvoices.org/2007/07/05/guatemala-30-de-junho-um-dia-para-se-lembrar/",
+   "words": 253,
+   "band": "medio",
+   "sha256": "ee77978a934abef2190ded1c02f5e476a101d1accce37d2e4beba4452613e1aa"
+  },
+  {
+   "id": "xi-0100",
+   "post": 824,
+   "url": "https://pt.globalvoices.org/2008/02/08/cazaquistao-tensoes-etnicas-e-identidade-subestimada/",
+   "words": 327,
+   "band": "medio",
+   "sha256": "04e63e8f6b02d388757a7a32c2cc65e0cd8513c7448a47dd8725f3efa8350fe5"
+  }
+ ]
+}
