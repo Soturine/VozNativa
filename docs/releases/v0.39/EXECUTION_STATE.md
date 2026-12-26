@@ -57,3 +57,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 25/12/2026: o portão de privacidade acusa `token={KEY}` no commit `518d486`: é nome de variável de teste, com valor fictício. A linha atual não tem mais esse formato.
 - 25/12/2026: C1. A coleta de `cross-source-3` e `source-random-2` está em curso. Depois dela: ler, gravar os rótulos num commit, medir (`v027_quotes.py`, `v039_prose.py`), decidir pelos critérios do [PLAN.md](PLAN.md).
 - 25/12/2026: C1 passou nos seis critérios. Rótulos em `2fdc354`, antes da medida. Palavra apagada apontada em 153 de 153, contra nenhuma no código congelado.
+- 26/12/2026: E1. A qualificação reprovou o empacotamento: seis arquivos de teste novos usavam `pytest`, tinham teste solto ou liam o código pela pasta do projeto, e a CI não os rodaria. Convertidos para `unittest`, com os mesmos casos, e uma trava (`evals/test_v039_tests_run_under_unittest.py`). Repetida, passou.

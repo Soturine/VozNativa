@@ -70,14 +70,14 @@ class Swapped(unittest.TestCase):
     def test_a_month_inside_a_date_is_compared_as_a_date(self):
         self.assertNotIn("closed_value_changed", _codes("Abriu em 5 de maio de 2024.", "Abriu em 5 de junho de 2024.")[1])
 
+    def test_a_date_cut_by_the_line_does_not_break_the_comparison(self):
+        """The replay of a literary set found it: the month is in the sentence, and in the whole text it is part of a date."""
+        from voznativa.compare import _closed_value_issues
+        whole = "Lecionou na vila até dezembro de\n 1860.\n\nDepois mudou."
+        other = whole.replace("dezembro", "maio")
+        self.assertEqual(_closed_value_issues("Lecionou na vila até dezembro de", "Lecionou na vila até maio de", whole, other), [])
+        self.assertEqual(compare(whole, other)["status"], "fail")
+
 
 if __name__ == "__main__":
     unittest.main()
-
-
-def test_a_date_cut_by_the_line_does_not_break_the_comparison():
-    """The replay of a literary set found it: the month is in the sentence, and in the whole text it is part of a date."""
-    from voznativa.compare import _closed_value_issues
-    whole = "Lecionou na vila até dezembro de\n 1860.\n\nDepois mudou."
-    assert _closed_value_issues("Lecionou na vila até dezembro de", "Lecionou na vila até maio de", whole, whole.replace("dezembro", "maio")) == []
-    assert compare(whole, whole.replace("dezembro", "maio"))["status"] == "fail"
