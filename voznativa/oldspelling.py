@@ -197,6 +197,8 @@ def _with(original: str, pieces: list[tuple[int, int, str]], keep) -> tuple[str,
 _NEVER_DOUBLED = frozenset("a o as os de da do das dos em na no nas nos ao aos à às e um uma com por para pelo pela pelos pelas".split())
 
 
+# "os caso", "as causa": after one of these a noun without its "s" is a slip, and nothing else reads that way
+_PLURAL_BEFORE = frozenset("os as dos das nos nas aos às pelos pelas uns umas esses essas estes estas seus suas alguns algumas muitos muitas".split())
 _PLAIN = str.maketrans("áàâãéêíóôõúü", "aaaaeeiooouu")
 
 
@@ -234,7 +236,7 @@ def slip_of(word: str) -> str | None:
 
 def mended(original: str, candidate: str, keep=lambda: ()) -> tuple[str, list[tuple[str, str]], list[tuple[int, int, int]]]:
     """Like ``respelled``, for a text of today: the slips the candidate put right, and no other change. A slip is a small word written
-    twice in a row, or a word that does not exist, with two letters swapped, and the candidate has them in order (``slip_of``).
+    twice in a row, a noun without the "s" its article asks for ("as causa"), or a word that does not exist, with two letters swapped, and the candidate has them in order (``slip_of``).
     ``keep`` gives the spans never touched, and is only asked when there is a slip."""
     a, b = list(_TOKEN.finditer(original)), list(_TOKEN.finditer(candidate))
     aw, bw = [m.group(0) for m in a], [m.group(0) for m in b]
@@ -244,7 +246,8 @@ def mended(original: str, candidate: str, keep=lambda: ()) -> tuple[str, list[tu
             continue
         free = list(range(k, m))
         for x in range(i, j):
-            y = next((y for y in free if bw[y] == slip_of(aw[x])), None)
+            plural = x > 0 and aw[x - 1].lower() in _PLURAL_BEFORE and original[a[x - 1].end():a[x].start()] == " " and aw[x].islower()
+            y = next((y for y in free if bw[y] == slip_of(aw[x]) or plural and bw[y] == aw[x] + "s" and y and bw[y - 1] == aw[x - 1]), None)
             if y is not None:
                 pieces.append((*a[x].span(), bw[y]))
                 free.remove(y)

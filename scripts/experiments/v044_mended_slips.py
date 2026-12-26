@@ -10,6 +10,7 @@ Everything runs on this machine, with no model. Each checkout is measured on the
 from __future__ import annotations
 
 import argparse
+import bz2
 import json
 import random
 import re
@@ -18,6 +19,7 @@ import time
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from xml.etree import ElementTree
 
 HERE = Path(__file__).resolve().parent
 QUOTE = re.compile(r'["“”«»]')
@@ -118,12 +120,37 @@ def _found(row: tuple[str, str]) -> tuple[int, list]:
     return len(words), hits
 
 
-def words(split: str, out: Path) -> None:
+def talk(split: str, total: int, out: Path) -> None:
+    """Paragraphs of the pages where readers and editors of the Portuguese Wikipedia talk to each other: people typing in a hurry."""
+    _paths(HERE.parent.parent)
+    from v030_doubled import _clean
+    from v036_para_mim import FILES, HOME, SECOND
+    source, name, spaces = next(f for f in (FILES if split == "dev" else SECOND) if f[0] == "talk")
+    root, found, size = None, {}, 0
+    for event, page in ElementTree.iterparse(bz2.open(HOME / name), events=("start", "end")):
+        root = page if root is None else root
+        if event == "start" or not page.tag.endswith("}page"):
+            continue
+        if page.find("{*}ns").text in spaces and page.find("{*}redirect") is None:
+            number = page.find("{*}id").text
+            for k, p in enumerate(_clean(page.findtext("{*}revision/{*}text") or "").split("\n\n")):
+                n = len(p.split())
+                if 15 <= n <= 300 and p[:60] not in found:                   # a notice pasted on many pages counts once
+                    found[p[:60]] = (f"talk:{number}:{k}", p)
+                    size += n
+        root.clear()
+        if size >= total:
+            break
+    out.write_text(json.dumps(list(found.values()), ensure_ascii=False), encoding="utf-8")
+    print(len(found), "paragraphs", size, "words")
+
+
+def words(split: str, out: Path, texts: Path | None = None) -> None:
     """Every published word taken for a slip, for a person to say whether it is one, and the alerts that this silences."""
     _paths(HERE.parent.parent)
     from v042_skill_real_text import HOME, _split
-    seen = {}
-    for path in sorted(HOME.glob("fire-trial*/items.jsonl")):
+    seen = dict(json.loads(texts.read_text(encoding="utf-8"))) if texts else {}
+    for path in [] if texts else sorted(HOME.glob("fire-trial*/items.jsonl")):
         for line in path.read_text(encoding="utf-8").splitlines():
             item = json.loads(line)
             if _split(item["id"]) == split:
@@ -154,11 +181,13 @@ def count(old: Path, new: Path) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("command", choices=("run", "words", "count"))
+    ap.add_argument("command", choices=("run", "talk", "words", "count"))
     ap.add_argument("--src", type=Path)
     ap.add_argument("--split", choices=("dev", "conf"))
     ap.add_argument("--texts", type=int, default=400)
     ap.add_argument("--seed", type=int, default=44)
+    ap.add_argument("--words", type=int, default=1_500_000, help="how much of the talk pages to read")
+    ap.add_argument("--from", dest="source", type=Path, help="the file `talk` wrote, for `words`")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--exclude", type=Path, nargs="*", default=[])
     ap.add_argument("--old", type=Path)
@@ -167,7 +196,9 @@ def main() -> None:
     if args.command == "run":
         run(args.src.resolve(), args.split, args.texts, args.seed, args.out, args.exclude)
     elif args.command == "words":
-        words(args.split, args.out)
+        words(args.split, args.out, args.source)
+    elif args.command == "talk":
+        talk(args.split, args.words, args.out)
     else:
         print(json.dumps(count(args.old, args.new), ensure_ascii=False, indent=1))
 

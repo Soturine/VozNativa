@@ -43,3 +43,34 @@ Textos da metade reservada, sorteados depois deste commit com `scripts/experimen
 Se um critério falhar, a regra sai ou tem uma segunda tentativa, com textos novos.
 
 O que isso não prova: o engano de digitação plantado é sempre troca de letras vizinhas, justamente o tipo que a regra trata. Letra a mais, a menos ou trocada por outra continua dando alerta. A conferência mede o alvo da regra, não todos os enganos que as pessoas cometem.
+
+## Primeira tentativa (`fd16939`): reprovada nos critérios 1 e 5
+
+| critério | antiga | nova | limite | |
+|---|---|---|---|---|
+| 1. textos com alerta (400) | 37 | 13 | ≤ 12 | **reprovou**, por um |
+| 2. alerta só na nova | — | 0 | 0 | passou |
+| 3. mudanças de sentido perdidas (377) | — | 0 | 0 | passou |
+| 4. mudança sozinha com alerta diferente | — | 0 | 0 | passou |
+| 5. formas que não são engano | — | 7 de 14 | ≤ um terço | **reprovou** |
+| 5. delas, as que apagam alerta | — | 0 | 0 | passou |
+
+- **Critério 1.** Sete dos 13 vinham de plural sem "s": "as causa do acidente" lia "causa" como marcador de causa, e "os caso" lia "caso" como condição.
+- **Critério 5.** Em 1,1 milhão de palavras publicadas e revisadas, a regra achou só 14 formas. Com tão pouco engano no texto, sobram palavras estrangeiras ("letters", "reveal", "cuales") e termos raros ("acretada").
+
+## Segunda e última tentativa
+
+**Muda uma coisa na regra:** um terceiro caso, o substantivo sem o "s" que o artigo ou determinante no plural pede ("as causa" → "as causas"), só quando o determinante é o mesmo nos dois textos. "A prova" → "as provas" muda o número e continua sendo mudança.
+
+**Muda a fonte do critério 5:** em vez de texto revisado, páginas de discussão da Wikipédia em português, onde se escreve à pressa. É ali que a pessoa que pede correção está. Como o texto publicado reprovou, o limite fica **mais severo: 10%**, em vez de um terço. No desenvolvimento, em 1,4 milhão de palavras dessas páginas, saíram 115 formas, e umas 5 não são engano ("proceed", "troops", "cognos", "paella").
+
+Nos textos já usados: 1 de 400 (antes 44) e 6 de 400 (antes 37), sem mudança de sentido perdida.
+
+Conferência nova, sorteada depois deste commit:
+
+- **A e B:** 400 textos da metade reservada que não entraram na primeira tentativa;
+- **C:** 1,5 milhão de palavras das páginas de discussão do segundo arquivo (4.946.064 a 8.031.690), que ninguém abriu para esta regra. Leio 100 formas sorteadas, ou todas se forem menos.
+
+Critérios 1, 2, 3 e 4: iguais. Critério 5: no máximo **10%** das formas lidas não são engano, e nenhuma dessas apaga um alerta. Critério 6: igual, pelo melhor tempo de cinco rodadas alternadas.
+
+Se reprovar, a regra sai.

@@ -15,6 +15,7 @@ class SlipsPutRight(unittest.TestCase):
         ("O parque provavlemente fecha as portas no domingo.", "O parque provavelmente fecha as portas no domingo."),
         ("A diretora infomrou que o museu reabre na segunda.", "A diretora informou que o museu reabre na segunda."),
         ("Os barcos contniuam parados no porto velho.", "Os barcos continuam parados no porto velho."),
+        ("A perícia ainda apura as causa do incêndio no galpão.", "A perícia ainda apura as causas do incêndio no galpão."),
         ("É imposísvel chegar à ilha sem barco.", "É impossível chegar à ilha sem barco."),
     )
 
@@ -45,6 +46,10 @@ class WhatIsNotASlip(unittest.TestCase):
                      ("abdução", "adução"), ("legal", "leal"), ("caso", "casos"), ("mais", "mas"), ("possível", "impossível")):
             with self.subTest(a):
                 self.assertEqual(mended(f"o texto fala de {a} hoje", f"o texto fala de {b} hoje")[1], [])
+
+    def test_a_plural_that_changes_the_number_is_not_a_slip(self):
+        self.assertEqual(mended("o caso chegou ao fim", "os casos chegaram ao fim")[1], [])
+        self.assertEqual(mended("a prova foi aceita", "as provas foram aceitas")[1], [])
 
     def test_a_slip_with_two_readings_is_not_decided_here(self):
         self.assertEqual(mended("os contartos da empresa", "os contratos da empresa")[1], [])
