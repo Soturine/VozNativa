@@ -248,7 +248,7 @@ options:
 ## `voznativa compare`
 
 ```text
-usage: voznativa compare [-h] [--judgment JUDGMENT] [--protect PROTECT] [--protect-file PROTECT_FILE] [--html-out HTML_OUT] [--editorial-notes EDITORIAL_NOTES] [--delivery-reason DELIVERY_REASON] [--plain] [--kept-original] [--shorten-request PEDIDO] original candidate
+usage: voznativa compare [-h] [--judgment JUDGMENT] [--protect PROTECT] [--protect-file PROTECT_FILE] [--html-out HTML_OUT] [--editorial-notes EDITORIAL_NOTES] [--delivery-reason DELIVERY_REASON] [--kept-original] [--shorten-request PEDIDO] original candidate
 
 positional arguments:
   original
@@ -265,8 +265,6 @@ options:
                         JSON list of literal before/after excerpts and a reason
   --delivery-reason DELIVERY_REASON
                         editorial decision or reason for keeping the original
-  --plain               the same alerts in everyday Portuguese, grouped, instead of the JSON
-                        record
   --kept-original       state in the HTML that the original was delivered
   --shorten-request PEDIDO
                         the user's words that ask for a shorter text: what was left out becomes a

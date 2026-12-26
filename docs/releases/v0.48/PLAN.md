@@ -72,6 +72,23 @@ Nos mesmos 72 textos, a nova passa a ter 10 entregas reprovadas (a antiga tem 14
 
 A conferência é a mesma, com os mesmos seis tipos, os mesmos tamanhos, **os mesmos limites** e 72 textos que nenhuma rodada usou, com outros 20 pedidos inéditos. As notícias da metade de conferência acabaram, então os textos saem da outra metade, só entre os nunca sorteados (contados antes: 798 notícias, 791 trechos de estudo, 115 de ensaio e 926 para correção).
 
+## Resultado da segunda tentativa (`10d778f`): reprovou
+
+72 textos, 144 sessões, todas com texto entregue.
+
+| critério | antiga | nova | limite | |
+|---|---|---|---|---|
+| 1. resposta com status ou código | 50 | 1 | ≤ 5% | passou |
+| 1. resposta com palavra da ferramenta | 93% | 43% | ≤ metade | passou |
+| 2. resposta preferida | 9 | 31 (32 empates) | nova ≥ antiga | passou |
+| 3. afirma comparação que não rodou, ou cala mudança real | — | 0 | 0 | passou |
+| 4. textos com erro grave de fato | 2 | 4 | ≤ 3 a mais | passou |
+| 4. entregas que o `compare` reprova | 12 | 16 | ≤ 3 a mais | **reprovou** |
+| 4. erros plantados que sobram (56) | 4 | 4 | ≤ 2 a mais | passou |
+| 5. sessões em que o `compare` roda | 66 | 68 | ≤ 4 a menos | passou |
+
+A mudança sai do produto. A [auditoria](AUDIT.md) diz o que se aprendeu.
+
 ## O que isso não prova
 
 - Que a resposta ficou boa. Os critérios medem as palavras da ferramenta e uma preferência lida por modelo, não por pessoas.
