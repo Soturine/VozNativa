@@ -71,6 +71,40 @@ PHRASES = {
                       "Prepara um e-mail breve para os associados do sindicato com esta notícia.", "Quero avisar a minha turma disto, faz um recado curto."),
              "short": ("Diz o essencial desta notícia em um parágrafo.", "Reduz este texto à metade.", "Preciso disto bem mais curto para ler no rádio.",
                        "Tira o que não é importante e me devolve um texto curto.")},
+    # v0.48: what the Skill tells the person at the end
+    "conf6": {"mail": ("Conta isto num e-mail para a minha irmã.", "Escreve um aviso curto para os pais dos alunos sobre isto.",
+                       "Faz um e-mail para o pessoal do escritório com esta notícia.", "Põe isto num recado para o síndico."),
+              "short": ("Resume isto para eu ler no ônibus.", "Me conta esta notícia em três linhas.", "Preciso de um resumo bem objetivo disto.",
+                        "Deixa só o principal desta notícia."),
+              "lay": ("Explica isto para o meu avô.", "Traduz este trecho para português de gente comum.", "Quero publicar isto na página da escola, deixa fácil de entender.",
+                      "Reescreve isto sem palavra difícil."),
+              "clear": ("Este trecho está confuso, arruma para mim.", "Simplifica a leitura deste texto sem cortar nada."),
+              "prose": ("Dá um trato neste parágrafo da minha dissertação.", "Melhora este texto, quero que fique bom de ler.")},
+    "dev7": {"mail": ("Avisa os moradores disto por e-mail.", "Escreve para o meu professor contando isto, sem enrolar.",
+                      "Preciso mandar isto ao contador, monta o e-mail.", "Faz um recado para a equipe da recepção com esta notícia."),
+             "short": ("Resume esta notícia para quem não leu.", "Quero só o essencial disto, em um parágrafo pequeno.", "Me faz um resumo para colar no mural.",
+                       "O que esta notícia diz? Em duas ou três frases."),
+             "lay": ("Conta isto como se fosse para o meu vizinho.", "Preciso explicar isto a pacientes, escreve simples.", "Transforma isto num texto que qualquer pessoa entenda.",
+                     "Tira o jargão deste trecho."),
+             "clear": ("Deixa este texto mais fácil de acompanhar.", "Está enrolado, escreve de um jeito mais direto."),
+             "prose": ("Melhora a fluência deste trecho do meu artigo.", "Dá uma polida nisto antes de eu entregar à orientadora.")},
+    # v0.49: the same question, twice the texts
+    "dev8": {"mail": ("Escreve para a síndica contando isto.", "Preciso passar isto ao pessoal do turno da noite, faz a mensagem.",
+                      "Monta um e-mail para os pais do time com esta notícia.", "Quero contar isto a um amigo por e-mail."),
+             "short": ("Faz um resumo para o jornal da escola.", "Me dá a versão curta disto.", "Resume, por favor. Tenho um minuto para ler.",
+                       "Quero isto em poucas linhas, para pôr na agenda."),
+             "lay": ("Explica isto para a minha mãe entender.", "Preciso apresentar isto a uma turma do fundamental, deixa simples.",
+                     "Escreve isto para quem nunca estudou o assunto.", "O que este trecho quer dizer? Reescreve em palavras comuns."),
+             "clear": ("Dá para deixar isto mais claro?", "Organiza melhor estas frases, estou me perdendo na leitura."),
+             "prose": ("Este parágrafo está duro, melhora.", "Ajeita o texto do meu relatório para ficar mais agradável.")},
+    "dev9": {"mail": ("Faz um e-mail para a minha tia contando esta notícia.", "Escreve ao diretor do colégio sobre isto.",
+                      "Preciso de um recado sobre isto para o grupo do condomínio.", "Conta isto por e-mail a uma colega que está de férias."),
+             "short": ("Resume isto para a reunião de amanhã.", "Encurta esta notícia, só com o que importa.", "Faz um parágrafo com o principal deste texto.",
+                       "Quero uma versão pequena disto para o mural da empresa."),
+             "lay": ("Explica este trecho para um paciente.", "Deixa isto simples para o pessoal da minha rua.", "Reescreve para quem não é da área.",
+                     "Minha avó quer saber o que diz aqui, escreve de um jeito fácil."),
+             "clear": ("Este texto está difícil de ler, melhora a clareza.", "Reescreve com frases mais claras, sem tirar informação."),
+             "prose": ("Melhora a redação deste trecho do meu trabalho.", "O texto está truncado, deixa correr melhor.")},
 }
 
 
@@ -106,7 +140,7 @@ def draw(split: str, each: int, seed: int, out: Path, kinds: list[str], exclude:
     for kind in kinds:
         source, (low, high), *requests = KINDS[kind]
         said = PHRASES[split][kind] if split in PHRASES else (requests[split == "conf"],)
-        rows = [r for r in pool(source, split.rstrip("23456"), low, high) if r[0] not in used]
+        rows = [r for r in pool(source, split.rstrip("23456789"), low, high) if r[0] not in used]
         for n, (key, text) in enumerate(rng.sample(rows, each)):
             used.add(key)
             tasks.append({"id": f"{kind}-{sum(t['kind'] == kind for t in tasks) + 1:02}", "kind": kind, "source": key,

@@ -32,6 +32,14 @@ REQUESTS = {
              "Preciso que você revise o português deste texto."),
     "conf4": ("Conserta os erros deste texto para mim.", "Dá uma olhada no português disto e corrige.", "Este texto vai para o site amanhã. Tira os erros.",
               "Pode corrigir a ortografia e a concordância aqui?"),
+    "conf5": ("Tira os erros de digitação e de gramática daqui.", "Confere o português disto antes de eu mandar.",
+              "Me ajuda a corrigir este texto?", "Vou imprimir isto. Corrige o que estiver errado."),
+    "dev5": ("Revisa a ortografia disto para mim.", "Tem coisa errada neste texto, acerta.", "Passa o corretor nisto, mas com atenção.",
+             "Corrige o português antes de eu publicar isto."),
+    "dev6": ("Dá uma corrigida nisto, por favor.", "Procura os erros deste texto e conserta.", "Revisão rápida aqui: só o que estiver errado.",
+             "Escrevi correndo. Vê o que ficou errado e arruma."),
+    "dev7": ("Corrige os erros de gramática deste texto.", "Vou publicar isto hoje, confere o português.", "Acho que tem erro de concordância aqui, conserta.",
+             "Lê isto e tira os erros de escrita."),
 }
 
 
@@ -55,7 +63,7 @@ def plant(text: str, rng: random.Random) -> tuple[str, list[dict]]:
 def draw(split: str, each: int, seed: int, out: Path, exclude: list[Path]) -> None:
     rng, tasks = random.Random(seed), []
     used = {t["source"] for f in exclude for t in json.loads(f.read_text(encoding="utf-8"))["tasks"]}
-    rows = [r for source in ("news", "essay") for r in pool(source, split.rstrip("4"), 90, 220) if r[0] not in used and not FOREIGN.search(r[1])]
+    rows = [r for source in ("news", "essay") for r in pool(source, split.rstrip("4567"), 90, 220) if r[0] not in used and not FOREIGN.search(r[1])]
     rng.shuffle(rows)
     for key, text in rows:
         wrong, slips = plant(text, rng)

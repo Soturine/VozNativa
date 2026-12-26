@@ -28,6 +28,8 @@ Para salvar o diff em HTML, acrescente `--html-out revisao.html` ao comando. O J
 | 2 | `review_required` | sinal de risco: uma pessoa revisa |
 | 3 | `no_deterministic_issues` | os gates não acharam nada; **isso não prova** que o sentido foi mantido |
 
+Para ler os mesmos alertas em português comum, agrupados, no lugar do JSON: `voznativa compare original.txt candidata.txt --plain`. O código de saída é o mesmo.
+
 ## 3. Decidir se precisa mudar e diagnosticar o original
 
 ```bash

@@ -527,6 +527,15 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 ## v0.38 — encerrada sem versão (`docs/releases/v0.38/`)
 - [ ] aviso de concordância de plural só para substantivo sem o plural: duas tentativas reprovadas, a segunda por um aviso (214 de 221 certos mantidos, limite de 97%); a adoção de `cf7188b` é decisão do mantenedor
 
+## v0.49.0 — release candidate `0.49.0rc1` (`docs/releases/v0.49/`): a Skill responde em português comum
+- [x] `compare --plain`: os alertas em português comum, com o trecho que mudou e a frase para a pessoa
+- [ ] pedidos comuns que muitas vezes não acionam a Skill ("Resume, por favor. Tenho um minuto para ler.")
+- [ ] para a estável: revisão humana cega, holdout independente
+
+## v0.48 — encerrada sem versão (`docs/releases/v0.48/`)
+- [x] alertas de causa, negação e modo que o próprio corte provoca: a regra perdia mudanças plantadas e saiu no desenvolvimento
+- [x] `compare` em português comum, para a Skill não responder na língua da ferramenta: melhorou a resposta, mas reprovou em um critério, duas vezes, e saiu do código
+
 ## v0.47.0 — release candidate `0.47.0rc1` (`docs/releases/v0.47/`): um corte pedido não é uma falha
 - [x] valor citado, nome ou data em outra forma e lacuna a preencher viram pergunta; um valor novo não transforma todos os cortes em falha
 - [ ] alertas de causa, negação e modo que o próprio corte provoca

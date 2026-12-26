@@ -146,7 +146,8 @@ def cmd_compare(args):
     for path in args.judgment or []:
         report = apply_judgment(report, validate(_declared_judgment(_read(path)), original, candidate, request))
     _write_editorial_html(args, original, candidate, report, kept_original=args.kept_original)
-    _emit(report)
+    from .plain import page
+    _emit(report, page(report, bool(request)) if args.plain else None)
     return EXIT_BY_STATUS.get(report["status"], 2)
 
 
@@ -1106,6 +1107,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--judgment", action="append", help="judgment JSON from an LLM or human (repeatable)")
     _protect_args(p)
     _html_args(p, editorial=True)
+    p.add_argument("--plain", action="store_true", help="the same alerts in everyday Portuguese, grouped, instead of the JSON record")
     p.add_argument("--kept-original", action="store_true", help="state in the HTML that the original was delivered")
     _shorten_arg(p)
     p.set_defaults(func=cmd_compare)

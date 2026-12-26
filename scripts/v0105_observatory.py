@@ -41,7 +41,7 @@ TEMPLATE_PATH = Path(__file__).resolve().parent / "observatory_template.html"
 # protocol in every version; every other campaign has its own protocol and is shown apart, never summed.
 HISTORY = ROOT / "evals" / "v013" / "observatory_history.json"
 CAMPAIGNS = ROOT / "evals" / "v013" / "observatory_campaigns.json"
-TRACE = ROOT / "docs" / "releases" / "v0.47" / "PROMISE_MATRIX.md"          # cumulative since v0.24
+TRACE = ROOT / "docs" / "releases" / "v0.49" / "PROMISE_MATRIX.md"          # cumulative since v0.24
 import sys as _sys
 _sys.path.insert(0, str(Path(__file__).resolve().parent))
 from v0105_live_arms import ABLATION, ARMS  # noqa: E402  (one owner for the arm list; Derivanta Engine duplication)
