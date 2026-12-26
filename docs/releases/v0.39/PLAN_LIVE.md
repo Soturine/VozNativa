@@ -29,3 +29,9 @@ As conferências mecânicas contam por trecho, e três das cinco faltas são da 
 | relatório, e-mail formal, estudo para leigo | as duas versões guardaram os fatos; na do estudo, a sem Skill explicou melhor |
 
 **O que isso diz:** a Skill cumpre o que promete, que é não mexer no que é dos outros e avisar o que não verificou. Não escreve melhor. No resumo, a verificação atrapalha: é a mesma recusa excessiva da frente [C9](PLAN_FAITHFUL.md), vista pelo lado de quem usa.
+
+## Segundo conjunto, por causa do resumo
+
+O resumo falhou por uma lacuna do produto. O motor já trata o que o pedido de encurtar deixa de fora como pergunta, e não como reprovação, desde a v0.11. O comando `compare`, que o agente usa, não tinha como receber esse pedido. Agora tem: `--shorten-request`. **O que mudou de valor continua reprovando, e nada disso aprova um texto** (`evals/test_v039_shorten_request.py`).
+
+Fixado antes das sessões: duas tarefas novas de corte (`evals/v039/live_tasks_2.json`), com a Skill de antes e a de agora, uma sessão cada. Conto as conferências mecânicas, o tamanho do texto entregue e se a opção foi usada. É descritivo: quatro sessões não provam ganho.

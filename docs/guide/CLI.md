@@ -248,7 +248,7 @@ options:
 ## `voznativa compare`
 
 ```text
-usage: voznativa compare [-h] [--judgment JUDGMENT] [--protect PROTECT] [--protect-file PROTECT_FILE] [--html-out HTML_OUT] [--editorial-notes EDITORIAL_NOTES] [--delivery-reason DELIVERY_REASON] [--kept-original] original candidate
+usage: voznativa compare [-h] [--judgment JUDGMENT] [--protect PROTECT] [--protect-file PROTECT_FILE] [--html-out HTML_OUT] [--editorial-notes EDITORIAL_NOTES] [--delivery-reason DELIVERY_REASON] [--kept-original] [--shorten-request PEDIDO] original candidate
 
 positional arguments:
   original
@@ -266,6 +266,9 @@ options:
   --delivery-reason DELIVERY_REASON
                         editorial decision or reason for keeping the original
   --kept-original       state in the HTML that the original was delivered
+  --shorten-request PEDIDO
+                        the user's words that ask for a shorter text: what was left out becomes a
+                        question (review), never an approval; a value that changed still fails
 ```
 
 ## `voznativa config`
@@ -736,16 +739,19 @@ options:
 ## `voznativa judge-prompt`
 
 ```text
-usage: voznativa judge-prompt [-h] [--fact FACT] [--repo REPO] original candidate
+usage: voznativa judge-prompt [-h] [--fact FACT] [--repo REPO] [--shorten-request PEDIDO] original candidate
 
 positional arguments:
-  original     the original text, or the request when --fact/--repo is given
+  original              the original text, or the request when --fact/--repo is given
   candidate
 
 options:
-  -h, --help   show this help message and exit
-  --fact FACT  fact source (repeatable): judge grounding instead of equivalence
-  --repo REPO  repository used as a fact source (grounding mode)
+  -h, --help            show this help message and exit
+  --fact FACT           fact source (repeatable): judge grounding instead of equivalence
+  --repo REPO           repository used as a fact source (grounding mode)
+  --shorten-request PEDIDO
+                        the user's words that ask for a shorter text: what was left out becomes a
+                        question (review), never an approval; a value that changed still fails
 ```
 
 ## `voznativa knowledge`

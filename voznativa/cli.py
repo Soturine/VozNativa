@@ -67,6 +67,11 @@ def _protected(args) -> list[str]:
     return terms
 
 
+def _shorten_arg(p):
+    p.add_argument("--shorten-request", metavar="PEDIDO", help="the user's words that ask for a shorter text: what was left out "
+                   "becomes a question (review), never an approval; a value that changed still fails")
+
+
 def _protect_args(p):
     p.add_argument("--protect", action="append", help="term that must survive verbatim (repeatable)")
     p.add_argument("--protect-file", help="file with one protected term per line")
@@ -118,14 +123,28 @@ def _declared_judgment(raw: str) -> dict:
     return judgment
 
 
+def _shorten_request(args) -> dict | None:
+    """v0.39 C8: the user's words that ask for a shorter text, in the form the engine gives its judge. What the request leaves
+    out becomes a question; a value that changed still fails."""
+    if args.shorten_request is None:
+        return None
+    if not args.shorten_request.strip():
+        raise ValueError("--shorten-request needs the words of the user that ask for a shorter text")
+    return {"mode": "ADAPT", "pedido": args.shorten_request.strip(), "destination": [], "omission_allowed": True}
+
+
 def cmd_compare(args):
     from .compare import apply_judgment, compare
     from .judge import validate
     original, candidate = _read(args.original), _read(args.candidate)
     _within_compare_limit(original, candidate)
-    report = compare(original, candidate, _protected(args))
+    request = _shorten_request(args)
+    report = compare(original, candidate, _protected(args), omission_allowed=bool(request))
+    if request:
+        report["requested_omission"] = {"request": request["pedido"], "left_out": [
+            i["text"] for i in report["issues"] if i.get("rewording") == "omission_under_request" and i.get("text")]}
     for path in args.judgment or []:
-        report = apply_judgment(report, validate(_declared_judgment(_read(path)), original, candidate))
+        report = apply_judgment(report, validate(_declared_judgment(_read(path)), original, candidate, request))
     _write_editorial_html(args, original, candidate, report, kept_original=args.kept_original)
     _emit(report)
     return EXIT_BY_STATUS.get(report["status"], 2)
@@ -144,7 +163,8 @@ def cmd_judge_prompt(args):
         _emit(None, grounding_prompt(authorized_sources(original, facts, project), candidate,
                                      ground(candidate, None, facts + [original], project)))
         return
-    _emit(None, prompt(original, candidate, compare(original, candidate)))
+    request = _shorten_request(args)
+    _emit(None, prompt(original, candidate, compare(original, candidate, omission_allowed=bool(request)), request))
 
 
 def cmd_analyze(args):
@@ -1087,6 +1107,7 @@ def build_parser() -> argparse.ArgumentParser:
     _protect_args(p)
     _html_args(p, editorial=True)
     p.add_argument("--kept-original", action="store_true", help="state in the HTML that the original was delivered")
+    _shorten_arg(p)
     p.set_defaults(func=cmd_compare)
 
     p = sub.add_parser("review", help="record a signed human review (interactive terminal only)")
@@ -1123,6 +1144,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("candidate")
     p.add_argument("--fact", action="append", help="fact source (repeatable): judge grounding instead of equivalence")
     p.add_argument("--repo", help="repository used as a fact source (grounding mode)")
+    _shorten_arg(p)
     p.set_defaults(func=cmd_judge_prompt)
 
     p = sub.add_parser("plan", help="rewrite plan: what to change, why, how much (no model call)")
