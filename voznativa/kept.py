@@ -23,6 +23,9 @@ _NAME_RUN = re.compile(rf"{_NAME}(?:\s+(?:d[eao]s?\s+)?{_NAME})+")
 _DATE_KEY = re.compile(r"date:(?P<y>\d{4}|----)-(?P<m>\d{2})(?:-(?P<d>\d{2}))?$")
 
 
+_CONTRACTED = (("de", "d(?:e|[oa]s?)"), ("em", "(?:em|n[oa]s?)"), ("por", "(?:por|pel[oa]s?)"), ("a", "(?:a|aos?|as)"))
+
+
 @lru_cache(maxsize=1)
 def _data() -> dict:
     return json.loads(_DATA.read_text(encoding="utf-8"))
@@ -32,7 +35,12 @@ def _data() -> dict:
 def _pattern(name: str, label: str | None = None) -> re.Pattern:
     """The expressions of a list, folded; "*" at the end is a prefix."""
     items = _data()[name] if label is None else _data()[name].get(label, [])
-    alternatives = "|".join(re.escape(fold(e)).replace(r"\*", r"\w*") for e in sorted(items, key=len, reverse=True))
+    def written(e):
+        e = re.escape(fold(e)).replace(r"\*", r"\w*")
+        for preposition, forms in _CONTRACTED:                                          # "resulta de" ~ "resulta da"
+            e = re.sub(rf"\\ {preposition}$", rf"\\ {forms}", e)
+        return e
+    alternatives = "|".join(written(e) for e in sorted(items, key=len, reverse=True))
     return re.compile(rf"(?<!\w)(?:{alternatives})(?!\w)" if items else r"(?!)")
 
 
@@ -47,8 +55,27 @@ def _singular(word: str) -> str:
 def _respelled(name: str, other: str) -> bool:
     """One name written two ways: a place with two forms ("Iorque"/"York"), or its plural ("Forças"/"Força"). Letters that are
     only close make another person ("Mariana"/"Marina"), however often a rewrite mends a typing slip."""
+    a, b = (re.sub(r"[cp](?=[tc])", "", _singular(fold(w))) for w in (name, other))              # "Actor" ~ "Ator"
+    pairs = _data()["place_names"] + _data()["institution_words"]
+    return a == b and fold(name) != fold(other) or any({a, b} <= set(pair) and a != b for pair in pairs)
+
+
+def _same_people(name: str, other: str) -> bool:
+    """A place and its adjective, either way: "Peru"/"peruana", "China"/"chinesa", "Holandês"/"Holanda", "Bernense"/"Bernês".
+    Between two capitalised words only the endings of peoples count ("Silva"/"Silveira" are two families)."""
     a, b = fold(name), fold(other)
-    return any(a in pair and b in pair for pair in _data()["place_names"]) or a != b and _singular(a) == _singular(b)
+    common = next((n for n, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+    if a == b or common < 4:
+        return False
+    people, adjective = _pattern("people_endings"), _pattern("adjective_endings")
+    for k in {common, max(4, common - 1)}:                                   # "venezuel|a" and "venezuel|ana" share the vowel
+        x, y = a[k:], b[k:]
+        if other[0].isupper():
+            if len(x) <= 5 and len(y) <= 5 and (people.fullmatch(x) or people.fullmatch(y)):
+                return True
+        elif len(x) <= 2 and adjective.fullmatch(y):
+            return True
+    return False
 
 
 def _name_kept(name: str, src: str, out: str, new_names: list[str], replaced: bool) -> str | None:
@@ -57,14 +84,12 @@ def _name_kept(name: str, src: str, out: str, new_names: list[str], replaced: bo
     joined = re.search(rf"(?<!\w){re.escape(name)}-(\w+)", src)
     if joined and contains_word(fold(out), fold(name + joined.group(1))):
         return "spelling_variant"
-    root = fold(name)
-    root = root[:max(4, len(root) - 2)]
-    if len(name) >= 5:
-        known = {fold(w) for w in _WORD.findall(src)}
-        for w in set(_WORD.findall(out)):
-            if w[0].islower() and fold(w) not in known and fold(w).startswith(root) and _pattern("adjective_endings").search(
-                    fold(w)[len(root):]):
-                return "name_as_adjective"
+    known = {fold(w) for w in _WORD.findall(src)}
+    fresh = sorted({w for w in _WORD.findall(out) if fold(w) not in known})
+    if any(_singular(fold(w)) == _singular(fold(name)) for w in fresh):
+        return "spelling_variant"                              # "República Socialista" -> "repúblicas socialistas"
+    if any(_same_people(name, w) for w in fresh):
+        return "name_as_adjective"
     if not replaced:
         for run in _NAME_RUN.finditer(src):
             tokens = re.findall(_NAME, run.group(0))
@@ -85,6 +110,15 @@ def _same_date(a: tuple, b: tuple, text_of_the_shorter: str) -> bool:
     if (m, d) != (m2, d2) or "----" not in (y, y2) or y == y2:
         return False
     return contains_word(text_of_the_shorter, y if y2 == "----" else y2)
+
+
+_MONTHS = "janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro".split()
+_ORDINALS = "primeir segund terceir quart quint sext setim oitav non decim".split()
+
+
+@lru_cache(maxsize=None)
+def _ordinal_word(n: int) -> re.Pattern:
+    return re.compile(rf"(?<!\w){_ORDINALS[n - 1]}[oa]s?(?!\w)" if 1 <= n <= 10 else r"(?!)")
 
 
 def _digits(text: str) -> str:
@@ -122,8 +156,16 @@ def _value_kept(issue: dict, issues: list[dict], src, out) -> tuple[str, str] | 
             return "major", "quote_marks_removed"
     if kind == "relative_time" and key == "relative_time:today" and _pattern("currently").search(fold(there.text)):
         return "major", "today_or_currently"
+    if kind == "ordinal" and _ordinal_word(int(re.match(r"\d+", text).group(0))).search(fold(there.text)):
+        return "major", "ordinal_in_words"
+    if not missing and any(s.type == "quote" and contains_word(s.text, text) for s in src.spans):
+        return "major", "quote_marks_removed"                  # the value was inside a quotation that lost its marks
     if kind == "date":
         mine = _date_parts(key)
+        if mine and mine[0] != "----" and re.search(
+                rf"(?<!\w){_MONTHS[int(mine[1]) - 1]}\s+(?:d[eo]|daquele|desse|deste)\s+(?:mesmo\s+|proprio\s+)?ano(?:\s+(?:seguinte|anterior))?(?!\w)",
+                fold(there.text)):
+            return "major", "date_in_parts"
         for other in others:
             theirs = _date_parts(other.get("key"))
             if mine and theirs and _same_date(mine, theirs, there.text if mine[0] != "----" else here.text):
@@ -136,6 +178,13 @@ def _value_kept(issue: dict, issues: list[dict], src, out) -> tuple[str, str] | 
         return "major", "inside_another_value"
     if kind == "number" and value == 2 and missing and re.search(r"(?<!\w)amb[ao]s(?!\w)", out.text, re.I):
         return "major", "both"
+    if kind == "number" and value == 2 and re.search(rf"(?<!\w)(?:[oa]s|[dn][oa]s|aos|às|pel[oa]s|ess[ea]s|est[ea]s)\s+{re.escape(text)}(?!\w)", here.text,
+                                                     re.I):
+        return "major", "definite_count"
+    if kind in ("number", "quantity") and re.search(r":(?:times)$", key if kind == "quantity" else "") or kind == "number" and any(
+            (o.get("key") or "").endswith(":times") and _number(o) == value for o in others):
+        if any(_number(o) == value for o in others):
+            return "major", "times_counted_otherwise"
     if kind == "quantity" and missing and re.match(r"(?:uma?)\s", text, re.I) and contains_word(out.text, text.split(None, 1)[1]):
         return "major", "one_or_article"
     for other in others:                                       # "42.233" and "42,233": the separator, or a thousand times more
@@ -175,9 +224,10 @@ def _marker_kept(label: str, source: str, candidate: str, delta: int) -> str | N
     return None
 
 
-def soften(issues: list[dict], src, out, counterpart=None) -> list[dict]:
+def soften(issues: list[dict], src, out, counterpart=None, changed_pairs=None) -> list[dict]:
     """The issues, with the ``critical`` ones whose value the texts still share turned into questions. ``counterpart`` gives
-    the source sentence aligned to a candidate sentence, and the reverse (moved markers)."""
+    the source sentence aligned to a candidate sentence, and the reverse (moved markers); ``changed_pairs(label, sign)``, every
+    aligned pair whose count of a marker moved in that direction, with by how much."""
     result = list(issues)
     new_names = [i["text"] for i in issues if i["code"] == "span_added" and i.get("type") == "entity"]
     lost_names = [i["text"] for i in issues if i["code"] == "span_missing" and i.get("type") == "entity"]
@@ -193,10 +243,12 @@ def soften(issues: list[dict], src, out, counterpart=None) -> list[dict]:
             kept = ("major", case) if case else None
         elif item["code"] in ("span_missing", "span_added"):
             kept = _value_kept(item, issues, src, out)
-        elif item["code"] in ("modality_changed", "causality_changed") and item.get("location"):
-            case = _marker_kept(item["label"], item["location"]["source_sentence"], item["location"]["candidate_sentence"],
-                                item["after"] - item["before"])
-            kept = ("major", case) if case else None
+        elif item["code"] in ("modality_changed", "causality_changed") and item.get("location") and changed_pairs:
+            delta = item["after"] - item["before"]
+            pairs = changed_pairs(item["label"], delta)
+            cases = [_marker_kept(item["label"], a, b, local) for a, b, local in pairs]
+            if cases and all(cases) and sum(abs(local) for *_, local in pairs) >= abs(delta):
+                kept = ("major", cases[0])
         elif item["code"] == "causality_moved" and counterpart:
             pairs = ((item["removed_from"], counterpart(item["removed_from"], True), -1),
                      (counterpart(item["added_to"], False), item["added_to"], 1))

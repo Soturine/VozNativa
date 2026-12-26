@@ -158,12 +158,27 @@ _PAIR_LEFT = re.compile(
 # v0.39 (C9): "nos anos 80" names the 1980s, as "nos anos 1980" and "na década de 1980" do
 _DECADE = re.compile(r"\b(?:(?:[nd]?os|aos|pelos|d?esses|n?aqueles|daqueles)\s+anos(?:\s+de)?|d[ée]cadas?\s+de)\s+"
                      r"(?P<v>[1-9]0)\b(?!\s*(?:%|por cento|[ºª°])|[.,]\d)", re.I)
+_DECADE_IN_A_LIST = re.compile(r"(?:(?<=\b[1-9]0 e )|(?<=\b[1-9]0 a )|(?<=\b[1-9]0 ou )|(?<=\b[1-9]0 aos )|(?<=\b[1-9]0, ))(?P<v>[1-9]0)\b(?!\s*%|[.,]\d)")
+# the year that a range or a season cuts short: "2017–18", "1891–2", "1994/95"
+_SHORT_YEAR = re.compile(r"(?<![\w.,/-])(?P<y>1[5-9]\d\d|20\d\d)\s?[-–/]\s?(?P<v>\d{1,2})(?![\w/–-]|[.,]\d|\s?%)")
 # the days of one date said together: "3 e 4 de agosto de 2015" and "3 de agosto e 4 de agosto de 2015"
 _DAY = r"(?:\d{1,2}(?:\.?[ºª°])?|1o)"
 _AND_DAY = rf"\s*(?:,|\s(?:e|a|ou|até|até\s+[ao]|e\s+o|ao)(?=\s))\s*(?:dia\s+)?{_DAY}"
 _DAY_OF_A_LIST = re.compile(rf"(?<![\w.,/-]){_DAY}(?=(?:{_AND_DAY}){{1,6}}\s+de\s+(?:{_MONTH_ALT})\b)", re.I)
 _MONTH_AHEAD = re.compile(rf"(?:{_AND_DAY}){{1,6}}(\s+de\s+(?:{_MONTH_ALT})\b(?:\s+de\s+\d{{4}}\b)?)", re.I)
 _YEAR_AHEAD = re.compile(rf"\s*(?:e|a|ou|até|até\s+[ao]|e\s+o|ao)\s+(?:o\s+)?(?:dia\s+)?{_DAY}\s+de\s+(?:{_MONTH_ALT})(\s+de\s+\d{{4}})\b", re.I)
+
+
+def _decade_said_before(text: str, start: int) -> bool:
+    """"nos anos 40 aos 60": the second number is a decade only if the list starts as one."""
+    begin = max(0, start - 60)
+    return bool(re.search(r"\banos(?:\s+de)?\s+(?:[1-9]0(?:,| e| a| ou| aos)\s+)+$", text[begin:start], re.I))
+
+
+def _whole_year(first: str, short: str) -> str | None:
+    """"18" after "2017" is 2018; only a later year of the same century is read so."""
+    year = first[:-len(short)] + short
+    return year if int(year) > int(first) else None
 
 
 def _whole_date(text: str, start: int, end: int) -> str:
@@ -374,6 +389,8 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
     # which keep their own reading where they overlap (the first pattern wins).
     ("identifier", re.compile(r"(?<![\w.,])\d{1,4}[A-Za-z]{1,3}(?![\w])")),
     ("number", _DECADE),
+    ("number", _DECADE_IN_A_LIST),
+    ("number", _SHORT_YEAR),
     ("number", re.compile(rf"{_AFTER_X}(?:{_NUM})(?:\s+(?:{_MULT_ALT})\b)?(?![\w])", re.I)),
     ("number", re.compile(r"\b(?:dobro|metade|triplo)\b", re.I)),
     # Multiplier verbs state a value ("a receita triplicou" = x3; ho-007).
@@ -423,7 +440,7 @@ def _key(kind: str, raw: str) -> str:
     if kind == "url":
         return "url:" + raw.rstrip("/")
     if kind == "quote":
-        inner = raw[1:-1].strip("'’‘ ")
+        inner = raw[1:-1].strip("'’‘ ").rstrip(".,;")
         return "quote:" + re.sub(r"\s+", " ", fold(inner)).strip()
     if kind == "date":
         return "date:" + _date_key(raw)
@@ -730,7 +747,19 @@ def extract(text: str, include_entities: bool = True, protect: list[str] | tuple
                 end = start + len(raw)
             if start == end or occupied.overlaps(start, end):
                 continue
-            key_raw = _whole_date(text, start, end) if kind == "date" else "19" + raw if pattern is _DECADE else raw
+            key_raw = raw
+            if kind == "date":
+                key_raw = _whole_date(text, start, end)
+            elif pattern is _DECADE:
+                key_raw = "19" + raw
+            elif pattern is _DECADE_IN_A_LIST:
+                if not _decade_said_before(text, start):
+                    continue
+                key_raw = "19" + raw
+            elif pattern is _SHORT_YEAR:
+                key_raw = _whole_year(re.search(r"(\d{4})\D+$", text[:start][-12:]).group(1), raw)
+                if key_raw is None:
+                    continue
             half = _HALF_AFTER.match(text, end) if kind in ("number", "money", "quantity") else None
             if half and not occupied.overlaps(end, half.end()) and re.search(_NUM, raw):
                 key_raw, end = _plus_half(raw), half.end()

@@ -107,7 +107,8 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = (), omis
     issues += _regional_referent_issues(original, candidate)
     issues += _spelling_regime_issues(original, candidate)
     issues = _discourse_issues(original, candidate, issues)
-    issues = kept_mod.soften(issues, src, out, lambda sentence, from_source: _counterpart(src, out, alignment, sentence, from_source))
+    issues = kept_mod.soften(issues, src, out, lambda sentence, from_source: _counterpart(src, out, alignment, sentence, from_source),
+                             lambda label, sign: _pairs_that_changed(src, out, alignment, label, sign))
     if omission_allowed and len(candidate.split()) < len(original.split()):
         issues = _omission_under_request(_precision_reduced(issues, original, candidate))
 
@@ -144,6 +145,17 @@ def _counterpart(src, out, alignment, sentence: str, from_source: bool) -> str |
             if (a if from_source else b) == sentence:
                 return b if from_source else a
     return None
+
+
+def _pairs_that_changed(src, out, alignment, label: str, sign: int) -> list[tuple[str, str, int]]:
+    """Every aligned pair that gained (``sign`` > 0) or lost occurrences of a marker, with how many."""
+    pairs = []
+    for i, j, sim in alignment:
+        if j is not None and sim >= ALIGN_MIN_SIMILARITY:
+            local = (_bucket(out.entries[j].signal_counts()).get(label, 0) - _bucket(src.entries[i].signal_counts()).get(label, 0))
+            if local * sign > 0:
+                pairs.append((src.entries[i].sentence.text, out.entries[j].sentence.text, local))
+    return pairs
 
 
 def _coarsens(value: Decimal, reduced: Decimal) -> bool:
@@ -2642,6 +2654,9 @@ _REWORDING_QUESTIONS = {
     "both": "\"ambos\" retoma os mesmos dois?",
     "quote_marks_removed": "as palavras continuam sem as aspas. As aspas marcavam só um termo, ou uma fala ou ressalva que se perdeu "
                            "(violation)?",
+    "ordinal_in_words": "o ordinal está por extenso no outro texto. É a mesma posição, da mesma coisa?",
+    "definite_count": "\"os dois\" retoma quem o texto já nomeou, ou traz uma quantidade que o outro texto não dá?",
+    "times_counted_otherwise": "o mesmo número conta as mesmas ocorrências, com outro substantivo?",
     "today_or_currently": "\"hoje\" quer dizer \"atualmente\" aqui, e não este dia?",
     "name_as_adjective": "o adjetivo designa o mesmo lugar ou povo que o nome do original?",
     "name_shortened": "o nome ficou mais curto. O leitor ainda sabe de quem ou do que se trata, sem confundir com outro?",
