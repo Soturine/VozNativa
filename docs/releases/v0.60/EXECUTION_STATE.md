@@ -22,13 +22,7 @@
 
 ## Onde parou (27/12/2026)
 
-A primeira conferência reprovou num critério, e a segunda tentativa está congelada no [PLAN.md](PLAN.md#segunda-tentativa). **Próximo passo:** rodar as 200 sessões e medir. As tarefas já estão em `v060-conf2/tasks.json`:
-
-```
-python -X utf8 scripts/experiments/v042_skill_real_text.py run --arm v60 --src . --tasks ../v012-integral-evidence/v060-conf2/tasks.json --work <pasta de trabalho> --out ../v012-integral-evidence/v060-conf2 --workers 4
-python -X utf8 scripts/experiments/v060_names.py --old-src ../v059 --src . --tasks ../v012-integral-evidence/v060-conf2/tasks.json --out ../v012-integral-evidence/v060-conf2-report
-python -X utf8 scripts/experiments/v060_names.py --old-src ../v059 --src . --tasks ../v012-integral-evidence/v04[2-9]-*/tasks.json --out ../v012-integral-evidence/v060-conf2-old
-```
+**Rodada encerrada sem versão.** A regra falhou na segunda conferência e saiu ([AUDIT.md](AUDIT.md)). A v0.61 continua em `evolution/v0.61`.
 
 ## Estados
 
@@ -38,10 +32,10 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
-| N20 | P1 | troca entre nomes do próprio original passa sem pergunta | em conferência | [PLAN.md](PLAN.md) |
-| N27 | P1 | num resumo pedido, a página pergunta pelo que saiu com a frase cortada | em conferência | [v0.59](../v0.59/PLAN.md) |
-| N24 | P1 | "E. coli", "D. João", "et al. (2016)": a frase seguia e o programa a cortava | em conferência | [v0.58](../v0.58/PLAN.md) |
-| N4 | P1 | `role_or_order_swapped` acusa troca de lado sem troca | em conferência | [v0.58](../v0.58/PLAN.md) |
+| N20 | P1 | troca entre nomes do próprio original passa sem pergunta | falhou duas vezes; READY para outra tentativa, com as quatro causas corrigidas e textos novos | [PLAN.md](PLAN.md#segunda-conferência-reprovou-no-critério-1-e-a-regra-saiu) |
+| N27 | P1 | num resumo pedido, a página pergunta pelo que saiu com a frase cortada | DONE | [v0.59](../v0.59/PLAN.md) |
+| N24 | P1 | "E. coli", "D. João", "et al. (2016)": a frase seguia e o programa a cortava | DONE | [v0.58](../v0.58/PLAN.md) |
+| N4 | P1 | `role_or_order_swapped` acusa troca de lado sem troca | DONE | [v0.58](../v0.58/PLAN.md) |
 | N26 | P2 | "uma vez definida as rotas": o particípio que não concorda | falhou duas vezes; fora do programa | [v0.57](../v0.57/PLAN.md) |
 | H1b | P1 | pacote da revisão cega com 30 pares ou mais (o atual tem 18) | READY, com a Skill da v0.56 | [HUMAN_REVIEW.md](../v0.39/HUMAN_REVIEW.md) |
 | N16 | P1 | causa inventada pelo resumo só vira pergunta | tentado e recusado como falha; continua pergunta | [v0.54](../v0.54/PLAN.md#o-que-foi-medido-e-recusado) |
@@ -52,9 +46,10 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.39/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
 | H3 | P2 | conversa, DF e vocabulário de 1932 a 1993 | BLOCKED (fonte) | [SOURCES](../v0.54/SOURCES.md) |
-| E1 | P0 | qualificação final, uma CI manual, merge | depende do N20 e do merge da v0.59 | |
+| E1 | P0 | qualificação final, uma CI manual, merge | não se aplica: rodada sem versão | |
 
 ## Log
 
 - 27/12/2026: rodada aberta durante as conferências da v0.58 e da v0.59.
 - 27/12/2026: primeira conferência reprovou no critério 2 (+18 pontos, e o plano pedia +20). Três causas corrigidas; segunda tentativa congelada.
+- 27/12/2026: segunda conferência, 188 textos de sessões novas: 4 perguntas erradas (2,1%, limite 1%). A regra saiu. **Rodada encerrada sem versão.**

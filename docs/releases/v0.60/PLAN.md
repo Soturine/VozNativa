@@ -72,6 +72,27 @@ Nos textos de desenvolvimento, que agora são 2.164, a pergunta aparece em 9 sem
 
 Se um critério falhar de novo, a regra sai.
 
+## Segunda conferência: reprovou no critério 1, e a regra saiu
+
+188 textos das 200 sessões novas, e 1.244 resumos das v0.42 a v0.49.
+
+| critério | limite | resultado | |
+|---|---|---|---|
+| 1. pergunta errada em texto sem troca, nas sessões novas | 1% | 4 de 188: 2,1% | **falhou** |
+| 2. duas pessoas trocadas entre si | 60% e +20 pontos | 156 → 341 de 505: 31% → 68% | passou |
+| 3. órgãos e lugares | não menos | 62 → 89 de 170; 194 → 210 de 367 | passou |
+| 4. outro alerta, ou texto que muda de resultado | 0 | 0 | passou |
+| 5. tempo do `compare` | +5% | +7% sobre a v0.59, em tempo de processador | **falhou** |
+
+As quatro perguntas erradas têm causa clara:
+
+- "o presidente dos Estados Unidos Donald Trump", sem vírgula, virou um nome só;
+- "Herói Mundial da Liberdade de Imprensa" foi lido como pessoa, e tomou o cargo do jornalista que vem logo depois;
+- um título em maiúsculas ("UM DIA NA HISTÓRIA") foi lido como nome;
+- "o Rei" no original é "Juan Carlos" no texto, e a frase também cita outro nome.
+
+O plano dizia que a regra sairia se um critério falhasse de novo. Ela saiu. O ganho é grande, e o defeito continua aberto: o N20 volta para a fila, com essas quatro causas como hipótese e a exigência de textos novos.
+
 ## O que isso não prova
 
 - Uma em cada quatro trocas de pessoas ainda passa sem pergunta no desenvolvimento, e mais da metade das trocas de órgãos.
