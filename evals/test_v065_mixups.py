@@ -19,8 +19,6 @@ FOUND = {                                                                # sente
     "Concerteza vai chover.": ("fixed_expression", "Concerteza", "Com certeza"),
     "O guarda interviu na briga.": ("fixed_expression", "interviu", "interveio"),
     "O horário muda apartir de junho.": ("fixed_expression", "apartir", "a partir"),
-    "As caixas foram entregue ontem, e os bilhetes foram vendido hoje.": ("participle_number", "vendido", "vendidos"),
-    "Foi realizada duas reuniões.": ("participle_number", "Foi realizada", "Foram realizadas"),
     "Os vizinhos deve chegar cedo.": ("verb_agreement", "deve", "devem"),
     "Elas vai ao mercado.": ("verb_agreement", "vai", "vão"),
     "Os moradores da rua tem um plano.": ("plural_accent", "tem", "têm"),
@@ -65,9 +63,12 @@ class Mixups(unittest.TestCase):
         self.assertEqual("no_deterministic_issues", compare("Os atrasos são ocasionado por obras.", "Os atrasos são ocasionados por obras.")["status"])
         self.assertEqual("no_deterministic_issues", compare("Os gastos são gerado por obras.", "Os gastos são gerados por obras.")["status"])
 
-    def test_the_form_that_fits_after_a_helping_verb_and_for_what_goes_on(self):
+    def test_the_form_that_fits_after_a_helping_verb(self):
         self.assertEqual(["estar"], [d.get("fix") for d in diagnose("Você pode esta enviando a foto.")["diagnostics"]])
-        self.assertEqual(["aguardando"], [d.get("fix") for d in diagnose("Os barcos estão aguardado outra maré.")["diagnostics"]])
+
+    def test_defect_a_word_that_looks_like_a_name_gets_no_form(self):
+        found = [(d["type"], d.get("fix")) for d in diagnose("Ela viu o programa Tô Afim de Saber na praça.")["diagnostics"]]
+        self.assertEqual([("fixed_expression", None)], found)
 
     def test_an_old_book_keeps_its_spelling(self):
         old = "Então ella olhou para traz, afim de ver a aldeia, e chorou pela mãe que ficára."
@@ -76,6 +77,7 @@ class Mixups(unittest.TestCase):
 
     def test_defect_the_first_word_after_the_marks_of_a_reply_is_not_a_name(self):
         self.assertEqual("no_deterministic_issues", compare("::Derrepente a luz caiu.", "::De repente a luz caiu.")["status"])
+        self.assertEqual("no_deterministic_issues", compare("*Derrepente a loja fechou.", "*De repente a loja fechou.")["status"])
 
 
 if __name__ == "__main__":

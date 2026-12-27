@@ -1,6 +1,6 @@
-"""v0.65: words put for others that look or sound like them, and the plural that is lost between subject, verb and participle.
+"""v0.65: words put for others that look or sound like them, and the plural that is lost between subject and verb.
 
-"O projeto esta sendo feito", "mais ele não veio", "não e verdade", "tem haver com", "o estudo trás resultados", "foram realizado",
+"O projeto esta sendo feito", "mais ele não veio", "não e verdade", "tem haver com", "o estudo trás resultados",
 "os documentos está". A spelling checker lets them pass: each word exists. Every one is a suggestion.
 """
 from __future__ import annotations
@@ -8,6 +8,7 @@ from __future__ import annotations
 import re
 
 from .slips import _OPENS, _START, _THEY, _WHEN, _cased, _is_plural
+from .spans import _SENTENCE_START_RE
 
 _W = r"[a-zà-ú-]+"
 _ADVERB = r"(?:(?:também|já|não|só|ainda|sempre|nunca|apenas|geralmente|normalmente)\s+)?"
@@ -31,13 +32,6 @@ _BEHIND = re.compile(r"\b(?:por|para|pra)\s+(?P<at>traz)\b(?=\s+(?:d[aeo]s?|dess
 _FIXED = re.compile(r"(?<![\w-])(?:(?P<repente>derrepente|derepente)|(?P<certeza>concerteza|comcerteza)|(?P<partir>apartir)\b(?=\s+d)|(?<!\ba\s)(?P<fim>afim)\s+de(?=\s+(?:que\b|[a-zà-ú]+[aei]r(?:-\w+)?\b|se\s+[a-zà-ú]+[aei]r\b))|(?<!\bpor\s)(?P<cima>encima)(?=\s+d[aeo]s?\b(?!\s+(?:los|las|la|el|mi|mí|tu|su)\b))"
                     r"|(?P<came>interviu|interviram))\b", re.I)
 _RIGHT = {"repente": "de repente", "certeza": "com certeza", "partir": "a partir", "fim": "a fim", "cima": "em cima"}
-
-_DONE_ONE = re.compile(rf"\b(?i:(?P<be>foram|serão|eram|sejam|seriam|fossem|estão|estavam|são))\s+{_ADVERB}(?P<at>[a-zà-ú]{{3,}}(?:[ai]d|íd|feit|escrit|post|vist)[oa])\b(?!-)")
-_NOT_DONE = frozenset("fachada espada escada calçada salada almofada piada granada pousada fada namorada tonelada camada risada emboscada cilada porrada furada roubada torcida ferida dúvida bastida devido demaseado estado lado cada nada toda vida partida medida saída resultado mercado pedido comunidade cuidado significado sentido conteúdo ouvido lida idade sábado gado grado soldado partido marido "
-                      "entrada década estrada bebida comida corrida jogada morada chamada demasiado tornado passado obrigado obrigada garotada pecado criançada rapaziada safado noivado reinado eleitorado".split())
-_LISTED = r"(?:realizad|feit|efetuad|iniciad|criad|construíd|elaborad|desenvolvid|propost|incluíd|aprovad|definid|utilizad|apresentad|produzid|observad|verificad|identificad|encontrad|publicad|adicionad|removid|colocad|retirad|usad|coletad|analisad)"
-_WAS_MANY = re.compile(rf"\b(?P<at>(?P<be>foi|será|é)\s+(?P<stem>{_LISTED})[oa])\s+(?P<many>os|as|dois|duas|três|quatro|cinco|vári[oa]s|divers[oa]s|algu(?:ns|mas)|muit[oa]s)\s+(?P<noun>[a-zà-ú]+s)\b", re.I)
-_WERE = {"foi": "foram", "será": "serão", "é": "são"}
 
 _ONE_VERB = {"está": "estão", "foi": "foram", "será": "serão", "pode": "podem", "deve": "devem", "vai": "vão", "possui": "possuem", "apresenta": "apresentam", "mostra": "mostram",
              "faz": "fazem", "precisa": "precisam", "permite": "permitem", "representa": "representam", "indica": "indicam", "sugere": "sugerem", "ocorre": "ocorrem", "depende": "dependem", "fica": "ficam",
@@ -65,6 +59,12 @@ _NAMES = frozenset("mas deus jesus quantos quantas apenas vassouras minas goiás
                    "palmas filipinas honduras bahamas maldivas comores américas emirados caldas pelotas canoas dourados chagas dantas farias freitas guimarães magalhães mendes vargas viegas fontes morais seixas barras lajes lages".split())
 
 
+def _like_a_name(text: str, start: int, end: int) -> bool:
+    """Whether ``compare`` would read the word as a name: all in capitals, or with one where no sentence starts ("Tô Afim de Saber")."""
+    word = text[start:end]
+    return len(word) > 1 and word.isupper() or word[0].isupper() and not _SENTENCE_START_RE.search(text[:start])
+
+
 def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     """(kind, start, end, message, right form) of each mix-up of a sentence."""
     out, low = [], " " + " ".join(text.lower().split()) + " "
@@ -73,7 +73,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         return pattern.finditer(text) if any(sign in low for sign in signs) else ()
 
     def add(kind: str, m: re.Match, message: str, fix: str | None) -> None:
-        fix = None if m["at"].isupper() and len(m["at"]) > 1 else fix           # in capitals ``compare`` reads a word as a name
+        fix = None if _like_a_name(text, *m.span("at")) else fix
         out.append((kind, *m.span("at"), message, fix and _cased(fix, m["at"])))
 
     for m in seen(_THIS, " esta "):
@@ -112,21 +112,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     for m in seen(_FIXED, "derr", "derep", "certeza", "apartir", "afim ", "encima", "intervi"):
         kind = m.lastgroup
         fix = _RIGHT.get(kind) or {"interviu": "interveio", "interviram": "intervieram"}[m[kind].lower()]
-        glued = text[:m.start(kind)].endswith(".")               # "2009..concerteza": ``compare`` reads the whole as a path
+        glued = text[:m.start(kind)].endswith(".") or _like_a_name(text, *m.span(kind))      # "2009..concerteza": ``compare`` reads the whole as a path
         out.append(("fixed_expression", *m.span(kind), f"'{m[kind]}': the form is '{fix}'", None if glued else _cased(fix, m[kind])))
-    for m in seen(_DONE_ONE, "foram ", "serão ", "eram ", "sejam ", "seriam ", "fossem ", "estão ", "estavam ", "são "):
-        if m["be"] == "Serão" and re.search(r"\w\s+$", text[:m.start()]):
-            continue                                            # "Grande Serão organizado pela rádio": an evening party
-        if m["be"].lower().startswith("est") and re.match(r"\s+(?:(?:um|uma|outr[oa]s?|seus?|suas?|ess[ea]s?)\s+(?!vez)[a-zà-ú]|[ao]s?\s+(?:sua|seu|[A-ZÀ-Ú]))", text[m.end():]):
-            add("participle_number", m, f"'{m[0]}': what goes on is written with '-ndo'", m["at"][:-2] + "ndo")   # "estão aguardado outra avaliação"
-        elif m["at"] not in _NOT_DONE and not re.match(r"\s+e\s+[a-zà-ú]+mente\b", text[m.end():]):
-            add("participle_number", m, f"'{m[0]}': one word is plural and the other singular", m["at"] + "s")
-    for m in seen(_WAS_MANY, " foi ", " será ", " é "):
-        if m["noun"].lower() in _WHEN or not _is_plural(m["noun"].lower()):
-            continue
-        many = m["many"].lower()
-        gender = "a" if many in ("as", "duas") or many.endswith(("as",)) else "o" if many in ("os", "dois", "alguns") or many.endswith("os") else m["at"][-1]
-        add("participle_number", m, f"'{m[0]}': what follows is plural", f"{_WERE[m['be'].lower()]} {m['stem'].lower()}{gender}s")
     for m in _THEY_DO.finditer(text) if _MAY_CLASH.search(text) else ():
         noun = m["noun"] or ""
         if re.search(r"\bcomo\s+$", text[:m.start()], re.I) or m["at"].isupper() and not m["who"].isupper():

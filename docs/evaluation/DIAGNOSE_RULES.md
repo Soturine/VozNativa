@@ -49,7 +49,6 @@ Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o 
 | `a_ver` | A chuva não tem nada haver com o atraso. | suggest | suggest | suggest | preserve |
 | `tras_traz` | O livro trás uma receita antiga. | suggest | suggest | suggest | preserve |
 | `fixed_expression` | A loja abriu mais cedo afim de vender mais. | suggest | suggest | suggest | preserve |
-| `participle_number` | Foram vendido vinte bolos. | suggest | suggest | suggest | preserve |
 | `nos_agreement` | No fim, nós vai para casa. | suggest | suggest | suggest | preserve |
 | `a_gente_plural` | Hoje a gente vamos ao mercado. | suggest | suggest | suggest | preserve |
 | `para_mim_infinitive` | Ela trouxe o relatório para mim ler. | suggest | suggest | preserve | — |

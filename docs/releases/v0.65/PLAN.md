@@ -91,6 +91,36 @@ As causas:
 
 Os mesmos critérios para todos os tipos, com os textos de `--split second`. Congelada neste commit, antes da coleta. O tipo que passar do limite de novo sai.
 
+## Resultado da segunda tentativa: oito tipos passaram, um saiu
+
+13.285 parágrafos novos. Li 459 achados.
+
+| tipo | errados | lidos | limite 10% |
+|---|---|---|---|
+| `esta_estar` | 5 | 69 | passou |
+| `mais_mas` | 1 | 49 | passou |
+| `e_is` | 1 | 14 | passou |
+| `a_ver` | 0 | 40 | passou |
+| `tras_traz` | 0 | 25 | passou |
+| `fixed_expression` | 1 | 80 | passou |
+| `verb_agreement` | 3 | 45 | passou |
+| `plural_accent` | 0 | 57 | passou |
+| **total dos oito** | **11** | **379** | 97% certos |
+| `participle_number` | 10 | 80 | **falhou (12,5%): saiu do programa** |
+
+`participle_number` acusava substantivos ("18,7% eram calçado", "as notas são sobrevida"), e a forma oferecida não servia em "estão tentado ajudar" ("tentando") nem em "sejam alterada a lista" ("seja"). Volta à fila como item próprio.
+
+Nenhum achado da versão anterior sumiu (critério 3).
+
+**O critério 2 falhou de novo.** Em cerca de 1.670 formas aplicadas, cinco faziam o `compare` reprovar fora de citação. Em todas, ele tomava por nome uma palavra com maiúscula: "*Apartir do dia", colada à marca de lista; "São Paulo e Derrepente"; "Tô Afim de Saber", um título. Duas correções:
+
+- o `compare` reconhece a marca de lista sem espaço ("*Apartir");
+- numa palavra com maiúscula fora do começo da frase, a regra acusa sem oferecer a forma.
+
+### Terceira medida, só do critério 2
+
+O critério 2 não depende de leitura: aplica-se cada forma e o `compare` responde. Por isso ele pode ser medido de novo em textos que estas regras nunca viram: as duas conferências da v0.64, que ficaram de fora das coletas desta versão. Congelada neste commit, antes de rodar. O limite é o mesmo: **zero** fora de citação. Se falhar, a v0.65 fecha sem versão.
+
 ## O que isso não prova
 
 - Quem lê os achados é quem escreveu as regras.

@@ -32,7 +32,6 @@ _PLANT = {"esta_estar": (r"(?<!\w)está(?=\s+(?:sendo|\w+[aei]ndo|\w+[ai]do|em|n
           "mais_mas": (r"(?<=, )mas(?=\s+(?:não|eu|ele|ela|isso|também|há)\b)", "mais"), "e_is": (r"(?<=não )é(?=\s+(?:um|uma|o|a|muito|verdade|possível)\b)", "e"),
           "a_ver": (r"\ba ver(?=\s+com\b)", "haver"), "tras_traz": (r"\btraz(?=\s+(?:o|a|os|as|um|uma|informações|mais)\b)", "trás"),
           "fixed_expression": (r"\ba (?:fim|partir)(?=\s+d)", lambda m: m[0].replace(" ", "")),
-          "participle_number": (r"(?<=\b(?:foram|serão) )[a-zà-ú]+(?:ad|id)[oa]s\b", lambda m: m[0][:-1]),
           "verb_agreement": (r"\b(?:estão|podem|devem|possuem|apresentam|precisam|foram)\b", lambda m: {"estão": "está", "foram": "foi", "possuem": "possui"}.get(m[0], m[0][:-1])),
           "plural_accent": base.PLANT["plural_accent"]}
 
@@ -50,7 +49,6 @@ def main() -> int:
         skip.append(Path(sys.argv[i + 1]))
         del sys.argv[i:i + 2]
     base.CANDIDATE = _CANDIDATE
-    _PLANT["participle_number"] = (r"(?:(?<=\bforam\s)|(?<=\bserão\s))[a-zà-ú]+(?:ad|id)[oa]s\b", lambda m: m[0][:-1])
     base.PLANT = _PLANT
     base.SPLITS = {"dev": base.SPLITS["dev"], "conf": [(*f, 0) for f in _LATER], "second": [(*f, 1) for f in _LATER]}
     if "collect" in sys.argv:
