@@ -121,6 +121,16 @@ class SaidInsideAQuotation(unittest.TestCase):
         self.assertIn("em outra língua", page(compare(SOURCE, "O motor da balsa parou em 3 de maio de 2008, segundo uma moradora.", omission_allowed=True), True))
 
 
+class ThePageAlwaysComes(unittest.TestCase):
+    def test_a_denial_said_another_way(self):
+        """`rewording` is a dict there, and the page stopped with a TypeError."""
+        source = "Já sem controle e viajando sem luz, o barco saiu do canal, bateu no cais da ilha e se partiu em dois. A tripulação saiu ilesa e voltou para casa de ônibus."
+        text = "O barco perdeu o controle, saiu do canal, bateu no cais da ilha e se partiu em dois."
+        report = compare(source, text, omission_allowed=True)
+        self.assertTrue(any(isinstance(i.get("rewording"), dict) for i in report["issues"]))
+        self.assertIn("negação", page(report, True))
+
+
 class WhatWasNotRead(unittest.TestCase):
     def test_the_page_says_that_a_passage_was_hardly_read(self):
         report = compare(SOURCE, "A cooperativa publicou o relato de uma moradora, que acompanhou a troca do motor da balsa.", omission_allowed=True)

@@ -197,7 +197,7 @@ def _points(issues: list[dict]) -> list[str]:
         if issue.get("type") == "quote" and issue["code"] in _QUOTATION:
             grouped.setdefault(("citação: as palavras entre aspas não são mais as da pessoa citada, ou ela saiu", False), []).append(
                 f"{_QUOTATION[issue['code']]}: {_quoted(issue['text'])}")
-        elif issue.get("rewording") in _SAID_INSIDE:
+        elif isinstance(issue.get("rewording"), str) and issue["rewording"] in _SAID_INSIDE:      # a denial said another way holds a dict
             grouped.setdefault((_SAID_INSIDE[issue["rewording"]], True), []).append(_quoted(issue["text"]))
         elif issue["code"] in _ONLY_NAMED:
             grouped.setdefault((_WHAT[issue["code"]], True), []).append(_quoted(issue["text"]))
