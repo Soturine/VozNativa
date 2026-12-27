@@ -12,7 +12,7 @@ A [v0.47](../v0.47/PLAN.md) resolveu o mesmo para valores e nomes e deixou esta 
 
 ## A regra
 
-Só com corte pedido (`--shorter`), e só para falhas de negação, de modo ("pode", "deve") e de causa. Para cada palavra dessas, vale **a que ela se refere**, as primeiras palavras de conteúdo depois dela:
+Só com corte pedido (`--shorten-request`), e só para falhas de negação, de modo ("pode", "deve") e de causa. Para cada palavra dessas, vale **a que ela se refere**, as primeiras palavras de conteúdo depois dela:
 
 - **veio de outra frase** do original, dita da mesma coisa, ou **saiu com o que qualificava**: vira pergunta;
 - **o que ela qualificava ficou, sem ela** ("não pode viajar" → "pode viajar"), ou ela foi posta onde o original não a tem: continua como falha;
@@ -56,6 +56,32 @@ Depois deste commit, `v051_moved_words.py draw` sorteia 160 notícias que nenhum
 7. Tempo: no máximo **15%** mais lento, pelo melhor de cinco rodadas alternadas.
 
 Se um critério falhar, a mudança sai ou tem uma segunda tentativa, com textos novos.
+
+## Resultado (`e468ad8`): passou
+
+320 sessões, 319 com texto entregue; 232 ficaram mais curtos que a notícia.
+
+| critério | antiga | nova | limite | |
+|---|---|---|---|---|
+| 1. textos reprovados (232) | 49 | 44 | ≤ 44 | passou, no limite |
+| 2. reprovado só na nova | — | 0 | 0 | passou |
+| 3. alterações mecânicas acusadas pela antiga (819) | — | escapam 0 | ≤ 1,5% | passou |
+| 3. alterações escritas pelo modelo (51 de 150) | — | escapam 3 | ≤ 3 | passou, no limite |
+| 4. sem pedido de corte (319 textos, 1.819 alterações) | 232 | 232, nenhuma perdida | iguais | passou |
+| 5. falhas que viraram pergunta e escondem mudança (13) | — | 0 | ≤ 5% | passou |
+| 6. palavra trocada pela parecida (49) | — | 46 apontadas (94%) | ≥ 90% | passou |
+| 6. aviso nos textos entregues (319) | — | 0 | ≤ 2% | passou |
+| 7. tempo, melhor de cinco | 11,3 s | 12,6 s (11% a mais) | ≤ 15% a mais | passou |
+
+As três que escaparam continuam em CONFERIR, mas sem falha:
+
+- "o aumento está ligado à flexibilização" → "não tem relação com a flexibilização". **É uma perda real da regra**: ela deixa a causa sair sozinha e não repara que entrou uma negação da própria ligação.
+- "nega que a liberação influencie os votos" → "admite". A antiga acusava o "não" de outra frase.
+- "demonstrou uma quebra na expectativa" → "manteve a expectativa". A antiga acusava a palavra "demonstrou".
+
+Em outros 10 textos alterados, a antiga reprovava por um alarme falso que já estava lá, e a nova só pede para conferir.
+
+O script do critério 6, `v051_lookalikes.py`, foi escrito depois do congelamento, com o que o critério já dizia. As três trocas perdidas são "caças" (aviões) por "cassação", que não faz sentido.
 
 ## O que isso não prova
 

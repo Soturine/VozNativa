@@ -28,16 +28,19 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
-| N11 | P1 | resumo ou e-mail certo reprovado por negação, modo ou causa que saiu com o trecho cortado | em conferência | [PLAN.md](PLAN.md) |
+| N11 | P1 | resumo ou e-mail certo reprovado por negação, modo ou causa que saiu com o trecho cortado | DONE | [PLAN.md](PLAN.md#resultado-e468ad8-passou) |
 | N9 | P2 | algumas respostas comparam e ainda escrevem "não comparei com o original" | READY | [v0.49](../v0.49/AUDIT.md#limites) |
 | N4 | P2 | `role_or_order_swapped` acusa troca de lado sem troca | READY (se for defeito em uso real) | [v0.45](../v0.45/PLAN.md) |
-| N10 | P1 | "vai de encontro a" virou "vai ao encontro de", e o `compare` não avisou | em conferência | [PLAN.md](PLAN.md) |
+| N10 | P1 | "vai de encontro a" virou "vai ao encontro de", e o `compare` não avisou | DONE | [PLAN.md](PLAN.md#resultado-e468ad8-passou) |
 | N12 | P2 | explicação em tópicos sempre reprova: numeração dos itens lida como número, título em maiúsculas como nome | READY (24 de 3.080 textos; só 1 reprova por isso) | 8 de 8 explicações nas conferências da v0.50 |
+| N13 | P1 | com corte pedido, "está ligado a" → "não tem relação com" não reprova mais | READY | [AUDIT.md](AUDIT.md#limites) |
+| N14 | P1 | das 150 mentiras bem escritas da conferência, o `compare` só acusa 51 | READY | [AUDIT.md](AUDIT.md#limites) |
 | D2 | — | `compare` de `deadd4c` | não adotado | recomendação da v0.39 mantida |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.39/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
-| E1 | P0 | qualificação final, uma CI manual, merge | depende do N10 e do N11 | |
+| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
 
 ## Log
 
 - 26/12/2026: rodada aberta sobre o registro da v0.50, `9da2683`.
+- 26/12/2026: conferência de `e468ad8`, 320 sessões sobre 160 notícias novas: passou nos sete critérios, dois deles no limite.

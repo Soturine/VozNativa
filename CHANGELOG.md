@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.51.0rc1 — release candidate (2026-12-26; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.51/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Changed
+- `compare --shorten-request`: a "não", a "pode", a "deve" or a cause that left with the clause the summary cut, or that came from another sentence of the source, is now a point to check and not a failure. One that is gone from what stayed ("não pode viajar" -> "pode viajar") still fails.
+
+### Added
+- An alert, with or without a requested cut, for 17 pairs of words that look alike and mean different things: "ratificar" and "retificar", "iminente" and "eminente", "de encontro a" and "ao encontro de". It asks to check, because the swap may be the right correction.
+
+### Measured
+- 160 news items not used before, one summary and one e-mail of each, written in real sessions: 44 of 232 shortened texts fail instead of 49. No text fails only now, and nothing changes in comparisons without a requested cut.
+- Of 870 planted changes of meaning that 0.50 pointed out as failures, 3 no longer are. One is a real loss: "está ligado a" -> "não tem relação com".
+- 10 altered texts that used to fail because of an unrelated false alarm are now only points to check.
+- `compare` takes 11% longer on shortened texts.
+
 ## 0.50.0rc1 — release candidate (2026-12-26; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.50/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
