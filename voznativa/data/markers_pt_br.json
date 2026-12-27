@@ -861,7 +861,7 @@
     "noun_after_determiner": ["segundo"],
     "determiners": ["a", "o", "as", "os", "um", "uma", "uns", "umas", "ao", "aos", "da", "do", "das", "dos", "na", "no", "nas", "nos", "pela", "pelo", "pelas", "pelos", "numa", "num", "duma", "dum", "esta", "este", "estas", "estes", "essa", "esse", "essas", "esses", "aquela", "aquele", "aquelas", "aqueles", "desta", "deste", "dessa", "desse", "daquela", "daquele", "nesta", "neste", "nessa", "nesse", "naquela", "naquele", "minha", "meu", "minhas", "meus", "sua", "seu", "suas", "seus", "nossa", "nosso", "nossas", "nossos", "tua", "teu", "cada", "toda", "todo", "qualquer", "nenhuma", "nenhum", "alguma", "algum"],
     "verb_unless_adjective": ["preciso"],
-    "verb_heads": ["eu", "nao", "nn", "tambem", "so", "ainda", "realmente", "mesmo", "agora", "hoje", "ja", "nem", "apenas", "somente", "sempre", "nunca", "jamais", "que", "se"],
+    "verb_heads": ["eu", "oque", "nao", "nn", "tambem", "so", "ainda", "realmente", "mesmo", "agora", "hoje", "ja", "nem", "apenas", "somente", "sempre", "nunca", "jamais", "que", "se"],
     "verb_complements": ["de", "da", "do", "das", "dos", "disso", "disto", "daquilo", "dele", "dela", "deles", "delas", "daquele", "daquela", "dessa", "desse", "desta", "deste", "que"],
     "participle_after_copula": ["salvo"],
     "copulas": ["a", "foi", "foram", "e", "sao", "era", "eram", "sera", "serao", "seria", "seja", "sejam", "fosse", "ser", "sendo", "sido", "esta", "estao", "estava", "estavam", "estar", "estiver", "esteja", "fica", "ficam", "ficou", "ficaram", "ficar", "ficara", "tinha", "tem", "tenha", "havia"]

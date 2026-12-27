@@ -49,6 +49,26 @@ Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o 
 | `a_ver` | A chuva não tem nada haver com o atraso. | suggest | suggest | suggest | preserve |
 | `tras_traz` | O livro trás uma receita antiga. | suggest | suggest | suggest | preserve |
 | `fixed_expression` | A loja abriu mais cedo afim de vender mais. | suggest | suggest | suggest | preserve |
+| `future_subjunctive` | Se ele propor outra data, aceito. | suggest | suggest | suggest | preserve |
+| `short_participle` | O trem tinha chego cedo. | suggest | suggest | suggest | preserve |
+| `meio_adverb` | A porta está meia aberta. | suggest | suggest | suggest | preserve |
+| `needed_agreement` | É necessário a presença do síndico. | suggest | suggest | suggest | preserve |
+| `impersonal_se` | Tratam-se de casos raros. | suggest | suggest | suggest | preserve |
+| `cujo_article` | Li o livro cujo o autor é padeiro. | suggest | suggest | suggest | preserve |
+| `entre_mim` | A briga entre eu e o vizinho acabou. | suggest | suggest | suggest | preserve |
+| `ago_twice` | Eles saíram há dois dias atrás. | suggest | suggest | suggest | preserve |
+| `word_division` | Não sei oque dizer. | suggest | suggest | suggest | preserve |
+| `word_form` | Os degrais da escada quebraram. | suggest | suggest | suggest | preserve |
+| `singular_accent` | A caixa contêm pregos. | suggest | suggest | suggest | preserve |
+| `hour_crase` | A loja abre das 8h as 18h. | suggest | suggest | suggest | preserve |
+| `crase_aquele` | Volte a aquela rua. | suggest | suggest | suggest | preserve |
+| `male_crase` | Ele escreveu à respeito da ponte. | suggest | suggest | suggest | preserve |
+| `why_form` | Você saiu porque? | suggest | suggest | suggest | preserve |
+| `onde_aonde` | Não sei aonde está a chave. | suggest | suggest | suggest | preserve |
+| `verb_government` | Vamos assistir o jogo na praça. | suggest | suggest | suggest | preserve |
+| `attached_agreement` | Segue anexo as fotos da obra. | suggest | suggest | suggest | preserve |
+| `look_alike` | O juiz assinou o mandato de prisão. | suggest | suggest | suggest | preserve |
+| `participle_number` | As caixas foram vendido ontem. | suggest | suggest | suggest | preserve |
 | `nos_agreement` | No fim, nós vai para casa. | suggest | suggest | suggest | preserve |
 | `a_gente_plural` | Hoje a gente vamos ao mercado. | suggest | suggest | suggest | preserve |
 | `para_mim_infinitive` | Ela trouxe o relatório para mim ler. | suggest | suggest | preserve | — |

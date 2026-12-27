@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import re
+from functools import lru_cache
 
 from . import oldspelling
 
@@ -76,9 +77,15 @@ def _cased(word: str, like: str) -> str:
     return word.upper() if len(like) > 1 and like.isupper() else word[0].upper() + word[1:] if like[:1].isupper() else word
 
 
+@lru_cache(maxsize=2)                                           # the three modules of slips ask for the same sentence, one after the other
+def _flat(text: str) -> str:
+    """The sentence in small letters, with one space between words and at both ends: what the signs of each rule are looked up in."""
+    return " " + " ".join(text.lower().split()) + " "
+
+
 def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     """(kind, start, end, message, right form) of each slip of a sentence."""
-    out, low = [], " " + " ".join(text.lower().split()) + " "
+    out, low = [], _flat(text)
 
     def seen(pattern: re.Pattern, *signs: str):
         """The matches, without the search when no sign of one is there: most sentences have none."""
