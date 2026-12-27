@@ -44,3 +44,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 26/12/2026: rodada aberta sobre o registro da v0.51, `a8c262d`.
 - 26/12/2026: conferência de `ca93800`, 320 sessões sobre 160 notícias novas: passou nos seis critérios.
+- 26/12/2026: CI manual [#175](https://github.com/Soturine/VozNativa/actions/runs/52046445867) sobre `5214fa8`: 8 de 8. Suíte local: 2.205 testes, 3 pulados.
