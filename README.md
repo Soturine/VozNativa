@@ -171,6 +171,7 @@ Cada versão fixa o plano e os critérios antes da mudança e é testada **uma v
 
 | Medida em texto novo | Antes | Depois | Versão |
 |---|---|---|---|
+| achados certos de "devido as", "a dois anos atrás", "os mesmo artigos" e "existe muitos" | não havia | 388 de 392 | [0.57](docs/releases/v0.57/AUDIT.md) |
 | respostas que negam a comparação que a sessão fez | 26 de 268 | 0 de 274 | [0.56](docs/releases/v0.56/AUDIT.md) |
 | parágrafos de um PDF que saem inteiros | 2.493 de 3.184 | 3.005 de 3.184 | [0.55](docs/releases/v0.55/AUDIT.md) |
 | linhas de tabela de PDF no meio do texto a corrigir | 596 de 692 | 6 de 692 | [0.55](docs/releases/v0.55/AUDIT.md) |
@@ -203,7 +204,7 @@ Cada versão fixa o plano e os critérios antes da mudança e é testada **uma v
 
 São mais de 2.000 testes, conferidos em Linux e Windows com Python 3.11, 3.12 e 3.13. Toda correção entra com um teste que falhava antes dela.
 
-Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto. Isso mostra que o código faz o que promete, não que leitores preferem o resultado. O estado de cada promessa está na [matriz](docs/releases/v0.56/PROMISE_MATRIX.md).
+Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto. Isso mostra que o código faz o que promete, não que leitores preferem o resultado. O estado de cada promessa está na [matriz](docs/releases/v0.57/PROMISE_MATRIX.md).
 
 ## Limites
 
@@ -215,7 +216,7 @@ Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto
 - **Não remove marca d'água estatística** nem diz que um texto não tem.
 - **PDF** não tem OCR nem edição de layout. **Word** cobre parágrafos de texto; tabelas, notas e revisões ficam intactas.
 
-**Estado:** `0.56.0rc1`, candidata a versão final. A última estável é a `0.10.0`. Para a 1.0 faltam duas coisas que código não resolve: [revisão humana cega](docs/releases/v0.39/HUMAN_REVIEW.md) e um conjunto de teste escrito por alguém de fora.
+**Estado:** `0.57.0rc1`, candidata a versão final. A última estável é a `0.10.0`. Para a 1.0 faltam duas coisas que código não resolve: [revisão humana cega](docs/releases/v0.39/HUMAN_REVIEW.md) e um conjunto de teste escrito por alguém de fora.
 
 ## Contribuir
 

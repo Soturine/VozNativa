@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.57.0rc1 — release candidate (2026-12-27; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.57/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `diagnose` and `proofread` see four common slips of student writing: "devido as chuvas" (corrected to "às" outside informal register), "a dois anos atrás" ("há"), "os mesmo artigos" ("mesmos") and "existe muitos motivos" ("existem"). The last three are only suggested, and nothing inside a quotation changes.
+
+### Measured
+- 475 findings read, one by one, in paragraphs of Wikipedia no round had read for these rules: 1 of 110 automatic corrections is wrong, and 3 of 282 suggestions.
+- `compare` fails none of the 595 corrected paragraphs. In 5,952 published texts there are 15 new findings, all right. No finding of 0.56 disappears.
+
+### Not adopted
+- A rule for "uma vez definida as rotas" was wrong in 9 of 71 findings, then in 12 of 83 after a fix. It left the program.
+
 ## 0.56.0rc1 — release candidate (2026-12-27; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.56/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
