@@ -52,3 +52,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 27/12/2026: rodada aberta durante a segunda conferência da v0.56.
 - 27/12/2026: conferência em 514 textos e 100 sessões novas: passou nos seis critérios. A leitura de palavras ficou mais rápida, com relatórios idênticos em 2.768 textos.
+- 27/12/2026: CI manual [#182](https://github.com/Soturine/VozNativa/actions/runs/52115657013) sobre `533c3f1`: 8 de 8. Suíte local: 2.313 passaram, 4 puladas, nenhuma falha.
