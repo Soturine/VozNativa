@@ -83,3 +83,53 @@ Um achado é errado quando a frase estava certa ou quando a forma oferecida não
 ### Emenda, antes de ler os achados
 
 A colheita deu 1.791 parágrafos, todos de páginas de conversa: a v0.55 tinha colhido trechos de todas as páginas daquele arquivo de artigos, e a exclusão não deixou nenhuma. Sem ter lido nenhum achado, só as contagens, troquei o arquivo: os artigos vêm de 6524909 a 8024908 (`--split third`), fora as páginas que as rodadas v0.57 a v0.65 já colheram. As formas não chegaram a 1.700, então a segunda metade das conversas entra só para o critério 3, como previsto. Os critérios não mudaram.
+
+## Resultado da primeira tentativa: 18 tipos passaram, dois reprovaram
+
+1.791 parágrafos de conversa e 2.836 de artigos. Li 482 achados.
+
+| Tipo | Conversa | Artigos | Errados | Resultado |
+|---|---|---|---|---|
+| `male_crase` | 0 de 20 | 0 de 20 | 0% | passa |
+| `needed_agreement` | 0 de 20 | 0 de 16 | 0% | passa |
+| `impersonal_se` | 0 de 20 | 0 de 13 | 0% | passa |
+| `cujo_article` | 0 de 20 | 0 de 4 | 0% | passa |
+| `future_subjunctive` | 0 de 15 | 0 de 3 | 0% | passa |
+| `ago_twice` | 0 de 20 | 1 de 20 | 2,5% | passa |
+| `onde_aonde` | 0 de 20 | 1 de 20 | 2,5% | passa |
+| `word_form` | 0 de 11 | 1 de 14 | 4% | passa |
+| `verb_government` | 0 de 20 | 2 de 20 | 5% | passa |
+| `word_division` | 0 de 20 | 2 de 20 | 5% | passa |
+| `singular_accent` | 0 de 11 | 2 de 20 | 6,5% | passa |
+| `hour_crase` | 0 de 3 | 1 de 11 | 7% | passa |
+| `look_alike` | 0 de 20 | 3 de 20 | 7,5% | passa |
+| `crase_aquele` | 2 de 4, na versão anterior da regra | 1 de 11, já na corrigida | 9% na corrigida | passa |
+| `short_participle` | 0 de 1 | 0 de 1 | dois casos | passa pelo critério 2, com medida pequena |
+| `why_form` | 0 de 20 | 5 de 15 | **14%** | **reprova** |
+| `entre_mim` | 0 de 3 | 2 de 6 | **2 de 9** | **reprova** (menos de dez casos, e nem todos certos) |
+| `meio_adverb`, `attached_agreement`, `participle_number` | — | — | nenhum caso | sem medida |
+
+Os números 33 e 238 da lista de conversa são os dois errados de `crase_aquele`.
+
+O que errava em `why_form`: "o porquê da demora", que está certo, era acusado, e a forma oferecida era igual à do texto; "Porque se chove, como…" é resposta, não pergunta. Em `entre_mim`: "a distinção entre eu e o outro", em que "eu" é um substantivo.
+
+### Segunda tentativa, congelada antes de ler os textos novos
+
+- `why_form` cala quando a forma já é a certa, e não toma por pergunta o "Porque eu…" e o "Porque se…".
+- `entre_mim` cala diante de "o outro", "o mundo", e depois de "distinção" ou "fronteira", e em título.
+- Em oito outros tipos, saíram os casos errados que a leitura mostrou: "ouve música", "o comprimento das penas", "depois de vagar", "Aonde você está indo?", "maiores que isso têm". Das 5h "à" 1h, e não "às".
+
+**Por que três tipos não apareceram.** `participle_number` por defeito da coleta: a exclusão tira toda página de que a v0.65 colheu algum trecho, e a v0.65 colhia justamente as que têm "foram realizado". Não sobrava nenhuma. Para `meio_adverb` e `attached_agreement` essa explicação não vale, porque a v0.65 não colhia "meia cansada" nem "segue anexo": são só raros nestas fontes.
+
+Os textos novos, que ninguém leu para estas regras:
+
+- a segunda metade das páginas de conversa (`--split second`);
+- os artigos 105696 a 513712, só as páginas de número par (`--split fourth`). Este arquivo não é inédito: as versões 0.31, 0.32, 0.34, 0.37 e 0.40 o usaram para outras regras, e a terceira medida da v0.65 aplicou formas nele, sem leitura. Já não há arquivo de artigos que nenhuma rodada tenha aberto. Ficam de fora as páginas das coletas guardadas da v0.37 e as desta versão; as da terceira medida da v0.65 ficam dentro, senão `participle_number` sumiria de novo.
+
+Leio os achados sorteados de todos os tipos, até 20 de cada tipo e fonte. `why_form`, `entre_mim`, `participle_number`, `meio_adverb` e `attached_agreement` ficam ou saem por eles, pelos critérios 1 e 2, que não mudam. Se outro tipo passar de 10% nestes textos, também sai.
+
+## O que isso não prova
+
+- Quem leu os achados foi o agente que escreveu as regras; não houve revisão de outra pessoa.
+- Os textos são da Wikipédia, artigos e páginas de conversa. Redação de escola, e-mail e rede social não foram medidos.
+- As regras calam mais do que acusam: a tabela "Quanto as regras veem" mostra o que passa.
