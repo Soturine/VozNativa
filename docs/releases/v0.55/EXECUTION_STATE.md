@@ -58,3 +58,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 27/12/2026: conferência do PDF, 60 artigos novos: passou. A primeira leitura não valeu, porque comparou uma versão com ela mesma, e foi refeita.
 - 27/12/2026: um artigo colhido para a v0.56 parava a leitura com erro; corrigido aqui, com o mesmo resultado nos 60.
 - 27/12/2026: crase e acento reprovaram no critério 7 (11 de 150 erradas), e de novo na segunda tentativa (5 de 150). A correção automática nova saiu; ficou a sugestão.
+- 27/12/2026: CI manual [#178](https://github.com/Soturine/VozNativa/actions/runs/52096558459) sobre `b1f2c8b`: 8 de 8. Suíte local: 2.272 testes, 4 pulados.
