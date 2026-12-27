@@ -85,6 +85,7 @@ Each version fixes its plan and criteria before the change and is tested **once*
 
 | Measured on new text | Before | After | Version |
 |---|---|---|---|
+| right findings of "esta sendo", "mais ele não", "nada haver", "derrepente" and four other slips | none before | 368 of 379 | [0.65](docs/releases/v0.65/AUDIT.md) |
 | right findings of "ainda sim", "graças as doações", "os alunos tem" and five other slips | none before | 464 of 481 | [0.64](docs/releases/v0.64/AUDIT.md) |
 | summaries and messages that fail the check, with invented values still caught | 50 of 366 | 41 of 366 | [0.63](docs/releases/v0.63/AUDIT.md) |
 | two people traded one for the other in a summary, and pointed at | 38 of 155 | 95 of 155 | [0.62](docs/releases/v0.62/AUDIT.md) |

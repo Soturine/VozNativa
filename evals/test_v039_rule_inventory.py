@@ -25,7 +25,7 @@ class Inventory(unittest.TestCase):
     rows = ROW.findall(DOC.read_text(encoding="utf-8"))
 
     def test_the_table_says_what_the_code_does(self):
-        self.assertEqual(len(self.rows), 28)
+        self.assertEqual(len(self.rows), 34)
         for kind, example, *said in self.rows:
             with self.subTest(kind):
                 self.assertEqual([_action(kind, example.strip(), c) for c in CONTEXTS], said)
@@ -34,7 +34,8 @@ class Inventory(unittest.TestCase):
         source = Path(module.__file__).read_text(encoding="utf-8")
         kinds = set(re.findall(r'\b(?:add|hint)\("(\w+)"', source)) | set(re.findall(r'_d\((?:"\w+"(?: if artistic else "\w+")?|cls), "(\w+)"', source))
         slips = (Path(module.__file__).parent / "slips.py").read_text(encoding="utf-8")
-        kinds |= set(re.findall(r'out\.append\(\("(\w+)"', slips))
+        slips += (Path(module.__file__).parent / "mixups.py").read_text(encoding="utf-8")
+        kinds |= set(re.findall(r'(?:out\.append\(\(|\badd\()"(\w+)"', slips))
         self.assertEqual(kinds - {"repetition"}, {r[0] for r in self.rows})
 
     def test_nothing_is_fixed_alone_inside_a_quotation(self):

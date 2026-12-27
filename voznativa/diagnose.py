@@ -35,7 +35,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from . import oldspelling
-from . import slips
+from . import mixups, slips
 
 SCHEMA_VERSION = 2   # v0.10 CP4: every diagnostic also has ``status`` and ``recommend_edit``
 CLASSES = ("formal_error", "possible_contextual_error", "internal_contradiction", "source_mismatch",
@@ -1174,7 +1174,9 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
         for m in _ONE_VERB.finditer(s.text):
             hint("verb_agreement", m.start("verb"), m.end("verb"), f"'{m.group(0)}': the verb agrees with what exists",
                  (lambda w: w.capitalize() if m.group("verb")[0].isupper() else w)(_THEY_EXIST[m.group("verb").lower()]))
-        for kind, start, end, message, fix in slips.find(s.text):
+        for kind, start, end, message, fix in (*slips.find(s.text), *mixups.find(s.text)):
+            if kind in ("fixed_expression", "tras_traz") and _old_spelling_near(text, s.start + start):
+                continue                                                    # "afim de ver", "olhou para traz": how old books wrote them
             hint(kind, start, end, message, fix)
         for m in _LOST_ACCENT.finditer(s.text):
             if _TU_BEFORE.search(s.text[:m.start()]):

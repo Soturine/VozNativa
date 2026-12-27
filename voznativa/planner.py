@@ -106,7 +106,8 @@ _GRAMMAR_TYPES = ("plural_agreement", "impersonal_fazer", "existential_haver", "
                   # v0.57
                   "devido_a", "ha_time", "verb_agreement",
                   # v0.64
-                  "ainda_assim", "lost_crase", "plural_accent", "number_clash", "passive_agreement", "participle_gender", "double_preposition")
+                  "ainda_assim", "lost_crase", "plural_accent", "number_clash", "passive_agreement", "participle_gender", "double_preposition",
+                  "esta_estar", "mais_mas", "e_is", "a_ver", "tras_traz", "fixed_expression")
 
 
 # v0.11 (second addendum): a finding does not oblige an edit by itself. Only an objective invariant is
