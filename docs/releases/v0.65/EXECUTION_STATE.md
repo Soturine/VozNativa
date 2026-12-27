@@ -51,7 +51,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.62/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
 | H3 | P2 | conversa, DF e vocabulário de 1932 a 1993 | BLOCKED (fonte) | [SOURCES](../v0.54/SOURCES.md) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #187 8/8; PR #65; merge `1569067`; tag e pre-release `v0.65.0rc1` |
 
 ## Log
 
@@ -60,3 +60,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 27/12/2026: segunda conferência, 459 achados: 97% certos nos oito tipos que ficaram; `participle_number` errou 12,5% e saiu. O critério 2 falhou em cinco formas; corrigido, com nova medida em textos que as regras não viram.
 - 27/12/2026: terceira medida, só das formas: 2.983 aplicadas em textos novos, nenhuma reprovada fora de citação. O tempo subiu 1,5%.
 - 27/12/2026: CI manual [#187](https://github.com/Soturine/VozNativa/actions/runs/52172254529) sobre `f4edd39`: 8 de 8. Suíte local: 2.354 passaram, 4 puladas, nenhuma falha.
+- 27/12/2026: PR #65 integrado em `1569067`; tag e pre-release `v0.65.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.66 continua em `evolution/v0.66`.
