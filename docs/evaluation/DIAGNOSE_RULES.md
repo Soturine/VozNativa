@@ -78,6 +78,8 @@ Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o 
 | `gram_gender` | Pedi duzentas gramas de queijo. | suggest | suggest | suggest | preserve |
 | `hour_verb` | Já é duas horas da tarde. | suggest | suggest | suggest | preserve |
 | `subject_comma` | O dono da padaria, chegou cedo. | suggest | suggest | suggest | preserve |
+| `missing_accent` | A policia fechou a rua. | suggest | suggest | suggest | preserve |
+| `misspelling` | Foi uma excessão à regra. | suggest | suggest | suggest | preserve |
 | `nos_agreement` | No fim, nós vai para casa. | suggest | suggest | suggest | preserve |
 | `a_gente_plural` | Hoje a gente vamos ao mercado. | suggest | suggest | suggest | preserve |
 | `para_mim_infinitive` | Ela trouxe o relatório para mim ler. | suggest | suggest | preserve | — |
