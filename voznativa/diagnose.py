@@ -35,6 +35,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from . import oldspelling
+from . import slips
 
 SCHEMA_VERSION = 2   # v0.10 CP4: every diagnostic also has ``status`` and ``recommend_edit``
 CLASSES = ("formal_error", "possible_contextual_error", "internal_contradiction", "source_mismatch",
@@ -45,7 +46,7 @@ STATUSES = ("ERROR_CONFIRMED", "ACCEPTABLE_VARIANT", "STYLE_PREFERENCE", "CONTEX
             "UNCERTAIN", "NO_CHANGE_EXPECTED")
 # Grammar types that the knowledge registry describes as legitimate variants in informal registers.
 VARIANT_IN_INFORMAL = frozenset({"plural_agreement", "existential_haver", "impersonal_fazer", "para_mim_infinitive",
-                                 "ter_existential", "nos_agreement", "verb_agreement"})
+                                 "ter_existential", "nos_agreement", "verb_agreement", "number_clash", "passive_agreement"})
 
 
 # v0.11 (V011-GAP-13, maintainer decision): the register is three-valued. Registers the router knows as formal
@@ -186,8 +187,9 @@ def _kept_in_quotations(text: str, found: list[dict]) -> list[dict]:
     """v0.25 T3: a quotation is a protected value, so a formal error inside it is named, never fixed nor confirmed. A
     text that is all between quotation marks is the text to review, not a quotation. v0.29: the same in a passage that may
     be a quotation that runs over paragraphs, which ``compare`` does not protect. v0.57: in a text all between quotation
-    marks ``compare`` accepts a new accent, not a new word ("devido o" for "devido ao"), so a person decides that one too."""
-    if not any(d["class"] == "formal_error" for d in found):
+    marks ``compare`` accepts a new accent, not a new word ("devido o" for "devido ao"), so a person decides that one too. v0.64: a form
+    that is only suggested says so as well."""
+    if not any(d["class"] == "formal_error" or d.get("fix") for d in found):
         return found
     from .spans import across_paragraphs, quotations
     quoted = sorted(quotations(text) + across_paragraphs(text))
@@ -198,7 +200,7 @@ def _kept_in_quotations(text: str, found: list[dict]) -> list[dict]:
     if not quoted or not re.search(r"[^\W\d_]", "".join(rest) + text[last:]):
         return [_left_as_quoted(d) if quoted and d["class"] == "formal_error" and d.get("fix")
                 and _bare_letters(d["fix"]) != _bare_letters(d["text"]) else d for d in found]
-    return [_left_as_quoted(d) if d["class"] == "formal_error" and any(a <= d["start"] < b for a, b in quoted) else d for d in found]
+    return [_left_as_quoted(d) if (d["class"] == "formal_error" or d["action"] == "suggest" and d.get("fix")) and any(a <= d["start"] < b for a, b in quoted) else d for d in found]
 
 
 def _left_as_quoted(d: dict) -> dict:
@@ -1151,7 +1153,7 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                               "form only", "preserve" if artistic else "suggest"))
         def hint(kind, start, end, message, fix):
             out.append(_d("literary_license" if artistic else "possible_contextual_error", kind, "minor", "medium", s.start + start, s.start + end, s.text[start:end], message,
-                          "form only", "preserve" if artistic else "suggest", **({} if artistic else {"fix": fix})))
+                          "form only", "preserve" if artistic else "suggest", **({} if artistic or fix is None else {"fix": fix})))
         for m in _DEVIDO.finditer(s.text):
             if not _OWED.search(s.text[:m.start()]):
                 word = {"o": "ao", "os": "aos", "as": "às"}[m.group("a").lower()]
@@ -1172,6 +1174,8 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
         for m in _ONE_VERB.finditer(s.text):
             hint("verb_agreement", m.start("verb"), m.end("verb"), f"'{m.group(0)}': the verb agrees with what exists",
                  (lambda w: w.capitalize() if m.group("verb")[0].isupper() else w)(_THEY_EXIST[m.group("verb").lower()]))
+        for kind, start, end, message, fix in slips.find(s.text):
+            hint(kind, start, end, message, fix)
         for m in _LOST_ACCENT.finditer(s.text):
             if _TU_BEFORE.search(s.text[:m.start()]):
                 continue

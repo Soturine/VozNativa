@@ -75,10 +75,20 @@ def normalize_surface(text: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
 
 
+@lru_cache(maxsize=8)
+def _runs(text: str) -> frozenset[str] | None:
+    """The words of the text in lower case; None if it has one of the four letters that a search without case takes for s, k or i."""
+    return None if re.search("[\u017f\u212a\u0130\u0131]", text) else frozenset(w.lower() for w in re.findall(r"\w+", text))
+
+
 def contains_word(text: str, phrase: str) -> bool:
     """Whole-word, case-insensitive containment ("Ana" is not in "banana")."""
     if not phrase:
         return False
+    if phrase.isascii() and phrase.isidentifier():              # one word: a look at the words of the text, not a search for each name
+        found = _runs(text)
+        if found is not None:
+            return phrase.lower() in found
     return re.search(r"(?<!\w)" + re.escape(phrase) + r"(?!\w)", text, re.IGNORECASE) is not None
 
 
