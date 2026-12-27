@@ -20,7 +20,7 @@ A primeira tentativa não passou: 3 de 97 nomes trocados por um modelo escapavam
 |---|---|---|
 | textos entregues reprovados (370) | 67 | **59** |
 | nome trocado por um modelo: a falha diz qual é o nome (120) | 2 | **103** |
-| nome trocado por um modelo: alguma falha nova (120) | 107 | 105 |
+| nome trocado por um modelo: alguma falha nova (120) | 107 | 106 |
 | nome trocado por um inventado, em todo o texto: a falha diz qual é (1.072) | 17 | **1.052** |
 | tempo do `compare` | 17,0 s | 16,2 s |
 
