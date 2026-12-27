@@ -313,6 +313,14 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.61.0 — release candidate `0.61.0rc1` (`docs/releases/v0.61/`): o número certo no lugar errado, placar inclusive
+- [x] "um rapaz de 2 anos", quando são 21: a pergunta aparece; placar trocado também
+- [ ] duas pessoas trocadas entre si: a regra da v0.60 falhou duas vezes; nova tentativa com textos novos
+- [ ] para a estável: revisão humana cega, holdout independente
+
+## v0.60 — encerrada sem versão (`docs/releases/v0.60/`)
+- [x] pergunta quando uma pessoa está no lugar de outra: acha 341 de 505 trocas, contra 156, mas errou em 4 de 188 textos novos (limite de 1%) e saiu do código
+
 ## v0.59.0 — release candidate `0.59.0rc1` (`docs/releases/v0.59/`): num corte pedido, perguntar só sobre o que ficou no texto
 - [x] a página de um resumo pedido cai de 6 para 4 pontos na metade dos textos; das perguntas que sumiram, nenhuma lida escondia mudança
 - [x] `compare` 17% mais rápido

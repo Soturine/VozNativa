@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.61.0rc1 — release candidate (2026-12-27; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.61/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `compare` asks about a number of the source that stands in the place of another: "um rapaz de 2 anos", when the source says 21 and the 2 belongs to something else; and about a score the source does not have ("3 a 2" for "três a um"). It is a point to check, never a failure.
+
+### Measured
+- 1,432 summaries not used for this rule, with wrong numbers planted: one number of the source in the place of another is pointed at in 409 of 510 instead of 348; two numbers traded, in 1,276 of 1,439 instead of 1,192. The question appears in 9 texts with nothing planted, and in 1 of 760 comparisons without a requested cut.
+
+### Not adopted
+- There is no 0.60. The same question for names of people (two of them traded in a summary go unnoticed two times in three) was wrong in 4 of 188 new texts, over its limit of 1%, and left the program (`docs/releases/v0.60/AUDIT.md`).
+
 ## 0.59.0rc1 — release candidate (2026-12-27; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.59/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

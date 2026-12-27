@@ -27,6 +27,7 @@ from . import oldspelling
 from . import otherlanguage
 from . import spans as spans_mod
 from . import signals
+from . import whichnumber
 from .spans import HARD_TYPES, UNITS, across_paragraphs, quotations
 from .text import STOPWORDS, canonical, contains_word, content_stems, fold, normalize_surface, stem, words
 
@@ -115,6 +116,7 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = (), omis
     issues += [i for i in _spelling_regime_issues(written, candidate) if i["code"] != "spelling_modernized" or all(u["code"] != i["code"] for u in updated or [])]
     issues = _discourse_issues(original, candidate, issues)
     issues += _lookalike_issues(written, candidate)
+    issues += _number_issues(original, candidate, issues)
     if omission_allowed and len(candidate.split()) < len(original.split()):
         issues = _told_in_another_language(_precision_reduced(_without_list_numbers(issues, out), original, candidate), src)
         issues = _omission_under_request(issues, src, out)
@@ -472,6 +474,14 @@ def _words_followed_their_clause(issues: list[dict], src, out) -> list[dict]:
                 issue = dict(issue, severity="major", rewording="word_followed_its_clause")
         result.append(issue)
     return result
+
+
+def _number_issues(original: str, candidate: str, issues: list[dict]) -> list[dict]:
+    """v0.61: a number of the source beside the words of another. Not said twice of a number another alert already names."""
+    named = " ".join(i["message"] for i in issues if i["code"] in ("span_added", "binding_changed"))
+    return [_issue("number_traded", "major", f"the source has {t['other']!r} beside these words, and the text has {t['number']!r}", number=t["number"], other=t["other"],
+                   location={"source_sentence": t["source_sentence"], "candidate_sentence": t["sentence"]})
+            for t in whichnumber.misplaced(original, candidate) + whichnumber.scores(original, candidate) if f"'{t['number']}'" not in named]
 
 
 _COUNTED = frozenset({"quantifier", "condition", "aspect", "modality", "causality"})    # not who said it; and a "não" that is gone is always asked
