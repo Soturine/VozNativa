@@ -216,7 +216,10 @@ def _goes_on(before: str, after: str) -> bool:
     if word in _OPENS_A_SENTENCE:
         return False
     behind = before[:found.start("w")]
-    return bool(_NAME_BEFORE.search(behind) or initials == "D" and not _LABEL_BEFORE.search(behind))
+    label = _LABEL_BEFORE.search(behind)
+    if label and label[0].strip().lower() not in ("e", "ou"):
+        return False                                                    # "no Apêndice L. Página 9", though "Apêndice" looks like a name
+    return bool(_NAME_BEFORE.search(behind) or initials == "D" and not label)
 
 
 def sentences(text: str) -> list[Sentence]:

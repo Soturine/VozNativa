@@ -58,6 +58,19 @@ As duas partes são julgadas em separado. A que falhar sai, ou tem uma segunda t
 
 Três deviam fechar a frase: "na época de Jaime I. Relatórios de 1657", "Apêndice L. Página 996" e um "A. Q.E.D." de lógica. Um quarto é duvidoso ("orbital d. passando a ter"). Com três são 2,5%; com quatro, 3,4%, e o limite é 3%. Para não decidir por interpretação, corrigi as causas e a parte vai a uma segunda leitura: 150 pontos de outras páginas da Wikipédia (`collect --second`), com os critérios 1 a 3 iguais, neste commit.
 
+## Segunda leitura dos pontos: passou
+
+8.000 parágrafos de outras páginas, 5.793 pontos que deixaram de fechar a frase.
+
+| critério | limite | resultado |
+|---|---|---|
+| 1. pontos lidos que deviam fechar | 3% | 1 de 150 (0,7%) |
+| 2. cortes novos | 0 | 0 |
+| 3. frases que acabam em letra solta | metade | 7.068 → 1.459 (um quinto) |
+| 4. tempo do `diagnose` | +5% | −1%, dentro do ruído |
+
+Depois da leitura, um teste mostrou que rótulo com maiúscula ("Apêndice L. Página 9") ainda passava por nome. O conserto mudou 4 dos 5.793 pontos, e os quatro eram rótulos: "Série A. Contou", "Série B. Termina", "Grupo B. Alcançou", "Classe A. Posteriormente".
+
 ## O que isso não prova
 
 - Quem lê os pontos e as perguntas é quem escreveu a regra.
