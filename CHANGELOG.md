@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.62.0rc1 — release candidate (2026-12-27; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.62/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `compare` asks about a person who stands where the source has another: "o ministro da Fazenda, Rui Prado", when the source gives that office to Ana Couto. It looks at the office, at the words around the name, and at two names of one sentence that changed places. It is a point to check, never a failure, and only for names the source shows to be of people.
+- A new package for the blind human review, with 36 pairs instead of 18 (`docs/releases/v0.62/HUMAN_REVIEW.md`). Nobody has answered it yet.
+
+### Measured
+- 226 new texts, from articles no round had used: two people traded one for the other are pointed at in 95 of 155 planted cases instead of 38. The question appears in none of the texts with nothing planted, and no text changes its result.
+
+### Known limits
+- Four in ten of those trades still go unnoticed, and trades between places or between institutions are not covered.
+
 ## 0.61.0rc1 — release candidate (2026-12-27; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.61/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

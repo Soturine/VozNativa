@@ -85,6 +85,7 @@ Each version fixes its plan and criteria before the change and is tested **once*
 
 | Measured on new text | Before | After | Version |
 |---|---|---|---|
+| two people traded one for the other in a summary, and pointed at | 38 of 155 | 95 of 155 | [0.62](docs/releases/v0.62/AUDIT.md) |
 | numbers put in the place of another of the source, and pointed at | 348 of 510 | 409 of 510 | [0.61](docs/releases/v0.61/AUDIT.md) |
 | points to check in a requested summary, median text | 6 | 4 | [0.59](docs/releases/v0.59/AUDIT.md) |
 | summaries asked about words that traded sides | 191 of 514 | 22 of 514 | [0.58](docs/releases/v0.58/AUDIT.md) |

@@ -46,6 +46,20 @@ Critérios:
 
 O pacote da v0.39 tinha 18 pares, abaixo dos 30 que o protocolo pede. O novo tem 36, com e sem a Skill, em pedidos do dia a dia ([HUMAN_REVIEW.md](HUMAN_REVIEW.md)). Eu preparo o pacote; responder é das pessoas.
 
+## Resultado: passou
+
+226 textos das 240 sessões novas, de 120 artigos que nenhuma rodada tinha usado.
+
+| critério | limite | resultado |
+|---|---|---|
+| 1. pergunta errada em texto sem troca | 1% | nenhuma pergunta em 226 textos |
+| 2. duas pessoas trocadas entre si | 60% e +20 pontos | 38 → 95 de 155: 25% → 61% |
+| 3. órgãos e lugares | não menos | 5 → 5 de 19; 30 → 30 de 51 |
+| 4. outro alerta, ou texto que muda de resultado | 0 | 0 |
+| 5. tempo do `compare` | +5% | +0,4% e +3,1%, em tempo de processador, nas duas ordens |
+
+O critério 2 passou por um ponto. O 1 passou com folga, e era o que tinha derrubado as duas tentativas anteriores.
+
 ## O que isso não prova
 
 - As trocas são plantadas por programa. Quantas um modelo comete sozinho, isto não mede.

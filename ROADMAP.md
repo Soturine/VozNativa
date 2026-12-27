@@ -313,9 +313,15 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.62.0 — release candidate `0.62.0rc1` (`docs/releases/v0.62/`): a pessoa que está no lugar de outra, e a revisão cega com 36 pares
+- [x] "o ministro da Fazenda, Rui Prado", quando a ministra é Ana Couto: a pergunta aparece
+- [x] pacote da revisão cega com 36 pares, com e sem a Skill
+- [ ] texto reprovado por um valor que o original tem, escrito de outro jeito
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.61.0 — release candidate `0.61.0rc1` (`docs/releases/v0.61/`): o número certo no lugar errado, placar inclusive
 - [x] "um rapaz de 2 anos", quando são 21: a pergunta aparece; placar trocado também
-- [ ] duas pessoas trocadas entre si: a regra da v0.60 falhou duas vezes; nova tentativa com textos novos
+- [x] duas pessoas trocadas entre si: a regra da v0.60 falhou duas vezes; a da v0.62 passou
 - [ ] para a estável: revisão humana cega, holdout independente
 
 ## v0.60 — encerrada sem versão (`docs/releases/v0.60/`)

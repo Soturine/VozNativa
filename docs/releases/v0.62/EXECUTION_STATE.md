@@ -22,7 +22,7 @@
 
 ## Onde parou (27/12/2026)
 
-O pacote da revisão cega está pronto, com 36 pares. A regra dos nomes está no código e o [plano](PLAN.md) está congelado. **Próximo passo:** rodar as 240 sessões da conferência, medir com `v060_names.py` e ler as perguntas.
+A conferência dos nomes passou nos cinco critérios ([resultado](PLAN.md#resultado-passou)), e o pacote da revisão cega está pronto. **Próximo passo:** a qualificação final (E1); depois, a v0.63, que para de reprovar o texto por um valor que o original tem escrito de outro jeito (N28).
 
 ## Estados
 
@@ -33,7 +33,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | N18 | P1 | número do original no lugar de outro, placar inclusive, passa sem aviso | DONE | [v0.61](../v0.61/PLAN.md) |
-| N20 | P1 | troca entre pessoas do próprio original passa sem pergunta | em conferência, terceira e última tentativa | [PLAN.md](PLAN.md) |
+| N20 | P1 | troca entre pessoas do próprio original passa sem pergunta | DONE para pessoas (61% apontadas); órgãos e lugares ficam como estavam | [PLAN.md](PLAN.md#resultado-passou) |
 | N27 | P1 | num resumo pedido, a página pergunta pelo que saiu com a frase cortada | DONE | [v0.59](../v0.59/PLAN.md) |
 | N24 | P1 | "E. coli", "D. João", "et al. (2016)": a frase seguia e o programa a cortava | DONE | [v0.58](../v0.58/PLAN.md) |
 | N4 | P1 | `role_or_order_swapped` acusa troca de lado sem troca | DONE | [v0.58](../v0.58/PLAN.md) |
@@ -46,9 +46,12 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
 | H3 | P2 | conversa, DF e vocabulário de 1932 a 1993 | BLOCKED (fonte) | [SOURCES](../v0.54/SOURCES.md) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | |
+| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
 
 ## Log
 
 - 27/12/2026: rodada aberta. 80 sessões para a revisão cega, 40 com a Skill e 40 sem; 36 pares.
 - 27/12/2026: plano congelado, com as quatro causas da v0.60 corrigidas.
+- 27/12/2026: a suíte mostrou que a regra ficava lenta em documento longo; agora o tempo cresce em linha, com o mesmo resultado em 6.462 de 6.466 comparações. As outras quatro eram trocas plantadas que passaram a ser vistas.
+- 27/12/2026: conferência em 226 textos novos: passou nos cinco critérios.
+- 27/12/2026: ao ler 60 reprovações de textos reais, boa parte era por um valor que o original tem, escrito de outro jeito ("8 outubro de 2008", "setembro/2024"). Aberto como N28 para a v0.63.
