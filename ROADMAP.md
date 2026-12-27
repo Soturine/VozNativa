@@ -313,6 +313,11 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.59.0 — release candidate `0.59.0rc1` (`docs/releases/v0.59/`): num corte pedido, perguntar só sobre o que ficou no texto
+- [x] a página de um resumo pedido cai de 6 para 4 pontos na metade dos textos; das perguntas que sumiram, nenhuma lida escondia mudança
+- [x] `compare` 17% mais rápido
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.58.0 — release candidate `0.58.0rc1` (`docs/releases/v0.58/`): a frase que continua depois de "E." e "D.", e a pergunta de troca de lado que nunca acertava
 - [x] "E. coli", "D. João" e "et al. (2016)" não cortam mais a frase
 - [x] a pergunta de troca de lado cai de 191 para 22 de 514 textos, sem esconder nenhuma troca lida
