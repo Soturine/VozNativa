@@ -107,9 +107,10 @@ def _heights(raw, handle) -> dict[int, tuple[float, float]]:
     Two fonts of 11 points may have boxes of 11 and 14, and a line with a word of each looked like two sizes of letter."""
     matrix, x, y, box = raw.FS_MATRIX(), ctypes.c_double(), ctypes.c_double(), raw.FS_RECTF()
     pieces, usual, of = {}, defaultdict(Counter), []
+    text_object, address = raw.FPDFText_GetTextObject, ctypes.addressof
     for i in range(raw.FPDFText_CountChars(handle)):
-        piece = raw.FPDFText_GetTextObject(handle, i)                   # the letters drawn together have one font, one size and one line
-        piece = ctypes.cast(piece, ctypes.c_void_p).value if piece else None
+        piece = text_object(handle, i)                                  # the letters drawn together have one font, one size and one line
+        piece = address(piece.contents) if piece else None
         of.append(piece)
         if piece and piece not in pieces:
             pieces[piece] = None
