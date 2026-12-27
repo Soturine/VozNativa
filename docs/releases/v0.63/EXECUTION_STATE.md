@@ -57,3 +57,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 27/12/2026: primeira conferência falhou por 0,2 ponto no critério 4; causa corrigida e segunda tentativa congelada, com textos novos.
 - 27/12/2026: segunda conferência, em 366 textos novos: passou nos cinco critérios.
 - 27/12/2026: cinco ideias para o que ainda reprova (N29 e a contagem de "não", "pode" e "deve") medidas em textos já usados e recusadas.
+- 27/12/2026: CI manual [#185](https://github.com/Soturine/VozNativa/actions/runs/52139781140) sobre `e202774`: 8 de 8. Suíte local: 2.337 passaram, 4 puladas, nenhuma falha.
