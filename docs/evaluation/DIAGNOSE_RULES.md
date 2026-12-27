@@ -72,6 +72,14 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | `crase` | em 27.346 parágrafos, 6 correções automáticas, as 6 certas; 1 crase certa retirada em 251 textos novos, numa citação que hoje só recebe sugestão | 119 de 119; 203 de 206 em texto novo | [v0.24](../releases/v0.24/AUDIT.md), [v0.37](../releases/v0.37/AUDIT.md) |
 | `crase` antes de número, verbo e palavra sem artigo (v0.55) | como sugestão, 222 de 228 certas, junto com a regra de baixo; como correção automática reprovou duas vezes | não medido | [v0.55](../releases/v0.55/AUDIT.md) |
 | `infinitive_accent` | lida junto com a de cima | não medido | [v0.55](../releases/v0.55/AUDIT.md) |
+| `ainda_assim` | 46 de 46 | 29 de 29 | [v0.64](../releases/v0.64/AUDIT.md) |
+| `ha_time`, com as formas da v0.64 | 47 de 48 | 23 de 32 | [v0.64](../releases/v0.64/AUDIT.md) |
+| `lost_crase` | 77 de 80 | 150 de 150 | [v0.64](../releases/v0.64/AUDIT.md) |
+| `plural_accent` | 80 de 80 | **30 de 150**: só com o sujeito colado ao verbo | [v0.64](../releases/v0.64/AUDIT.md) |
+| `number_clash` | 76 de 80 | 137 de 150 | [v0.64](../releases/v0.64/AUDIT.md) |
+| `passive_agreement` | 29 de 31 | 24 de 27 | [v0.64](../releases/v0.64/AUDIT.md) |
+| `participle_gender` | 35 de 36 | 18 de 18 | [v0.64](../releases/v0.64/AUDIT.md) |
+| `double_preposition` | 74 de 80 | 147 de 150 | [v0.64](../releases/v0.64/AUDIT.md) |
 | `existential_haver` | 3 de 3 nos mesmos parágrafos | 14 de 16 | [v0.33](../releases/v0.33/AUDIT.md) |
 | `impersonal_fazer` | em registro formal, "fazer" e "haver" juntos estragavam 79 plurais certos de 354; agora 1 | sem caso nos dez conjuntos | [v0.33](../releases/v0.33/AUDIT.md) |
 | `plural_agreement` | era 221 de 391 (57%); com a regra adotada na v0.40, 127 de 140 avisos lidos (91%) | 298 de 349 (85%), igual antes e depois; em texto publicado, perde 7 de 221 certos | [v0.38](../releases/v0.38/AUDIT.md) |
