@@ -22,7 +22,7 @@ from xml.etree import ElementTree
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
-from v055_accents import HOME, _load, changes, measure  # noqa: E402
+from v055_accents import HOME, _load, _use, changes, measure  # noqa: E402
 
 DUMPS, TALK = "dumps-20261201/", ("1", "3", "5")
 SPLITS = {
@@ -60,7 +60,11 @@ def _collect(job: tuple) -> list[dict]:
 
 def sample(folder: Path, take: int) -> list[dict]:
     texts, out, seen, taken = {c["id"]: c["text"] for c in _load(folder / "paragraphs.json")}, [], set(), Counter()
-    found = [r for rows in changes(folder).values() for r in rows]
+    groups = changes(folder)
+    new = _load(folder / "new.json")
+    lost = [r for r in groups.pop("gone") if not any(d[1] < r[3] and r[2] < d[2] for d in new[r[0]])]
+    print("only the old version says, with nothing in its place:", len(lost), [(r[0], r[1], texts[r[0]][r[2]:r[3]]) for r in lost[:20]])
+    found = [r for rows in groups.values() for r in rows]
     print(Counter((r[0].split(":")[0], r[1], r[4]) for r in found).most_common())
     for row in sorted(found, key=lambda r: hashlib.sha256(f"v057:{r[0]}:{r[2]}".encode()).hexdigest()):
         source, page = row[0].split(":")[:2]
@@ -72,6 +76,19 @@ def sample(folder: Path, take: int) -> list[dict]:
             out.append({"n": len(out) + 1, "id": row[0], "type": row[1], "action": row[4], "fix": row[5],
                         "text": f"{text[max(0, row[2] - 80):row[2]]}[[{text[row[2]:row[3]]}]]{text[row[3]:row[3] + 60]}".replace("\n", " ")})
     return out
+
+
+def corrected(folder: Path, code: Path) -> None:
+    """Every paragraph with a new correction, corrected: does the comparison take it for a change of meaning?"""
+    _use(str(code.resolve()))
+    from voznativa.compare import compare
+    from voznativa.diagnose import diagnose, proofread
+    texts, bad = {c["id"]: c["text"] for c in _load(folder / "paragraphs.json")}, []
+    ids = sorted({r[0] for r in changes(folder)["correction"]})
+    for i in ids:
+        mended = proofread(texts[i], diagnose(texts[i]), "PROOFREAD")["text"]
+        bad += [i] if compare(texts[i], mended)["status"] == "fail" else []
+    print("corrected paragraphs", len(ids), "that fail the comparison:", len(bad), bad[:10])
 
 
 def main(argv=None) -> int:
@@ -97,6 +114,7 @@ def main(argv=None) -> int:
         rows = sample(a.dir, a.take)
         (a.dir / "list.json").write_text(json.dumps(rows, ensure_ascii=False, indent=0), encoding="utf-8")
         print(len(rows), "to read")
+        corrected(a.dir, a.src)
     else:
         wrong, by = set(json.loads(a.labels.read_text(encoding="utf-8"))["wrong"]), Counter()
         for r in _load(a.dir / "list.json"):
