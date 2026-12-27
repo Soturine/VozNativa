@@ -22,40 +22,18 @@
 
 ## Onde parou (27/12/2026)
 
-**Publicado:** a `0.53.0rc1` está na `main`, com tag e pre-release. Nada dela está pendente.
+O rascunho da regra foi recuperado da sessão anterior, medido correção por correção e reduzido a três. O que foi recusado, com os números, está no [PLAN.md](PLAN.md#o-que-foi-medido-e-recusado): não repetir sem hipótese nova.
 
-**Nesta branch:** só ferramentas de medida e este documento. O `compare` ainda é o da `0.53.0rc1`: não há regra nova, plano congelado nem conferência.
-
-**O defeito, medido.** Em 1.590 textos encurtados das conferências da v0.47 à v0.53, 270 reprovam, e 99 deles só por essa contagem. Li os das quatro conferências mais recentes: quase todos são alarme falso.
-
-| Causa | Exemplo |
-|---|---|
-| o resumo avisa o que falta no texto | "O texto não informa outros desdobramentos." |
-| a frase estava entre aspas na notícia, e o `compare` não conta palavra dentro de citação | "deverá ter os resultados", "não foi um movimento espontâneo" |
-| a notícia diz a mesma coisa duas vezes, e o resumo uma | "nenhuma pessoa vacinada morreu da doença" |
-| a frase saiu com o corte, mas o assunto dela continua no texto | "a previsibilidade necessária ao ambiente de negócios" |
-
-**O que já se sabe que não serve:** deixar de reprovar pela contagem. Nos textos que hoje passam, com uma palavra alterada:
-
-| | hoje | sem contar negação | sem contar modalidade |
-|---|---|---|---|
-| textos entregues reprovados (1.590) | 270 | 233 | 219 |
-| "não" posto que reprova (2.516) | 2.229 | 1.760 | 2.229 |
-| "não" tirado que reprova (723) | 503 | 401 | 503 |
-| "talvez" posto que reprova (1.994) | 1.314 | 1.314 | 29 |
-| "pode" trocado por "deve", ou o contrário, que reprova (415) | 306 | 306 | 10 |
-
-**Próximo passo:** tratar as quatro causas uma a uma em `_words_followed_their_clause` e `_uses` (`voznativa/compare.py`), medindo cada uma contra a versão publicada:
+**Próximo passo:** a conferência do [PLAN.md](PLAN.md#conferência), com o plano e o código já commitados. A pasta é `v054-conf`, na evidência fora do Git:
 
 ```
-python -X utf8 scripts/experiments/v054_counted_words.py why --src . --evidence ../v012-integral-evidence
-python -X utf8 scripts/experiments/v054_counted_words.py read --src . --evidence ../v012-integral-evidence --out ../v012-integral-evidence/v054-dev/new.json
-python -X utf8 scripts/experiments/v054_counted_words.py count --old ../v012-integral-evidence/v054-dev/old.json --new ../v012-integral-evidence/v054-dev/new.json
+python -X utf8 scripts/experiments/v054_counted_words.py draw --evidence ../v012-integral-evidence --out ../v012-integral-evidence/v054-conf
+python -X utf8 scripts/experiments/v042_skill_real_text.py run --src ../v054-old --arm v53 --tasks ../v012-integral-evidence/v054-conf/tasks.json --work ../v012-integral-evidence/v054-conf/work --out ../v012-integral-evidence/v054-conf --workers 8
+python -X utf8 scripts/experiments/v051_moved_words.py natural --tasks ../v012-integral-evidence/v054-conf/tasks.json --out ../v012-integral-evidence/v054-conf/natural.json --limit 150
+python -X utf8 scripts/experiments/v054_counted_words.py report --old-src ../v054-old --src . --out ../v012-integral-evidence/v054-conf
 ```
 
-Depois: testes com frases inventadas, `PLAN.md` com critérios, commit, sorteio e conferência, nessa ordem.
-
-**Notícias para a conferência:** 480 novas, coletadas por `scripts/v054_build_conference_corpora.py`, com o manifesto em `evals/v054/`. O texto delas fica fora do Git e ninguém o leu.
+Uma sessão já gravada não é refeita: se a execução parar, o mesmo comando continua.
 
 **Worktree desta rodada, a remover no fim:** `../v054-old` (a `0.53.0rc1`, em `2db9505`).
 
@@ -67,11 +45,11 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
-| N19 | P1 | com corte pedido, um "não", "deve" ou "pode" contado a mais ou a menos reprova resumo certo | em desenvolvimento | "Onde parou", acima |
+| N19 | P1 | com corte pedido, um "não", "deve" ou "pode" contado a mais ou a menos reprova resumo certo | em conferência | [PLAN.md](PLAN.md) |
 | C1 | P1 | 480 notícias novas para as conferências | DONE | `evals/v054/NEWS_NINETEENTH_MANIFEST.json` |
-| N16 | P1 | causa inventada pelo resumo só vira pergunta | READY | [v0.52](../v0.52/AUDIT.md#limites) |
+| N16 | P1 | causa inventada pelo resumo só vira pergunta | tentado e recusado como falha; continua pergunta | [PLAN.md](PLAN.md#o-que-foi-medido-e-recusado) |
 | N15 | P2 | com corte pedido, alegação que vira fato ("segundo a imprensa, teria contratado" → "contratou") | READY | raro em uso real: 1 caso claro em 1.719 textos entregues |
-| N18 | P2 | placar trocado ("3x1" → "3x2") não é falha com corte pedido | READY | [v0.53](../v0.53/AUDIT.md#limites) |
+| N18 | P2 | placar trocado ("3x1" → "3x2") não é falha com corte pedido | READY, raro: 11 trechos com placar em 1.590 textos | [v0.53](../v0.53/AUDIT.md#limites) |
 | N20 | P2 | com corte pedido, troca entre nomes da própria notícia pode passar como pergunta | READY | 2 de 107 na conferência da [v0.53](../v0.53/AUDIT.md#limites) |
 | N9 | P2 | algumas respostas comparam e ainda escrevem "não comparei com o original" | READY | [v0.49](../v0.49/AUDIT.md#limites) |
 | N4 | P2 | `role_or_order_swapped` acusa troca de lado sem troca | READY (se for defeito em uso real) | [v0.45](../v0.45/PLAN.md) |
@@ -85,3 +63,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 27/12/2026: rodada aberta sobre o registro da v0.53, `2db9505`. O alvo saiu da contagem de causas nos textos entregues.
 - 27/12/2026: medido que desligar a contagem de negação ou de modalidade perde erros verdadeiros demais. O caminho é tratar cada causa.
+- 27/12/2026: rascunho das cinco correções recuperado e medido uma a uma; três ficam, e mais três hipóteses foram medidas e recusadas. Plano congelado antes do sorteio.
