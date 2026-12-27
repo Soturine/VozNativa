@@ -47,7 +47,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.39/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
 | H3 | P2 | conversa, DF e vocabulário de 1932 a 1993 | BLOCKED (fonte) | [SOURCES](../v0.54/SOURCES.md) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #179 8/8; PR #57; merge `10d9e4c`; tag e pre-release `v0.56.0rc1` |
 
 ## Log
 
@@ -57,3 +57,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 27/12/2026: segunda conferência, 560 sessões em textos novos: passou nos dez critérios.
 - 27/12/2026: `compare --plain` parava com erro quando a negação era dita de outro jeito; corrigido, com teste.
 - 27/12/2026: CI manual [#179](https://github.com/Soturine/VozNativa/actions/runs/52109215830) sobre `8f5ab6f`: 8 de 8. Suíte local: 2.292 passaram, 4 puladas, nenhuma falha.
+- 27/12/2026: PR #57 integrado em `10d9e4c`; tag e pre-release `v0.56.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.57 continua em `evolution/v0.57`.
