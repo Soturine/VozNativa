@@ -1,8 +1,10 @@
 """v0.64: slips of student writing the diagnosis did not see. Every sentence here is invented."""
+import re
 import unittest
 
 from voznativa.compare import compare
 from voznativa.diagnose import diagnose, proofread
+from voznativa.text import contains_word
 
 FOUND = {                                                                # sentence: (type, what is wrong, the form offered)
     "A ponte fechou e ainda sim o ônibus passou por ali.": ("ainda_assim", "ainda sim", "ainda assim"),
@@ -32,7 +34,7 @@ RIGHT = (
     "Para eles tem sido difícil.", "Ela falou de todos e tem razão.", "Todos têm sede.",
     "A obra acaba em no máximo dez dias.", "A família de dos Santos agradeceu.", "Leu a biografia de da Vinci.",
     "Os dados relativos a anos anteriores sumiram.", "Foram condenados a décadas na prisão.", "A obra está a meses ou anos do fim.", "A venda caiu em comparação a décadas anteriores.",
-    "O texto pode ser proposto a votação.", "A luta terminou em no contest.", "A festa realizou-se dois anos depois.", "O nome é dado a anos civis especiais.", "O autor tem relacionado os dois fatos.", "A torcida da libertadores cantou.", "Os barcos por este enviados voltaram.", "O pão é feito a temperatura baixa.",
+    "O texto pode ser proposto a votação.", "A luta terminou em no contest.", "A obra acaba em no maximo dez dias.", "A festa realizou-se dois anos depois.", "O nome é dado a anos civis especiais.", "O autor tem relacionado os dois fatos.", "A torcida da libertadores cantou.", "Os barcos por este enviados voltaram.", "O pão é feito a temperatura baixa.",
 )
 TYPES = {kind for kind, _, _ in FOUND.values()}
 
@@ -71,6 +73,12 @@ class Slips(unittest.TestCase):
         for mark in ("* ", "- ", "1. ", "# ", ""):
             with self.subTest(mark):
                 self.assertEqual("no_deterministic_issues", compare(mark + "Aplica-se os valores da tabela.", mark + "Aplicam-se os valores da tabela.")["status"])
+
+    def test_a_word_is_found_as_the_plain_search_finds_it(self):
+        for text in ("A Ana viu a banana.", "Ana_Maria veio.", "O ſol nasceu; o \u212aelvin mede.", "Não há ana2 aqui.", ""):
+            for word in ("Ana", "ana", "banana", "sol", "kelvin", "Ana_Maria", "nao", "A"):
+                with self.subTest(text=text, word=word):
+                    self.assertEqual(re.search(rf"(?<!\w){word}(?!\w)", text, re.I) is not None, contains_word(text, word))
 
     def test_a_story_keeps_its_words(self):
         story = diagnose("A ponte fechou e ainda sim o ônibus passou.", {"genre": {"value": "literary", "source": "explicit"}})

@@ -22,6 +22,7 @@ _WANTS_A = re.compile(rf"(?:\b(?P<word>graças|(?:em|com)\s+relação|em\s+compa
                       rf"relacionad[oa]s?|adaptad[oa]s?|destinad[oa]s?|associad[oa]s?|dedicad[oa]s?|voltad[oa]s?|submetid[oa]s?)|{_START}quanto)\s+(?P<at>as|os)\s+(?=(?P<next>[^\W\d_]+))", re.I)
 # "a que estão associados os fenômenos": what agrees with the noun after it may be the verb of that noun. "Destinados as áreas" may not
 _AGREES = re.compile(r"[dv][oa]s$|(?:ente|ante)s$|ores$", re.I)
+_ENDS_AND_ARTICLE = tuple(f"{end} {article} " for end in ("graças", "ação", "ição", "nto", "umo", "nte", "ntes", "lente", "ores", "ivo", "iva", "ivos", "ivas", "ado", "ada", "ados", "adas", "ido", "ida", "idos", "idas") for article in ("as", "os"))
 _AFTER_COMPARING = frozenset("de do da dos das demais outros outras que".split())
 
 _THEY = r"(?:os|as|muit[oa]s|vári[oa]s|algu(?:ns|mas)|divers[oa]s|ess[ea]s|est[ea]s|aquel[ea]s|outr[oa]s|tod[oa]s\s+[oa]s|seus|suas|meus|minhas|nossos|nossas)"
@@ -51,7 +52,7 @@ _NOBODY_YET = re.compile(rf"(?:{_START}|\b(?:também|já|não|ainda|onde|quando|
 _TWICE = re.compile(r"(?<![\w-])(?P<at>de)\s+(?P<of>(?-i:d)[ao]s?|dess[ea]s?|dest[ea]s?|del[ea]s?)\s+(?=[a-zà-ú])|(?<![\w-])(?P<in>em)\s+(?P<on>(?-i:n)(?:[ao]|as)|ness[ea]s?|nest[ea]s?)\s+(?=[a-zà-ú])", re.I)
 
 # "Em no máximo dez dias"; "a morte de dos Santos", a surname; "de dos mil", in Spanish
-_NOT_TWICE = re.compile(r"(?i:em)\s+no\s+(?:máximo|mínimo|contest)\b|(?i:de)\s+(?:dos\s+(?:Santos|Reis|Anjos|Passos|mil|cien|millones|billones)|d[ao]\s+(?:[Vv]inci|Silva|Gama|Costa|Cunha|Fonseca|Val|Valle|Carmo))\b")
+_NOT_TWICE = re.compile(r"(?i:em)\s+no\s+(?:m[áa]ximo|m[íi]nimo|contest)\b|(?i:de)\s+(?:dos\s+(?:Santos|Reis|Anjos|Passos|mil|cien|millones|billones)|d[ao]\s+(?:[Vv]inci|Silva|Gama|Costa|Cunha|Fonseca|Val|Valle|Carmo))\b")
 
 
 def _is_plural(word: str) -> bool:
@@ -65,7 +66,10 @@ def _is_plural(word: str) -> bool:
 
 
 def _foreign(text: str, m: re.Match) -> bool:
-    return oldspelling.in_another_language(re.findall(r"[^\W\d_]+", text[:m.start()])[-6:] + re.findall(r"[^\W\d_]+", text[m.end():])[:6])
+    """Whether the passage is in another language, as ``oldspelling.in_another_language`` says, by the word list alone: the index
+    without accents that one builds costs more than all these rules."""
+    around = [w for w in re.findall(r"[^\W\d_]+", text[:m.start()])[-6:] + re.findall(r"[^\W\d_]+", text[m.end():])[:6] if w.islower()]
+    return any(w in oldspelling._NOT_PORTUGUESE for w in around) or 2 * sum(len(w) > 3 and w not in oldspelling._words() for w in around) >= max(len(around), 3)
 
 
 def _cased(word: str, like: str) -> str:
@@ -74,13 +78,18 @@ def _cased(word: str, like: str) -> str:
 
 def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     """(kind, start, end, message, right form) of each slip of a sentence."""
-    out = []
-    for m in _STILL.finditer(text):
+    out, low = [], " " + " ".join(text.lower().split()) + " "
+
+    def seen(pattern: re.Pattern, *signs: str):
+        """The matches, without the search when no sign of one is there: most sentences have none."""
+        return pattern.finditer(text) if any(sign in low for sign in signs) else ()
+
+    for m in seen(_STILL, "ainda sim"):
         out.append(("ainda_assim", *m.span("at"), "'ainda sim': what gives the idea of 'even so' is 'ainda assim'", _cased("ainda assim", m["at"])))
     for m in _BARE_TIME.finditer(text):
         if text[:m.start()].strip() and not _TO_A_TIME.search(text[:m.start()]):
             out.append(("ha_time", *m.span("at"), f"'{m[0]}': time gone by is written with 'há'", _cased("há", m["at"])))
-    for m in _WANTS_A.finditer(text):
+    for m in seen(_WANTS_A, *_ENDS_AND_ARTICLE):
         word, article = (m["word"] or "quanto").lower(), m["at"].lower()
         if word.endswith("do") and re.search(r"\b(?:t[eê]m|tinham?|ter|tendo|teve|haviam?|haver)\s+$", text[:m.start()], re.I):
             continue                                            # "tem relacionado os filhos"
@@ -91,7 +100,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             continue
         right = {"as": "às", "os": "aos"}[article]
         out.append(("lost_crase", *m.span("at"), f"'{' '.join(m[0].split())}': the word before it asks for 'a', which joins the article ('{right}')", _cased(right, m["at"])))
-    for m in _HAVE.finditer(text):
+    for m in seen(_HAVE, " tem", " vem", "tém", "vém"):
         noun = (m["noun"] or "").lower()
         if not noun or noun not in _WHEN and _is_plural(noun):
             out.append(("plural_accent", *m.span("at"), f"'{m['who']} {m['at']}': with a plural subject it is '{_THEY_HAVE[m['at'].lower()]}'", _cased(_THEY_HAVE[m["at"].lower()], m["at"])))
@@ -100,19 +109,19 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             continue                                            # "a obra por este enviada"
         if _is_plural(m["noun"]):
             out.append(("number_clash", *m.span("at"), f"'{m['at']}': one word is singular and the other plural", None))
-    for m in _ITSELF.finditer(text):
+    for m in seen(_ITSELF, "-se "):
         if re.match(r"(?:anos|dias|meses|semanas|horas|séculos|décadas)\s+(?:depois|antes|mais|após)\b", m["noun"] + text[m.end():], re.I):
             continue                                            # "realizou-se dois anos depois"
         if _is_plural(m["noun"].lower()) and not re.search(r"\b(?:que|se|caso|você|vocês)\s+$", text[:m.start()], re.I):      # "peço que coloca-se": "colocasse"
             fix = m["verb"] + _BOTH[m["end"]] + "-se" if m["end"] in _BOTH and m["verb"].lower() not in ("obt", "vê", "faz") else None
             out.append(("passive_agreement", *m.span("at"), f"'{m[0]}': in formal writing the verb agrees with what follows, which is plural", fix))
-    for m in _DONE.finditer(text):
+    for m in seen(_DONE, "o a "):
         if m["noun"].lower() in ("temperatura", "distância", "altura", "pressão", "duração"):
             continue                                            # "é feito a temperatura ambiente"
         if m["stem"].lower() in ("propost", "apresentad") and not _NOBODY_YET.search(text[:m.start()]):
             continue                                            # "o texto deve ser proposto a eliminação": the text is what is proposed
         out.append(("participle_gender", *m.span("at"), f"'{m[0]}': the participle agrees with '{m['noun']}'; if the 'a' leads to who receives it, it is 'à'", m["stem"] + "a"))
-    for m in _TWICE.finditer(text):
+    for m in seen(_TWICE, "de d", "em n"):
         if _foreign(text, m) or _NOT_TWICE.match(text[m.start():]) or m["of"] and re.search(r"\bmás\s+$", text[:m.start()], re.I):
             continue
         group = "at" if m["at"] else "in"

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import datetime as dt
 import re
+from bisect import bisect_left, bisect_right
 from collections import Counter
 from dataclasses import dataclass, field
 
@@ -79,8 +80,11 @@ def build(text: str, protect: list[str] | tuple = ()) -> Ledger:
     text = canonical(text)
     all_spans = spans.extract(text, protect=protect)
     entries = []
+    order = sorted(range(len(all_spans)), key=lambda i: all_spans[i].start)
+    starts = [all_spans[i].start for i in order]
     for sent in sentences(text):
-        inside = [s for s in all_spans if s.start >= sent.start and s.end <= sent.end]
+        near = sorted(order[bisect_left(starts, sent.start):bisect_right(starts, sent.end)])       # in the order they came
+        inside = [all_spans[i] for i in near if all_spans[i].end <= sent.end]
         if sent.kind == "code":
             marks, stems, tokens, content = [], [], [], ""
         else:

@@ -134,12 +134,16 @@ def markers(text: str) -> list[Marker]:
     # 3. Closed-class phrases, longest first. Prepositions inside a phrase
     #    also match their article contractions ("leva a" ~ "leva à/ao").
     #    Same phrase order and claiming as a scan of every position, but only
-    #    positions whose token can start the phrase are tried (H5: this loop
-    #    was ~95% of compare's time).
-    positions = _first_token_positions(folded)
-    for phrase, category, cls in _phrases():
+    #    positions whose token can start the phrase are tried (H5), and only
+    #    the phrases that some token of the text can start (v0.64).
+    where: dict[int, list[int]] = {}
+    for i, token in enumerate(folded):
+        for k in _started_by(token):
+            where.setdefault(k, []).append(i)
+    for k in sorted(where):
+        phrase, category, cls = _phrases()[k]
         n = len(phrase)
-        for i in positions(phrase[0]):
+        for i in where[k]:
             if i > len(tokens) - n:
                 break
             if any(used[i:i + n]) or not _phrase_matches(phrase, folded[i:i + n]):
@@ -173,27 +177,22 @@ _CONTRACTIONS = {
 }
 
 
-def _first_token_positions(folded: list[str]):
-    """Ascending positions where a phrase's first entry can match: the exact
-    token or, for a prefix entry, every token with that prefix."""
-    index: dict[str, list[int]] = {}
-    for i, token in enumerate(folded):
-        index.setdefault(token, []).append(i)
-    cache: dict[str, list[int]] = {}
+@lru_cache(maxsize=65536)
+def _started_by(token: str) -> tuple[int, ...]:
+    """The phrases, by their place in ``_phrases()``, whose first entry is this word or a prefix of it."""
+    exact, prefixes = _first_entries()
+    return (*exact.get(token, ()), *(k for stem, k in prefixes if token.startswith(stem) and len(token) > len(stem)))
 
-    def positions(first: str) -> list[int]:
-        key = first
-        if key not in cache:
-            if first.endswith("*"):
-                stem = first[:-1]
-                hits = [i for token, where in index.items()
-                        if token.startswith(stem) and len(token) > len(stem) for i in where]
-            else:
-                hits = list(index.get(first, []))
-            cache[key] = sorted(hits)
-        return cache[key]
 
-    return positions
+@lru_cache(maxsize=1)
+def _first_entries() -> tuple[dict[str, list[int]], list[tuple[str, int]]]:
+    exact, prefixes = {}, []
+    for k, (phrase, _, _) in enumerate(_phrases()):
+        if phrase[0].endswith("*"):
+            prefixes.append((phrase[0][:-1], k))
+        else:
+            exact.setdefault(phrase[0], []).append(k)
+    return exact, prefixes
 
 
 def _token_matches(pattern: str, token: str) -> bool:
