@@ -13,7 +13,7 @@ O que cada regra faz, em que condição, e o que já se mediu dela. **Todas as m
 | `preserve` | ninguém; o achado explica por que a forma fica |
 | — | a regra não dá aviso |
 
-Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o registro é desconhecido; em registro informal, só `daqui_ha`, que é grafia. Três travas valem para todas:
+Oito regras corrigem sozinhas em registro formal; seis delas, também quando o registro é desconhecido; em registro informal, só `daqui_ha`, que é grafia. Três travas valem para todas:
 
 - **dentro de citação**, `auto_fix` vira `suggest`, inclusive na que atravessa parágrafos;
 - **encostada numa palavra repetida** ("à à partir"), também;
@@ -27,12 +27,16 @@ Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o 
 |---|---|---|---|---|---|
 | `crase` | A loja abre à partir das nove. | auto_fix | auto_fix | suggest | preserve |
 | `infinitive_accent` | É preciso compra-la antes da feira. | auto_fix | auto_fix | suggest | preserve |
+| `devido_a` | A feira fechou devido as chuvas da semana. | auto_fix | auto_fix | suggest | preserve |
 | `daqui_ha` | A obra termina daqui há dois meses. | auto_fix | auto_fix | auto_fix | preserve |
 | `nonstandard_subjunctive` | Espero que ele seje avisado hoje. | auto_fix | auto_fix | suggest | preserve |
 | `menas` | Havia menas gente na fila. | auto_fix | auto_fix | suggest | preserve |
 | `existential_haver` | Haviam muitas pessoas na fila. | suggest | auto_fix | suggest | preserve |
 | `impersonal_fazer` | Fazem dois anos que a loja abriu. | suggest | auto_fix | suggest | preserve |
 | `plural_agreement` | Chegaram os livro da biblioteca. | suggest | suggest | suggest | preserve |
+| `ha_time` | Ela se mudou para a vila a dois anos atrás. | suggest | suggest | suggest | preserve |
+| `participle_agreement` | Uma vez definida as rotas, o ônibus partiu. | suggest | suggest | suggest | preserve |
+| `verb_agreement` | Na vila existe muitos ateliês. | suggest | suggest | suggest | preserve |
 | `nos_agreement` | No fim, nós vai para casa. | suggest | suggest | suggest | preserve |
 | `a_gente_plural` | Hoje a gente vamos ao mercado. | suggest | suggest | suggest | preserve |
 | `para_mim_infinitive` | Ela trouxe o relatório para mim ler. | suggest | suggest | preserve | — |

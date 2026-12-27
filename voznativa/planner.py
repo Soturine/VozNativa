@@ -102,7 +102,9 @@ _GRAMMAR_TYPES = ("plural_agreement", "impersonal_fazer", "existential_haver", "
                   # v0.11 (V011-GAP-12, prospective P10): confirmed only in formal text, never auto_fix
                   "nos_agreement",
                   # v0.55
-                  "infinitive_accent")
+                  "infinitive_accent",
+                  # v0.57
+                  "devido_a", "ha_time", "participle_agreement", "verb_agreement")
 
 
 # v0.11 (second addendum): a finding does not oblige an edit by itself. Only an objective invariant is

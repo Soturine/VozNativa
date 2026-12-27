@@ -25,14 +25,14 @@ class Inventory(unittest.TestCase):
     rows = ROW.findall(DOC.read_text(encoding="utf-8"))
 
     def test_the_table_says_what_the_code_does(self):
-        self.assertEqual(len(self.rows), 18)
+        self.assertEqual(len(self.rows), 22)
         for kind, example, *said in self.rows:
             with self.subTest(kind):
                 self.assertEqual([_action(kind, example.strip(), c) for c in CONTEXTS], said)
 
     def test_no_rule_of_the_code_is_left_out(self):
         source = Path(module.__file__).read_text(encoding="utf-8")
-        kinds = set(re.findall(r'\badd\("(\w+)"', source)) | set(re.findall(r'_d\((?:"\w+"|cls), "(\w+)"', source))
+        kinds = set(re.findall(r'\b(?:add|hint)\("(\w+)"', source)) | set(re.findall(r'_d\((?:"\w+"|cls), "(\w+)"', source))
         self.assertEqual(kinds - {"repetition"}, {r[0] for r in self.rows})
 
     def test_nothing_is_fixed_alone_inside_a_quotation(self):
