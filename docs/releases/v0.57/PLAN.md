@@ -13,7 +13,7 @@ O item N23 da fila: erros comuns em trabalho de estudante que o `diagnose` não 
 | `devido_a` | "devido as chuvas" → "às"; "devido o mau tempo" → "ao" | corrige sozinha fora do registro informal |
 | `ha_time` | "a dois anos atrás" → "há" | sugere |
 | `plural_agreement`, com a forma certa | "os mesmo artigos" → "mesmos" | sugere |
-| `participle_agreement` | "uma vez definida as rotas" → "definidas" | sugere |
+| `participle_agreement` | "uma vez definida as rotas" → "definidas" | sugeria; **saiu** na segunda conferência |
 | `verb_agreement` | "existe muitos motivos" → "existem" | sugere |
 
 Ficam de fora: "é devido o pagamento", "em relação a duas semanas atrás", "remonta a", "de 25 a 30 mil anos atrás", "daqui a muito tempo", "as primeira e segunda leis" e "existe muitas vezes". Em citação nada é corrigido, e perto de grafia antiga só há sugestão.
@@ -62,6 +62,28 @@ Três critérios não bastaram: a correção automática (2,6%), o particípio (
 ### Segunda tentativa
 
 Os mesmos critérios, com os textos de `--split second`. Congelada neste commit, antes da coleta. Se o tipo passar do limite de novo, ele sai; se `devido_a` passar, vira sugestão.
+
+## Segunda conferência: passou, sem o particípio
+
+13.788 parágrafos novos. Li 475 achados.
+
+| tipo | errados | lidos | limite | |
+|---|---|---|---|---|
+| `devido_a`, corrigido sozinho | 1 | 110 | 2% | passou |
+| `devido_a`, só sugerido | 0 | 10 | 10% | passou |
+| há/a de tempo | 1 | 81 | 10% | passou |
+| plural perdido | 1 | 120 | 10% | passou |
+| "existe algumas" | 1 | 71 | 10% | passou |
+| particípio | 12 | 83 | 10% | **falhou de novo: saiu** |
+
+| critério | resultado |
+|---|---|
+| 3. parágrafo corrigido que o `compare` reprova | 0 de 595 |
+| 4. achados errados em 5.952 textos publicados | 0 de 15 |
+| 5. achado da versão anterior que some | 0 |
+| 6. tempo do `diagnose` | igual (−3%, dentro do ruído) |
+
+O particípio saiu do programa, como o plano mandava. Sete dos doze erros são o mesmo caso, que a regra não conhecia: "visto os restos terem sido achados", em que "visto" quer dizer "já que" e não varia. Os outros são "tendo dado as ordens", "feita às pressas" sem o acento e "considerada os portões do norte". Uma versão futura pode tentar de novo com textos novos (item N26).
 
 ## O que isso não prova
 

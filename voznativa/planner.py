@@ -104,7 +104,7 @@ _GRAMMAR_TYPES = ("plural_agreement", "impersonal_fazer", "existential_haver", "
                   # v0.55
                   "infinitive_accent",
                   # v0.57
-                  "devido_a", "ha_time", "participle_agreement", "verb_agreement")
+                  "devido_a", "ha_time", "verb_agreement")
 
 
 # v0.11 (second addendum): a finding does not oblige an edit by itself. Only an objective invariant is

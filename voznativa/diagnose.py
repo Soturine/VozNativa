@@ -45,7 +45,7 @@ STATUSES = ("ERROR_CONFIRMED", "ACCEPTABLE_VARIANT", "STYLE_PREFERENCE", "CONTEX
             "UNCERTAIN", "NO_CHANGE_EXPECTED")
 # Grammar types that the knowledge registry describes as legitimate variants in informal registers.
 VARIANT_IN_INFORMAL = frozenset({"plural_agreement", "existential_haver", "impersonal_fazer", "para_mim_infinitive",
-                                 "ter_existential", "nos_agreement", "participle_agreement", "verb_agreement"})
+                                 "ter_existential", "nos_agreement", "verb_agreement"})
 
 
 # v0.11 (V011-GAP-13, maintainer decision): the register is three-valued. Registers the router knows as formal
@@ -538,17 +538,7 @@ _TO_THEN = re.compile(r"(?:\b(?:relação|comparad[oa]s?|comparação|comparando
                       r"cinco|seis|sete|oito|nove|dez|vinte|trinta|quarenta|cinquenta|cem|anos|meses|semanas|dias|horas|minutos))[\s…\u200b]*$", re.I)
 # "os mesmo artigos", "as primeira notícias": the adjective lost its "s". Not "das outra será" nor "as primeira e segunda leis"
 _LOST_S = re.compile(r"\b(?P<det>os|as|dos|das|aos|às|pelos|pelas)\s+(?P<adj>mesm[oa]|própri[oa]|outr[oa]|primeir[oa]|últim[oa]|nov[oa]|principal)\s+(?P<noun>[a-zà-ú]{3,}s)\b")
-# "uma vez definida as rotas", "Dado os resultados": the participle agrees with what comes after it
-_LEADING_PARTICIPLE = re.compile(r"(?:\b(?:[Uu]ma vez|[Aa]pós|[Dd]epois de)\s+(?P<p1>[^\W\d_]{2,}[ai]d[oa]|feit[oa]|vist[oa]|post[oa]|abert[oa]|escrit[oa]|entregue|pag[oa])"
-                         r"|(?:^|[.;,(]\s+)(?P<p2>[Dd]ad[oa]|[Ff]eit[oa]|[Vv]ist[oa]|[Cc]onstatad[oa]|[Cc]oncluíd[oa]|[Tt]erminad[oa]|[Cc]onsiderad[oa]|[Ff]indad[oa]|[Ee]xcetuad[oa]|[Ss]omad[oa]))\s+"
-                         r"(?P<art>os|as)\s+(?P<noun>[a-zà-ú]{3,}s)\b")
-# First conference of v0.57: "ter mais uma vez denunciado os jacobinos" (they did it) and "dado os pescadores se recusarem a
-# pagar", "visto os critérios para isso é subjetivo" (a clause of its own, where the participle does not agree)
-_HAS_DONE = re.compile(r"\b(?:ter|tendo|tinha|tinham|teria|teriam|tiver|tivesse|haver|havia|haviam|haveria|houvesse|havendo)\b[^.;:]{0,70}$", re.I)
-_OWN_VERB = re.compile(r"\b(?:é|são|foi|foram|era|eram|será|serão|seria|seriam|está|estão|estava|estavam|tem|têm|tinha|tinham|já|"
-                       r"[^\W\d_]{2,}(?:aram|eram|iram|avam|ariam|arem|erem|irem|ou)|serem|se\s+[^\W\d_]+)\b", re.I)
-_CLAUSE_ENDS = re.compile(r"[,.;:!?()\n]|\b(?:que|quem|onde|quando|cuj[oa]s?|como)\b", re.I)
-# "existe algumas diferenças", "é somado os produtos"
+# "existe algumas diferenças"
 _ONE_VERB = re.compile(r"\b(?P<verb>existe|existia|existiu|existirá)\s+(?P<many>dois|duas|três|quatro|cinco|muit[oa]s|vári[oa]s|algu(?:ns|mas)|divers[oa]s|inúmer[oa]s|pouc[oa]s)\s+(?!(?:vezes|anos|dias|meses|horas|semanas)\b)(?P<noun>[a-zà-ú]{3,}s)\b", re.I)
 _THEY_EXIST = {"existe": "existem", "existia": "existiam", "existiu": "existiram", "existirá": "existirão"}
 _TIME_WORDS = frozenset("anos meses dias semanas décadas séculos horas minutos tempos".split())
@@ -1179,14 +1169,6 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
             word, at = m.group("adj"), s.start + m.start("adj")
             out[:] = [d for d in out if not (d["type"] == "plural_agreement" and d["start"] <= at < d["end"])]      # "as primeira", said without the form
             hint("plural_agreement", m.start("adj"), m.end("adj"), f"'{m.group(0)}': the plural goes through the whole group", "principais" if word == "principal" else word + "s")
-        for m in _LEADING_PARTICIPLE.finditer(s.text):
-            which = "p1" if m.group("p1") else "p2"
-            word = m.group(which)
-            if (word.lower()[:4] not in ("dado", "dada", "vist", "cons", "soma") and _HAS_DONE.search(s.text[:m.start(which)])) or _OWN_VERB.search(
-                    _CLAUSE_ENDS.split(s.text[m.end():], maxsplit=1)[0]):
-                continue
-            fix = (word if word.lower() == "entregue" else word[:-1] + m.group("art")[0]) + "s"
-            hint("participle_agreement", m.start(which), m.end(which), f"'{word} {m.group('art')} {m.group('noun')}': the participle agrees with what comes after it", fix)
         for m in _ONE_VERB.finditer(s.text):
             hint("verb_agreement", m.start("verb"), m.end("verb"), f"'{m.group(0)}': the verb agrees with what exists",
                  (lambda w: w.capitalize() if m.group("verb")[0].isupper() else w)(_THEY_EXIST[m.group("verb").lower()]))
