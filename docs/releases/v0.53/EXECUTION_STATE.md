@@ -39,7 +39,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | D2 | — | `compare` de `deadd4c` | não adotado | recomendação da v0.39 mantida |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.39/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #176 8/8; PR #54; merge `59bda05`; tag e pre-release `v0.53.0rc1` |
 
 ## Log
 
@@ -47,3 +47,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 27/12/2026: conferência de `35476d5`, 320 sessões sobre 160 notícias novas: não passou no critério 3 (3 nomes trocados escapam, limite 2).
 - 27/12/2026: conferência de `b21c0f5`, 380 sessões sobre 190 notícias novas: passou nos seis critérios.
 - 27/12/2026: CI manual [#176](https://github.com/Soturine/VozNativa/actions/runs/52062239239) sobre `92910dc`: 8 de 8. Suíte local: 2.211 testes, 3 pulados.
+- 27/12/2026: PR #54 integrado em `59bda05`; tag e pre-release `v0.53.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.54 abre em seguida pelo N19.
