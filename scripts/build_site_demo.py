@@ -27,9 +27,11 @@ import voznativa
 from voznativa.cli import build_parser
 from voznativa.compare import compare
 from voznativa.diagnose import MODES, NEVER_AUTO, diagnose
+from voznativa.planner import plan
+from voznativa.router import route
 
 OUT = ROOT / "site" / "demo.js"
-README = (ROOT / "README.md").read_text(encoding="utf-8")
+README, README_EN = ((ROOT / name).read_text(encoding="utf-8") for name in ("README.md", "README.EN.md"))
 ORIGINAL = (ROOT / "examples" / "quickstart" / "original.txt").read_text(encoding="utf-8").strip()
 GOOD = "O relatório trimestral será encaminhado até sexta-feira, 14/11/2025. O orçamento não pode passar de R$ 12.000,00."
 # what the visitor can break in the good candidate: (id, what it is, before, after)
@@ -52,8 +54,8 @@ def _on_text(text: str, *args: str) -> tuple[int, str]:
         return _cli(*[str(path) if a == "{}" else a for a in args])
 
 
-def verdict(source: str, candidate: str) -> dict:
-    report = compare(source, candidate)
+def verdict(source: str, candidate: str, shorter: bool = False) -> dict:
+    report = compare(source, candidate, omission_allowed=shorter)
     heavy = [i for i in report["issues"] if i["severity"] in ("critical", "major")]
     codes = list(dict.fromkeys((i["code"], i["severity"], i.get("type") or "") for i in heavy))
     return {"status": report["status"], "issues": [{"code": c, "severity": s, "type": t} for c, s, t in codes]}
@@ -89,6 +91,15 @@ def functions() -> dict:
     hidden = "O pagamento cai na conta do forn\u0435cedor até sexta\u200b, sem falta."
     quoted = "A diretora disse: “ninguém avisou os pais”, e pediu desculpas."
     unquoted = quoted.replace("ninguém", "alguém")
+    news = ("A prefeitura de Lagoa Verde reabriu na segunda-feira a ponte da rua do Moinho, fechada desde março. A obra custou R$ 2 milhões e foi paga pelo estado. "
+            "Uma passarela para pedestres deve ficar pronta em agosto.")
+    right = "Lagoa Verde reabriu na segunda-feira a ponte da rua do Moinho. A obra custou R$ 2 milhões."
+    turned = right.replace("reabriu", "não reabriu")
+    study = "Os resultados sugerem que o consumo de chá pode estar associado a noites mais longas de sono."
+    certain = "Os resultados comprovam que o consumo de chá causa noites mais longas de sono."
+    story, kept = "Chovia desde ontem, desde sempre, e a velha na janela contando os pingo, um por um, feito quem reza.", "os pingo"
+    literary = route(story, genre="literary")
+    assert [d["text"] for d in diagnose(story, literary)["diagnostics"] if d["status"] == "LITERARY_CHOICE"] == [kept]
     atlas = {}
     for place in ("Belém, PA", "São Paulo, SP"):
         answer = json.loads(_cli("atlas", "suggest", "--referent", "mandioca", "--place", place, "--period", "atual")[1])
@@ -103,6 +114,9 @@ def functions() -> dict:
         "diagnosis": {"text": wrong, "found": [{"text": d["text"], "type": d["type"], "status": d["status"], "action": d["action"]}
                                                for d in diagnose(wrong)["diagnostics"]]},
         "quotation": {"before": quoted, "after": unquoted, **verdict(quoted, unquoted)},
+        "summary": {"source": news, "right": right, "wrong": turned, "answers": [verdict(news, right, True)["status"], verdict(news, turned, True)["status"]]},
+        "science": {"before": study, "after": certain, **verdict(study, certain)},
+        "literature": {"text": story, "kept": kept, "decision": plan(story, literary)["decision"]},
         "atlas": atlas,
         "spelling": {"text": old, "words": spelling["markers"][0]["words"], "until": spelling["compatible_until"]},
         "integrity": {"text": hidden, "found": [{k: f.get(k) for k in ("category", "codepoint", "start", "char", "name", "kind", "type")
@@ -112,12 +126,21 @@ def functions() -> dict:
     }
 
 
-def measures() -> list[dict]:
+def measures(readme: str = README, heading: str = "| Medida em texto novo |") -> list[dict]:
     """The results table of the README: what was measured, before, after, and the audit that says how."""
-    table = README.split("| Medida em texto novo |", 1)[1].split("\n\n", 1)[0]
+    table = readme.split(heading, 1)[1].split("\n\n", 1)[0]
     rows = [re.fullmatch(r"\| (.+) \| (.+) \| (.+) \| \[([\d.]+)\]\((.+)\) \|", line) for line in table.splitlines()[2:]]
     assert rows and all(rows), "the results table of the README has another shape"
     return [dict(zip(("what", "before", "after", "version", "audit"), m.groups())) for m in rows]
+
+
+def measures_en() -> list[dict]:
+    """The table in English has fewer rows, and each has the numbers of a row in Portuguese."""
+    def numbers(m: dict) -> tuple:
+        return (m["version"], *(tuple(re.sub(r"\D", "", n) for n in re.findall(r"\d[\d.,]*", m[k])) for k in ("before", "after")))
+    rows, known = measures(README_EN, "| Measured on new text |"), {numbers(m) for m in measures()}
+    assert all(numbers(m) in known for m in rows), [m for m in rows if numbers(m) not in known]
+    return rows
 
 
 def counts() -> dict:
@@ -127,7 +150,7 @@ def counts() -> dict:
 
 
 def build() -> str:
-    data = {"version": voznativa.__version__, "counts": counts(), "measures": measures(), "gate": gate(), "modes": modes(), "functions": functions()}
+    data = {"version": voznativa.__version__, "counts": counts(), "measures": measures(), "measures_en": measures_en(), "gate": gate(), "modes": modes(), "functions": functions()}
     return ("// Generated by scripts/build_site_demo.py from the engine itself. Do not edit by hand.\n"
             f"window.DEMO = {json.dumps(data, ensure_ascii=False, indent=1)};\n")
 

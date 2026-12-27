@@ -4,7 +4,7 @@
 
 **Reescreve em português brasileiro sem mudar o que você disse.**
 
-[Ver funcionando](https://soturine.github.io/VozNativa/) | [Instalar](#instalar) | [Modos](#modos) | [O que faz](#o-que-faz) | [Por dentro](#por-dentro) | [Limites](#limites)
+[Read in English](README.EN.md) | [Ver funcionando](https://soturine.github.io/VozNativa/) | [Instalar](#instalar) | [Modos](#modos) | [O que faz](#o-que-faz) | [Por dentro](#por-dentro) | [Limites](#limites)
 
 <a href="https://soturine.github.io/VozNativa/"><img src="site/demonstracao.gif" width="820" alt="Um texto corporativo com duas fórmulas vazias. As fórmulas são riscadas e somem; a data, a negação e o valor ficam marcados e não mudam."></a>
 
@@ -170,6 +170,9 @@ Cada versão fixa o plano e os critérios antes da mudança e é testada **uma v
 
 | Medida em texto novo | Antes | Depois | Versão |
 |---|---|---|---|
+| nome trocado por outro num resumo: a falha diz qual é o nome errado | 2 de 120 | 103 de 120 | [0.53](docs/releases/v0.53/AUDIT.md) |
+| afirmação da notícia que o resumo vira ao contrário, reprovada | 68 de 95 | 82 de 95 | [0.52](docs/releases/v0.52/AUDIT.md) |
+| resumos e e-mails da Skill que o verificador ainda reprovava, em outras 160 notícias | 49 de 232 | 44 de 232 | [0.51](docs/releases/v0.51/AUDIT.md) |
 | pedidos com pressa em que o agente usou a Skill | 104 de 128 | 117 de 128 | [0.50](docs/releases/v0.50/AUDIT.md) |
 | respostas da Skill que citavam status ou código de alerta | 96 de 144 | 1 de 144 | [0.49](docs/releases/v0.49/AUDIT.md) |
 | resumos e e-mails curtos da Skill que o verificador reprovava | 61 de 159 | 42 de 159 | [0.47](docs/releases/v0.47/AUDIT.md) |

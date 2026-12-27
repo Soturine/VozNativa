@@ -1,7 +1,7 @@
 "use strict";
 (() => {
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const D = window.DEMO, calmo = matchMedia("(prefers-reduced-motion: reduce)");
+  const D = window.DEMO, ingles = document.documentElement.lang === "en", T = window.TEXTOS[ingles ? "en" : "pt"], calmo = matchMedia("(prefers-reduced-motion: reduce)");
   const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 
   /* ---- texto que se rearranja: o que sai se espreme, o que fica desliza, o que entra se abre ---- */
@@ -85,13 +85,6 @@
 
   /* ---- tente estragar ---- */
   const quebravel = $("#quebravel"), quebrado = new Set(), G = D.gate;
-  const DITOS = {
-    date: "A data mudou: a do original sumiu e apareceu outra.", money: "O valor mudou: o do original sumiu e apareceu outro.",
-    negation_changed: "A negação sumiu: um limite virou permissão.",
-    predicate_missing: "A ação de encaminhar sumiu: sobrou um verbo que não diz o que será feito."};
-  const SENTENCAS = {
-    no_deterministic_issues: ["Nada encontrado", ["Os fatos continuam lá. Isso não prova que o sentido é o mesmo: falta um juiz ou uma pessoa confirmar."]],
-    review_required: ["Vai para revisão", []], fail: ["Reprovada", []]};
   const RISCO = '<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M58 3C28 0 4 7 3 21c-1 13 26 17 52 16 26-1 43-8 42-19C96 7 70 1 38 5"/></svg>';
   let resto = G.candidate;
   for (const d of G.damage) {
@@ -110,12 +103,12 @@
     if (!calmo.matches) rotulo.animate([{width: de + "px"}, {width: para + "px"}], {duration: 320, easing: "cubic-bezier(.3,0,.2,1)"});
   }
   function julga() {
-    const r = G.answers[G.damage.filter(d => quebrado.has(d.id)).map(d => d.id).join("+") || "nada"], [titulo, fixos] = SENTENCAS[r.status];
-    const ditos = [...new Set(r.issues.map(i => DITOS[i.type] || DITOS[i.code]))];
+    const r = G.answers[G.damage.filter(d => quebrado.has(d.id)).map(d => d.id).join("+") || "nada"], [titulo, fixos] = T.sentencas[r.status];
+    const ditos = [...new Set(r.issues.map(i => T.ditos[i.type] || T.ditos[i.code]))];
     const s = $("#sentenca"), mudou = s.textContent && s.textContent !== titulo;
     s.textContent = titulo; $("#veredito").dataset.status = r.status;
     if (mudou) { s.classList.remove("bate"); void s.offsetWidth; s.classList.add("bate"); }
-    const fim = r.status === "fail" ? ["Esta versão não seria entregue. Você receberia o texto original."] : [];
+    const fim = r.status === "fail" ? [T.naoEntregue] : [];
     $("#motivos").replaceChildren(...[...fixos, ...ditos, ...fim].map((t, n) => { const li = el("li", {textContent: t}); li.style.setProperty("--n", n); return li; }));
     $("#consertar").disabled = !quebrado.size;
   }
@@ -123,23 +116,15 @@
   julga();
 
   /* ---- modos ---- */
-  const M = D.modes, PODE = [["formal_error", "Erros formais"], ["formula", "Fórmulas vazias"], ["style", "Estilo e ritmo"], ["destination", "Canal e público"]];
-  const MODOS = [
-    ["PRESERVE", "Preservar", "Não toca no texto. Só confere e relata.", "Texto igual ao recebido."],
-    ["REVIEW", "Revisar", "Aponta o que está errado e deixa a decisão com você.", "O erro que o diagnóstico confirmou está sublinhado."],
-    ["PROOFREAD", "Corrigir", "Conserta só erro formal de alta confiança. Não chama modelo nenhum.", "Saída real do comando rewrite neste modo."],
-    ["POLISH", "Polir", "Tira fórmulas e melhora o ritmo, com o mesmo conteúdo.", null],
-    ["ADAPT", "Adaptar", "Leva o texto para outro canal ou público. Aqui, uma mensagem de WhatsApp.", null],
-    ["CREATE", "Criar", "Escreve um texto novo só com as fontes que você entrega. O que falta vira pergunta.", "Precisa das suas fontes: notas, dados ou um repositório."]];
-  const A_MAO = "Versão escrita à mão para este exemplo. O verificador comparou com o original e não encontrou problema.";
+  const M = D.modes, MODOS = T.modos;
   const nomes = $("#nomes"), faixa = $("#liberdade"), textoModo = $("#texto-modo");
-  $("#permissoes").append(...PODE.map(([id, nome]) => { const li = el("li", {textContent: nome}); li.dataset.id = id; return li; }));
+  $("#permissoes").append(...T.pode.map(([id, nome]) => { const li = el("li", {textContent: nome}); li.dataset.id = id; return li; }));
   MODOS.forEach(([, nome], i) => nomes.append(el("button", {type: "button", textContent: nome, onclick: () => { faixa.value = i; modo(i); }})));
   function modo(i) {
     const [id, nome, descricao, origem] = MODOS[i], m = M.modes[id], pode = id === "CREATE" ? [] : m.may;
     $$("button", nomes).forEach((b, n) => b.setAttribute("aria-pressed", n === i));
     faixa.setAttribute("aria-valuetext", nome); $(".regua").style.setProperty("--p", i / 5);
-    $("#modo-descricao").textContent = descricao; $("#origem-modo").textContent = origem || (m.status === "no_deterministic_issues" ? A_MAO : "");
+    $("#modo-descricao").textContent = descricao; $("#origem-modo").textContent = origem || (m.status === "no_deterministic_issues" ? T.aMao : "");
     $$("#permissoes li").forEach(li => li.classList.toggle("sim", pode.includes(li.dataset.id)));
     const texto = id === "CREATE" ? "Notas: desconto, clientes antigos, sexta-feira, 13/11/2026." : m.text || M.draft;
     escreve(textoModo, texto, {pino: ["sexta-feira, 13/11/2026", "sexta, 13/11/2026"].filter(f => texto.includes(f)).slice(0, 1), erro: id === "REVIEW" ? M.found.filter(f => f.status === "ERROR_CONFIRMED").map(f => " " + f.text + " ") : []});
@@ -148,22 +133,28 @@
 
   /* ---- funções ---- */
   const F = D.functions, palco = $("#palco"), fala = html => { const p = el("p", {className: "fala"}); p.innerHTML = html; return p; };
-  const linha = () => el("p", {className: "texto"});
+  const linha = () => el("p", {className: "texto", lang: "pt-BR"});
+  const alterna = ([nome, versoes, falas], textos) => ({nome, mostra() {          // o mesmo trecho em mais de uma versão, com o que o verificador diz de cada
+    const t = linha(), v = fala(""), c = opcoes(versoes, n => { escreve(t, ...textos[n]); v.innerHTML = falas[n]; }); palco.append(t, v, c.grupo); c.inicia(); }});
+  const TF = T.funcoes;
   const FUNCOES = [
-    {nome: "Separa erro de gosto", mostra() { const t = linha(), d = F.diagnosis; palco.append(t, fala(`Ela sugere trocar <strong>${d.found[0].text}</strong> por “Faz”: com tempo decorrido, o verbo fica no singular. Já “tem muita gente” passa, porque é uma variante legítima do português do Brasil.`)); escreve(t, d.text, {erro: d.found.map(f => f.text), pino: ["tem muita gente"]}); }},
-    {nome: "Guarda citações como foram ditas", mostra() { const t = linha(), q = F.quotation, c = opcoes(["Original", "Reescrita"], n => { escreve(t, n ? q.after : q.before, n ? {erro: ["alguém"]} : {pino: ["“ninguém avisou os pais”"]}); v.innerHTML = n ? "Uma palavra trocada dentro das aspas <strong>reprova</strong> a reescrita." : "A fala inteira fica protegida, de qualquer tamanho. Se tiver um deslize, ela só sugere."; }); const v = fala(""); palco.append(t, v, c.grupo); c.inicia(); }},
-    {nome: "Só usa palavra regional com prova", mostra() { const t = linha(), lugares = Object.keys(F.atlas), v = fala(""), c = opcoes(lugares.map(l => l.split(",")[0]), n => { const a = F.atlas[lugares[n]]; escreve(t, a.form ? `Bolo de ${a.form}` : "Bolo de mandioca", a.form ? {pino: [a.form]} : {}); v.innerHTML = a.form ? `No Norte, <strong>${String(a.share).replace(".", ",")}% das respostas</strong> de uma pesquisa de fala feita até 2013 dizem “${a.form}”. É uma opção, com fonte e data.` : "Sem registro para São Paulo no período, ela <strong>se abstém</strong>. Não adivinha regionalismo."; }); palco.append(t, v, c.grupo); c.inicia(); }},
-    {nome: "Reconhece grafia de época", mostra() { const t = linha(), s = F.spelling; palco.append(t, fala(`<strong>${s.words[0]}</strong> não é erro: é grafia usada até ${s.until}. Em texto antigo, ela preserva.`)); escreve(t, s.text, {pino: s.words}); }},
-    {nome: "Acha caractere escondido", mostra() { const t = linha(); const txt = F.integrity.text;
+    {nome: TF.diagnosis[0], mostra() { const t = linha(), d = F.diagnosis; palco.append(t, fala(TF.diagnosis[1](d))); escreve(t, d.text, {erro: d.found.map(f => f.text), pino: ["tem muita gente"]}); }},
+    alterna(TF.summary, [[F.summary.source], [F.summary.right, {pino: ["Lagoa Verde", "segunda-feira", "R$ 2 milhões"]}], [F.summary.wrong, {erro: ["não reabriu"]}]]),
+    alterna(TF.science, [[F.science.before, {pino: ["sugerem", "pode estar associado"]}], [F.science.after, {erro: ["comprovam", "causa"]}]]),
+    alterna(TF.quotation, [[F.quotation.before, {pino: ["“ninguém avisou os pais”"]}], [F.quotation.after, {erro: ["alguém"]}]]),
+    {nome: TF.literature[0], mostra() { const t = linha(), l = F.literature; palco.append(t, fala(TF.literature[1](l))); escreve(t, l.text, {pino: [l.kept]}); }},
+    {nome: TF.atlas[0], mostra() { const t = linha(), lugares = Object.keys(F.atlas), v = fala(""), c = opcoes(lugares.map(l => l.split(",")[0]), n => { const a = F.atlas[lugares[n]]; escreve(t, a.form ? `Bolo de ${a.form}` : "Bolo de mandioca", a.form ? {pino: [a.form]} : {}); v.innerHTML = a.form ? TF.atlas[1](a.form, T.decimal(a.share)) : TF.atlas[2]; }); palco.append(t, v, c.grupo); c.inicia(); }},
+    {nome: TF.spelling[0], mostra() { const t = linha(), s = F.spelling; palco.append(t, fala(TF.spelling[1](s.words[0], s.until))); escreve(t, s.text, {pino: s.words}); }},
+    {nome: TF.integrity[0], mostra() { const t = linha(); const txt = F.integrity.text;
       for (const c of txt) { const o = c.charCodeAt(0); t.append(o === 0x200b ? el("span", {className: "oculto vazio"}) : o > 0x3ff && o < 0x530 ? el("span", {className: "oculto", textContent: c}) : c); }
-      palco.append(t, fala(`Parece uma frase comum. Ela encontra <strong>${F.integrity.found.length} problemas</strong>: um “е” que vem do alfabeto cirílico e um espaço de largura zero depois de “sexta”.`)); }},
-    {nome: "Divide documento longo sem perder nada", mostra() { const u = el("div", {className: "unidades"}), L = F.long;
+      palco.append(t, fala(TF.integrity[1](F.integrity.found.length))); }},
+    {nome: TF.long[0], mostra() { const u = el("div", {className: "unidades"}), L = F.long;
       const fixas = L.units.filter(s => s === "protected").length;
       L.units.forEach((s, i) => { const b = el("i", {className: s === "protected" ? "fixo" : ""}); b.style.setProperty("--n", i); u.append(b); });
-      palco.append(u, fala(`No documento de exemplo, o texto vira ${L.units.length} partes. <strong>${L.units.length - fixas} podem ser reescritas</strong>. As outras ${fixas}, um bloco de código e uma tabela, nunca vão para o modelo. No fim, o documento inteiro é conferido de novo.`)); }}];
+      palco.append(u, fala(TF.long[1](L.units.length, L.units.length - fixas, fixas))); }}];
   function opcoes(nomesOp, aoMudar) {
     const grupo = el("div", {className: "chave"}, ...nomesOp.map((n, i) => { const b = el("button", {type: "button", textContent: n}); b.setAttribute("aria-pressed", i === 0); return b; }));
-    grupo.setAttribute("role", "group"); grupo.setAttribute("aria-label", "Comparar");
+    grupo.setAttribute("role", "group"); grupo.setAttribute("aria-label", T.comparar);
     return {grupo, inicia() { chave(grupo, b => aoMudar($$("button", grupo).indexOf(b))); aoMudar(0); }};
   }
   abas($("#lista"), FUNCOES, palco, f => { palco.replaceChildren(); f.mostra(); });
@@ -184,26 +175,24 @@
   for (let i = 0; i < 83; i++) { const t = el("i"); t.style.setProperty("--n", i); t.style.setProperty("--r", ((i * 37) % 13 - 6) + "deg"); tracos.append(t); }
   chave($(".medida .chave"), b => conta(+b.dataset.vistas));
   function conta(n) { $$("i", tracos).forEach((t, i) => t.classList.toggle("visto", i < n));
-    $("#contagem").textContent = n < 83 ? `A versão 0.25 percebeu ${n} das 83 mudanças.` : "A versão 0.26 percebeu as 83."; }
+    $("#contagem").textContent = T.contagem(n); }
   conta(6);
-  $("#resultados").append(...D.measures.map(m => {
-    const li = el("li"), antes = el("del", {textContent: m.before}), auditoria = el("a", {textContent: "versão " + m.version, href: `https://github.com/Soturine/VozNativa/blob/main/${m.audit}`});
+  $("#resultados").append(...(ingles ? D.measures_en : D.measures).map(m => {
+    const li = el("li"), antes = el("del", {textContent: m.before}), auditoria = el("a", {textContent: T.versao(m.version), href: `https://github.com/Soturine/VozNativa/blob/main/${m.audit}`});
     li.append(el("span", {className: "o-que", textContent: m.what[0].toUpperCase() + m.what.slice(1)}), antes, el("ins", {textContent: m.after}), auditoria); return li; }));
 
   /* ---- instalar ---- */
   const REPO = "https://github.com/Soturine/VozNativa";
-  const LUGARES = [
-    {nome: "Claude Code", cmd: `git clone ${REPO}.git ~/.claude/skills/voznativa`, fim: "Depois é só pedir: “revise este e-mail sem mudar os prazos”."},
-    {nome: "Codex", cmd: `git clone ${REPO}.git ~/.agents/skills/voznativa`, fim: "Depois é só pedir a revisão citando a skill: $voznativa."},
-    {nome: "Gemini CLI", cmd: `gemini skills install ${REPO} --consent`, fim: "O teste de ponta a ponta neste agente ainda não foi feito."},
-    {nome: "Linha de comando", cmd: `git clone ${REPO}.git\ncd VozNativa\npython -m pip install .\nvoznativa demo`, fim: "O comando demo mostra a comparação, o plano e o diagnóstico sem chamar modelo. O pacote não está no PyPI."}];
+  const COMANDOS = [`git clone ${REPO}.git ~/.claude/skills/voznativa`, `git clone ${REPO}.git ~/.agents/skills/voznativa`, `gemini skills install ${REPO} --consent`,
+    `git clone ${REPO}.git\ncd VozNativa\npython -m pip install .\nvoznativa demo`];
+  const LUGARES = T.lugares.map(([nome, fim], i) => ({nome, fim, cmd: COMANDOS[i]}));
   let atual = LUGARES[0];
   abas($("#abas"), LUGARES, $("#terminal"), l => { atual = l; $("#comando").textContent = l.cmd; $("#depois").textContent = l.fim; });
   const copiar = $("#copiar"); let volta;
   copiar.addEventListener("click", async () => {
     let ok = true; try { await navigator.clipboard.writeText(atual.cmd); } catch { ok = false; getSelection().selectAllChildren($("#comando")); }
-    copiar.classList.toggle("ok", ok); $("span", copiar).textContent = ok ? "Copiado" : "Selecionado"; clearTimeout(volta);
-    volta = setTimeout(() => { copiar.classList.remove("ok"); $("span", copiar).textContent = "Copiar"; }, 1800);
+    copiar.classList.toggle("ok", ok); $("span", copiar).textContent = T.copiar[ok ? 1 : 2]; clearTimeout(volta);
+    volta = setTimeout(() => { copiar.classList.remove("ok"); $("span", copiar).textContent = T.copiar[0]; }, 1800);
   });
 
   /* ---- menu: a seção em leitura fica marcada ---- */
@@ -214,5 +203,5 @@
   }), {rootMargin: "-45% 0px -50% 0px"});
   links.forEach(a => lendo.observe($(a.getAttribute("href"))));
   $("#versao").textContent = D.version;
-  $("#n-comandos").textContent = D.counts.commands; $("#n-testes").textContent = "mais de " + D.counts.tests.toLocaleString("pt-BR");
+  $("#n-comandos").textContent = D.counts.commands; $("#n-testes").textContent = T.maisDe(T.numero(D.counts.tests));
 })();
