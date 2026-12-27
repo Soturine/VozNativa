@@ -478,6 +478,56 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of the v0.54 round (PR #55), 0.54.0rc1; later commits only add evidence paths"
+      },
+      {
+        "run": 178,
+        "id": 52096558459,
+        "head_sha": "b1f2c8bf9d99ea26f6dbe9022402ca2a2672b0d2",
+        "branch": "evolution/v0.55",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of the v0.55 round (PR #56), 0.55.0rc1; later commits only add evidence paths"
+      },
+      {
+        "run": 179,
+        "id": 52109215830,
+        "head_sha": "8f5ab6fa67e25454ab2cd8a364cb2bffb2e3bec6",
+        "branch": "evolution/v0.56",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of the v0.56 round (PR #57), 0.56.0rc1; later commits only add evidence paths"
+      },
+      {
+        "run": 180,
+        "id": 52110233805,
+        "head_sha": "c2318af254ec5958e1d336760c63cd711bfbd464",
+        "branch": "evolution/v0.57",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of the v0.57 round (PR #58), 0.57.0rc1; later commits only add evidence paths"
+      },
+      {
+        "run": 181,
+        "id": 52111233255,
+        "head_sha": "74d96e59340dbc021a11aa0902e9a22bae8b60ec",
+        "branch": "evolution/v0.58",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of the v0.58 round (PR #59), 0.58.0rc1; later commits only add evidence paths"
+      },
+      {
+        "run": 182,
+        "id": 52115657013,
+        "head_sha": "533c3f160a2319c56f3500d3e70cad634ac6f904",
+        "branch": "evolution/v0.59",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of the v0.59 round (PR #60), 0.59.0rc1; later commits only add evidence paths"
       }
     ],
     "history": [

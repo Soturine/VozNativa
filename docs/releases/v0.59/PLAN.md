@@ -49,6 +49,21 @@ Depois deste commit:
 
 Se um critério falhar, a parte sai ou tem uma segunda tentativa com textos novos.
 
+## Resultado: passou
+
+514 textos entregues na segunda conferência da v0.56, nunca lidos para esta regra, e 100 sessões novas.
+
+| critério | limite | resultado |
+|---|---|---|
+| 1. pontos da página, metade dos textos | −1/3 | 6 → 4 |
+| 2. perguntas que sumiram e escondiam mudança | 2 de 100 | 0 de 100 |
+| 3. plantadas que a versão anterior via | 95%, 98%, 99% | tiradas, 1.543 de 1.572 (98%); postas, 329 de 329; afirmações, 499 de 499 |
+| 4. texto que muda de resultado; pergunta só da nova | 0; 0 | 0; 0 |
+| 5. tempo do `compare` | +5% | −17%, em tempo de processador |
+| 6. respostas que contam a comparação; negam; reprovam | 90%; 1%; +5 pontos | 98 de 98; 0; 10 de 92 contra 14 de 91 |
+
+O critério 5 ficou na linha na primeira medida, entre +0,6% e +5,3% com a máquina ocupada. Em vez de discutir o número, a leitura de palavras ficou mais rápida. Os relatórios de 2.768 textos saem idênticos com ela e sem ela.
+
 ## O que isso não prova
 
 - Quem lê as perguntas é quem escreveu a regra.

@@ -71,6 +71,20 @@ Três deviam fechar a frase: "na época de Jaime I. Relatórios de 1657", "Apên
 
 Depois da leitura, um teste mostrou que rótulo com maiúscula ("Apêndice L. Página 9") ainda passava por nome. O conserto mudou 4 dos 5.793 pontos, e os quatro eram rótulos: "Série A. Contou", "Série B. Termina", "Grupo B. Alcançou", "Classe A. Posteriormente".
 
+## A troca de lado: passou
+
+514 textos entregues na segunda conferência da v0.56, nunca lidos para esta regra.
+
+| critério | limite | resultado |
+|---|---|---|
+| 5. textos com a pergunta | um quarto | 191 → 22 (um oitavo) |
+| 6. trocas verdadeiras entre 100 perguntas que sumiram | 1 | 0 |
+| 7. trocas plantadas que a versão anterior via | 98% na cópia, 80% no resumo | 20 de 20; 29 de 31 |
+| 8. texto que muda de resultado | 0 | 0 |
+| 9. tempo do `compare` | +5% | +1%, em tempo de processador |
+
+São poucas trocas plantadas nestes textos: 51. No desenvolvimento eram 460, e a versão nova via 435.
+
 ## O que isso não prova
 
 - Quem lê os pontos e as perguntas é quem escreveu a regra.

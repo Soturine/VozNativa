@@ -94,6 +94,27 @@ Os critérios 1 a 10 são os mesmos. O 8 passa a contar também o nome de um lug
 
 Se a parte falhar de novo, ela sai.
 
+## Segunda conferência: passou
+
+560 sessões: as mesmas 280 tarefas com as duas versões da Skill, em 100 ensaios e 40 notícias que nenhuma rodada usou.
+
+| critério | limite | resultado |
+|---|---|---|
+| 1. nega a comparação que fez | 1% | 0 de 274 (Skill anterior: 26 de 268) |
+| 2. conta que comparou | 90% | 271 de 274 (98,9%; antes, 240 de 268) |
+| 3. editou depois de comparar | 10% | 26 de 274 (9,5%; antes, 30 de 268) |
+| 4. reprovam a mais que com a Skill anterior | 5 pontos | 40 de 256 contra 49 de 258: 3,4 pontos **a menos** |
+| 5. ensaios que reprovam | −1/3 | 112 → 68 de 385: −39% |
+| 6. reprova só na nova | 0 | 0 |
+| 7. fato errado liberado | 0 | 0; li os 46 textos liberados ao lado do original |
+| 8. alterações plantadas que passam | 1% | 3 de 4.221; nomes de lugar, 0 de 1.089; dígitos em texto liberado, 0 de 103 |
+| 9. sem corte, relatório igual | sim | sim |
+| 10. tempo do `compare` | +15% | −8% |
+
+**PDF**, em 40 artigos novos: parágrafos inteiros iguais (2.059), letra lida que some, 0, linha de tabela a mais, 0, um artigo com um parágrafo a menos, tempo +30%. Passou.
+
+Durante a conferência apareceu um defeito que não é da regra: `compare --plain` parava com erro quando o texto dizia a negação de outro jeito. Foi corrigido, com teste.
+
 ## O que isso não prova
 
 - Um único modelo escreve as sessões, e quem lê os textos liberados é quem escreveu a regra.
