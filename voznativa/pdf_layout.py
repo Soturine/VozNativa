@@ -107,9 +107,10 @@ def _heights(raw, handle) -> dict[int, tuple[float, float]]:
     Two fonts of 11 points may have boxes of 11 and 14, and a line with a word of each looked like two sizes of letter."""
     matrix, x, y, box = raw.FS_MATRIX(), ctypes.c_double(), ctypes.c_double(), raw.FS_RECTF()
     pieces, usual, of = {}, defaultdict(Counter), []
+    text_object, address = raw.FPDFText_GetTextObject, ctypes.addressof
     for i in range(raw.FPDFText_CountChars(handle)):
-        piece = raw.FPDFText_GetTextObject(handle, i)                   # the letters drawn together have one font, one size and one line
-        piece = ctypes.cast(piece, ctypes.c_void_p).value if piece else None
+        piece = text_object(handle, i)                                  # the letters drawn together have one font, one size and one line
+        piece = address(piece.contents) if piece else None
         of.append(piece)
         if piece and piece not in pieces:
             pieces[piece] = None
@@ -252,7 +253,7 @@ class _Columns:
         for group in groups:
             rights = sorted(l.x1 for l in group)
             lefts = Counter(round(l.x0) for l in group)
-            self.edges.append((min(l.x0 for l in group if lefts[round(l.x0)] >= max(1, .1 * len(group))),
+            self.edges.append((min(l.x0 for l in group if lefts[round(l.x0)] >= min(max(lefts.values()), .1 * len(group))),
                                rights[int(.9 * (len(rights) - 1))], len(group)))
         # headings and last lines are short lines of a column, not a column
         self.edges = [e for e in self.edges if not any(o[0] <= e[0] + 2 and o[1] > e[1] and o[2] > 3 * e[2] for o in self.edges)]

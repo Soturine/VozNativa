@@ -64,6 +64,36 @@ Depois deste commit:
 
 As três partes são julgadas em separado. A que falhar sai, ou tem uma segunda tentativa com textos novos.
 
+## Primeira conferência: a resposta e a outra língua reprovaram
+
+360 sessões, 353 textos lidos pelo `compare`.
+
+| critério | limite | resultado | |
+|---|---|---|---|
+| 1. nega a comparação que fez | 1% | 0 de 211 (Skill anterior: 6 de 103) | passou |
+| 2. conta que comparou | 90% | 207 de 211 | passou |
+| 3. editou depois de comparar | 10% | 13 de 211 | passou |
+| 4. reprovam a mais que com a Skill anterior, nas mesmas tarefas | 5 pontos | 32 contra 21 de 113: 9,7 pontos | **falhou** |
+| 5. ensaios que reprovam | −1/3 | 79 → 59: −25% | **falhou** |
+| 6. reprova só na nova | 0 | 0 | passou |
+| 8. alterações que passam | 1% | 19 de 1.570: 1,2% | **falhou** |
+| 9. sem corte, relatório igual | sim | sim | passou |
+
+O que a leitura mostrou:
+
+- **Nomes.** "Turcomenistão", "Joanesburgo", "Espanha" e "Suprema Corte" eram invenção para o `compare`, porque o original os traz em inglês.
+- **"Não" solto.** Bastava haver uma negação em inglês em qualquer lugar do original para um "não" novo passar. Agora a frase do resumo precisa ter duas palavras em comum com o trecho que nega.
+- **Lista numerada.** O "1." de um resumo em tópicos era número inventado, com ou sem outra língua.
+- **O aviso convidava a desistir.** A página dizia que a comparação "quase não lê" esses trechos, e as sessões novas usaram isso para entregar o texto reprovado. Em 29 das 240 a comparação nem rodou.
+
+### Segunda tentativa
+
+Congelada neste commit, antes do sorteio. `v056_other_language.py second`: 100 artigos do Global Voices que nenhum corpus do projeto usou e 40 notícias, com pedidos novos. As duas versões da Skill fazem **as mesmas 280 tarefas**: na primeira vez eram 113 pares, e o acaso sozinho já valia quase 5 pontos.
+
+Os critérios 1 a 10 são os mesmos. O 8 passa a contar também o nome de um lugar trocado por outro: no máximo **1%** passa. No conjunto da primeira conferência, que agora é de desenvolvimento, os ensaios reprovados caem de 79 para 40, e 9 de 1.570 alterações passam, sem contar 655 nomes trocados, dos quais nenhum passa.
+
+Se a parte falhar de novo, ela sai.
+
 ## O que isso não prova
 
 - Um único modelo escreve as sessões, e quem lê os textos liberados é quem escreveu a regra.

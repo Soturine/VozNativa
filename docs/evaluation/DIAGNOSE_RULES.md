@@ -13,7 +13,7 @@ O que cada regra faz, em que condição, e o que já se mediu dela. **Todas as m
 | `preserve` | ninguém; o achado explica por que a forma fica |
 | — | a regra não dá aviso |
 
-Oito regras corrigem sozinhas em registro formal; seis delas, também quando o registro é desconhecido; em registro informal, só `daqui_ha`, que é grafia. Três travas valem para todas:
+Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o registro é desconhecido; em registro informal, só `daqui_ha`, que é grafia. Três travas valem para todas:
 
 - **dentro de citação**, `auto_fix` vira `suggest`, inclusive na que atravessa parágrafos;
 - **encostada numa palavra repetida** ("à à partir"), também;
@@ -26,7 +26,7 @@ Oito regras corrigem sozinhas em registro formal; seis delas, também quando o r
 | Regra | Exemplo | Desconhecido | Formal | Informal | Literário |
 |---|---|---|---|---|---|
 | `crase` | A loja abre à partir das nove. | auto_fix | auto_fix | suggest | preserve |
-| `infinitive_accent` | É preciso compra-la antes da feira. | auto_fix | auto_fix | suggest | preserve |
+| `infinitive_accent` | É preciso compra-la antes da feira. | suggest | suggest | suggest | preserve |
 | `devido_a` | A feira fechou devido as chuvas da semana. | auto_fix | auto_fix | suggest | preserve |
 | `daqui_ha` | A obra termina daqui há dois meses. | auto_fix | auto_fix | auto_fix | preserve |
 | `nonstandard_subjunctive` | Espero que ele seje avisado hoje. | auto_fix | auto_fix | suggest | preserve |
@@ -64,6 +64,8 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | Regra | Acerto | Alcance | De onde vem |
 |---|---|---|---|
 | `crase` | em 27.346 parágrafos, 6 correções automáticas, as 6 certas; 1 crase certa retirada em 251 textos novos, numa citação que hoje só recebe sugestão | 119 de 119; 203 de 206 em texto novo | [v0.24](../releases/v0.24/AUDIT.md), [v0.37](../releases/v0.37/AUDIT.md) |
+| `crase` antes de número, verbo e palavra sem artigo (v0.55) | como sugestão, 222 de 228 certas, junto com a regra de baixo; como correção automática reprovou duas vezes | não medido | [v0.55](../releases/v0.55/AUDIT.md) |
+| `infinitive_accent` | lida junto com a de cima | não medido | [v0.55](../releases/v0.55/AUDIT.md) |
 | `existential_haver` | 3 de 3 nos mesmos parágrafos | 14 de 16 | [v0.33](../releases/v0.33/AUDIT.md) |
 | `impersonal_fazer` | em registro formal, "fazer" e "haver" juntos estragavam 79 plurais certos de 354; agora 1 | sem caso nos dez conjuntos | [v0.33](../releases/v0.33/AUDIT.md) |
 | `plural_agreement` | era 221 de 391 (57%); com a regra adotada na v0.40, 127 de 140 avisos lidos (91%) | 298 de 349 (85%), igual antes e depois; em texto publicado, perde 7 de 221 certos | [v0.38](../releases/v0.38/AUDIT.md) |

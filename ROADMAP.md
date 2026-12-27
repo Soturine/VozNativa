@@ -527,10 +527,16 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 ## v0.38 — encerrada sem versão (`docs/releases/v0.38/`)
 - [ ] aviso de concordância de plural só para substantivo sem o plural: duas tentativas reprovadas, a segunda por um aviso (214 de 221 certos mantidos, limite de 97%); a adoção de `cf7188b` é decisão do mantenedor
 
+## v0.55.0 — release candidate `0.55.0rc1` (`docs/releases/v0.55/`): PDF de verdade, crase e acento do texto acadêmico
+- [x] cabeçalho, número de linha e tabela fora do texto; parágrafo inteiro de uma página para a outra
+- [x] "à 20 kg", "à essa oficina", "compra-la": sugeridas com a forma certa; corrigir sozinho reprovou duas vezes e saiu
+- [ ] original com trechos em outra língua; resposta que nega a comparação feita
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.54.0 — release candidate `0.54.0rc1` (`docs/releases/v0.54/`): o "não" contado a mais num resumo certo
 - [x] com corte pedido, citação do original, aviso sobre o próprio texto e "não só" não contam mais como negação trocada
 - [x] página e README em inglês; vocabulário amazônico de 1931 no atlas; medição de documentos privados na própria máquina
-- [ ] PDF de verdade: cabeçalho, tabela e número de linha fora do texto; crase e acento do texto acadêmico
+- [x] PDF de verdade e crase do texto acadêmico: feitos na v0.55
 - [ ] para a estável: revisão humana cega, holdout independente
 
 ## v0.53.0 — release candidate `0.53.0rc1` (`docs/releases/v0.53/`): o nome errado é a falha, e não os cortes

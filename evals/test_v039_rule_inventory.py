@@ -32,7 +32,7 @@ class Inventory(unittest.TestCase):
 
     def test_no_rule_of_the_code_is_left_out(self):
         source = Path(module.__file__).read_text(encoding="utf-8")
-        kinds = set(re.findall(r'\b(?:add|hint)\("(\w+)"', source)) | set(re.findall(r'_d\((?:"\w+"|cls), "(\w+)"', source))
+        kinds = set(re.findall(r'\b(?:add|hint)\("(\w+)"', source)) | set(re.findall(r'_d\((?:"\w+"(?: if artistic else "\w+")?|cls), "(\w+)"', source))
         self.assertEqual(kinds - {"repetition"}, {r[0] for r in self.rows})
 
     def test_nothing_is_fixed_alone_inside_a_quotation(self):
