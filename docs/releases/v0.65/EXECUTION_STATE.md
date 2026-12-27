@@ -22,7 +22,7 @@
 
 ## Onde parou (27/12/2026)
 
-As regras estão em `voznativa/mixups.py`. Na segunda conferência, oito dos nove tipos passaram e `participle_number` saiu ([resultado](PLAN.md#resultado-da-segunda-tentativa-oito-tipos-passaram-um-saiu)). **Próximo passo:** a terceira medida, só do critério 2; o tempo; a qualificação final (E1).
+A segunda tentativa passou em oito dos nove tipos, e a terceira medida fechou o critério 2 ([resultado](PLAN.md#resultado-da-segunda-tentativa-oito-tipos-passaram-um-saiu)). **Próximo passo:** a qualificação final (E1).
 
 ## Estados
 
@@ -33,7 +33,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | N18 | P1 | número do original no lugar de outro, placar inclusive, passa sem aviso | DONE | [v0.61](../v0.61/PLAN.md) |
-| N31 | P1 | "esta sendo", "mais ele não veio", "não e verdade", "tem haver com", "trás resultados", "os documentos está"; "tem" por "têm" com o sujeito longe | em andamento | [PLAN.md](PLAN.md) |
+| N31 | P1 | "esta sendo", "mais ele não veio", "não e verdade", "tem haver com", "trás resultados", "os documentos está"; "tem" por "têm" com o sujeito longe | DONE, como sugestão | [PLAN.md](PLAN.md#resultado-da-segunda-tentativa-oito-tipos-passaram-um-saiu) |
 | N32 | P2 | "foram realizado", "foi feita duas reuniões": o particípio sem o plural (tipo que saiu do N31) | READY; antes, separar os substantivos ("eram calçado") e o gerúndio cortado ("estão tentado") | [PLAN.md](PLAN.md#resultado-da-segunda-tentativa-oito-tipos-passaram-um-saiu) |
 | N30 | P1 | "ainda sim", "existe a séculos", "graças as", "os alunos tem", "pelo metais", "destaca-se as obras", "foi realizado a venda", "de das" | DONE, como sugestão | [PLAN.md](../v0.64/PLAN.md#resultado-da-segunda-tentativa-passou) |
 | N28 | P1 | texto reprovado por um valor que o original tem, escrito de outro jeito | DONE | [v0.63](../v0.63/PLAN.md#resultado-da-segunda-tentativa-passou) |
@@ -58,3 +58,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 27/12/2026: rodada aberta. Escrevi 86 frases inventadas com erros comuns de quem escreve; o programa apontava 9.
 - 27/12/2026: primeira conferência, 470 achados: `esta_estar` errou 12% e `plural_accent`, 11%. Reprovou.
 - 27/12/2026: segunda conferência, 459 achados: 97% certos nos oito tipos que ficaram; `participle_number` errou 12,5% e saiu. O critério 2 falhou em cinco formas; corrigido, com nova medida em textos que as regras não viram.
+- 27/12/2026: terceira medida, só das formas: 2.983 aplicadas em textos novos, nenhuma reprovada fora de citação. O tempo subiu 1,5%.

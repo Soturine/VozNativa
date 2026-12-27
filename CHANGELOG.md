@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.65.0rc1 — release candidate (2026-12-27; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.65/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `diagnose` suggests the right word where another that looks like it was written: "esta sendo" for "está", "pode esta" for "estar", ", mais ele não" for "mas", "não e verdade" for "é", "nada haver" for "a ver", "o livro trás uma" for "traz", and "derrepente", "concerteza", "apartir de", "afim de", "encima de", "interviu". They are suggestions only; nothing changes by itself.
+- "Os documentos está" is suggested as "estão", and "os moradores da vila tem" as "têm", with a few words between the subject and the verb.
+
+### Changed
+- In a text with old spelling, "afim de" and "para traz" stay as they are.
+
+### Fixed
+- `compare` counts "ocasionados por", "gerados por" and "decorrentes de" as a cause; only the singular counted.
+- `compare` no longer takes for a name the first word right after a list or reply mark ("*Concerteza", "::Derrepente").
+
+### Measured
+- 379 findings read in new text: 368 are right, and no kind has more than 7.5% wrong. Each form offered was also put in place in 17,663 new paragraphs: of 2,983, `compare` refused none outside a quotation. It is the second try; in the first one two kinds had 11% and 12% wrong. A ninth kind ("foram vendido") had 12.5% wrong and was taken out.
+
+### Known limits
+- "Os documentos está" is seen in 26 of 150 slips put in on purpose, and "os alunos tem" in 38 of 150.
+- "Mais" for "mas" is not seen before a noun ("mais o dono não veio").
+
 ## 0.64.0rc1 — release candidate (2026-12-27; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.64/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

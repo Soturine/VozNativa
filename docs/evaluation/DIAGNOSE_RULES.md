@@ -81,7 +81,14 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | `ainda_assim` | 46 de 46 | 29 de 29 | [v0.64](../releases/v0.64/AUDIT.md) |
 | `ha_time`, com as formas da v0.64 | 47 de 48 | 23 de 32 | [v0.64](../releases/v0.64/AUDIT.md) |
 | `lost_crase` | 77 de 80 | 150 de 150 | [v0.64](../releases/v0.64/AUDIT.md) |
-| `plural_accent` | 80 de 80 | **30 de 150**: só com o sujeito colado ao verbo | [v0.64](../releases/v0.64/AUDIT.md) |
+| `plural_accent` | 57 de 57 | **38 de 150**: só com o sujeito junto do verbo ou a poucas palavras dele | [v0.65](../releases/v0.65/AUDIT.md) |
+| `esta_estar` | 64 de 69 | 109 de 150 | [v0.65](../releases/v0.65/AUDIT.md) |
+| `mais_mas` | 48 de 49 | 137 de 150, antes de palavras como "não", "ele" e "foi" | [v0.65](../releases/v0.65/AUDIT.md) |
+| `e_is` | 13 de 14 | 60 de 150 | [v0.65](../releases/v0.65/AUDIT.md) |
+| `a_ver` | 40 de 40 | 32 de 36 | [v0.65](../releases/v0.65/AUDIT.md) |
+| `tras_traz` | 25 de 25 | 42 de 53 | [v0.65](../releases/v0.65/AUDIT.md) |
+| `fixed_expression` | 79 de 80 | 140 de 150 | [v0.65](../releases/v0.65/AUDIT.md) |
+| `verb_agreement` | 42 de 45 | **26 de 150**: só com o sujeito junto do verbo | [v0.65](../releases/v0.65/AUDIT.md) |
 | `number_clash` | 76 de 80 | 137 de 150 | [v0.64](../releases/v0.64/AUDIT.md) |
 | `passive_agreement` | 29 de 31 | 24 de 27 | [v0.64](../releases/v0.64/AUDIT.md) |
 | `participle_gender` | 35 de 36 | 18 de 18 | [v0.64](../releases/v0.64/AUDIT.md) |

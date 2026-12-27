@@ -123,6 +123,18 @@ O critério 2 não depende de leitura: aplica-se cada forma e o `compare` respon
 
 **Ampliada, pela razão dita aqui.** Aquelas duas coletas deram zero falhas, mas só 160 formas. Com cinco falhas em 1.670, 160 formas dariam menos de uma: o zero ali não prova nada. A medida que decide usa textos novos e em número maior: os artigos de número até 2.880.804 e as páginas de projeto da Wikipédia (debates de eliminação e a esplanada), que nenhuma rodada leu para estas regras. Mesmo limite, mesma consequência. Escrito antes da coleta (`v065_mixups.py collect --split third`).
 
+### Resultado da terceira medida: passou
+
+17.663 parágrafos novos, 2.983 formas aplicadas. O `compare` reprovou 28, todas dentro de citação. Nas duas coletas da v0.64, 160 formas, também nenhuma fora de citação.
+
+| critério | limite | resultado |
+|---|---|---|
+| 1. achados errados, por tipo | 10% | o pior dos oito tem 7% |
+| 2. forma oferecida que faz o `compare` reprovar, fora de citação | zero | cinco na segunda conferência; **zero em 2.983** depois da correção, em textos novos |
+| 3. achado da versão anterior que some | zero | zero |
+| 4. tempo do `diagnose` | +5% | +1,5% (mediana de seis medidas) |
+| 5. suíte inteira; nada corrigido sozinho | — | passa |
+
 ## O que isso não prova
 
 - Quem lê os achados é quem escreveu as regras.
