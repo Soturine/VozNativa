@@ -66,6 +66,12 @@ class Layout(unittest.TestCase):
         self.assertEqual(5, sum(a["kind"] == "line_number" for a in ir["set_aside"]))
         self.assertIn("combinado com eles e guardou as outras", " ".join(self.paragraphs(ir)))
 
+    def test_defect_lines_that_all_begin_at_different_places(self):
+        """Centred or drifting text has no left edge; the reader stopped with an error and the PDF was "unreadable"."""
+        lines = [FULL[0][:40 + 2 * n] for n in range(12)]
+        ir = self.extract([[(200 - 7 * n, 700 - 14 * n, 10, line) for n, line in enumerate(lines)]])
+        self.assertIn(lines[5], " ".join(self.paragraphs(ir)))
+
     def test_a_table_is_protected_and_keeps_its_rows(self):
         rows = [("Peça", "Janeiro", "Março"), ("Pneu", "12", "31"), ("Corrente", "7", "9"), ("Freio", "15", "4")]
         page = [(72, 740, 10, FULL[0]), (72, 726, 10, FULL[1] + "."), (72, 690, 10, "Tabela 1. Peças trocadas")]

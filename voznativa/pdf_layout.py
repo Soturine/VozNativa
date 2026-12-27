@@ -223,7 +223,7 @@ class _Columns:
         for group in groups:
             rights = sorted(l.x1 for l in group)
             lefts = Counter(round(l.x0) for l in group)
-            self.edges.append((min(l.x0 for l in group if lefts[round(l.x0)] >= max(1, .1 * len(group))),
+            self.edges.append((min(l.x0 for l in group if lefts[round(l.x0)] >= min(max(lefts.values()), .1 * len(group))),
                                rights[int(.9 * (len(rights) - 1))], len(group)))
         # headings and last lines are short lines of a column, not a column
         self.edges = [e for e in self.edges if not any(o[0] <= e[0] + 2 and o[1] > e[1] and o[2] > 3 * e[2] for o in self.edges)]

@@ -77,6 +77,8 @@ Se um critério falhar, a parte que falhou sai ou tem uma segunda tentativa, com
 
 **Dois artigos pioraram**: de 22 para 6 parágrafos inteiros em 63, e de 51 para 43 em 58. No primeiro, a linha mistura duas fontes do mesmo tamanho com caixas de alturas diferentes, e o parágrafo é partido. O conserto ficou para a v0.56, com artigos novos.
 
+**Um defeito achado depois da conferência.** Um dos 40 artigos novos colhidos para a v0.56 era "ilegível": quando as linhas de uma coluna começam todas em posições diferentes, a leitura parava com erro. A 0.54 lia esse PDF. O conserto entrou aqui, com teste, e só muda o caso que antes parava: nos 60 artigos da conferência, o resultado é o mesmo, artigo por artigo.
+
 ## O que isso não prova
 
 - Os PDFs são de editora. Tese, relatório e manuscrito com número de linha só foram vistos no piloto privado e em páginas desenhadas para os testes.
