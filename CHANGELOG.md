@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.59.0rc1 — release candidate (2026-12-27; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.59/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Changed
+- When a cut was asked for, `compare` no longer asks about a word that left with its whole sentence ("cerca de", "quase", "pode"), about the shorter length, or about greetings and signatures. A "não" that is gone is still always asked. What fails does not change, nor do comparisons without a requested cut.
+- The page lists the sentences left out in one line, with their own words.
+- `compare` takes 17% less processor time; the reports are the same.
+
+### Measured
+- 514 new delivered texts: the page of the median text has 4 points instead of 6. Of 533 questions that went away, 100 were read beside the source: all about a passage the request had cut, or a greeting.
+- 1,543 of 1,572 words taken out on purpose are still asked about, and all of 329 words and 499 claims put in.
+- 100 real sessions: every reply that compared tells so, and none denies it.
+
 ## 0.58.0rc1 — release candidate (2026-12-27; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.58/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

@@ -190,6 +190,13 @@ _SAID_INSIDE = {"value_from_a_quotation": "o original diz isto dentro de uma cit
                 "told_in_another_language": "o original diz isto em outra língua; veja se a tradução está certa"}
 
 
+_LEFT_OUT = frozenset({"possible_omission", "sentence_dropped", "sentence_not_carried"})
+
+
+def _left_out(issue: dict) -> str:
+    return str(issue.get("clause") or issue.get("sentence") or (issue.get("location") or {}).get("source_sentence") or "")
+
+
 def _points(issues: list[dict]) -> list[str]:
     """One line for each thing that may have changed; values and names of the same kind share a line, and so does the same doubt."""
     grouped: dict[tuple[str, bool], list[str]] = {}
@@ -219,6 +226,8 @@ def page(report: dict, left_out_on_request: bool = False) -> str:
     first = [i for i in issues if i["severity"] == "critical"]
     asked = [i for i in issues if i["severity"] == "major" and i.get("rewording") == "omission_under_request"]
     rest = [i for i in issues if i["severity"] == "major" and i.get("rewording") != "omission_under_request"]
+    gone = [i for i in rest if left_out_on_request and i["code"] in _LEFT_OUT]
+    rest = [i for i in rest if i not in gone]
     out = [_FIRST_LINE.get(status, _FIRST_LINE["review_required"])]
     if first:
         out += ["", _FIX] + _points(first)
@@ -226,6 +235,9 @@ def page(report: dict, left_out_on_request: bool = False) -> str:
         out += ["", _READ] + _points(sorted(rest, key=_rank))
     if asked and left_out_on_request:
         out += ["", "Ficou de fora, como o pedido permite: " + _listed([_quoted(i["text"]) for i in asked if i.get("text")])]
+    if gone:                                                    # v0.59: a line each was most of the page of a good summary
+        said = [_quoted(w) for i in gone if (w := _left_out(i))]
+        out += ["", f"Frases e trechos do original que ficaram de fora ({len(gone)}). Veja se algum faz falta a quem vai ler: " + "; ".join(said[:LISTED]) + (f"; e mais {len(gone) - LISTED}" if len(gone) > LISTED else "")]
     if report.get("other_language"):
         out += ["", "O original tem trechos em outra língua, e deles esta comparação só lê datas, valores, nomes e negações: confira você o resto da tradução. O primeiro: " + _quoted(report["other_language"][0])]
     out += ["", _FILL[status]] if status in _FILL else [""]

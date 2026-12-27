@@ -8,6 +8,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass
+from functools import lru_cache
 
 WORD_RE = re.compile(r"\w+(?:[-'’]\w+)*", re.UNICODE)
 
@@ -52,6 +53,8 @@ def canonical(text: str) -> str:
 
 def fold(text: str) -> str:
     """Lower-case and strip diacritics ("Não" -> "nao") for robust matching."""
+    if text.isascii():
+        return text.lower()
     decomposed = unicodedata.normalize("NFKD", text.lower())
     return "".join(ch for ch in decomposed if not unicodedata.combining(ch))
 
@@ -87,6 +90,7 @@ _SUFFIXES = ("amente", "mente", "ções", "coes", "ção", "cao", "ando", "endo"
              "adas", "idas", "ado", "ido", "ada", "ida", "ar", "er", "ir", "s")
 
 
+@lru_cache(maxsize=1 << 16)
 def stem(token: str) -> str:
     """Crude stem used only for overlap estimates, never for meaning: strip one
     common inflectional/derivational suffix, then keep a 5-letter prefix

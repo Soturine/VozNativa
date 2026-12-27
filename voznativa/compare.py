@@ -119,6 +119,7 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = (), omis
         issues = _told_in_another_language(_precision_reduced(_without_list_numbers(issues, out), original, candidate), src)
         issues = _omission_under_request(issues, src, out)
         issues = _words_followed_their_clause(issues, src, out)
+        issues = _left_with_their_sentence(issues, src, out)
         issues += _inverted_claims(original, candidate)
     if back:
         issues = [_as_written(i, original, written, back, candidate) for i in issues]
@@ -469,6 +470,83 @@ def _words_followed_their_clause(issues: list[dict], src, out) -> list[dict]:
                 held[key] = follows(*key)
             if held[key]:
                 issue = dict(issue, severity="major", rewording="word_followed_its_clause")
+        result.append(issue)
+    return result
+
+
+_COUNTED = frozenset({"quantifier", "condition", "aspect", "modality", "causality"})    # not who said it; and a "não" that is gone is always asked
+
+
+_BRACKETS = r"\[[^\]\d]{2,40}\]"
+_READERS = (r"(?:(?:pessoal|gente|turma|equipe|galera|todos|todas|tod[oa]s\ e\ tod[oa]s|colegas?|alun[oa]s?|estudantes|professor(?:a|es|as)?|coordenação|diretoria|coordenador(?:a|es|as)?"
+            r"|diretor(?:a|es|as)?|pais|mães|responsáveis|famílias|clientes?|fornecedor(?:a|es|as)?|colaborador(?:a|es|as)?|funcionári[oa]s|voluntári[oa]s|vizinh[oa]s?|morador(?:a|es|as)?|condôminos"
+            r"|síndic[oa]|chefe|membros|leitor(?:a|es|as)?|ouvintes|associad[oa]s|sindicalizad[oa]s|amig[oa]s?|ti[oa]|prim[oa]|vó|vô|mãe|pai|quadro)(?:\((?:a|as|es)\))?"
+            rf"(?:\ d[aeo]s?\ (?:{_BRACKETS}|[^\W\d]+)){{0,2}}(?:\ escolar)?|{_BRACKETS})")
+# What a message carries around the text: whom it greets, how it ends, what it is. Whole sentence, no figure and no claim: "Olá, o prefeito saiu" is none.
+_AROUND_THE_TEXT = re.compile(
+    rf"""(?:ol[áa]|oi|bom\ dia|boa\ tarde|boa\ noite|(?:car|prezad)[oa]s?(?:\(as?\))?)(?:[\s,]+{_READERS}(?:(?:,|\ e)\ {_READERS})*)?(?:,?\ tudo\ bem\?)?[\s,.!:]*
+    |(?:atenciosamente|cordialmente|respeitosamente|(?:um\ )?abraços?|(?:um\ )?beijos?|obrigad[oa])[\s,.!]*(?:{_BRACKETS}[\s,.–-]*)*
+    |(?:equipe\ |coordenação\ |diretoria\ )?(?:{_BRACKETS}[\s,.–-]*)+
+    |(?:fico|ficamos|estou|estamos)\ à\ disposição(?:\ para\ (?:(?:qualquer|quaisquer|eventuais|mais|tirar|esclarecer)\ )?(?:dúvidas?|perguntas?|esclarecimentos?))?[\s.!]*
+    |(?:resumo|aviso|recado|comunicado|mensagem|nota)(?:\ (?:do\ texto|da\ notícia|em\ tópicos|(?:para(?:\ [ao]s?)?|à|ao|aos|às)\ {_READERS}(?:\ e\ {_READERS})?
+        |para\ (?:discussão|leitura|(?:a\ )?abertura\ da\ reunião|abrir\ a\ reunião)))?[\s.:]*""",
+    re.IGNORECASE | re.VERBOSE)
+
+
+def _left_with_their_sentence(issues: list[dict], src, out) -> list[dict]:
+    """v0.59: "4 'cerca de' before, 3 now" was a question in half of the summaries people asked for, and the word had left with the sentence that
+    was cut. It stays a question when what the word was said of is still in the text ("até 4 meses" -> "4 meses"), or when something else
+    of the same kind came. The length is what the request asked for."""
+    def same(marker, label: str) -> bool:
+        category = label.split(".")[0]
+        return marker.label == label or category == "negation" and marker.category == category
+    texts = [(set(content_stems(e.sentence.text)), {v.key for v in e.spans}, e.markers) for e in out.entries]
+
+    def where(entry, marker) -> list[int]:
+        """The sentences that still say what the marker was said of, the closest first."""
+        at = entry.sentence.start + marker.end
+        said, stems = _said_of(entry.sentence.text, marker.start, marker.end), set(content_stems(entry.sentence.text))
+        near = {v.key for v in entry.spans if 0 <= v.start - at < 25 and v.type != "entity"}
+        close = [((len(near & values), sum(s in theirs for s in said), len(stems & theirs)), n) for n, (theirs, values, _) in enumerate(texts)
+                 if near & values or len(stems & theirs) * 3 >= len(stems)
+                 or said and (sum(s in theirs for s in said) * 2 > len(said) or said[0] in theirs and len(stems & theirs) > 2)]
+        return [n for _, n in sorted(close, key=lambda c: (-c[0][0], -c[0][1], -c[0][2], c[1]))]
+
+    def left(label: str) -> bool:
+        """Every marker of the source either went with what it was said of or has one of its own where that is said now."""
+        free = [sum(same(m, label) for m in markers) for _, _, markers in texts]
+        for entry in src.entries:
+            for marker in entry.markers:
+                if same(marker, label) and (there := where(entry, marker)):
+                    if not free[there[0]]:
+                        return False
+                    free[there[0]] -= 1
+        return True
+    quoted = [(m.label, m.category, _said_of(e.sentence.text, at + m.start, at + m.end)) for e in src.entries for q in e.spans if q.type == "quote"
+              for at in [q.start - e.sentence.start] for m in signals.markers(e.sentence.text[at:at + q.end - q.start])]
+
+    def from_a_quotation(label: str) -> bool:
+        """What came is in a quotation of the source, said of the same: the ledger does not count what is between quotation marks."""
+        ours = [_said_of(e.sentence.text, m.start, m.end) for e in src.entries for m in e.markers if same(m, label)]
+        theirs = [_said_of(e.sentence.text, m.start, m.end) for e in out.entries for m in e.markers if same(m, label)]
+        for said in list(theirs):
+            if (pair := next((o for o in ours if _same_use(said, o)), None)) is not None:
+                ours.remove(pair)
+                theirs.remove(said)
+        inside = [said for name, category, said in quoted if name == label or label == "negation" and category == label]
+        return bool(theirs) and all(any(_same_use(said, q) for q in inside) for said in theirs)
+    result = []
+    for issue in issues:
+        label = issue.get("label") or ""
+        counted = label.split(".")[0] in _COUNTED | {"negation"} and issue["code"].endswith("_changed")
+        fewer = counted and issue.get("after", 0) < issue.get("before", 0)
+        if counted and issue["severity"] == "major" and not issue.get("rewording") and not (fewer and label.startswith("negation")):
+            if left(label) if fewer else from_a_quotation(label):
+                issue = dict(issue, severity="info", rewording="left_with_its_sentence" if fewer else "said_in_a_quotation")
+        elif issue["code"] == "length_ratio" and issue["ratio"] < 1:
+            issue = dict(issue, severity="info", rewording="length_asked_for")
+        elif issue["code"] == "possible_addition" and _AROUND_THE_TEXT.fullmatch(" ".join(issue["sentence"].replace("*", "").strip("#- ").split())):
+            issue = dict(issue, severity="info", rewording="around_the_text")
         result.append(issue)
     return result
 
