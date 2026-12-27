@@ -55,9 +55,9 @@ python -X utf8 scripts/experiments/v054_counted_words.py count --old ../v012-int
 
 Depois: testes com frases inventadas, `PLAN.md` com critérios, commit, sorteio e conferência, nessa ordem.
 
-**Em andamento fora do Git:** a coleta de 480 notícias novas (`scripts/v054_build_conference_corpora.py`), que leva cerca de uma hora. Sem ela não há conferência: restam 7 notícias do tamanho usado. O manifesto entra em `evals/v054/` quando a coleta terminar. Se ela tiver parado, rode o script de novo; ele recomeça do início.
+**Notícias para a conferência:** 480 novas, coletadas por `scripts/v054_build_conference_corpora.py`, com o manifesto em `evals/v054/`. O texto delas fica fora do Git e ninguém o leu.
 
-**Worktrees desta rodada, a remover no fim:** `../v054-old` (a `0.53.0rc1`, em `2db9505`) e `../v054-corpus` (a coleta).
+**Worktree desta rodada, a remover no fim:** `../v054-old` (a `0.53.0rc1`, em `2db9505`).
 
 ## Estados
 
@@ -68,7 +68,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | N19 | P1 | com corte pedido, um "não", "deve" ou "pode" contado a mais ou a menos reprova resumo certo | em desenvolvimento | "Onde parou", acima |
-| C1 | P1 | 480 notícias novas para as conferências | em andamento | `scripts/v054_build_conference_corpora.py` |
+| C1 | P1 | 480 notícias novas para as conferências | DONE | `evals/v054/NEWS_NINETEENTH_MANIFEST.json` |
 | N16 | P1 | causa inventada pelo resumo só vira pergunta | READY | [v0.52](../v0.52/AUDIT.md#limites) |
 | N15 | P2 | com corte pedido, alegação que vira fato ("segundo a imprensa, teria contratado" → "contratou") | READY | raro em uso real: 1 caso claro em 1.719 textos entregues |
 | N18 | P2 | placar trocado ("3x1" → "3x2") não é falha com corte pedido | READY | [v0.53](../v0.53/AUDIT.md#limites) |
