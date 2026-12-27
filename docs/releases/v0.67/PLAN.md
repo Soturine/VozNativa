@@ -25,9 +25,9 @@ Tudo é **sugestão**: nada muda sozinho. As regras ficam em `voznativa/spelling
 
 ## Desenvolvimento
 
-43.502 parágrafos dos projetos Wikimedia, de artigos e de páginas de conversa. Li amostras de 60 a 130 achados a cada versão da regra; na última, 78 de 80 estavam certos. Nos 6.928 textos publicados que o projeto já leu, a versão final aponta 250 faltas de acento e 26 erros de grafia. Li os 26 e uma amostra das faltas, e o que estava errado virou exceção ("loucas", "trocos", "ovoides", "proveem").
+56.127 parágrafos dos projetos Wikimedia, de artigos e de páginas de conversa. Li amostras de 60 a 130 achados a cada versão da regra; na última, 78 de 80 estavam certos. Nos 6.928 textos publicados que o projeto já leu, a versão final aponta 250 faltas de acento e 26 erros de grafia. Li os 26 e uma amostra das faltas, e o que estava errado virou exceção ("loucas", "trocos", "ovoides", "proveem").
 
-Aplicadas uma a uma em 3.189 lugares dos textos de desenvolvimento, as formas fazem o `compare` reprovar cinco vezes, todas dentro de citação.
+Aplicadas uma a uma em 3.194 lugares dos textos de desenvolvimento, as formas fazem o `compare` reprovar cinco vezes, todas dentro de citação.
 
 **Quanto as regras veem.** Pus um descuido por vez em textos publicados corretos (`reach`): `missing_accent` vê 127 de 150, e `misspelling`, 113 de 150. O que não veem está quase todo em palavra que existe sem o acento, em verbo e em texto com grafia antiga por perto.
 
