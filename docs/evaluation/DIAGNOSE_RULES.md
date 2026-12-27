@@ -35,7 +35,6 @@ Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o 
 | `impersonal_fazer` | Fazem dois anos que a loja abriu. | suggest | auto_fix | suggest | preserve |
 | `plural_agreement` | Chegaram os livro da biblioteca. | suggest | suggest | suggest | preserve |
 | `ha_time` | Ela se mudou para a vila a dois anos atrás. | suggest | suggest | suggest | preserve |
-| `participle_agreement` | Uma vez definida as rotas, o ônibus partiu. | suggest | suggest | suggest | preserve |
 | `verb_agreement` | Na vila existe muitos ateliês. | suggest | suggest | suggest | preserve |
 | `nos_agreement` | No fim, nós vai para casa. | suggest | suggest | suggest | preserve |
 | `a_gente_plural` | Hoje a gente vamos ao mercado. | suggest | suggest | suggest | preserve |

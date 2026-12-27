@@ -22,16 +22,7 @@
 
 ## Onde parou (27/12/2026)
 
-Código, testes e plano prontos. **Próximo passo:** a conferência do [PLAN.md](PLAN.md#conferência). A evidência fica em `v057-conf`, fora do Git; `../v056` é a versão de comparação:
-
-```
-python -X utf8 scripts/experiments/v057_slips.py collect --split conf --dir ../v012-integral-evidence/v057-conf
-python -X utf8 scripts/experiments/v057_slips.py measure --src ../v056 --name old --share 4 --dir ../v012-integral-evidence/v057-conf
-python -X utf8 scripts/experiments/v057_slips.py measure --src . --name new --share 4 --dir ../v012-integral-evidence/v057-conf
-python -X utf8 scripts/experiments/v057_slips.py sample --dir ../v012-integral-evidence/v057-conf
-```
-
-A coleta leva cerca de 40 minutos: a parte das conversas tem 1,8 GB. Se faltarem casos para encher a amostra, diminuir o `--share`.
+Conferência feita: quatro regras passaram, a do particípio saiu ([resultado](PLAN.md#segunda-conferência-passou-sem-o-particípio)). **Próximo passo:** esperar o merge da v0.56, trazer a `main`, preparar os documentos da `0.57.0rc1`, rodar a suíte, o gate de privacidade e a CI.
 
 ## Estados
 
@@ -41,7 +32,8 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
-| N23 | P1 | "devido as chuvas", "a dois anos atrás", "os mesmo artigos", "uma vez definida as rotas", "existe muitos motivos" | em conferência | [PLAN.md](PLAN.md) |
+| N23 | P1 | "devido as chuvas", "a dois anos atrás", "os mesmo artigos", "existe muitos motivos" | DONE | [PLAN.md](PLAN.md#segunda-conferência-passou-sem-o-particípio) |
+| N26 | P2 | "uma vez definida as rotas": o particípio que não concorda | falhou duas vezes (9 de 71, 12 de 83); fora do programa. Só volta com regra nova para "visto os restos terem sido achados" | idem |
 | H1b | P1 | pacote da revisão cega com 30 pares ou mais (o atual tem 18) | READY, com a Skill da v0.56 | [HUMAN_REVIEW.md](../v0.39/HUMAN_REVIEW.md) |
 | N16 | P1 | causa inventada pelo resumo só vira pergunta | tentado e recusado como falha; continua pergunta | [v0.54](../v0.54/PLAN.md#o-que-foi-medido-e-recusado) |
 | N15 | P2 | com corte pedido, alegação que vira fato | READY, raro: 1 caso claro em 1.719 textos | herdado |
@@ -59,3 +51,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 27/12/2026: rodada aberta durante as conferências da v0.55 e da v0.56.
 - 27/12/2026: uma constante de `diagnose.py` estava definida duas vezes, e a primeira não valia; a morta saiu, sem mudar nada.
+- 27/12/2026: segunda conferência; a regra do particípio falhou de novo e saiu. As outras passaram nos seis critérios.

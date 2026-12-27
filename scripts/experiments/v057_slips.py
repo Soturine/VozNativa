@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v0.57: "devido as chuvas", "a dois anos atrás", "os mesmo artigos", "uma vez definida as rotas", "existe algumas diferenças".
+"""v0.57: "devido as chuvas", "a dois anos atrás", "os mesmo artigos", "uma vez definida as rotas", "existe algumas diferenças". The participle ("definida as rotas") failed and left the program.
 Are the new suggestions right in text nobody opened for these rules?
 
     python scripts/experiments/v057_slips.py collect --split dev|conf|second --dir <folder outside the checkout>

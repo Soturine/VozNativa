@@ -12,16 +12,13 @@ FOUND = {                                                                # sente
     "Não vejo o ferreiro a muito tempo.": ("ha_time", "a", "há"),
     "As oficinas usam os mesmo moldes de barro.": ("plural_agreement", "mesmo", "mesmos"),
     "Surgiram ali as primeira padarias da rua.": ("plural_agreement", "primeira", "primeiras"),
-    "Uma vez definida as rotas, o ônibus partiu.": ("participle_agreement", "definida", "definidas"),
-    "Dado os resultados da colheita, o preço subiu.": ("participle_agreement", "Dado", "Dados"),
-    "Depois de lavado as peças, guarde o torno.": ("participle_agreement", "lavado", "lavadas"),
     "Na vila existe muitos ateliês.": ("verb_agreement", "existe", "existem"),
 }
 RIGHT = (
     "É devido o pagamento do aluguel.", "Será devido o benefício em caso de doença.", "O valor devido os sócios já pagaram.", "A feira atrasou devido ao mau tempo.",
     "A média caiu em relação a duas semanas atrás.", "A tradição remonta a muitos anos atrás.", "O pote tem de 20 a 30 mil anos atrás de si.", "Daqui a muito tempo ninguém lembra.",
     "O forno mais antigo foi datado a 5 mil anos atrás.", "As primeira e segunda etapas acabaram.", "O valor das outra será somado.", "Eles tinham dado os livros à escola.",
-    "Dados os resultados, o preço subiu.", "Existe muitas vezes uma saída.", "Existem muitos ateliês na vila.", "Ordene as segundo a cor.",
+    "Existe muitas vezes uma saída.", "Existem muitos ateliês na vila.", "Ordene as segundo a cor.",
 )
 TYPES = {kind for kind, _, _ in FOUND.values()}
 
@@ -45,7 +42,7 @@ class Slips(unittest.TestCase):
                 self.assertNotEqual("fail", compare(text, mended)["status"])
 
     def test_first_conference_what_is_no_slip(self):
-        """The nine participles and the hours that were wrong, in sentences of our own."""
+        """The hours that were wrong, in sentences of our own; and the participles, a rule that failed twice and is not in the program."""
         for text in ("O sino tocou cedo, dado os padeiros se recusarem a abrir.",
                      "Prefiro esperar, visto os prazos para isso são curtos.",
                      "Depois de iniciada as obras já estavam pagas.",
@@ -53,7 +50,9 @@ class Slips(unittest.TestCase):
                      "A oficina havia trocado o telhado e, em dois dias, concluído as portas.",
                      "Só serás bom oleiro daí a muito tempo.",
                      "A espera varia de alguns meses a muitos anos.",
-                     "A lenda quer remeter a 2000 anos atrás."):
+                     "A lenda quer remeter a 2000 anos atrás.",
+                     "Demorei a aprender, visto os manuais serem todos em alemão.",
+                     "A ponte é bonita, considerada os olhos da cidade."):
             with self.subTest(text):
                 self.assertEqual([], [d for d in diagnose(text)["diagnostics"] if d["type"] in TYPES])
 
