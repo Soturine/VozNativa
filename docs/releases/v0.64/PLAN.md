@@ -88,6 +88,40 @@ As causas:
 
 Os mesmos critérios para todos os tipos, com os textos de `--split second`. Congelada neste commit, antes da coleta. O tipo que passar do limite de novo sai.
 
+## Resultado da segunda tentativa: passou
+
+6.811 parágrafos novos. Li 481 achados.
+
+| tipo | errados | lidos |
+|---|---|---|
+| `ainda_assim` | 0 | 46 |
+| `ha_time` | 1 | 48 |
+| `lost_crase` | 3 | 80 |
+| `plural_accent` | 0 | 80 |
+| `number_clash` | 4 | 80 |
+| `passive_agreement` | 2 | 31 |
+| `participle_gender` | 1 | 36 |
+| `double_preposition` | 6 | 80 |
+| **total** | **17** | **481** |
+
+| critério | limite | resultado |
+|---|---|---|
+| 1. achados errados, por tipo | 10% | o pior tem 7,5% |
+| 2. forma oferecida que faz o `compare` reprovar, fora de citação | zero | zero em 1.432 formas; 12 dentro de citação |
+| 3. achado da versão anterior que some | zero | zero |
+| 4. tempo do `diagnose` | +5% | **+22% na primeira medida**; depois do ajuste abaixo, −19% |
+| 5. suíte inteira; nada corrigido sozinho | — | passa |
+
+**O tempo.** A primeira medida reprovou, e as regras não mudaram para resolver isso. Três trechos passaram a trabalhar menos, com o mesmo resultado:
+
+- as regras novas só procuram quando há sinal delas na frase. Nos 21.156 parágrafos das três coletas, os 8.911 achados são os mesmos;
+- a busca de marcadores ("não", "porque", "deve") testava cerca de 700 expressões em cada frase. Agora só testa as que começam por uma palavra da frase. Em 13.721 parágrafos, os 82.239 marcadores são os mesmos;
+- o `compare` procurava cada nome no texto inteiro. Agora consulta a lista de palavras do texto. Em 500 comparações, os relatórios são idênticos.
+
+O `compare` ficou de 11% a 13% mais rápido.
+
+**Uma exceção entrou depois da leitura**: "em no maximo dez dias", sem o acento. Ela tira dois achados errados de 8.911 e nenhum certo. A tabela acima conta os dois como errados.
+
 ## O que isso não prova
 
 - Quem lê os achados é quem escreveu as regras.

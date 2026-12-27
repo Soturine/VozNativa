@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.64.0rc1 — release candidate (2026-12-27; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.64/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `diagnose` suggests a form for eight slips common in student writing: "ainda sim" for "ainda assim", "existe a séculos" for "há", "graças as doações" for "às", "os alunos tem" for "têm", "da empresas" (one word singular, the other plural), "destaca-se as obras" for "destacam-se", "foi realizado a contagem" for "realizada", "de das duas ruas" for "das". They are suggestions only; nothing changes by itself.
+
+### Changed
+- A suggestion inside a quotation says that the passage stays as quoted unless a person decides.
+- `diagnose` takes 19% less time and `compare` 11% to 13% less, with the same reports.
+
+### Fixed
+- `compare` took the first word of a text that opens with a list mark ("* Aplica-se…") for a name.
+
+### Measured
+- 481 findings read in new text: 464 are right, and no kind has more than 7.5% wrong. It is the second try; in the first one two kinds had 13% wrong.
+
+### Known limits
+- "Os alunos tem" is seen only when the subject stands right before the verb: 30 of 150 slips put in on purpose.
+- A Spanish passage can still get a wrong suggestion.
+
 ## 0.63.0rc1 — release candidate (2026-12-27; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.63/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

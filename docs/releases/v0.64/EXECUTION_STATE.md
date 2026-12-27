@@ -22,7 +22,7 @@
 
 ## Onde parou (27/12/2026)
 
-As regras estão em `voznativa/slips.py`, e o desenvolvimento é a leitura de achados em páginas da Wikipédia. **Próximo passo:** ler a amostra, congelar o plano e rodar a conferência em páginas não lidas.
+A segunda tentativa passou nos cinco critérios ([resultado](PLAN.md#resultado-da-segunda-tentativa-passou)). **Próximo passo:** a qualificação final (E1).
 
 ## Estados
 
@@ -33,7 +33,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | N18 | P1 | número do original no lugar de outro, placar inclusive, passa sem aviso | DONE | [v0.61](../v0.61/PLAN.md) |
-| N30 | P1 | "ainda sim", "existe a séculos", "graças as", "os alunos tem", "pelo metais", "destaca-se as obras", "foi realizado a venda", "de das" | em andamento | [PLAN.md](PLAN.md) |
+| N30 | P1 | "ainda sim", "existe a séculos", "graças as", "os alunos tem", "pelo metais", "destaca-se as obras", "foi realizado a venda", "de das" | DONE, como sugestão | [PLAN.md](PLAN.md#resultado-da-segunda-tentativa-passou) |
 | N28 | P1 | texto reprovado por um valor que o original tem, escrito de outro jeito | DONE | [v0.63](../v0.63/PLAN.md#resultado-da-segunda-tentativa-passou) |
 | N29 | P2 | o mesmo com nome ou citação: "Moscou" para "Moscow", fala traduzida, "ONGs" para "organizações" | tentado e recusado: libera poucos textos, e metade dos órgãos trocados deixaria de reprovar | [PLAN.md](../v0.63/PLAN.md#o-que-foi-medido-e-recusado) |
 | N20 | P1 | troca entre pessoas do próprio original passa sem pergunta | DONE para pessoas (61% apontadas) | [v0.62](../v0.62/PLAN.md) |
@@ -54,3 +54,5 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 ## Log
 
 - 27/12/2026: rodada aberta. Relendo o piloto acadêmico, vi oito tipos de descuido que o programa não apontava. As frases de teste são inventadas, em outros assuntos.
+- 27/12/2026: primeira conferência, 502 achados: `ha_time` e `participle_gender` erraram 13%. Reprovou.
+- 27/12/2026: segunda conferência, 481 achados em textos novos: passou. O tempo reprovou (+22%) e foi resolvido com o mesmo resultado (−19%).
