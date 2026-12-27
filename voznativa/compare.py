@@ -27,6 +27,7 @@ from . import oldspelling
 from . import otherlanguage
 from . import spans as spans_mod
 from . import signals
+from . import stated as stated_mod
 from . import whichnumber
 from . import whose
 from .spans import HARD_TYPES, UNITS, across_paragraphs, quotations
@@ -1306,6 +1307,21 @@ def _span_forms(issues: list[dict], src, out) -> list[dict]:
                              if result[i].get("type") in numeric]) if missing else set()
         if len(value) == 1 and value <= source_values and lost <= value:
             demote(j, "major", "repeated_source_value", items=[item.get("text")])
+
+    # v0.63: "8 outubro de 2008", "setembro/2024", "23,3/100.000", "Eduardo Campos, 49,": the source states the value, written otherwise
+    open_ = [k for k in missing + added if result[k]["severity"] == "critical" and not result[k].get("rewording") and result[k].get("type") in stated_mod.KINDS
+             and not result[k].get("actual_count" if result[k]["code"] == "span_missing" else "rewording")]
+    if open_:
+        there, here = stated_mod.Values(src.text), stated_mod.Values(out.text)
+        for k in open_:
+            item, gone = result[k], result[k]["code"] == "span_missing"
+            one, other, spans = (here, there, src.spans) if gone else (there, here, out.spans)
+            how = stated_mod.stated(one, other, item["type"], item["text"], [s.start for s in spans if s.key == item["key"]])
+            if how == "same":
+                demote(k, "info", "value_in_another_form")
+            elif how == "apart" and not gone:
+                demote(k, "major", "value_put_together", message=f"{item['type']} '{item['text']}' is not written like this in the source, which has its parts; "
+                       "check that they go together")
 
     for i in missing:
         item = result[i]
@@ -3198,6 +3214,7 @@ _REWORDING_QUESTIONS = {
     "added_in_gloss": "a negação dentro da glosa explica o mesmo fato ou acrescenta outro?",
     "antonym_with_negation": "o antônimo negado diz o mesmo que o termo do original?",
     "spelling_variant": "é o mesmo nome com outra grafia, ou outra pessoa/lugar?",
+    "value_put_together": "as partes do valor estão na fonte; juntas, dizem o que ela diz?",
     "value_from_a_quotation": "o valor diz aqui o mesmo que na citação da fonte?",
     "name_in_another_form": "o nome designa a mesma pessoa, o mesmo lugar ou o mesmo órgão que a fonte cita?",
     "acronym": "a sigla designa a mesma entidade e o leitor a entende sem a forma por extenso?",

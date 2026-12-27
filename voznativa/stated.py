@@ -1,0 +1,246 @@
+"""v0.63: a value the source states in another form is not a value somebody made up.
+
+"8 outubro de 2008", "setembro/2024", "23,3/100.000", "Eduardo Campos, 49," and "um total de 1 175 casos" say what the summary says with
+"8 de outubro de 2008", "setembro de 2024", "23,3 por 100 mil", "49 anos" and "1.175 casos". `compare` reads a value whole, and called
+each of these "not in the source", which fails the text.
+
+``stated`` gives one of three answers:
+
+* ``same``: the source has it, and the words around it came along;
+* ``apart``: the source has it, or all of its parts, but not there: "em agosto" in one sentence and "2024" in another, a number that had
+  no unit, a number beside other words. Only the reader knows if they were rightly put together;
+* ``None``: the source does not have it. Nothing changes: it still fails the text.
+"""
+from __future__ import annotations
+
+import re
+from bisect import bisect_right
+from decimal import Decimal, InvalidOperation
+
+from . import numerals
+from .ledger import content_stems
+from .text import fold
+
+_MONTHS = {name: n for n, names in enumerate((
+    "janeiro january enero janvier jan", "fevereiro february febrero fevrier fev feb", "marco march marzo mars mar", "abril april avril abr apr",
+    "maio may mayo mai", "junho june junio juin jun", "julho july julio juillet jul", "agosto august aout ago aug", "setembro september septiembre septembre set sept sep",
+    "outubro october octubre octobre out oct", "novembro november noviembre novembre nov", "dezembro december diciembre decembre dez dec"), 1) for name in names.split()}
+_FOREIGN = {w: n for n, ws in enumerate((
+    "one", "two deux", "three tres trois", "four cuatro quatre", "five cinq", "six seis", "seven siete sept", "eight ocho huit", "nine nueve neuf", "ten diez dix"), 1) for w in ws.split()}
+_SCALE = {"mil": 1000, "thousand": 1000, "mille": 1000, **dict.fromkeys("milhao milhoes mi million millions millon millones".split(), 10 ** 6),
+          **dict.fromkeys("bilhao bilhoes bi billion billions milliard milliards".split(), 10 ** 9), **dict.fromkeys("trilhao trilhoes tri trillion trillions".split(), 10 ** 12)}
+_THOUSANDS = re.compile(r"(?<![\d.,])(\d{1,3})((?:[ \u00a0\u202f]\d{3})+)(?![\d.,]*\d)")
+# the unit that comes after a number, read the same way whether it is a symbol or a word
+_UNITS = {**dict.fromkeys("h hs hr hrs hora horas hour hours".split(), "hora"), **dict.fromkeys("min mins minuto minutos minute minutes".split(), "minuto"),
+          **dict.fromkeys("s seg segundo segundos second seconds".split(), "segundo"), **dict.fromkeys("dia dias day days jour jours".split(), "dia"),
+          **dict.fromkeys("semana semanas week weeks".split(), "semana"), **dict.fromkeys("mes meses month months mois".split(), "mes"),
+          **dict.fromkeys("ano anos year years yr yrs ans annees".split(), "ano"), **dict.fromkeys("km quilometro quilometros".split(), "km"),
+          **dict.fromkeys("m metro metros meter meters".split(), "m"), **dict.fromkeys("cm centimetro centimetros".split(), "cm"), **dict.fromkeys("mm milimetro milimetros".split(), "mm"),
+          **dict.fromkeys("kg quilo quilos quilograma quilogramas".split(), "kg"), **dict.fromkeys("g grama gramas".split(), "g"), **dict.fromkeys("mg miligrama miligramas".split(), "mg"),
+          **dict.fromkeys("t tonelada toneladas ton tons".split(), "t"), **dict.fromkeys("l litro litros".split(), "l"), **dict.fromkeys("ml mililitro mililitros".split(), "ml"),
+          **dict.fromkeys("ha hectare hectares".split(), "ha"), **dict.fromkeys("% por_cento porcento percent".split(), "%"), **dict.fromkeys("oc ac ºc ªc °c graus grau".split(), "grau"),
+          **dict.fromkeys("euro euros €".split(), "euro"), **dict.fromkeys("dolar dolares us$ dollars".split(), "dolar"), **dict.fromkeys("real reais r$".split(), "real"), **dict.fromkeys("£ libra libras".split(), "libra")}
+_NOT_COUNTED = frozenset("que com para por pelo pela pelos pelas como mas ate desde entre sobre contra sem sob nas nos das dos aos foi foram sao esta estao era eram tem ainda segundo conforme quando ontem hoje and the for with from out has are was were per los las del con por une les des est".split())
+_AFTER = re.compile(r"\s*(por cento|[%€£]|[º°ª]\s?[cC]\b|[^\W\d_]+)")
+_THE_TWO = re.compile(r"\b(?:[oa]s|[ad]os|[dn]as|nos|pel[oa]s|ess[ea]s|est[ea]s|ambos os|ambas as)\s+$")      # "os dois lados" counts what was just said
+_FEW = frozenset("dois duas tres quatro cinco seis".split())
+_A_SECOND = re.compile(r"^\s+(?!(?:antes|depois|apos|de|do|da|e|ou|por|para|em|no|na|mais|a|o)\b)[a-z]{4,}")      # "um segundo turno"
+_ONE_TO = re.compile(r"(?<!\w)(uma?)(?=\s+(?:a|ou)\s+(?:\d|dois|duas|tres|quatro|cinco|seis)\b)")
+_THE_DAY = {"antes": r"\b(?:dia anterior|vespera)\b", "depois": r"\bdia seguinte\b"}
+KINDS = frozenset({"number", "quantity", "money", "percent", "ordinal", "date", "time", "weekday", "relative_time", "identifier", "path"})
+
+
+def _number(raw: str) -> list[Decimal]:
+    """What a figure may be worth: "2.400" is two thousand here and may be two point four in a foreign passage."""
+    readings = [raw.replace(".", "").replace(",", ".")] if "," in raw or re.fullmatch(r"\d{1,3}(?:\.\d{3})+", raw) else [raw]
+    if re.fullmatch(r"\d{1,3}(?:,\d{3})+", raw):
+        readings.append(raw.replace(",", ""))
+    out = []
+    for reading in readings:
+        try:
+            out.append(Decimal(reading).normalize())
+        except InvalidOperation:
+            pass
+    return out
+
+
+class _Value:
+    """A number as it stands in a text: the figure, what it may be worth ("2 mil" is 2,000), the unit beside it ("" when there is none)
+    and where it is."""
+    __slots__ = ("figure", "worth", "unit", "start", "end")
+
+    def __init__(self, figure, worth, unit, start, end):
+        self.figure, self.worth, self.unit, self.start, self.end = figure, worth, unit, start, end
+
+
+class Values:
+    """Every number and month of a text, read loosely: glued to a letter, split by a space, in figures or in words."""
+
+    def __init__(self, text: str):
+        self.text, self.plain = text, re.sub(r"\s+", " ", fold(text))
+        flat = _THOUSANDS.sub(lambda m: m[1] + re.sub(r"\D", "\u2060", m[2]), text)       # "1 175": one number, and no offset moves
+        self.numbers = []
+        for m in re.finditer(r"\d[\d\u2060]*(?:[.,]\d+)*", flat):
+            if worth := _number(m[0].replace("\u2060", "")):
+                self.numbers.append(self._read(flat, m.start(), m.end(), worth))
+            else:                                               # "07.05.2020"
+                self.numbers += [self._read(flat, m.start() + part.start(), m.start() + part.end(), _number(part[0])) for part in re.finditer(r"\d+", m[0])]
+        self.numbers += [self._read(flat, a, b, [Decimal(v).normalize()]) for a, b, v in numerals.find(text) if not text[a:b].isdigit()]
+        self.numbers += [self._read(flat, m.start(), m.end(), [Decimal(_FOREIGN[m[0].lower()])]) for m in re.finditer(r"(?<!\w)[a-z]{3,6}(?!\w)", text, re.I) if m[0].lower() in _FOREIGN]
+        self.numbers += [_Value(Decimal(1), [Decimal(1)], "", m.start(), m.end()) for m in _ONE_TO.finditer(fold(text)) if len(fold(text)) == len(text)]
+        self.months = [(_MONTHS[fold(m[0])], m.start(), m.end()) for m in re.finditer(r"(?<![^\W\d_])[^\W\d_]{3,10}(?![^\W\d_])", text) if fold(m[0]) in _MONTHS]
+        self.breaks = [0, *(m.end() for m in re.finditer(r"[.!?](?=\s+[A-ZÀ-Ý“\"(—-])|\n", text))]
+
+    @staticmethod
+    def _read(text: str, start: int, end: int, worth: list[Decimal]) -> _Value:
+        unit, figure, first = "", worth[0], end
+        after = _AFTER.match(text, end)
+        if after and (scale := _SCALE.get(fold(after[1]))) and "\n" not in after[0]:
+            worth = [w * scale for w in worth]
+            end = after.end()
+            after = _AFTER.match(text, end)
+        if after and "\n" not in after[0]:
+            word = fold(after[1]).replace(" ", "_")
+            unit = _UNITS.get(word) or _UNITS.get(word.rstrip("."), "")
+            if word == "segundo" and figure != 1:
+                unit = ""                                       # "desde 1950 segundo o Cemaden"
+            elif not unit and word not in _NOT_COUNTED and text[end:end + 1].isspace() and len(word) > 2:
+                unit = "?" + word                               # "12 pessoas" is not "12 dias"
+        if not unit or unit[0] == "?":
+            if re.fullmatch(r"(?:1[5-9]|20)\d\d", text[start:first]):
+                unit = "year"
+            elif first - start > 2:
+                pass
+            elif text[start - 1:start] == "/" or text[first:first + 1] == "/" or after and fold(after[1]) == "de" and re.match(r"\s*([^\W\d_]+)", text[after.end():]) and fold(
+                    re.match(r"\s*([^\W\d_]+)", text[after.end():])[1]) in _MONTHS or after and fold(after[1]) in _MONTHS:
+                unit = "day"
+        if not unit and (before := re.search(r"(R\$|US\$|€|£)\s?$", text[max(0, start - 5):start])):
+            unit = _UNITS[fold(before[1])]
+        return _Value(figure, worth, unit, start, first)
+
+    def around(self, at: int) -> set[str]:
+        """The content words of the sentence, with those of the ones beside it."""
+        n = bisect_right(self.breaks, at) - 1
+        begin, end = self.breaks[n], self.breaks[n + 1] if n + 1 < len(self.breaks) else len(self.text)
+        return set(content_stems(self.text[max(begin, at - 400):min(end, at + 400)]))
+
+
+def _calendar(raw: str) -> tuple[int | None, int | None, int | None] | None:
+    """Day, month and year of a date as `compare` reads one."""
+    low = fold(raw)
+    if m := re.fullmatch(r"(?:(\d{1,2})[oºª°]?\s+de\s+)?([a-z]+)(?:\s+de\s+(\d{4}))?", low):
+        return (int(m[1]) if m[1] else None, _MONTHS.get(m[2]), int(m[3]) if m[3] else None) if m[2] in _MONTHS else None
+    if m := re.fullmatch(r"(\d{1,2})[oºª°]?[/.-](\d{1,2})(?:[/.-](\d{4}|\d{2}))?", low):
+        year = int(m[3]) if m[3] else None
+        return int(m[1]), int(m[2]), 2000 + year if year is not None and year < 100 else year
+    return None
+
+
+def _date(source: Values, raw: str, *_) -> tuple[str, int] | None:
+    parts = _calendar(raw)
+    if not parts:
+        return None
+    day, month, year = parts
+    whole = lambda value, limit: [(v.start, v.end) for v in source.numbers if v.figure == value and v.end - v.start <= limit and source.text[v.start:v.end].isdigit()]
+    days = whole(day, 2) if day else None
+    years = whole(year, 4) if year else None
+    months = [(a, b) for m, a, b in source.months if m == month] + [
+        (m.start(1), m.end(1)) for m in re.finditer(r"(?<!\d)\d{1,2}[ºo°]?[/.-](\d{1,2})[/.-](?:\d{4}|\d{2})(?!\d)", source.text) if int(m[1]) == month]
+    if not months or days == [] or years == []:
+        return None
+    near = [(a, b) for a, b in months if days is None or any(0 <= a - y <= 6 or 0 <= x - b <= 3 for x, y in days)]
+    if not near:
+        return None                                             # a day of one sentence with the month of another says nothing
+    far = 12 if days else 4
+    for a, b in near:                                           # "7 de outubro, 2012", "June 6th, 2011", "setembro/2024"
+        if years is None or any(0 <= x - b <= far for x, y in years):
+            return "same", a
+    return "apart", near[0][0]
+
+
+_CLOCK = re.compile(r"(?<![\d:.,])(\d{1,2})\s?(?:hs?|:|horas?(?:\s+e)?)\s?(\d{2})?(?!\d)", re.I)
+
+
+def _clock(source: Values, raw: str, candidate: Values, at: int) -> tuple[str, int] | None:
+    """"8:30h", "8h30" and "8hs30min" are one hour of the day."""
+    if not (m := _CLOCK.match(raw)):
+        return _amount(source, raw, candidate, at)
+    asked = int(m[1]), int(m[2] or 0)
+    return next((("same", t.start()) for t in _CLOCK.finditer(source.text) if (int(t[1]), int(t[2] or 0)) == asked), None)
+
+
+def _rounded(source: Values, candidate: Values, one: _Value, at: int) -> int | None:
+    """"31 mil" for 31.199: the same number, cut or rounded to its thousands."""
+    if one.worth[-1] == one.figure or not one.figure:
+        return None
+    asked, step = one.worth[-1], one.worth[-1] / one.figure / 10 ** max(0, -one.figure.as_tuple().exponent)
+    words = candidate.around(at)
+    return next((v.start for v in source.numbers if v.worth[-1] != asked and -step / 2 <= v.worth[-1] - asked < step and v.unit != "year"
+                 and (v.unit[:1] in ("", "?") or v.unit == one.unit) and len(words & source.around(v.start)) >= 2), None)
+
+
+def _amount(source: Values, raw: str, candidate: Values, at: int) -> tuple[str, int] | None:
+    asked = [v for v in candidate.numbers if at <= v.start < at + len(raw)] or Values(raw).numbers      # with the unit it has where it stands
+    asked = [_Value(v.figure, v.worth[:1], v.unit, v.start, v.end) for v in asked]      # the text is Portuguese: "50,995" is no fifty thousand
+    if not asked:
+        return None
+    found, apart = [], False
+    for one in asked:
+        best, other = None, False
+        most, measured = one.worth[-1], one.unit[:1] not in ("", "?")
+        for there in source.numbers:
+            if most not in there.worth:
+                continue
+            counted, of_the_source = one.unit[:1] == "?", there.unit[:1] == "?"
+            if measured and there.unit[:1] not in ("", "?") and there.unit != one.unit:
+                other = True                                    # "18 anos" and "18 meses"
+            if one.unit == there.unit or not (one.unit or there.unit) or (counted or not one.unit) and (of_the_source or not there.unit):
+                best = ("same", there.start)
+                break
+            if (not there.unit or not one.unit) and best is None:       # "49" for "49 anos", or the reverse
+                best = ("apart", there.start)
+        if other and best and best[0] == "apart":
+            best = None
+        if best is None and (near := _rounded(source, candidate, one, at)) is not None:
+            best = ("apart", near)
+        if best is None:
+            return None
+        found.append(best[1])
+        apart = apart or best[0] == "apart"
+    if len(found) > 1 and max(found) - min(found) > 40:
+        apart = True
+    return ("apart" if apart else "same"), found[0]
+
+
+def stated(source: Values, candidate: Values, kind: str, raw: str, starts: list[int]) -> str | None:
+    """Does ``source`` state the value ``raw`` that ``candidate`` has at ``starts``?"""
+    if kind not in KINDS:
+        return None
+    low = re.sub(r"\s+", " ", fold(raw))
+    before, after = [fold(candidate.text[max(0, at - 12):at]) for at in starts], [fold(candidate.text[at + len(raw):at + len(raw) + 14]) for at in starts]
+    if starts and all(low == "zero" and b.endswith("do ") or low == "19" and b.endswith("covid-") or low == "um segundo" and _A_SECOND.match(a)
+                      or low == "um dia" and not re.match(r"\s+(?:antes|depois|apos|e|de|inteiro|so|apenas)\b", a) for b, a in zip(before, after)):
+        return "same"                                           # "criar os meios do zero", "se um dia vai passar", "um segundo turno"
+    if starts and low in _FEW and all(map(_THE_TWO.search, before)):
+        return "apart"                                          # nobody but the reader counts them
+    if low == "um dia" and all((m := re.match(r"\s+(antes|depois)\b", a)) and re.search(_THE_DAY[m[1]], source.plain) for a in after):
+        return "same"
+    literal = [m.start() for m in re.finditer(rf"(?<![\w.,]){re.escape(low)}(?!\w|[.,]\d)", source.plain)]
+    if kind in ("weekday", "relative_time", "path", "identifier"):
+        if literal:
+            return "same"
+        if kind != "identifier" or not (m := re.fullmatch(r"(?:pl|pec|plp|mp|pls|plc)\s?(\d[\d./-]*)", low)):
+            return "same" if kind == "path" and (when := _date(source, raw)) and when[0] == "same" else None
+        return "same" if re.search(rf"(?<![\w./]){re.escape(m[1])}(?![\w/])", source.plain) else None      # "PL 370/21" for "o Projeto de Lei 370/21"
+    answer = {"date": _date, "time": _clock}.get(kind, _amount)(source, raw, candidate, starts[0] if starts else 0)
+    if not answer:
+        return None
+    how, _ = answer
+    if how == "same" and kind not in ("date", "time") and starts:             # in another sentence the same number may count another thing
+        worth = Values(raw).numbers[0].worth[-1]
+        places = [source.around(v.start) for v in source.numbers if worth in v.worth]
+        for at in starts:
+            here = candidate.around(at)
+            if not any(len(here & there) >= min(2, len(here)) for there in places):
+                return "apart"
+    return how
