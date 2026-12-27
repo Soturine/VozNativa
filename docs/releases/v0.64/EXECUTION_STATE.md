@@ -56,3 +56,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 27/12/2026: rodada aberta. Relendo o piloto acadêmico, vi oito tipos de descuido que o programa não apontava. As frases de teste são inventadas, em outros assuntos.
 - 27/12/2026: primeira conferência, 502 achados: `ha_time` e `participle_gender` erraram 13%. Reprovou.
 - 27/12/2026: segunda conferência, 481 achados em textos novos: passou. O tempo reprovou (+22%) e foi resolvido com o mesmo resultado (−19%).
+- 27/12/2026: CI manual [#186](https://github.com/Soturine/VozNativa/actions/runs/52154840170) sobre `be0e125`: 8 de 8. Suíte local: 2.345 passaram, 4 puladas, nenhuma falha.
