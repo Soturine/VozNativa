@@ -8,6 +8,7 @@ inside a figure. No text is dropped in silence: ``blocks`` returns what it set a
 from __future__ import annotations
 
 import ctypes
+import math
 import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
@@ -101,8 +102,34 @@ def read(path) -> tuple[list[list[Line]], list[tuple[float, float]], list[int]]:
     return pages, sizes, images
 
 
+def _heights(raw, handle) -> dict[int, tuple[float, float]]:
+    """v0.56: where the box of a letter begins and ends, for the letters whose font draws it taller or shorter than the page does at that size.
+    Two fonts of 11 points may have boxes of 11 and 14, and a line with a word of each looked like two sizes of letter."""
+    matrix, x, y, box = raw.FS_MATRIX(), ctypes.c_double(), ctypes.c_double(), raw.FS_RECTF()
+    pieces, usual, of = {}, defaultdict(Counter), []
+    text_object, address = raw.FPDFText_GetTextObject, ctypes.addressof
+    for i in range(raw.FPDFText_CountChars(handle)):
+        piece = text_object(handle, i)                                  # the letters drawn together have one font, one size and one line
+        piece = address(piece.contents) if piece else None
+        of.append(piece)
+        if piece and piece not in pieces:
+            pieces[piece] = None
+            if abs(raw.FPDFText_GetCharAngle(handle, i)) <= .1 and raw.FPDFText_GetMatrix(handle, i, ctypes.byref(matrix)) \
+                    and raw.FPDFText_GetCharOrigin(handle, i, x, y) and raw.FPDFText_GetLooseCharBox(handle, i, ctypes.byref(box)):
+                size = round(raw.FPDFText_GetFontSize(handle, i) * math.hypot(matrix.c, matrix.d), 1)
+                low, high = round(min(box.top, box.bottom) - y.value, 1), round(max(box.top, box.bottom) - y.value, 1)
+                if size > 0 and high > low:
+                    pieces[piece] = (size, (low, high), y.value)
+        if piece and pieces[piece]:
+            usual[pieces[piece][0]][pieces[piece][1]] += 1
+    common = {size: boxes.most_common(1)[0][0] for size, boxes in usual.items()}
+    moved = {k: (p[2] + common[p[0]][0], p[2] + common[p[0]][1]) for k, p in pieces.items() if p and p[1] != common[p[0]]}
+    return {i: moved[k] for i, k in enumerate(of) if k in moved} if moved else {}
+
+
 def _lines(raw, handle, number: int) -> list[Line]:
     words, current, box = [], None, raw.FS_RECTF()
+    heights = _heights(raw, handle) if hasattr(raw, "FPDFText_GetTextObject") else {}
     spaced = False
     pending = 0                                                         # a high surrogate waiting for its pair
     for i in range(raw.FPDFText_CountChars(handle)):
@@ -112,6 +139,8 @@ def _lines(raw, handle, number: int) -> list[Line]:
             continue
         if 0xDC00 <= code < 0xE000 and pending:
             code, pending = 0x10000 + ((pending - 0xD800) << 10) + (code - 0xDC00), 0
+        if 0x6100 <= code <= 0x7A00 and not code & 0xFF:                # "fi" as U+6600 U+6900: the two bytes of each letter swapped
+            code >>= 8
         if code in (0x02, 0xFFFE, 0xAD):                                # how pdfium says "hyphen at the end of a line"
             code = 0x2D
         char = chr(code) if code else " "
@@ -121,6 +150,7 @@ def _lines(raw, handle, number: int) -> list[Line]:
         if not raw.FPDFText_GetLooseCharBox(handle, i, ctypes.byref(box)):
             continue
         x0, x1, y0, y1 = min(box.left, box.right), max(box.left, box.right), min(box.top, box.bottom), max(box.top, box.bottom)
+        y0, y1 = heights.get(i, (y0, y1))
         turned = abs(raw.FPDFText_GetCharAngle(handle, i)) > .1
         if spaced and words and char.isalpha() and words[-1].text[-1].isalpha() and not turned and not words[-1].turned:
             last = words[-1]                                            # "T abela": a space that takes no room is not a space
