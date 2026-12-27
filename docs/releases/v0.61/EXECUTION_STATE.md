@@ -46,7 +46,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.39/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
 | H3 | P2 | conversa, DF e vocabulário de 1932 a 1993 | BLOCKED (fonte) | [SOURCES](../v0.54/SOURCES.md) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #183 8/8; PR #61; merge `8511a10`; tag e pre-release `v0.61.0rc1` |
 
 ## Log
 
@@ -54,3 +54,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 27/12/2026: conferência em 1.432 resumos nunca usados para a regra: passou nos seis critérios.
 - 27/12/2026: a suíte mostrou que a regra ficava lenta em documento longo. Agora só o número que mudou de vizinhança é comparado com os outros; o resultado é idêntico em 2.529 comparações.
 - 27/12/2026: CI manual [#183](https://github.com/Soturine/VozNativa/actions/runs/52117116824) sobre `1324121`: 8 de 8. Suíte local: 2.320 passaram, 4 puladas, nenhuma falha.
+- 27/12/2026: PR #61 integrado em `8511a10`; tag e pre-release `v0.61.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.62 continua em `evolution/v0.62`.
