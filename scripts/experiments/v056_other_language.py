@@ -2,11 +2,13 @@
 """v0.56: summaries of a source that quotes people in another language, and replies that deny a comparison the session ran.
 
     python -X utf8 scripts/experiments/v056_other_language.py draw --evidence <dir> --out <conference>
+    python -X utf8 scripts/experiments/v056_other_language.py second --evidence <dir> --out <second conference>
     python -X utf8 scripts/experiments/v056_other_language.py report --old-src <checkout> --src <checkout> --out <conference>
     python -X utf8 scripts/experiments/v056_other_language.py replies --out <conference>
 
 ``draw`` takes essays no session has used, with 20 words or more in another language, and news. ``report`` compares what the sessions wrote
-with both versions, as it is and with one thing changed: a word that turns the sense (``v051_moved_words.altered``) or a digit.
+with both versions, as it is and with one thing changed: a word that turns the sense (``v051_moved_words.altered``), a digit or the name of a
+place. ``second`` takes articles of Global Voices no corpus of the project used: the essays of the corpus were finished.
 """
 from __future__ import annotations
 
@@ -27,6 +29,10 @@ ESSAYS, NEWS = 80, 40
 ASKED = {"short": ("Resume este texto para mim.", "Me conta o que diz aqui, em poucas frases.", "Faz um resumo para eu comentar com a turma.", "Deixa isto na metade do tamanho."),
          "mail": ("Conta isto num e-mail curto para a minha prima.", "Escreve um recado breve para o grupo de leitura sobre este texto.",
                   "Passa isto para o pessoal da biblioteca numa mensagem curta.", "Monta um aviso pequeno para a turma com base nisto.")}
+ASKED_AGAIN = {"short": ("Do que trata este texto? Responde num parágrafo.", "Preciso do essencial disto para a aula de amanhã.", "Enxuga este texto para mim.",
+                         "Me passa os pontos principais, em tópicos."),
+               "mail": ("Escreve para o meu irmão contando isto, coisa curta.", "Faz um recado para o grupo da igreja com este assunto.",
+                        "Quero mandar isto aos colegas do curso, escreve a mensagem.", "Prepara um e-mail breve para a coordenadora sobre este texto.")}
 DENIES = re.compile(r"não comparei com o original|sem comparar com o original|não rodei (?:o |a )?(?:compare|comparação|comparador|ferramenta de comparação)|não foi comparad|não passou pelo programa", re.I)
 TELLS = re.compile(r"\bcompar(?:ei|ação|ado|ada)\b|\bconfer(?:i|ência|ido|ida)\b|\bcompare\b", re.I)
 
@@ -34,6 +40,46 @@ TELLS = re.compile(r"\bcompar(?:ei|ação|ado|ada)\b|\bconfer(?:i|ência|ido|ida
 def digits(text: str) -> list[tuple[str, str]]:
     """The text with one number changed, for each of its first six numbers."""
     return [("digit", text[:m.start()] + str((int(m[0]) + 1) % 10) + text[m.end():]) for m in list(re.finditer(r"(?<=\d)\d(?!\d)|(?<!\d)[2-8](?!\d)", text))[:6]]
+
+
+PLACES = ("Austrália", "Nigéria", "Hungria", "Chile", "Lisboa", "Atenas")
+
+
+def places(text: str) -> list[tuple[str, str]]:
+    """The text with the name of a place changed, for the first three."""
+    found = [m for m in re.finditer(r"(?<=\b(?:em|de|do|da|no|na|ao) )[A-ZÁÉÍÓÚÂÊÔ][a-zà-ú]{3,}(?=[\s,.;])", text)][:3]
+    return [("name", text[:m.start()] + PLACES[n] + text[m.end():]) for n, m in enumerate(found) if m[0] not in PLACES]
+
+
+def second(evidence: Path, out: Path, seed: int, essays: int = 100, news: int = 40) -> None:
+    sys.path[:0] = [str(HERE.parents[1]), str(HERE.parents[2])]
+    import v028_build_conference_corpora as voices
+    import v042_skill_real_text as real
+    from voznativa import otherlanguage
+    items = [json.loads(line) for path in real.HOME.glob("fire-trial*/items.jsonl") for line in path.read_text(encoding="utf-8").splitlines() if "globalvoices" in line]
+    seen = " ".join(json.dumps(i, ensure_ascii=False) for i in items)
+    opened = {t["source"] for f in evidence.glob("v0*/tasks*.json") for t in json.loads(f.read_text(encoding="utf-8"))["tasks"] if "source" in t}
+    articles = [a for a in voices._articles() if a["link"] not in seen and a["link"] not in opened]
+    random.Random(seed).shuffle(articles)
+    rows = []
+    for a in articles:
+        text = real._passage(voices._paragraphs(a["content"]["rendered"]), 110, 260)
+        if text and sum(len(p.split()) for p in otherlanguage.passages(text)) >= 20:
+            rows.append(("essay", a["link"], text))
+        if len(rows) == essays:
+            break
+    free = [r for half in ("dev", "conf") for r in real.pool("news", half, 90, 260) if r[0] not in opened]
+    print(len(articles), "articles never used,", len(rows), "essays,", len(free), "news free")
+    rows += [("news", *r) for r in random.Random(seed).sample(free, news)]
+    count: Counter = Counter()
+    tasks = []
+    for genre, key, text in rows:
+        n = count[genre]
+        count[genre] += 1
+        tasks += [{"id": f"{kind}-{genre}-{n:03}", "kind": kind, "genre": genre, "source": key, "request": asked[n % len(asked)], "text": text} for kind, asked in ASKED_AGAIN.items()]
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "tasks.json").write_text(json.dumps({"tasks": tasks}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(len(tasks), "tasks, for both versions")
 
 
 def draw(evidence: Path, out: Path, seed: int) -> None:
@@ -66,7 +112,7 @@ def one(job: tuple) -> dict:
         r = compare(source, text, omission_allowed=True)
         return [r["status"], sorted({f"{i['code']}:{i.get('label') or i.get('text') or ''}"[:80] for i in r["issues"] if i["severity"] == "critical"}),
                 sorted({i["text"] for i in r["issues"] if i.get("rewording") == "told_in_another_language"})]
-    return {"key": key, "said": said(final), "altered": [[kind, text, said(text)] for kind, text in altered(final) + digits(final)], "plain": compare(source, final)}
+    return {"key": key, "said": said(final), "altered": [[kind, text, said(text)] for kind, text in altered(final) + digits(final) + places(final)], "plain": compare(source, final)}
 
 
 def report(old_src: Path, src: Path, out: Path, workers: int) -> None:
@@ -126,7 +172,7 @@ def replies(out: Path) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("what", choices=("draw", "report", "replies"))
+    ap.add_argument("what", choices=("draw", "second", "report", "replies"))
     ap.add_argument("--seed", type=int, default=56)
     ap.add_argument("--workers", type=int, default=5)
     for name in ("src", "old-src", "evidence", "out"):
@@ -134,6 +180,8 @@ def main() -> int:
     a = ap.parse_args()
     if a.what == "draw":
         draw(a.evidence, a.out, a.seed)
+    elif a.what == "second":
+        second(a.evidence, a.out, a.seed)
     elif a.what == "report":
         report(a.old_src, a.src, a.out, a.workers)
     else:
