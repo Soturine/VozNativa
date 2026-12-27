@@ -1,0 +1,106 @@
+"""v0.67: a word written without its accent or cedilla ("a policia chegou", "nao", "votacao") and classic misspellings ("excessão", "atravez").
+
+Only words that today's Portuguese does not have are pointed at: "esta", "pais" and "secretaria" are words, whatever the writer meant.
+"""
+from __future__ import annotations
+
+import json
+import re
+from functools import lru_cache
+from pathlib import Path
+
+from . import oldspelling
+from .slips import _cased
+from .spans import _SENTENCE_START_RE
+
+# In the counts of today's prose only because people leave the accent out there too
+_NEVER_A_WORD = frozenset("sao nao dao apos vitimas vitima vitoria virus veiculo tecnicas paises maquinas lideres lider incluia incluiam incluiram incluido incluidos incluida incluidas heroi herois gas "
+                          "estadio espanhois empresario dolares cientifico cientifica cientificas areas aniversario albuns album videos video audio radio sera ate mes juri dificil dai penalti penaltis bonus "
+                          "camera misseis construiram substituido substituida atribuido cha propos simbolo especificas".split())
+# Also a form of a verb ("ele publica", "eu duvido"): a slip only after a word that asks for a noun
+_VERB_TOO = frozenset("publica publicas publico copia copias continuo continua negocio negocios influencia influencias noticia noticias duvida duvidas critico critica criticas celebre exercito deposito depositos transito premio premios "
+                      "medico historia titulo circulo auxilio beneficio beneficios silencio vicio vicios sacrificio indicio indicios incendio exilio dialogo diagnostico pronuncia renuncia denuncia denuncias agencia comercio oficio estagio "
+                      "calculo calculos catalogo modulo orbita anuncio anuncios inicio parodia termino musica habito habitos domestico pratico lirico fabrica fabricas maquina analise analises arbitro numero secretario plastico contrario equilibrio "
+                      "divorcio premia sequencia sequencias evidencia evidencias referencia referencias providencia existencia licencia financia vario medio media ultimo legitimo legitima solicito valida valido liquido liquida fluido "
+                      "comodo integra integro proposito principio principia principe odio obvio opera apostolo domino rotulo rotulos veiculo simbolo esta reune reuna distancia distancias experiencia experiencias indico destitui repudio previas perdoes sitia angustia calunia injuria copio principio sumario salario inventario refugio remedio contagio divida dividas regia perpetua perpetuo pacifica pacifico solida domestica estimulo intima intimo animo estatua angulo moveis mascara mascaras rapidos solitario patrimonio libero homologa homologas pecas taca tacas supero arbitra autentica autenticas celebres continuas diagnosticas dizima coreografa coreografo descontinua descontinuas descontinuo domesticas "
+                      "estipulas explicito explicita explicitas filosofa filosofo formulas incomodo incomoda incomodos indices intermedio intermedias invalido invalida invalidas invalidos licita licitas liquidas maculas matriculas operas orbitas oxido parodias praticas prestigio privilegio pronuncias propicias regulo reinicio renuncias replicas trafego trafico tramite validas vivencias vomito concilio computo credito medicas ancoras assedio catalise premie plagio presidio resido suicidio tumulo vinculo vinculos volume".split())
+_BEFORE_A_NOUN = re.compile(r"(?:^|[^\w])(?:[oa]s?|uma?|uns|umas|d[aeo]s?|n[ao]s?|pel[ao]s?|ao|aos|à|às|em|sem|com|por|para|est[ea]s?|ess[ea]s?|aquel[ea]s?|dest[ea]s?|dess[ea]s?|nest[ea]s?|ness[ea]s?|seus?|suas?|meus?|minhas?|noss[oa]s?|"
+                            r"algu(?:m|ma|ns|mas)|nenhuma?|cada|tod[oa]s?|outr[oa]s?|primeir[oa]s?|segund[oa]s?|mesm[oa]s?|muit[oa]s?|pouc[oa]s?|dois|duas|tr[êe]s|v[áa]ri[oa]s|sob|sobre|entre|como|é|foi|ser)\s+$", re.I)
+_A_SPECIES = re.compile(r"\b[A-Z](?:\.|[a-z]{3,}[aeismx])\s+$")                                         # "C. sanguinea", "Fasciola hepatica"
+# Latin, another language, a word the counts missed, or two words in one
+_LEAVE = frozenset("dubio pro alo articulos superavit california libertaria incrimina linfoides monolito blastoporo poco irma estan pokemon pokemons linha sic etc pos pre fas fara dara dera cre fe tera poe pes pe ve la "
+                   "grao graos sos sus nos vos pas tes cas tonus medium requiem hepatica teliosporos basidiosporos pa po ma cha merce maio bau estar vasa domini gloria historiae res rei per via tras te tu ha faze paes aureola caracter fieis "
+                   "calcadas calcados calcado calcada loucas trocos lidia paria forcas romas suca saba sabas bales bones canada coupes gambas logos metis polio servio servios sopes vies desacredita reanima recaia tiria bumbas deficits editos mangakas gales maltes serias taxons infero traia extraia extraiam nomea revende conserta calca poem deja marques termitas ana isla asi loa porno ioruba avo grena taro plato raja treno uca".split())
+_NOT_A_PAST = frozenset("sera mascara mascaras colera satira vespera vesperas aspera operas inumeras camara camaras cameras cairam sairam contribuiram avancaram lancaram comecaram".split())
+_ACUTE_FOR_CIRCUMFLEX = str.maketrans("âêô", "áéó")
+# "corticoide", "heroico", "ideia", "proveem", "voo": the agreement of 2009 took the accent out, so the form with it is the old one
+_SINCE_2009 = re.compile(r"(?:o[iï]d[eao]s?|[eo]ic[oa]s?|[eo]ias?|eem|oos?)$")
+_WORD = re.compile(r"(?<![\w./@#:&=%-])[A-Za-zà-ú][a-zà-ú]+(?![\w@/=-]|\.\w)")
+# With a capital, where a sentence starts, only the words that are never a name
+_OPENERS = {w.capitalize(): w for w in "nao voce voces tambem entao ate alem porem ninguem alguem apos atraves estao excessão atravez talves ultimamente".split()}
+
+
+@lru_cache(maxsize=1)
+def _accented() -> dict[str, str | None]:
+    """Each form without accents -> the word it is, or None when it could be two."""
+    known, by = oldspelling._words(), {}                        # "homenageá", of "homenageá-lo", is not a word of its own
+    for word, (kind, level) in known.items():
+        plain = word.translate(oldspelling._PLAIN)
+        if kind == "current" and plain != word and "ü" not in word and not _SINCE_2009.search(plain) and not (word[-1] in "áêíô" and known.get(plain + "r")):
+            by.setdefault(plain, []).append((level, word))
+    out = {}
+    for plain, words in by.items():
+        if known.get(plain, ("",))[0] == "current" and plain not in _NEVER_A_WORD:
+            continue
+        top = max(level for level, _ in words)
+        if top < min(1, known.get(plain, ("", 0))[1]) or re.search("[aei]ra[sm]?$", plain) and plain not in _NOT_A_PAST or len(plain) == 2 and plain not in ("ja", "so"):
+            continue                                            # "ama" is not "amá"; "falara" is a past, not only "falará"
+        likely = {word for level, word in words if level == top}
+        likely -= {word.translate(_ACUTE_FOR_CIRCUMFLEX) for word in likely if set(word) & set("âêô")}       # "gênero" and "género": the first
+        out[plain] = likely.pop() if len(likely) == 1 else None
+    return out
+
+
+_MISSPELT = {wrong: right for right, forms in json.loads((Path(__file__).resolve().parent / "data" / "misspellings_pt_br.json").read_text(encoding="utf-8"))["words"].items()
+             for wrong in forms.split()}
+# Small words of English, and of Spanish, that the other list leaves out because one of them alone may be a slip in Portuguese ("la na praça")
+_NOT_HERE = frozenset("in at by an or its his her we you it be".split())
+_SPANISH = frozenset("la lo su sus en con sin un una el los las y".split())
+_PLAIN_WORD = re.compile(r"[A-Za-zà-ú]+")
+
+
+@lru_cache(maxsize=1)
+def _all_forms() -> frozenset[str]:
+    return frozenset(_accented()).union(_MISSPELT, _OPENERS).difference(_LEAVE)
+
+
+def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
+    """(kind, start, end, message, right form) of each such word of a text."""
+    if _all_forms().isdisjoint(_PLAIN_WORD.findall(text)):
+        return []
+    out, known, around = [], _accented(), None
+
+    def add(kind: str, m: re.Match, fix: str | None) -> None:
+        fix = fix and _cased(fix, m[0])
+        out.append((kind, *m.span(), f"'{m[0]}' is written '{fix}'" if fix else f"'{m[0]}' lacks an accent", fix))
+
+    for m in _WORD.finditer(text):
+        word = _OPENERS.get(m[0], m[0])
+        right = _MISSPELT.get(word)
+        if word != m[0] and not _SENTENCE_START_RE.search(text[:m.start()]):
+            continue
+        if not right and (word not in known or word in _LEAVE or word in _VERB_TOO and not _BEFORE_A_NOUN.search(text[max(0, m.start() - 16):m.start()])):
+            continue
+        if _A_SPECIES.search(text[max(0, m.start() - 24):m.start()]) or "\xad" in (text[m.start() - 1:m.start()], text[m.end():m.end() + 1]) or text.count("`", 0, m.start()) % 2:
+            continue                                            # "C. sanguinea"; a word cut at the end of a line; code
+        if around is None:
+            around = [(w[0], w.start()) for w in oldspelling._TOKEN.finditer(text)]
+        at = next((i for i, (_, start) in enumerate(around) if start == m.start()), None)
+        beside = [] if at is None else [w for w, _ in around[max(0, at - 5):at] + around[at + 1:at + 6]]
+        if at is None or oldspelling.in_another_language(beside) or not _NOT_HERE.isdisjoint(beside) or len(_SPANISH.intersection(beside)) > 1:
+            continue
+        if right:
+            add("misspelling", m, right)
+        else:
+            add("missing_accent", m, known[word])
+    return out

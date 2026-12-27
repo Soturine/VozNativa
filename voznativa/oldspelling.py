@@ -51,6 +51,11 @@ def is_current(word: str) -> bool:
     return _words().get(word.lower(), ("",))[0] == "current"
 
 
+def was_written_so(word: str) -> bool:
+    """Whether the word, as it is, was the usual one in the old books ("historia", "policia")."""
+    return _words().get(word.lower(), ("",))[0] == "period"
+
+
 @lru_cache(maxsize=65536)
 def _bare(word: str) -> str:
     """Without accents, etymological digraphs, silent and doubled consonants: 'acção' and 'ação', 'Theodora' and 'Teodora'."""

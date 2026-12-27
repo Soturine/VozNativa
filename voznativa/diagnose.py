@@ -34,8 +34,7 @@ import unicodedata
 from functools import lru_cache
 from pathlib import Path
 
-from . import oldspelling
-from . import forms, mixups, slips
+from . import forms, mixups, oldspelling, slips, spelling
 
 SCHEMA_VERSION = 2   # v0.10 CP4: every diagnostic also has ``status`` and ``recommend_edit``
 CLASSES = ("formal_error", "possible_contextual_error", "internal_contradiction", "source_mismatch",
@@ -47,7 +46,7 @@ STATUSES = ("ERROR_CONFIRMED", "ACCEPTABLE_VARIANT", "STYLE_PREFERENCE", "CONTEX
 # Grammar types that the knowledge registry describes as legitimate variants in informal registers.
 VARIANT_IN_INFORMAL = frozenset({"plural_agreement", "existential_haver", "impersonal_fazer", "para_mim_infinitive",
                                  "ter_existential", "nos_agreement", "verb_agreement", "number_clash", "passive_agreement",
-                                 "participle_number", "needed_agreement", "verb_government", "ago_twice"})
+                                 "participle_number", "needed_agreement", "verb_government", "ago_twice", "missing_accent"})
 
 
 # v0.11 (V011-GAP-13, maintainer decision): the register is three-valued. Registers the router knows as formal
@@ -1199,6 +1198,12 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
             why = f"an infinitive before '-lo' keeps its accent ('{fix}')" if certain else f"'{fix}-lo' if it is the infinitive, '{stem}-o' if it is what someone does"
             out.append(_d("literary_license" if artistic else "possible_contextual_error", "infinitive_accent", "minor", "medium", start, start + len(stem),
                           stem, f"'{m.group(0)}': {why}", "form only", "preserve" if artistic else "suggest", **({"fix": fix} if certain and not artistic else {})))
+    taken = [(d["start"], d["end"]) for d in out]
+    for kind, start, end, message, fix in spelling.find(text):
+        if _old_spelling_near(text, start) or any(a < end and start < b for a, b in taken) or oldspelling.was_written_so(text[start:end]) and oldspelling.has_old_spelling(text):
+            continue                                            # "a historia do theatro": how it was written then
+        out.append(_d("literary_license" if artistic else "possible_contextual_error", kind, "minor", "medium", start, end, text[start:end], message,
+                      "form only", "preserve" if artistic else "suggest", **({} if artistic or fix is None else {"fix": fix})))
     return out
 
 

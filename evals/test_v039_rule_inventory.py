@@ -25,7 +25,7 @@ class Inventory(unittest.TestCase):
     rows = ROW.findall(DOC.read_text(encoding="utf-8"))
 
     def test_the_table_says_what_the_code_does(self):
-        self.assertEqual(len(self.rows), 54)
+        self.assertEqual(len(self.rows), 56)
         for kind, example, *said in self.rows:
             with self.subTest(kind):
                 self.assertEqual([_action(kind, example.strip(), c) for c in CONTEXTS], said)
@@ -36,6 +36,7 @@ class Inventory(unittest.TestCase):
         slips = (Path(module.__file__).parent / "slips.py").read_text(encoding="utf-8")
         slips += (Path(module.__file__).parent / "mixups.py").read_text(encoding="utf-8")
         slips += (Path(module.__file__).parent / "forms.py").read_text(encoding="utf-8")
+        slips += (Path(module.__file__).parent / "spelling.py").read_text(encoding="utf-8")
         kinds |= set(re.findall(r'(?:out\.append\(\(|\badd\()"(\w+)"', slips))
         self.assertEqual(kinds - {"repetition"}, {r[0] for r in self.rows})
 

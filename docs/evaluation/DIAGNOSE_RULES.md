@@ -69,6 +69,8 @@ Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o 
 | `attached_agreement` | Segue anexo as fotos da obra. | suggest | suggest | suggest | preserve |
 | `look_alike` | O juiz assinou o mandato de prisão. | suggest | suggest | suggest | preserve |
 | `participle_number` | As caixas foram vendido ontem. | suggest | suggest | suggest | preserve |
+| `missing_accent` | A policia fechou a rua. | suggest | suggest | suggest | preserve |
+| `misspelling` | Foi uma excessão à regra. | suggest | suggest | suggest | preserve |
 | `nos_agreement` | No fim, nós vai para casa. | suggest | suggest | suggest | preserve |
 | `a_gente_plural` | Hoje a gente vamos ao mercado. | suggest | suggest | suggest | preserve |
 | `para_mim_infinitive` | Ela trouxe o relatório para mim ler. | suggest | suggest | preserve | — |
