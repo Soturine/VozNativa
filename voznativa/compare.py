@@ -22,6 +22,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from . import ledger as ledger_mod
+from . import morph
 from . import oldspelling
 from . import otherlanguage
 from . import spans as spans_mod
@@ -1493,6 +1494,9 @@ _PIVOT_WORDS = frozenset({"antes", "depois", "apos", "entao", "primeiro", "ate",
 _VOICE_MARK = re.compile(r"\b(?:pel[oa]s?|por)\b|\b(?:foi|foram|é|são|será|serão)\s+\w+(?:d[oa]s?)\b", re.I)
 
 
+_BESIDE, _SAME_SENTENCE = 2, 0.9
+
+
 def _ordered_units(text: str) -> list[str]:
     units = []
     for word in words(text):
@@ -1511,6 +1515,13 @@ def _project(units: list[str], shared: Counter) -> list[str]:
             out.append(unit)
             left[unit] -= 1
     return out
+
+
+def _an_action(unit: str, sentence: str) -> bool:
+    return any(stem(v.form) == unit for v in morph.verbs(sentence))
+
+
+_SAID_AFTER = re.compile(r"[\"”»]\s*[,–—-]?\s*([^\W\d_]+)")            # the word after a quotation: who says it may come before or after
 
 
 def _crossing_issues(src, out, alignment) -> list[dict]:
@@ -1533,17 +1544,25 @@ def _crossing_issues(src, out, alignment) -> list[dict]:
         # (false green found by the v0.5.0 demo). Each unit keeps at most the
         # count both sentences have.
         shared = Counter(a) & Counter(b)
+        whole = sum(shared.values()) >= _SAME_SENTENCE * max(len(a), len(b))
         a, b = _project(a, shared), _project(b, shared)
         if a == b or len(a) < 3:
             continue
         if bool(_VOICE_MARK.search(a_text)) != bool(_VOICE_MARK.search(b_text)):
             continue
         counts = Counter(a)
-        for pivot in (u for u in a if counts[u] == 1):
-            ia, ib = a.index(pivot), b.index(pivot)
-            left_a, right_a, left_b, right_b = set(a[:ia]), set(a[ia + 1:]), set(b[:ib]), set(b[ib + 1:])
-            to_right, to_left = left_a & right_b, right_a & left_b
-            if to_right and to_left:
+        said = {u for t in (a_text, b_text) for m in _SAID_AFTER.finditer(t) for u in _ordered_units(m[1])}      # "…", opinou o oleiro
+        for ia, pivot in enumerate(a):
+            # v0.58: the old rule, any two words that cross the pivot, is kept for a sentence that came whole. In 3,586 texts delivered for
+            # real requests it spoke in 38%, and none of the 77 read was an exchange: a summary moves "no sábado" or a name, and that is
+            # all. There it takes the words beside the pivot, each said once, around an action or "antes"/"depois"
+            if counts[pivot] > 1 or pivot in said:
+                continue
+            ib, reach = b.index(pivot), len(a) + len(b) if whole else _BESIDE
+            once = set(a) if whole else {u for u in a if counts[u] == 1}
+            to_right = once & set(a[max(0, ia - reach):ia]) & set(b[ib + 1:ib + 1 + reach])
+            to_left = once & set(a[ia + 1:ia + 1 + reach]) & set(b[max(0, ib - reach):ib])
+            if to_right and to_left and (whole or pivot in _PIVOT_WORDS or _an_action(pivot, a_text) and _an_action(pivot, b_text)):
                 issues.append(_issue("role_or_order_swapped", "major",
                                      f"the same words traded sides around '{pivot}': who does what, or what comes "
                                      "first, may have changed",

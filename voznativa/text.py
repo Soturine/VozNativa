@@ -176,6 +176,47 @@ def _is_abbreviation(chunk: str) -> bool:
     return bool(found) and fold(found.group(1)) in {fold(a) for a in ABBREVIATIONS}
 
 
+# v0.58: a period after an initial closes no sentence: "E. coli", "D. João", "O Estado de S. Paulo", "J. F. Bell", "Silva et al. (2016)",
+# "(c. 1775)". It does close one after a label: "vitamina C. A dose", "o bloco B. Depois", "Divisão I. No ano seguinte".
+_INITIALS = re.compile(r"(?:^|[\s(\[\x22'“‘«/–—-])(?P<w>(?:[^\W\d_]\.\s?-?)*[^\W\d_])\.$")
+_BEFORE_A_YEAR = re.compile(r"(?:^|[\s(\[])(?:c|ca|m|n|v|f|fl|figs|tabs|dec|al)\.$", re.I)
+_NAME_BEFORE = re.compile(r"(?:^|[(\[\x22'“‘«,;:&/–—-]\s*|(?:^|\s)(?:e|de|do|da|dos|das|por|pelo|pela|com|a|ao|à|para|em|no|na|entre|segundo|conforme|contra|rei|"
+                          r"rainha|príncipe|infante|imperador|and|of|by|y|[A-ZÀ-Ú][^\W\d_]*[a-zà-ú]|[A-ZÀ-Ú]\.)\s+)$")
+_LABEL_BEFORE = re.compile(r"(?:vitaminas?|tipos?|classes?|letras?|grupos?|séries?|pontos?|blocos?|turmas?|planos?|partes?|notas?|categorias?|níve(?:l|is)|"
+                           r"bandas?|quadros?|anexos?|alternativas?|opç(?:ão|ões)|\d[ºª]?|ou|e)\s+$", re.I)
+_OPENS_A_SENTENCE = frozenset(
+    "o a os as um uma uns umas ao aos à às no na nos nas do da dos das de em num numa por pelo pela pelos pelas para com sem sob sobre entre até após "
+    "desde durante e ou mas porém contudo todavia entretanto portanto assim então logo depois antes hoje ontem amanhã agora aqui ali já ainda também não "
+    "nunca sim se quando enquanto como porque pois embora caso este esta estes estas esse essa esses essas isto isso aquele aquela aquilo ele ela eles "
+    "elas eu nós você vocês seu sua seus suas meu minha nosso nossa cada todo toda todos todas alguns algumas muitos muitas outro outra outros outras "
+    "quem qual quais que onde há foi é era são ser está segundo conforme além apesar primeiro finalmente nesse nessa neste nesta naquele naquela dessa "
+    "desse deste desta tal tais ambos nenhum nenhuma quanto só apenas mesmo".split())
+
+
+def _goes_on(before: str, after: str) -> bool:
+    """A period between ``before`` (which ends in it) and ``after``: is it only the mark of an initial or of an abbreviation?"""
+    if not after:
+        return False
+    if after[0].isdigit() or after[0] == "(" and after[1:2].isdigit():
+        if _BEFORE_A_YEAR.search(before):
+            return True                                                 # "(c. 1775)", "Reis et al. 1979", "n. 67.683"
+    found = _INITIALS.search(before)
+    if not found:
+        return False
+    initials = re.sub(r"[^\w]", "", found.group("w"))
+    if after[0].islower() or after[0] == "(" and len(initials) > 1:
+        return True                                                     # "E. coli", "a empresa S.A. foi", "v. g."
+    if not after[0].isupper() or not initials[0].isupper():
+        return False                                                    # "no século I a.C. Depois"
+    if re.match(r"[A-ZÀ-Ú]\.", after):
+        return True                                                     # "J. F. Bell"
+    word = re.match(r"[^\W\d_]+", after).group().lower()
+    if word in _OPENS_A_SENTENCE:
+        return False
+    behind = before[:found.start("w")]
+    return bool(_NAME_BEFORE.search(behind) or initials == "D" and not _LABEL_BEFORE.search(behind))
+
+
 def sentences(text: str) -> list[Sentence]:
     """Split PT-BR text into sentences without breaking abbreviations, decimals,
     URLs, list items or fenced code."""
@@ -191,7 +232,8 @@ def sentences(text: str) -> list[Sentence]:
         cursor = 0
         for match in _BOUNDARY_RE.finditer(block):
             piece_end = match.end(2)
-            if match.group(1) == "." and _is_abbreviation(block[cursor:match.end(1)]):
+            if match.group(1) == "." and (_is_abbreviation(block[cursor:match.end(1)]) or not match.group(2) and _goes_on(
+                    block[max(cursor, match.end(1) - 60):match.end(1)], block[match.end(3):match.end(3) + 40])):
                 continue
             _append(out, text, start + cursor, start + piece_end, paragraph)
             cursor = match.end(3)
