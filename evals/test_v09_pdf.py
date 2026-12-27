@@ -13,6 +13,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -77,11 +78,14 @@ class PdfWorkflow(unittest.TestCase):
         self.assertEqual({e["page"] for e in ir["elements"] if "rega" in e["text"]}, {2})
         self.assertFalse(any(e["editable"] for e in ir["elements"] if e["type"] != "paragraph"))
 
-    def test_unknown_hyphenation_is_kept_and_reported(self):
-        src = build_pdf(self.tmp / "h.pdf", [["O lote foi entregue pelo forne-", "cedor na terça."]])
-        ir = pdf.extract(src)
-        self.assertIn("forne- cedor", ir["elements"][0]["text"])
-        self.assertEqual(ir["hyphenation_kept"], [{"page": 1, "word": "fornecedor"}])
+    def test_a_word_cut_at_the_end_of_a_line_is_joined_and_a_guess_is_reported(self):
+        """v0.55: "forne- cedor" used to stay in the text, with a space inside the word."""
+        for lines, text, kept, joined in ((["O lote foi entregue pelo forne-", "cedor na terça."], "pelo fornecedor na", [], []),
+                                          (["O lote foi levado ao gorubi-", "tário na terça."], "ao gorubitário na", [], ["gorubitário"]),
+                                          (["A chapa saiu do norte-", "americano na terça."], "do norte-americano na", ["norte-americano"], [])):
+            ir = pdf.extract(build_pdf(self.tmp / "h.pdf", [lines]))
+            self.assertIn(text, ir["elements"][0]["text"])
+            self.assertEqual((kept, joined), tuple([w["word"] for w in ir[k]] for k in ("hyphenation_kept", "hyphenation_joined")))
 
     def test_a_malformed_pdf_is_a_clear_error(self):
         bad = self.tmp / "quebrado.pdf"
@@ -125,17 +129,10 @@ class PdfWorkflow(unittest.TestCase):
 class WithoutPypdf(unittest.TestCase):
 
     def test_missing_dependency_is_a_clear_error(self):
-        real = sys.modules.get("pypdf")
-        sys.modules["pypdf"] = None       # makes "import pypdf" raise ImportError
-        try:
+        with mock.patch.dict(sys.modules, {"pypdf": None, "pypdfium2": None}):      # makes their "import" raise ImportError
             with self.assertRaises(pdf.PdfUnavailable) as ctx:
                 pdf.extract("qualquer.pdf")
-            self.assertIn("pip install pypdf", str(ctx.exception))
-        finally:
-            if real is None:
-                sys.modules.pop("pypdf", None)
-            else:
-                sys.modules["pypdf"] = real
+        self.assertIn("pip install pypdfium2 pypdf", str(ctx.exception))
 
 
 if __name__ == "__main__":

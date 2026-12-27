@@ -262,6 +262,9 @@ class PdfCoverage(Fixture):
                       NameObject("/BitsPerComponent"): NumberObject(8)})
         writer.pages[0][NameObject("/Resources")][NameObject("/XObject")] = DictionaryObject(
             {NameObject("/Im1"): writer._add_object(image)})
+        drawn = DecodedStreamObject()                       # v0.55: an image the page really draws, not only declares
+        drawn.set_data(writer.pages[0].get_contents().get_data() + b" q 50 0 0 50 300 300 cm /Im1 Do Q")
+        writer.pages[0][NameObject("/Contents")] = writer._add_object(drawn)
         out = self.tmp / "horta-img.pdf"
         with open(out, "wb") as fh:
             writer.write(fh)

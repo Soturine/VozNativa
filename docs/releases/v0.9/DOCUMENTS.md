@@ -26,7 +26,9 @@ Os dois dogfoods da v0.8.1 converteram DOCX e PDF **fora** do produto. A v0.9 tr
 
 *Atualização (rodada integral, 19/12/2026):* `voznativa docx extract --other-parts` **lê** o texto de cabeçalho, rodapé, notas e comentários (`other_parts`, sem autor do comentário) e conta essas partes como lidas, só leitura; a edição deles continua não suportada e um extrato editado que os altera é recusado. Estado atual da leitura: [`../v0.13/EXECUTION_STATE.md`](../v0.13/EXECUTION_STATE.md).
 
-## PDF (`voznativa pdf`, dependência opcional `pypdf`)
+## PDF (`voznativa pdf`, dependências opcionais `pypdfium2` e `pypdf`)
+
+> **Desde a v0.55**, o `extract` lê pela posição das letras, com o `pypdfium2`: cabeçalho, rodapé, número de página e número de linha saem do texto e vão para `set_aside`; tabela vira `[[TAB-p-n]]` em `protected`; palavra cortada no fim da linha é unida, e o palpite é listado. Os números estão no [plano da v0.55](../v0.55/PLAN.md). O que segue descreve a v0.9.
 
 | Operação | O que faz | O que não faz |
 |---|---|---|

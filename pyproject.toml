@@ -17,8 +17,8 @@ license-files = ["LICENSE"]
 dependencies = ["PyYAML>=6.0"]
 
 [project.optional-dependencies]
-# PDF extraction and annotated copies (voznativa pdf ...); BSD-licensed. DOCX needs nothing extra.
-pdf = ["pypdf>=4.0"]
+# PDF: pypdfium2 reads the text with its places, pypdf writes the annotated copy (both BSD-licensed; PDFium is Apache-2.0/BSD). DOCX needs nothing extra.
+pdf = ["pypdfium2>=4.30", "pypdf>=4.0"]
 
 [project.scripts]
 voznativa = "voznativa.cli:main"

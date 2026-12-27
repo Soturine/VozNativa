@@ -13,7 +13,7 @@ O que cada regra faz, em que condição, e o que já se mediu dela. **Todas as m
 | `preserve` | ninguém; o achado explica por que a forma fica |
 | — | a regra não dá aviso |
 
-Seis regras corrigem sozinhas em registro formal; quatro delas, também quando o registro é desconhecido; em registro informal, só `daqui_ha`, que é grafia. Três travas valem para todas:
+Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o registro é desconhecido; em registro informal, só `daqui_ha`, que é grafia. Três travas valem para todas:
 
 - **dentro de citação**, `auto_fix` vira `suggest`, inclusive na que atravessa parágrafos;
 - **encostada numa palavra repetida** ("à à partir"), também;
@@ -26,6 +26,7 @@ Seis regras corrigem sozinhas em registro formal; quatro delas, também quando o
 | Regra | Exemplo | Desconhecido | Formal | Informal | Literário |
 |---|---|---|---|---|---|
 | `crase` | A loja abre à partir das nove. | auto_fix | auto_fix | suggest | preserve |
+| `infinitive_accent` | É preciso compra-la antes da feira. | auto_fix | auto_fix | suggest | preserve |
 | `daqui_ha` | A obra termina daqui há dois meses. | auto_fix | auto_fix | auto_fix | preserve |
 | `nonstandard_subjunctive` | Espero que ele seje avisado hoje. | auto_fix | auto_fix | suggest | preserve |
 | `menas` | Havia menas gente na fila. | auto_fix | auto_fix | suggest | preserve |

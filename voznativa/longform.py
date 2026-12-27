@@ -108,9 +108,23 @@ def _is_verse(lines: list[str]) -> bool:
     median = lengths[len(lengths) // 2]
     upper = sum(ln[:1].isupper() or ln[:1] in "«\"“'(¡¿" for ln in body) / len(body)
     unpunctuated = sum(not ln.endswith((".", "!", "?", ":", ";")) for ln in body) / len(body)
+    if _is_column(body):
+        return False
     if all(len(ln.split()) <= VERSE_LINE_WORDS for ln in body) and upper >= 0.7 and median <= 60:
         return True
     return median <= 40 and unpunctuated >= 0.4 and upper < 0.7 and len(body) >= 3
+
+
+def _is_column(body: list[str]) -> bool:
+    """v0.55: prose copied from a narrow column, as in a PDF of two columns: a word is cut at the end of a line, or the lines are full
+    (the next word did not fit) and end anywhere, while a verse of even lines mostly ends where a clause does."""
+    pairs = list(zip(body, body[1:]))
+    if any(re.search(r"[^\W\d_]{2}-$", a) and b[:1].islower() for a, b in pairs):
+        return True
+    widest = max(len(ln) for ln in body)
+    full = sum(len(a) + 1 + len(b.split()[0]) > .93 * widest for a, b in pairs)
+    closed = sum(not a[-1].isalnum() for a, _ in pairs)
+    return len(pairs) >= 3 and full >= .75 * len(pairs) and closed <= .3 * len(pairs) and sum(b[:1].islower() for _, b in pairs) >= .5 * len(pairs)
 
 
 _LINE_CLOSES = re.compile(r"[.;:!?…)\]»”\"]\s*$")
