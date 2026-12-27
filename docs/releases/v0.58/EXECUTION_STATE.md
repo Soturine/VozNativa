@@ -50,3 +50,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 27/12/2026: rodada aberta durante as conferências da v0.56 e da v0.57.
 - 27/12/2026: conferência da troca de lado em 514 textos novos: passou. Com a segunda leitura dos pontos, as duas partes estão aprovadas.
+- 27/12/2026: CI manual [#181](https://github.com/Soturine/VozNativa/actions/runs/52111233255) sobre `74d96e5`: 8 de 8. Suíte local: 2.305 passaram, 4 puladas, nenhuma falha.
