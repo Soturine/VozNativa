@@ -209,26 +209,67 @@ def _value_took_its_place(lost: dict, src, out) -> bool:
     return False
 
 
+def _abbreviates(short: str, source: str) -> bool:
+    """Whether the letters are the beginnings of the words of one name: "STF", "ABIN" for "Agência Brasileira de Inteligência". The abbreviation of
+    a state is not read letter by letter: "SP" is no trace of "Silva (PL-PB)"."""
+    def spelled(letters: str, names: list[str]) -> bool:
+        return not letters or bool(names) and any(names[0][:n] == letters[:n] and spelled(letters[n:], names[1:]) for n in range(1, 4))
+    runs = [[fold(w) for w in m.group().split() if w[0].isupper()] for m in _NAME_RUN.finditer(source)]
+    return len(short) > 2 and short not in _STATES and any(spelled(fold(short), run[i:]) for run in runs for i in range(len(run)))
+
+
+def _new_names(issues: list[dict], src, out) -> tuple[set[str], set[str]]:
+    """v0.53: the new names that nothing in the source explains, and the lost names whose place an explained one took ("aprovado na Câmara" ->
+    "aprovado no Senado", in a source that also cites a senator): it stands beside the same words. Explained: a short form of its names ("STF", "RJ") or the name a short form
+    stands for, another form of a word it has ("Senado" for "os senadores"), and the heading or the signature of a notice or an e-mail."""
+    new = {i["text"] for i in issues if i["code"] == "span_added" and i.get("type") == "entity" and i["severity"] != "info" and not i.get("rewording")}
+    if not new:
+        return set(), set()
+    words = re.findall(r"[^\W\d_]+", src.text)
+    known = {fold(w)[:5] for w in words if w.islower()}
+    names = {fold(w) for w in words if not w.islower()}         # "COP" for "COP30", and not "Conasems" for "Conass"
+    known |= {fold(w)[:5] for short, long in _STATES.items() if short in words for w in long.split()}      # "do Rio de Janeiro" for "(PT-RJ)"
+    lines = [line for line in out.text.split("\n") if line.strip()]
+    frame = [line for line in lines if line.isupper()] + [line for line in lines[:3] + lines[-3:] if len(line.split()) < 8 and not re.search(r"\d|[.!?;]\s*$", line)
+                                                          and not any(fold(w)[:5] in known or fold(w) in names for w in re.findall(r"[^\W\d_]{4,}", line))]
+
+    def framed(name: str) -> bool:
+        there = re.compile(rf"\b{re.escape(name)}\b")
+        titled = name.isupper() and out.text.lstrip().startswith(name)      # "AVISO: ..."
+        return sum(len(there.findall(line)) for line in dict.fromkeys(frame)) + titled >= len(there.findall(out.text))
+    explained = {n for n in new if sum(c.isupper() for c in n) > 1 and _abbreviates(n, src.text) or framed(n)}
+    strange = {n for n in new - explained if fold(n)[:5] not in known and not any(w.startswith(fold(n)) or fold(n).startswith(w) and len(w) > 3 for w in names)}
+    lost = {i["text"] for i in issues if i["code"] == "span_missing" and i.get("type") == "entity"}
+    beside = [_words_beside(out.text, s) for s in out.spans if s.type == "entity" and s.text in new - explained - strange]
+    return strange, {s.text for s in src.spans if s.type == "entity" and s.text in lost
+                     and any(len(here & _words_beside(src.text, s)) > 1 and not here & set(content_stems(s.text)) for here in beside)}
+
+
 def _omission_under_request(issues: list[dict], src, out) -> list[dict]:
     """v0.11 (V011-GAP-22, prospective P11): under a mode contract that allows omission, a span left out is a
     question (does the request cover it?), not a proven violation. When the candidate adds or changes an amount or
     a moment ("1931" -> "1932", "3 anos" -> "4 anos"), a lost span of the same kind may have been replaced and keeps
-    its severity (v0.47: before, every lost span did, and one new number made the names left out failures). Anything
-    else added (a new name, a quotation) is not a condensation and every lost span keeps its severity; nor is
+    its severity (v0.47: before, every lost span did, and one new number made the names left out failures). Beside
+    a name that nothing in the source explains, the failure is that name (v0.53: before, any new name, as "Senado" for "os
+    senadores", made every name and number left out a failure, and the new name was only a question). Anything else added (a quotation, an address) is not a condensation and every lost span keeps its severity; nor is
     a text that is not shorter a condensation (the caller checks: a value
     replaced by a word the ledger does not extract leaves only a "missing" span). The judge must still justify
     each omission with a quoted basis in the request (judge.validate); without a judge the result is review."""
     def kind(issue):
         return next((k for k in (_AMOUNTS, _MOMENTS) if issue.get("type") in k), None)
-    changed = {kind(i) for i in issues if i["code"] == "span_added" and i["severity"] != "info" and not i.get("rewording")}
+    changed = {kind(i) for i in issues if i["code"] == "span_added" and i["severity"] != "info" and not i.get("rewording") and i.get("type") != "entity"}
     if None in changed:
         return issues
     # beside something new, a value said once more than in the source ("2023 e 2024" -> "2024 e 2024") may also stand for another
     news = bool(changed) or any(i.get("rewording") in ("value_from_a_quotation", "name_in_another_form", "blank_to_fill") for i in issues)
     if news:
         changed |= {kind(i) for i in issues if i["code"] == "span_repeated" or i.get("rewording") == "repeated_source_value"} - {None}
+    replaced: set[str] = set()
+    if any(i["code"] == "span_missing" and i["severity"] == "critical" for i in issues):
+        strange, replaced = _new_names(issues, src, out)
+        issues = [dict(i, severity="critical") if i["code"] == "span_added" and i.get("type") == "entity" and i["text"] in strange else i for i in issues]
     return [dict(i, severity="major", rewording="omission_under_request")
-            if i["code"] == "span_missing" and i["severity"] == "critical" and kind(i) not in changed
+            if i["code"] == "span_missing" and i["severity"] == "critical" and kind(i) not in changed and not (i.get("type") == "entity" and i["text"] in replaced)
             and not (news and _value_took_its_place(i, src, out)) else i for i in issues]
 
 

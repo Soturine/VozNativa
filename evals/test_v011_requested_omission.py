@@ -60,10 +60,10 @@ class Gate(unittest.TestCase):
         self.assertEqual(report["status"], "fail")
         self.assertEqual({i["text"] for i in missing(report) if i["severity"] == "critical"}, {"3 anos", "480", "1950"})
 
-    def test_an_added_name_keeps_the_omissions_critical(self):
+    def test_an_added_name_is_the_failure(self):  # v0.53: up to v0.52, the omissions were
         report = compare(ORIGINAL, NAME_ADDED, omission_allowed=True)
-        self.assertNotEqual(report["status"], "no_deterministic_issues")
-        self.assertTrue(all(i["severity"] == "critical" for i in missing(report)))
+        self.assertEqual(report["status"], "fail")
+        self.assertEqual({i["code"] for i in report["issues"] if i["severity"] == "critical"}, {"span_added"})
 
     def test_a_text_that_is_not_shorter_is_not_a_condensation(self):
         # Planted control (A-26): a value replaced by a word the ledger does not extract leaves only a

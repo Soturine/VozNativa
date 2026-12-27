@@ -527,6 +527,11 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 ## v0.38 — encerrada sem versão (`docs/releases/v0.38/`)
 - [ ] aviso de concordância de plural só para substantivo sem o plural: duas tentativas reprovadas, a segunda por um aviso (214 de 221 certos mantidos, limite de 97%); a adoção de `cf7188b` é decisão do mantenedor
 
+## v0.53.0 — release candidate `0.53.0rc1` (`docs/releases/v0.53/`): o nome errado é a falha, e não os cortes
+- [x] com corte pedido, nome sem explicação na notícia reprova e é apontado; nome explicado não transforma os cortes em falha
+- [ ] "não", "deve" e "pode" contados a mais ou a menos em resumo certo
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.52.0 — release candidate `0.52.0rc1` (`docs/releases/v0.52/`): o "não" que entrou no resumo sem ninguém ver
 - [x] com corte pedido, afirmação negada ou negação perdida reprova
 - [ ] alegação que vira fato no resumo
