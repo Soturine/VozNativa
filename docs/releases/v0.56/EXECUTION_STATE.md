@@ -56,3 +56,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 27/12/2026: primeira conferência, 360 sessões: três critérios reprovaram. As causas foram lidas e corrigidas, e a segunda tentativa foi congelada antes do sorteio.
 - 27/12/2026: segunda conferência, 560 sessões em textos novos: passou nos dez critérios.
 - 27/12/2026: `compare --plain` parava com erro quando a negação era dita de outro jeito; corrigido, com teste.
+- 27/12/2026: CI manual [#179](https://github.com/Soturine/VozNativa/actions/runs/52109215830) sobre `8f5ab6f`: 8 de 8. Suíte local: 2.292 passaram, 4 puladas, nenhuma falha.
