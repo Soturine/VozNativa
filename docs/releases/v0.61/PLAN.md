@@ -43,6 +43,21 @@ Depois deste commit, `v061_numbers.py` em textos nunca usados para esta regra: a
 
 Se um critério falhar, a regra sai ou tem uma segunda tentativa com textos novos.
 
+## Resultado: passou
+
+1.432 resumos nunca usados para esta regra: 188 das sessões novas da v0.60 e 1.244 das v0.42 a v0.49. Li as dez perguntas novas.
+
+| critério | limite | resultado |
+|---|---|---|
+| 1. pergunta errada em texto sem troca | 1% | no máximo 9 de 1.432 (0,6%), contando todas como erradas |
+| 2. número por outro do original | 75% e +10 pontos | 348 → 409 de 510: 68% → 80% |
+| 3. dois números trocados entre si | +5 pontos | 1.192 → 1.276 de 1.439: 83% → 89% |
+| 4. outro alerta, ou texto que muda de resultado | 0 | 0 |
+| 5. pergunta errada sem corte pedido | 1% | 1 de 760 |
+| 6. tempo do `compare` | +5% | +2,1% e +4,6%, em tempo de processador, nas duas ordens |
+
+Os dez placares com um gol a mais foram todos apontados; antes, sete.
+
 ## O que isso não prova
 
 - As trocas são plantadas por programa. Quantas um modelo comete sozinho, isto não mede.

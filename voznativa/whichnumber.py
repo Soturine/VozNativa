@@ -88,22 +88,37 @@ def misplaced(source: str, candidate: str) -> list[dict]:
             score *= 1.25 if one.counted == other.counted else .6
         return score, len(both)
 
-    fits = {(i, j): fit(a, b) for i, a in enumerate(out) for j, b in enumerate(src) if a.kind == b.kind}
+    setting = lambda n: (n.kind, n.value, n.counted, frozenset(n.near.items()))
+    there = {setting(b) for b in src if b.near}
+    kept = {i for i, a in enumerate(out) if setting(a) in there}          # among the very words it has in the source: nothing can fit better
+    if len(kept) == len(out):
+        return []
+    fits: dict[int, dict[int, tuple[float, int]]] = {}
+
+    def of(i: int) -> dict[int, tuple[float, int]]:
+        """How well the words around this number fit each number of the source. Asked of the few that moved: a long text has hundreds."""
+        if i not in fits:
+            fits[i] = {j: fit(out[i], b) for j, b in enumerate(src) if b.kind == out[i].kind}
+        return fits[i]
 
     def settled(k: int) -> bool:
         """Is this number of the text beside the words the source has around it, more than beside those of any other?"""
-        own = max((fits[k, j][0] for j, b in enumerate(src) if b.value == out[k].value and b.kind == out[k].kind), default=0)
-        return own > 0 and own >= max((fits[k, j][0] for j, b in enumerate(src) if b.value != out[k].value and b.kind == out[k].kind), default=0)
+        if k in kept:
+            return True
+        own = max((f[0] for j, f in of(k).items() if src[j].value == out[k].value), default=0)
+        return own > 0 and own >= max((f[0] for j, f in of(k).items() if src[j].value != out[k].value), default=0)
 
     found, told = [], set()
     for i, a in enumerate(out):
-        mine = [fits[i, j][0] for j, b in enumerate(src) if b.value == a.value and b.kind == a.kind]
+        if i in kept:
+            continue
+        mine = [f[0] for j, f in of(i).items() if src[j].value == a.value]
         if not mine:
             continue                                            # it is not in the source: another rule says so
         if any(_close(a.value, b.value) for b in src if b.value != a.value and b.kind == a.kind):
             continue
         whole = sum(worth(w) * abs(v) for w, v in a.near.items())
-        others = [(fits[i, j], j) for j, b in enumerate(src) if b.kind == a.kind and b.value != a.value]
+        others = [(f, j) for j, f in of(i).items() if src[j].value != a.value]
         if not others or not whole:
             continue
         (best, shared), j = max(others)
