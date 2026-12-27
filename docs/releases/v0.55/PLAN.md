@@ -79,6 +79,35 @@ Se um critério falhar, a parte que falhou sai ou tem uma segunda tentativa, com
 
 **Um defeito achado depois da conferência.** Um dos 40 artigos novos colhidos para a v0.56 era "ilegível": quando as linhas de uma coluna começam todas em posições diferentes, a leitura parava com erro. A 0.54 lia esse PDF. O conserto entrou aqui, com teste, e só muda o caso que antes parava: nos 60 artigos da conferência, o resultado é o mesmo, artigo por artigo.
 
+## Resultado da crase e do acento (`e32273c`): reprovou
+
+16.256 parágrafos, um oitavo das páginas com algum dos padrões; 238 itens lidos. Evidência em `v055-accconf`.
+
+| critério | limite | resultado | |
+|---|---|---|---|
+| 7. correções automáticas erradas | 2% | **11 de 150 (7,3%)** | **falhou** |
+| 8. sugestões erradas | 10% | 2 de 80 | passou |
+| 9. avisos de concordância perdidos que eram erro | 2 | 0 de 8 | passou |
+| 10. parágrafos corrigidos que o `compare` reprova | 0 | 0 de 150 | passou |
+
+As 11 erradas têm três causas:
+
+- **o número esconde um nome feminino** (4): "acesso à 2. Bundesliga", "à 4º condição"; também "versões anteriores à 5.5" e "vinculado à 15a. Região", vistas depois na lista inteira;
+- **o verbo não era infinitivo** (4): "Chuck tenta-lo" quer dizer "tenta-o", não "tentá-lo";
+- **outros usos de "à"** (3): "à um mês atrás" pede "há", "às cada vez mais claras diferenças" está certo, e "chegou à posição 19 e à 31" também.
+
+## Segunda tentativa
+
+A regra ficou mais estreita, e só corrige sozinha quando há certeza:
+
+- número: no fim de um intervalo ("de 1912 à 1916"), com unidade ou plural depois ("à 300 cópias"), ou um ano. Ordinal e nome com número não recebem aviso; o resto é sugestão;
+- infinitivo: só depois de algo que o pede ("para", "quero", "tive que", "é melhor", "comprar e"). O resto é sugestão, com as duas formas;
+- "à um mês", "à um bom tempo", "à 30 segundos": sugestão que cita "há". "Cada vez mais" não recebe aviso.
+
+Nos textos da primeira conferência, que agora são desenvolvimento, as 11 erradas deixam de ser corrigidas, e 122 das 139 certas continuam. Uma constante do módulo definida duas vezes quase mudou outra regra sem aviso; um teste agora proíbe isso.
+
+**Conferência:** `v055_accents.py collect --second`, com duas partes da Wikipédia que estas regras nunca leram, depois deste commit. Os critérios 7 a 10 e a amostra são os mesmos. Se falhar de novo, as correções automáticas de número e de infinitivo viram sugestão.
+
 ## O que isso não prova
 
 - Os PDFs são de editora. Tese, relatório e manuscrito com número de linha só foram vistos no piloto privado e em páginas desenhadas para os testes.

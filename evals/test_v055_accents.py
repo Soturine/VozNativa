@@ -125,6 +125,49 @@ class SeenInOpenText(unittest.TestCase):
         self.assertEqual(("infinitive_accent", "suggest", None), (d["type"], d["action"], d.get("fix")))
 
 
+class SeenInTheFirstConference(unittest.TestCase):
+    """The first conference failed: 11 of 150 automatic corrections were wrong. Same causes, other sentences."""
+
+    def test_a_number_may_stand_for_a_feminine_noun(self):
+        for text in ("O clube subiu à 2. Divisão no ano seguinte.", "O bairro pertence à 14a. Zona.", "O caso foi levado à 3a feira do mês.", "São 45 bairros ligados à 2a. zona e 599 à 15a. zona.",
+                     "O texto não obedece à 4º regra."):
+            self.assertEqual([], found(text, "crase"), text)
+        for text in ("A oficina chegou à linha 19 e à 31 no mesmo mês.", "O programa roda em versões anteriores à 5.5."):
+            self.assertEqual(["suggest"], [d["action"] for d in found(text, "crase")], text)
+
+    def test_ranges_units_and_years_are_still_put_right(self):
+        for text, right in (("O forno funcionou de 1912 à 1916.", "de 1912 a 1916"), ("A feira vai de 22 de março à 11 de maio.", "março a 11 de maio"),
+                            ("A vila fica à 95 km do porto.", "a 95 km"), ("A tiragem foi limitada à 300 cópias.", "a 300 cópias"),
+                            ("As peças são anteriores à 2013.", "a 2013"), ("O ângulo é igual à 55°.", "a 55°")):
+            self.assertIn(right, proofread(text, diagnose(text), "PROOFREAD")["text"])
+
+    def test_one_month_ago_asks_for_another_word(self):
+        for text in ("Comprei o torno à um mês atrás.", "Uso esta bancada à um bom tempo.", "O forno desligou à 30 segundos."):
+            d, = found(text, "crase")
+            self.assertEqual(("suggest", None), (d["action"], d.get("fix")), text)
+
+    def test_each_time_more_keeps_its_plural_article(self):
+        self.assertEqual([], found("O atraso se deve às cada vez mais longas filas do porto.", "crase"))
+
+    def test_what_someone_does_is_not_an_infinitive(self):
+        for text in ("O ladrão prende o ferreiro no porão e maltrata-lo todo dia.", "O remédio é forte, Bruno toma-la e dorme.",
+                     "O mestre encontra a mulher na oficina e chama-la para o almoço.", "Mas Rui a ignora-la o tempo todo."):
+            self.assertEqual({"suggest"}, {d["action"] for d in found(text, "infinitive_accent")}, text)
+
+    def test_what_asks_for_an_infinitive_still_puts_it_right(self):
+        for text in ("Quero apagar a conta e apaga-la de vez.", "Não consegui mais encontra-la.", "Teve que apaga-la ontem.", "É melhor guarda-la na caixa.",
+                     "Ela voltou a chama-lo ontem.", "Basta guarda-la.", "Prometeu olha-los com calma."):
+            self.assertEqual({"auto_fix"}, {d["action"] for d in found(text, "infinitive_accent")}, text)
+
+    def test_no_constant_of_the_module_is_defined_twice(self):
+        import re
+        from collections import Counter
+        from pathlib import Path
+        from voznativa import diagnose as module
+        names = Counter(re.findall(r"^(_?[A-Za-z]\w*)\s*=", Path(module.__file__).read_text(encoding="utf-8"), re.M))
+        self.assertEqual([], [n for n, k in names.items() if k > 1])    # the second one silently changes the rule that uses the first
+
+
 class VerbAfterAPronoun(unittest.TestCase):
     def test_a_verb_is_not_told_to_take_a_plural(self):
         for text in ("A oficina os une na segunda.", "O ferreiro os prende na parede.", "A natureza as compõe em silêncio.",
