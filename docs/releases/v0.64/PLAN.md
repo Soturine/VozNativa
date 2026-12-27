@@ -51,12 +51,14 @@ Depois deste commit, `v064_slips.py` procura os padrões em partes da Wikipédia
 ### Critérios
 
 1. Cada tipo: no máximo **10%** de achados errados. O tipo que passar disso sai, ou tem uma segunda tentativa com textos novos (`--split second`).
-2. Forma oferecida que, aplicada, faz o `compare` reprovar o parágrafo: **zero**.
+2. Forma oferecida que, aplicada, faz o `compare` reprovar o parágrafo: **zero**, fora de citação. Dentro de aspas o `compare` reprova qualquer troca, e a mensagem do `diagnose` avisa: "stays as quoted unless a person decides".
 3. Achado da versão anterior que some sem outro no lugar: **zero**.
 4. Tempo do `diagnose`: no máximo **5%** a mais.
 5. A suíte inteira passa, e nada passa a ser corrigido sozinho.
 
 Um achado é errado quando a frase estava certa ou quando a forma oferecida não serve ali. Trecho em outra língua ou citado conta como errado se a regra o acusa.
+
+**Ajuste feito enquanto os textos eram colhidos, antes de ler qualquer um.** Apliquei as formas nos textos de desenvolvimento. Dos sete casos que o `compare` reprovou, cinco eram citações. Por isso o critério 2 diz "fora de citação", e a sugestão dentro de aspas passou a trazer o aviso que os erros já traziam. Também virou exceção o sobrenome ("a morte de dos Santos") e mais um caso em espanhol. O sexto caso era um defeito do `compare`: num texto que começa por marcador de lista ("* Aplica-se…"), ele tomava a primeira palavra por nome. Corrigido.
 
 ## O que isso não prova
 

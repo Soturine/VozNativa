@@ -187,8 +187,9 @@ def _kept_in_quotations(text: str, found: list[dict]) -> list[dict]:
     """v0.25 T3: a quotation is a protected value, so a formal error inside it is named, never fixed nor confirmed. A
     text that is all between quotation marks is the text to review, not a quotation. v0.29: the same in a passage that may
     be a quotation that runs over paragraphs, which ``compare`` does not protect. v0.57: in a text all between quotation
-    marks ``compare`` accepts a new accent, not a new word ("devido o" for "devido ao"), so a person decides that one too."""
-    if not any(d["class"] == "formal_error" for d in found):
+    marks ``compare`` accepts a new accent, not a new word ("devido o" for "devido ao"), so a person decides that one too. v0.64: a form
+    that is only suggested says so as well."""
+    if not any(d["class"] == "formal_error" or d.get("fix") for d in found):
         return found
     from .spans import across_paragraphs, quotations
     quoted = sorted(quotations(text) + across_paragraphs(text))
@@ -199,7 +200,7 @@ def _kept_in_quotations(text: str, found: list[dict]) -> list[dict]:
     if not quoted or not re.search(r"[^\W\d_]", "".join(rest) + text[last:]):
         return [_left_as_quoted(d) if quoted and d["class"] == "formal_error" and d.get("fix")
                 and _bare_letters(d["fix"]) != _bare_letters(d["text"]) else d for d in found]
-    return [_left_as_quoted(d) if d["class"] == "formal_error" and any(a <= d["start"] < b for a, b in quoted) else d for d in found]
+    return [_left_as_quoted(d) if (d["class"] == "formal_error" or d["action"] == "suggest" and d.get("fix")) and any(a <= d["start"] < b for a, b in quoted) else d for d in found]
 
 
 def _left_as_quoted(d: dict) -> dict:

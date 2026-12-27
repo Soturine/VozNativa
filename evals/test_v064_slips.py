@@ -30,7 +30,7 @@ RIGHT = (
     "A praia é mais limpa do que os rios tem sido.", "Pela simples razão de não haver troco.", "O preço do ônibus subiu.", "Ela nasceu no país vizinho.", "Destacam-se as escolas do centro.",
     "Observa-se a escola do morro.", "O pedido foi feito a mão.", "A produção de DOs cresceu.", "Pensamos em nos mudar.", "A tarefa foi entregue ao comitê.",
     "Para eles tem sido difícil.", "Ela falou de todos e tem razão.", "Todos têm sede.",
-    "A obra acaba em no máximo dez dias.", "A torcida da libertadores cantou.", "Os barcos por este enviados voltaram.", "O pão é feito a temperatura baixa.",
+    "A obra acaba em no máximo dez dias.", "A família de dos Santos agradeceu.", "Leu a biografia de da Vinci.", "O autor tem relacionado os dois fatos.", "A torcida da libertadores cantou.", "Os barcos por este enviados voltaram.", "O pão é feito a temperatura baixa.",
 )
 TYPES = {kind for kind, _, _ in FOUND.values()}
 
@@ -59,6 +59,16 @@ class Slips(unittest.TestCase):
                 with self.subTest(text):
                     at = diagnose(text)["diagnostics"][0]
                     self.assertNotEqual("fail", compare(text, text[:at["start"]] + fix + text[at["end"]:])["status"])
+
+    def test_inside_a_quotation_the_suggestion_says_it_stays(self):
+        for text in ("O vizinho disse: “os barcos tem dono e nome”, e saiu.", "O cartaz dizia “fechado devido o temporal da noite”, em vermelho."):
+            with self.subTest(text):
+                self.assertEqual([True], ["inside a quotation" in d["message"] for d in diagnose(text)["diagnostics"]])
+
+    def test_defect_the_first_word_of_a_list_is_not_a_name(self):
+        for mark in ("* ", "- ", "1. ", "# ", ""):
+            with self.subTest(mark):
+                self.assertEqual("no_deterministic_issues", compare(mark + "Aplica-se os valores da tabela.", mark + "Aplicam-se os valores da tabela.")["status"])
 
     def test_a_story_keeps_its_words(self):
         story = diagnose("A ponte fechou e ainda sim o ônibus passou.", {"genre": {"value": "literary", "source": "explicit"}})

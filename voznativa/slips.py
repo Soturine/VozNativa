@@ -9,8 +9,8 @@ import re
 
 from . import oldspelling
 
-_START = r"(?:^|(?<=[.;:!?(–—\n]\s)|(?<=[.;:!?(–—\n])|(?<=,\s))"
-_STILL = re.compile(r"(?<![\w-])(?P<at>ainda sim)\b(?!\s*[,.;:!?…\"”)]|\s*$)", re.I)
+_START = r"(?:^|(?<=[.;:!?(–—\n]\s)|(?<=[.;:!?(–—\n“\"«])|(?<=,\s))"
+_STILL = re.compile(r"(?<![\w-])(?P<at>ainda (?-i:sim|SIM))\b(?!\s*[,.;:!?…\"”)]|\s*$)", re.I)
 
 # "existe a séculos", "a algum tempo": time gone by. Not "de meses a anos", "a dias da prova", "a anos-luz", "de tempos a tempos"
 _BARE_TIME = re.compile(r"(?<![\w-])(?P<at>a)\s+(?:(?:algum|bastante|pouco|tanto)\s+tempo|séculos|décadas|milênios|anos|meses|semanas)\b(?![-–]|\s+(?:d[aeo]s?|luz|atrás|antes|depois|após|mais|menos|seguid[oa]s|à|a)\b)", re.I)
@@ -48,6 +48,9 @@ _DONE = re.compile(r"\b(?P<be>foi|é|será|seria|sendo|ser|está|estava|sido)\s+
 
 _TWICE = re.compile(r"(?<![\w-])(?P<at>de)\s+(?P<of>(?-i:d)[ao]s?|dess[ea]s?|dest[ea]s?|del[ea]s?)\s+(?=[a-zà-ú])|(?<![\w-])(?P<in>em)\s+(?P<on>(?-i:n)(?:[ao]|as)|ness[ea]s?|nest[ea]s?)\s+(?=[a-zà-ú])", re.I)
 
+# "Em no máximo dez dias"; "a morte de dos Santos", a surname; "de dos mil", in Spanish
+_NOT_TWICE = re.compile(r"(?i:em)\s+no\s+(?:máximo|mínimo)\b|(?i:de)\s+(?:dos\s+(?:Santos|Reis|Anjos|Passos|mil|cien|millones|billones)|d[ao]\s+(?:Vinci|Silva|Gama|Costa|Cunha|Fonseca|Val|Valle|Carmo))\b")
+
 
 def _is_plural(word: str) -> bool:
     """Whether the word is the plural of one today's prose has: "metais", and not "lápis" nor "atrás"."""
@@ -77,6 +80,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             out.append(("ha_time", *m.span("at"), f"'{m[0]}': time gone by is written with 'há'", _cased("há", m["at"])))
     for m in _WANTS_A.finditer(text):
         word, article = (m["word"] or "quanto").lower(), m["at"].lower()
+        if word.endswith("do") and re.search(r"\b(?:t[eê]m|tinham?|ter|tendo|teve|haviam?|haver)\s+$", text[:m.start()], re.I):
+            continue                                            # "tem relacionado os filhos"
         if "Relação" in m[0] or word == "quanto" and re.search(r"\b(?:tanto|tão|tant[oa]s)\b", text[:m.start()], re.I):
             continue
         if _AGREES.search(word) and word[-2:] == article and not (word.startswith("relativ")) or word in ("inferiores", "superiores", "semelhantes", "equivalentes", "pertencentes", "referentes") and m["next"].lower() not in _AFTER_COMPARING \
@@ -102,7 +107,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             continue                                            # "é feito a temperatura ambiente"
         out.append(("participle_gender", *m.span("at"), f"'{m[0]}': the participle agrees with '{m['noun']}'; if the 'a' leads to who receives it, it is 'à'", m["stem"] + "a"))
     for m in _TWICE.finditer(text):
-        if _foreign(text, m) or re.match(r"(?:máximo|mínimo)\b", text[m.end():], re.I):          # "em no máximo dez dias"
+        if _foreign(text, m) or _NOT_TWICE.match(text[m.start():]) or m["of"] and re.search(r"\bmás\s+$", text[:m.start()], re.I):
             continue
         group = "at" if m["at"] else "in"
         out.append(("double_preposition", m.start(group), m.end("of" if m["at"] else "on"), f"'{' '.join(m[0].split())}': the preposition is written twice", m["of"] or m["on"]))
