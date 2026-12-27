@@ -64,3 +64,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 27/12/2026: rascunho das cinco correções recuperado e medido uma a uma; três ficam, e mais três hipóteses foram medidas e recusadas. Plano congelado antes do sorteio.
 - 27/12/2026: site em duas línguas, com um `app.js` só; ferramenta do piloto privado, que só mostra totais; nova busca de fontes.
 - 27/12/2026: conferência de `c65a6ba`, 500 sessões sobre 250 textos novos de quatro gêneros: passou nos seis critérios. A primeira leitura do relatório não valeu, por um erro do programa que lê, e foi refeita.
+- 27/12/2026: CI manual [#177](https://github.com/Soturine/VozNativa/actions/runs/52079378348) sobre `88cfbc9`: 8 de 8. Suíte local: 2.234 testes, 4 pulados.
