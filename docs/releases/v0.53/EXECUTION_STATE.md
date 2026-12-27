@@ -46,3 +46,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 27/12/2026: rodada aberta sobre o registro da v0.52, `7c71115`. A fila apontava para o N15; a contagem nos textos entregues mostrou que o N17 acontece muito mais.
 - 27/12/2026: conferência de `35476d5`, 320 sessões sobre 160 notícias novas: não passou no critério 3 (3 nomes trocados escapam, limite 2).
 - 27/12/2026: conferência de `b21c0f5`, 380 sessões sobre 190 notícias novas: passou nos seis critérios.
+- 27/12/2026: CI manual [#176](https://github.com/Soturine/VozNativa/actions/runs/52062239239) sobre `92910dc`: 8 de 8. Suíte local: 2.211 testes, 3 pulados.
