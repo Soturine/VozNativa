@@ -46,7 +46,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
 | H3 | P2 | conversa, DF e vocabulário de 1932 a 1993 | BLOCKED (fonte) | [SOURCES](../v0.54/SOURCES.md) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #184 8/8; PR #62; merge `a839c61`; tag e pre-release `v0.62.0rc1` |
 
 ## Log
 
@@ -56,3 +56,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 27/12/2026: conferência em 226 textos novos: passou nos cinco critérios.
 - 27/12/2026: ao ler 60 reprovações de textos reais, boa parte era por um valor que o original tem, escrito de outro jeito ("8 outubro de 2008", "setembro/2024"). Aberto como N28 para a v0.63.
 - 27/12/2026: CI manual [#184](https://github.com/Soturine/VozNativa/actions/runs/52125374218) sobre `8b3f85d`: 8 de 8. Suíte local: 2.329 passaram, 4 puladas, nenhuma falha.
+- 27/12/2026: PR #62 integrado em `a839c61`; tag e pre-release `v0.62.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.63 continua em `evolution/v0.63`.
