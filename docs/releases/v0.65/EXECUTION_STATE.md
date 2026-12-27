@@ -59,3 +59,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 27/12/2026: primeira conferência, 470 achados: `esta_estar` errou 12% e `plural_accent`, 11%. Reprovou.
 - 27/12/2026: segunda conferência, 459 achados: 97% certos nos oito tipos que ficaram; `participle_number` errou 12,5% e saiu. O critério 2 falhou em cinco formas; corrigido, com nova medida em textos que as regras não viram.
 - 27/12/2026: terceira medida, só das formas: 2.983 aplicadas em textos novos, nenhuma reprovada fora de citação. O tempo subiu 1,5%.
+- 27/12/2026: CI manual [#187](https://github.com/Soturine/VozNativa/actions/runs/52172254529) sobre `f4edd39`: 8 de 8. Suíte local: 2.354 passaram, 4 puladas, nenhuma falha.
