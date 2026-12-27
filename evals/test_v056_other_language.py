@@ -50,6 +50,43 @@ class ToldInPortuguese(unittest.TestCase):
         self.assertEqual("fail", report["status"])
 
 
+ABROAD = ("O blog da vila reuniu relatos de quem viajou no verão passado, com fotografias e mapas feitos à mão pelos leitores.\n\n"
+          "“We left Johannesburg on the 41st day and reached Turkmenistan after a month; the old man (82yrs) told us that the Supreme Court was closed since 5 o'clock and that Spain was too far.”\n\n"
+          "A redação do blog pede que os próximos relatos cheguem até o fim do mês, com a autorização de quem aparece nas fotografias.")
+
+
+class SecondAttempt(unittest.TestCase):
+    """What the first conference showed, in sentences of our own."""
+
+    def test_names_and_values_told_in_portuguese(self):
+        for text in ("Um leitor saiu de Joanesburgo e chegou ao Turcomenistão depois de um mês.", "Um senhor de 82 anos disse que a Suprema Corte estava fechada desde as 5 horas.",
+                     "Para um dos leitores, a Espanha ficava longe demais, no 41º dia da viagem."):
+            with self.subTest(text):
+                self.assertEqual([], failures(ABROAD, text))
+
+    def test_defect_another_place_is_still_an_invention(self):
+        for text in ("Um leitor saiu de Lisboa e chegou ao Turcomenistão depois de um mês.", "Para um dos leitores, a Hungria ficava longe demais.",
+                     "Um senhor de 83 anos disse que a Suprema Corte estava fechada."):
+            with self.subTest(text):
+                self.assertTrue(failures(ABROAD, text))
+
+    def test_names_that_look_alike_are_not_the_same(self):
+        passage = "“We have never been to Australia and we do not know the people of the island.”"
+        self.assertTrue(otherlanguage.names(passage, "Austrália"))
+        self.assertFalse(otherlanguage.names(passage, "Áustria"))
+
+    def test_an_english_date_outside_a_passage(self):
+        source = SOURCE.split("\n\n")[2] + "\n\n— Correio da Ilha (@correiodailha) January 15, 2031"
+        self.assertEqual([], failures(source, "Em 15 de janeiro de 2031, a diretoria informou que a balsa voltou a operar."))
+        self.assertTrue(failures(source, "Em 16 de janeiro de 2031, a diretoria informou que a balsa voltou a operar."))
+
+    def test_the_numbers_of_a_list_are_no_values(self):
+        source = SPANISH.split("\n\n")[2] + " A prefeitura vai consertar a ponte da entrada antes do próximo inverno, segundo a mesma organização."
+        listed = "Dois avisos:\n\n1. A praça foi liberada depois da vistoria.\n2. A ponte da entrada será consertada antes do inverno."
+        self.assertEqual([], [i for i in failures(source, listed) if i["code"] == "span_added"])
+        self.assertEqual(["1 mês"], [i["text"] for i in failures(source, listed.replace("antes do inverno", "em 1 mês")) if i["code"] == "span_added" and i["type"] != "number"])
+
+
 class Passages(unittest.TestCase):
     def test_portuguese_is_not_another_language(self):
         for text in ("O texto cita o livro The Old Harbour, de 1931, e o filme La Barca, exibido na praça.", SOURCE.split("\n\n")[0], SPANISH.split("\n\n")[2],
@@ -84,11 +121,21 @@ class SaidInsideAQuotation(unittest.TestCase):
         self.assertIn("em outra língua", page(compare(SOURCE, "O motor da balsa parou em 3 de maio de 2008, segundo uma moradora.", omission_allowed=True), True))
 
 
+class ThePageAlwaysComes(unittest.TestCase):
+    def test_a_denial_said_another_way(self):
+        """`rewording` is a dict there, and the page stopped with a TypeError."""
+        source = "Já sem controle e viajando sem luz, o barco saiu do canal, bateu no cais da ilha e se partiu em dois. A tripulação saiu ilesa e voltou para casa de ônibus."
+        text = "O barco perdeu o controle, saiu do canal, bateu no cais da ilha e se partiu em dois."
+        report = compare(source, text, omission_allowed=True)
+        self.assertTrue(any(isinstance(i.get("rewording"), dict) for i in report["issues"]))
+        self.assertIn("negação", page(report, True))
+
+
 class WhatWasNotRead(unittest.TestCase):
     def test_the_page_says_that_a_passage_was_hardly_read(self):
         report = compare(SOURCE, "A cooperativa publicou o relato de uma moradora, que acompanhou a troca do motor da balsa.", omission_allowed=True)
         self.assertTrue(report["other_language"])
-        self.assertIn("quase não os lê", page(report, True))
+        self.assertIn("só lê datas, valores, nomes e negações", page(report, True))
 
     def test_not_said_of_a_text_in_portuguese(self):
         for report in (compare(QUOTED, "O síndico reclamou da obra no salão.", omission_allowed=True), compare(SOURCE, SOURCE.replace("ontem", "hoje"))):

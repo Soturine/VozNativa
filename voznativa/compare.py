@@ -116,7 +116,7 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = (), omis
     issues = _discourse_issues(original, candidate, issues)
     issues += _lookalike_issues(written, candidate)
     if omission_allowed and len(candidate.split()) < len(original.split()):
-        issues = _told_in_another_language(_precision_reduced(issues, original, candidate), src)
+        issues = _told_in_another_language(_precision_reduced(_without_list_numbers(issues, out), original, candidate), src)
         issues = _omission_under_request(issues, src, out)
         issues = _words_followed_their_clause(issues, src, out)
         issues += _inverted_claims(original, candidate)
@@ -244,23 +244,43 @@ def _new_names(issues: list[dict], src, out) -> tuple[set[str], set[str]]:
         there = re.compile(rf"\b{re.escape(name)}\b")
         titled = name.isupper() and out.text.lstrip().startswith(name)      # "AVISO: ..."
         return sum(len(there.findall(line)) for line in dict.fromkeys(frame)) + titled >= len(there.findall(out.text))
-    explained = {n for n in new if sum(c.isupper() for c in n) > 1 and _abbreviates(n, src.text) or framed(n)}
-    strange = {n for n in new - explained if fold(n)[:5] not in known and not any(w.startswith(fold(n)) or fold(n).startswith(w) and len(w) > 3 for w in names)}
+    explained = {n for n in new if sum(c.isupper() for c in n) > 1 and _abbreviates(n, src.text) or framed(n) or otherlanguage.names(src.text, n)}
+    joined = {fold(a + b) for a, b in zip(words, words[1:])}     # "YouTube" for "You Tube"
+    strange = {n for n in new - explained if fold(n) not in joined and fold(n) != "segundo" and fold(n)[:5] not in known and not any(w.startswith(fold(n)) or fold(n).startswith(w) and len(w) > 3 for w in names)}
     lost = {i["text"] for i in issues if i["code"] == "span_missing" and i.get("type") == "entity"}
     beside = [_words_beside(out.text, s) for s in out.spans if s.type == "entity" and s.text in new - explained - strange]
     return strange, {s.text for s in src.spans if s.type == "entity" and s.text in lost
                      and any(len(here & _words_beside(src.text, s)) > 1 and not here & set(content_stems(s.text)) for here in beside)}
 
 
+_LIST_NUMBER = re.compile(r"^[ \t]*(\d{1,2})[.)][ \t]+(?=\S)", re.M)
+
+
+def _without_list_numbers(issues: list[dict], out) -> list[dict]:
+    """v0.56: a summary in topics numbers them, and the "1." was a number the source did not have. Only a list that counts from one, and
+    only when the number stands nowhere else in the text."""
+    marks = [(m.start(1), m.end(1), int(m[1])) for m in _LIST_NUMBER.finditer(out.text)]
+    if [n for _, _, n in marks][:2] != [1, 2] or any(b not in (a + 1, 1) for (_, _, a), (_, _, b) in zip(marks, marks[1:])):
+        return issues
+    placed = {(a, b) for a, b, _ in marks}
+    long = str(max(n for _, _, n in marks))                     # "Dois avisos:" counts the list itself
+
+    def of_the_list(span) -> bool:
+        rest = out.text[span.end:].split("\n", 1)[0].rstrip()
+        return (span.start, span.end) in placed or span.key == f"number:{long}" and rest.endswith(":")
+    return [i for i in issues if not (i["code"] == "span_added" and i.get("type") == "number"
+                                      and all(of_the_list(s) for s in out.spans if s.key == i.get("key")))]
+
+
 def _told_in_another_language(issues: list[dict], src) -> list[dict]:
     """v0.56: "May 3, 2008" inside an English quotation of the source is where the "3 de maio de 2008" of the summary comes from. The value is
     a question, since only a reader of both knows whether it says the same there."""
     added = [i for i in issues if i["code"] == "span_added" and i["severity"] == "critical" and i.get("key")]
-    if not added or not otherlanguage.passages(src.text):
+    if not added or not (otherlanguage.passages(src.text) or otherlanguage.dates(src.text)):
         return issues
     def values(pieces) -> set[str]:
         return {s.key for p in pieces for s in spans_mod.extract(p.strip("\"“”«» "), include_entities=False)}
-    abroad = otherlanguage.passages(src.text)
+    abroad = [*otherlanguage.passages(src.text), *otherlanguage.dates(src.text)]
     keys = values(map(otherlanguage.in_portuguese, abroad))
     if not any(i["key"] in keys for i in added):
         return issues
@@ -418,7 +438,7 @@ def _words_followed_their_clause(issues: list[dict], src, out) -> list[dict]:
 
     def ours_too(said: list[str]) -> bool:                      # what the word is said of, in a passage of the source in Portuguese
         abroad = otherlanguage.passages(src.text)
-        return not said or any(sum(s in stems for s in said) * 2 >= len(said) for stems in
+        return not said or any(said[0] in stems and sum(s in stems for s in said) * 2 >= len(said) for stems in
                                (set(content_stems(e.sentence.text)) for e in src.entries if not any(p in e.sentence.text or e.sentence.text in p for p in abroad)))
 
     def follows(category: str, label: str) -> bool:
@@ -433,7 +453,8 @@ def _words_followed_their_clause(issues: list[dict], src, out) -> list[dict]:
                         pairs.append((i, j))
         left = [u for i, u in enumerate(ours) if i not in {p[0] for p in pairs} and u[0] and label in (u[0], category)]
         came = [u for j, u in enumerate(theirs) if j not in {p[1] for p in pairs} and u[0] and label in (u[0], category)]
-        if came and len(came) <= otherlanguage.said(src.text, label) and not any(ours_too(said) for _, _, said, _ in came):
+        if came and len(came) <= len(abroad := otherlanguage.said(src.text, label)) and all(
+                not ours_too(said) and any(otherlanguage.share(p, around) >= 2 for p in abroad) for _, _, said, around in came):
             came = []                                           # v0.56: "no one was allowed" is the source's own "não"
         if came or (category == "causality" and conceded):
             return False
