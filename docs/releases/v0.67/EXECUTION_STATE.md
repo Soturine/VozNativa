@@ -22,7 +22,7 @@
 
 ## Onde parou (27/12/2026)
 
-A primeira conferência reprovou (27 de 200 e 29 de 144 errados, limite de 5%). A segunda versão das regras está no programa, e o [plano](PLAN.md#segunda-tentativa-o-que-mudou) diz o que mudou. **Próximo passo:** colher `v067_spelling.py collect --split second`, medir com a v0.66 e a v0.67, sortear 100 de cada tipo e fonte, e ler.
+**Fechada sem versão.** As duas conferências reprovaram o critério 1: 27 de 200 e 29 de 144 errados na primeira; 14 de 200 e 8 de 115 na segunda, com limite de 5% ([resultado](PLAN.md#resultado-da-segunda-tentativa-reprovou-e-a-v067-fecha-sem-versão)). O código fica só nesta branch. **Próximo passo:** v0.68, que parte da v0.66 sem este código. A grafia volta depois, com outra ideia e textos novos (N34).
 
 ## Estados
 
@@ -33,7 +33,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | N18 | P1 | número do original no lugar de outro, placar inclusive, passa sem aviso | DONE | [v0.61](../v0.61/PLAN.md) |
-| N34 | P1 | "a policia chegou", "voce", "votacao"; "excessão", "atravez", "opnião" | EM ANDAMENTO | [PLAN.md](PLAN.md) |
+| N34 | P1 | "a policia chegou", "voce", "votacao"; "excessão", "atravez", "opnião" | falhou duas vezes; fora do programa | [PLAN.md](PLAN.md#resultado-da-segunda-tentativa-reprovou-e-a-v067-fecha-sem-versão) |
 | N33 | P1 | "se ele propor", "tinha chego", "tratam-se de", "cujo o", "ela têm", "das 8h as 18h", "mandato de prisão" e outras formas de livro escolar | EM ANDAMENTO | [v0.66](../v0.66/PLAN.md) |
 | N31 | P1 | "esta sendo", "mais ele não veio", "não e verdade", "tem haver com", "trás resultados", "os documentos está"; "tem" por "têm" com o sujeito longe | DONE, como sugestão | [v0.65](../v0.65/PLAN.md#resultado-da-segunda-tentativa-oito-tipos-passaram-um-saiu) |
 | N32 | P2 | "foram realizado", "foi feita duas reuniões": o particípio sem o plural | EM ANDAMENTO, segunda versão da regra | [v0.66](../v0.66/PLAN.md) |
@@ -53,9 +53,10 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.62/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
 | H3 | P2 | conversa, DF e vocabulário de 1932 a 1993 | BLOCKED (fonte) | [SOURCES](../v0.54/SOURCES.md) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | não se aplica: sem versão | — |
 
 ## Log
 
 - 27/12/2026: rodada aberta, empilhada sobre a v0.66. Das frases inventadas da v0.66, as que passavam eram sobretudo palavras sem acento.
 - 27/12/2026: a primeira conferência reprovou os dois tipos, quase sempre em artigo. Segunda versão congelada antes de colher textos novos.
+- 27/12/2026: segunda conferência, 14 de 200 e 8 de 115 errados. Rodada fechada sem versão.

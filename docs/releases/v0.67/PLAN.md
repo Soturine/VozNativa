@@ -75,6 +75,21 @@ Nos textos da primeira tentativa, que agora são de desenvolvimento, li amostras
 
 **Os critérios não mudam.** Os textos novos vêm de `--split second`: os mesmos arquivos, só com as páginas de número ímpar, que a primeira tentativa não abriu.
 
+## Resultado da segunda tentativa: reprovou, e a v0.67 fecha sem versão
+
+Antes de ler, saíram do sorteio as páginas que a v0.58 e os artigos da v0.66 já tinham colhido: de 30.000 parágrafos ficaram 25.281. A exclusão automática não os via, porque a v0.58 guarda os números de página em outro formato.
+
+| Tipo | Conversa | Artigos | Total | Limite |
+|---|---|---|---|---|
+| `missing_accent` | 3 errados de 100 | 11 de 100 | **14 de 200 (7%)** | 5% |
+| `misspelling` | 2 de 65 | 6 de 50 | **8 de 115 (7%)** | 5% |
+
+Os outros critérios passaram: das 3.150 formas aplicadas, o `compare` reprovou cinco, todas dentro de citação, e nenhum achado antigo sumiu. Não basta: o critério 1 decide, e as duas tentativas que o plano permitia foram usadas. Os dois tipos não entram no programa.
+
+**O que errava.** Dos 22, 10 estão em linha de lista, campo de ficha ou título ("| estudio = …", "Revista de historia militar, nº 35", "L'ultimo campionato"). Os outros são frase de outra língua no meio do texto ("Soy un inconciente", "obiter dicta") e livro ou citação antigos ("a empreza do teatro"). A segunda tentativa corrigiu palavras uma a uma, e os textos novos trouxeram outras palavras com a mesma causa. Aumentar a lista de exceções não resolve.
+
+**O que uma próxima rodada pode tentar.** Outra ideia, não a mesma com mais exceções: acusar só em texto corrido, e calar em linha de lista, ficha, título e citação. Contada nestes textos, essa ideia tiraria 10 dos 22 errados e 30 dos 293 certos, o que ainda não prova nada: precisa de textos que ninguém leu. O código fica nesta branch.
+
 ## O que isso não prova
 
 - Quem leu os achados foi o agente que escreveu as regras; não houve revisão de outra pessoa.
