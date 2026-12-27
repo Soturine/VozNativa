@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VozNativa: rewrites Brazilian Portuguese without changing what you said</title>
+<meta name="description" content="Agent Skill and Python package that revises and rewrites Brazilian Portuguese and checks, before delivering, that numbers, dates, negations and quotations are still the same.">
+<meta property="og:title" content="VozNativa">
+<meta property="og:description" content="Rewrites Brazilian Portuguese without changing what you said. Try to break a text and watch the tool notice.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://soturine.github.io/VozNativa/capa.png">
+<meta name="theme-color" content="#1b2fbf">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://soturine.github.io/VozNativa/en/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://soturine.github.io/VozNativa/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://soturine.github.io/VozNativa/">
+<link rel="alternate" hreflang="en" href="https://soturine.github.io/VozNativa/en/">
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Skip to the content</a>
+
+<header class="topo">
+  <a class="marca" href="#conteudo">VozNativa</a>
+  <nav aria-label="Sections">
+    <a href="#estrague">Try it</a>
+    <a href="#modos">Modes</a>
+    <a href="#funcoes">Features</a>
+    <a href="#caminho">How it works</a>
+    <a href="#instalar">Install</a>
+  </nav>
+  <a class="lingua" href="../" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <a class="codigo" href="https://github.com/Soturine/VozNativa">Code on GitHub</a>
+</header>
+
+<main id="conteudo">
+
+<section class="abertura">
+  <h1>Rewrites Brazilian Portuguese without changing what you said.</h1>
+  <div class="folha" id="folha">
+    <p class="texto" id="texto-abertura" lang="pt-BR">É importante destacar que o relatório trimestral será enviado até sexta-feira, 14/11/2025. Vale ressaltar que o orçamento não pode ultrapassar R$ 12.000,00.</p>
+  </div>
+  <div class="controle-abertura">
+    <div class="chave" role="group" aria-label="Version of the text">
+      <button type="button" data-etapa="antes" aria-pressed="true">Before</button>
+      <button type="button" data-etapa="marcado" aria-pressed="false">Marked</button>
+      <button type="button" data-etapa="depois" aria-pressed="false">After</button>
+    </div>
+    <ul class="legenda">
+      <li><span class="amostra corte">empty phrase</span> goes</li>
+      <li><span class="amostra pino">fact</span> stays put</li>
+    </ul>
+  </div>
+  <p class="resumo">VozNativa is a Skill for agents such as Claude Code, Codex and Gemini CLI, and also a Python package. It removes what sounds like model text, keeps the voice of whoever wrote it and checks the result before delivering it. It works on Brazilian Portuguese only, so the examples on this page are in Portuguese.</p>
+</section>
+
+<section class="estrague" id="estrague" aria-labelledby="t-estrague">
+  <div class="miolo">
+    <h2 id="t-estrague">Try to break this text</h2>
+    <p class="chamada">“The quarterly report will be sent by Friday, 14/11/2025. The budget must not exceed R$ 12,000.00.” Tap the marked parts: each one swaps a piece of the revision for an error a model makes without telling you.</p>
+    <p class="texto quebravel" id="quebravel" lang="pt-BR"></p>
+    <div class="veredito" id="veredito" role="status" data-status="no_deterministic_issues">
+      <p class="sentenca" id="sentenca"></p>
+      <ul class="motivos" id="motivos"></ul>
+    </div>
+    <div class="linha-acoes">
+      <button type="button" class="botao" id="consertar">Fix everything</button>
+      <p class="nota">The answers are the checker's own, computed beforehand for the 16 combinations.</p>
+    </div>
+  </div>
+</section>
+
+<section class="modos" id="modos" aria-labelledby="t-modos">
+  <h2 id="t-modos">You choose how much it may touch</h2>
+  <div class="regua">
+    <label class="so-leitor" for="liberdade">Working mode</label>
+    <input type="range" id="liberdade" min="0" max="5" step="1" value="2">
+    <div class="nomes" id="nomes" role="group" aria-label="Modes"></div>
+  </div>
+  <div class="modo-corpo">
+    <div class="folha"><p class="texto" id="texto-modo" lang="pt-BR"></p><p class="origem" id="origem-modo"></p></div>
+    <div class="modo-ficha">
+      <p class="modo-descricao" id="modo-descricao"></p>
+      <ul class="permissoes" id="permissoes" aria-label="What this mode may change"></ul>
+    </div>
+  </div>
+  <p class="nunca">In no mode does it change a fact, a cause, an intention or a commitment on its own.</p>
+</section>
+
+<section class="funcoes" id="funcoes" aria-labelledby="t-funcoes">
+  <h2 id="t-funcoes">What it notices</h2>
+  <div class="funcoes-corpo">
+    <div class="lista" id="lista" role="tablist" aria-label="Features" aria-orientation="vertical"></div>
+    <div class="palco" id="palco" role="tabpanel" tabindex="0"></div>
+  </div>
+  <p class="tambem">It also reads and rewrites Word files in a copy, never in the original, extracts and annotates PDF, builds a voice profile from the author's samples without storing the text, and recognizes genres, from meeting minutes to podcast scripts.</p>
+</section>
+
+<section class="caminho" id="caminho" aria-labelledby="t-caminho">
+  <h2 id="t-caminho">The path of a text</h2>
+  <ol class="passos" id="passos">
+    <li><h3>Reads the context</h3><p>Genre, channel, register, period, audience. When it does not know, it says so and protects more.</p></li>
+    <li><h3>Marks what is fixed</h3><p>Numbers, dates, amounts, negations, conditions, names and quotations go into an inventory.</p></li>
+    <li><h3>Decides if there is work</h3><p>If the text is already good, the answer is not to change it. The model is not even called.</p></li>
+    <li><h3>Writes</h3><p>The agent or the model proposes a version of only what needs to change.</p></li>
+    <li><h3>Checks</h3><p>The version is compared with the inventory. If it fails, it tries again. If nothing passes, you get the original.</p></li>
+  </ol>
+</section>
+
+<section class="medida" id="medida" aria-labelledby="t-medida">
+  <div class="medida-texto">
+    <h2 id="t-medida">Measured on text the project had never read</h2>
+    <p>Each version has its plan fixed beforehand and is tested once on new news and articles. In <span id="versao-medida">0.26</span>, one word was deleted from 83 long quotations. Each stroke is a quotation.</p>
+    <div class="chave" role="group" aria-label="Version measured">
+      <button type="button" data-vistas="6" aria-pressed="true">Version 0.25</button>
+      <button type="button" data-vistas="83" aria-pressed="false">Version 0.26</button>
+    </div>
+  </div>
+  <div class="tracos-caixa">
+    <div class="tracos" id="tracos" aria-hidden="true"></div>
+    <p class="contagem" id="contagem" role="status"></p>
+  </div>
+  <div class="resultados">
+    <h3 id="t-resultados">What changed from one version to the next</h3>
+    <ul id="resultados" aria-labelledby="t-resultados"></ul>
+  </div>
+</section>
+
+<section class="limites" aria-labelledby="t-limites">
+  <h2 id="t-limites">What it does not promise</h2>
+  <dl>
+    <div><dt>To prove the meaning is the same</dt><dd>The checker finds problems. When it finds none, it asks for a judge or a person.</dd></div>
+    <div><dt>To pass an AI detector</dt><dd>The project measures detectors. It does not teach how to escape them.</dd></div>
+    <div><dt>To be a final version</dt><dd>It is a release candidate. A blind human review and a test written by outsiders are still missing.</dd></div>
+  </dl>
+</section>
+
+<section class="instalar" id="instalar" aria-labelledby="t-instalar">
+  <h2 id="t-instalar">Install</h2>
+  <div class="abas" id="abas" role="tablist" aria-label="Where to install"></div>
+  <div class="terminal" id="terminal" role="tabpanel" tabindex="0">
+    <pre><code id="comando"></code></pre>
+    <button type="button" class="botao copiar" id="copiar"><span>Copy</span></button>
+  </div>
+  <p class="depois" id="depois"></p>
+</section>
+
+<section class="dentro" aria-labelledby="t-dentro">
+  <h2 id="t-dentro">For those who will read the code</h2>
+  <div class="dentro-corpo">
+    <p>Python 3.11 or newer, with a single required dependency. There are <span id="n-comandos">dozens of</span> subcommands and <span id="n-testes">hundreds of</span> tests, run on Linux and Windows. Every fix comes with a test that failed before it.</p>
+    <ul>
+      <li><a href="https://github.com/Soturine/VozNativa/blob/main/README.EN.md">README, from the problem to the architecture</a></li>
+      <li><a href="https://github.com/Soturine/VozNativa/blob/main/SKILL.md">SKILL.md, the rules the agent follows (in Portuguese)</a></li>
+      <li><a href="https://github.com/Soturine/VozNativa/blob/main/voznativa/compare.py">compare.py, the checker</a></li>
+      <li><a href="https://github.com/Soturine/VozNativa/tree/main/docs/releases">Plans, measurements and audits of each version (in Portuguese)</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <p>VozNativa <span id="versao"></span>. Open source, MIT license. Made by <a href="https://github.com/Soturine">Soturine</a>.</p>
+  <p>The texts on this page are invented. Nothing you touch here leaves your browser.</p>
+</footer>
+<noscript><p class="sem-script">The demonstrations need JavaScript. The <a href="https://github.com/Soturine/VozNativa/blob/main/README.EN.md">README</a> has the same examples in text.</p></noscript>
+<script src="../textos.js"></script>
+<script src="../demo.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

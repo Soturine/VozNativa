@@ -325,12 +325,37 @@ def _sense(category: str, label: str, phrase: str) -> str:
     return "forecast" if fold(phrase).startswith("dev") or label == "modality.probability" else label
 
 
-def _uses(led, category: str) -> list[tuple[str, str, list[str], set[str]]]:
-    """(label, sense, what it is said of, its sentence) of each marker of a category, and of the nouns and verbs that say the same."""
+# A "não" or a "nunca" that denies nothing
+_DENIES_NOTHING = re.compile(r"\bn[ãa]o (?:só|apenas|somente)\b|\bdo que nunca\b|\bcomo se não bastass\w+|\bsem (?:esquecer|contar|falar)\b", re.I)
+# What a summary says of the text it was given, and not of the news: "o texto não informa a data nem o local", "a data não aparece na notícia"
+_REMARKS = (re.compile(r"\b(?P<it>texto|notícia|matéria|reportagem|artigo|trecho|arquivo|original)\b(?:(?!\bn[ãa]o\b)[^.;:]){0,60}?"
+                       r"(?P<no>\bn[ãa]o (?:\w+ )?(?:informa|diz|traz|identifica|cita|menciona|detalha|explica|especifica|esclarece|indica|aponta|conta|contém|revela|registra|dá)m?\b(?:[^.;:]*?\bnem\b)?)", re.I),
+            re.compile(r"(?P<no>\b(?:n[ãa]o|nenhum\w*)\b)(?:(?!\bn[ãa]o\b)[^.;:])*?\b(?:aparece\w*|consta\w*|está|estão|há|(?:informad|citad|identificad)[oa]s?)\b(?:(?!\bn[ãa]o\b)[^.;:])*?"
+                       r"\bn(?:o|a|este|esta) (?P<it>texto|notícia|matéria|reportagem|artigo|trecho|arquivo|original)\b", re.I))
+
+
+def _idle(text: str, source: str | None) -> list[tuple[int, int]]:
+    """v0.54: where the "não" of a sentence says nothing of the facts. ``source`` is given for the candidate only; when the source itself speaks
+    of a text ("o texto do acordo cita o prazo"), "o texto não cita o prazo" is about it, and counts."""
+    spans = [m.span() for m in _DENIES_NOTHING.finditer(text)]
+    if source is not None:
+        spans += [m.span("no") for pattern in _REMARKS for m in pattern.finditer(text) if not contains_word(source, m["it"])]
+    return spans
+
+
+def _uses(led, category: str, source: str | None = None) -> list[tuple[str, str, list[str], set[str]]]:
+    """(label, sense, what it is said of, its sentence) of each marker of a category, and of the words that say the same without counting: nouns
+    and verbs, and what stands inside a quotation, which the ledger does not mark (v0.54: the summary may tell it without the marks)."""
     uses = []
     for entry in led.entries:
         text, around = entry.sentence.text, set(content_stems(entry.sentence.text))
-        uses += [(m.label, _sense(category, m.label, m.phrase), _said_of(text, m.start, m.end), around) for m in entry.markers if m.category == category]
+        idle = _idle(text, source) if category == "negation" else []
+        uses += [(m.label, _sense(category, m.label, m.phrase), _said_of(text, m.start, m.end), around)
+                 for m in entry.markers if m.category == category and not any(a <= m.start < b for a, b in idle)]
+        for quote in (s for s in entry.spans if s.type == "quote"):
+            at = quote.start - entry.sentence.start
+            uses += [("", _sense(category, m.label, m.phrase), _said_of(text, at + m.start, at + m.end), around)
+                     for m in signals.markers(text[at:at + quote.end - quote.start]) if m.category == category]
         if category == "modality":
             for sense, pattern in (("forecast", _FORECAST), ("modality.possibility", _POSSIBLE)):
                 uses += [("", sense, _said_of(text, m.start(), m.end(), 8), around) for m in pattern.finditer(text)]
@@ -367,7 +392,7 @@ def _words_followed_their_clause(issues: list[dict], src, out) -> list[dict]:
                                for kept in sentences)
 
     def follows(category: str, label: str) -> bool:
-        ours, theirs = _uses(src, category), _uses(out, category)
+        ours, theirs = _uses(src, category), _uses(out, category, src.text)
         pairs: list[tuple[int, int]] = []                       # each word of the source answers for one of the text: like with like first
         for alike in (True, False):
             for j, (mine, sense, said, _) in enumerate(theirs):
@@ -438,7 +463,7 @@ def _said_and_denied(says: str, denies: str) -> list[tuple[str, str]]:
                 near = other[theirs[i - 3][0] if i > 2 else 0:theirs[min(len(theirs) - 1, i + 2)][0]]
                 # "a falta de argila" in both texts is what the claim is about, not a denial of it
                 own = {w.lower() for w in _CLAIM_WORD.findall(clause[no.end():])} - {"não", "nao", "nunca", "jamais", "nem", "sem"}
-                if any(m.group().lower() not in own for m in _ANY_DENIAL.finditer(near)) or _DENIES.search(head[-60:]) or _NOBODY.search(head):
+                if any(m.group().lower() not in own for m in _ANY_DENIAL.finditer(_DENIES_NOTHING.sub(" ", near))) or _DENIES.search(head[-60:]) or _NOBODY.search(head):
                     denied = True
                 else:
                     statement = other.strip()

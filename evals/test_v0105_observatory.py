@@ -115,7 +115,7 @@ class AfterV0105(unittest.TestCase):
 
     def test_dated_vocabularies_are_shown_apart_from_present_use(self):
         atlas = obs.context_studio("2026-12-24")["atlas"]
-        self.assertEqual([d["year"] for d in atlas["dated"]], [1853, 1889, 1898, 1928])
+        self.assertEqual([d["year"] for d in atlas["dated"]], [1853, 1889, 1898, 1928, 1931])
         self.assertFalse({d["id"] for d in atlas["dated"]} & {s["id"] for s in atlas["sets"]})
         self.assertNotIn("cavalo-bom", [r["id"] for r in atlas["referents"]])
 

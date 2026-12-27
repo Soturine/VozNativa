@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.54.0rc1 — release candidate (2026-12-27; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.54/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Changed
+- `compare --shorten-request`: what the source says inside quotation marks explains a "não", a "deve" or a "pode" of the summary; a remark about the text itself ("o texto não informa o preço") is not a new denial; "não só" and "mais do que nunca" may leave without counting as a lost one. "Não só chegou" -> "não chegou" now fails.
+
+### Added
+- The project page and a short README in English, with new examples answered by the engine itself.
+- An Amazonian vocabulary of 1931 in the atlas (82 records, Amazonas and Pará), the first dated evidence after 1928.
+- `scripts/private_pilot.py`: measures private documents on the owner's machine, with the author's consent; only totals leave it.
+
+### Measured
+- 250 texts not used before, of four genres (news, science, essays, speeches), one summary and one message of each, written in real sessions: 75 of 493 shortened texts fail instead of 83, and no text fails only now. The eight texts no longer failing were read beside their sources.
+- None of the 1,480 planted alterations and none of the 62 claims turned by another model that 0.53 points out stops being pointed out. Comparisons without a requested cut are identical, and `compare` is not slower.
+- Requested summaries of essays fail far more often (23 of 79) than those of speeches (5 of 79); the causes have not been read yet.
+
 ## 0.53.0rc1 — release candidate (2026-12-27; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.53/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

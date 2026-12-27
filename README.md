@@ -4,7 +4,7 @@
 
 **Reescreve em português brasileiro sem mudar o que você disse.**
 
-[Ver funcionando](https://soturine.github.io/VozNativa/) | [Instalar](#instalar) | [Modos](#modos) | [O que faz](#o-que-faz) | [Por dentro](#por-dentro) | [Limites](#limites)
+[Read in English](README.EN.md) | [Ver funcionando](https://soturine.github.io/VozNativa/) | [Instalar](#instalar) | [Modos](#modos) | [O que faz](#o-que-faz) | [Por dentro](#por-dentro) | [Limites](#limites)
 
 <a href="https://soturine.github.io/VozNativa/"><img src="site/demonstracao.gif" width="820" alt="Um texto corporativo com duas fórmulas vazias. As fórmulas são riscadas e somem; a data, a negação e o valor ficam marcados e não mudam."></a>
 
@@ -157,7 +157,7 @@ A decisão central é não confiar no modelo para julgar o próprio trabalho. Um
 | ciclo de reescrita | [`voznativa/engine.py`](voznativa/engine.py) |
 | regras que o agente segue | [`SKILL.md`](SKILL.md) |
 
-O registro de corpora tem 48 fontes, 7 integradas à avaliação, cada uma com o que a licença permite fazer.
+O registro de corpora tem 49 fontes, 7 integradas à avaliação, cada uma com o que a licença permite fazer.
 
 ## Resultados
 
@@ -170,6 +170,9 @@ Cada versão fixa o plano e os critérios antes da mudança e é testada **uma v
 
 | Medida em texto novo | Antes | Depois | Versão |
 |---|---|---|---|
+| nome trocado por outro num resumo: a falha diz qual é o nome errado | 2 de 120 | 103 de 120 | [0.53](docs/releases/v0.53/AUDIT.md) |
+| afirmação da notícia que o resumo vira ao contrário, reprovada | 68 de 95 | 82 de 95 | [0.52](docs/releases/v0.52/AUDIT.md) |
+| resumos e e-mails da Skill que o verificador ainda reprovava, em outras 160 notícias | 49 de 232 | 44 de 232 | [0.51](docs/releases/v0.51/AUDIT.md) |
 | pedidos com pressa em que o agente usou a Skill | 104 de 128 | 117 de 128 | [0.50](docs/releases/v0.50/AUDIT.md) |
 | respostas da Skill que citavam status ou código de alerta | 96 de 144 | 1 de 144 | [0.49](docs/releases/v0.49/AUDIT.md) |
 | resumos e e-mails curtos da Skill que o verificador reprovava | 61 de 159 | 42 de 159 | [0.47](docs/releases/v0.47/AUDIT.md) |
@@ -196,7 +199,7 @@ Cada versão fixa o plano e os critérios antes da mudança e é testada **uma v
 
 São mais de 2.000 testes, conferidos em Linux e Windows com Python 3.11, 3.12 e 3.13. Toda correção entra com um teste que falhava antes dela.
 
-Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto. Isso mostra que o código faz o que promete, não que leitores preferem o resultado. O estado de cada promessa está na [matriz](docs/releases/v0.53/PROMISE_MATRIX.md).
+Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto. Isso mostra que o código faz o que promete, não que leitores preferem o resultado. O estado de cada promessa está na [matriz](docs/releases/v0.54/PROMISE_MATRIX.md).
 
 ## Limites
 
@@ -208,7 +211,7 @@ Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto
 - **Não remove marca d'água estatística** nem diz que um texto não tem.
 - **PDF** não tem OCR nem edição de layout. **Word** cobre parágrafos de texto; tabelas, notas e revisões ficam intactas.
 
-**Estado:** `0.53.0rc1`, candidata a versão final. A última estável é a `0.10.0`. Para a 1.0 faltam duas coisas que código não resolve: [revisão humana cega](docs/releases/v0.39/HUMAN_REVIEW.md) e um conjunto de teste escrito por alguém de fora.
+**Estado:** `0.54.0rc1`, candidata a versão final. A última estável é a `0.10.0`. Para a 1.0 faltam duas coisas que código não resolve: [revisão humana cega](docs/releases/v0.39/HUMAN_REVIEW.md) e um conjunto de teste escrito por alguém de fora.
 
 ## Contribuir
 

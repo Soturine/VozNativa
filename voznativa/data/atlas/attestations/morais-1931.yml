@@ -1,0 +1,347 @@
+# Attestation set (v0.54, H3): regional vocabulary of the Amazon recorded in 1931. Same rules as beaurepaire-rohan-1889.yml.
+# Read on 2026-12-27 in one copy, the Senate reissue of 2013, whose text is clean; an entry is here only when it reads whole:
+# - https://www2.senado.leg.br/bdsf/item/id/539473 (volume 175 of the Edições do Senado Federal, 001035140.pdf)
+# The author died in 1941: public domain in Brazil (70 years after death). Only facts are taken: the reissue reserves its own rights.
+# The senses are written by this project in present-day Portuguese; the text of the work is not copied. A referent also
+# recorded in another dated set keeps its id and wording, so the same thing can be followed from one date to the other.
+# What a record says: this form, with this sense, was noted for this place at this date. Never frequency, exclusivity or
+# present use: share and count are null, and ``suggest`` abstains by design. Left out: plants, animals of the wild (but not
+# the mosquito and the wasp of daily life), peoples, biographies, and terms that name or judge people by race, sex or body.
+schema_version: 1
+kind: voznativa.attestation_set
+id: morais-1931
+source:
+  id: morais-1931
+  citation: "MORAIS, Raimundo. O meu dicionário de cousas da Amazônia. 1931. Reedição: Brasília: Senado Federal, 2013 (Edições do Senado Federal, v. 175)."
+  url: "https://www2.senado.leg.br/bdsf/item/id/539473"
+  licence: "public domain in Brazil (the author died in 1941)"
+  accessed: "2026-12-27"
+  verification: VERBATIM_TEXT
+study:
+  question: "vocabulário da Amazônia, com frases de exemplo do próprio autor"
+  referent: "vocabulário regional registrado em 1931 (um sentido por referente)"
+  referent_id: vocabulario-regional-1931
+  function: lexical
+  modality: written
+  genre_channel: "registro lexicográfico"
+  period: {kind: published, from: 1931, to: 1931, note: "o uso registrado pode ser anterior; a obra não data cada vocábulo"}
+  population: "vocábulos que o autor atribuiu à planície amazônica; sem amostra e sem contagem"
+  limitations:
+    - "registro de um escritor, não amostra: não há frequência"
+    - "a marca de lugar não é exclusividade: várias formas são de uso geral no Brasil"
+    - "o autor fala da planície amazônica sem separar os estados: o registro vale para AM e PA, os dois que ele descreve; só PA quando o verbete cita Belém ou o Pará"
+    - "lida em uma reedição só, de 2013, com a grafia atualizada: a grafia não é a de 1931"
+    - "entraram apenas verbetes legíveis por inteiro"
+evidence_level: E1
+review_status: not_reviewed_by_speakers
+rights: {facts_and_counts: cite, text: not_copied}
+referents:
+  - id: quinta-perto-da-cidade
+    referent: "pequena propriedade nas vizinhanças de cidade ou vila"
+    other_senses: [rocinha]
+    forms:
+      - {form: rocinha, states: [PA], entry: Rocinha}
+      - {form: chácara, states: [PA], entry: Chácara}
+  - id: sem-sorte-na-caca-ou-pesca
+    referent: "infeliz, em especial quem volta da caça ou da pesca sem nada; também indolente"
+    forms:
+      - {form: panema, states: [AM, PA], entry: Panema}
+  - id: arrebentar-estalar
+    referent: "arrebentar, estalar"
+    forms:
+      - {form: espocar, states: [AM, PA], entry: Espocar}
+  - id: trabalho-em-ajuda-mutua
+    referent: "ajuda que pequenos agricultores se prestam em plantio, colheita ou roçado"
+    forms:
+      - {form: putirum, states: [AM, PA], entry: Putirum}
+  - id: rio-pequeno-navegavel
+    referent: "rio pequeno ou riacho navegável; canal estreito entre ilhas"
+    forms:
+      - {form: igarapé, states: [AM, PA], entry: Igarapé}
+  - id: mata-alagada
+    referent: "pântano coberto de mata"
+    forms:
+      - {form: igapó, states: [AM, PA], entry: Igapó}
+  - id: pedaco-pequeno
+    referent: "pedaço, bocado"
+    other_senses: [tico]
+    forms:
+      - {form: tico, states: [AM, PA], entry: Tico}
+      - {form: naco, states: [AM, PA], entry: Naco}
+  - id: briga-desordem
+    referent: "briga forte, desordem"
+    forms:
+      - {form: fuzuê, states: [AM, PA], entry: Fuzuê}
+      - {form: salseiro, states: [AM, PA], entry: Salseiro}
+  - id: surra
+    referent: "surra"
+    other_senses: [pisa, esfrega]
+    forms:
+      - {form: pisa, states: [AM, PA], entry: Pisa}
+      - {form: esfrega, states: [AM, PA], entry: Esfrega}
+  - id: avarento
+    referent: "avarento"
+    forms:
+      - {form: forreta, states: [AM, PA], entry: Forreta}
+      - {form: sovina, states: [AM, PA], entry: Sovina}
+  - id: menino-ou-rapaz
+    referent: "menino, rapaz"
+    forms:
+      - {form: curumim, states: [AM, PA], entry: Curumim}
+      - {form: guri, states: [AM, PA], entry: Guri}
+  - id: homonimo-de-prenome
+    referent: "quem tem o mesmo prenome que outra pessoa; xará"
+    forms:
+      - {form: xera, states: [AM, PA], entry: Xera}
+  - id: braco-de-rio-que-volta-ao-mesmo-rio
+    referent: "braço de rio que sai do rio e volta a ele mais abaixo, em geral contornando uma ilha"
+    other_senses: [paraná]
+    forms:
+      - {form: paraná, states: [AM, PA], entry: Paraná}
+  - id: canal-entre-dois-rios-ou-lagos
+    referent: "canal que liga dois rios, dois lagos ou um afluente ao rio em que ele deságua"
+    other_senses: [furo]
+    forms:
+      - {form: furo, states: [AM, PA], entry: Furo}
+  - id: caminho-por-terra-entre-dois-rios
+    referent: "caminho aberto na mata para passar de um rio a outro ou contornar uma cachoeira"
+    other_senses: [varadouro]
+    forms:
+      - {form: varadouro, states: [AM, PA], entry: Varadouro}
+  - id: faixa-seca-entre-alagados
+    referent: "faixa de terra seca que liga dois lugares enxutos no meio de terreno alagado"
+    other_senses: [teso]
+    forms:
+      - {form: teso, states: [AM, PA], entry: Teso}
+  - id: trecho-reto-de-rio
+    referent: "trecho reto de rio, entre duas curvas"
+    other_senses: [estirão]
+    forms:
+      - {form: estirão, states: [AM, PA], entry: Estirão}
+  - id: agitacao-forte-das-aguas
+    referent: "agitação forte das águas do rio, com ondas"
+    other_senses: [banzeiro]
+    forms:
+      - {form: banzeiro, states: [AM, PA], entry: Banzeiro}
+  - id: onda-miuda-de-rio
+    referent: "agitação leve das águas, onda pequena"
+    other_senses: [maresia]
+    forms:
+      - {form: maresia, states: [AM, PA], entry: Maresia}
+  - id: boiar-a-tona
+    referent: "estado do que vai boiando, levado pela água"
+    forms:
+      - {form: bubuia, states: [AM, PA], entry: Bubuia}
+  - id: subida-dos-peixes-para-a-desova
+    referent: "cardume que sai dos lagos na cheia e sobe o rio para desovar"
+    other_senses: [piracema]
+    forms:
+      - {form: piracema, states: [AM, PA], entry: Piracema}
+  - id: mato-novo-no-lugar-do-derrubado
+    referent: "mato novo que cresce onde a floresta foi derrubada"
+    other_senses: [capoeira]
+    forms:
+      - {form: capoeira, states: [AM, PA], entry: Capoeira}
+  - id: canoa-pequena-a-remo
+    referent: "canoa pequena, a remo, para poucas pessoas"
+    other_senses: [montaria]
+    forms:
+      - {form: montaria, states: [AM, PA], entry: Montaria}
+  - id: canoa-grande-a-remo
+    referent: "canoa grande, maior que a de uso diário"
+    forms:
+      - {form: igarité, states: [AM, PA], entry: Igarité}
+  - id: barco-que-vende-pelo-rio
+    referent: "barco de comércio que vende de porto em porto pelo rio"
+    other_senses: [regatão]
+    forms:
+      - {form: regatão, states: [AM, PA], entry: Regatão}
+  - id: remo-que-serve-de-leme
+    referent: "remo usado como leme na popa da canoa"
+    forms:
+      - {form: jacumã, states: [AM, PA], entry: Jacumã}
+  - id: piloto-de-canoa
+    referent: "quem dirige a canoa com o remo da popa"
+    forms:
+      - {form: jacumaúba, states: [AM, PA], entry: Jacumaúba}
+  - id: vara-de-canoa
+    referent: "vara para empurrar ou amarrar a canoa, ou para esticar a vela"
+    forms:
+      - {form: mará, states: [AM, PA], entry: Mará}
+  - id: curral-de-pegar-peixe
+    referent: "cercado de varas e talas para apanhar peixe na beira da água"
+    forms:
+      - {form: cacuri, states: [AM, PA], entry: Cacuri}
+  - id: estrado-para-o-gado-na-cheia
+    referent: "estrado alto de madeira onde o gado fica durante a cheia"
+    other_senses: [maromba]
+    forms:
+      - {form: maromba, states: [AM, PA], entry: Maromba}
+  - id: estrado-alto-para-guardar-coisas
+    referent: "estrado de madeira acima do chão, para guardar mantimentos ou plantar canteiros"
+    forms:
+      - {form: jirau, states: [AM, PA], entry: Jirau}
+  - id: laco-para-subir-em-palmeira
+    referent: "laço de fibra que se prende nos pés para subir em palmeira"
+    forms:
+      - {form: peconha, states: [AM, PA], entry: Peconha}
+  - id: cesto-de-talas-para-farinha
+    referent: "cesto de talas de palmeira, usado para levar e medir farinha"
+    forms:
+      - {form: paneiro, states: [AM, PA], entry: Paneiro}
+  - id: espremedor-de-massa-de-mandioca
+    referent: "cilindro trançado de talas que se estica para espremer a massa de mandioca"
+    forms:
+      - {form: tipiti, states: [AM, PA], entry: Tipiti}
+  - id: peneira-de-talas
+    referent: "peneira de talas para coar açaí, bacaba ou mandioca"
+    forms:
+      - {form: urupema, states: [AM, PA], entry: Urupema}
+      - {form: gurupema, states: [PA], entry: Urupema}
+  - id: esteira-de-talas-ou-palha
+    referent: "esteira de palha, tábua ou talas"
+    forms:
+      - {form: tupé, states: [AM, PA], entry: Tupé}
+  - id: fogao-de-tres-pedras
+    referent: "fogão feito de três pedras ou bolas de barro que sustentam a panela"
+    forms:
+      - {form: tacuruá, states: [AM, PA], entry: Tacuruá}
+  - id: vasilha-de-cuia-para-agua
+    referent: "cuia inteira, furada em cima, para levar ou guardar água"
+    forms:
+      - {form: cuiambuca, states: [AM, PA], entry: Cuiambuca}
+      - {form: jamaru, states: [AM, PA], entry: Jamaru}
+  - id: balanco-de-bebe
+    referent: "aro de cipó forrado de pano, pendurado no teto, em que o bebê fica sentado e se balança"
+    forms:
+      - {form: macuru, states: [AM, PA], entry: Macuru}
+  - id: gancho-de-armar-rede
+    referent: "gancho de ferro na parede para armar rede"
+    other_senses: [escápula]
+    forms:
+      - {form: escápula, states: [AM, PA], entry: Escápula}
+  - id: varanda-de-casa-do-interior
+    referent: "varanda ou alpendre de casa do interior"
+    other_senses: [copiar]
+    forms:
+      - {form: copiar, states: [AM, PA], entry: Copiar}
+  - id: esquina
+    referent: "esquina de rua"
+    other_senses: [canto]
+    forms:
+      - {form: canto, states: [AM, PA], entry: Canto}
+  - id: mercearia
+    referent: "mercearia, casa que vende a retalho"
+    other_senses: [taberna]
+    forms:
+      - {form: taberna, states: [AM, PA], entry: Taberna}
+  - id: fosforo
+    referent: "fósforo"
+    other_senses: [palito]
+    forms:
+      - {form: palito, states: [AM, PA], entry: Palito}
+  - id: pertences-de-casa
+    referent: "os pertences de uma pessoa"
+    forms:
+      - {form: teréns, states: [AM, PA], entry: Teréns}
+  - id: lama-fina
+    referent: "lama fina deixada pelos rios"
+    forms:
+      - {form: tijuco, states: [AM, PA], entry: Tijuco}
+  - id: fuligem
+    referent: "fuligem"
+    forms:
+      - {form: taticumã, states: [AM, PA], entry: Taticumã}
+  - id: bebida-de-farinha-e-agua
+    referent: "bebida de farinha de mandioca com água e açúcar"
+    forms:
+      - {form: chibé, states: [AM, PA], entry: Chibé}
+      - {form: tiquara, states: [AM, PA], entry: Tiquara}
+  - id: caldo-de-mandioca-temperado
+    referent: "caldo tirado da mandioca, fervido e usado para cozinhar caça e peixe"
+    forms:
+      - {form: tucupi, states: [AM, PA], entry: Tucupi}
+  - id: goma-quente-com-camarao
+    referent: "goma de tapioca com caldo de mandioca, camarão e pimenta, servida quente em cuia"
+    forms:
+      - {form: tacacá, states: [AM, PA], entry: Tacacá}
+  - id: cozido-de-folha-de-mandioca
+    referent: "cozido demorado de folhas de mandioca com carne ou peixe"
+    forms:
+      - {form: maniçoba, states: [AM, PA], entry: Maniçoba}
+  - id: pequeno-miudo
+    referent: "pequeno, miúdo"
+    forms:
+      - {form: jito, states: [AM, PA], entry: Jito}
+      - {form: pequetito, states: [AM, PA], entry: Pequetito}
+  - id: ansioso-por-ver-alguem
+    referent: "inquieto, impaciente, com vontade de ver alguém"
+    forms:
+      - {form: cuíra, states: [AM, PA], entry: Cuíra}
+  - id: indisposto-antes-da-doenca
+    referent: "indisposto, com jeito de quem vai adoecer"
+    forms:
+      - {form: malacafento, states: [AM, PA], entry: Malacafento}
+  - id: desmaio
+    referent: "desmaio, vertigem"
+    other_senses: [faniquito]
+    forms:
+      - {form: vágado, states: [AM, PA], entry: Vágado}
+      - {form: faniquito, states: [AM, PA], entry: Faniquito}
+  - id: dar-a-luz
+    referent: "dar à luz"
+    other_senses: [descansar]
+    forms:
+      - {form: descansar, states: [AM, PA], entry: Descansar}
+  - id: convencido-que-conta-vantagem
+    referent: "quem conta vantagem de si mesmo"
+    forms:
+      - {form: pávulo, states: [AM, PA], entry: Pávulo}
+  - id: zombar
+    referent: "zombar, caçoar"
+    forms:
+      - {form: mangar, states: [AM, PA], entry: Mangar}
+  - id: fazer-intriga
+    referent: "fazer intriga, contar mentira de alguém"
+    forms:
+      - {form: fuxicar, states: [AM, PA], entry: Fuxicar}
+  - id: dinheiro
+    referent: "dinheiro"
+    other_senses: [arame, cobre]
+    forms:
+      - {form: arame, states: [AM, PA], entry: Arame}
+      - {form: cobre, states: [AM, PA], entry: Cobre}
+      - {form: xeta, states: [AM, PA], entry: Xeta}
+  - id: sem-dinheiro
+    referent: "falta de dinheiro"
+    other_senses: [pindaíba]
+    forms:
+      - {form: pindaíba, states: [AM, PA], entry: Pindaíba}
+  - id: repreensao
+    referent: "repreensão, bronca"
+    other_senses: [carão, sabão]
+    forms:
+      - {form: carão, states: [AM, PA], entry: Carão}
+      - {form: sabão, states: [AM, PA], entry: Sabão}
+      - {form: reboldosa, states: [AM, PA], entry: Reboldosa}
+  - id: clarear-roupa-ao-sol
+    referent: "pôr a roupa lavada ao sol para clarear"
+    forms:
+      - {form: coarar, states: [AM, PA], entry: Coarar}
+  - id: mosquito
+    referent: "mosquito"
+    forms:
+      - {form: carapanã, states: [AM, PA], entry: Carapanã}
+  - id: vespa
+    referent: "vespa"
+    forms:
+      - {form: caba, states: [AM, PA], entry: Caba}
+  - id: muito-mosquito
+    referent: "grande quantidade de mosquitos"
+    other_senses: [praga]
+    forms:
+      - {form: praga, states: [AM, PA], entry: Praga}
+  - id: despedida-ate-logo
+    referent: "até logo, em despedida"
+    forms:
+      - {form: até curi, states: [AM, PA], entry: Curi}
