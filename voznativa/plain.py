@@ -70,6 +70,7 @@ _WHAT = {
     "qualifier_changed": "uma qualidade virou a oposta",
     "negation_role_changed": "o \"não\" mudou de função",
     "negation_head_changed": "mudou o \"não\" ao lado de outra palavra negativa",
+    "name_traded": "nome que pode estar no lugar de outro",
     "role_or_order_swapped": "pode ter mudado quem faz o quê, ou o que vem antes",
     "relation_changed": "mudou a ligação entre os fatos",
     "relation_invented": "entrou uma ligação de causa que o original não faz",
@@ -101,7 +102,7 @@ _WHAT = {
     "paragraphs_changed": "mudou o número de parágrafos",
 }
 # The order of the second list: first what most often hides a change of fact, last what a rewriting always sets off.
-_ORDER = ("attribution", "agent", "fact", "event", "closed", "lookalike", "recipient", "referent", "relation", "modality", "negation", "causality", "commitment", "span_added",
+_ORDER = ("name", "attribution", "agent", "fact", "event", "closed", "lookalike", "recipient", "referent", "relation", "modality", "negation", "causality", "commitment", "span_added",
           "qualifier", "condition", "quantifier", "tense", "role", "possible_addition")
 _ONLY_NAMED = {"span_missing", "span_added", "span_repeated"}
 _QUOTATION = {"span_missing": "no original", "span_added": "no texto"}
@@ -134,8 +135,14 @@ def _quoted(text: str, around: str = "", other: str = "") -> str:
     return text if whole else f'"{text}"'
 
 
+_TRADED = {"office": 'no original, "{office}" não é {name}, e sim {other}', "around": "o original diz isto de {other}, e aqui está {name}",
+           "sentence": "{name} e {other} podem ter trocado de lugar"}
+
+
 def _what(issue: dict) -> str:
     code = issue["code"]
+    if code == "name_traded":
+        return _TRADED[issue["how"]].format(**issue)
     if code in _WHAT:
         fields = {k: (f"{v:.0%}" if k == "ratio" else _quoted(v)) for k, v in issue.items() if isinstance(v, (str, int, float))}
         try:
