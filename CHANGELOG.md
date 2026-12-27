@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.55.0rc1 — release candidate (2026-12-27; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.55/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Changed
+- `pdf extract` reads a PDF by the place of its letters, with the optional `pypdfium2`: running heads, page numbers and line numbers go to `set_aside`, tables to `protected` with a marker in the text, a paragraph cut by a page or a figure is whole again, and a word broken at the end of a line is joined. Without `pypdfium2` the old reading still works and the report says what it cannot see.
+- A narrow column pasted from a PDF is no longer taken for verse, which switched the correction off.
+
+### Added
+- `diagnose` suggests the right form of "superior à 20 kg", "à essa oficina", "à serem trocadas", "de 1912 à 1916" and "compra-la", and asks about "à moradores". Nothing of this is corrected without the person.
+
+### Fixed
+- "A solda os une" was told to take an "s". `compare` read "à uma oficina" as an hour.
+
+### Measured
+- 60 articles not used before, with the web page of the same article as the answer: 3,005 of 3,184 paragraphs come out whole instead of 2,493, and 6 of 692 table rows sit in the text to correct instead of 596. No letter read is lost, and reading is faster.
+- Correcting the crase and the accent automatically failed twice: 11 of 150 wrong, then 5 of 150 on other texts, against a limit of 2%. The automatic correction left the product. As suggestions, 222 of the 228 read are right.
+
 ## 0.54.0rc1 — release candidate (2026-12-27; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.54/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

@@ -22,20 +22,7 @@
 
 ## Onde parou (27/12/2026)
 
-Código, testes e plano prontos. **Próximo passo:** a conferência do [PLAN.md](PLAN.md#conferência), com o código já commitado. As pastas são `v055-pdfconf` e `v055-accconf`, na evidência fora do Git; `../v055-old` é a `0.54.0rc1`:
-
-```
-python -X utf8 scripts/experiments/v055_pdf_pairs.py collect --dir ../v012-integral-evidence/v055-pdfconf --take 60
-python -X utf8 scripts/experiments/v055_pdf_pairs.py measure --src ../v055-old --dir ../v012-integral-evidence/v055-pdfconf --out ../v012-integral-evidence/v055-pdfconf/old.json
-python -X utf8 scripts/experiments/v055_pdf_pairs.py measure --src . --dir ../v012-integral-evidence/v055-pdfconf --out ../v012-integral-evidence/v055-pdfconf/new.json
-python -X utf8 scripts/experiments/v055_pdf_pairs.py findings --old-src ../v055-old --dir ../v012-integral-evidence/v055-pdfconf
-python -X utf8 scripts/experiments/v055_accents.py collect --dir ../v012-integral-evidence/v055-accconf
-python -X utf8 scripts/experiments/v055_accents.py measure --src ../v055-old --name old --share 8 --dir ../v012-integral-evidence/v055-accconf
-python -X utf8 scripts/experiments/v055_accents.py measure --src . --name new --share 8 --dir ../v012-integral-evidence/v055-accconf
-python -X utf8 scripts/experiments/v055_accents.py sample --dir ../v012-integral-evidence/v055-accconf
-```
-
-A coleta continua de onde parou. O `--share` só escolhe quantas páginas são diagnosticadas; se faltarem casos para encher a amostra, diminuir o número.
+O PDF passou. A correção automática de crase e acento reprovou duas vezes e virou sugestão. **Próximo passo:** a qualificação final (E1). As rodadas seguintes já estão abertas em `evolution/v0.56` (outra língua, resposta que nega a comparação) e `evolution/v0.57` (concordância e "devido as").
 
 ## Estados
 
@@ -45,8 +32,8 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
-| PDF1 | P0 | `pdf extract` separa cabeçalho, número de linha e tabela do texto, e une o parágrafo que a página cortou | em conferência | [PLAN.md](PLAN.md) |
-| N21 | P1 | crase e acento que sobram ou faltam no texto acadêmico | em conferência | [PLAN.md](PLAN.md) |
+| PDF1 | P0 | `pdf extract` separa cabeçalho, número de linha e tabela do texto, e une o parágrafo que a página cortou | DONE | [PLAN.md](PLAN.md#resultado-do-pdf-e32273c-passou) |
+| N21 | P1 | crase e acento que sobram ou faltam no texto acadêmico | DONE, só como sugestão | [PLAN.md](PLAN.md#segunda-tentativa) |
 | N9 | P1 | algumas respostas comparam e ainda escrevem "não comparei com o original" | READY, alvo da v0.56 | recontado com busca mais estreita: 124 de 2.061 sessões que compararam; em 108 a comparação foi o último passo, então a frase é falsa. A própria Skill ensina a frase |
 | H1b | P1 | pacote da revisão cega com 30 pares ou mais (o atual tem 18) | READY, depois do N9 | [HUMAN_REVIEW.md](../v0.39/HUMAN_REVIEW.md) |
 | N22 | P1 | original com trechos em outra língua: o resumo traduz, e a data, o número ou o "não" traduzido parece inventado | READY | causas lidas nos 23 ensaios que reprovam na [v0.54](../v0.54/PLAN.md#resultado-c65a6ba-passou): a maioria cita blogs em inglês, espanhol ou eslovaco. Não é do gênero ensaio |
@@ -61,10 +48,13 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.39/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
 | H3 | P2 | conversa, DF e vocabulário de 1932 a 1993 | BLOCKED (fonte) | [SOURCES](../v0.54/SOURCES.md) |
-| E1 | P0 | qualificação final, uma CI manual, merge | depende do PDF1 e do N21 | |
+| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
 
 ## Log
 
 - 27/12/2026: rodada aberta sobre o registro da v0.54, `29235fa`. Os alvos saíram da medição privada, e nada dos documentos entra aqui.
 - 27/12/2026: três leitores de PDF comparados; `pypdfium2` escolhido pela qualidade e pela licença.
 - 27/12/2026: a checagem "a correção passa no próprio `compare`" achou um defeito de fora do alvo: "à uma oficina" era lida como uma hora. Corrigido antes do plano.
+- 27/12/2026: conferência do PDF, 60 artigos novos: passou. A primeira leitura não valeu, porque comparou uma versão com ela mesma, e foi refeita.
+- 27/12/2026: um artigo colhido para a v0.56 parava a leitura com erro; corrigido aqui, com o mesmo resultado nos 60.
+- 27/12/2026: crase e acento reprovaram no critério 7 (11 de 150 erradas), e de novo na segunda tentativa (5 de 150). A correção automática nova saiu; ficou a sugestão.

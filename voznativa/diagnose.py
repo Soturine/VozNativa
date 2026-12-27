@@ -517,7 +517,7 @@ _TIME_AHEAD = re.compile(r"\s*(?:(?:bom|certo|longo)\s+tempo|tempo)\b|\s*(?:mil\
 _FRENCH_YEARS = re.compile(r"\s*(?:ans|mois|jours|heures|euros)\b")
 _MONTH_AHEAD = re.compile(r"\s*(?:º\s*)?de\s+(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\b", re.I)
 _DATE_BEHIND = re.compile(r"\d(?:º|ª)?(?:\s+de\s+[^\W\d_]+)?(?:\s+de\s+\d{4})?\s*$")
-_FROM_THE = re.compile(r"\bda\s+(?:[^\W\d_]+\s+)?\d+\s*$", re.I)
+_FROM_THE = re.compile(r"\bda\s+(?:[^\W\d_]+\s+)?\d+(?:[.,]\d+)?\s*$", re.I)
 # A number may stand for a feminine noun left unsaid ("a carreira 784 e à 786", "promovido à 3. Liga", "vinculado à 15a. Região"). It is
 # certain only when it ends a range ("de 1912 à 1916"), carries a unit or a plural noun ("à 300 cópias"), or is a year.
 _ORDINAL_AHEAD = re.compile(r"\s*(?:ª|º(?!\s?C\b)|a\b)")
@@ -1107,11 +1107,10 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                 out.append(_d("literary_license" if artistic else "possible_contextual_error", "crase", "minor", "medium", start,
                               start + len(grave), grave, f"'{m.group(0)}': {why_not}", "form only", "preserve" if artistic else "suggest"))
                 continue
-            if not artistic and _old_spelling_near(text, start):
-                out.append(_d("possible_contextual_error", "crase", "minor", "medium", start, start + len(grave), grave,
-                              f"'{m.group(0)}': {why}; the text has old spelling, so a person decides", "form only", "suggest", fix=fix))
-            else:
-                add("crase", start, start + len(grave), grave, f"'{m.group(0)}': {why}", fix)
+            # suggested, not corrected: in two conferences 11 of 150 and 5 of 150 of these were wrong, and the limit was 2%
+            there_is = "; 'há' if it means 'there is'" if (m.group("det") or "").lower() in ("um", "uma") else ""
+            out.append(_d("literary_license" if artistic else "possible_contextual_error", "crase", "minor", "medium", start, start + len(grave), grave,
+                          f"'{m.group(0)}': {why}{there_is}", "form only", "preserve" if artistic else "suggest", **({} if artistic else {"fix": fix})))
         for m in _CRASE_PLURAL.finditer(s.text):
             if m.group("word") in _TIME_WORDS:
                 out.append(_d("literary_license" if artistic else "possible_contextual_error", "crase", "minor", "medium", s.start + m.start(),
@@ -1133,15 +1132,10 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                               start + len(stem), stem, f"'{m.group(0)}': an order ('{stem}-o') or an infinitive that lost its accent", "form only",
                               "preserve" if artistic else "suggest"))   # "por favor, reporte-los"
                 continue
-            if not artistic and _old_spelling_near(text, start):
-                out.append(_d("possible_contextual_error", "infinitive_accent", "minor", "medium", start, start + len(stem), stem,
-                              f"'{m.group(0)}': today '{fix}' (the text has old spelling, so a person decides)", "form only", "suggest", fix=fix))
-            elif not artistic and not _infinitive_expected(s.text[:m.start()]):
-                out.append(_d("possible_contextual_error", "infinitive_accent", "minor", "medium", start, start + len(stem), stem,
-                              f"'{m.group(0)}': '{fix}-lo' if it is the infinitive, '{stem}-o' if it is what someone does", "form only", "suggest"))
-            else:
-                add("infinitive_accent", start, start + len(stem), stem,
-                    f"'{m.group(0)}': an infinitive before '-lo' keeps its accent ('{fix}')", fix)
+            certain = _infinitive_expected(s.text[:m.start()])
+            why = f"an infinitive before '-lo' keeps its accent ('{fix}')" if certain else f"'{fix}-lo' if it is the infinitive, '{stem}-o' if it is what someone does"
+            out.append(_d("literary_license" if artistic else "possible_contextual_error", "infinitive_accent", "minor", "medium", start, start + len(stem),
+                          stem, f"'{m.group(0)}': {why}", "form only", "preserve" if artistic else "suggest", **({"fix": fix} if certain and not artistic else {})))
     return out
 
 

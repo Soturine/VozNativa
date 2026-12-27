@@ -38,12 +38,19 @@ def found(text, kind=None):
     return [d for d in diagnose(text)["diagnostics"] if kind in (None, d["type"])]
 
 
+def put_right(text):
+    """The text with the form each finding offers."""
+    for d in sorted((d for d in found(text) if d.get("fix")), key=lambda d: -d["start"]):
+        text = text[:d["start"]] + d["fix"] + text[d["end"]:]
+    return text
+
+
 class NoCraseBefore(unittest.TestCase):
     def test_defect_it_is_found_and_put_right(self):
         for text, right in NO_CRASE.items():
             with self.subTest(text):
                 self.assertEqual(["crase"], [d["type"] for d in found(text)])
-                self.assertIn(right, proofread(text, diagnose(text), "PROOFREAD")["text"])
+                self.assertIn(right, put_right(text))
 
     def test_one_slip_is_said_once(self):
         """"qualquer" ends like an infinitive, so the older crase rule sees it as well."""
@@ -60,7 +67,7 @@ class NoCraseBefore(unittest.TestCase):
         for text in ("O galpão foi cedido à moradores do bairro.", "O dano se deve à pressões do vento."):
             d, = found(text, "crase")
             self.assertEqual("suggest", d["action"], text)
-            self.assertEqual(text, proofread(text, diagnose(text), "PROOFREAD")["text"])
+            self.assertEqual(text, put_right(text))
 
     def test_a_quotation_is_not_corrected(self):
         text = 'Ela disse: "entreguei à essas moças o que era delas e fui embora".'
@@ -70,7 +77,7 @@ class NoCraseBefore(unittest.TestCase):
 class TheCorrectionPassesItsOwnGate(unittest.TestCase):
     def test_uma_after_a_wrong_accent_is_not_an_hour(self):
         for text in (*NO_CRASE, "O conserto levou à uma nova oficina.", "O aviso se refere à uma peça e a duas rodas."):
-            mended = proofread(text, diagnose(text), "PROOFREAD")["text"]
+            mended = put_right(text)
             self.assertNotEqual(text, mended)
             self.assertNotEqual("fail", compare(text, mended)["status"], text)
 
@@ -86,7 +93,7 @@ class AccentBeforeThePronoun(unittest.TestCase):
                             ("Foi difícil faze-lo caber.", "fazê-lo"), ("Convém mante-las secas.", "mantê-las")):
             d, = found(text)
             self.assertEqual("infinitive_accent", d["type"])
-            self.assertIn(right, proofread(text, diagnose(text), "PROOFREAD")["text"])
+            self.assertIn(right, put_right(text))
 
     def test_other_forms_need_no_accent(self):
         for text in ("Devemo-lo à paciência dela.", "Deixemo-la em paz.", "Vimo-lo ontem.", "Ela vai abri-lo amanhã.", "Ama-lo-á um dia.",
@@ -109,7 +116,7 @@ class SeenInOpenText(unittest.TestCase):
 
     def test_a_street_named_after_a_date_is_not_a_date(self):
         self.assertEqual([], found("Ela foi à 25 de Março comprar linha."))
-        self.assertIn("de 7 a 14 de maio", proofread(t := "A feira vai de 7 à 14 de maio.", diagnose(t), "PROOFREAD")["text"])
+        self.assertIn("de 7 a 14 de maio", put_right(t := "A feira vai de 7 à 14 de maio."))
 
     def test_the_page_left_out_after_a_page(self):
         self.assertEqual([], found("O molde está explicado da página 12 à 19 do caderno."))
@@ -123,6 +130,19 @@ class SeenInOpenText(unittest.TestCase):
     def test_an_order_is_not_an_infinitive(self):
         d, = found("Se achar defeitos, por favor, reporte-los ao mestre.")
         self.assertEqual(("infinitive_accent", "suggest", None), (d["type"], d["action"], d.get("fix")))
+
+
+class OnlySuggested(unittest.TestCase):
+    """Two conferences, 11 and 5 wrong of 150, against a limit of 2%: the right form is offered and the text stays as it is."""
+
+    def test_nothing_new_is_corrected_without_the_person(self):
+        for text in (*NO_CRASE, "É preciso compra-la antes da feira."):
+            self.assertEqual({"suggest"}, {d["action"] for d in found(text)}, text)
+            self.assertEqual(text, proofread(text, diagnose(text), "PROOFREAD")["text"])
+
+    def test_defect_seen_in_the_second_conference(self):
+        self.assertEqual([], found("O barco subiu da categoria 2.5 à 2.3 no outono."))
+        self.assertIn("há", found("Só à uma coisa a fazer: esperar.")[0]["message"])
 
 
 class SeenInTheFirstConference(unittest.TestCase):
@@ -139,7 +159,7 @@ class SeenInTheFirstConference(unittest.TestCase):
         for text, right in (("O forno funcionou de 1912 à 1916.", "de 1912 a 1916"), ("A feira vai de 22 de março à 11 de maio.", "março a 11 de maio"),
                             ("A vila fica à 95 km do porto.", "a 95 km"), ("A tiragem foi limitada à 300 cópias.", "a 300 cópias"),
                             ("As peças são anteriores à 2013.", "a 2013"), ("O ângulo é igual à 55°.", "a 55°")):
-            self.assertIn(right, proofread(text, diagnose(text), "PROOFREAD")["text"])
+            self.assertIn(right, put_right(text))
 
     def test_one_month_ago_asks_for_another_word(self):
         for text in ("Comprei o torno à um mês atrás.", "Uso esta bancada à um bom tempo.", "O forno desligou à 30 segundos."):
@@ -152,12 +172,12 @@ class SeenInTheFirstConference(unittest.TestCase):
     def test_what_someone_does_is_not_an_infinitive(self):
         for text in ("O ladrão prende o ferreiro no porão e maltrata-lo todo dia.", "O remédio é forte, Bruno toma-la e dorme.",
                      "O mestre encontra a mulher na oficina e chama-la para o almoço.", "Mas Rui a ignora-la o tempo todo."):
-            self.assertEqual({"suggest"}, {d["action"] for d in found(text, "infinitive_accent")}, text)
+            self.assertEqual([None], [d.get("fix") for d in found(text, "infinitive_accent")], text)
 
     def test_what_asks_for_an_infinitive_still_puts_it_right(self):
         for text in ("Quero apagar a conta e apaga-la de vez.", "Não consegui mais encontra-la.", "Teve que apaga-la ontem.", "É melhor guarda-la na caixa.",
                      "Ela voltou a chama-lo ontem.", "Basta guarda-la.", "Prometeu olha-los com calma."):
-            self.assertEqual({"auto_fix"}, {d["action"] for d in found(text, "infinitive_accent")}, text)
+            self.assertTrue(all(d.get("fix") for d in found(text, "infinitive_accent")) and found(text, "infinitive_accent"), text)
 
     def test_no_constant_of_the_module_is_defined_twice(self):
         import re

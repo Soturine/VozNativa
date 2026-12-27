@@ -108,6 +108,19 @@ Nos textos da primeira conferência, que agora são desenvolvimento, as 11 errad
 
 **Conferência:** `v055_accents.py collect --second`, com duas partes da Wikipédia que estas regras nunca leram, depois deste commit. Os critérios 7 a 10 e a amostra são os mesmos. Se falhar de novo, as correções automáticas de número e de infinitivo viram sugestão.
 
+**Resultado (`b5eb7dc`): reprovou de novo, por menos.** 13.972 parágrafos novos, 231 itens lidos. Evidência em `v055-accconf2`.
+
+| critério | limite | resultado | |
+|---|---|---|---|
+| 7. correções automáticas erradas | 2% | **5 de 150 (3,3%)** | **falhou** |
+| 8. sugestões erradas | 10% | 3 de 80 | passou |
+| 9. avisos de concordância perdidos que eram erro | 2 | 0 de 1 | passou |
+| 10. parágrafos corrigidos que o `compare` reprova | 0 | 0 de 150 | passou |
+
+As erradas: "da categoria 2.5 à 2.3", duas vezes, que estava certo; "só à uma coisa a fazer", duas vezes, que pedia "há"; e "compensada-lo", que não é infinitivo.
+
+**O que entra no produto.** Como o plano previa, nada disso corrige sozinho: vira sugestão, com a forma certa. A parte "à essa" e "à um" também passou do limite por conta própria, então vale para ela também. "À partir" e as outras regras antigas de crase continuam iguais. Na versão final, das 230 correções e sugestões lidas na segunda conferência, 222 são sugestões certas, 6 são sugestões erradas (2,6%) e 2 deixaram de sair.
+
 ## O que isso não prova
 
 - Os PDFs são de editora. Tese, relatório e manuscrito com número de linha só foram vistos no piloto privado e em páginas desenhadas para os testes.
