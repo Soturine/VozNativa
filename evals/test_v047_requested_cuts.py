@@ -47,10 +47,10 @@ class OneNewValue(unittest.TestCase):
         self.assertIn(("span_added", "9"), critical)
         self.assertFalse([c for c in critical if c[1] in ("Dalva", "Nogueira", "Conselho", "12 de março", "7h30")], critical)
 
-    def test_a_name_that_is_not_in_the_source_keeps_every_cut_a_failure(self):
+    def test_a_name_that_is_not_in_the_source_is_the_failure(self):  # up to v0.52, every cut was
         short = "A prefeitura abriu 340 vagas em creches na segunda-feira (4), segundo Norberto Quilante."
-        critical = found(compare(NEWS, short, omission_allowed=True), "critical")
-        self.assertTrue({"12 de março", "Conselho Tutelar"} & {c[1] for c in critical}, critical)
+        critical = set(found(compare(NEWS, short, omission_allowed=True), "critical"))
+        self.assertEqual(critical, {("span_added", "Norberto"), ("span_added", "Quilante")})
 
     def test_beside_something_new_a_value_said_once_more_may_stand_for_another(self):
         source = NEWS.replace("abriu 340 vagas", "abriu 340 vagas em 2023 e 410 em 2024,")
@@ -100,11 +100,15 @@ class TheSameNameInAnotherForm(unittest.TestCase):
                 self.assertEqual(report["status"], "review_required")
                 self.assertTrue([i for i in report["issues"] if i.get("text") == name and i["severity"] == "major" and i.get("rewording")])
 
-    def test_a_name_with_no_trace_in_the_source_does_not(self):
-        for short in ("O governador (RJ) recebeu 40 atletas.", "A PM acompanhou a visita de 40 atletas.", "O presidente do Peru recebeu 40 atletas.",
-                      "O técnico Carlos Ancelin acompanhou a visita de 40 atletas.", "O governador recebeu 40 atletas [Cargo], disse o Cargo."):
+    def test_a_name_with_no_trace_in_the_source_fails(self):  # up to v0.52, the failures were the cuts
+        for short, name in (("O governador (RJ) recebeu 40 atletas.", "RJ"), ("A PM acompanhou a visita de 40 atletas.", "PM"),
+                            ("O presidente do Peru recebeu 40 atletas.", "Peru"), ("O governador recebeu 40 atletas [Cargo], disse o Cargo.", "Cargo"),
+                            ("O técnico Carlos Ancelin acompanhou a visita de 40 atletas.", None)):
             with self.subTest(short):
-                self.assertTrue(self.cuts(short)[1])
+                report, cuts = self.cuts(short)
+                failed = [(i["code"], i["text"]) for i in report["issues"] if i["severity"] == "critical"]
+                self.assertEqual(report["status"], "fail")
+                self.assertTrue(cuts if name is None else ("span_added", name) in failed, failed)
 
 
 class WhatAValueIs(unittest.TestCase):
