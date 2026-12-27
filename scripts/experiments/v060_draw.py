@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -20,6 +21,7 @@ def main() -> int:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--texts", type=int, default=100)
     ap.add_argument("--seed", type=int, default=60)
+    ap.add_argument("--numbers", type=int, default=0, help="articles with this many different numbers, whoever they name (v0.63)")
     a = ap.parse_args()
     sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parents[1])]
     import v028_build_conference_corpora as voices
@@ -35,12 +37,15 @@ def main() -> int:
     rows = []
     for article in articles:
         text = real._passage(voices._paragraphs(article["content"]["rendered"]), 110, 300)
-        if text and len({m[0].split()[0] for m in NAME.finditer(text) if _kind(m[0], fold) == "person"}) >= 2:
+        if text and a.numbers:
+            if len(set(re.findall(r"\d+(?:[.,]\d+)*", text))) >= a.numbers:
+                rows.append((article["link"], text))
+        elif text and len({m[0].split()[0] for m in NAME.finditer(text) if _kind(m[0], fold) == "person"}) >= 2:
             rows.append((article["link"], text))
         if len(rows) == a.texts:
             break
-    print(len(articles), "articles never used;", len(rows), "with two people or more")
-    tasks = [{"id": f"{kind}-people-{n:03}", "kind": kind, "genre": "essay", "source": link, "request": asked[n % len(asked)], "text": text}
+    print(len(articles), "articles never used;", len(rows), "drawn")
+    tasks = [{"id": f"{kind}-{'numbers' if a.numbers else 'people'}-{n:03}", "kind": kind, "genre": "essay", "source": link, "request": asked[n % len(asked)], "text": text}
              for n, (link, text) in enumerate(rows) for kind, asked in ASKED_AGAIN.items()]
     a.out.mkdir(parents=True, exist_ok=True)
     (a.out / "tasks.json").write_text(json.dumps({"tasks": tasks}, ensure_ascii=False, indent=1), encoding="utf-8")
