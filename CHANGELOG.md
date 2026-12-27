@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.52.0rc1 — release candidate (2026-12-26; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.52/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `compare --shorten-request`: a text that denies what the source states ("será necessário" -> "não será necessário") or states what the source denies ("não podem ir" -> "podem ir") fails, with both sentences side by side. The markers used to be counted, and the "não" that left with the clauses cut hid the one that came in.
+- 480 news items no round had read, collected for the conferences (`evals/v052/`, manifest only).
+
+### Measured
+- 160 news items not used before, one summary and one e-mail of each, written in real sessions. A claim turned into its contrary by another model fails in 82 of 95 texts instead of 68; a planted "não", in 393 of 425 instead of 330; a removed one, in 70 of 102 instead of 46.
+- One faithful text of 243 fails only now: "não entendem tanto quanto imaginavam" -> "entendem menos do que imaginavam".
+- No failure is lost, and comparisons without a requested cut are identical. `compare` takes 6% longer on shortened texts.
+
 ## 0.51.0rc1 — release candidate (2026-12-26; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.51/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

@@ -53,6 +53,24 @@ Quase não restavam notícias sem uso. `scripts/v052_build_conference_corpora.py
 
 Se um critério falhar, a regra sai ou tem uma segunda tentativa, com textos novos.
 
+## Resultado (`ca93800`): passou
+
+320 sessões, todas com texto; 243 ficaram mais curtos que a notícia, e a versão de hoje passa 200 deles.
+
+| critério | 0.51 | nova | limite | |
+|---|---|---|---|---|
+| 1. "não" posto (425) | 78% | 92% | ≥ 80% | passou |
+| 1. "não" tirado (102) | 45% | 69% | ≥ 62% | passou |
+| 2. negações escritas pelo modelo (95) | 72% | 86% | ≥ 62% e +8 pontos | passou |
+| 3. textos certos reprovados só pela nova (243) | — | 1 (0,4%) | ≤ 1,5% | passou |
+| 4. falhas de hoje que somem | — | 0 | 0 | passou |
+| 5. sem pedido de corte (320 textos, 1.816 alterações) | — | relatórios iguais | iguais | passou |
+| 6. tempo, melhor de cinco | 24,9 s | 26,5 s (6% a mais) | ≤ 15% a mais | passou |
+
+O texto certo que só a nova reprova: a notícia diz que os pesquisadores "não entendem tanto quanto imaginavam", e o e-mail, que "entendem menos do que imaginavam". A regra não sabe que as duas dizem o mesmo.
+
+A 0.51 já ia melhor nesta conferência do que no desenvolvimento, e por isso o que conta é a diferença entre as colunas. Os critérios foram lidos por `scripts/experiments/v052_inverted_claims.py`, escrito com as sessões em andamento, a partir do que este plano já dizia.
+
 ## O que isso não prova
 
 - São notícias, e um só modelo escreveu as sessões e as inversões.
