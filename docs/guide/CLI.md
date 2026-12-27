@@ -21,8 +21,9 @@ positional arguments:
                         validate a pack file against the contract; exit 1 when a pack is invalid
     knowledge           Linguistic Knowledge Registry: entries and sources (nature, licence,
                         access), what a text would retrieve and why; reference only, never a gate
-    pdf                 PDF (optional dependency pypdf): traceable text extraction with protected
-                        equations/code, and annotated copies; no editing of the PDF itself
+    pdf                 PDF (optional: pypdfium2 to read, pypdf to annotate): traceable text
+                        extraction with protected equations/code, and annotated copies; no editing
+                        of the PDF itself
     config              effective rewrite configuration: value and source of each option (flag >
                         project .voznativa.toml > user file > default); writes nothing
     demo                offline tour of compare, plan and diagnose on bundled texts (no model, no
