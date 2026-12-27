@@ -55,7 +55,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | D2 | — | `compare` de `deadd4c` | não adotado | recomendação da v0.39 mantida |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.39/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #177 8/8; PR #55; merge `5990f4e`; tag e pre-release `v0.54.0rc1` |
 
 ## Log
 
@@ -65,3 +65,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 27/12/2026: site em duas línguas, com um `app.js` só; ferramenta do piloto privado, que só mostra totais; nova busca de fontes.
 - 27/12/2026: conferência de `c65a6ba`, 500 sessões sobre 250 textos novos de quatro gêneros: passou nos seis critérios. A primeira leitura do relatório não valeu, por um erro do programa que lê, e foi refeita.
 - 27/12/2026: CI manual [#177](https://github.com/Soturine/VozNativa/actions/runs/52079378348) sobre `88cfbc9`: 8 de 8. Suíte local: 2.234 testes, 4 pulados.
+- 27/12/2026: PR #55 integrado em `5990f4e`; tag e pre-release `v0.54.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.55 continua em `evolution/v0.55`: PDF e acento do texto acadêmico.
