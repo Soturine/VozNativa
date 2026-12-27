@@ -91,14 +91,14 @@ def draw(count: int, exclude: list[Path], seed: int, out: Path) -> None:
     print(len(rows), "tasks")
 
 
-def natural(tasks: list[Path], out: Path, limit: int, workers: int) -> None:
+def natural(tasks: list[Path], out: Path, limit: int, workers: int, kinds: list[str]) -> None:
     done = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
     rows = sessions(tasks, True)
     picked = rows[::max(1, len(rows) // limit)][:limit]
 
     def turn(job: tuple) -> tuple:
         n, (key, source, final) = job
-        kind = list(TURN)[n % 3]
+        kind = kinds[n % len(kinds)]
         if key in done:
             return key, done[key]
         r = subprocess.run(["claude", "-p", "--model", "sonnet", "--tools", ""], input=PROMPT.format(how=TURN[kind], text=source, final=final).encode("utf-8"),
@@ -169,6 +169,7 @@ def main() -> int:
     ap.add_argument("--out", type=Path)
     ap.add_argument("--not-asked", action="store_true", help="every text, compared without a requested cut: nothing may change")
     ap.add_argument("--natural", type=Path, help="run: also the texts a model turned")
+    ap.add_argument("--kinds", nargs="+", choices=list(TURN), default=list(TURN), help="natural: what the model turns")
     ap.add_argument("--limit", type=int, default=90, help="natural: how many texts")
     ap.add_argument("--exclude", type=Path, nargs="*", default=[], help="draw: tasks.json files whose texts were used")
     ap.add_argument("--seed", type=int, default=51)
@@ -181,7 +182,7 @@ def main() -> int:
     elif args.command == "draw":
         draw(args.limit, args.exclude, args.seed, args.out)
     elif args.command == "natural":
-        natural(args.tasks, args.out, args.limit, args.workers)
+        natural(args.tasks, args.out, args.limit, args.workers, args.kinds)
     else:
         count(args.old, args.new)
     return 0

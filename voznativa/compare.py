@@ -116,6 +116,7 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = (), omis
     if omission_allowed and len(candidate.split()) < len(original.split()):
         issues = _omission_under_request(_precision_reduced(issues, original, candidate), src, out)
         issues = _words_followed_their_clause(issues, src, out)
+        issues += _inverted_claims(original, candidate)
     if back:
         issues = [_as_written(i, original, written, back, candidate) for i in issues]
     issues += updated or []
@@ -351,6 +352,67 @@ def _words_followed_their_clause(issues: list[dict], src, out) -> list[dict]:
                 issue = dict(issue, severity="major", rewording="word_followed_its_clause")
         result.append(issue)
     return result
+
+
+# A "não" that denies a claim: not "não só", not "mais do que nunca", not the "ou não" of a question, not "não por isso" nor "não superior a"; and "negou ser", "recusou-se a assinar"
+_DENIES = re.compile(r"(?<!\bou )(?<!\bque )\b(?:nunca|jamais)\b|(?<!\bou )\bn[ãa]o\b(?!\s+(?:só|apenas|somente|necessariamente|em|n[ao]s?|por|com|de|deix\w+ de|superior|inferior)\b)(?!-)"
+                     r"|\b(?:neg(?:a|am|ou|aram|ando)|recus(?:a|am|ou|aram)(?:-se)?(?: a)?)\b(?=\s+(?:que\b|\w+r\b))", re.I)
+# "se não", "se dissesse que não": a condition denies nothing
+_IF = re.compile(r"\b(?:se|caso)\s+(?:\w+\s+){0,2}$", re.I)
+# "não e", and "não para e o primeiro-ministro…": what comes next belongs to another claim
+_DENIES_ALONE = re.compile(r"\s*(?:(?:e|ou)\b|$)|\s+\w+\s+e\s+[oa]s?\b", re.I)
+# Whatever already denies: "não", and the words that do without it
+_ANY_DENIAL = re.compile(r"\b(?:n[ãa]o|nunca|jamais|nem|sem|sequer|tampouco|ninguém|nada|nenhum\w*|nega\w*|negou|evit\w+|ausência|dificuldades?|impossív\w+|incapa\w+|"
+                         r"deix\w+ de|descart\w+|recus\w+|imped\w+|falt\w+|desconhe\w+|disco\w+|rechaç\w+|rejeit\w+|refut\w+|desment\w+|sai|saiu|saíram|deix(?:a|am|ou|aram))\b", re.I)
+_NOBODY = re.compile(r"\b(?:nenhum\w*|ninguém)\b", re.I)
+_CLAIM_WORD = re.compile(r"[^\W\d_]{3,}(?:-[^\W\d_]+)*")
+
+
+def _claims(text: str) -> list[tuple[str, list[tuple[int, str]]]]:
+    """Each clause with the place and the beginning of its content words ("chegar" and "chegam" have different stems)."""
+    return [(clause, [(m.start(), content_stems(m.group())[0][:5]) for m in _CLAIM_WORD.finditer(clause) if content_stems(m.group())])
+            for clause in re.split(rf"{_CLAUSE_END.pattern}|\s[–—-]\s", text, flags=re.I) if clause.strip()]
+
+
+def _said_and_denied(says: str, denies: str) -> list[tuple[str, str]]:
+    """(denial, statement) for each claim that one text denies with a "não" and the other states and never denies. The same claim: the word
+    right after the "não", or the next, is there, and so are the words around it."""
+    found, stated = [], _claims(says)
+    for clause, words in _claims(denies):
+        for no in _DENIES.finditer(clause):
+            before, after = [w for at, w in words if at < no.start()][-3:], [w for at, w in words if no.end() <= at < (clause.find(",", no.end()) + 1 or len(clause))][:5]
+            if not after or _DENIES_ALONE.match(clause[no.end():]) or _IF.search(clause[:no.start()]):
+                continue
+            statement, denied = "", False
+            for other, theirs in stated:
+                stems = [w for _, w in theirs]
+                k = next((k for k in (0, 1) if len(after) > k and after[k] in stems), None)
+                if k is None:
+                    continue
+                i = stems.index(after[k])
+                follow, lead = len(set(after[k + 1:]) & set(stems[i + 1:i + 7])), len(set(before) & set(stems[max(0, i - 6):i]))
+                if not (follow >= 2 + k or (follow == len(after) - 1 - k and follow + lead >= 2) or (follow and lead >= 2)):
+                    continue
+                head = other[:theirs[i][0]]
+                near = other[theirs[i - 3][0] if i > 2 else 0:theirs[min(len(theirs) - 1, i + 2)][0]]
+                # "a falta de argila" in both texts is what the claim is about, not a denial of it
+                own = {w.lower() for w in _CLAIM_WORD.findall(clause[no.end():])} - {"não", "nao", "nunca", "jamais", "nem", "sem"}
+                if any(m.group().lower() not in own for m in _ANY_DENIAL.finditer(near)) or _DENIES.search(head[-60:]) or _NOBODY.search(head):
+                    denied = True
+                else:
+                    statement = other.strip()
+            if statement and not denied:
+                found.append((clause.strip(), statement))
+    return found
+
+
+def _inverted_claims(original: str, candidate: str) -> list[dict]:
+    """v0.52: under a requested cut, a claim of the source that the text turns into its contrary. The markers are counted, and the "não" that
+    left with the clauses cut hides the one that came: "será necessário" -> "não será necessário" passed without an alert."""
+    issues = [_issue("claim_denied", "critical", "the text denies what the source states", source_sentence=stated, candidate_sentence=denial)
+              for denial, stated in _said_and_denied(original, candidate)]
+    return issues + [_issue("denial_dropped", "critical", "the text states what the source denies", source_sentence=denial, candidate_sentence=stated)
+                     for denial, stated in _said_and_denied(candidate, original)]
 
 
 # v0.10 CP6 (V010-GAP-05, rest of V09-GAP-07): two coordinated actions, "foi revisado e enviado",
