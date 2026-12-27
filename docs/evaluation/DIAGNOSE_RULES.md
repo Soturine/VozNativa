@@ -36,6 +36,13 @@ Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o 
 | `plural_agreement` | Chegaram os livro da biblioteca. | suggest | suggest | suggest | preserve |
 | `ha_time` | Ela se mudou para a vila a dois anos atrás. | suggest | suggest | suggest | preserve |
 | `verb_agreement` | Na vila existe muitos ateliês. | suggest | suggest | suggest | preserve |
+| `ainda_assim` | A ponte fechou e ainda sim o ônibus passou por ali. | suggest | suggest | suggest | preserve |
+| `lost_crase` | Graças as doações, a escola reabriu. | suggest | suggest | suggest | preserve |
+| `plural_accent` | Muitos produtores tem pouca terra. | suggest | suggest | suggest | preserve |
+| `number_clash` | A feira parou pelo atrasos na estrada. | suggest | suggest | suggest | preserve |
+| `passive_agreement` | Na planta, destaca-se as escolas do centro. | suggest | suggest | suggest | preserve |
+| `participle_gender` | Ontem foi realizado a contagem dos votos. | suggest | suggest | suggest | preserve |
+| `double_preposition` | Os moradores de das duas ruas votaram. | suggest | suggest | suggest | preserve |
 | `nos_agreement` | No fim, nós vai para casa. | suggest | suggest | suggest | preserve |
 | `a_gente_plural` | Hoje a gente vamos ao mercado. | suggest | suggest | suggest | preserve |
 | `para_mim_infinitive` | Ela trouxe o relatório para mim ler. | suggest | suggest | preserve | — |
