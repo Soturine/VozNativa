@@ -34,7 +34,7 @@ Os alarmes falsos que achei viraram exceção e caso de teste: "em no máximo de
 | Regra | Vê |
 |---|---|
 | `ainda_assim` | 29 de 29 |
-| `ha_time` | 24 de 32 |
+| `ha_time` | 23 de 32 (24 antes da segunda tentativa) |
 | `lost_crase` | 150 de 150 |
 | `plural_accent` | 30 de 150 |
 | `number_clash` | 137 de 150 |
@@ -59,6 +59,34 @@ Depois deste commit, `v064_slips.py` procura os padrões em partes da Wikipédia
 Um achado é errado quando a frase estava certa ou quando a forma oferecida não serve ali. Trecho em outra língua ou citado conta como errado se a regra o acusa.
 
 **Ajuste feito enquanto os textos eram colhidos, antes de ler qualquer um.** Apliquei as formas nos textos de desenvolvimento. Dos sete casos que o `compare` reprovou, cinco eram citações. Por isso o critério 2 diz "fora de citação", e a sugestão dentro de aspas passou a trazer o aviso que os erros já traziam. Também virou exceção o sobrenome ("a morte de dos Santos") e mais um caso em espanhol. O sexto caso era um defeito do `compare`: num texto que começa por marcador de lista ("* Aplica-se…"), ele tomava a primeira palavra por nome. Corrigido.
+
+## Primeira conferência: reprovou
+
+6.910 parágrafos novos. Li 502 achados.
+
+| tipo | errados | lidos | limite 10% |
+|---|---|---|---|
+| `ainda_assim` | 0 | 48 | passou |
+| `ha_time` | 7 | 53 | **falhou (13%)** |
+| `lost_crase` | 2 | 80 | passou |
+| `plural_accent` | 1 | 80 | passou |
+| `number_clash` | 0 | 80 | passou |
+| `passive_agreement` | 2 | 36 | passou |
+| `participle_gender` | 6 | 45 | **falhou (13%)** |
+| `double_preposition` | 6 | 80 | passou |
+
+O critério 2 também falhou: fora de citação, quatro formas certas faziam o `compare` reprovar. Nenhum achado da versão anterior sumiu.
+
+As causas:
+
+- **"A" que não é "há".** "Dados relativos a anos anteriores", "condenou a décadas na prisão", "a meses ou anos do fim". Viraram exceção.
+- **O texto é que é proposto.** Em "o artigo deve ser proposto a eliminação", falta a crase; "proposta" não serve. A regra agora só acusa "proposto" e "apresentado" quando nada veio antes do verbo.
+- **O `compare`.** Em "1)Verifica-se", ele tomava a primeira palavra por nome. "Relacionadas os dados", corrigido para "aos dados", parecia uma causa nova. Em texto todo em maiúsculas, a forma oferecida vinha em minúsculas.
+- Outros erros isolados também saíram: "em no contest", "a biografia de da vinci", "realizou-se dois anos depois".
+
+### Segunda tentativa
+
+Os mesmos critérios para todos os tipos, com os textos de `--split second`. Congelada neste commit, antes da coleta. O tipo que passar do limite de novo sai.
 
 ## O que isso não prova
 

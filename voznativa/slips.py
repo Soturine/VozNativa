@@ -13,8 +13,8 @@ _START = r"(?:^|(?<=[.;:!?(–—\n]\s)|(?<=[.;:!?(–—\n“\"«])|(?<=,\s))"
 _STILL = re.compile(r"(?<![\w-])(?P<at>ainda (?-i:sim|SIM))\b(?!\s*[,.;:!?…\"”)]|\s*$)", re.I)
 
 # "existe a séculos", "a algum tempo": time gone by. Not "de meses a anos", "a dias da prova", "a anos-luz", "de tempos a tempos"
-_BARE_TIME = re.compile(r"(?<![\w-])(?P<at>a)\s+(?:(?:algum|bastante|pouco|tanto)\s+tempo|séculos|décadas|milênios|anos|meses|semanas)\b(?![-–]|\s+(?:d[aeo]s?|luz|atrás|antes|depois|após|mais|menos|seguid[oa]s|à|a)\b)", re.I)
-_TO_A_TIME = re.compile(r"(?:\b(?:anos?|m[eê]s(?:es)?|dias?|semanas?|horas?|minutos?|segundos?|décadas?|séculos?|milênios?|tempos?|instantes?|\w+(?:ad|íd|it|ost|es)[oa]s?|\w+(?:vel|veis)|prazo|\w+r-l[oa]s?|\w+[êáôí]-l[oa]s?|relação|respeito|quanto|devido|graças|frente|igual|iguais|"
+_BARE_TIME = re.compile(r"(?<![\w-])(?P<at>a)\s+(?:(?:algum|bastante|pouco|tanto)\s+tempo|séculos|décadas|milênios|anos|meses|semanas)\b(?![-–]|\s+(?:d[aeo]s?|luz|atrás|antes|depois|após|mais|menos|seguid[oa]s|à|a|na\s+pris\w+|(?:ou|e)\s+(?:até\s+)?(?:anos|séculos|décadas|meses|semanas|dias)|\w+(?:iores|inte?s|uros|uras|ivis|ários|árias)|[ivx]+)\b)", re.I)
+_TO_A_TIME = re.compile(r"(?:\b(?:anos?|m[eê]s(?:es)?|dias?|semanas?|horas?|minutos?|segundos?|décadas?|séculos?|milênios?|tempos?|instantes?|\w+(?:ad|íd|it|ost|es)[oa]s?|\w+(?:vel|veis)|prazo|\w+r-l[oa]s?|\w+[êáôí]-l[oa]s?|relação|comparação|relativ[oa]s?|cond[ea]n\w+(?:\s+\w+)?|mud\w+|n[oa]s|respeito|quanto|devido|graças|frente|igual|iguais|"
                         r"superior(?:es)?|inferior(?:es)?|equival\w+|corresp\w+|cheg\w+|lev\w+|remont\w+|refer\w+|resist\w+|sobreviv\w+|limit\w+|estend\w+|dur\w+|vari\w+|pass\w+|até|e|ou|de|d[ao]s?|em|por|para|com|daqui|dali|daí|não|mais|menos)|\d|%|[,(:;–—-])\s*$", re.I)
 
 # What asks for "a" and stands before "as" or "os": with the article it is "às", "aos"
@@ -46,10 +46,12 @@ _BOTH = {"a": "am", "ou": "aram", "e": "em", "eu": "eram", "iu": "íram"}
 _DONE = re.compile(r"\b(?P<be>foi|é|será|seria|sendo|ser|está|estava|sido)\s+(?P<at>(?P<stem>realizad|feit|efetuad|iniciad|criad|construíd|elaborad|desenvolvid|propost|inclus|aprovad|definid|utilizad|apresentad|produzid|sugerid|observad|verificad|solicitad|registrad|identificad|determinad|encontrad)o)"
                    r"\s+a\s+(?P<noun>[a-zà-ú]+(?:ção|são|dade|agem|ência|ância|ura|ise))\b", re.I)
 
+_NOBODY_YET = re.compile(rf"(?:{_START}|\b(?:também|já|não|ainda|onde|quando|e|porque|pois|se)\s+)$", re.I)
+
 _TWICE = re.compile(r"(?<![\w-])(?P<at>de)\s+(?P<of>(?-i:d)[ao]s?|dess[ea]s?|dest[ea]s?|del[ea]s?)\s+(?=[a-zà-ú])|(?<![\w-])(?P<in>em)\s+(?P<on>(?-i:n)(?:[ao]|as)|ness[ea]s?|nest[ea]s?)\s+(?=[a-zà-ú])", re.I)
 
 # "Em no máximo dez dias"; "a morte de dos Santos", a surname; "de dos mil", in Spanish
-_NOT_TWICE = re.compile(r"(?i:em)\s+no\s+(?:máximo|mínimo)\b|(?i:de)\s+(?:dos\s+(?:Santos|Reis|Anjos|Passos|mil|cien|millones|billones)|d[ao]\s+(?:Vinci|Silva|Gama|Costa|Cunha|Fonseca|Val|Valle|Carmo))\b")
+_NOT_TWICE = re.compile(r"(?i:em)\s+no\s+(?:máximo|mínimo|contest)\b|(?i:de)\s+(?:dos\s+(?:Santos|Reis|Anjos|Passos|mil|cien|millones|billones)|d[ao]\s+(?:[Vv]inci|Silva|Gama|Costa|Cunha|Fonseca|Val|Valle|Carmo))\b")
 
 
 def _is_plural(word: str) -> bool:
@@ -88,7 +90,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
                 or word == "semelhante" and re.search(r"\b(?:de\s+)?(?:forma|modo|maneira)\s*$", text[:m.start()], re.I):
             continue
         right = {"as": "às", "os": "aos"}[article]
-        out.append(("lost_crase", *m.span("at"), f"'{' '.join(m[0].split())}': the word before it asks for 'a', which joins the article ('{right}')", right))
+        out.append(("lost_crase", *m.span("at"), f"'{' '.join(m[0].split())}': the word before it asks for 'a', which joins the article ('{right}')", _cased(right, m["at"])))
     for m in _HAVE.finditer(text):
         noun = (m["noun"] or "").lower()
         if not noun or noun not in _WHEN and _is_plural(noun):
@@ -99,12 +101,16 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         if _is_plural(m["noun"]):
             out.append(("number_clash", *m.span("at"), f"'{m['at']}': one word is singular and the other plural", None))
     for m in _ITSELF.finditer(text):
+        if re.match(r"(?:anos|dias|meses|semanas|horas|séculos|décadas)\s+(?:depois|antes|mais|após)\b", m["noun"] + text[m.end():], re.I):
+            continue                                            # "realizou-se dois anos depois"
         if _is_plural(m["noun"].lower()) and not re.search(r"\b(?:que|se|caso|você|vocês)\s+$", text[:m.start()], re.I):      # "peço que coloca-se": "colocasse"
             fix = m["verb"] + _BOTH[m["end"]] + "-se" if m["end"] in _BOTH and m["verb"].lower() not in ("obt", "vê", "faz") else None
             out.append(("passive_agreement", *m.span("at"), f"'{m[0]}': in formal writing the verb agrees with what follows, which is plural", fix))
     for m in _DONE.finditer(text):
         if m["noun"].lower() in ("temperatura", "distância", "altura", "pressão", "duração"):
             continue                                            # "é feito a temperatura ambiente"
+        if m["stem"].lower() in ("propost", "apresentad") and not _NOBODY_YET.search(text[:m.start()]):
+            continue                                            # "o texto deve ser proposto a eliminação": the text is what is proposed
         out.append(("participle_gender", *m.span("at"), f"'{m[0]}': the participle agrees with '{m['noun']}'; if the 'a' leads to who receives it, it is 'à'", m["stem"] + "a"))
     for m in _TWICE.finditer(text):
         if _foreign(text, m) or _NOT_TWICE.match(text[m.start():]) or m["of"] and re.search(r"\bmás\s+$", text[:m.start()], re.I):

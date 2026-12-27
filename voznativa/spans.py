@@ -594,7 +594,7 @@ def _date_key(raw: str) -> str:
     return low
 
 
-_SENTENCE_START_RE = re.compile(r"(?:^|[.!?…:]\s+|(?:^|\n)\s*(?:[-*+•]\s+|\d+[.)]\s+|#+\s+)?)$")
+_SENTENCE_START_RE = re.compile(r"(?:^|[.!?…:]\s+|(?:^|\n)\s*(?:[-*+•]\s+|\d+\.\s+|\d+\)\s*|#+\s+)?)$")
 # Every character a match of _SENTENCE_START_RE can contain.
 _SENTENCE_START_CHAR = re.compile(r"[\s\d.!?…:\-*+•#)]")
 

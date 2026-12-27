@@ -30,7 +30,9 @@ RIGHT = (
     "A praia é mais limpa do que os rios tem sido.", "Pela simples razão de não haver troco.", "O preço do ônibus subiu.", "Ela nasceu no país vizinho.", "Destacam-se as escolas do centro.",
     "Observa-se a escola do morro.", "O pedido foi feito a mão.", "A produção de DOs cresceu.", "Pensamos em nos mudar.", "A tarefa foi entregue ao comitê.",
     "Para eles tem sido difícil.", "Ela falou de todos e tem razão.", "Todos têm sede.",
-    "A obra acaba em no máximo dez dias.", "A família de dos Santos agradeceu.", "Leu a biografia de da Vinci.", "O autor tem relacionado os dois fatos.", "A torcida da libertadores cantou.", "Os barcos por este enviados voltaram.", "O pão é feito a temperatura baixa.",
+    "A obra acaba em no máximo dez dias.", "A família de dos Santos agradeceu.", "Leu a biografia de da Vinci.",
+    "Os dados relativos a anos anteriores sumiram.", "Foram condenados a décadas na prisão.", "A obra está a meses ou anos do fim.", "A venda caiu em comparação a décadas anteriores.",
+    "O texto pode ser proposto a votação.", "A luta terminou em no contest.", "A festa realizou-se dois anos depois.", "O nome é dado a anos civis especiais.", "O autor tem relacionado os dois fatos.", "A torcida da libertadores cantou.", "Os barcos por este enviados voltaram.", "O pão é feito a temperatura baixa.",
 )
 TYPES = {kind for kind, _, _ in FOUND.values()}
 
