@@ -3,7 +3,7 @@ name: voznativa
 description: Revisa, corrige, resume, explica, reescreve, adapta, audita e cria textos em português brasileiro sem mudar fatos, negação, condições, exceções, prazos ou compromissos, respeitando o gênero, o público e a voz do autor. Use sempre que o usuário entregar um texto e pedir para resumir (em uma frase, em tópicos), dizer do que trata ou o que aconteceu, ajudar a entender, explicar, encurtar, corrigir ou apontar erros (mesmo de um só tipo), trocar palavras ou contar a alguém por mensagem ou e-mail. Não resolva direto por parecer simples ou urgente, pois a skill também cuida do pedido rápido. Use também para melhorar, deixar mais claro, transcrever texto antigo, atualizar a ortografia, adaptar a um canal ou público (acadêmico, jurídico), humanizar texto de IA, escrever a partir de notas ou de um repositório, verificar se uma reescrita mudou o significado, ou conferir normas (revista, edital, ABNT). Não serve para achar um dado, traduzir ou converter arquivo. Também decide quando a resposta certa é não mudar.
 license: MIT
 metadata:
-  version: "0.54.0rc1"
+  version: "0.55.0rc1"
   language: pt-BR
 ---
 
@@ -103,7 +103,7 @@ Leia o **original** com as ferramentas do host quando puder (abrir o arquivo, ve
 
 - **Ver o que dá para ler e editar:** `$VN docx extract doc.docx` dá os parágrafos (editável ou protegido, com o motivo), `coverage` e `risks`. Se `coverage.text_complete` for falso, diga ao usuário o que ficou de fora (`coverage.not_read`: cabeçalho, rodapé, notas, comentários, texto apagado de revisões); imagem e equação nunca contam como lidas. Para revisar o texto de cabeçalho, rodapé, notas e comentários, `--other-parts` o lê em `other_parts` (só leitura: sugira a mudança no relatório; a cópia não os altera). Macro, objeto embutido e relação externa são relatados e copiados sem executar nada; documento com **assinatura digital** não é editado (a edição a invalidaria); arquivo protegido por senha ou `.doc` antigo é recusado com o que fazer.
 - **Revisar em cópia:** `$VN rewrite doc.docx --docx-out novo.docx [mesmas flags]` ou, com edições suas por parágrafo, `$VN docx apply doc.docx edits.json --out novo.docx`. Só parágrafos editáveis mudam; tabelas, campos, notas, comentários e revisões existentes ficam intactos. A cópia é relida do disco e conferida antes de existir; o relatório traz o sha256 do original e da cópia. Não diga que é "controle de alterações": não é; é uma cópia com as mudanças e o diff.
-- **PDF:** `$VN pdf extract doc.pdf --text texto.txt` dá o texto por página e `coverage` (páginas sem camada de texto, páginas com imagem); sem OCR. Revisão de PDF é relatório ou notas numa cópia (`$VN pdf annotate doc.pdf notas.json --out anotado.pdf`), nunca edição do layout.
+- **PDF:** `$VN pdf extract doc.pdf --text texto.txt` dá os parágrafos com a página e `coverage` (páginas sem camada de texto, páginas com imagem); sem OCR. Tabela vira marcador `[[TAB-…]]` e o conteúdo fica em `protected`; cabeçalho, rodapé e número de linha ficam em `set_aside`: não os reescreva nem diga que os revisou. Revisão de PDF é relatório ou notas numa cópia (`$VN pdf annotate doc.pdf notas.json --out anotado.pdf`), nunca edição do layout.
 
 ## Documentos longos, diagnóstico e integridade (v0.7)
 

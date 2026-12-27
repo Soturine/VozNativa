@@ -46,6 +46,11 @@ def _folded(word: str) -> str:
     return fold(word.lower().replace("ç", "\0")).replace("\0", "ç")
 
 
+def is_current(word: str) -> bool:
+    """Whether today's prose has the word."""
+    return _words().get(word.lower(), ("",))[0] == "current"
+
+
 @lru_cache(maxsize=65536)
 def _bare(word: str) -> str:
     """Without accents, etymological digraphs, silent and doubled consonants: 'acção' and 'ação', 'Theodora' and 'Teodora'."""
@@ -242,6 +247,9 @@ def _in_another_language(around: list[str]) -> bool:
     """Whether the words beside one are of a sentence that is not in Portuguese: one of its small words, or half of them unknown."""
     lower = [w for w in around if w.islower()]
     return any(w in _NOT_PORTUGUESE for w in lower) or 2 * sum(len(w) > 3 and not _is_known(w) for w in lower) >= max(len(lower), 3)
+
+
+in_another_language = _in_another_language
 
 
 def mended(original: str, candidate: str, keep=lambda: ()) -> tuple[str, list[tuple[str, str]], list[tuple[int, int, int]]]:

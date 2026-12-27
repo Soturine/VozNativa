@@ -506,7 +506,10 @@ _HALF_AFTER = re.compile(r"\s+e\s+mei[oa]\b(?!\s+ambiente)", re.I)
 _CLOCK_BEFORE = re.compile(r"(?:^|\W)(?:[àa]s|à|das?|pelas?)\s+$", re.I)  # "à uma", "da uma", "pela uma"
 # v0.11 debt: a lone "um"/"uma" is an article for ``numerals``; before a unit ("uma hora", "um quilo") or as the hour
 # after à/da/pela ("à uma e meia") it is the number one
-_ONE = re.compile(rf"\b(?P<one>um|uma)\b(?=\s+(?:{_UNIT_ALT}){_UNIT_ENDS})|(?<!\w)(?:à|da|pela)\s+(?P<hour>uma)\b", re.I)
+# v0.55: but "referir-se à uma oficina" is the article of a slip, not an hour: the hour ends the clause or has one of these after it
+_AFTER_HOUR = ("e|da|de|do|em|no|na|nos|nas|às?|aos?|até|com|sem|para|por|pel[oa]s?|mas|ou|que|quando|como|se|já|ainda|só|hoje|ontem|amanhã|depois|"
+               "antes|horas?|horário|pouco|quase|cada|todos?|todas?|segunda|terça|quarta|quinta|sexta|sábado|domingo")
+_ONE = re.compile(rf"\b(?P<one>um|uma)\b(?=\s+(?:{_UNIT_ALT}){_UNIT_ENDS})|(?<!\w)(?:à|da|pela)\s+(?P<hour>uma)\b(?!\s+(?!(?:{_AFTER_HOUR})\b)[^\W\d_])", re.I)
 _CLOCK_AFTER = re.compile(r"(?P<h>\s+horas?)?(?P<half>\s+e\s+meia\b)?"
                           r"(?:\s+da\s+(?P<part>manh[ãa]|tarde|noite|madrugada)\b)?", re.I)
 

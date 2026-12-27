@@ -33,6 +33,8 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
+from . import oldspelling
+
 SCHEMA_VERSION = 2   # v0.10 CP4: every diagnostic also has ``status`` and ``recommend_edit``
 CLASSES = ("formal_error", "possible_contextual_error", "internal_contradiction", "source_mismatch",
            "legitimate_choice", "literary_license", "unresolved_ambiguity", "no_evidence", "style_preference")
@@ -452,7 +454,6 @@ _HAVER_EXIST = re.compile(
 # v0.9 CP8 dogfood: "houveram/haverão/hajam" are existential before any noun phrase, not only before a
 # quantifier ("Houveram atrasos"); the exceptions are "houveram de/por bem" and the auxiliary + participle.
 _HAVER_ALWAYS = re.compile(r"\b(houveram|haverão|hajam)\s+(?!de\b|por\b)([^\W\d_]+)", re.I)
-_PARTICIPLE = re.compile(r"(?:ado|ada|ados|adas|ido|ida|idos|idas|ito|ita|eito|osto|erto)$", re.I)
 # v0.33 T3: "haver" that is not "existir": the wish "bem hajam", and the auxiliary, also with words between ("hajam concluído",
 # "hajam legitimamente recusado", "haviam alguns alunos saído", "haverão te ouvir", "houveram os reis de partir")
 _WISH_BEFORE = re.compile(r"\b(?:bem|mal)[ \t]+$", re.I)
@@ -496,6 +497,61 @@ _HAVER_FIX = {"houveram": "houve", "haviam": "havia", "haverão": "haverá", "ha
 _FAZER_FIX = {"fazem": "faz", "faziam": "fazia", "fizeram": "fez", "farão": "fará"}
 _CRASE = re.compile(r"\bà\s+(partir\b|pé\b|cavalo\b|prazo\b|ele\b|eles\b|você\b|vocês\b|"
                     r"[^\W\d_]+(?:ar|er|ir)\b)", re.I)
+# v0.55: words that never take the feminine article "à" holds ("entregue à essa oficina", "acima de 20 kg" written "superior à 20 kg",
+# "peças à serem trocadas"). Left out, because they are right: an hour ("à 1h", "à uma da tarde"), an ordinal ("à 12ª Vara"), a name
+# that starts with a digit ("à 3M") and "saiu à toda".
+_UNITS = r"(?-i:[kcmµnd]?[mgLlJWNVAK]|[kMG]?Hz|k?[Pp]a|kcal|cal|[mµ]?mol|ppm|rpm|min|seg|kWh|kDa|h?a)"
+_NO_ARTICLE = re.compile(             # "às 10 horas" and "às 95 escolas" are right: a number rules out only the singular
+    r"\b(?P<a>às?)\s+(?:"
+    r"(?P<det>ess[ae]s?|est[ae]s?|isso|isto|elas?|quem|cada|qualquer|quaisquer|algu(?:ma|mas|ém)|nenhuma|ninguém|cuj[ao]s?|um|"
+    r"tod[ao]s?(?=\s+(?!velocidade|pressa|força|prova|hora)[^\W\d_])|uma(?!\s*(?:e\s+(?:meia|quinze|vinte|dez|cinco|quarenta|trinta)|da\s|horas?\b|em\s+ponto|[^\w\s]|$)))\b"
+    r"|(?P<verb>[^\W\d_]*[aei]rem)\b"
+    r"|(?<=[àÀ]\s)(?P<num>\d+(?:[.,]\d+)*)(?=\s*(?:%|°|º\s?C)|" + _UNITS + r"\b(?!\s*ª)|\s+(?!hs?\b|horas?\b|º|°|ª)|[,;.)]?(?:\s|$)))", re.I)
+_CRASE_PLURAL = re.compile(r"\bà\s+(?P<word>[a-zà-ú]{2,}(?:as|os|ns|[õã]es|[aeo]is|[dtr]es))\b")
+_NOT_A_PLURAL = frozenset("mais das dos nas nos pelas pelos demais aids herpes diabetes pelvis pélvis bílis cútis íris práxis sífilis cannabis ônibus "
+                          "trois antes depois três dois menos simples reis atrás através lápis".split())
+# "compra-la": the infinitive that loses its "r" before "-lo" keeps the stress in writing. Not "devemo-lo" (nós), nor "ama-lo-á"
+_LOST_ACCENT = re.compile(r"(?<![\w-])(?P<stem>[^\W\d_]*[^\W\d_aeiouAEIOU](?P<vowel>[aeAE]))-(?:l[ao]s?|L[AO]S?)\b(?!-)")
+_TIME_WORDS = frozenset("anos meses dias semanas décadas séculos horas minutos tempos".split())
+_TIME_AHEAD = re.compile(r"\s*(?:(?:bom|certo|longo)\s+tempo|tempo)\b|\s*(?:mil\s+|milhões\s+de\s+|bilhões\s+de\s+)?(?:anos?|m[eê]s(?:es)?|dias?|semanas?|décadas?|séculos?|minutos?|segundos?)\b", re.I)
+_FRENCH_YEARS = re.compile(r"\s*(?:ans|mois|jours|heures|euros)\b")
+_MONTH_AHEAD = re.compile(r"\s*(?:º\s*)?de\s+(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\b", re.I)
+_DATE_BEHIND = re.compile(r"\d(?:º|ª)?(?:\s+de\s+[^\W\d_]+)?(?:\s+de\s+\d{4})?\s*$")
+_FROM_THE = re.compile(r"\bda\s+(?:[^\W\d_]+\s+)?\d+(?:[.,]\d+)?\s*$", re.I)
+# A number may stand for a feminine noun left unsaid ("a carreira 784 e à 786", "promovido à 3. Liga", "vinculado à 15a. Região"). It is
+# certain only when it ends a range ("de 1912 à 1916"), carries a unit or a plural noun ("à 300 cópias"), or is a year.
+_ORDINAL_AHEAD = re.compile(r"\s*(?:ª|º(?!\s?C\b)|a\b)")
+_NUMBERED_NAME = re.compile(r"\.\s*[A-ZÀ-Ú]")
+_RANGE_BEHIND = re.compile(r"(?:\d(?:\s*(?:%|°\s?C?|º\s?C?))?|\b(?:um|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez))(?:º?\s+de\s+[^\W\d_]+(?:\s+de\s+\d{4})?)?\s+$", re.I)
+_LONE_YEAR = re.compile(r"(?:1[5-9]|20)\d\d$")
+_COUNTED_AHEAD = re.compile(r"\s*(?:%|°)|\s*º\s?C|\s*" + _UNITS + r"\b|\s+(?:mil|milh(?:ão|ões)|bilh(?:ão|ões)|[^\W\d_]+s)\b(?!\s*ª)")
+# "tentou reverte-la" is an infinitive; "Chuck tenta-lo" meant "tenta-o". Only what asks for an infinitive makes it certain
+_ASKS_INFINITIVE = re.compile(
+    r"(?:para|pra|de|em|sem|por|ao|após|até|como|onde|(?:te[nm]h?o?|têm|tinham?|tive(?:ram|r)?|teve|terá|teria|ter|temos|do)\s+(?:de|que)|"
+    r"po(?:de|ss)\w*|pud[ei]\w*|pôde|dev[eio]\w*|quer\w*|quis\w*|queir\w*|vou|vais?|vão|vamos|ia[ms]?|ir|irei|irás?|irão|iremos|iria[ms]?|indo|foram|fui|"
+    r"venho|vimos|consegu\w*|consig\w*|tent(?:ar|ou|ei|o|am|aram|e|em|amos|ando|ava|avam|aria|ará|arei)|pretend\w*|precis(?:ar?|o|am|amos|ou|ava|avam|as|ará|aria|aremos)|"
+    r"decid\w*|resolv\w*|procur\w*|busc\w*|sei|sab\w*|costum\w*|basta(?:va)?|conv[ée]m|cabe|vale|adianta|sugiro|recomendo|promet\w*|é|era|seria|desej\w*|prefer\w*|prefir\w*|cogit\w*|ous\w*|"
+    r"(?:im)?possível|(?:des)?necessário|(?:in)?conveniente|difícil|fácil|melhor|inviável|(?:in)?correto|(?:in)?justo|bom|importante)$", re.I)
+_BETWEEN = re.compile(r"(?:não|nunca|também|só|apenas|somente|sempre|mesmo|mais|já|sim|então|logo|\w+mente)$", re.I)
+_INFINITIVE_NEAR = re.compile(r"(?!(?:mulher|lugar|qualquer|sequer|militar|popular|\w*familiar|singular|escolar|titular|similar|celular|exemplar|"
+                              r"açúcar|caráter|líder|câncer|prazer|repórter|regular|particular|hambúrguer)$)(?:\w{2,}[aei]r|pôr|\w*[áêí]-l[ao]s?|\w+[aei]r-\w+)$", re.I)
+
+
+def _infinitive_expected(before: str) -> bool:
+    """What comes before "compra-la": does it ask for an infinitive ("quero", "para", "comprar e")?"""
+    words = re.findall(r"[^\W\d_]+(?:-[^\W\d_]+)*|[^\w\s]", re.split(r"[.!?;:]\s", before)[-1])
+    while words and _BETWEEN.match(words[-1]):
+        words.pop()
+    if not words:
+        return False
+    if words[-1].lower() == "a":                                        # "a ajudá-lo", but "Rigby a ignora-la" says the pronoun twice
+        return len(words) > 1 and not words[-2][0].isupper() and words[-2].lower() not in ("ele", "ela", "eles", "elas", "que", "não", "eu", "você")
+    if words[-1].lower() in ("e", "ou", ","):
+        return any(_INFINITIVE_NEAR.match(w) for w in words[-13:-1])
+    return bool(_ASKS_INFINITIVE.match(" ".join(words[-2:])) or _ASKS_INFINITIVE.match(words[-1]))
+
+
+_TU_BEFORE = re.compile(r"\btu\s+(?:\S+\s+)?$", re.I)
 # v0.24 T3 (v0.23 conference, "relacionadas à escolar"): with these endings the infinitive is the open class; the
 # adjectives in -ar and the nouns a feminine article may take are a small one, listed here. Until then every word was
 # a verb and the auto-fix removed a correct crase ("entregue à líder").
@@ -692,6 +748,18 @@ _NO_PLURAL_IN_S = frozenset("media maria sumo homo roma daqui dali acerca art re
 _NOUN_SHAPE = {"masculine": re.compile(r"(?:(?<!çã)o|vel|dor)$"), "feminine": re.compile(r"(?:ção|são|[çs]õe|dade|tude|ase|ose|ite|pole)$")}
 
 
+# v0.55: verbs in -e (and "tenho") that no noun is spelled like; "a solda os une" had been told to take an "s"
+_VERB_AFTER_PRONOUN = frozenset(
+    "tenho une reúne prende surpreende compreende defende ofende atende vende estende imprime define divide exprime oprime reprime dirige "
+    "exige atinge finge protege elege rege aflige corrige compõe dispõe expõe impõe opõe supõe propõe põe contrapõe decompõe recompõe "
+    "constrange restringe distingue segue persegue consegue impede despede pede mede serve ferve despe repete compete reflete "
+    "promete submete remete comete mete derrete bate abate rebate recebe percebe concebe sabe cabe move comove remove promove "
+    "resolve envolve devolve absolve dissolve revolve escreve descreve inscreve deve vive revive cobre descobre encobre recobre sofre "
+    "abre rompe corrompe interrompe cumpre assiste persiste resiste insiste admite permite emite omite transmite demite discute cose "
+    "conhece reconhece oferece fornece aquece esquece enfraquece favorece merece estabelece enriquece enlouquece aborrece entristece "
+    "vence convence tece torce exerce percorre socorre acolhe escolhe recolhe encolhe tolhe enche preenche".split())
+
+
 def _not_a_slip(det: str, previous: str, word: str, ahead: str) -> bool:
     """Whether ``word`` (lower case) after the plural determiner ``det`` is not a noun that lacks its plural: a verb, a word with no
     plural in -s, a cut word. ``previous`` is the word before the determiner and ``ahead`` the rest of the sentence."""
@@ -720,6 +788,8 @@ def _not_a_slip(det: str, previous: str, word: str, ahead: str) -> bool:
         return True                                                     # "a filha as ajuda", but "muitas ajuda" is a slip
     if any(_has_plural(word, g) for g in genders):
         return False
+    if article and word in _VERB_AFTER_PRONOUN:
+        return True                                                     # v0.55: "a solda os une", "a natureza as compõe"
     if (article or pronoun) and _plain(word) in _plurals()["verbs"]:
         return True                                                     # "a guia os abriga", "todos quero"
     if any(_NOUN_SHAPE[g].search(word) for g in genders):
@@ -979,6 +1049,7 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
             add("nos_agreement", start, end, found_text,
                 f"'{found_text}': with 'nós' as subject the standard uses the first person plural "
                 "(a representation of speech may keep it on purpose)")
+        crase_said = set()
         for m in _CRASE.finditer(s.text):
             target = m.group(1).lower()
             if target in _CRASE_NOMINAL or _CRASE_PREFIXED.search(target) or _FOREIGN_ER.search(target):
@@ -998,6 +1069,7 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                 continue
             grave = m.group(0)[0]
             start, plain = s.start + m.start(), "A" if grave == "À" else "a"
+            crase_said.add(start)
             if (homograph or noun_follows) and not artistic:
                 out.append(_d("possible_contextual_error", "crase", "minor", "medium", start, start + 1, grave,
                               f"'{grave} {m.group(1)}': no crase if '{m.group(1)}' is a verb; correct if it is an "
@@ -1005,6 +1077,65 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                 continue
             add("crase", start, start + 1, grave,
                 f"'{grave} {m.group(1)}': no crase before a masculine word, a pronoun or a verb", plain)
+        why = "no crase before a number, a verb or a word that takes no article"
+        for m in _NO_ARTICLE.finditer(s.text):
+            grave, start, ahead, before = m.group("a"), s.start + m.start(), s.text[m.end():], s.text[:m.start()]
+            if start in crase_said:
+                continue                                                # "à qualquer": the rule above read the "-er" already
+            fix = "A" if grave[0] == "À" else "a"
+            if (m.group("det") or "").lower() == "cada" and re.match(r"\s+vez\s+(?:mais|menos|maior|menor|melhor|pior)", ahead):
+                continue                                                # "às cada vez mais claras diferenças"
+            certain = True
+            if (m.group("det") or "").lower() in ("um", "uma") and _TIME_AHEAD.match(ahead):
+                certain, why_not = False, "'há' for time gone by, 'a' for the rest; never 'à'"
+            if m.group("num"):
+                if m.group("num") in ("0", "1") or _FRENCH_YEARS.match(ahead) or oldspelling.in_another_language(
+                        re.findall(r"[^\W\d_]+", s.text[:m.start()])[-5:] + re.findall(r"[^\W\d_]+", ahead)[:4]):
+                    continue
+                if _MONTH_AHEAD.match(ahead) and not _DATE_BEHIND.search(s.text[:m.start()]):
+                    continue                                            # "foi à 25 de Março": a street; "de 7 à 14 de outubro" is a slip
+                if _FROM_THE.search(s.text[:m.start()]):
+                    continue                                            # "da página 137 à 141": "à (página) 141"
+                ranged = _RANGE_BEHIND.search(before)
+                if _ORDINAL_AHEAD.match(ahead) or not ranged and len(m.group("num")) < 3 and _NUMBERED_NAME.match(text, s.start + m.end()):
+                    continue                                            # "à 3. Liga", "à 15a. Região", "à 4a feira"
+                if _TIME_AHEAD.match(ahead):                            # "surgiram à 600 mil anos" asks for "há", "condenado à 2 anos" for "a"
+                    certain, why_not = False, "'há' for time gone by, 'a' for the rest; never 'à'"
+                elif not (ranged or _COUNTED_AHEAD.match(ahead) or _LONE_YEAR.match(m.group("num"))):
+                    certain, why_not = False, "'a' before a number, unless a feminine noun is left unsaid ('a linha 7 e à 8')"
+            if not certain:
+                out.append(_d("literary_license" if artistic else "possible_contextual_error", "crase", "minor", "medium", start,
+                              start + len(grave), grave, f"'{m.group(0)}': {why_not}", "form only", "preserve" if artistic else "suggest"))
+                continue
+            # suggested, not corrected: in two conferences 11 of 150 and 5 of 150 of these were wrong, and the limit was 2%
+            there_is = "; 'há' if it means 'there is'" if (m.group("det") or "").lower() in ("um", "uma") else ""
+            out.append(_d("literary_license" if artistic else "possible_contextual_error", "crase", "minor", "medium", start, start + len(grave), grave,
+                          f"'{m.group(0)}': {why}{there_is}", "form only", "preserve" if artistic else "suggest", **({} if artistic else {"fix": fix})))
+        for m in _CRASE_PLURAL.finditer(s.text):
+            if m.group("word") in _TIME_WORDS:
+                out.append(_d("literary_license" if artistic else "possible_contextual_error", "crase", "minor", "medium", s.start + m.start(),
+                              s.start + m.start() + 1, "à", f"'{m.group(0)}': 'há' for time gone by, 'às' or 'a' for the rest", "form only",
+                              "preserve" if artistic else "suggest"))
+            elif m.group("word") not in _NOT_A_PLURAL and not _NO_ARTICLE.match(s.text, m.start()):
+                out.append(_d("literary_license" if artistic else "possible_contextual_error", "crase", "minor", "medium", s.start + m.start(),
+                              s.start + m.start() + 1, "à", f"'{m.group(0)}': before a plural it is 'às' (with the article) or 'a' (without it)",
+                              "form only", "preserve" if artistic else "suggest"))
+        for m in _LOST_ACCENT.finditer(s.text):
+            if _TU_BEFORE.search(s.text[:m.start()]):
+                continue
+            start, stem = s.start + m.start("stem"), m.group("stem")
+            fix = stem[:-1] + {"a": "á", "e": "ê", "A": "Á", "E": "Ê"}[m.group("vowel")]
+            if re.search(r"[^\W\d_]-$", s.text[:m.start()]) or re.search(r"[^\W\d_]- $", s.text[:m.start()]):
+                continue                                                # "ca-va-lo", a word cut in syllables
+            if m.group("vowel") in "eE" and not oldspelling.is_current(stem + "r"):
+                out.append(_d("literary_license" if artistic else "possible_contextual_error", "infinitive_accent", "minor", "medium", start,
+                              start + len(stem), stem, f"'{m.group(0)}': an order ('{stem}-o') or an infinitive that lost its accent", "form only",
+                              "preserve" if artistic else "suggest"))   # "por favor, reporte-los"
+                continue
+            certain = _infinitive_expected(s.text[:m.start()])
+            why = f"an infinitive before '-lo' keeps its accent ('{fix}')" if certain else f"'{fix}-lo' if it is the infinitive, '{stem}-o' if it is what someone does"
+            out.append(_d("literary_license" if artistic else "possible_contextual_error", "infinitive_accent", "minor", "medium", start, start + len(stem),
+                          stem, f"'{m.group(0)}': {why}", "form only", "preserve" if artistic else "suggest", **({"fix": fix} if certain and not artistic else {})))
     return out
 
 

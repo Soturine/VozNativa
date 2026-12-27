@@ -85,6 +85,7 @@ Each version fixes its plan and criteria before the change and is tested **once*
 
 | Measured on new text | Before | After | Version |
 |---|---|---|---|
+| paragraphs of a PDF that come out whole | 2,493 of 3,184 | 3,005 of 3,184 | [0.55](docs/releases/v0.55/AUDIT.md) |
 | a name swapped for another in a summary: the failure says which name is wrong | 2 of 120 | 103 of 120 | [0.53](docs/releases/v0.53/AUDIT.md) |
 | a claim of the news the summary turns around, rejected | 68 of 95 | 82 of 95 | [0.52](docs/releases/v0.52/AUDIT.md) |
 | hurried requests in which the agent used the Skill | 104 of 128 | 117 of 128 | [0.50](docs/releases/v0.50/AUDIT.md) |

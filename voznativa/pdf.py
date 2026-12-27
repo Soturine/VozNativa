@@ -2,14 +2,16 @@
 
 What this module does:
 
-* **extract**: text per page with ``pypdf`` (optional dependency,
-  ``pip install pypdf``), paragraphs rebuilt from lines, end-of-line
-  hyphenation joined only when the joined word is used elsewhere in the
-  document (otherwise kept and reported), typographic ligatures (ﬁ, ﬂ, ﬀ)
-  normalised. Lines that look like display equations or code are
+* **extract**: the text in paragraphs, each with its page. With the optional
+  ``pypdfium2`` the place of the letters says what is a paragraph, and what is
+  a table, a repeated header or footer, a page number or the line number of a
+  manuscript (``pdf_layout``). With ``pypdf`` alone there are no places, and
+  only repeated lines at the edge of the page are recognised. Words cut at the
+  end of a line are joined, and guesses are reported; typographic ligatures
+  (ﬁ, ﬂ, ﬀ) are normalised. Display equations, code and tables are
   **protected**: they are replaced in the text by a placeholder
-  (``[[EQ-3-1]]``, ``[[CODE-5-2]]``) and listed with their original text, so
-  nothing downstream can edit them silently. Every paragraph keeps its page.
+  (``[[EQ-3-1]]``, ``[[CODE-5-2]]``, ``[[TAB-4-1]]``) and listed with their
+  original text, so nothing downstream can edit them silently.
 * **annotate**: a *new* PDF with one sticky note per page that has
   suggestions; the original is never written.
 
@@ -28,24 +30,36 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
+from . import oldspelling, pdf_layout
+
 SCHEMA_VERSION = 1
 LIGATURES = {"ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl", "ﬅ": "st", "ﬆ": "st"}
 _MATH = re.compile(r"[=+−∑∫√∂∆∇≤≥≈≠±×÷∞∈∉⊂⊆∀∃λμσπθαβγΣΠΩ^_]")
-# Code: a line ending in a brace or a semicolon, a keyword at the start followed by code punctuation, or
-# operators prose does not use. A call at the end of a line ("(SILVA, 2020)") is not code.
-_CODE = re.compile(r"(?:[{}]\s*$|;\s*$|^\s*(?:def|class|return|import|#include|//|/\*|void|int|float|double|"
+_CLAUSE = re.compile(r"[a-zà-ú]{3,}\s+(?:d[eoa]s?|e|em|n[oa]s?|com|por|para|que)\s+[a-zà-ú]{3,}")
+# Code: a line ending in a brace, a short line with "=" or a call that ends in a semicolon, a keyword at the start followed by code
+# punctuation, or operators prose does not use. "(SILVA, 2020)" is not code, nor is the item of a list that ends in a semicolon (v0.55).
+_CODE = re.compile(r"(?:[{}]\s*$|^(?=\s*(?:\S+\s+){0,7}\S+$)(?=.*(?:[\w\])]\s*=\s*\S|\w\([^\s()]*\)\s*;)).*;\s*$|^\s*(?:def|class|return|import|#include|//|/\*|void|int|float|double|"
                    r"public|private|static)\b.*[(){};=]|==|!=|->|::|\+\+|\w\[\w*\]\s*=)")
 
 
+_TAGS = {"equation": "EQ", "code": "CODE", "table": "TAB"}
+_ENCLITICS = frozenset("se me te nos vos lhe lhes o a os as lo la los las no na nas".split())
+_HYPHEN_PREFIXES = frozenset("pós pré pró ex vice recém além aquém não sem bem mal".split())
+
+
 class PdfUnavailable(RuntimeError):
-    """``pypdf`` is not installed."""
+    """No PDF reader is installed."""
+
+
+class PdfLocked(ValueError):
+    """The file asks for a password."""
 
 
 def _pypdf():
     try:
         import pypdf
     except ImportError as error:
-        raise PdfUnavailable("PDF support needs the optional dependency pypdf: python -m pip install pypdf") \
+        raise PdfUnavailable("PDF support needs the optional dependencies: python -m pip install pypdfium2 pypdf") \
             from error
     return pypdf
 
@@ -56,7 +70,8 @@ def _line_kind(line: str) -> str:
         return "blank"
     letters = sum(c.isalpha() for c in stripped)
     symbols = len(_MATH.findall(stripped))
-    if symbols >= 2 and (symbols >= 4 or letters <= 2 * symbols) and len(stripped.split()) <= 14:
+    prose = len(re.findall(r"(?<![^\W_])[a-zà-ú]{3,}(?![^\W_])", stripped))    # v0.55: "p=0,02) e de torção (2,4±0,4 vs. 2,8±0,8" is a sentence
+    if symbols >= 2 and (symbols >= 4 or letters <= 2 * symbols) and len(stripped.split()) <= 14 and prose < 3 and not _CLAUSE.search(stripped):
         return "equation"
     if _CODE.search(stripped) and not re.search(r"[.!?]\s*$", stripped):
         return "code"
@@ -71,75 +86,116 @@ def normalise(text: str) -> str:
 
 def extract(path: str | Path) -> dict:
     """Intermediate representation of a PDF (no file is written)."""
-    pypdf = _pypdf()
+    reader = "pypdfium2" if pdf_layout.available() else _pypdf().__name__
     path = Path(path)
     raw = path.read_bytes()
     try:
-        reader = pypdf.PdfReader(str(path))
-        if reader.is_encrypted:
-            raise ValueError(f"{path.name}: encrypted PDF (decrypt it first; no password is tried)")
-        pages = [normalise(page.extract_text() or "") for page in reader.pages]
-        images = [_image_count(page) for page in reader.pages]
-    except ValueError:
+        if reader == "pypdfium2":
+            lines, sizes, images = pdf_layout.read(path)
+            pages = ["\n".join(normalise(line.text) for line in page) for page in lines]
+            blocks, set_aside = pdf_layout.blocks(lines, sizes, _line_kind)
+            blocks = [{"page": b["page"], "last_page": b["lines"][-1].page, "kind": b["kind"],
+                       "lines": [normalise((" | " if b["kind"] == "table" else " ").join(line.cells)) for line in b["lines"]]}
+                      for b in blocks]
+        else:
+            document = _pypdf().PdfReader(str(path))
+            if document.is_encrypted:
+                raise PdfLocked
+            pages = [normalise(page.extract_text() or "") for page in document.pages]
+            images = [_image_count(page) for page in document.pages]
+            blocks, set_aside = _blocks_of_text(pages)
+    except PdfUnavailable:
         raise
-    except Exception as error:  # noqa: BLE001 - pypdf raises many types on a malformed file
+    except Exception as error:  # noqa: BLE001 - the readers raise many types on a malformed file
+        if isinstance(error, PdfLocked) or "password" in str(error).lower():
+            raise ValueError(f"{path.name}: encrypted PDF (decrypt it first; no password is tried)") from None
         raise ValueError(f"{path.name}: unreadable PDF ({type(error).__name__})") from None
-    vocabulary = Counter(w.lower() for page in pages for w in re.findall(r"[^\W\d_]+", page))
-    elements, protected, hyphen_kept, empty_pages = [], [], [], []
-    for number, page_text in enumerate(pages, 1):
-        if not page_text.strip():
-            empty_pages.append(number)
-            continue
-        lines = page_text.splitlines()
-        paragraph: list[str] = []
-        counts = Counter()
-
-        def flush():
-            if paragraph:
-                text = " ".join(paragraph).strip()
-                text = re.sub(r"\s+", " ", text)
-                if text:
-                    elements.append({"id": f"pg{number}-p{len([e for e in elements if e['page'] == number])}",
-                                     "page": number, "type": "paragraph", "text": text, "editable": True})
-                paragraph.clear()
-
-        for line in lines:
-            kind = _line_kind(line)
-            if kind == "blank":
-                flush()
-                continue
-            if kind in ("equation", "code"):
-                flush()
-                counts[kind] += 1
-                tag = f"[[{'EQ' if kind == 'equation' else 'CODE'}-{number}-{counts[kind]}]]"
-                protected.append({"placeholder": tag, "page": number, "kind": kind, "text": line.strip()})
-                elements.append({"id": tag.strip("[]"), "page": number, "type": kind, "text": tag, "editable": False})
-                continue
-            line = line.strip()
-            if paragraph and paragraph[-1].endswith("-") and re.match(r"[a-zà-ú]", line):
-                head = re.findall(r"[^\W\d_]+-$", paragraph[-1])
-                tail = re.match(r"[^\W\d_]+", line)
-                joined = (head[0][:-1] + tail.group(0)).lower() if head and tail else None
-                if joined and vocabulary[joined] > 0:
-                    paragraph[-1] = paragraph[-1][:-1] + line
-                    continue
-                if joined:
-                    hyphen_kept.append({"page": number, "word": joined})
-            paragraph.append(line)
-            if re.search(r"[.!?:]\s*$", line) and len(line) < 60:
-                flush()
-        flush()
+    vocabulary = Counter(w.lower() for page in pages for w in re.findall(r"[^\W\d_]+(?:-[^\W\d_]+)*(?!-?\w*-\n)", page))
+    elements, protected, kept, joined = [], [], [], []
+    counts = Counter()
+    for block in blocks:
+        page, kind = block["page"], block["kind"]
+        counts[page, kind] += 1
+        if kind == "text":
+            text = _join(block["lines"], vocabulary, page, kept, joined)
+            elements.append({"id": f"pg{page}-p{counts[page, kind] - 1}", "page": page, "type": "paragraph", "text": text, "editable": True}
+                            | ({"last_page": block["last_page"]} if block["last_page"] != page else {}))
+        else:
+            tag = f"[[{_TAGS[kind]}-{page}-{counts[page, kind]}]]"
+            protected.append({"placeholder": tag, "page": page, "kind": kind, "text": "\n".join(block["lines"])})
+            elements.append({"id": tag.strip("[]"), "page": page, "type": kind, "text": tag, "editable": False})
+    empty_pages = [number for number, text in enumerate(pages, 1) if not text.strip()]
     return {"kind": "voznativa.document_ir", "schema_version": SCHEMA_VERSION,
             "source": {"format": "pdf", "file": path.name, "sha256": hashlib.sha256(raw).hexdigest(),
-                       "pages": len(pages)},
-            "elements": elements, "protected": protected,
-            "hyphenation_kept": hyphen_kept, "pages_without_text": empty_pages,
+                       "pages": len(pages), "reader": reader},
+            "elements": elements, "protected": protected, "set_aside": set_aside,
+            "hyphenation_kept": kept, "hyphenation_joined": joined, "pages_without_text": empty_pages,
             "summary": {"pages": len(pages), "paragraphs": sum(e["type"] == "paragraph" for e in elements),
-                        "protected": len(protected), "pages_without_text": len(empty_pages)},
-            "coverage": _coverage(pages, images, empty_pages),
+                        "protected": len(protected), "set_aside": len(set_aside), "pages_without_text": len(empty_pages)},
+            "coverage": _coverage(pages, images, empty_pages, reader),
             "limits": ["no word boxes: suggestions become page notes", "no OCR: scanned pages have no text",
                        "multi-column reading order follows the PDF's text order",
-                       "inline math inside a sentence is not recognised"]}
+                       "inline math inside a sentence is not recognised",
+                       "what is a paragraph, a table, a header or a line number is inferred from the page, and may be wrong"
+                       if reader == "pypdfium2" else
+                       "read without positions (pypdfium2 is not installed): tables, notes and columns may enter the paragraphs"]}
+
+
+def _blocks_of_text(pages: list[str]) -> tuple[list[dict], list[dict]]:
+    """Without positions: a blank line or a short line that ends a sentence ends a paragraph; repeated edge lines are set aside."""
+    lines = [page.splitlines() for page in pages]
+    shapes = Counter()
+    for page in lines:
+        shapes.update({_shape(line) for line in page[:3] + page[-3:] if line.strip()})
+    enough = 3 if len(pages) > 4 else 2
+    blocks, set_aside = [], []
+    for number, page in enumerate(lines, 1):
+        current = None
+        for at, line in enumerate(page):
+            if (at < 3 or at >= len(page) - 3) and line.strip() and len(pages) > 1 and shapes[_shape(line)] >= enough:
+                set_aside.append({"page": number, "kind": "header_or_footer", "text": line.strip()})
+                continue
+            kind = _line_kind(line)
+            if kind != "text":
+                current = None
+                if kind != "blank":
+                    blocks.append({"page": number, "last_page": number, "kind": kind, "lines": [line.strip()]})
+                continue
+            if current is None:
+                current = {"page": number, "last_page": number, "kind": "text", "lines": []}
+                blocks.append(current)
+            current["lines"].append(line.strip())
+            if re.search(r"[.!?:]\s*$", line) and len(line) < 60:
+                current = None
+    return blocks, set_aside
+
+
+def _shape(line: str) -> str:
+    return re.sub(r"\d+", "#", " ".join(line.lower().split()))
+
+
+def _join(lines: list[str], vocabulary: Counter, page: int, kept: list, joined: list) -> str:
+    """The lines of a paragraph as one text. A hyphen at the end of a line is a cut word or the hyphen of the word itself:
+    what the document or the word counts already have decides; a guess is reported."""
+    text = ""
+    for line in lines:
+        cut = re.search(r"([^\W\d_]+)-$", text)
+        tail = re.match(r"[^\W\d_]+", line)
+        if not (cut and tail and tail[0][0].islower()):
+            text = f"{text} {line}" if text and not (cut and tail) else text + line
+            continue
+        head, rest = cut[1].lower(), tail[0].lower()
+        whole = head + rest
+        known = oldspelling.is_current
+        if vocabulary[whole] or known(whole):
+            text = text[:-1] + line
+        elif vocabulary[f"{head}-{rest}"] or rest in _ENCLITICS or head in _HYPHEN_PREFIXES or known(head) and known(rest) and len(rest) > 2:
+            text += line
+            kept.append({"page": page, "word": f"{head}-{rest}"})
+        else:
+            text = text[:-1] + line
+            joined.append({"page": page, "word": whole})
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def _image_count(page) -> int:
@@ -152,7 +208,7 @@ def _image_count(page) -> int:
         return 0
 
 
-def _coverage(pages: list[str], images: list[int], empty_pages: list[int]) -> dict:
+def _coverage(pages: list[str], images: list[int], empty_pages: list[int], reader: str) -> dict:
     """What the text layer covers (v0.12 D4): pages with and without text and pages that draw images.
     A page without text may be scanned (no OCR here) or only graphic; an image's content is never read."""
     with_images = [n for n, count in enumerate(images, 1) if count]
@@ -162,8 +218,12 @@ def _coverage(pages: list[str], images: list[int], empty_pages: list[int]) -> di
     if with_images:
         not_read.append(f"{len(with_images)} page(s) with images: figures, charts and text inside images are "
                         "not interpreted")
-    not_read.append("layout is not verified: columns, tables, captions, headers and footers follow the PDF's "
-                    "text order")
+    if reader == "pypdfium2":
+        not_read.append("tables and text drawn in figures are listed in 'protected', headers, footers and line numbers in 'set_aside': "
+                        "they are not reviewed")
+    else:
+        not_read.append("layout is not verified: columns, tables, captions, headers and footers follow the PDF's "
+                        "text order")
     return {"pages_with_text": [n for n in range(1, len(pages) + 1) if n not in empty_pages],
             "pages_without_text": list(empty_pages), "pages_with_images": with_images,
             "text_complete": not empty_pages, "visual_complete": False, "not_read": not_read}
