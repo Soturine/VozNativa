@@ -85,6 +85,34 @@ Os critérios são os mesmos cinco, em textos novos: 400 sessões, um resumo e u
 
 Se um critério falhar de novo, a mudança sai.
 
+## Resultado da segunda tentativa: passou
+
+400 sessões novas, uma mensagem e um resumo de cada um de 200 artigos nunca usados; 366 ficaram mais curtos que o artigo e entram na conta.
+
+| critério | limite | resultado |
+|---|---|---|
+| 1. textos que reprovam | 15% a menos; nenhum novo | 50 → 41 (−18%); nenhum novo; sem corte, 118 → 118 em 1.262 |
+| 2. valor aceito e errado | 1% de até 150 | nenhum em 49, que é tudo o que houve |
+| 3. valor que ninguém escreveu continua a reprovar | 99% | 1.277 de 1.279; todos com aviso |
+| 4. número no lugar de outro, e notado | 98% | 106 de 106 |
+| 5. tempo do `compare` | +5% | +3,1% e +1,3%, em tempo de processador, nas duas ordens |
+
+A amostra do critério 2 é menor do que eu esperava. Com 49 leituras sem erro, uma taxa de erro de até 6% ainda seria possível.
+
+## O que foi medido e recusado
+
+Depois desta mudança, 333 de 3.023 resumos já usados ainda reprovam. Procurei a próxima causa e testei cinco ideias. Nenhuma entrou.
+
+| ideia | textos certos liberados | erros plantados que deixam de reprovar | decisão |
+|---|---|---|---|
+| "não", "pode" ou "deve" a mais só reprova se o original faz a mesma afirmação sem ele | 21 de 174 | 189 de 2.588 "não" e 522 de 1.571 "talvez" | recusada |
+| o mesmo, só quando a oração do original já nega ou duvida com outra palavra | 5 de 174 | 69 de 2.588 e 122 de 1.571 | recusada |
+| "não" dito num trecho em outra língua, sem exigir palavras parecidas | 8 de 333 | 28 de 11.217 | ganho pequeno demais para uma regra |
+| "a Justiça", "a União" e "a Corte", sozinhas, viram pergunta | com a de baixo, 6 de 105 | 45 de 91 órgãos trocados | recusada |
+| fala traduzida entre aspas vira pergunta | (somada à de cima) | 21 de 1.008 falas inventadas e 10 de 289 alteradas | ganho pequeno demais |
+
+O que sobra está espalhado por muitas causas pequenas, e afrouxar a regra custa mais do que rende.
+
 ## O que isso não prova
 
 - Os erros são plantados por programa. Quantos um modelo comete sozinho, isto não mede.

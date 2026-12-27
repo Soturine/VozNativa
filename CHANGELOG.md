@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.63.0rc1 — release candidate (2026-12-27; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.63/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Changed
+- `compare` no longer fails a text for a value the source has in another form: "8 outubro de 2008" told as "8 de outubro de 2008", "1 175" as "1.175", "500,000" as "500.000". The words beside the value must match too. When the source has only the parts of a date, or a close number, it is a point to check.
+
+### Measured
+- 366 new texts, from articles no round had used: 50 failed and 41 fail now, and no text fails that did not before. Of 1,279 planted numbers, units and dates that nobody wrote, 1,277 still fail, and all are pointed at. The 49 values accepted without an alert were read one by one; none is wrong.
+
+### Known limits
+- "23,3/100.000" told as "23,3 por 100 mil" still fails.
+- Some right texts still fail. What is left has many small causes; five ideas for them were measured and refused, because each lets too many real errors through or helps too little (`docs/releases/v0.63/PLAN.md`).
+
 ## 0.62.0rc1 — release candidate (2026-12-27; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.62/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

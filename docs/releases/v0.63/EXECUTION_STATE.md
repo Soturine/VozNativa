@@ -22,7 +22,7 @@
 
 ## Onde parou (27/12/2026)
 
-A mudança está no código e o [plano](PLAN.md) está congelado. A primeira conferência falhou no critério 4, e a [segunda tentativa](PLAN.md#segunda-tentativa) está congelada. **Próximo passo:** rodar as 400 sessões novas, medir com `v063_stated.py` e ler 150 valores aceitos.
+A segunda tentativa passou nos cinco critérios ([resultado](PLAN.md#resultado-da-segunda-tentativa-passou)). Cinco ideias para o que ainda reprova foram [medidas e recusadas](PLAN.md#o-que-foi-medido-e-recusado). **Próximo passo:** a qualificação final (E1).
 
 ## Estados
 
@@ -33,8 +33,8 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | N18 | P1 | número do original no lugar de outro, placar inclusive, passa sem aviso | DONE | [v0.61](../v0.61/PLAN.md) |
-| N28 | P1 | texto reprovado por um valor que o original tem, escrito de outro jeito | em conferência | [PLAN.md](PLAN.md) |
-| N29 | P2 | o mesmo com nome ou citação: "Moscou" para "Moscow", fala traduzida, "ONGs" para "organizações" | READY; de 337 alertas graves de acréscimo em 2.797 textos, 78 eram de nome e 30 de citação | [PLAN.md](PLAN.md) |
+| N28 | P1 | texto reprovado por um valor que o original tem, escrito de outro jeito | DONE | [PLAN.md](PLAN.md#resultado-da-segunda-tentativa-passou) |
+| N29 | P2 | o mesmo com nome ou citação: "Moscou" para "Moscow", fala traduzida, "ONGs" para "organizações" | tentado e recusado: libera poucos textos, e metade dos órgãos trocados deixaria de reprovar | [PLAN.md](PLAN.md#o-que-foi-medido-e-recusado) |
 | N20 | P1 | troca entre pessoas do próprio original passa sem pergunta | DONE para pessoas (61% apontadas) | [v0.62](../v0.62/PLAN.md) |
 | N27 | P1 | num resumo pedido, a página pergunta pelo que saiu com a frase cortada | DONE | [v0.59](../v0.59/PLAN.md) |
 | N24 | P1 | "E. coli", "D. João", "et al. (2016)": a frase seguia e o programa a cortava | DONE | [v0.58](../v0.58/PLAN.md) |
@@ -55,3 +55,5 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 27/12/2026: rodada aberta depois de ler 60 reprovações de textos reais.
 - 27/12/2026: plano congelado.
 - 27/12/2026: primeira conferência falhou por 0,2 ponto no critério 4; causa corrigida e segunda tentativa congelada, com textos novos.
+- 27/12/2026: segunda conferência, em 366 textos novos: passou nos cinco critérios.
+- 27/12/2026: cinco ideias para o que ainda reprova (N29 e a contagem de "não", "pode" e "deve") medidas em textos já usados e recusadas.
