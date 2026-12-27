@@ -53,3 +53,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 27/12/2026: uma constante de `diagnose.py` estava definida duas vezes, e a primeira não valia; a morta saiu, sem mudar nada.
 - 27/12/2026: segunda conferência; a regra do particípio falhou de novo e saiu. As outras passaram nos seis critérios.
 - 27/12/2026: v0.56 integrada nesta branch; documentos da versão prontos.
+- 27/12/2026: CI manual [#180](https://github.com/Soturine/VozNativa/actions/runs/52110233805) sobre `c2318af`: 8 de 8. Suíte local: 2.299 passaram, 4 puladas, nenhuma falha.
