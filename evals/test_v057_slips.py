@@ -44,6 +44,32 @@ class Slips(unittest.TestCase):
                 self.assertEqual(kind == "devido_a", mended != text)
                 self.assertNotEqual("fail", compare(text, mended)["status"])
 
+    def test_first_conference_what_is_no_slip(self):
+        """The nine participles and the hours that were wrong, in sentences of our own."""
+        for text in ("O sino tocou cedo, dado os padeiros se recusarem a abrir.",
+                     "Prefiro esperar, visto os prazos para isso são curtos.",
+                     "Depois de iniciada as obras já estavam pagas.",
+                     "O livro cita o fato de ter mais uma vez cobrado os moleiros.",
+                     "A oficina havia trocado o telhado e, em dois dias, concluído as portas.",
+                     "Só serás bom oleiro daí a muito tempo.",
+                     "A espera varia de alguns meses a muitos anos.",
+                     "A lenda quer remeter a 2000 anos atrás."):
+            with self.subTest(text):
+                self.assertEqual([], [d for d in diagnose(text)["diagnostics"] if d["type"] in TYPES])
+
+    def test_first_conference_a_clause_after_devido_is_only_suggested(self):
+        text = "Ontem, devido o forno quebrou de novo, não houve pão."
+        self.assertEqual([("devido_a", "suggest", "ao")], [(d["type"], d["action"], d["fix"]) for d in diagnose(text)["diagnostics"]])
+
+    def test_first_conference_what_is_put_right_passes_the_comparison(self):
+        """A text all between quotation marks is the text to review, and `compare` still holds its words."""
+        text = "“A feira fechou devido o temporal da semana, e o padeiro perdeu a massa toda.”"
+        self.assertEqual([("devido_a", "suggest", "ao")], [(d["type"], d["action"], d["fix"]) for d in diagnose(text)["diagnostics"]])
+        accent = "“Os alunos voltaram à estudar cedo.”"
+        mended = proofread(accent, diagnose(accent), "PROOFREAD")["text"]
+        self.assertNotEqual(accent, mended)
+        self.assertNotEqual("fail", compare(accent, mended)["status"])
+
     def test_a_quotation_and_a_story_keep_their_words(self):
         said = "O dono disse: “A feira fechou devido as chuvas da semana.”"
         self.assertEqual(said, proofread(said, diagnose(said), "PROOFREAD")["text"])
