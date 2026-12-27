@@ -71,6 +71,7 @@ _MANY_IN_ONE = frozenset("maioria minoria parte metade grupo série conjunto cas
 _HOUR = r"\d{1,2}(?:\s*h(?:oras?)?\d{0,2}|:\d\d(?:\s*h)?|)"
 _TO_HOUR = re.compile(rf"\bdas\s+{_HOUR}\s*(?:horas\s*)?(?P<at>as)\s+(?=\d{{1,2}}\s*(?:h|:|hora|[.,;)]|$))|\b(?:cheg\w+|começ\w+|inici\w+|termin\w+|encerr\w+|abr\w+|fech\w+|sai\w*|saí\w*|marcad[oa]s?|previst[oa]s?|agendad[oa]s?|aconte\w+|ocorr\w+|acord\w+|acab\w+|é|foi|será|realizad[oa]s?)\s+(?P<late>as)\s+(?=(?:\d{{1,2}}\s*(?:h\b|h\d\d|:\d\d|horas)|(?:duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze)\s+horas)\b)", re.I)
 _TO_THAT = re.compile(r"(?<![\w-])(?P<at>a\s+(?P<that>aquel[ea]s?|aquilo))\b", re.I)
+_NO_PREPOSITION = re.compile(r"(?:^|[.;:!?(“\"]\s*|\b(?:tod[oa]s?|se|que|quando|porque|mas|como|enquanto|embora|é|são|era|foi)\s+)$", re.I)
 _MALE_A = re.compile(r"(?<![\w-])(?P<at>à)\s+(?=(?:domicílio|respeito|bordo|vapor|título|nível|cargo|princípio|critério|convite|pedido|rigor|granel|lápis|óleo|gás|álcool|laser|pouco|tempo)\b)", re.I)
 
 _WHY_END = re.compile(r"(?<![\w-])(?P<at>porque|por\s+que)\s*(?=\?)", re.I)
@@ -199,6 +200,9 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     for m in seen(_TO_HOUR, " as "):
         add("hour_crase", m, "the hour takes 'às'", "às", "at" if m["at"] else "late")
     for m in seen(_TO_THAT, " a aquel", " a aquilo"):
+        if _NO_PREPOSITION.search(text[:m.start("at")]):
+            add("crase_aquele", m, f"'{' '.join(m['at'].split())}': the 'a' is left over", m["that"].lower())
+            continue                                            # "toda a aquela gente", "se a aquela hora fosse nossa"
         add("crase_aquele", m, f"'{' '.join(m['at'].split())}' is written 'à{m['that'].lower()[1:]}'", "à" + m["that"].lower()[1:])
     for m in seen(_MALE_A, "à "):
         add("male_crase", m, f"'{m[0].strip()}' before a masculine word has no accent", "a")

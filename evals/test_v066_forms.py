@@ -24,6 +24,7 @@ FOUND = {                                                                # sente
     "A caixa contêm pregos.": ("singular_accent", "contêm", "contém"),
     "A loja abre das 8h as 18h.": ("hour_crase", "as", "às"),
     "Volte a aquela rua.": ("crase_aquele", "a aquela", "àquela"),
+    "Guarde toda a aquela papelada.": ("crase_aquele", "a aquela", "aquela"),
     "Ele escreveu à respeito da ponte.": ("male_crase", "à", "a"),
     "Você saiu porque?": ("why_form", "porque", "por quê"),
     "Não entendi o porque da pressa.": ("why_form", "porque", "porquê"),
