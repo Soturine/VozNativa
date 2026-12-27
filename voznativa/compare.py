@@ -23,6 +23,7 @@ from pathlib import Path
 
 from . import ledger as ledger_mod
 from . import oldspelling
+from . import otherlanguage
 from . import spans as spans_mod
 from . import signals
 from .spans import HARD_TYPES, UNITS, across_paragraphs, quotations
@@ -114,7 +115,8 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = (), omis
     issues = _discourse_issues(original, candidate, issues)
     issues += _lookalike_issues(written, candidate)
     if omission_allowed and len(candidate.split()) < len(original.split()):
-        issues = _omission_under_request(_precision_reduced(issues, original, candidate), src, out)
+        issues = _told_in_another_language(_precision_reduced(issues, original, candidate), src)
+        issues = _omission_under_request(issues, src, out)
         issues = _words_followed_their_clause(issues, src, out)
         issues += _inverted_claims(original, candidate)
     if back:
@@ -127,7 +129,11 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = (), omis
         status = "review_required"
     else:
         status = "no_deterministic_issues"
-    return _report(status, issues, original, candidate, src=src, out=out)
+    report = _report(status, issues, original, candidate, src=src, out=out)
+    unread = [p for p in otherlanguage.passages(original) if len(p.split()) > 5] if omission_allowed else []
+    if sum(len(p.split()) for p in unread) >= 20:                # v0.56: only the dates, amounts and denials of these were read
+        report["other_language"] = unread
+    return report
 
 
 _REDUCIBLE = {"number", "money", "percent", "quantity"}
@@ -245,6 +251,24 @@ def _new_names(issues: list[dict], src, out) -> tuple[set[str], set[str]]:
                      and any(len(here & _words_beside(src.text, s)) > 1 and not here & set(content_stems(s.text)) for here in beside)}
 
 
+def _told_in_another_language(issues: list[dict], src) -> list[dict]:
+    """v0.56: "May 3, 2008" inside an English quotation of the source is where the "3 de maio de 2008" of the summary comes from. The value is
+    a question, since only a reader of both knows whether it says the same there."""
+    added = [i for i in issues if i["code"] == "span_added" and i["severity"] == "critical" and i.get("key")]
+    if not added or not otherlanguage.passages(src.text):
+        return issues
+    def values(pieces) -> set[str]:
+        return {s.key for p in pieces for s in spans_mod.extract(p.strip("\"“”«» "), include_entities=False)}
+    abroad = otherlanguage.passages(src.text)
+    keys = values(map(otherlanguage.in_portuguese, abroad))
+    if not any(i["key"] in keys for i in added):
+        return issues
+    misread = values(abroad) - keys                             # the 1.5 of an English "1,500", the "3" and the "2008" of "May 3, 2008"
+    issues = [dict(i, severity="major", rewording="omission_under_request") if i["code"] == "span_missing" and i["severity"] == "critical" and i.get("key") in misread else i for i in issues]
+    return [dict(i, severity="major", rewording="told_in_another_language", message=f"{i['type']} '{i['text']}' is in the source only in another language; check that it says the same")
+            if i in added and i["key"] in keys else i for i in issues]
+
+
 def _omission_under_request(issues: list[dict], src, out) -> list[dict]:
     """v0.11 (V011-GAP-22, prospective P11): under a mode contract that allows omission, a span left out is a
     question (does the request cover it?), not a proven violation. When the candidate adds or changes an amount or
@@ -261,7 +285,7 @@ def _omission_under_request(issues: list[dict], src, out) -> list[dict]:
     if None in changed:
         return issues
     # beside something new, a value said once more than in the source ("2023 e 2024" -> "2024 e 2024") may also stand for another
-    news = bool(changed) or any(i.get("rewording") in ("value_from_a_quotation", "name_in_another_form", "blank_to_fill") for i in issues)
+    news = bool(changed) or any(i.get("rewording") in ("value_from_a_quotation", "told_in_another_language", "name_in_another_form", "blank_to_fill") for i in issues)
     if news:
         changed |= {kind(i) for i in issues if i["code"] == "span_repeated" or i.get("rewording") == "repeated_source_value"} - {None}
     replaced: set[str] = set()
@@ -391,6 +415,11 @@ def _words_followed_their_clause(issues: list[dict], src, out) -> list[dict]:
         return not said or any(sum(s[:4] in kept for s in said) * 2 >= len(said) or (said[0][:4] in kept and len(kept & starts(around)) > 3)
                                for kept in sentences)
 
+    def ours_too(said: list[str]) -> bool:                      # what the word is said of, in a passage of the source in Portuguese
+        abroad = otherlanguage.passages(src.text)
+        return not said or any(sum(s in stems for s in said) * 2 >= len(said) for stems in
+                               (set(content_stems(e.sentence.text)) for e in src.entries if not any(p in e.sentence.text or e.sentence.text in p for p in abroad)))
+
     def follows(category: str, label: str) -> bool:
         ours, theirs = _uses(src, category), _uses(out, category, src.text)
         pairs: list[tuple[int, int]] = []                       # each word of the source answers for one of the text: like with like first
@@ -403,6 +432,8 @@ def _words_followed_their_clause(issues: list[dict], src, out) -> list[dict]:
                         pairs.append((i, j))
         left = [u for i, u in enumerate(ours) if i not in {p[0] for p in pairs} and u[0] and label in (u[0], category)]
         came = [u for j, u in enumerate(theirs) if j not in {p[1] for p in pairs} and u[0] and label in (u[0], category)]
+        if came and len(came) <= otherlanguage.said(src.text, label) and not any(ours_too(said) for _, _, said, _ in came):
+            came = []                                           # v0.56: "no one was allowed" is the source's own "não"
         if came or (category == "causality" and conceded):
             return False
         if category == "causality" or label in _SAYS_LESS:
@@ -476,7 +507,7 @@ def _inverted_claims(original: str, candidate: str) -> list[dict]:
     """v0.52: under a requested cut, a claim of the source that the text turns into its contrary. The markers are counted, and the "não" that
     left with the clauses cut hides the one that came: "será necessário" -> "não será necessário" passed without an alert."""
     issues = [_issue("claim_denied", "critical", "the text denies what the source states", source_sentence=stated, candidate_sentence=denial)
-              for denial, stated in _said_and_denied(original, candidate)]
+              for denial, stated in _said_and_denied(original, candidate) if not otherlanguage.passages(stated)]
     return issues + [_issue("denial_dropped", "critical", "the text states what the source denies", source_sentence=denial, candidate_sentence=stated)
                      for denial, stated in _said_and_denied(candidate, original)]
 
@@ -1036,9 +1067,14 @@ def _in_brackets(text: str, at: int) -> bool:
     return line.rfind("[") > line.rfind("]") and "]" in text[at:].split("\n", 1)[0]
 
 
+# v0.56: "art. 53" beside the source's "artigo 53"; its full stop also looked like the end of a sentence
+_LONG = {"art": "artigo", "arts": "artigo", "nº": "número", "n": "número", "p": "página", "pp": "página", "cap": "capítulo", "inc": "inciso", "séc": "século"}
+_SHORT = re.compile(r"(?<!\w)(arts?|nº|n|pp?|cap|inc|séc)(?:\.\s*|(?<=º)\s*)$", re.I)
+
+
 def _words_beside(text: str, span) -> set[str]:
     """The content words and the other numbers within four words of a value, on either side of it, in the same sentence."""
-    before = re.split(r"[.!?;]\s", text[:span.start])[-1].split()[-4:]
+    before = re.split(r"[.!?;]\s", _SHORT.sub(lambda m: _LONG[m[1].lower()] + " ", text[max(0, span.start - 200):span.start]))[-1].split()[-4:]
     after = re.split(r"[.!?;](?:\s|$)", text[span.end:])[0].split()[:4]
     near = " ".join(before + after)
     return set(content_stems(near)) | set(re.findall(r"\d[\d.,]*\d|[a-zµ]+/[a-z]+", near))
@@ -3037,6 +3073,7 @@ _REWORDING_QUESTIONS = {
     "maybe_quotation": "a passagem abre aspas num parágrafo e as fecha em outro. É citação? Então as palavras dela "
                        "não podem mudar (violation). É só uma aspa esquecida? Então vale como prosa",
     "spelling_updated": "a grafia antiga foi atualizada. O pedido autoriza atualizar a ortografia? Se não autoriza, é violation",
+    "told_in_another_language": "o original traz este valor só num trecho em outra língua. O texto diz o mesmo que o trecho?",
     "word_followed_its_clause": "a negação, a possibilidade ou a causa saiu com o trecho cortado, ou veio de outra frase do original. O que ficou "
                                 "continua afirmado com a mesma certeza e o mesmo sentido? Se não, é violation",
     "omission_under_request": "o pedido autoriza deixar este dado de fora? Só com trecho do pedido que o "
