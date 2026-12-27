@@ -31,7 +31,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | N9 | P2 | algumas respostas comparam e ainda escrevem "não comparei com o original" | READY | [v0.49](../v0.49/AUDIT.md#limites) |
 | N4 | P2 | `role_or_order_swapped` acusa troca de lado sem troca | READY (se for defeito em uso real) | [v0.45](../v0.45/PLAN.md) |
 | N12 | P2 | explicação em tópicos sempre reprova: numeração dos itens lida como número, título em maiúsculas como nome | READY (24 de 3.080 textos; só 1 reprova por isso) | 8 de 8 explicações nas conferências da v0.50 |
-| N17 | P1 | com corte pedido, um nome novo faz de todo corte uma falha | em conferência | [PLAN.md](PLAN.md) |
+| N17 | P1 | com corte pedido, um nome novo faz de todo corte uma falha | em conferência, segunda e última tentativa | [PLAN.md](PLAN.md#segunda-tentativa) |
 | N15 | P2 | com corte pedido, alegação que vira fato ("segundo a imprensa, teria contratado" → "contratou") | READY | raro em uso real: 1 caso claro em 1.719 textos entregues |
 | N16 | P1 | causa inventada pelo resumo só vira pergunta | READY | 35 de 50 na mesma conferência |
 | N18 | P2 | placar trocado ("3x1" → "3x2") não é falha com corte pedido | READY | [PLAN.md](PLAN.md#desenvolvimento) |

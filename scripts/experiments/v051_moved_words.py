@@ -92,7 +92,7 @@ def draw(count: int, exclude: list[Path], seed: int, out: Path, split: str, agai
     sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1])]
     from v042_skill_real_text import pool
     used = {t["source"] for f in exclude for t in json.loads(f.read_text(encoding="utf-8"))["tasks"]}
-    drawn = random.Random(seed).sample([r for r in pool("news", split, 90, 260) if r[0] not in used], count)
+    drawn = random.Random(seed).sample([r for half in (("dev", "conf") if split == "both" else (split,)) for r in pool("news", half, 90, 260) if r[0] not in used], count)
     rows = [{"id": f"{kind}-{n:03}", "kind": kind, "source": key, "request": requests[n % len(requests)], "text": text}
             for kind, requests in (ASKED_AGAIN if again else ASKED).items() for n, (key, text) in enumerate(drawn)]
     out.mkdir(parents=True, exist_ok=True)
@@ -185,7 +185,7 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=90, help="natural: how many texts")
     ap.add_argument("--exclude", type=Path, nargs="*", default=[], help="draw: tasks.json files whose texts were used")
     ap.add_argument("--asked-again", action="store_true", help="draw: the eight requests of v0.53")
-    ap.add_argument("--split", choices=("dev", "conf"), default="dev", help="draw: which half of the news")
+    ap.add_argument("--split", choices=("dev", "conf", "both"), default="dev", help="draw: which half of the news")
     ap.add_argument("--seed", type=int, default=51)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--old", type=Path)

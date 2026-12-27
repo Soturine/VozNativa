@@ -27,6 +27,13 @@ class NewNamesInARequestedCut(unittest.TestCase):
         self.assertEqual([(i["code"], i["text"]) for i in report["issues"] if i["severity"] == "critical"], [("span_added", "Joana")])
         self.assertIn("Joana", page(report).split("Releia")[0])
 
+    def test_what_only_looks_like_an_explanation(self):
+        for short, name in (("O Conape aprovou o plano da lagoa Mirim, da qual dependem 1.250 famílias.", "Conape"),        # beside "Conapam", another body
+                            ("O deputado Osvaldo Brandão (PL-SP) pediu ajuda para a lagoa Mirim.", "SP")):              # "Silva (PL-PB)" spells it
+            source = NEWS.replace("O Conselho Nacional de Pesca", "O Conapam").replace("Osvaldo Brandão", "Osvaldo Brandão Silva (PL-PB)")
+            with self.subTest(name):
+                self.assertIn(("span_added", name), failures(short, source))
+
     def test_a_name_of_the_source_in_the_place_of_another(self):
         source = NEWS + " O texto foi aprovado na Câmara por unanimidade, e um senador pediu vista do relatório."
         self.assertIn(("span_missing", "Câmara"), failures("O texto foi aprovado no Senado por unanimidade.", source))

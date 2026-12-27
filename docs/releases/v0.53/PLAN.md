@@ -54,6 +54,39 @@ Depois deste commit, `v051_moved_words.py draw --asked-again` sorteia 160 notíc
 
 Se um critério falhar, a regra sai ou tem uma segunda tentativa, com textos novos.
 
+## Resultado da primeira tentativa (`35476d5`): não passou
+
+160 notícias, 320 sessões, 312 textos mais curtos que a notícia. Evidência em `v053-conf`.
+
+| critério | limite | resultado | |
+|---|---|---|---|
+| 1. textos reprovados | 95% | 54 → 50 (92,6%) | passa |
+| 2. reprovado só na nova | 0 | 0 | passa |
+| 3. nome trocado pelo modelo que escapa | 2 | **3 de 97** | **não passa** |
+| 3. nome inventado / número que escapa | 0,5% / 2,5% | 1 de 1.001 / 1 de 384 | passa |
+| 4. sem pedido de corte | iguais | iguais | passa |
+| 5. texto liberado com nome ou número errado | 0 | 0 de 4 | passa |
+| 6. tempo | +15% | −0,5% | passa |
+
+Nos três casos a regra aceitou como explicação uma semelhança casual:
+
+- "Conass" virou "Conasems", outro órgão: as cinco primeiras letras são iguais;
+- "(PL-RJ)" virou "(PL-SP)": "SP" foi lido como as iniciais de dois nomes seguidos no texto;
+- "governo federal" virou "Ministério Público Federal": "público" aparecia na notícia como palavra comum. Aqui a 0.52 não apontava o nome trocado, só cortes que não tinham relação com ele.
+
+## Segunda tentativa
+
+A explicação ficou mais estrita. Uma palavra comum da notícia continua explicando um nome ("Senado", de "os senadores"), mas só se estiver escrita em minúsculas nela. Além disso:
+
+- um **nome** da notícia só explica outro que o contém inteiro ("COP", de "COP30"), e não um que começa parecido;
+- a sigla precisa de três letras ou mais, tiradas das palavras de **um mesmo nome**, e a sigla de um estado nunca é lida letra por letra.
+
+Nas três trocas acima, a falha agora é o nome posto: "Conasems", "SP" e "Público".
+
+Nos textos da primeira tentativa, agora de desenvolvimento, as trocas do modelo que escapam vão de 3 para 0 de 97, e a contagem de reprovados é a mesma (54 → 50). Nos 1.719 textos anteriores, 377 → 337 (era 336), 0 de 5.491 trocas de nome e 7 de 2.048 números escapam.
+
+**Conferência.** Depois deste commit, `v051_moved_words.py draw --asked-again --split both` sorteia 190 das 197 notícias de tamanho usado que restam, com os mesmos oito pedidos: 380 sessões da `0.52.0rc1`. Um modelo troca um nome em 120 dos textos. **Os seis critérios e os limites são os mesmos.** É a última tentativa da rodada: se um falhar, a regra sai.
+
 ## O que isso não prova
 
 - São notícias, e um só modelo escreveu as sessões e as trocas.

@@ -209,11 +209,13 @@ def _value_took_its_place(lost: dict, src, out) -> bool:
     return False
 
 
-def _abbreviates(short: str, names: list[str]) -> bool:
-    """Whether the letters are the beginnings of names that follow each other: "STF", "ABIN" for "Agência Brasileira de Inteligência"."""
-    def spelled(letters: str, at: int) -> bool:
-        return not letters or (at < len(names) and any(names[at][:n] == letters[:n] and spelled(letters[n:], at + 1) for n in range(1, 4)))
-    return len(short) > 1 and any(spelled(fold(short), i) for i in range(len(names)))
+def _abbreviates(short: str, source: str) -> bool:
+    """Whether the letters are the beginnings of the words of one name: "STF", "ABIN" for "Agência Brasileira de Inteligência". The abbreviation of
+    a state is not read letter by letter: "SP" is no trace of "Silva (PL-PB)"."""
+    def spelled(letters: str, names: list[str]) -> bool:
+        return not letters or bool(names) and any(names[0][:n] == letters[:n] and spelled(letters[n:], names[1:]) for n in range(1, 4))
+    runs = [[fold(w) for w in m.group().split() if w[0].isupper()] for m in _NAME_RUN.finditer(source)]
+    return len(short) > 2 and short not in _STATES and any(spelled(fold(short), run[i:]) for run in runs for i in range(len(run)))
 
 
 def _new_names(issues: list[dict], src, out) -> tuple[set[str], set[str]]:
@@ -224,18 +226,19 @@ def _new_names(issues: list[dict], src, out) -> tuple[set[str], set[str]]:
     if not new:
         return set(), set()
     words = re.findall(r"[^\W\d_]+", src.text)
-    names, known = [fold(w) for w in words if w[0].isupper() and len(w) > 1], {fold(w)[:5] for w in words}
+    known = {fold(w)[:5] for w in words if w.islower()}
+    names = {fold(w) for w in words if not w.islower()}         # "COP" for "COP30", and not "Conasems" for "Conass"
     known |= {fold(w)[:5] for short, long in _STATES.items() if short in words for w in long.split()}      # "do Rio de Janeiro" for "(PT-RJ)"
     lines = [line for line in out.text.split("\n") if line.strip()]
     frame = [line for line in lines if line.isupper()] + [line for line in lines[:3] + lines[-3:] if len(line.split()) < 8 and not re.search(r"\d|[.!?;]\s*$", line)
-                                                          and not any(fold(w)[:5] in known for w in re.findall(r"[^\W\d_]{4,}", line))]
+                                                          and not any(fold(w)[:5] in known or fold(w) in names for w in re.findall(r"[^\W\d_]{4,}", line))]
 
     def framed(name: str) -> bool:
         there = re.compile(rf"\b{re.escape(name)}\b")
         titled = name.isupper() and out.text.lstrip().startswith(name)      # "AVISO: ..."
         return sum(len(there.findall(line)) for line in dict.fromkeys(frame)) + titled >= len(there.findall(out.text))
-    explained = {n for n in new if sum(c.isupper() for c in n) > 1 and _abbreviates(n, names) or framed(n)}
-    strange = {n for n in new - explained if fold(n)[:5] not in known}
+    explained = {n for n in new if sum(c.isupper() for c in n) > 1 and _abbreviates(n, src.text) or framed(n)}
+    strange = {n for n in new - explained if fold(n)[:5] not in known and not any(w.startswith(fold(n)) or fold(n).startswith(w) and len(w) > 3 for w in names)}
     lost = {i["text"] for i in issues if i["code"] == "span_missing" and i.get("type") == "entity"}
     beside = [_words_beside(out.text, s) for s in out.spans if s.type == "entity" and s.text in new - explained - strange]
     return strange, {s.text for s in src.spans if s.type == "entity" and s.text in lost
