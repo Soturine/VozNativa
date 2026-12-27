@@ -313,6 +313,17 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.57.0 — release candidate `0.57.0rc1` (`docs/releases/v0.57/`): "devido as chuvas", "a dois anos atrás", "os mesmo artigos", "existe muitos motivos"
+- [x] "devido as" corrigido; "a dois anos atrás", "os mesmo artigos" e "existe muitos" sugeridos
+- [ ] particípio que não concorda ("uma vez definida as rotas"): falhou duas vezes
+- [ ] para a estável: revisão humana cega, holdout independente
+
+## v0.56.0 — release candidate `0.56.0rc1` (`docs/releases/v0.56/`): original com trechos em outra língua, resposta que não nega a comparação, PDF com duas fontes na linha
+- [x] datas, valores, nomes e negações dos trechos em inglês e espanhol; valor traduzido vira pergunta
+- [x] resposta que nega a comparação feita: 26 de 268 → 0 de 274
+- [x] PDF com duas fontes na mesma linha
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.11.0 — release candidate `0.11.0rc1` (`docs/releases/v0.11/`)
 - [x] contrato de corpus humano privado: direitos por operação, fora do checkout, splits por obra/autor, holdout selado
 - [x] `--provider-env minimal` como padrão; plano com modo declarado e quatro níveis de autoridade
@@ -530,7 +541,7 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 ## v0.55.0 — release candidate `0.55.0rc1` (`docs/releases/v0.55/`): PDF de verdade, crase e acento do texto acadêmico
 - [x] cabeçalho, número de linha e tabela fora do texto; parágrafo inteiro de uma página para a outra
 - [x] "à 20 kg", "à essa oficina", "compra-la": sugeridas com a forma certa; corrigir sozinho reprovou duas vezes e saiu
-- [ ] original com trechos em outra língua; resposta que nega a comparação feita
+- [x] original com trechos em outra língua; resposta que nega a comparação feita: na v0.56
 - [ ] para a estável: revisão humana cega, holdout independente
 
 ## v0.54.0 — release candidate `0.54.0rc1` (`docs/releases/v0.54/`): o "não" contado a mais num resumo certo

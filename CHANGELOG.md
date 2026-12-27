@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.57.0rc1 — release candidate (2026-12-27; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.57/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `diagnose` and `proofread` see four common slips of student writing: "devido as chuvas" (corrected to "às" outside informal register), "a dois anos atrás" ("há"), "os mesmo artigos" ("mesmos") and "existe muitos motivos" ("existem"). The last three are only suggested, and nothing inside a quotation changes.
+
+### Measured
+- 475 findings read, one by one, in paragraphs of Wikipedia no round had read for these rules: 1 of 110 automatic corrections is wrong, and 3 of 282 suggestions.
+- `compare` fails none of the 595 corrected paragraphs. In 5,952 published texts there are 15 new findings, all right. No finding of 0.56 disappears.
+
+### Not adopted
+- A rule for "uma vez definida as rotas" was wrong in 9 of 71 findings, then in 12 of 83 after a fix. It left the program.
+
+## 0.56.0rc1 — release candidate (2026-12-27; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.56/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Changed
+- The Skill no longer ends a reply with "não comparei com o original pelo programa" after comparing. It says to compare before answering.
+- `compare --shorten-request` reads dates, times, numbers, names and denials of the English and Spanish passages of a source in Portuguese. A translated value is a point to check, not a failure, and the page says the rest of the translation is up to the reader.
+- The page says where a value stands in the source: inside a quotation, or in another language.
+
+### Fixed
+- The "1." of a summary in topics was an invented number.
+- `compare --plain` stopped with an error when the text denied something in other words.
+- In a PDF, a line with two fonts of the same size broke the paragraph, and "fi" came out with its bytes swapped.
+
+### Measured
+- The same 280 requests answered in real sessions with each version of the Skill, on texts not used before: a reply denies the comparison it ran in 0 of 274 instead of 26 of 268, and tells about it in 271 of 274 instead of 240 of 268.
+- Summaries and messages of essays that quote another language: 68 of 385 fail instead of 112, and no text fails only now. Every text no longer failing was read beside its source.
+- Of 4,221 planted alterations 0.55 points out, 3 pass; none of 1,089 names of places does. Comparisons without a requested cut are identical.
+- The first conference failed three criteria. The rules were changed, and other texts decided.
+
 ## 0.55.0rc1 — release candidate (2026-12-27; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.55/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
