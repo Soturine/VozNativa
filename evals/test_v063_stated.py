@@ -41,6 +41,16 @@ class Stated(unittest.TestCase):
             with self.subTest(text):
                 self.assertEqual("fail", compare(SOURCE, text, omission_allowed=True)["status"])
 
+    def test_what_the_first_try_let_through(self):
+        """The suite and the conference found these: a unit in letters, a score, a half, seconds, and a number of the same sentence."""
+        for before, after in (("O limite é de 512 MB por usuário.", "O limite é de 512 GB por usuário."), ("A casa gastou 20 kWh no mês.", "A casa gastou 20 MWh no mês."), ("O galpão tem 50 m².", "O galpão tem 50 km²."),
+                              ("O time venceu por 1x0.", "O time venceu por 0x1."), ("A reunião durou duas horas e meia.", "A reunião durou duas horas."), ("A prova durou 1h02min10s.", "A prova durou 1h02min50s."),
+                              ("O contrato vale por oito anos e custa 300 reais por mês.", "O contrato vale por oito anos. São oito por mês.")):
+            with self.subTest(after):
+                self.assertNotEqual("no_deterministic_issues", compare(before, after)["status"])
+        source = "O jornal contou frio forte em 119 cidades da região e disse que \"de quarta (28) para quinta (29), nevou em pelo menos 50 delas\"."
+        self.assertNotEqual([], added("O jornal contou frio forte em 50 cidades da região.", source))
+
     def test_words_that_only_look_like_a_value(self):
         source = "A escola criou um jornal novo. Os alunos esperam vê-lo impresso. A chuva é a pior desde 1950, segundo a prefeitura. O caso de covid foi confirmado."
         for text in ("A escola criou um jornal do zero.", "Os alunos esperam um dia vê-lo impresso.", "A chuva é a pior desde 1950 segundo a prefeitura.", "O caso de covid-19 foi confirmado."):

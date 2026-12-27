@@ -1201,6 +1201,17 @@ def _words_beside(text: str, span) -> set[str]:
     return set(content_stems(near)) | set(re.findall(r"\d[\d.,]*\d|[a-zµ]+/[a-z]+", near))
 
 
+def _took_the_place(item: dict, starts: list[int], here, there, issues: list[dict], missing: list[int], src) -> bool:
+    """Is this value where the source has another one that is gone? "São oito por mês", of a contract of eight years that costs 300 a month."""
+    if item["type"] not in _AMOUNTS:
+        return False
+    around = [here.beside(at, at + len(item["text"])) for at in starts]
+    mine = {n.worth[0] for at in starts for n in here.numbers if at <= n.start < at + len(item["text"])}
+    lost = {issues[k]["key"] for k in missing if issues[k].get("type") in _AMOUNTS and not issues[k]["actual_count"] and issues[k].get("rewording") != "value_in_another_form"
+            and not any(n.worth[0] in mine for n in stated_mod.Values(issues[k]["text"]).numbers)}
+    return any(near & there.beside(s.start, s.end) for s in src.spans if s.key in lost for near in around)
+
+
 def _span_forms(issues: list[dict], src, out) -> list[dict]:
     """Demote span alerts whose content is kept in another form:
 
@@ -1312,14 +1323,22 @@ def _span_forms(issues: list[dict], src, out) -> list[dict]:
     open_ = [k for k in missing + added if result[k]["severity"] == "critical" and not result[k].get("rewording") and result[k].get("type") in stated_mod.KINDS
              and not result[k].get("actual_count" if result[k]["code"] == "span_missing" else "rewording")]
     if open_:
-        there, here = stated_mod.Values(src.text), stated_mod.Values(out.text)
+        there, here, home = stated_mod.Values(src.text), stated_mod.Values(out.text), src.text
+        for passage in {*otherlanguage.passages(src.text), *otherlanguage.dates(src.text)}:
+            home = home.replace(passage, " " * len(passage))
+        at_home = there if home == src.text else stated_mod.Values(home)
         for k in open_:
             item, gone = result[k], result[k]["code"] == "span_missing"
-            one, other, spans = (here, there, src.spans) if gone else (there, here, out.spans)
-            how = stated_mod.stated(one, other, item["type"], item["text"], [s.start for s in spans if s.key == item["key"]])
-            if how == "same":
+            one, other, spans = (here, there, src.spans) if gone else (at_home, here, out.spans)
+            starts = [s.start for s in spans if s.key == item["key"]]
+            if gone and item["expected_count"] > max(1, here.times(item["text"])):
+                continue                                        # one of the two "30 reais" is really gone
+            how = stated_mod.stated(one, other, item["type"], item["text"], starts)
+            if not how and not gone and at_home is not there and stated_mod.stated(there, here, item["type"], item["text"], starts):
+                demote(k, "major", "told_in_another_language", message=f"{item['type']} '{item['text']}' is in the source only in another language; check that it says the same")
+            elif how == "same":
                 demote(k, "info", "value_in_another_form")
-            elif how == "apart" and not gone:
+            elif how == "counted" and not gone or how == "apart" and not gone and not _took_the_place(item, starts, here, there, result, missing, src):
                 demote(k, "major", "value_put_together", message=f"{item['type']} '{item['text']}' is not written like this in the source, which has its parts; "
                        "check that they go together")
 

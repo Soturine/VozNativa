@@ -57,6 +57,34 @@ Depois deste commit, `v063_stated.py`, em textos nunca usados para esta regra:
 
 Se um critério falhar, a mudança sai ou tem uma segunda tentativa com textos novos.
 
+## Primeira conferência: reprovou no critério 4
+
+1.470 resumos com corte pedido e 1.262 textos corrigidos ou melhorados, sem corte.
+
+| critério | limite | resultado | |
+|---|---|---|---|
+| 1. textos que reprovam | 15% a menos; nenhum novo | 262 → 218 (−16,8%); nenhum novo; sem corte, 118 → 118 | passou |
+| 2. valor aceito e errado | 1% | não cheguei a ler: o critério 4 já tinha falhado | — |
+| 3. valor que ninguém escreveu continua a reprovar | 99% | 3.237 de 3.244; todos com aviso | passou |
+| 4. número no lugar de outro, e notado | 98% | 268 de 274: 97,8% | **falhou** |
+
+A causa: quando o original tem os dois números na mesma frase ("em 119 cidades; nevou em pelo menos 50 delas"), eu comparava as palavras da frase inteira, que são as mesmas para os dois. A suíte inteira, que eu só rodei depois de gravar o plano, mostrou outros doze erros: "512 MB" aceito por "512 GB", "1x0" por "0x1", "duas horas" por "duas horas e meia".
+
+### Segunda tentativa
+
+Congelada neste commit. O que mudou:
+
+- quem decide se o número conta a mesma coisa são as **quatro palavras de cada lado**, não a frase. Se só a frase combina, é pergunta. Se nem ela, continua reprovando;
+- o valor que só existe num trecho em outra língua continua sendo pergunta, como na v0.56;
+- unidade em letras ("MB", "kWh", "m²"), placar, meia hora e segundos só valem se forem os mesmos;
+- um valor que tomou o lugar de outro que sumiu continua reprovando ("oito por mês" onde eram 300).
+
+Em todos os 4.267 textos já usados: 666 → 547 reprovações, nenhuma nova; número no lugar de outro notado em 1.216 de 1.218 casos.
+
+Os critérios são os mesmos cinco, em textos novos: 400 sessões, um resumo e uma mensagem de cada um de 200 artigos do Global Voices que nenhuma rodada usou e que têm quatro números ou mais (`v060_draw.py --numbers 4 --texts 200 --seed 63`). O sorteio foi feito, e nenhum texto foi lido. A parte sem corte é repetida nos mesmos 1.262 textos, só para ver se algo piorou.
+
+Se um critério falhar de novo, a mudança sai.
+
 ## O que isso não prova
 
 - Os erros são plantados por programa. Quantos um modelo comete sozinho, isto não mede.

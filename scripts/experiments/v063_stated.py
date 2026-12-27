@@ -50,7 +50,7 @@ def plant(source: str, text: str, seed: int) -> list[tuple[str, str, str]]:
             put("another day", m, next(str(d) for d in rng.sample(range(1, 29), 28) if str(d) not in has), 1)
         if m[3]:
             put("another year", m, next(str(y) for y in rng.sample(range(1950, 2030), 80) if str(y) not in has), 3)
-    for m in figures[2:4]:
+    for m in figures[2:8]:
         others = [n for n in re.findall(r"(?<![\w.,/-])\d{1,3}(?:\.\d{3})*(?![\w/]|[.,]\d)", source) if n != m[0] and n not in text]
         if others:
             put("the number of another thing", m, rng.choice(others))

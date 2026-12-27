@@ -4,11 +4,12 @@
 "8 de outubro de 2008", "setembro de 2024", "23,3 por 100 mil", "49 anos" and "1.175 casos". `compare` reads a value whole, and called
 each of these "not in the source", which fails the text.
 
-``stated`` gives one of three answers:
+``stated`` gives one of these answers:
 
 * ``same``: the source has it, and the words around it came along;
 * ``apart``: the source has it, or all of its parts, but not there: "em agosto" in one sentence and "2024" in another, a number that had
   no unit, a number beside other words. Only the reader knows if they were rightly put together;
+* ``counted``: "os dois lados". Only the reader knows if they are two;
 * ``None``: the source does not have it. Nothing changes: it still fails the text.
 """
 from __future__ import annotations
@@ -45,6 +46,7 @@ _AFTER = re.compile(r"\s*(por cento|[%€£]|[º°ª]\s?[cC]\b|[^\W\d_]+)")
 _THE_TWO = re.compile(r"\b(?:[oa]s|[ad]os|[dn]as|nos|pel[oa]s|ess[ea]s|est[ea]s|ambos os|ambas as)\s+$")      # "os dois lados" counts what was just said
 _FEW = frozenset("dois duas tres quatro cinco seis".split())
 _A_SECOND = re.compile(r"^\s+(?!(?:antes|depois|apos|de|do|da|e|ou|por|para|em|no|na|mais|a|o)\b)[a-z]{4,}")      # "um segundo turno"
+_IN_A_WEEK = re.compile(r"(?:feira|s[áa]bado|domingo|segunda|ter[çc]a|quarta|quinta|sexta|ontem|hoje|amanh[ãa])\s\($", re.I)
 _ONE_TO = re.compile(r"(?<!\w)(uma?)(?=\s+(?:a|ou)\s+(?:\d|dois|duas|tres|quatro|cinco|seis)\b)")
 _THE_DAY = {"antes": r"\b(?:dia anterior|vespera)\b", "depois": r"\bdia seguinte\b"}
 KINDS = frozenset({"number", "quantity", "money", "percent", "ordinal", "date", "time", "weekday", "relative_time", "identifier", "path"})
@@ -104,19 +106,33 @@ class Values:
             unit = _UNITS.get(word) or _UNITS.get(word.rstrip("."), "")
             if word == "segundo" and figure != 1:
                 unit = ""                                       # "desde 1950 segundo o Cemaden"
-            elif not unit and word not in _NOT_COUNTED and text[end:end + 1].isspace() and len(word) > 2:
-                unit = "?" + word                               # "12 pessoas" is not "12 dias"
+            elif not unit and word not in _NOT_COUNTED and re.search(r"[²³]$|^(?![A-Z]?[a-z]*$)[A-Za-z]{1,3}[a-z]?$", after[1]):
+                unit = after[1]                                 # "512 MB" is not "512 GB", nor "50 m²" "50 km²"
+            elif not unit and word not in _NOT_COUNTED and (stems := content_stems(after[1])):
+                unit = "?" + stems[0]                           # "12 pessoas" is not "12 dias"
         if not unit or unit[0] == "?":
             if re.fullmatch(r"(?:1[5-9]|20)\d\d", text[start:first]):
                 unit = "year"
             elif first - start > 2:
                 pass
-            elif text[start - 1:start] == "/" or text[first:first + 1] == "/" or after and fold(after[1]) == "de" and re.match(r"\s*([^\W\d_]+)", text[after.end():]) and fold(
+            elif text[start - 1:start] == "/" or _IN_A_WEEK.search(text[max(0, start - 16):start]) and text[first:first + 1] == ")" or text[first:first + 1] == "/" or after and fold(after[1]) == "de" and re.match(r"\s*([^\W\d_]+)", text[after.end():]) and fold(
                     re.match(r"\s*([^\W\d_]+)", text[after.end():])[1]) in _MONTHS or after and fold(after[1]) in _MONTHS:
                 unit = "day"
         if not unit and (before := re.search(r"(R\$|US\$|€|£)\s?$", text[max(0, start - 5):start])):
             unit = _UNITS[fold(before[1])]
         return _Value(figure, worth, unit, start, first)
+
+    def beside(self, start: int, end: int) -> set[str]:
+        """The content words and the other numbers within four words of a value, in its sentence."""
+        before = re.split(r"[.!?;]\s|\n", self.text[max(0, start - 200):start])[-1].split()[-4:]
+        after = re.split(r"[.!?;](?:\s|$)|\n", self.text[end:end + 200])[0].split()[:5]
+        near = " ".join(before + after)
+        return set(content_stems(near)) | set(re.findall(r"\d[\d.,]*\d", near))
+
+    def times(self, raw: str) -> int:
+        """How often the text has the number of ``raw``."""
+        asked = Values(raw).numbers
+        return sum(asked[0].worth[0] in v.worth for v in self.numbers) if asked else 0
 
     def around(self, at: int) -> set[str]:
         """The content words of the sentence, with those of the ones beside it."""
@@ -163,10 +179,10 @@ _CLOCK = re.compile(r"(?<![\d:.,])(\d{1,2})\s?(?:hs?|:|horas?(?:\s+e)?)\s?(\d{2}
 
 def _clock(source: Values, raw: str, candidate: Values, at: int) -> tuple[str, int] | None:
     """"8:30h", "8h30" and "8hs30min" are one hour of the day."""
-    if not (m := _CLOCK.match(raw)):
-        return _amount(source, raw, candidate, at)
+    if not (m := re.fullmatch(_CLOCK.pattern + r"(?:\s?min(?:utos)?|\s?hs?)?", raw, re.I)):
+        return None if re.search(r"\d", raw) else _amount(source, raw, candidate, at)
     asked = int(m[1]), int(m[2] or 0)
-    return next((("same", t.start()) for t in _CLOCK.finditer(source.text) if (int(t[1]), int(t[2] or 0)) == asked), None)
+    return next((("same", t.start()) for t in _CLOCK.finditer(source.text) if not re.match(r"\s?(?:min\w*)?\s?\d+\s?s", source.text[t.end():]) and (int(t[1]), int(t[2] or 0)) == asked), None)
 
 
 def _rounded(source: Values, candidate: Values, one: _Value, at: int) -> int | None:
@@ -181,35 +197,25 @@ def _rounded(source: Values, candidate: Values, one: _Value, at: int) -> int | N
 
 def _amount(source: Values, raw: str, candidate: Values, at: int) -> tuple[str, int] | None:
     asked = [v for v in candidate.numbers if at <= v.start < at + len(raw)] or Values(raw).numbers      # with the unit it has where it stands
-    asked = [_Value(v.figure, v.worth[:1], v.unit, v.start, v.end) for v in asked]      # the text is Portuguese: "50,995" is no fifty thousand
-    if not asked:
-        return None
-    found, apart = [], False
-    for one in asked:
-        best, other = None, False
-        most, measured = one.worth[-1], one.unit[:1] not in ("", "?")
-        for there in source.numbers:
-            if most not in there.worth:
-                continue
-            counted, of_the_source = one.unit[:1] == "?", there.unit[:1] == "?"
-            if measured and there.unit[:1] not in ("", "?") and there.unit != one.unit:
-                other = True                                    # "18 anos" and "18 meses"
-            if one.unit == there.unit or not (one.unit or there.unit) or (counted or not one.unit) and (of_the_source or not there.unit):
-                best = ("same", there.start)
-                break
-            if (not there.unit or not one.unit) and best is None:       # "49" for "49 anos", or the reverse
-                best = ("apart", there.start)
-        if other and best and best[0] == "apart":
-            best = None
-        if best is None and (near := _rounded(source, candidate, one, at)) is not None:
-            best = ("apart", near)
-        if best is None:
-            return None
-        found.append(best[1])
-        apart = apart or best[0] == "apart"
-    if len(found) > 1 and max(found) - min(found) > 40:
-        apart = True
-    return ("apart" if apart else "same"), found[0]
+    if len(asked) != 1 or re.search(r"\bmei[oa]\b", raw, re.I) or re.search(r"\d\s?[x×]$", candidate.text[max(0, at - 5):at] + raw) or re.search(
+            r"\d\s?[x×]\s?$", candidate.text[max(0, at - 5):at]):
+        return None                                             # "duas horas e meia", either side of "1x0"
+    one = asked[0]
+    worth, measured = one.worth[0], one.unit[:1] not in ("", "?")      # the text is Portuguese: "50,995" is no fifty thousand
+    apart, other = None, False
+    for there in source.numbers:
+        if worth not in there.worth:
+            continue
+        its_measured = there.unit[:1] not in ("", "?")
+        if measured and its_measured and there.unit != one.unit:
+            other = True                                        # "18 anos" and "18 meses"
+        if one.unit == there.unit or not (one.unit or there.unit) or not measured and not its_measured:
+            return "same", there.start
+        if apart is None and (not there.unit or not one.unit):  # "49" for "49 anos", or the reverse
+            apart = there.start
+    if other or apart is None:
+        apart = _rounded(source, candidate, one, at)
+    return None if apart is None else ("apart", apart)
 
 
 def stated(source: Values, candidate: Values, kind: str, raw: str, starts: list[int]) -> str | None:
@@ -222,7 +228,7 @@ def stated(source: Values, candidate: Values, kind: str, raw: str, starts: list[
                       or low == "um dia" and not re.match(r"\s+(?:antes|depois|apos|e|de|inteiro|so|apenas)\b", a) for b, a in zip(before, after)):
         return "same"                                           # "criar os meios do zero", "se um dia vai passar", "um segundo turno"
     if starts and low in _FEW and all(map(_THE_TWO.search, before)):
-        return "apart"                                          # nobody but the reader counts them
+        return "counted"                                        # nobody but the reader counts them
     if low == "um dia" and all((m := re.match(r"\s+(antes|depois)\b", a)) and re.search(_THE_DAY[m[1]], source.plain) for a in after):
         return "same"
     literal = [m.start() for m in re.finditer(rf"(?<![\w.,]){re.escape(low)}(?!\w|[.,]\d)", source.plain)]
@@ -236,11 +242,15 @@ def stated(source: Values, candidate: Values, kind: str, raw: str, starts: list[
     if not answer:
         return None
     how, _ = answer
-    if how == "same" and kind not in ("date", "time") and starts:             # in another sentence the same number may count another thing
-        worth = Values(raw).numbers[0].worth[-1]
-        places = [source.around(v.start) for v in source.numbers if worth in v.worth]
+    if how == "same" and kind not in ("date", "time") and starts:      # the same number may count another thing
+        worth = [v for v in candidate.numbers if starts[0] <= v.start < starts[0] + len(raw)][:1] or Values(raw).numbers
+        places = [v for v in source.numbers if worth[0].worth[0] in v.worth]
         for at in starts:
+            here = candidate.beside(at, at + len(raw))
+            if any(here & source.beside(v.start, v.end) for v in places):
+                continue
             here = candidate.around(at)
-            if not any(len(here & there) >= min(2, len(here)) for there in places):
-                return "apart"
+            if not any(len(here & source.around(v.start)) >= 2 for v in places):
+                return None
+            how = "apart"
     return how

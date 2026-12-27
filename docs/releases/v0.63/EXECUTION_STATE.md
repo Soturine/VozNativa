@@ -22,7 +22,7 @@
 
 ## Onde parou (27/12/2026)
 
-A mudança está no código e o [plano](PLAN.md) está congelado. **Próximo passo:** rodar `v063_stated.py` nos textos da conferência, com e sem corte, e ler 150 valores aceitos.
+A mudança está no código e o [plano](PLAN.md) está congelado. A primeira conferência falhou no critério 4, e a [segunda tentativa](PLAN.md#segunda-tentativa) está congelada. **Próximo passo:** rodar as 400 sessões novas, medir com `v063_stated.py` e ler 150 valores aceitos.
 
 ## Estados
 
@@ -54,3 +54,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 27/12/2026: rodada aberta depois de ler 60 reprovações de textos reais.
 - 27/12/2026: plano congelado.
+- 27/12/2026: primeira conferência falhou por 0,2 ponto no critério 4; causa corrigida e segunda tentativa congelada, com textos novos.
