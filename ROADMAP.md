@@ -313,6 +313,11 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.57.0 — release candidate `0.57.0rc1` (`docs/releases/v0.57/`): "devido as chuvas", "a dois anos atrás", "os mesmo artigos", "existe muitos motivos"
+- [x] "devido as" corrigido; "a dois anos atrás", "os mesmo artigos" e "existe muitos" sugeridos
+- [ ] particípio que não concorda ("uma vez definida as rotas"): falhou duas vezes
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.56.0 — release candidate `0.56.0rc1` (`docs/releases/v0.56/`): original com trechos em outra língua, resposta que não nega a comparação, PDF com duas fontes na linha
 - [x] datas, valores, nomes e negações dos trechos em inglês e espanhol; valor traduzido vira pergunta
 - [x] resposta que nega a comparação feita: 26 de 268 → 0 de 274

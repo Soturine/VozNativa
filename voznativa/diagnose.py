@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from functools import lru_cache
 from pathlib import Path
 
@@ -44,7 +45,7 @@ STATUSES = ("ERROR_CONFIRMED", "ACCEPTABLE_VARIANT", "STYLE_PREFERENCE", "CONTEX
             "UNCERTAIN", "NO_CHANGE_EXPECTED")
 # Grammar types that the knowledge registry describes as legitimate variants in informal registers.
 VARIANT_IN_INFORMAL = frozenset({"plural_agreement", "existential_haver", "impersonal_fazer", "para_mim_infinitive",
-                                 "ter_existential", "nos_agreement"})
+                                 "ter_existential", "nos_agreement", "verb_agreement"})
 
 
 # v0.11 (V011-GAP-13, maintainer decision): the register is three-valued. Registers the router knows as formal
@@ -184,7 +185,8 @@ def _d(cls, kind, severity, confidence, start, end, text, message, impact, actio
 def _kept_in_quotations(text: str, found: list[dict]) -> list[dict]:
     """v0.25 T3: a quotation is a protected value, so a formal error inside it is named, never fixed nor confirmed. A
     text that is all between quotation marks is the text to review, not a quotation. v0.29: the same in a passage that may
-    be a quotation that runs over paragraphs, which ``compare`` does not protect."""
+    be a quotation that runs over paragraphs, which ``compare`` does not protect. v0.57: in a text all between quotation
+    marks ``compare`` accepts a new accent, not a new word ("devido o" for "devido ao"), so a person decides that one too."""
     if not any(d["class"] == "formal_error" for d in found):
         return found
     from .spans import across_paragraphs, quotations
@@ -194,10 +196,18 @@ def _kept_in_quotations(text: str, found: list[dict]) -> list[dict]:
         rest.append(text[last:a])
         last = max(last, b)
     if not quoted or not re.search(r"[^\W\d_]", "".join(rest) + text[last:]):
-        return found
-    return [{**d, "class": "possible_contextual_error", "confidence": "medium", "action": "suggest",
-             "message": d["message"] + " (inside a quotation: it stays as quoted unless a person decides)"}
-            if d["class"] == "formal_error" and any(a <= d["start"] < b for a, b in quoted) else d for d in found]
+        return [_left_as_quoted(d) if quoted and d["class"] == "formal_error" and d.get("fix")
+                and _bare_letters(d["fix"]) != _bare_letters(d["text"]) else d for d in found]
+    return [_left_as_quoted(d) if d["class"] == "formal_error" and any(a <= d["start"] < b for a, b in quoted) else d for d in found]
+
+
+def _left_as_quoted(d: dict) -> dict:
+    return {**d, "class": "possible_contextual_error", "confidence": "medium", "action": "suggest",
+            "message": d["message"] + " (inside a quotation: it stays as quoted unless a person decides)"}
+
+
+def _bare_letters(word: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", word.lower()) if c.isalnum())
 
 
 def _beside_a_doubled_word(found: list[dict]) -> list[dict]:
@@ -512,6 +522,25 @@ _NOT_A_PLURAL = frozenset("mais das dos nas nos pelas pelos demais aids herpes d
                           "trois antes depois três dois menos simples reis atrás através lápis".split())
 # "compra-la": the infinitive that loses its "r" before "-lo" keeps the stress in writing. Not "devemo-lo" (nós), nor "ama-lo-á"
 _LOST_ACCENT = re.compile(r"(?<![\w-])(?P<stem>[^\W\d_]*[^\W\d_aeiouAEIOU](?P<vowel>[aeAE]))-(?:l[ao]s?|L[AO]S?)\b(?!-)")
+# v0.57: "devido as chuvas" asks for "às". Not "é devido o pagamento" (it is owed), nor "o devido"
+_DEVIDO = re.compile(r"\bdevido\s+(?P<a>os?|as)\s+(?=[^\W\d_])", re.I)
+_OWED = re.compile(r"(?:\b(?:é|são|foi|foram|era|eram|será|serão|seria|seriam|seja|sejam|fosse|ser|sendo|sido|for|fica|ficou|torna-se|tornou-se|considerad[oa]|julgad[oa]|reconhecid[oa]|não|ainda|"
+                   r"também|o|do|ao|no|seu|valor|quem|que|somente|só)\s+(?:(?:n[ãa]o|ainda|também|só)\s+)?)$", re.I)
+# "devido o preço subiu": a clause of its own ("porque", "já que"), where "ao" alone does not mend the sentence
+_OWED_CLAUSE = re.compile(r"\s+(?:[^\W\d_]+\s+){1,2}[^\W\d_]{2,}(?:aram|eram|iram|avam|iam|ou|eu|iu)\b", re.I)
+_HOW_MANY = (r"(?:(?:cerca|mais|menos|pouco mais|aproximadamente)\s+(?:de\s+)?)?(?:\d+(?:[.,]\d+)?(?:\s+(?:mil|milhões\s+de|bilhões\s+de))?|uma?|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|doze|quinze|"
+             r"vinte|trinta|quarenta|cinquenta|cem|muit[oa]s?|pouc[oa]s?|algu(?:ns|mas)|vári[oa]s|tant[oa]s)")
+_AGO = re.compile(rf"(?<![\w-])(?P<a>a)\s+{_HOW_MANY}\s+(?:anos?|m[eê]s(?:es)?|dias?|semanas?|décadas?|séculos?|milênios?|horas?|minutos?|tempo)\s+atrás\b", re.I)
+_LONG_AGO = re.compile(r"(?<![\w-])(?P<a>a)\s+(?:muito tempo|muitos anos)\b(?!\s+atrás)", re.I)
+# "em relação a duas semanas atrás", "de 25 a 30 mil anos atrás", "remonta a alguns anos atrás": here "a" is right
+_TO_THEN = re.compile(r"(?:\b(?:relação|comparad[oa]s?|comparação|comparando|compara-se|frente|igual|iguais|semelhantes?|similar(?:es)?|idêntic[oa]s?|equivalentes?|anterior(?:es)?|posterior(?:es)?|inferior(?:es)?|superior(?:es)?|"
+                      r"remet\w+|remont\w+|cheg\w+|estimad[oa]s?|datad[oa]s?|volt\w+|retorn\w+|retroced\w+|regress\w+|viaj\w+|recu\w+|lev\w+|refer\w+|pertenc\w+|sobreviv\w+|resist\w+|devido|graças|condenad[oa]s?|daqui|daí|dali|até|e|ou|do que)|\d|%|\b(?:mil|milhões|bilhões|dois|três|quatro|"
+                      r"cinco|seis|sete|oito|nove|dez|vinte|trinta|quarenta|cinquenta|cem|anos|meses|semanas|dias|horas|minutos))[\s…\u200b]*$", re.I)
+# "os mesmo artigos", "as primeira notícias": the adjective lost its "s". Not "das outra será" nor "as primeira e segunda leis"
+_LOST_S = re.compile(r"\b(?P<det>os|as|dos|das|aos|às|pelos|pelas)\s+(?P<adj>mesm[oa]|própri[oa]|outr[oa]|primeir[oa]|últim[oa]|nov[oa]|principal)\s+(?P<noun>[a-zà-ú]{3,}s)\b")
+# "existe algumas diferenças"
+_ONE_VERB = re.compile(r"\b(?P<verb>existe|existia|existiu|existirá)\s+(?P<many>dois|duas|três|quatro|cinco|muit[oa]s|vári[oa]s|algu(?:ns|mas)|divers[oa]s|inúmer[oa]s|pouc[oa]s)\s+(?!(?:vezes|anos|dias|meses|horas|semanas)\b)(?P<noun>[a-zà-ú]{3,}s)\b", re.I)
+_THEY_EXIST = {"existe": "existem", "existia": "existiam", "existiu": "existiram", "existirá": "existirão"}
 _TIME_WORDS = frozenset("anos meses dias semanas décadas séculos horas minutos tempos".split())
 _TIME_AHEAD = re.compile(r"\s*(?:(?:bom|certo|longo)\s+tempo|tempo)\b|\s*(?:mil\s+|milhões\s+de\s+|bilhões\s+de\s+)?(?:anos?|m[eê]s(?:es)?|dias?|semanas?|décadas?|séculos?|minutos?|segundos?)\b", re.I)
 _FRENCH_YEARS = re.compile(r"\s*(?:ans|mois|jours|heures|euros)\b")
@@ -1120,6 +1149,29 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                 out.append(_d("literary_license" if artistic else "possible_contextual_error", "crase", "minor", "medium", s.start + m.start(),
                               s.start + m.start() + 1, "à", f"'{m.group(0)}': before a plural it is 'às' (with the article) or 'a' (without it)",
                               "form only", "preserve" if artistic else "suggest"))
+        def hint(kind, start, end, message, fix):
+            out.append(_d("literary_license" if artistic else "possible_contextual_error", kind, "minor", "medium", s.start + start, s.start + end, s.text[start:end], message,
+                          "form only", "preserve" if artistic else "suggest", **({} if artistic else {"fix": fix})))
+        for m in _DEVIDO.finditer(s.text):
+            if not _OWED.search(s.text[:m.start()]):
+                word = {"o": "ao", "os": "aos", "as": "às"}[m.group("a").lower()]
+                start, end, why = s.start + m.start("a"), s.start + m.end("a"), f"'devido {m.group('a')}': 'devido' asks for 'a' ('devido {word}')"
+                if not artistic and _old_spelling_near(text, start):
+                    hint("devido_a", m.start("a"), m.end("a"), why + "; the text has old spelling, so a person decides", word)
+                elif _OWED_CLAUSE.match(s.text[m.end("a"):]):
+                    hint("devido_a", m.start("a"), m.end("a"), why + "; with a verb of its own after it, 'porque' may be what is meant", word)
+                else:
+                    add("devido_a", start, end, m.group("a"), why, word)
+        for m in [*_AGO.finditer(s.text), *_LONG_AGO.finditer(s.text)]:
+            if not _TO_THEN.search(s.text[:m.start()]):
+                hint("ha_time", m.start("a"), m.end("a"), f"'{m.group(0)}': time gone by is written with 'há'", "Há" if m.group("a") == "A" else "há")
+        for m in _LOST_S.finditer(s.text):
+            word, at = m.group("adj"), s.start + m.start("adj")
+            out[:] = [d for d in out if not (d["type"] == "plural_agreement" and d["start"] <= at < d["end"])]      # "as primeira", said without the form
+            hint("plural_agreement", m.start("adj"), m.end("adj"), f"'{m.group(0)}': the plural goes through the whole group", "principais" if word == "principal" else word + "s")
+        for m in _ONE_VERB.finditer(s.text):
+            hint("verb_agreement", m.start("verb"), m.end("verb"), f"'{m.group(0)}': the verb agrees with what exists",
+                 (lambda w: w.capitalize() if m.group("verb")[0].isupper() else w)(_THEY_EXIST[m.group("verb").lower()]))
         for m in _LOST_ACCENT.finditer(s.text):
             if _TU_BEFORE.search(s.text[:m.start()]):
                 continue
