@@ -62,6 +62,35 @@ Depois deste commit, `v065_mixups.py` procura os padrões em partes da Wikipédi
 
 Um achado é errado quando a frase estava certa ou quando a forma oferecida não serve ali. Trecho em outra língua ou citado conta como errado se a regra o acusa e a frase estava certa na língua dela.
 
+## Primeira conferência: reprovou
+
+13.255 parágrafos novos. Li 470 achados.
+
+| tipo | errados | lidos | limite 10% |
+|---|---|---|---|
+| `esta_estar` | 8 | 65 | **falhou (12%)** |
+| `mais_mas` | 1 | 52 | passou |
+| `e_is` | 1 | 12 | passou |
+| `a_ver` | 0 | 43 | passou |
+| `tras_traz` | 1 | 28 | passou |
+| `fixed_expression` | 3 | 80 | passou |
+| `participle_number` | 4 | 80 | passou |
+| `verb_agreement` | 3 | 45 | passou |
+| `plural_accent` | 7 | 65 | **falhou (11%)** |
+
+O critério 2 também falhou: fora de citação, quatro formas faziam o `compare` reprovar. Nenhum achado da versão anterior sumiu.
+
+As causas:
+
+- **"Esta" que é mesmo "esta".** "Em situações como esta em que", "mais longas do que esta na nossa língua", "ESTA aprovado", uma sigla. Viraram exceção. Em "você pode esta enviando", a forma é "estar", e agora é ela que a regra oferece.
+- **Sobrenomes no começo da frase.** "Wells tem", "Marcos tem", "Morales tem": o final em "s" parecia plural. Sem artigo antes, a regra agora só acusa substantivos que são claramente comuns ("alunos", "pesquisas", "organizações").
+- **O `compare`.** "Ocasionados por", "gerados por" e "decorrentes de" não contavam como causa; só o singular contava. "2009..concerteza" era lido como caminho de arquivo: ali a regra acusa sem oferecer a forma.
+- "São fachada", "eram espada e poesia" e "Por Encima de Todo", em espanhol, também viraram exceção. Em "estão aguardado outra avaliação", a forma oferecida agora é "aguardando".
+
+### Segunda tentativa
+
+Os mesmos critérios para todos os tipos, com os textos de `--split second`. Congelada neste commit, antes da coleta. O tipo que passar do limite de novo sai.
+
 ## O que isso não prova
 
 - Quem lê os achados é quem escreveu as regras.

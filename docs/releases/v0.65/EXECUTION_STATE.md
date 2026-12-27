@@ -22,7 +22,7 @@
 
 ## Onde parou (27/12/2026)
 
-As regras estão em `voznativa/mixups.py`. O [PLAN.md](PLAN.md) está congelado. **Próximo passo:** colher os textos da conferência (`v065_mixups.py collect --split conf`), medir com a v0.64 e a v0.65, sortear, ler tudo e julgar pelos critérios.
+As regras estão em `voznativa/mixups.py`. A primeira conferência reprovou `esta_estar` e `plural_accent` ([resultado](PLAN.md#primeira-conferência-reprovou)); as causas foram corrigidas. **Próximo passo:** a segunda tentativa (`v065_mixups.py collect --split second`), medir, sortear, ler tudo e julgar.
 
 ## Estados
 
@@ -55,3 +55,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 ## Log
 
 - 27/12/2026: rodada aberta. Escrevi 86 frases inventadas com erros comuns de quem escreve; o programa apontava 9.
+- 27/12/2026: primeira conferência, 470 achados: `esta_estar` errou 12% e `plural_accent`, 11%. Reprovou.

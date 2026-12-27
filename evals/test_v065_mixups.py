@@ -29,7 +29,7 @@ FOUND = {                                                                # sente
 RIGHT = (
     "Venceu a prova, esta sendo a primeira medalha dela.", "Ele perguntou e esta sorrindo respondeu.", "Quero esta em particular.", "Nesta casa esta entrada fica fechada.",
     "Quanto maior a casa, mais ele gasta.", "Não só canta, mais eu diria que encanta.", "Comeu mais que o irmão.", "Disse que não e a moça saiu.", "Respondeu sim ou não e uma razão.", "Os livros pode ser que cheguem.",
-    "Neves tem dois filhos.", "Ouvimos o Grande Serão organizado pela rádio.", "Ela nasceu em Trás os Montes.", "Os segredos de quem tem barco são poucos.", "A vila como todas as vilas possui uma praça.", "Os atrasos são devido à chuva.", "Tenho, aliás, mais o que fazer.",
+    "Neves tem dois filhos.", "Wells tem dois filhos.", "Morales tem razão.", "Em casos como esta em que a ponte cai, ligue.", "Há palavras mais longas do que esta na lista.", "Saiu o livro Por Encima de Todo.", "Os temas eram espada e poesia.", "Falou do não e uma parte riu.", "Ouvimos o Grande Serão organizado pela rádio.", "Ela nasceu em Trás os Montes.", "Os segredos de quem tem barco são poucos.", "A vila como todas as vilas possui uma praça.", "Os atrasos são devido à chuva.", "Tenho, aliás, mais o que fazer.",
     "Deve haver com urgência uma reunião.", "Ele correu para trás o tempo todo.", "Por trás das cortinas havia um gato.", "Ele é afim do teatro.", "A praça encima o morro.",
     "Foram rápida e profundamente mudados.", "Os guardas foram soldado e capitão.", "Foi realizada duas vezes.", "Foi feita as pressas.", "Os alunos é que pagam.", "Todos os dias tem feira.",
     "Os dados que o setor tem são antigos.", "Mas tem gente que gosta.", "O programa Agora Tem Vagas abriu.", "As vezes tem festa.", "Uma das regras da casa tem exceção.", "O dono dos barcos do porto tem pressa.",
@@ -60,6 +60,14 @@ class Mixups(unittest.TestCase):
             with self.subTest(text):
                 at = diagnose(text)["diagnostics"][0]
                 self.assertNotEqual("fail", compare(text, text[:at["start"]] + at["fix"] + text[at["end"]:])["status"])
+
+    def test_defect_a_cause_put_in_the_plural_is_the_same_cause(self):
+        self.assertEqual("no_deterministic_issues", compare("Os atrasos são ocasionado por obras.", "Os atrasos são ocasionados por obras.")["status"])
+        self.assertEqual("no_deterministic_issues", compare("Os gastos são gerado por obras.", "Os gastos são gerados por obras.")["status"])
+
+    def test_the_form_that_fits_after_a_helping_verb_and_for_what_goes_on(self):
+        self.assertEqual(["estar"], [d.get("fix") for d in diagnose("Você pode esta enviando a foto.")["diagnostics"]])
+        self.assertEqual(["aguardando"], [d.get("fix") for d in diagnose("Os barcos estão aguardado outra maré.")["diagnostics"]])
 
     def test_an_old_book_keeps_its_spelling(self):
         old = "Então ella olhou para traz, afim de ver a aldeia, e chorou pela mãe que ficára."
