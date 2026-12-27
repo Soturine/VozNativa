@@ -76,7 +76,7 @@ _LATIN = re.compile(r"\blati(?:m|n[oa]s?)\b|\b(?:sensu|opinio|nomina|nomen|motu|
 _CITED = re.compile(r"\b(?:franc[êe]s|ingl[êe]s|espanhol|castelhano|italiano|alem[ãa]o|[Ll][aeo]|[Ii]l|di|du|des)\s+$")
 _ANOTHER_WORD = re.compile(r"\b(?:é|foi|ser|está|são|sendo|e)\s+dividas?$", re.I)          # "é divida em três", of "dividida"
 _IN_ENGLISH_TOO = frozenset("video videos radio radios audio album albums".split())
-_BESIDE_IT = re.compile(r"(?:\b(?:home|music|live|google|full|motion|official|digital)\s+\S+|\S+[ —-]+(?:games?|on|edits?|mix|streams?|frames?|versions?|remix|enhanced|live|clips?|players?|single|city|show|tracks?|house))$", re.I)
+_BESIDE_IT = re.compile(r"(?:\b(?:home|music|lyric|live|google|full|motion|official|digital)\s+\S+|\S+[ —-]+(?:games?|on|edits?|mix|streams?|frames?|versions?|remix|enhanced|live|clips?|players?|single|city|show|tracks?|house))$", re.I)
 _OF_ITS_TIME = re.compile(r"\b1(?:[5-8]\d|9[0-3])\d\b|\b[dn]['’](?:es[ts]|aquel|el|um)|\bteem\b", re.I)
 _PLAIN_WORD = re.compile(r"[A-Za-zà-ú]+")
 
@@ -90,6 +90,35 @@ def _english(text: str, start: int, end: int) -> bool:
     before = re.search(r"\S+\s+$", text[:start])
     after = re.match(r"[\s—-]+[^\W\d_]+", text[end:])
     return bool(before and _BESIDE_IT.search(before[0] + text[start:end]) or after and _BESIDE_IT.search(text[start:end] + after[0]))
+
+
+# v0.69: only in running prose. Lists, headings, cards and quotations are where titles, other languages and old books are
+_NOT_PROSE = re.compile(r"\s*(?:[*#|;{]|==|[\w ]+\s=\s)")
+_SMALL = frozenset("não uma um são os as do da dos das em no na nos nas ao aos à às pelo pela que é foi com para por mais seu sua seus suas ele ela eles elas você eu meu minha isso este esta esse essa ou se como mas quando também já muito foram ser está "
+                   "nao voce tambem ja sao esta".split())
+_YEAR_OF_OLD = re.compile(r"\b1(?:[5-8]\d|9[0-3])\d\b")
+_MADE_IN_PORTUGUESE = re.compile(r"(?:[aei]ram|[ae]va[m]?|ei|ou|ções|ção|mente|ões|inh[oa]s?|ndo|sse[m]?)$")
+_SENTENCE_ENDS = re.compile(r"[.!?…]\s|\n")
+_WHOLE = re.compile(r"[^\W\d_]+(?:['’-][^\W\d_]+)*")
+
+
+def _in_prose(text: str, start: int, end: int) -> bool:
+    """Whether the word stands in a sentence of today's Portuguese: not in a list, a heading, a card, a quotation or a title, nor beside words nobody knows."""
+    if _NOT_PROSE.match(text, text.rfind("\n", 0, start) + 1):
+        return False
+    before, near = text[max(0, start - 400):start], text[max(0, start - 150):end + 150]
+    if before.count("“") > before.count("”") or before.count("«") > before.count("»") or text.count('"', text.rfind("\n", 0, start) + 1, start) % 2 or _YEAR_OF_OLD.search(near):
+        return False
+    left = max((m.end() for m in _SENTENCE_ENDS.finditer(text, max(0, start - 600), start)), default=max(0, start - 600))
+    right = _SENTENCE_ENDS.search(text, end)
+    words = _WHOLE.findall(text[left:start]) , _WHOLE.findall(text[end:right.start() if right else end + 600])
+    others = {w for w in words[0] + words[1] if w.islower()}
+    if len(_SMALL & others) < 2 and sum(len(w) > 2 and (w in _SMALL or w in _all_forms() or oldspelling.is_current(w) or _MADE_IN_PORTUGUESE.search(w) is not None) for w in others) < 2:
+        return False
+    if text[start:end].lower() not in _NEVER_A_WORD and any(len(w) > 2 and w.islower() and w not in _all_forms() and not oldspelling._is_known(w) and not _MADE_IN_PORTUGUESE.search(w)
+                                                            for w in words[0][-2:] + words[1][:2]):
+        return False
+    return not (len(words[0]) > 1 and words[0][-1][:1].isupper() and text[start - 1].isspace() and re.search(r"[^\W\d_]\s+$", text[:start]))      # "Vinlad insula"
 
 
 def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
@@ -126,6 +155,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         if at is not None and not right and word not in _NEVER_A_WORD and any(w.islower() and len(w) > 3 and w not in _all_forms() and not oldspelling._is_known(w) for w, _ in around[max(0, at - 1):at + 2]):
             continue                                            # "kanku dai", "lo so spiegare"
         if at is None or oldspelling.in_another_language(beside) or not _NOT_HERE.isdisjoint(beside) or not _SURELY_SPANISH.isdisjoint(wide) or len(_SPANISH.intersection(beside)) > 1:
+            continue
+        if not _in_prose(text, *m.span()):
             continue
         if right:
             add("misspelling", m, right)

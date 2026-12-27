@@ -1,4 +1,4 @@
-"""v0.67: a word without its accent and the common misspellings. Every sentence here is invented."""
+"""v0.69 (first tried in v0.67): a word without its accent and the common misspellings. Every sentence here is invented."""
 import unittest
 
 from voznativa import oldspelling, spelling
@@ -28,6 +28,10 @@ RIGHT = (
     "We saw the videos of the area and the radio was on.", "Los niños de la provincia y la musica del pueblo.",
     "O médico receitou corticoides, e os amigos proveem o resto.", "Foi um voo heroico, que ideia!", "Ele gastou os trocos em despesas loucas.",
     "A pharmacia do theatro tem uma historia antiga.", "Eu te amo, e tu sabes.", "A estreia rendeu elogios à atriz.", "O filho húmido de suor pediu água.",
+    # the third version: only running prose. Lists, cards, headings, quotations, titles and phrases of another language are left alone
+    "* Revista de historia do bairro, número 4", "| estudio = Sala do Canto", "== Conversa sobre a pagina ==", "# L'ultimo campionato de bairro",
+    "O cartaz dizia: \"a policia não entra aqui\".", "Ele escreveu “a policia não entra” no muro.", "O livro da historia do porto saiu em 1874 e foi lido por todos.",
+    "O disco dela se chama Tierra historia e saiu em maio.", "O lyric video saiu ontem para os fãs.", "O diretor gravou zurbe ultimo glark com os amigos dele.",
     # the second version: other languages, books and laws of their time, names, records and films, and real words the counts lack
     "O padre citou um documento de motu proprio.", "Ela atuou em El derecho de nacer.", "A palavra vem do francês dolmen.", "O filme saiu em home video.",
     "A faixa saiu numa versão radio edit.", "Estudo da lingua portugueza, Porto, 1889.", "O musgo Ulva rigida cresce na pedra.", "Os forcados e os campinos usam colete.",
