@@ -55,3 +55,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 27/12/2026: a suíte mostrou que a regra ficava lenta em documento longo; agora o tempo cresce em linha, com o mesmo resultado em 6.462 de 6.466 comparações. As outras quatro eram trocas plantadas que passaram a ser vistas.
 - 27/12/2026: conferência em 226 textos novos: passou nos cinco critérios.
 - 27/12/2026: ao ler 60 reprovações de textos reais, boa parte era por um valor que o original tem, escrito de outro jeito ("8 outubro de 2008", "setembro/2024"). Aberto como N28 para a v0.63.
+- 27/12/2026: CI manual [#184](https://github.com/Soturine/VozNativa/actions/runs/52125374218) sobre `8b3f85d`: 8 de 8. Suíte local: 2.329 passaram, 4 puladas, nenhuma falha.
