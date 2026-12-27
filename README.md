@@ -157,7 +157,7 @@ A decisão central é não confiar no modelo para julgar o próprio trabalho. Um
 | ciclo de reescrita | [`voznativa/engine.py`](voznativa/engine.py) |
 | regras que o agente segue | [`SKILL.md`](SKILL.md) |
 
-O registro de corpora tem 48 fontes, 7 integradas à avaliação, cada uma com o que a licença permite fazer.
+O registro de corpora tem 49 fontes, 7 integradas à avaliação, cada uma com o que a licença permite fazer.
 
 ## Resultados
 

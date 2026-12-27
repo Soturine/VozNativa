@@ -55,8 +55,8 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | N4 | P2 | `role_or_order_swapped` acusa troca de lado sem troca | READY (se for defeito em uso real) | [v0.45](../v0.45/PLAN.md) |
 | N12 | P2 | explicação em tópicos sempre reprova: numeração dos itens lida como número, título em maiúsculas como nome | READY (24 de 3.080 textos; só 1 reprova por isso) | 8 de 8 explicações nas conferências da v0.50 |
 | S1 | P1 | site e README em inglês; exemplos de resumo, ciência e literatura; resultados até a 0.53 | DONE | `site/en/`, `README.EN.md`, `evals/test_v027_site.py`; conferido no Chrome, 1280 e 360 px |
-| PP1 | P1 | medir documentos privados só nesta máquina | ferramenta DONE; uso BLOCKED (falta baixar os documentos para uma pasta fora do Git) | [PRIVATE_PILOT.md](../../evaluation/PRIVATE_PILOT.md) |
-| H3 | P2 | fontes para o atlas e a conversa | uma lacuna passou a depender só de baixar um PDF | [SOURCES.md](SOURCES.md) |
+| PP1 | P1 | medir documentos privados só nesta máquina | DONE: ferramenta e primeira medição, com autorização do autor; os defeitos achados são o alvo da v0.55 | [PRIVATE_PILOT.md](../../evaluation/PRIVATE_PILOT.md) |
+| H3 | P2 | fontes para o atlas e a conversa | vocabulário amazônico de 1931 no atlas: DONE; o resto continua sem fonte | [SOURCES.md](SOURCES.md) |
 | H1b | P1 | pacote da revisão cega com 30 pares ou mais (o atual tem 18) | READY, depois do N9, para usar a Skill nova | [HUMAN_REVIEW.md](../v0.39/HUMAN_REVIEW.md) |
 | D2 | — | `compare` de `deadd4c` | não adotado | recomendação da v0.39 mantida |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.39/HUMAN_REVIEW.md) |
