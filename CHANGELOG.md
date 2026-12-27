@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.53.0rc1 — release candidate (2026-12-27; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.53/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Changed
+- `compare --shorten-request`: a name nothing in the source explains is now the failure itself. It used to be a point to check, while the list of failures showed what the summary had left out.
+- A name the source explains no longer turns every requested cut into a failure: "STF" for "Supremo Tribunal Federal", the "INFORME" of a heading, the "[Nome]" of a signature. When such a name takes the place of another, the one that left is still a failure.
+
+### Measured
+- 190 news items not used before, one summary and one e-mail of each, written in real sessions: 59 of 370 shortened texts fail instead of 67, and no text fails only now. The eight texts no longer failing were read: no wrong name or number in them.
+- When another model swaps a name, the failure says which name in 103 of 120 texts instead of 2.
+- Two of the 107 swaps 0.52 pointed out in some way are now only points to check: both use words of the source itself ("Departamento do Tesouro" -> "Departamento de Estado"). That is exactly the limit set beforehand. The first attempt let 3 of 97 through, did not pass, and was made stricter.
+- Comparisons without a requested cut are identical, and `compare` is not slower.
+
 ## 0.52.0rc1 — release candidate (2026-12-26; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.52/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

@@ -72,7 +72,7 @@ Nos três casos a regra aceitou como explicação uma semelhança casual:
 
 - "Conass" virou "Conasems", outro órgão: as cinco primeiras letras são iguais;
 - "(PL-RJ)" virou "(PL-SP)": "SP" foi lido como as iniciais de dois nomes seguidos no texto;
-- "governo federal" virou "Ministério Público Federal": "público" aparecia na notícia como palavra comum. Aqui a 0.52 não apontava o nome trocado, só cortes que não tinham relação com ele.
+- "governo federal" virou "Ministério Público Federal": "Público" começa como "Pública", de "Segurança Pública". Aqui a 0.52 não apontava o nome trocado, só cortes que não tinham relação com ele.
 
 ## Segunda tentativa
 
@@ -86,6 +86,22 @@ Nas três trocas acima, a falha agora é o nome posto: "Conasems", "SP" e "Públ
 Nos textos da primeira tentativa, agora de desenvolvimento, as trocas do modelo que escapam vão de 3 para 0 de 97, e a contagem de reprovados é a mesma (54 → 50). Nos 1.719 textos anteriores, 377 → 337 (era 336), 0 de 5.491 trocas de nome e 7 de 2.048 números escapam.
 
 **Conferência.** Depois deste commit, `v051_moved_words.py draw --asked-again --split both` sorteia 190 das 197 notícias de tamanho usado que restam, com os mesmos oito pedidos: 380 sessões da `0.52.0rc1`. Um modelo troca um nome em 120 dos textos. **Os seis critérios e os limites são os mesmos.** É a última tentativa da rodada: se um falhar, a regra sai.
+
+## Resultado da segunda tentativa (`b21c0f5`): passou
+
+190 notícias, 380 sessões, todas com texto; 370 ficaram mais curtos que a notícia. Evidência em `v053-conf2`.
+
+| critério | limite | resultado | |
+|---|---|---|---|
+| 1. textos reprovados | 95% | 67 → 59 (88%) | passou |
+| 2. reprovado só na nova | 0 | 0 | passou |
+| 3. nome trocado pelo modelo que escapa | 2 | 2 de 107 | passou, no limite |
+| 3. nome inventado / número que escapa | 0,5% / 2,5% | 0 de 1.188 / 0 de 477 | passou |
+| 4. sem pedido de corte | iguais | iguais | passou |
+| 5. texto liberado com nome ou número errado | 0 | 0 de 8 | passou |
+| 6. tempo, melhor de cinco | +15% | 17,0 s → 16,2 s | passou |
+
+As duas trocas que escapam foram feitas com palavras da própria notícia: "Departamento do Tesouro" → "Departamento de Estado", e "Curitiba" → "São Paulo". A 0.52 acusava nelas que "Tesouro" e "Curitiba" tinham saído.
 
 ## O que isso não prova
 

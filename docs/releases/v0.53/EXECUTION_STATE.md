@@ -31,15 +31,18 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | N9 | P2 | algumas respostas comparam e ainda escrevem "não comparei com o original" | READY | [v0.49](../v0.49/AUDIT.md#limites) |
 | N4 | P2 | `role_or_order_swapped` acusa troca de lado sem troca | READY (se for defeito em uso real) | [v0.45](../v0.45/PLAN.md) |
 | N12 | P2 | explicação em tópicos sempre reprova: numeração dos itens lida como número, título em maiúsculas como nome | READY (24 de 3.080 textos; só 1 reprova por isso) | 8 de 8 explicações nas conferências da v0.50 |
-| N17 | P1 | com corte pedido, um nome novo faz de todo corte uma falha | em conferência, segunda e última tentativa | [PLAN.md](PLAN.md#segunda-tentativa) |
+| N17 | P1 | com corte pedido, um nome novo faz de todo corte uma falha | DONE, na segunda tentativa | [PLAN.md](PLAN.md#resultado-da-segunda-tentativa-b21c0f5-passou) |
 | N15 | P2 | com corte pedido, alegação que vira fato ("segundo a imprensa, teria contratado" → "contratou") | READY | raro em uso real: 1 caso claro em 1.719 textos entregues |
 | N16 | P1 | causa inventada pelo resumo só vira pergunta | READY | 35 de 50 na mesma conferência |
+| N19 | P1 | com corte pedido, um "não", "deve" ou "pode" contado a mais ou a menos reprova resumo certo ("o texto não informa…", frase cortada inteira) | READY, próximo alvo | única causa em cerca de 40 dos 121 textos reprovados nas conferências da v0.51 à v0.53 |
 | N18 | P2 | placar trocado ("3x1" → "3x2") não é falha com corte pedido | READY | [PLAN.md](PLAN.md#desenvolvimento) |
 | D2 | — | `compare` de `deadd4c` | não adotado | recomendação da v0.39 mantida |
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.39/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
-| E1 | P0 | qualificação final, uma CI manual, merge | depende do N17 | |
+| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
 
 ## Log
 
 - 27/12/2026: rodada aberta sobre o registro da v0.52, `7c71115`. A fila apontava para o N15; a contagem nos textos entregues mostrou que o N17 acontece muito mais.
+- 27/12/2026: conferência de `35476d5`, 320 sessões sobre 160 notícias novas: não passou no critério 3 (3 nomes trocados escapam, limite 2).
+- 27/12/2026: conferência de `b21c0f5`, 380 sessões sobre 190 notícias novas: passou nos seis critérios.
