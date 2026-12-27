@@ -85,6 +85,7 @@ Each version fixes its plan and criteria before the change and is tested **once*
 
 | Measured on new text | Before | After | Version |
 |---|---|---|---|
+| replies that deny the comparison the session ran | 26 of 268 | 0 of 274 | [0.56](docs/releases/v0.56/AUDIT.md) |
 | paragraphs of a PDF that come out whole | 2,493 of 3,184 | 3,005 of 3,184 | [0.55](docs/releases/v0.55/AUDIT.md) |
 | a name swapped for another in a summary: the failure says which name is wrong | 2 of 120 | 103 of 120 | [0.53](docs/releases/v0.53/AUDIT.md) |
 | a claim of the news the summary turns around, rejected | 68 of 95 | 82 of 95 | [0.52](docs/releases/v0.52/AUDIT.md) |
