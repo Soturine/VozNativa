@@ -53,3 +53,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 27/12/2026: rodada aberta durante a segunda conferência da v0.60. Medir o N18 mostrou que o placar era só um caso de um defeito maior.
 - 27/12/2026: conferência em 1.432 resumos nunca usados para a regra: passou nos seis critérios.
 - 27/12/2026: a suíte mostrou que a regra ficava lenta em documento longo. Agora só o número que mudou de vizinhança é comparado com os outros; o resultado é idêntico em 2.529 comparações.
+- 27/12/2026: CI manual [#183](https://github.com/Soturine/VozNativa/actions/runs/52117116824) sobre `1324121`: 8 de 8. Suíte local: 2.320 passaram, 4 puladas, nenhuma falha.
