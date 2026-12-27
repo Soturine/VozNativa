@@ -2,7 +2,7 @@
 """v0.66: "se ele propor", "tinha chego", "tratam-se de casos", "cujo o dono", "ela têm", "das 8h as 18h", "mandato de prisão".
 Are the new suggestions right in text nobody opened for these rules, and how many slips do they see?
 
-    python scripts/experiments/v066_forms.py collect --split dev|conf|second|third --dir <folder outside the checkout> [--skip <folder> ...]
+    python scripts/experiments/v066_forms.py collect --split dev|conf|second|third|fourth --dir <folder outside the checkout> [--skip <folder> ...]
     python scripts/experiments/v066_forms.py measure --src <checkout> --name old|new --dir <folder>
     python scripts/experiments/v066_forms.py sample|reach --dir <folder> [--take 25]
     python scripts/experiments/v066_forms.py score --labels <file> --dir <folder>
@@ -64,6 +64,9 @@ def main() -> int:
         i = sys.argv.index("--skip")
         skip.append(Path(sys.argv[i + 1]))
         del sys.argv[i:i + 2]
+    if "fourth" in sys.argv:                                            # earlier rounds used this file for other rules; nobody read it for these
+        mixups._THIRD = [("articles", base.DUMPS + "ptwiki-20261201-pages-articles2.xml-p105696p513712.bz2", ("0",), 0)]
+        sys.argv[sys.argv.index("fourth")] = "third"
     if "collect" not in sys.argv:
         return mixups.main()
     import v066_forms as again

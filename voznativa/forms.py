@@ -71,12 +71,12 @@ _MANY_IN_ONE = frozenset("maioria minoria parte metade grupo série conjunto cas
 _HOUR = r"\d{1,2}(?:\s*h(?:oras?)?\d{0,2}|:\d\d(?:\s*h)?|)"
 _TO_HOUR = re.compile(rf"\bdas\s+{_HOUR}\s*(?:horas\s*)?(?P<at>as)\s+(?=\d{{1,2}}\s*(?:h|:|hora|[.,;)]|$))|\b(?:cheg\w+|começ\w+|inici\w+|termin\w+|encerr\w+|abr\w+|fech\w+|sai\w*|saí\w*|marcad[oa]s?|previst[oa]s?|agendad[oa]s?|aconte\w+|ocorr\w+|acord\w+|acab\w+|é|foi|será|realizad[oa]s?)\s+(?P<late>as)\s+(?=(?:\d{{1,2}}\s*(?:h\b|h\d\d|:\d\d|horas)|(?:duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze)\s+horas)\b)", re.I)
 _TO_THAT = re.compile(r"(?<![\w-])(?P<at>a\s+(?P<that>aquel[ea]s?|aquilo))\b", re.I)
-_NO_PREPOSITION = re.compile(r"(?:^|[.;:!?(“\"]\s*|\b(?:tod[oa]s?|se|que|quando|porque|mas|como|enquanto|embora|é|são|era|foi)\s+)$", re.I)
+_NO_PREPOSITION = re.compile(r"(?:^|[.;:!?(“\"]\s*|\b(?:tod[oa]s?|se|que|quando|porque|mas|como|enquanto|embora|é|são|era|foi|para|por|com|sobre|até|contra|entre|desde|durante)\s+)$", re.I)
 _MALE_A = re.compile(r"(?<![\w-])(?P<at>à)\s+(?=(?:domicílio|respeito|bordo|vapor|título|nível|cargo|princípio|critério|convite|pedido|rigor|granel|lápis|óleo|gás|álcool|laser|pouco|tempo)\b)", re.I)
 
 _WHY_END = re.compile(r"(?<![\w-])(?P<at>porque|por\s+que)\s*(?=\?)", re.I)
 _THE_WHY = re.compile(r"\b(?:o|os|um|do|no|ao|seu)\s+(?P<at>por\s*qu[eê]|porque)\s+(?=(?:d[aeo]s?|diss?o|dess[ea]s?|dest[ea]s?)\s)", re.I)
-_WHY_START = re.compile(r"^\W*(?P<at>porque)\s+(?=(?:não|você|vocês|ele|ela|eles|elas|o|a|os|as|eu|é|será|esse|essa|este|esta|isso|então|diabos|só|no|na|foi|motivo|razão|se)\b[^.!]*\?\W*$)", re.I)
+_WHY_START = re.compile(r"^\W*(?P<at>porque)\s+(?=(?:não|você|vocês|ele|ela|eles|elas|o|a|os|as|é|será|esse|essa|este|esta|isso|então|diabos|só|no|na|foi|motivo|razão)\b[^.!]*\?\W*$)", re.I)
 _WHERE_TO = re.compile(r"(?<![\w-])(?P<at>aonde)\s+(?=(?:(?:ele|ela|eles|elas|você|eu|se|não|o|a)\s+)?(?:está|estão|estava|estavam|fica|ficam|ficava|mora|moram|morava|é|são|era|eram|há|havia|tem|têm|tinha|nasceu|viveu|existe|existem|encontra|encontram|trabalha|trabalhou|estudou|jogou|houve|ocorreu|ocorre|foi\s+\w+[ai]d[oa])\b)", re.I)
 
 # "Assisti o jogo", "obedecer o regulamento", "prefiro chá do que café"
@@ -104,12 +104,12 @@ _ALIKE = [(re.compile(p, re.I), fix) for p, fix in (
     (r"\b(?P<at>descriminação)\s+(?=(?:racial|social|contra|de\s+gênero|religiosa|sexual|étnica|por)\b)", "discriminação"),
     (r"\b(?P<at>mandato)\s+(?=de\s+(?:segurança|prisão|busca|injunção|captura|intimação)\b)", "mandado"), (r"\b(?P<at>mandatos)\s+(?=de\s+(?:segurança|prisão|busca|injunção|captura|intimação)\b)", "mandados"),
     (r"\b(?P<at>infringiu)\s+(?=(?:um|uma|a|sua)\s+(?:\w+\s+)?(?:derrotas?|perdas?|dor|castigo|golpe|humilhação)\b)", "infligiu"), (r"\b(?P<at>infringir)\s+(?=(?:um|uma|a)?\s*(?:\w+\s+)?(?:derrotas?|perdas?|dor|castigo|golpe|humilhação)\b)", "infligir"),
-    (r"\b(?P<at>comprimento)\s+(?=(?:d[ao]s?|de)\s+(?:lei|leis|dever|deveres|normas?|regras?|penas?|metas?|contratos?|ordens?|prazos?|obrigações|missão|promessas?)\b)", "cumprimento"),
+    (r"\b(?P<at>comprimento)\s+(?=(?:d[ao]s?|de)\s+(?:lei|leis|dever|deveres|normas?|regras?|pena|metas?|contratos?|ordens?|prazos?|obrigações|missão|promessas?)\b)", "cumprimento"),
     (r"\b(?:perigo|risco|morte|ataque|colapso|desastre|ameaça|guerra)\s+(?P<at>eminente)\b", "iminente"),
     (r"\b(?:uma|a|da|na|boa|minha|sua|essa|esta|próxima|primeira|longa|em)\s+(?P<at>viajem)\b", "viagem"),
     (r"\b(?P<at>mau)\s+(?=(?:feit[oa]s?|escrit[oa]s?|interpretad[oa]s?|entendid[oa]s?|entendidos?|humorad[oa]s?|educad[oa]s?|sucedid[oa]s?|acabad[oa]s?|traduzid[oa]s?|redigid[oa]s?|formulad[oa]s?|formatad[oa]s?|usad[oa]s?|utilizad[oa]s?|vist[oa]s?|explicad[oa]s?|intencionad[oa]s?|estruturad[oa]s?|elaborad[oa]s?)\b)", "mal"),
     (r"\b(?:um|de|do|o|em|no|seu|por|pelo|ao)\s+(?P<at>mal)\s+(?=(?:humor|caráter|gosto|exemplo|cheiro|uso|tempo|estado|desempenho|funcionamento|comportamento|jeito|hábito|aluno|jogador|negócio|agouro|presságio|sinal)\b)", "mau"),
-    (r"\b(?:não|já|também|nunca|que|onde|quando|porque)\s+(?P<at>ouve)\s+(?=(?:um|uma|nenhum|nenhuma|algum|alguma|qualquer|muit[oa]s?|consenso|resposta|erro|problema|mudança|tempo|discussão|necessidade|acordo|uns|vári[oa]s|mais)\b)", "houve"),
+    (r"\b(?:não|já|também|nunca|que|onde|quando|porque)\s+(?P<at>ouve)\s+(?=(?:(?:um|uma|nenhum|nenhuma|algum|alguma|qualquer|muit[oa]s?|uns|umas|vári[oa]s|mais|tant[oa]s?|grande|pouc[oa]s?)\s+)?(?:consensos?|respostas?|erros?|problemas?|mudanças?|tempo|discuss(?:ão|ões)|necessidade|acordos?|vandalismos?|edições|edição|dúvidas?|casos?|aumento|queda|conflitos?|vot(?:ação|os)|decis(?:ão|ões)|reuni(?:ão|ões)|acidentes?|engano|confusão|alteraç(?:ão|ões)|momentos?|época|ano|anos|dia|dias|gente)\b)", "houve"),
     (r"\b(?:mandato|mandatos|direitos|registro|licença)\s+(?:\w+\s+)?(?P<at>caçad[oa]s?)\b", None),
 )]
 _ALIKE_SIGNS = ("fragrante", "tráfego ", "descrimin", "mandato", "infringi", "comprimento ", "eminente", "viajem", " mau ", " mal ", " ouve ", "caçad")
@@ -122,7 +122,7 @@ def _from_a_verb(word: str) -> bool:
     return any(oldspelling.is_current(word[:-3] + end) for end in (("ar",) if word[-3:-1] == "ad" else ("er", "ir"))) or all(oldspelling.is_current(word[:-1] + end) for end in ("o", "a", "os", "as"))
 
 
-_IN_TITLES = ("onde_aonde", "future_subjunctive", "look_alike")
+_IN_TITLES = ("onde_aonde", "future_subjunctive", "look_alike", "word_form", "entre_mim")
 
 
 def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
@@ -140,6 +140,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             if kind in _IN_TITLES:                              # "a canção Aonde Está Você": the title of something
                 return
             fix = None
+        if fix and fix.lower() == m[group].lower():
+            return                                              # "o porquê da demora" is right as it is
         out.append((kind, *m.span(group), message, fix and _cased(fix, m[group])))
 
     if ("se " in low or "quando " in low or "enquanto " in low or " que " in low) and _PRONOUN.search(low):
@@ -169,6 +171,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             continue
         add("cujo_article", m, f"'{' '.join(m['at'].split())}': no article after 'cujo', which agrees with what follows", "cuj" + m["article"].lower())
     for m in seen(_BETWEEN, "entre "):
+        if re.match(r"(?:(?:o|os|a)\s+)?(?:outros?|mundo|não-eu|tu|corpo|sociedade)\b", text[m.end():], re.I) or re.search(r"\b(?:distinção|diferenciação|fronteiras?|separação|cisão|limites?|dialética)\s+$", text[:m.start()], re.I):
+            continue                                            # "a distinção entre eu e o outro": the self
         add("entre_mim", m, "after 'entre' the form is 'mim'", "mim", "at" if m["at"] else "last")
     for m in seen(_AGO, " atrás"):
         if "Atrás" in m[0]:
@@ -179,6 +183,9 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         add("ago_twice", m, "'há' and 'atrás' both say that the time is past: one of them is enough", " ".join(m["keep"].split()))
     for m in seen(_CUT, " a cima", " a baixo", "por tanto", "com tudo", "em fim", "sobre tudo", "em quanto", "com migo", "de vagar", "de pressa", "a penas", *_UNSTUCK):
         kind = m.lastgroup
+        if kind == "enquanto" and re.search(r"\b(?:base|baseado|baseada|interesse|pensar|pensando|depende|em)\s+$", text[:m.start()], re.I) or kind == "devagar" and (
+                re.search(r"\b(?:depois|antes|além|fim|liberdade|direito|cans\w+|acab\w+|deix\w+|par\w+|gost\w+|hábito|ato|vontade|capaz)\s+$", text[:m.start()], re.I) or re.match(r"\s+(?:um\s+pouco|à\s+vontade|livremente)", text[m.end():], re.I)):
+            continue                                            # "com base em quanto ele pagou", "depois de vagar pela cidade"
         if kind in ("acima", "abaixo") and re.search(r"\b(?:de|do|da)\s+(?:\w+\s+)?$", text[:m.start()], re.I):
             continue                                            # "de cima a baixo", "do alto a baixo"
         fix = _UNSTUCK[m[kind].lower()] if kind == "stuck" else kind
@@ -190,15 +197,16 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         add("word_form", m, f"'{m['at']}': the form is '{fix}'", fix)
     for m in seen(_HE_HAVE, "têm ", "vêm ", "têm", "vêm"):
         noun = (m["noun"] or "").lower()
-        if (m["who"] or "").lower() == "a princípio" or re.search(r"\b(?:como|quanto|nem|ou)\s+$", text[:m.start()], re.I):
+        if (m["who"] or "").lower() == "a princípio" or re.search(r"\b(?:como|quanto|nem|ou)\s+$|\b(?:do|maior|maiores|menor|menores|mais|menos)\s+(?:\w+\s+)?que\s+$", text[:m.start()], re.I):
             continue                                            # "tanto o pai como o filho têm"
-        if noun == "que" or noun.endswith(("am", "em")) and not noun.endswith(("agem", "gem", "bem", "mem", "vem")) or m["adj"] and m["adj"].endswith(("am", "em")):
+        if noun == "que" or noun.endswith(("am", "em")) and noun != "bem" and not noun.endswith(("gem", "mem", "vem")) or m["adj"] and m["adj"].endswith(("am", "em")):
             continue                                            # "os professores que o visitaram têm"
         if noun and (noun in _MANY_IN_ONE or noun in _WHEN or noun.endswith("s") or (m["adj"] or "").endswith("s") or m["adj"] in ("e", "ou", "que")):
             continue
         add("singular_accent", m, f"'{m['who']} {m['at']}': with a singular subject it is '{_ONE_HAS[m['at'].lower()]}'", _ONE_HAS[m["at"].lower()])
     for m in seen(_TO_HOUR, " as "):
-        add("hour_crase", m, "the hour takes 'às'", "às", "at" if m["at"] else "late")
+        one = re.match(r"(?:1|01)\s*(?:h|:|$|[.,;)])|uma\s+hora", text[m.end():], re.I)
+        add("hour_crase", m, "the hour takes 'à' or 'às'", "à" if one else "às", "at" if m["at"] else "late")
     for m in seen(_TO_THAT, " a aquel", " a aquilo"):
         if _NO_PREPOSITION.search(text[:m.start("at")]):
             add("crase_aquele", m, f"'{' '.join(m['at'].split())}': the 'a' is left over", m["that"].lower())
@@ -216,16 +224,18 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             continue                                            # "porque eu acho que…": an answer that ends in a question
         add("why_form", m, "a question is asked with 'por que'", "por que")
     for m in seen(_WHERE_TO, "aonde "):
-        if re.search(r"\b(?:ir|vai|vou|vão|ia|iam|fui|foi|foram|cheg\w+|lev\w+|met\w+|volt\w+|vir|veio)\s+$", text[:m.start()], re.I):
+        if re.match(r"(?:\w+\s+){1,3}(?:indo|levando|chegando|caminhando)\b", text[m.end():], re.I) or re.search(r"\b(?:ir|vai|vou|vão|ia|iam|fui|foi|foram|cheg\w+|lev\w+|met\w+|volt\w+|vir|veio)\s+$", text[:m.start()], re.I):
             continue
         add("onde_aonde", m, "'aonde' is for going to a place; to be in one, 'onde'", "onde")
     for m in seen(_SEE, "assist"):
         add("verb_government", m, "to watch something is 'assistir a'", _JOIN[m["at"].lower()])
     for m in seen(_OBEY, "obede"):
-        if re.search(r"\bque\s+$", text[:m.start()], re.I):
-            continue                                            # "as regras a que obedecem os sócios"
+        if re.search(r"\b(?:que|qual|quais)\s+(?:(?:deve|devem|devia|deviam|deveria|deveriam|pode|podem|precisa|precisam|não|também)\s+){0,2}$", text[:m.start()], re.I):
+            continue                                            # "as regras a que devem obedecer os sócios"
         add("verb_government", m, "what one obeys takes 'a'", _JOIN[m["at"].lower()])
     for m in seen(_RATHER, "prefir", "prefer"):
+        if re.match(r"\s*\d", text[m.end():]):
+            continue                                            # "preferem águas mais quentes do que 20 °C"
         add("verb_government", m, "one prefers a thing 'a' another, not 'do que' another", None, "at" if m["at"] else "than")
     for m in seen(_ATTACHED, " anex"):
         if m["one"] or m["male"]:
