@@ -57,6 +57,24 @@ O resultado sai também por gênero, sem limite próprio: com 80 textos cada, os
 
 Se um critério falhar, a regra sai ou tem uma segunda tentativa, com textos novos.
 
+## Resultado (`c65a6ba`): passou
+
+250 textos, 500 sessões, todas com texto; 493 ficaram mais curtos que o original e entram na conta. Evidência em `v054-conf`.
+
+| critério | limite | resultado | |
+|---|---|---|---|
+| 1. textos liberados | 5 ou mais | 8 (83 → 75 reprovados) | passou |
+| 2. reprovado só na nova | 0 | 0 | passou |
+| 3. alteração plantada que escapa | 0,5% | 0 das 1.480 que a 0.53 aponta | passou |
+| 3. sentido virado pelo modelo que escapa | 1 | 0 das 62 que a 0.53 aponta | passou |
+| 4. sem pedido de corte | iguais | iguais | passou |
+| 5. texto liberado que esconde "não", "deve" ou "pode" trocado | 0 | 0 de 8 | passou |
+| 6. tempo, melhor de cinco | +15% | 10,58 s → 10,37 s | passou |
+
+Por gênero, os reprovados foram: notícia 46 → 39 de 255; ciência 8 → 8 de 80; ensaio 24 → 23 de 79; discurso 5 → 5 de 79.
+
+**A primeira leitura não valeu.** O relatório usava os mesmos processos para as duas versões, e cada um guardava a primeira que importou: comparou a 0.53 com ela mesma e não achou diferença nenhuma. Corrigi o programa e li de novo os mesmos textos, sem mexer na regra nem nos limites. A leitura inválida ficou guardada na evidência.
+
 ## O que isso não prova
 
 - Um só modelo escreve as sessões e outro vira o sentido; quem lê os textos liberados é quem escreveu a regra.

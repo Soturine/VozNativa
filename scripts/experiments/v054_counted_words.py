@@ -108,10 +108,10 @@ def report(old_src: Path, src: Path, out: Path, workers: int) -> None:
     asked = {t["id"]: t for t in json.loads((out / "tasks.json").read_text(encoding="utf-8"))["tasks"]}
     task = {k: asked[k.rsplit("/", 1)[-1].split("__")[0]] for k, _, _ in texts}
     rows, plain = [], []
-    with ProcessPoolExecutor(workers) as pool:
-        for one_src in (old_src, src):
-            rows.append(list(pool.map(one, [(str(one_src.resolve()), k, s, f, [tuple(t) for t in turned.get(k.split("/", 1)[1], [])]) for k, s, f in texts], chunksize=4)))
     for one_src in (old_src, src):                              # a fresh pool: a worker keeps the first version it imports
+        with ProcessPoolExecutor(workers) as pool:
+            rows.append(list(pool.map(one, [(str(one_src.resolve()), k, s, f, [tuple(t) for t in turned.get(k.split("/", 1)[1], [])]) for k, s, f in texts], chunksize=4)))
+    for one_src in (old_src, src):
         with ProcessPoolExecutor(workers) as pool:
             plain.append(list(pool.map(full, [(str(one_src.resolve()), s, f) for _, s, f in texts], chunksize=8)))
     (out / "report.json").write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
