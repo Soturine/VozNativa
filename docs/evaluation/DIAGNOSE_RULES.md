@@ -43,6 +43,13 @@ Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o 
 | `passive_agreement` | Na planta, destaca-se as escolas do centro. | suggest | suggest | suggest | preserve |
 | `participle_gender` | Ontem foi realizado a contagem dos votos. | suggest | suggest | suggest | preserve |
 | `double_preposition` | Os moradores de das duas ruas votaram. | suggest | suggest | suggest | preserve |
+| `esta_estar` | A ponte esta sendo pintada. | suggest | suggest | suggest | preserve |
+| `mais_mas` | O jogo foi bom, mais ele não gostou. | suggest | suggest | suggest | preserve |
+| `e_is` | Isso não e verdade. | suggest | suggest | suggest | preserve |
+| `a_ver` | A chuva não tem nada haver com o atraso. | suggest | suggest | suggest | preserve |
+| `tras_traz` | O livro trás uma receita antiga. | suggest | suggest | suggest | preserve |
+| `fixed_expression` | A loja abriu mais cedo afim de vender mais. | suggest | suggest | suggest | preserve |
+| `participle_number` | Foram vendido vinte bolos. | suggest | suggest | suggest | preserve |
 | `nos_agreement` | No fim, nós vai para casa. | suggest | suggest | suggest | preserve |
 | `a_gente_plural` | Hoje a gente vamos ao mercado. | suggest | suggest | suggest | preserve |
 | `para_mim_infinitive` | Ela trouxe o relatório para mim ler. | suggest | suggest | preserve | — |
