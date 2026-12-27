@@ -1001,7 +1001,7 @@ def build_parser() -> argparse.ArgumentParser:
     q = ks.add_parser("status", help="offline view: last check and staleness of each source")
     q = ks.add_parser("proposals", help="stored Change Proposals (state, difference, what they affect)")
     p.set_defaults(func=cmd_knowledge)
-    p = sub.add_parser("pdf", help="PDF (optional dependency pypdf): traceable text extraction with protected "
+    p = sub.add_parser("pdf", help="PDF (optional: pypdfium2 to read, pypdf to annotate): traceable text extraction with protected "
                                    "equations/code, and annotated copies; no editing of the PDF itself")
     ps = p.add_subparsers(dest="pdf_command", required=True)
     q = ps.add_parser("extract", help="paragraphs per page; equation and code lines become protected placeholders")

@@ -39,6 +39,30 @@ Depois deste commit, `v057_slips.py` procura os padrões em partes da Wikipédia
 
 Se um critério falhar, a regra sai ou tem uma segunda tentativa, com textos novos (`--split second`).
 
+## Primeira conferência: reprovou
+
+6.438 parágrafos novos. Li 430 achados.
+
+| tipo | errados | lidos | limite |
+|---|---|---|---|
+| `devido_a`, corrigido sozinho | 3 | 116 | 2% |
+| há/a de tempo | 6 | 77 | 10% |
+| particípio | 9 | 71 | 10% |
+| plural perdido | 2 | 87 | 10% |
+| "existe algumas" | 1 | 75 | 10% |
+
+Dos 374 parágrafos corrigidos, um foi reprovado pelo `compare`. Nenhum achado da versão anterior sumiu.
+
+Três critérios não bastaram: a correção automática (2,6%), o particípio (12,7%) e o parágrafo reprovado. As causas:
+
+- **Texto inteiro entre aspas.** O `diagnose` o corrige, porque é o texto a revisar. O `compare` aceita ali um acento novo, mas não uma palavra nova. Agora a troca de palavra é só sugerida.
+- **Oração com verbo próprio.** "Devido o termo sofreu", "dado os cavaleiros se recusarem", "visto os critérios é subjetivo": o conserto é outro. O particípio sai; "devido" vira sugestão.
+- **"Ter denunciado os jacobinos".** O particípio com auxiliar não concorda.
+
+### Segunda tentativa
+
+Os mesmos critérios, com os textos de `--split second`. Congelada neste commit, antes da coleta. Se o tipo passar do limite de novo, ele sai; se `devido_a` passar, vira sugestão.
+
 ## O que isso não prova
 
 - Quem lê os achados é quem escreveu a regra.

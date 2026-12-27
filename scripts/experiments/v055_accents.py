@@ -130,7 +130,7 @@ def main(argv=None) -> int:
     ap.add_argument("--dir", type=Path, required=True)
     ap.add_argument("--second", action="store_true")
     ap.add_argument("--src", type=Path, default=HERE.parents[1])
-    ap.add_argument("--name", choices=("old", "new"))
+    ap.add_argument("--name")
     ap.add_argument("--share", type=int, default=1)
     ap.add_argument("--labels", type=Path)
     a = ap.parse_args(argv)

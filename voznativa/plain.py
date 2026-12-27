@@ -204,7 +204,7 @@ def _points(issues: list[dict]) -> list[str]:
         if issue.get("type") == "quote" and issue["code"] in _QUOTATION:
             grouped.setdefault(("citação: as palavras entre aspas não são mais as da pessoa citada, ou ela saiu", False), []).append(
                 f"{_QUOTATION[issue['code']]}: {_quoted(issue['text'])}")
-        elif issue.get("rewording") in _SAID_INSIDE:
+        elif isinstance(issue.get("rewording"), str) and issue["rewording"] in _SAID_INSIDE:      # a denial said another way holds a dict
             grouped.setdefault((_SAID_INSIDE[issue["rewording"]], True), []).append(_quoted(issue["text"]))
         elif issue["code"] in _ONLY_NAMED:
             grouped.setdefault((_WHAT[issue["code"]], True), []).append(_quoted(issue["text"]))
@@ -239,7 +239,7 @@ def page(report: dict, left_out_on_request: bool = False) -> str:
         said = [_quoted(w) for i in gone if (w := _left_out(i))]
         out += ["", f"Frases e trechos do original que ficaram de fora ({len(gone)}). Veja se algum faz falta a quem vai ler: " + "; ".join(said[:LISTED]) + (f"; e mais {len(gone) - LISTED}" if len(gone) > LISTED else "")]
     if report.get("other_language"):
-        out += ["", "O original tem trechos em outra língua, e esta comparação quase não os lê: confira você a tradução de cada um. O primeiro: " + _quoted(report["other_language"][0])]
+        out += ["", "O original tem trechos em outra língua, e deles esta comparação só lê datas, valores, nomes e negações: confira você o resto da tradução. O primeiro: " + _quoted(report["other_language"][0])]
     out += ["", _FILL[status]] if status in _FILL else [""]
     out += ["Frase para copiar no fim da resposta a quem pediu o texto, que não viu esta página: " + _SAY.get(status, _SAY["other"])]
     return "\n".join(out)
