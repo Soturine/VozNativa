@@ -79,3 +79,7 @@ Depois deste commit, `v066_forms.py` procura os padrões nos artigos 4380805 a 5
 6. A suíte inteira passa, e nada passa a ser corrigido sozinho.
 
 Um achado é errado quando a frase estava certa ou quando a forma oferecida não serve ali. Trecho em outra língua ou citado conta como errado se a regra o acusa e a frase estava certa na língua dela.
+
+### Emenda, antes de ler os achados
+
+A colheita deu 1.791 parágrafos, todos de páginas de conversa: a v0.55 tinha colhido trechos de todas as páginas daquele arquivo de artigos, e a exclusão não deixou nenhuma. Sem ter lido nenhum achado, só as contagens, troquei o arquivo: os artigos vêm de 6524909 a 8024908 (`--split third`), fora as páginas que as rodadas v0.57 a v0.65 já colheram. As formas não chegaram a 1.700, então a segunda metade das conversas entra só para o critério 3, como previsto. Os critérios não mudaram.

@@ -2,7 +2,7 @@
 """v0.66: "se ele propor", "tinha chego", "tratam-se de casos", "cujo o dono", "ela têm", "das 8h as 18h", "mandato de prisão".
 Are the new suggestions right in text nobody opened for these rules, and how many slips do they see?
 
-    python scripts/experiments/v066_forms.py collect --split dev|conf|second --dir <folder outside the checkout> [--skip <folder> ...]
+    python scripts/experiments/v066_forms.py collect --split dev|conf|second|third --dir <folder outside the checkout> [--skip <folder> ...]
     python scripts/experiments/v066_forms.py measure --src <checkout> --name old|new --dir <folder>
     python scripts/experiments/v066_forms.py sample|reach --dir <folder> [--take 25]
     python scripts/experiments/v066_forms.py score --labels <file> --dir <folder>
@@ -35,6 +35,8 @@ _CANDIDATE = re.compile(rf"\b(?:se|quando|que)\s+(?:eu|você|vocês|ele|ela|eles
                         r"|\b(?:foram|serão|eram|sejam|estão|são)\s+\w{3,}(?:[ai]d|feit)[oa]\b|\b(?:foi|será|é)\s+\w+(?:[ai]d|feit)[oa]\s+(?:os|as|dois|duas|três|vári[oa]s|algu(?:ns|mas)|muit[oa]s)\s"
                         r"|\beminente\b|\bviajem\b|\bmau\s+\w+[ai]d[oa]s?\b|\bmal\s+(?:humor|caráter|gosto|exemplo|cheiro|uso|tempo|estado|desempenho|comportamento|sinal)\b|\bouve\s+(?:um|uma|algum|consenso|erro|problema|mudança|muit)", re.I | re.M)
 _LATER = [("articles", base.DUMPS + "ptwiki-20261201-pages-articles5.xml-p4380805p5024908.bz2", ("0",)), base.LATER[1]]
+# The first file of articles gave none: v0.55 had drawn from every page of it. This one is the split "third"
+_ARTICLES = [("articles", base.DUMPS + "ptwiki-20261201-pages-articles6.xml-p6524909p8024908.bz2", ("0",))]
 _PLANT = {
     "participle_number": (r"(?:(?<=\bforam\s)|(?<=\bserão\s))[a-zà-ú]+(?:ad|id)[oa]s\b", lambda m: m[0][:-1]),
     "future_subjunctive": (r"(?<=\b(?:ele|ela|ocê) )(?:fizer|tiver|quiser|puder|estiver)\b", lambda m: {"fizer": "fazer", "tiver": "ter", "quiser": "querer", "puder": "poder", "estiver": "estar"}[m[0]]),
@@ -56,7 +58,7 @@ def _collect(job: tuple) -> list[dict]:
 
 
 def main() -> int:
-    mixups._CANDIDATE, mixups._LATER, mixups._PLANT = _CANDIDATE, _LATER, _PLANT
+    mixups._CANDIDATE, mixups._LATER, mixups._THIRD, mixups._PLANT = _CANDIDATE, _LATER, _ARTICLES, _PLANT
     skip = []
     while "--skip" in sys.argv:
         i = sys.argv.index("--skip")
