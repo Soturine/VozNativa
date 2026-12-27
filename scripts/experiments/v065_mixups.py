@@ -2,7 +2,7 @@
 """v0.65: "o projeto esta sendo feito", "mais ele não veio", "não e verdade", "tem haver com", "trás resultados", "foram realizado".
 Are the new suggestions right in text nobody opened for these rules, and how many slips do they see?
 
-    python scripts/experiments/v065_mixups.py collect --split dev|conf|second --dir <folder outside the checkout> [--skip <folder> ...]
+    python scripts/experiments/v065_mixups.py collect --split dev|conf|second|third --dir <folder outside the checkout> [--skip <folder> ...]
     python scripts/experiments/v065_mixups.py measure --src <checkout> --name old|new --dir <folder>
     python scripts/experiments/v065_mixups.py sample|reach --dir <folder>
     python scripts/experiments/v065_mixups.py score --labels <file> --dir <folder>
@@ -28,6 +28,8 @@ _CANDIDATE = re.compile(r"\besta\s+(?:sendo|\w+[aei]ndo|\w+(?:[ai]d|feit|escrit)
                         r"|\b(?:[oa]s|ess[ea]s|est[ea]s|algu(?:ns|mas)|muit[oa]s|eles|elas|vocês)\s+(?:[a-zà-ú-]+s\s+)?(?:está|foi|será|pode|deve|vai|possui|apresenta|faz|precisa|fica|estava|tinha|passou|recebe)\b"
                         r"|\b[a-zà-ú-]+s\s+d[aeo]s?\s+[\w-]+\s+(?:tem|vem|contém|mantém|obtém)\b|(?:^|[.!?]\s)[A-ZÀ-Ú][a-zà-ú]+s\s+(?:tem|vem|contém)\b", re.I | re.M)
 _LATER = [("articles", base.DUMPS + "ptwiki-20261201-pages-articles6.xml-p6524909p8024908.bz2", ("0",)), base.LATER[1]]
+# For the third measure, of the forms alone: nobody reads these
+_THIRD = [("articles", base.DUMPS + f"ptwiki-20261201-pages-articles{n}.bz2", ("0",)) for n in ("2.xml-p105696p513712", "3.xml-p513713p1629224", "4.xml-p1629225p2880804")] + [("project", base.LATER[1][1], ("4",))]
 _PLANT = {"esta_estar": (r"(?<!\w)está(?=\s+(?:sendo|\w+[aei]ndo|\w+[ai]do|em|n[ao])\b)", "esta"),
           "mais_mas": (r"(?<=, )mas(?=\s+(?:não|eu|ele|ela|isso|também|há)\b)", "mais"), "e_is": (r"(?<=não )é(?=\s+(?:um|uma|o|a|muito|verdade|possível)\b)", "e"),
           "a_ver": (r"\ba ver(?=\s+com\b)", "haver"), "tras_traz": (r"\btraz(?=\s+(?:o|a|os|as|um|uma|informações|mais)\b)", "trás"),
@@ -50,7 +52,7 @@ def main() -> int:
         del sys.argv[i:i + 2]
     base.CANDIDATE = _CANDIDATE
     base.PLANT = _PLANT
-    base.SPLITS = {"dev": base.SPLITS["dev"], "conf": [(*f, 0) for f in _LATER], "second": [(*f, 1) for f in _LATER]}
+    base.SPLITS = {"dev": base.SPLITS["dev"], "conf": [(*f, 0) for f in _LATER], "second": [(*f, 1) for f in _LATER], "third": _THIRD}
     if "collect" in sys.argv:
         import v065_mixups as again
         base._collect = again._collect

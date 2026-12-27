@@ -121,6 +121,8 @@ Nenhum achado da versão anterior sumiu (critério 3).
 
 O critério 2 não depende de leitura: aplica-se cada forma e o `compare` responde. Por isso ele pode ser medido de novo em textos que estas regras nunca viram: as duas conferências da v0.64, que ficaram de fora das coletas desta versão. Congelada neste commit, antes de rodar. O limite é o mesmo: **zero** fora de citação. Se falhar, a v0.65 fecha sem versão.
 
+**Ampliada, pela razão dita aqui.** Aquelas duas coletas deram zero falhas, mas só 160 formas. Com cinco falhas em 1.670, 160 formas dariam menos de uma: o zero ali não prova nada. A medida que decide usa textos novos e em número maior: os artigos de número até 2.880.804 e as páginas de projeto da Wikipédia (debates de eliminação e a esplanada), que nenhuma rodada leu para estas regras. Mesmo limite, mesma consequência. Escrito antes da coleta (`v065_mixups.py collect --split third`).
+
 ## O que isso não prova
 
 - Quem lê os achados é quem escreveu as regras.
