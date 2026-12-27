@@ -52,6 +52,12 @@ Depois deste commit, `v058_sentences.py`:
 
 As duas partes são julgadas em separado. A que falhar sai, ou tem uma segunda tentativa com textos novos.
 
+## Primeira leitura dos pontos: na linha, e por isso refeita
+
+10.597 parágrafos, 4.748 pontos que deixaram de fechar a frase, nenhum corte novo. As frases que acabam em letra solta caíram de 5.585 para 981. O SciELO só deu 44 pontos, então li 119.
+
+Três deviam fechar a frase: "na época de Jaime I. Relatórios de 1657", "Apêndice L. Página 996" e um "A. Q.E.D." de lógica. Um quarto é duvidoso ("orbital d. passando a ter"). Com três são 2,5%; com quatro, 3,4%, e o limite é 3%. Para não decidir por interpretação, corrigi as causas e a parte vai a uma segunda leitura: 150 pontos de outras páginas da Wikipédia (`collect --second`), com os critérios 1 a 3 iguais, neste commit.
+
 ## O que isso não prova
 
 - Quem lê os pontos e as perguntas é quem escreveu a regra.

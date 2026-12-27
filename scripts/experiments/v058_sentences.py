@@ -30,7 +30,7 @@ SUBJECT = re.compile(r"\b([OoAa]s?) ([a-zà-ú]{4,}) ([a-zà-ú]{3,}(?:ou|am|eu|
 ORDER = re.compile(r"\b([a-zà-ú]{4,}) (antes|depois) (d[aeo]s?) ([a-zà-ú]{4,})\b")
 
 
-def collect(out: Path, take: int = 8000) -> None:
+def collect(out: Path, second: bool, take: int = 8000) -> None:
     sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parents[1])]
     from v030_doubled import _clean
     found, root = [], None
@@ -47,6 +47,9 @@ def collect(out: Path, take: int = 8000) -> None:
         root.clear()
     out.mkdir(parents=True, exist_ok=True)
     kept = random.Random(58).sample(found, min(take, len(found)))
+    if second:                                                  # the first ones were read: others, from other pages
+        read = {c["id"].split(":")[0] for c in kept}
+        kept = random.Random(582).sample([c for c in found if c["id"].split(":")[0] not in read], take)
     (out / "paragraphs.json").write_text(json.dumps(kept, ensure_ascii=False), encoding="utf-8")
     print(len(found), "paragraphs with an initial;", len(kept), "kept")
 
@@ -72,11 +75,11 @@ def _both(function, jobs: list, sources: tuple[Path, Path], workers: int) -> lis
     return sides
 
 
-def points(sources: tuple[Path, Path], articles: Path, out: Path, workers: int) -> None:
+def points(sources: tuple[Path, Path], articles: Path | None, out: Path, workers: int) -> None:
     sys.path[:0] = [str(HERE)]
     from v055_pdf_pairs import _Page
     texts = [("wiki:" + c["id"], c["text"]) for c in json.loads((out / "paragraphs.json").read_text(encoding="utf-8"))]
-    texts += [(f"science:{path.stem}:{k}", p) for path in sorted(articles.glob("*.html"))
+    texts += [] if articles is None else [(f"science:{path.stem}:{k}", p) for path in sorted(articles.glob("*.html"))
               for k, p in enumerate(_Page(path.read_text(encoding="utf-8")).paragraphs) if len(p.split()) > 11]
     old, new = _both(_starts, texts, sources, workers)
     joined, added, left = [], 0, Counter()
@@ -96,7 +99,7 @@ def points(sources: tuple[Path, Path], articles: Path, out: Path, workers: int) 
             if page not in pages or source == "science":
                 pages.add(page)
                 drawn.append((key, shown))
-            if sum(k.startswith(source) for k, _ in drawn) == 75:
+            if sum(k.startswith(source) for k, _ in drawn) == (75 if articles else 150):
                 break
     (out / "points.txt").write_text("\n".join(f"{n} | {s}" for n, (_, s) in enumerate(drawn, 1)), encoding="utf-8")
     print(len(drawn), "to read")
@@ -166,6 +169,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("what", choices=("collect", "points", "sides"))
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--second", action="store_true", help="paragraphs of pages the first draw did not take")
     ap.add_argument("--src", type=Path, default=HERE.parents[1])
     ap.add_argument("--old-src", type=Path)
     ap.add_argument("--articles", type=Path)
@@ -173,7 +177,7 @@ def main() -> int:
     ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args()
     if a.what == "collect":
-        collect(a.out)
+        collect(a.out, a.second)
     elif a.what == "points":
         points((a.old_src, a.src), a.articles, a.out, a.workers)
     else:

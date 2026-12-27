@@ -29,7 +29,8 @@ class WholeSentences(unittest.TestCase):
         for first, second in (("Falta vitamina C.", "A dose subiu."), ("Ele mora no bloco B.", "Depois vem o pátio."), ("A turma é a do 9º B.", "Marina chegou."),
                               ("O time subiu para a Divisão I.", "No ano seguinte caiu."), ("Morreu em 44 a.C.", "Depois veio a guerra."),
                               ("Reinava D. Pedro II.", "A corte ficou."), ("Mora nos E.U.A.", "O filho ficou."), ("Falta vitamina D.", "Marina sabe disso."),
-                              ("O moinho é antigo.", "O vento, não."), ("Quem viu foi Moura et al.", "Os outros não viram.")):
+                              ("O moinho é antigo.", "O vento, não."), ("A ponte é do tempo de Jaime I.", "Relatórios citam a obra."),
+                              ("A lista está no Apêndice L.", "Página 9 em diante."), ("Quem viu foi Moura et al.", "Os outros não viram.")):
             self.assertEqual([first, second], cut(f"{first} {second}"))
 
     def test_the_place_of_each_sentence_is_kept(self):

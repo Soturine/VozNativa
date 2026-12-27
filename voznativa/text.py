@@ -183,7 +183,7 @@ _BEFORE_A_YEAR = re.compile(r"(?:^|[\s(\[])(?:c|ca|m|n|v|f|fl|figs|tabs|dec|al)\
 _NAME_BEFORE = re.compile(r"(?:^|[(\[\x22'“‘«,;:&/–—-]\s*|(?:^|\s)(?:e|de|do|da|dos|das|por|pelo|pela|com|a|ao|à|para|em|no|na|entre|segundo|conforme|contra|rei|"
                           r"rainha|príncipe|infante|imperador|and|of|by|y|[A-ZÀ-Ú][^\W\d_]*[a-zà-ú]|[A-ZÀ-Ú]\.)\s+)$")
 _LABEL_BEFORE = re.compile(r"(?:vitaminas?|tipos?|classes?|letras?|grupos?|séries?|pontos?|blocos?|turmas?|planos?|partes?|notas?|categorias?|níve(?:l|is)|"
-                           r"bandas?|quadros?|anexos?|alternativas?|opç(?:ão|ões)|\d[ºª]?|ou|e)\s+$", re.I)
+                           r"bandas?|quadros?|anexos?|apêndices?|figuras?|tabelas?|itens|item|linhas?|colunas?|salas?|lotes?|matriz|variáve(?:l|is)|alternativas?|opç(?:ão|ões)|\d[ºª]?|ou|e)\s+$", re.I)
 _OPENS_A_SENTENCE = frozenset(
     "o a os as um uma uns umas ao aos à às no na nos nas do da dos das de em num numa por pelo pela pelos pelas para com sem sob sobre entre até após "
     "desde durante e ou mas porém contudo todavia entretanto portanto assim então logo depois antes hoje ontem amanhã agora aqui ali já ainda também não "
@@ -208,7 +208,9 @@ def _goes_on(before: str, after: str) -> bool:
         return True                                                     # "E. coli", "a empresa S.A. foi", "v. g."
     if not after[0].isupper() or not initials[0].isupper():
         return False                                                    # "no século I a.C. Depois"
-    if re.match(r"[A-ZÀ-Ú]\.", after):
+    if initials in ("I", "V", "X"):
+        return False                                                    # "na época de Jaime I. Relatórios de 1657": a king more often than a middle name
+    if re.match(r"[A-ZÀ-Ú]\.(?!E\.D)", after):
         return True                                                     # "J. F. Bell"
     word = re.match(r"[^\W\d_]+", after).group().lower()
     if word in _OPENS_A_SENTENCE:
