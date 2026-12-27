@@ -69,6 +69,15 @@ Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o 
 | `attached_agreement` | Segue anexo as fotos da obra. | suggest | suggest | suggest | preserve |
 | `look_alike` | O juiz assinou o mandato de prisão. | suggest | suggest | suggest | preserve |
 | `participle_number` | As caixas foram vendido ontem. | suggest | suggest | suggest | preserve |
+| `near_word` | Falta bom censo nessa reforma. | suggest | suggest | suggest | preserve |
+| `connective` | A medida que o rio sobe, a ponte some. | suggest | suggest | suggest | preserve |
+| `haver_modal` | Devem haver outros caminhos. | suggest | suggest | suggest | preserve |
+| `verb_first` | Falta dois parafusos na mesa. | suggest | suggest | suggest | preserve |
+| `number_noun` | Comprei dois pão na esquina. | suggest | suggest | suggest | preserve |
+| `pronoun_case` | O bilhete veio para eu. | suggest | suggest | suggest | preserve |
+| `gram_gender` | Pedi duzentas gramas de queijo. | suggest | suggest | suggest | preserve |
+| `hour_verb` | Já é duas horas da tarde. | suggest | suggest | suggest | preserve |
+| `subject_comma` | O dono da padaria, chegou cedo. | suggest | suggest | suggest | preserve |
 | `nos_agreement` | No fim, nós vai para casa. | suggest | suggest | suggest | preserve |
 | `a_gente_plural` | Hoje a gente vamos ao mercado. | suggest | suggest | suggest | preserve |
 | `para_mim_infinitive` | Ela trouxe o relatório para mim ler. | suggest | suggest | preserve | — |

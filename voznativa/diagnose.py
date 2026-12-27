@@ -35,7 +35,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from . import oldspelling
-from . import forms, mixups, slips
+from . import forms, mixups, nearwords, slips
 
 SCHEMA_VERSION = 2   # v0.10 CP4: every diagnostic also has ``status`` and ``recommend_edit``
 CLASSES = ("formal_error", "possible_contextual_error", "internal_contradiction", "source_mismatch",
@@ -47,7 +47,7 @@ STATUSES = ("ERROR_CONFIRMED", "ACCEPTABLE_VARIANT", "STYLE_PREFERENCE", "CONTEX
 # Grammar types that the knowledge registry describes as legitimate variants in informal registers.
 VARIANT_IN_INFORMAL = frozenset({"plural_agreement", "existential_haver", "impersonal_fazer", "para_mim_infinitive",
                                  "ter_existential", "nos_agreement", "verb_agreement", "number_clash", "passive_agreement",
-                                 "participle_number", "needed_agreement", "verb_government", "ago_twice"})
+                                 "participle_number", "needed_agreement", "verb_government", "ago_twice", "haver_modal", "verb_first", "number_noun", "gram_gender", "hour_verb", "pronoun_case"})
 
 
 # v0.11 (V011-GAP-13, maintainer decision): the register is three-valued. Registers the router knows as formal
@@ -500,7 +500,8 @@ _OLD_NEAR = 1500                                                                
 
 
 # What is a slip today and was how one wrote before the reforms
-_OF_OLD_BOOKS = frozenset({"fixed_expression", "tras_traz", "word_division", "word_form", "male_crase", "why_form", "onde_aonde", "look_alike", "singular_accent"})
+_OF_OLD_BOOKS = frozenset({"fixed_expression", "tras_traz", "word_division", "word_form", "male_crase", "why_form", "onde_aonde", "look_alike", "singular_accent",
+                           "near_word", "connective", "haver_modal", "verb_first", "number_noun"})
 
 
 def _old_spelling_near(text: str, at: int) -> str | None:
@@ -1179,7 +1180,7 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
         for m in _ONE_VERB.finditer(s.text):
             hint("verb_agreement", m.start("verb"), m.end("verb"), f"'{m.group(0)}': the verb agrees with what exists",
                  (lambda w: w.capitalize() if m.group("verb")[0].isupper() else w)(_THEY_EXIST[m.group("verb").lower()]))
-        for kind, start, end, message, fix in (*slips.find(s.text), *mixups.find(s.text), *forms.find(s.text)):
+        for kind, start, end, message, fix in (*slips.find(s.text), *mixups.find(s.text), *forms.find(s.text), *nearwords.find(s.text)):
             if kind in _OF_OLD_BOOKS and _old_spelling_near(text, s.start + start):
                 continue                                                    # "afim de ver", "olhou para traz": how old books wrote them
             hint(kind, start, end, message, fix)

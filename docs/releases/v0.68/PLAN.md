@@ -1,0 +1,69 @@
+# Plano da v0.68: "bom censo", "a medida que", "devem haver", "dois pão"
+
+Aberta em 27/12/2026, por ordem permanente do mantenedor. Congelada neste commit, antes de colher os textos da conferência. Parte da v0.66: a [v0.67](https://github.com/Soturine/VozNativa/blob/evolution/v0.67/docs/releases/v0.67/PLAN.md), que tentou a falta de acento, reprovou duas vezes e fechou sem versão.
+
+## O defeito
+
+Escrevi 132 frases inventadas com trocas de palavras parecidas, conectivos, concordância e pontuação que livros escolares corrigem. A v0.66 deixava passar 107.
+
+## A mudança
+
+Tudo é **sugestão**: nada muda sozinho. As regras ficam em `voznativa/nearwords.py`.
+
+| Regra | Exemplo | Sugere |
+|---|---|---|
+| `near_word` | "bom censo", "risco eminente", "infligiu a lei", "em cheque" | "senso", "iminente", "infringiu", "xeque" |
+| `connective` | "a medida que", "haja visto", "nem se quer", "as vezes" | "à medida que", "haja vista", "sequer", "às vezes" |
+| `haver_modal` | "devem haver outros" | "deve" |
+| `verb_first` | "falta dois parafusos" | "faltam" |
+| `number_noun` | "dois pão", "eles próprio" | "dois pães", "próprios" |
+| `pronoun_case` | "veio para eu." | "mim" |
+| `gram_gender` | "duzentas gramas", "meio-dia e meio" | "duzentos", "meia" |
+| `hour_verb` | "já é duas horas" | "são" |
+| `subject_comma` | "O dono da padaria, chegou cedo" | sem a vírgula |
+
+A forma "se ele vim" entra na regra `future_subjunctive`, que já existe.
+
+Cada regra pede um contexto que decida o caso: "censo" só é acusado em "bom censo", "censo crítico" e parecidos. Onde há grafia antiga por perto, cinco delas se calam.
+
+**No `compare`**, a leitura das formas achou um defeito: "haja visto que" contava como causa e "haja vista que", a forma certa, não. Quem corrigia via o texto reprovado. Agora as duas contam. "Senão houver verba" passa a ser lido como "se não houver": antes, tirar essa condição só gerava uma pergunta, e agora reprova.
+
+## Desenvolvimento
+
+258.511 parágrafos e textos já lidos em outras rodadas: 713 achados. Li 110 dos 368 de `connective` e todos dos outros tipos. O que estava errado virou exceção ou caso de teste.
+
+`pronoun_case` e `hour_verb` não acharam nada nesses textos, e `gram_gender` achou dois. São erros de fala e de escola, raros na Wikipédia.
+
+**Quanto as regras veem.** Pus um descuido por vez em textos publicados corretos (`reach`):
+
+| Regra | Vê |
+|---|---|
+| `near_word` | 35 de 40 |
+| `connective` | 97 de 150 |
+| `haver_modal` | 51 de 57 |
+| `verb_first` | 10 de 15 |
+| `number_noun` | 127 de 150 |
+| `subject_comma` | 104 de 150 |
+
+O tempo do `diagnose` subiu 0,7% na mediana de seis medidas.
+
+## Conferência
+
+Depois deste commit, `v068_nearwords.py collect --split conf` percorre as páginas de número par dos artigos 1629225 a 2880804 e 5024909 a 6524908 e das páginas de conversa até 4946062, da Wikipédia de 01/12/2026. Outras rodadas usaram esses arquivos para outras regras; fica de fora toda página de que elas guardaram algum trecho, nos dois formatos de número de página. Leio até **40** achados de cada tipo e fonte, um por página.
+
+### Critérios
+
+1. Cada tipo: no máximo **10%** de achados errados. O tipo que passar disso sai, ou tem uma segunda tentativa com textos novos (`--split second`, as páginas ímpares).
+2. Tipo com menos de dez achados: fica só se **todos** estiverem certos, e a página das regras diz que a medida é pequena. Tipo sem nenhum achado: sai.
+3. Forma oferecida que, aplicada, faz o `compare` reprovar o parágrafo: **zero**, fora de citação, em pelo menos 1.700 formas. Se a primeira metade não der tantas, a segunda entra só para isso.
+4. Achado da versão anterior que some sem outro no lugar: **zero**.
+5. Tempo do `diagnose`: no máximo **5%** a mais, na mediana de seis medidas, três em cada ordem.
+6. A suíte inteira passa, e nada passa a ser corrigido sozinho.
+
+Um achado é errado quando a frase estava certa ou quando a forma oferecida não serve ali. Trecho em outra língua ou citado conta como errado se a regra o acusa e a frase estava certa na língua dela. Nome de campo de ficha acusado conta como errado.
+
+## O que isso não prova
+
+- Quem leu os achados foi o agente que escreveu as regras; não houve revisão de outra pessoa.
+- Os textos são da Wikipédia, artigos e páginas de conversa. Redação de escola, e-mail e rede social não foram medidos.
+- As regras calam mais do que acusam: das 132 frases inventadas, 60 ainda passam.

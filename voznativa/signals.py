@@ -96,6 +96,9 @@ def category_level() -> frozenset[str]:
     return frozenset(lexicon().get("comparison", {}).get("category_level", []))
 
 
+_AFTER_IF = frozenset("chover for forem houver tiver tiverem puder puderem vier quiser fizer der estiver fosse fossem tivesse houvesse".split())
+
+
 def markers(text: str) -> list[Marker]:
     tokens = [(fold(m.group(0)), m.start(), m.end()) for m in _TOKEN_RE.finditer(text)]
     folded = [t[0] for t in tokens]
@@ -132,6 +135,11 @@ def markers(text: str) -> list[Marker]:
             used[i] = True
             for category, cls in compounds[token]:
                 found.append(Marker(category, cls, text[tokens[i][1]:tokens[i][2]], tokens[i][1], tokens[i][2]))
+
+    for i in range(len(tokens) - 1):                             # v0.68: "senão houver verba" is "se não houver verba", written together
+        if folded[i] == "senao" and not used[i] and folded[i + 1] in _AFTER_IF:
+            used[i] = True
+            found += [Marker(category, cls, text[tokens[i][1]:tokens[i][2]], tokens[i][1], tokens[i][2]) for category, cls in (("condition", "conditional"), ("negation", "explicit"))]
 
     # 3. Closed-class phrases, longest first. Prepositions inside a phrase
     #    also match their article contractions ("leva a" ~ "leva à/ao").
