@@ -527,9 +527,15 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 ## v0.38 — encerrada sem versão (`docs/releases/v0.38/`)
 - [ ] aviso de concordância de plural só para substantivo sem o plural: duas tentativas reprovadas, a segunda por um aviso (214 de 221 certos mantidos, limite de 97%); a adoção de `cf7188b` é decisão do mantenedor
 
+## v0.51.0 — release candidate `0.51.0rc1` (`docs/releases/v0.51/`): o "não" que saiu com o trecho cortado
+- [x] com corte pedido, negação, modo e causa que saíram com o trecho viram pergunta
+- [x] aviso para palavras parecidas de sentido diferente
+- [ ] "está ligado a" virando "não tem relação com" volta a reprovar
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.50.0 — release candidate `0.50.0rc1` (`docs/releases/v0.50/`): pedido com pressa também é pedido
 - [x] a descrição da Skill nomeia o pedido pequeno, urgente ou em forma de pergunta
-- [ ] "de encontro a" virando "ao encontro de" sem aviso do `compare`
+- [x] "de encontro a" virando "ao encontro de" sem aviso do `compare`: v0.51
 - [ ] para a estável: revisão humana cega, holdout independente
 
 ## v0.49.0 — release candidate `0.49.0rc1` (`docs/releases/v0.49/`): a Skill responde em português comum

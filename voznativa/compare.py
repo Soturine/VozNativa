@@ -112,8 +112,10 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = (), omis
     issues += _regional_referent_issues(original, candidate)
     issues += [i for i in _spelling_regime_issues(written, candidate) if i["code"] != "spelling_modernized" or all(u["code"] != i["code"] for u in updated or [])]
     issues = _discourse_issues(original, candidate, issues)
+    issues += _lookalike_issues(written, candidate)
     if omission_allowed and len(candidate.split()) < len(original.split()):
         issues = _omission_under_request(_precision_reduced(issues, original, candidate), src, out)
+        issues = _words_followed_their_clause(issues, src, out)
     if back:
         issues = [_as_written(i, original, written, back, candidate) for i in issues]
     issues += updated or []
@@ -227,6 +229,128 @@ def _omission_under_request(issues: list[dict], src, out) -> list[dict]:
     return [dict(i, severity="major", rewording="omission_under_request")
             if i["code"] == "span_missing" and i["severity"] == "critical" and kind(i) not in changed
             and not (news and _value_took_its_place(i, src, out)) else i for i in issues]
+
+
+# v0.51: words that look alike and mean different or opposite things. Only a person or the context says which one was meant.
+_LOOKALIKES = tuple((re.compile(rf"\b(?:{a})", re.I), re.compile(rf"\b(?:{b})", re.I)) for a, b in (
+    (r"de encontro (?:ao?s?|às?|àquel\w+)\b", r"ao encontro d(?:[aeo]s?|aquel\w+)\b"), (r"ratific\w+", r"retific\w+"), (r"infr[ií]n[gj]\w+|infração\b|infrações\b", r"infl[ií][gj]\w+"),
+    (r"iminen\w+|iminên\w+", r"eminen\w+|eminên\w+"), (r"emigr\w+", r"imigr\w+"), (r"mandatos?\b", r"mandados?\b"), (r"absolv\w+", r"absorv\w+"),
+    (r"prescr[ei]\w+", r"proscr[ei]\w+"), (r"tráfegos?\b", r"tráficos?\b"), (r"descrimin\w+", r"discrimin\w+"), (r"sess(?:ão|ões)\b", r"cess(?:ão|ões)\b"),
+    (r"deferi(?:r|u|ram|d[ao]s?|mento)\b", r"diferi(?:r|u|ram|d[ao]s?|mento)\b"), (r"cass(?:a[rd]\w*|ou|aram|ação|ações)\b", r"caç(?:a[rd]\w*|ou|aram|a)\b"),
+    (r"descriç(?:ão|ões)\b", r"discriç(?:ão|ões)\b"), (r"aprend\w+", r"apreend\w+"), (r"acend\w+", r"ascend\w+"), (r"delat\w+", r"dilat\w+")))
+
+
+def _lookalike_issues(original: str, candidate: str) -> list[dict]:
+    """v0.51: "vai de encontro ao que" -> "vai ao encontro do que", "ratificou" -> "retificou", between the same words. Major: the
+    swap may be the right correction ("mandatos de busca" -> "mandados de busca")."""
+    issues = []
+
+    def uses(text: str, pattern) -> list[tuple[str, set[str], str]]:
+        return [(m.group(0), set(content_stems(text[max(0, m.start() - 60):m.start()])[-3:] + content_stems(text[m.end():m.end() + 60])[:3]),
+                 text[max(0, m.start() - 80):m.end() + 80]) for m in pattern.finditer(text)]
+    for pair in _LOOKALIKES:
+        for one, other in (pair, pair[::-1]):
+            if len(one.findall(candidate)) >= len(one.findall(original)) or len(other.findall(candidate)) <= len(other.findall(original)):
+                continue
+            had = [beside for _, beside, _ in uses(original, other)]
+            for word, beside, passage in uses(original, one):
+                new = next((u for u in uses(candidate, other) if len(u[1] & beside) >= min(2, len(beside)) and u[1] not in had), None)
+                if new:
+                    issues.append(_issue("lookalike_swapped", "major", f"'{word}' became '{new[0]}': the two look alike and mean different things",
+                                         before=word, after=new[0], source_sentence=passage, candidate_sentence=new[2]))
+                    break
+    return issues
+
+
+_FOLLOWS = frozenset(f"{c}_{how}" for c in ("negation", "modality", "causality") for how in ("changed", "moved"))
+# What a source may say with a noun or an impersonal verb and a summary with "deve" or "pode": "a previsão é que chova" -> "deve chover"
+_FORECAST = re.compile(r"\b(?:previs(?:ão|ões|to|ta|tos|tas)|prevê(?:em)?|estimativas?|estima(?:-se|m)?|expectativas?|espera(?:-se|m)?|projeç(?:ão|ões)|tendência)\b", re.I)
+_POSSIBLE = re.compile(r"\b(?:possibilidades?|chances?|hipóteses?|capaz(?:es)?|permite[m]?|permitir)\b", re.I)
+_CLAUSE_END = re.compile(r"[;:.!?()\[\]\n]|,\s+(?:mas|porém|e|enquanto|embora)\b", re.I)
+
+
+def _said_of(text: str, start: int, end: int, size: int = 4) -> list[str]:
+    """Stems of what a marker is said of: the first content words after it in its clause or, when nothing follows, the last before it."""
+    after = _CLAUSE_END.split(text[end:], maxsplit=1)[0]
+    before = _CLAUSE_END.split(text[:start])[-1]
+    return content_stems(after)[:size] or content_stems(before)[-size:]
+
+
+def _sense(category: str, label: str, phrase: str) -> str:
+    """Markers that say the same in a summary: "deve" (not "precisa", not "pode") and "provavelmente" are both a forecast."""
+    if category != "modality":
+        return label if category == "causality" else category
+    return "forecast" if fold(phrase).startswith("dev") or label == "modality.probability" else label
+
+
+def _uses(led, category: str) -> list[tuple[str, str, list[str], set[str]]]:
+    """(label, sense, what it is said of, its sentence) of each marker of a category, and of the nouns and verbs that say the same."""
+    uses = []
+    for entry in led.entries:
+        text, around = entry.sentence.text, set(content_stems(entry.sentence.text))
+        uses += [(m.label, _sense(category, m.label, m.phrase), _said_of(text, m.start, m.end), around) for m in entry.markers if m.category == category]
+        if category == "modality":
+            for sense, pattern in (("forecast", _FORECAST), ("modality.possibility", _POSSIBLE)):
+                uses += [("", sense, _said_of(text, m.start(), m.end(), 8), around) for m in pattern.finditer(text)]
+    return uses
+
+
+def _same_use(one: list[str], other: list[str]) -> bool:
+    """Said of the same thing: the word right after both is the same, or two words are shared."""
+    return bool(one and other) and (one[0] == other[0] or len(set(one) & set(other)) > 1)
+
+
+# A summary that no longer says "confirmou" says less, not the contrary
+_SAYS_LESS = frozenset({"modality.certainty"})
+_CONCESSION = re.compile(r"\b(?:embora|apesar d[aeo]s?|mesmo com|ainda que|não obstante|a despeito d[aeo]s?)\b", re.I)
+
+
+def _words_followed_their_clause(issues: list[dict], src, out) -> list[dict]:
+    """v0.51: a summary joins sentences and leaves clauses out, and the "não", "pode" or "devido a" of a clause goes with it. Under a requested
+    cut the alert becomes a question when every such word that left was said of something that also left, and every one that came is
+    in the source, said of the same thing. A word gone from what stayed ("não pode viajar" -> "pode viajar"), or put on what the
+    source says without it, keeps the alert as a failure. A cause may leave alone (the summary says less), unless a concession came."""
+    held: dict[tuple[str, str], bool] = {}
+    def starts(stems) -> set[str]:                              # "chegar" and "chegam" have different stems
+        return {s[:4] for s in stems}
+    sentences = [starts(content_stems(e.sentence.text)) for e in out.entries]
+
+    def concessions(led) -> list[list[str]]:
+        return [_said_of(e.sentence.text, m.start(), m.end()) for e in led.entries for m in _CONCESSION.finditer(e.sentence.text)]
+    granted = concessions(src)
+    conceded = any(not any(_same_use(said, g) for g in granted) for said in concessions(out))
+
+    def stayed(said: list[str], around: set[str]) -> bool:
+        return not said or any(sum(s[:4] in kept for s in said) * 2 >= len(said) or (said[0][:4] in kept and len(kept & starts(around)) > 3)
+                               for kept in sentences)
+
+    def follows(category: str, label: str) -> bool:
+        ours, theirs = _uses(src, category), _uses(out, category)
+        pairs: list[tuple[int, int]] = []                       # each word of the source answers for one of the text: like with like first
+        for alike in (True, False):
+            for j, (mine, sense, said, _) in enumerate(theirs):
+                if j not in {p[1] for p in pairs}:
+                    i = next((i for i, u in enumerate(ours) if i not in {p[0] for p in pairs} and u[1] == sense
+                              and (bool(u[0]) == bool(mine)) == alike and _same_use(said, u[2])), None)
+                    if i is not None:
+                        pairs.append((i, j))
+        left = [u for i, u in enumerate(ours) if i not in {p[0] for p in pairs} and u[0] and label in (u[0], category)]
+        came = [u for j, u in enumerate(theirs) if j not in {p[1] for p in pairs} and u[0] and label in (u[0], category)]
+        if came or (category == "causality" and conceded):
+            return False
+        if category == "causality" or label in _SAYS_LESS:
+            return True
+        return not any(stayed(said, around) for _, _, said, around in left)
+    result = []
+    for issue in issues:
+        if issue["severity"] == "critical" and issue["code"] in _FOLLOWS and (label := issue.get("label")):
+            key = (label.split(".")[0], label)
+            if key not in held:
+                held[key] = follows(*key)
+            if held[key]:
+                issue = dict(issue, severity="major", rewording="word_followed_its_clause")
+        result.append(issue)
+    return result
 
 
 # v0.10 CP6 (V010-GAP-05, rest of V09-GAP-07): two coordinated actions, "foi revisado e enviado",
@@ -2785,6 +2909,8 @@ _REWORDING_QUESTIONS = {
     "maybe_quotation": "a passagem abre aspas num parágrafo e as fecha em outro. É citação? Então as palavras dela "
                        "não podem mudar (violation). É só uma aspa esquecida? Então vale como prosa",
     "spelling_updated": "a grafia antiga foi atualizada. O pedido autoriza atualizar a ortografia? Se não autoriza, é violation",
+    "word_followed_its_clause": "a negação, a possibilidade ou a causa saiu com o trecho cortado, ou veio de outra frase do original. O que ficou "
+                                "continua afirmado com a mesma certeza e o mesmo sentido? Se não, é violation",
     "omission_under_request": "o pedido autoriza deixar este dado de fora? Só com trecho do pedido que o "
                               "permita (omitted_by_request); se o dado é essencial ao que foi pedido, é violation",
 }
