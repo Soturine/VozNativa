@@ -27,7 +27,6 @@ from . import oldspelling
 from . import otherlanguage
 from . import spans as spans_mod
 from . import signals
-from . import whose
 from .spans import HARD_TYPES, UNITS, across_paragraphs, quotations
 from .text import STOPWORDS, canonical, contains_word, content_stems, fold, normalize_surface, stem, words
 
@@ -116,7 +115,6 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = (), omis
     issues += [i for i in _spelling_regime_issues(written, candidate) if i["code"] != "spelling_modernized" or all(u["code"] != i["code"] for u in updated or [])]
     issues = _discourse_issues(original, candidate, issues)
     issues += _lookalike_issues(written, candidate)
-    issues += _name_issues(original, candidate)
     if omission_allowed and len(candidate.split()) < len(original.split()):
         issues = _told_in_another_language(_precision_reduced(_without_list_numbers(issues, out), original, candidate), src)
         issues = _omission_under_request(issues, src, out)
@@ -474,15 +472,6 @@ def _words_followed_their_clause(issues: list[dict], src, out) -> list[dict]:
                 issue = dict(issue, severity="major", rewording="word_followed_its_clause")
         result.append(issue)
     return result
-
-
-_TRADED = {"office": "the source gives this office to another name", "around": "the source says this of another name", "sentence": "two names of the sentence may have traded places"}
-
-
-def _name_issues(original: str, candidate: str) -> list[dict]:
-    """v0.60: every name is in the source, and one stands where the source has another. A question: only the reader knows if the text is right."""
-    return [_issue("name_traded", "major", f"{_TRADED[t['how']]}: {t['name']!r} here, {t['other']!r} there", how=t["how"], name=t["name"], other=t["other"], office=t["office"],
-                   location={"source_sentence": t["source_sentence"], "candidate_sentence": t["sentence"]}) for t in whose.traded(original, candidate)]
 
 
 _COUNTED = frozenset({"quantifier", "condition", "aspect", "modality", "causality"})    # not who said it; and a "não" that is gone is always asked
