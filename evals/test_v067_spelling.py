@@ -15,6 +15,9 @@ FOUND = {                                                                # sente
     "Foi uma excessão à regra.": [("excessão", "exceção")],
     "Ele soube atravez do vizinho.": [("atravez", "através")],
     "O impecilho era o preço da tijela.": [("impecilho", "empecilho"), ("tijela", "tigela")],
+    "Nossa historia começa numa feira.": [("historia", "história")],
+    "Eu nao terminei o bolo.": [("nao", "não")],
+    "Ela disse que oje atua como diretora.": [("oje", "hoje")],
     "Na minha opnião, o bolo ficou exelente.": [("opnião", "opinião"), ("exelente", "excelente")],
 }
 RIGHT = (
@@ -25,6 +28,10 @@ RIGHT = (
     "We saw the videos of the area and the radio was on.", "Los niños de la provincia y la musica del pueblo.",
     "O médico receitou corticoides, e os amigos proveem o resto.", "Foi um voo heroico, que ideia!", "Ele gastou os trocos em despesas loucas.",
     "A pharmacia do theatro tem uma historia antiga.", "Eu te amo, e tu sabes.", "A estreia rendeu elogios à atriz.", "O filho húmido de suor pediu água.",
+    # the second version: other languages, books and laws of their time, names, records and films, and real words the counts lack
+    "O padre citou um documento de motu proprio.", "Ela atuou em El derecho de nacer.", "A palavra vem do francês dolmen.", "O filme saiu em home video.",
+    "A faixa saiu numa versão radio edit.", "Estudo da lingua portugueza, Porto, 1889.", "O musgo Ulva rigida cresce na pedra.", "Os forcados e os campinos usam colete.",
+    "As maracas marcavam o ritmo, entre flores lilas.", "O texto é divida em três partes.", "Falei com Paulo cesar na feira.",
 )
 
 
@@ -63,6 +70,9 @@ class Spelling(unittest.TestCase):
 
 
 class WordList(unittest.TestCase):
+    def test_the_fast_index_is_the_same_as_folding_word_by_word(self):
+        self.assertEqual(frozenset(oldspelling._folded(w) for w in oldspelling._words()), oldspelling._unaccented())
+
     def test_no_wrong_form_is_a_word_of_today(self):
         self.assertEqual([], [w for w in spelling._MISSPELT if oldspelling.is_current(w)])
 

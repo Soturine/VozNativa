@@ -9,6 +9,7 @@ from __future__ import annotations
 import difflib
 import json
 import re
+import unicodedata
 from functools import lru_cache
 from pathlib import Path
 
@@ -125,13 +126,16 @@ def _near(word: str) -> list[str]:
 
 @lru_cache(maxsize=1)
 def _unaccented() -> frozenset:
-    return frozenset(_folded(w) for w in _words())
+    """``_folded`` of every word, the accented ones in one go: a fifth of the time."""
+    accented = "\n".join(w for w in _words() if not w.isascii()).lower().replace("ç", "\0")
+    plain = re.sub("[\u0300-\u036f]+", "", unicodedata.normalize("NFKD", accented)).replace("\0", "ç")
+    return frozenset(filter(str.isascii, _words())).union(plain.split("\n"))
 
 
 def _is_known(word: str) -> bool:
     """Whether the counts have the word, as it is, with other accents, or in the letters of before the 19th century ("palauras", "ſeruo"),
     which they barely cover."""
-    if _folded(word) in _unaccented() or re.search("[ſẽĩũỹʼ]", word):
+    if word in _words() or _folded(word) in _unaccented() or re.search("[ſẽĩũỹʼ]", word):
         return True
     known = _words()
     return any(w in known for w in (re.sub("aõ$", "ão", word), re.sub(f"u(?=r?[{_VOWELS}])", "v", word), re.sub(f"^v(?=[^{_VOWELS}])", "u", word),
@@ -259,10 +263,11 @@ in_another_language = _in_another_language
 
 def mended(original: str, candidate: str, keep=lambda: ()) -> tuple[str, list[tuple[str, str]], list[tuple[int, int, int]]]:
     """Like ``respelled``, for a text of today: the slips the candidate put right, and no other change. A slip is a small word written
-    twice in a row, a noun without the "s" its article asks for ("as causa"), or a word that does not exist, with two letters swapped, and the candidate has them in order (``slip_of``).
+    twice in a row, a noun without the "s" its article asks for ("as causa"), a common misspelling ("oje"), or a word that does not exist, with two letters swapped, and the candidate has them in order (``slip_of``).
     ``keep`` gives the spans never touched, and is only asked when there is a slip."""
     a, b = list(_TOKEN.finditer(original)), list(_TOKEN.finditer(candidate))
     aw, bw = [m.group(0) for m in a], [m.group(0) for m in b]
+    from .spelling import _MISSPELT
     pieces = []
     for op, i, j, k, m in difflib.SequenceMatcher(None, aw, bw, autojunk=False).get_opcodes():
         if op == "equal":
@@ -270,7 +275,7 @@ def mended(original: str, candidate: str, keep=lambda: ()) -> tuple[str, list[tu
         free = list(range(k, m))
         for x in range(i, j):
             plural = x > 0 and aw[x - 1].lower() in _PLURAL_BEFORE and original[a[x - 1].end():a[x].start()] == " " and aw[x].islower()
-            y = next((y for y in free if bw[y] == slip_of(aw[x]) and not _in_another_language(aw[max(0, x - 4):x] + aw[x + 1:x + 5]) or plural and bw[y] == aw[x] + "s" and y and bw[y - 1] == aw[x - 1]), None)
+            y = next((y for y in free if bw[y].lower() == _MISSPELT.get(aw[x].lower()) or bw[y] == slip_of(aw[x]) and not _in_another_language(aw[max(0, x - 4):x] + aw[x + 1:x + 5]) or plural and bw[y] == aw[x] + "s" and y and bw[y - 1] == aw[x - 1]), None)
             if y is not None:
                 pieces.append((*a[x].span(), bw[y]))
                 free.remove(y)

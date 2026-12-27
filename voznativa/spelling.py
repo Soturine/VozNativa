@@ -26,11 +26,14 @@ _VERB_TOO = frozenset("publica publicas publico copia copias continuo continua n
                       "estipulas explicito explicita explicitas filosofa filosofo formulas incomodo incomoda incomodos indices intermedio intermedias invalido invalida invalidas invalidos licita licitas liquidas maculas matriculas operas orbitas oxido parodias praticas prestigio privilegio pronuncias propicias regulo reinicio renuncias replicas trafego trafico tramite validas vivencias vomito concilio computo credito medicas ancoras assedio catalise premie plagio presidio resido suicidio tumulo vinculo vinculos volume".split())
 _BEFORE_A_NOUN = re.compile(r"(?:^|[^\w])(?:[oa]s?|uma?|uns|umas|d[aeo]s?|n[ao]s?|pel[ao]s?|ao|aos|à|às|em|sem|com|por|para|est[ea]s?|ess[ea]s?|aquel[ea]s?|dest[ea]s?|dess[ea]s?|nest[ea]s?|ness[ea]s?|seus?|suas?|meus?|minhas?|noss[oa]s?|"
                             r"algu(?:m|ma|ns|mas)|nenhuma?|cada|tod[oa]s?|outr[oa]s?|primeir[oa]s?|segund[oa]s?|mesm[oa]s?|muit[oa]s?|pouc[oa]s?|dois|duas|tr[êe]s|v[áa]ri[oa]s|sob|sobre|entre|como|é|foi|ser)\s+$", re.I)
-_A_SPECIES = re.compile(r"\b[A-Z](?:\.|[a-z]{3,}[aeismx])\s+$")                                         # "C. sanguinea", "Fasciola hepatica"
+_A_SPECIES = re.compile(r"\b(?:[A-Z]\.|v\.|([A-Z][a-z]{2,}[aeismx]))\s+$")                                         # "C. sanguinea", "Fasciola hepatica"
 # Latin, another language, a word the counts missed, or two words in one
 _LEAVE = frozenset("dubio pro alo articulos superavit california libertaria incrimina linfoides monolito blastoporo poco irma estan pokemon pokemons linha sic etc pos pre fas fara dara dera cre fe tera poe pes pe ve la "
                    "grao graos sos sus nos vos pas tes cas tonus medium requiem hepatica teliosporos basidiosporos pa po ma cha merce maio bau estar vasa domini gloria historiae res rei per via tras te tu ha faze paes aureola caracter fieis "
-                   "calcadas calcados calcado calcada loucas trocos lidia paria forcas romas suca saba sabas bales bones canada coupes gambas logos metis polio servio servios sopes vies desacredita reanima recaia tiria bumbas deficits editos mangakas gales maltes serias taxons infero traia extraia extraiam nomea revende conserta calca poem deja marques termitas ana isla asi loa porno ioruba avo grena taro plato raja treno uca".split())
+                   "calcadas calcados calcado calcada loucas trocos lidia paria forcas romas suca saba sabas bales bones canada coupes gambas logos metis polio servio servios sopes vies desacredita reanima recaia tiria bumbas deficits editos mangakas gales maltes serias taxons infero traia extraia extraiam nomea revende conserta calca poem deja marques termitas ana isla asi loa porno ioruba avo grena taro plato raja treno uca "
+                   "acude acudes agar angel augure augures baco bale buque buques cabaca cagado cagados carie destrocada destrocado dispares dubia forcado forcados ganza genica goes joao cesar juris lacado lapides leones lilas "
+                   "maios maracas paleto palmares pareo parias patina platos pornos rajas roca rocas servias tao tenca trenos daimio daimios "
+                   "acer ansia ansias boer boers caja cantones cipos corazon cumbia deco derbi derbis estudios etudes ima iman imanes julio kristang munus nee oscar oscares ras sec telson tilia tripe birmanes dao numenorianos regia bebes".split())
 _NOT_A_PAST = frozenset("sera mascara mascaras colera satira vespera vesperas aspera operas inumeras camara camaras cameras cairam sairam contribuiram avancaram lancaram comecaram".split())
 _ACUTE_FOR_CIRCUMFLEX = str.maketrans("âêô", "áéó")
 # "corticoide", "heroico", "ideia", "proveem", "voo": the agreement of 2009 took the accent out, so the form with it is the old one
@@ -66,12 +69,27 @@ _MISSPELT = {wrong: right for right, forms in json.loads((Path(__file__).resolve
 # Small words of English, and of Spanish, that the other list leaves out because one of them alone may be a slip in Portuguese ("la na praça")
 _NOT_HERE = frozenset("in at by an or its his her we you it be".split())
 _SPANISH = frozenset("la lo su sus en con sin un una el los las y".split())
+_SURELY_SPANISH = frozenset("en el los las del y una muy El En Los Las Del Universidad Facultad è che della degli".split())
+# What tells that the words around are Latin ("do termo latino carie", "a contrario sensu"), or of a book or a law of before 1943 ("Lisboa, 1875", "d'este reino", "teem")
+_LATIN = re.compile(r"\blati(?:m|n[oa]s?)\b|\b(?:sensu|opinio|nomina|nomen|motu|pater|senatus|ist|und)\b|\b(?:ssp|subsp|var)\.", re.I)
+# "do francês dolmen", "La familia", and the English of records and films: "home video", "radio edit"
+_CITED = re.compile(r"\b(?:franc[êe]s|ingl[êe]s|espanhol|castelhano|italiano|alem[ãa]o|[Ll][aeo]|[Ii]l|di|du|des)\s+$")
+_ANOTHER_WORD = re.compile(r"\b(?:é|foi|ser|está|são|sendo|e)\s+dividas?$", re.I)          # "é divida em três", of "dividida"
+_IN_ENGLISH_TOO = frozenset("video videos radio radios audio album albums".split())
+_BESIDE_IT = re.compile(r"(?:\b(?:home|music|live|google|full|motion|official|digital)\s+\S+|\S+[ —-]+(?:games?|on|edits?|mix|streams?|frames?|versions?|remix|enhanced|live|clips?|players?|single|city|show|tracks?|house))$", re.I)
+_OF_ITS_TIME = re.compile(r"\b1(?:[5-8]\d|9[0-3])\d\b|\b[dn]['’](?:es[ts]|aquel|el|um)|\bteem\b", re.I)
 _PLAIN_WORD = re.compile(r"[A-Za-zà-ú]+")
 
 
 @lru_cache(maxsize=1)
 def _all_forms() -> frozenset[str]:
     return frozenset(_accented()).union(_MISSPELT, _OPENERS).difference(_LEAVE)
+
+
+def _english(text: str, start: int, end: int) -> bool:
+    before = re.search(r"\S+\s+$", text[:start])
+    after = re.match(r"[\s—-]+[^\W\d_]+", text[end:])
+    return bool(before and _BESIDE_IT.search(before[0] + text[start:end]) or after and _BESIDE_IT.search(text[start:end] + after[0]))
 
 
 def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
@@ -91,13 +109,23 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             continue
         if not right and (word not in known or word in _LEAVE or word in _VERB_TOO and not _BEFORE_A_NOUN.search(text[max(0, m.start() - 16):m.start()])):
             continue
-        if _A_SPECIES.search(text[max(0, m.start() - 24):m.start()]) or "\xad" in (text[m.start() - 1:m.start()], text[m.end():m.end() + 1]) or text.count("`", 0, m.start()) % 2:
+        genus = _A_SPECIES.search(text[max(0, m.start() - 24):m.start()])
+        if genus and (genus[1] or "").lower() not in oldspelling._words() or "\xad" in (text[m.start() - 1:m.start()], text[m.end():m.end() + 1]) or text.count("`", 0, m.start()) % 2:
             continue                                            # "C. sanguinea"; a word cut at the end of a line; code
+        if _LATIN.search(text[max(0, m.start() - 100):m.end() + 40]) or oldspelling.was_written_so(word) and _OF_ITS_TIME.search(text[max(0, m.start() - 200):m.end() + 200]):
+            continue
+        if _CITED.search(text[max(0, m.start() - 14):m.start()]) or _ANOTHER_WORD.search(text[max(0, m.start() - 12):m.end()]) or word in _IN_ENGLISH_TOO and _english(text, *m.span()):
+            continue
+        if word == "camara" and re.search(r"[A-ZÀ-Ú][a-zà-ú]+ $", text[:m.start()]):
+            continue                                            # a surname: "Luís camara"
         if around is None:
             around = [(w[0], w.start()) for w in oldspelling._TOKEN.finditer(text)]
         at = next((i for i, (_, start) in enumerate(around) if start == m.start()), None)
+        wide = [] if at is None else [w for w, _ in around[max(0, at - 10):at + 11]]
         beside = [] if at is None else [w for w, _ in around[max(0, at - 5):at] + around[at + 1:at + 6]]
-        if at is None or oldspelling.in_another_language(beside) or not _NOT_HERE.isdisjoint(beside) or len(_SPANISH.intersection(beside)) > 1:
+        if at is not None and not right and word not in _NEVER_A_WORD and any(w.islower() and len(w) > 3 and w not in _all_forms() and not oldspelling._is_known(w) for w, _ in around[max(0, at - 1):at + 2]):
+            continue                                            # "kanku dai", "lo so spiegare"
+        if at is None or oldspelling.in_another_language(beside) or not _NOT_HERE.isdisjoint(beside) or not _SURELY_SPANISH.isdisjoint(wide) or len(_SPANISH.intersection(beside)) > 1:
             continue
         if right:
             add("misspelling", m, right)

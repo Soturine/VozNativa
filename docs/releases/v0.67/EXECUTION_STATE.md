@@ -22,7 +22,7 @@
 
 ## Onde parou (27/12/2026)
 
-Regras no programa e [plano](PLAN.md) congelado. **Próximo passo:** colher os textos da conferência com `v067_spelling.py collect --split conf`, medir com a v0.66 e a v0.67, sortear e ler.
+A primeira conferência reprovou (27 de 200 e 29 de 144 errados, limite de 5%). A segunda versão das regras está no programa, e o [plano](PLAN.md#segunda-tentativa-o-que-mudou) diz o que mudou. **Próximo passo:** colher `v067_spelling.py collect --split second`, medir com a v0.66 e a v0.67, sortear 100 de cada tipo e fonte, e ler.
 
 ## Estados
 
@@ -58,3 +58,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 ## Log
 
 - 27/12/2026: rodada aberta, empilhada sobre a v0.66. Das frases inventadas da v0.66, as que passavam eram sobretudo palavras sem acento.
+- 27/12/2026: a primeira conferência reprovou os dois tipos, quase sempre em artigo. Segunda versão congelada antes de colher textos novos.

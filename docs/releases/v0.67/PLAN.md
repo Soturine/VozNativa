@@ -44,3 +44,40 @@ Depois deste commit, `v067_spelling.py` colhe parágrafos que tenham alguma pala
 5. A suíte inteira passa, e nada passa a ser corrigido sozinho.
 
 Um achado é errado quando a palavra estava certa ou quando a forma oferecida não serve ali. Palavra de outra língua ou de nome próprio conta como errada.
+
+## Resultado da primeira tentativa: reprovou
+
+30.000 parágrafos. Li 344 achados.
+
+| Tipo | Páginas de conversa | Artigos | Total | Limite |
+|---|---|---|---|---|
+| `missing_accent` | 6 errados de 100 | 21 de 100 | **27 de 200 (13,5%)** | 5% |
+| `misspelling` | 3 de 64 | 26 de 80 | **29 de 144 (20%)** | 5% |
+
+O desenvolvimento tinha pouco texto de artigo, e foi ali que as regras erraram. As causas:
+
+- **Grafia da época em título e citação**: "Illustração Portugueza", "defeza", "politica d'este reino".
+- **Outra língua**: "El derecho de nacer", "motu proprio", "opinio juris", "home video", "radio edit".
+- **Palavra que existe sem o acento** e que a contagem não tem: "rocas", "forcados", "tao", "daimio".
+- **Nome próprio** em minúscula: "Paulo cesar", "xuxu".
+
+Uma forma certa reprovava no `compare` fora de citação: "oje" virava "hoje", e o programa lia a palavra como data acrescentada. Nenhum achado antigo sumiu.
+
+## Segunda tentativa: o que mudou
+
+- 22 grafias saíram da lista, quase todas a escrita normal de antes de 1911 ("portugueza", "lage", "defeza"). Ficam 908.
+- 77 formas sem acento que são palavras de verdade, nomes ou palavras de outra língua deixam de ser acusadas ("maracas", "lilas", "acude", "forcados"). Para achá-las, li a lista das formas acusadas no desenvolvimento e consultei um dicionário público de português, usado só como conferência: nada dele entra no programa.
+- Silêncio com sinal de espanhol, italiano ou latim por perto, depois de "do francês", ao lado de palavra que o programa não conhece, e em palavra de grafia antiga com ano até 1939 no mesmo trecho.
+- "Nossa historia" e "Seja benvindo" não são mais confundidos com nome de espécie.
+- O `compare` passa a tratar erro de grafia da lista, corrigido, como a mesma palavra.
+
+Nos textos da primeira tentativa, que agora são de desenvolvimento, li amostras novas a cada mudança. Na última, 114 de 120 achados em artigos e 98 de 100 em conversa estavam certos, e duas das palavras erradas ainda saíram depois ("regia", "bebes"). As regras veem 128 de 150 faltas de acento e 110 de 150 erros de grafia postos de propósito. O `diagnose` fica 3,4% mais lento que o da v0.66, na mediana de seis medidas.
+
+**Os critérios não mudam.** Os textos novos vêm de `--split second`: os mesmos arquivos, só com as páginas de número ímpar, que a primeira tentativa não abriu.
+
+## O que isso não prova
+
+- Quem leu os achados foi o agente que escreveu as regras; não houve revisão de outra pessoa.
+- Os textos são da Wikipédia: artigos e páginas de conversa. Redação de escola, e-mail e rede social não foram medidos.
+- As faltas de acento em palavra que existe sem ele ("esta", "e", "publica" como verbo) continuam passando, na maior parte.
+- `misspelling` só conhece as grafias da lista.
