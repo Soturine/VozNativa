@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.58.0rc1 — release candidate (2026-12-27; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.58/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Fixed
+- A sentence no longer ends at the point of an initial or of "et al.": "E. coli", "D. João", "O Estado de S. Paulo", "Moura et al. (2016)". After a label it still does: "vitamina C. A dose".
+- `compare` asked whether words traded sides whenever a summary moved "no sábado" to the front. When the text was shortened, it now asks only about the words beside the verb, or beside "antes" and "depois".
+
+### Measured
+- 8,000 new paragraphs of Wikipedia: sentences ending in a lone letter fall from 7,068 to 1,459, with no new cut. Of 150 points read, one should have closed the sentence.
+- 514 new delivered texts: the question about traded sides appears in 22 instead of 191. Of 100 questions that went away, read beside the source, none hid a trade. 49 of the 51 planted trades 0.57 saw are still seen. No text starts or stops failing.
+
 ## 0.57.0rc1 — release candidate (2026-12-27; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.57/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
