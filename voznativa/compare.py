@@ -119,6 +119,7 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = (), omis
         issues = _told_in_another_language(_precision_reduced(issues, original, candidate), src)
         issues = _omission_under_request(issues, src, out)
         issues = _words_followed_their_clause(issues, src, out)
+        issues = _left_with_their_sentence(issues, src, out)
         issues += _inverted_claims(original, candidate)
     if back:
         issues = [_as_written(i, original, written, back, candidate) for i in issues]
@@ -448,6 +449,50 @@ def _words_followed_their_clause(issues: list[dict], src, out) -> list[dict]:
                 held[key] = follows(*key)
             if held[key]:
                 issue = dict(issue, severity="major", rewording="word_followed_its_clause")
+        result.append(issue)
+    return result
+
+
+_COUNTED = frozenset({"quantifier", "condition", "aspect", "negation", "modality", "causality"})        # not who said it
+
+
+def _left_with_their_sentence(issues: list[dict], src, out) -> list[dict]:
+    """v0.59: "4 'cerca de' before, 3 now" was a question in half of the summaries people asked for, and the word had left with the sentence that
+    was cut. It stays a question when what the word was said of is still in the text ("até 4 meses" -> "4 meses"), or when something else
+    of the same kind came. The length is what the request asked for."""
+    def same(marker, label: str) -> bool:
+        category = label.split(".")[0]
+        return marker.label == label or category == "negation" and marker.category == category
+    texts = [(set(content_stems(e.sentence.text)), {v.key for v in e.spans}, e.markers) for e in out.entries]
+
+    def where(entry, marker) -> list[int]:
+        """The sentences that still say what the marker was said of, the closest first."""
+        at = entry.sentence.start + marker.end
+        said, stems = _said_of(entry.sentence.text, marker.start, marker.end), set(content_stems(entry.sentence.text))
+        near = {v.key for v in entry.spans if 0 <= v.start - at < 25 and v.type != "entity"}
+        close = [((len(near & values), sum(s in theirs for s in said), len(stems & theirs)), n) for n, (theirs, values, _) in enumerate(texts)
+                 if near & values or len(stems & theirs) * 3 >= len(stems)
+                 or said and (sum(s in theirs for s in said) * 2 > len(said) or said[0] in theirs and len(stems & theirs) > 2)]
+        return [n for _, n in sorted(close, key=lambda c: (-c[0][0], -c[0][1], -c[0][2], c[1]))]
+
+    def left(label: str) -> bool:
+        """Every marker of the source either went with what it was said of or has one of its own where that is said now."""
+        free = [sum(same(m, label) for m in markers) for _, _, markers in texts]
+        for entry in src.entries:
+            for marker in entry.markers:
+                if same(marker, label) and (there := where(entry, marker)):
+                    if not free[there[0]]:
+                        return False
+                    free[there[0]] -= 1
+        return True
+    result = []
+    for issue in issues:
+        label = issue.get("label") or ""
+        if issue["severity"] == "major" and not issue.get("rewording") and label.split(".")[0] in _COUNTED and issue["code"].endswith("_changed") \
+                and issue.get("after", 0) < issue.get("before", 0) and left(label):
+            issue = dict(issue, severity="info", rewording="left_with_its_sentence")
+        elif issue["code"] == "length_ratio" and issue["ratio"] < 1:
+            issue = dict(issue, severity="info", rewording="length_asked_for")
         result.append(issue)
     return result
 
