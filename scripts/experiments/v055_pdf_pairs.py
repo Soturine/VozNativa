@@ -180,9 +180,20 @@ def judge(page: str, ir: dict) -> dict:
                 detail=dict(bad=bad, joined=[t[:200] for t in joined], rows=leaked[:20], aside=aside, split=split[:20]))
 
 
+def _use(src: str) -> None:
+    """The package of ``src``, and no other: the tool that draws the articles has already loaded the one beside this script."""
+    if sys.path[0] != src:
+        for name in [n for n in sys.modules if n.split(".")[0] == "voznativa"]:
+            del sys.modules[name]
+        sys.path.insert(0, src)
+    import voznativa
+    if Path(voznativa.__file__).resolve().parents[1] != Path(src).resolve():
+        raise SystemExit(f"measuring {voznativa.__file__}, not {src}")
+
+
 def _one(job: tuple[str, str]) -> tuple[str, dict]:
     src, path = job
-    sys.path.insert(0, src)
+    _use(src)
     from voznativa import pdf
     started = time.perf_counter()
     try:
@@ -211,7 +222,7 @@ def measure(src: Path, folder: Path, workers: int) -> dict:
 
 def _found(job: tuple[str, str]) -> tuple[str, list, list, int]:
     src, path = job
-    sys.path.insert(0, src)
+    _use(src)
     from voznativa.compare import compare
     from voznativa.diagnose import diagnose, proofread
     text = "\n\n".join(p for p in _Page(Path(path).read_text(encoding="utf-8")).paragraphs if len(p) > 40)

@@ -47,9 +47,9 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 |---|---|---|---|---|
 | PDF1 | P0 | `pdf extract` separa cabeçalho, número de linha e tabela do texto, e une o parágrafo que a página cortou | em conferência | [PLAN.md](PLAN.md) |
 | N21 | P1 | crase e acento que sobram ou faltam no texto acadêmico | em conferência | [PLAN.md](PLAN.md) |
-| N9 | P1 | algumas respostas comparam e ainda escrevem "não comparei com o original" | READY, alvo da v0.56 | 104 de 1.287 sessões; ver a [v0.54](../v0.54/EXECUTION_STATE.md#fila) |
+| N9 | P1 | algumas respostas comparam e ainda escrevem "não comparei com o original" | READY, alvo da v0.56 | recontado com busca mais estreita: 124 de 2.061 sessões que compararam; em 108 a comparação foi o último passo, então a frase é falsa. A própria Skill ensina a frase |
 | H1b | P1 | pacote da revisão cega com 30 pares ou mais (o atual tem 18) | READY, depois do N9 | [HUMAN_REVIEW.md](../v0.39/HUMAN_REVIEW.md) |
-| N22 | P2 | resumo de ensaio reprova bem mais que o de outros gêneros | READY | 23 de 79 na [v0.54](../v0.54/PLAN.md#resultado-c65a6ba-passou); causas não lidas |
+| N22 | P1 | original com trechos em outra língua: o resumo traduz, e a data, o número ou o "não" traduzido parece inventado | READY | causas lidas nos 23 ensaios que reprovam na [v0.54](../v0.54/PLAN.md#resultado-c65a6ba-passou): a maioria cita blogs em inglês, espanhol ou eslovaco. Não é do gênero ensaio |
 | N23 | P2 | "devido o atraso", "a séculos" (há) e concordância que o `diagnose` não vê ("os mesmo sistema", "uma vez definida as rotas") | READY | sentenças inventadas, a partir das classes vistas no piloto |
 | N16 | P1 | causa inventada pelo resumo só vira pergunta | tentado e recusado como falha; continua pergunta | [v0.54](../v0.54/PLAN.md#o-que-foi-medido-e-recusado) |
 | N15 | P2 | com corte pedido, alegação que vira fato | READY, raro: 1 caso claro em 1.719 textos | herdado |

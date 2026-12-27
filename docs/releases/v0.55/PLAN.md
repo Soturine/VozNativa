@@ -59,6 +59,24 @@ Depois deste commit:
 
 Se um critério falhar, a parte que falhou sai ou tem uma segunda tentativa, com textos novos (`--second`). As duas partes são julgadas em separado.
 
+## Resultado do PDF (`e32273c`): passou
+
+60 artigos de 2024 ([manifesto](../../../evals/v055/SCIENCE_PDF_MANIFEST.json), sem o texto deles), 3.184 parágrafos, 692 linhas de tabela. Evidência em `v055-pdfconf`.
+
+| critério | limite | 0.54 | nova | |
+|---|---|---|---|---|
+| 1. parágrafos inteiros | 88% e +10 pontos | 2.493 (78,3%) | 3.005 (94,4%) | passou |
+| 2. linhas de tabela no texto a corrigir | 5% | 596 (86,1%) | 6 (0,9%) | passou |
+| 3. palavras partidas | um quarto | 2.687 | 31 | passou |
+| 4. parágrafo preso em tabela; linha posta de lado | 2%; 10 | 1; 0 | 4 (0,1%); 0 | passou |
+| 5. letras lidas que somem | 0 | — | 0 | passou |
+| 6. tempo de leitura | não maior | 85,5 s | 56,8 s | passou |
+| 10. páginas corrigidas que o `compare` reprova | 0 | 0 | 0 | passou |
+
+**A primeira leitura não valeu.** As duas versões deram números idênticos: a ferramenta que sorteia os artigos já tinha carregado o pacote novo, e a medição da antiga usou o mesmo. Corrigi o medidor, que agora recusa o pacote errado, e li de novo os mesmos PDFs, sem mexer na regra nem nos limites. A leitura inválida ficou guardada na evidência.
+
+**Dois artigos pioraram**: de 22 para 6 parágrafos inteiros em 63, e de 51 para 43 em 58. No primeiro, a linha mistura duas fontes do mesmo tamanho com caixas de alturas diferentes, e o parágrafo é partido. O conserto ficou para a v0.56, com artigos novos.
+
 ## O que isso não prova
 
 - Os PDFs são de editora. Tese, relatório e manuscrito com número de linha só foram vistos no piloto privado e em páginas desenhadas para os testes.
