@@ -12,6 +12,7 @@ from __future__ import annotations
 import math
 import re
 from collections import Counter, defaultdict
+from difflib import SequenceMatcher
 from typing import NamedTuple
 
 from .ledger import content_stems
@@ -27,7 +28,7 @@ _OFFICE = (r"(?:(?:ex|vice|co|primeir[oa])-)?(?:ministr[oa]|president[ea]|deputa
            r"porta-voz|embaixadora?|procuradora?|delegad[oa]|vereadora?|relatora?|líder|general|coronel|comandante|professora?|médic[oa]|economista|advogad[oa]|jornalista|pesquisadora?|repórter|"
            r"autora?|escritora?|cantora?|ator|atriz|técnic[oa]|treinadora?|motorista|gerente|filh[oa]|irmão?|irmã|mãe|pai|espos[oa]|marido|mulher|viúv[oa]|fundadora?|apresentadora?|papa|rei|rainha|"
            r"príncipe|cineasta|especialista|blogueir[oa]|ativista|desembargadora?|reitora?|pastora?|padre|bispo|candidat[oa])")
-_OF_WHAT = (r"(?:\s+(?:geral|nacional|estadual|federal|municipal|interin[oa]|executiv[oa]|distrital|regional|brasileir[oa]|american[oa]|afastad[oa]|[a-zà-ú]{5,14}[oa]))?"
+_OF_WHAT = (r"(?:\s+(?:geral|nacional|estadual|federal|municipal|interin[oa]|executiv[oa]|distrital|regional|brasileir[oa]|american[oa]|afastad[oa]|[a-zà-ú]{5,14}(?:[oa]|ês|esa|ense)))?"
             r"(?:\s+(?:d[aeo]s?|para|em|no|na)\s+[\w-]+(?:\s+(?:(?:d[aeo]s?|e|para|a|o)\s+)?[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\w-]+){0,5})?")
 _BEFORE = re.compile(rf"(?<![\w-])(?P<office>{_OFFICE})(?P<what>{_OF_WHAT}),?\s+$", re.I)
 _AFTER = re.compile(rf"^(?:\s*\([^)]{{1,20}}\))?,\s+(?:(?:o|a|um|uma|então|atual)\s+)?(?P<office>{_OFFICE})(?P<what>{_OF_WHAT})(?=[\s,.;)])", re.I)
@@ -37,6 +38,7 @@ _A_BODY = re.compile(r"^(?:minister|secretaria|tribunal|suprem|policia|partido|i
 _RULED_BY = {**dict.fromkeys("de do da dos das".split(), "de"), **dict.fromkeys("em no na nos nas".split(), "em"), **dict.fromkeys("ao à aos às".split(), "a"),
              **dict.fromkeys("por pelo pela pelos pelas".split(), "por"), "com": "com", "para": "para", "contra": "contra", "entre": "entre"}
 _A_THING = re.compile(r"\b(?:governo|gestão|administração|área|conglomerado|grupo|empresa|companhia|programa|partido|banco|jornal|revista|lobby|emissora|hospital|escola|time|clube|projeto)$", re.I)
+_WHOSE = re.compile(rf"\b(?:{_OFFICE}|amig[oa]|colega|sobrinh[oa]|prim[oa]|sogr[oa]|vizinh[oa]|sóci[oa]|aliad[oa])(?:\s+[\w-]+){{0,2}}\s+d[oae]\s+$", re.I)
 _AFTER_A_PREPOSITION = re.compile(r"\b(?:em|segundo|conforme|n[oa]|à|ao|com|para|pel[oa]|d[oae])\s+(?:[oa]\s+)?$", re.I)
 
 
@@ -111,7 +113,7 @@ class _Text:
             left, right = self.text[s.start:name.start], self.text[name.end:s.start + len(s.text)]
             if m := _BEFORE.search(left[-110:]):
                 comma, at = m[0].rstrip().endswith(","), len(left) - len(left[-110:]) + m.start()
-                owned = comma and re.search(r"\bd[oae]\s+$", left[:at], re.I)          # "o assessor do presidente, Rui Prado"
+                owned = comma and _WHOSE.search(left[:at])                          # "o assessor do presidente, Rui Prado"
                 inside = comma and any(s.start + at < n.start and n.end < name.start and self.sort(n) == "whole name" and not self.ruled_by(n) for n in self.names)
                 owned = owned or not comma and _A_THING.search(m["what"].strip())       # "ministra do governo Rui Prado"
                 if (comma or not _AFTER_A_PREPOSITION.search(left)) and not owned and not inside and not re.search(rf"\s{_OFFICE}\b", m["what"], re.I):
@@ -131,7 +133,8 @@ def _office(word: str) -> str:
 def _same(one: tuple[str, ...], other: tuple[str, ...]) -> bool:
     """"Prado" and "Rui Prado", "STF" and "Supremo", "EUA" and "Estados Unidos", "Band" and "Bandeirantes"."""
     if set(one) & set(other):
-        return True
+        return (min(len(one), len(other)) == 1 or one[0] in other or other[0] in one      # Rui Prado and Ana Prado are two; "Monte" and "Mount" are not
+                or SequenceMatcher(None, one[0], other[0], autojunk=False).ratio() >= .6)
     for short, long in ((one, other), (other, one)):
         if len(short) == 1 and 1 < len(short[0]) < 8:
             initials = "".join(w[0] for w in long)
@@ -147,10 +150,11 @@ def _offices(src: _Text, out: _Text):
     for role in out.roles():
         key, base = role.name.key, role.office.split("-")[-1]
         mine = [n for n in src.names if _same(key, n.key)]
-        if not mine or any(_same(key, r.name.key) and r.office.split("-")[-1] == base for r in held):
-            continue
+        his = [r for r in held if _same(key, r.name.key) and r.office.split("-")[-1] == base]
+        if not mine or any(not role.of_what or not r.of_what or role.of_what & r.of_what for r in his):
+            continue                                            # "presidente da França" and "ex-presidente dos Estados Unidos" are two offices
         word = re.compile(rf"(?<!\w){re.escape(base)}\w{{0,2}}(?!\w)")
-        if any(word.search(fold(src.text[max(0, n.start - 70):n.start]) + " | " + fold(src.text[n.end:n.end + 70]))
+        if not his and any(word.search(fold(src.text[max(0, n.start - 70):n.start]) + " | " + fold(src.text[n.end:n.end + 70]))
                and not any(r.office.split("-")[-1] == base and r.name.sentence == n.sentence and not _same(r.name.key, key) for r in held) for n in mine):
             continue                                            # the source says it of this name too, in other words
         others = [r for r in held if r.office == role.office and not _same(r.name.key, key)]
@@ -162,7 +166,9 @@ def _offices(src: _Text, out: _Text):
 
 def _elsewhere(src: _Text, out: _Text, weight, names: set[str]):
     held = [(n, src.around(n, 9) - names, src.ruled_by(n)) for n in src.names]
-    has = lambda n, key: any(_same(key, m.key) for m in src.names if m.sentence == n) or any(f" {w}" in src.plain[n] for w in key if len(w) > 3)
+    whole = {n.key for n in src.names if len(n.key) > 1}
+    family = {w for a in whole for b in whole if not _same(a, b) for w in set(a) & set(b)}        # "Castro", when there are two of them
+    has = lambda n, key: any(_same(key, m.key) for m in src.names if m.sentence == n) or any(f" {w}" in src.plain[n] for w in key if len(w) > 3 and w not in family)
     seen = set()
     for name in out.names:
         words = out.around(name, 9) - names
@@ -170,7 +176,8 @@ def _elsewhere(src: _Text, out: _Text, weight, names: set[str]):
             continue
         rule, beside = out.ruled_by(name), [m.key for m in out.names if m.sentence == name.sentence]
         near = [n for n in range(len(src.sentences)) if has(n, name.key)]
-        mine = max((weight(words & set().union(*src.stems[max(0, n - 1):n + 2])) for n in near), default=0)      # the next one may be "Ele disse"
+        beyond = 0 if set(name.key) & family else 1             # the next one may be "Ele disse", but not of two brothers
+        mine = max((weight(words & set().union(*src.stems[max(0, n - beyond):n + 1 + beyond])) for n in near), default=0)
         other = max(((weight(words & theirs), len(words & theirs), -n, m) for n, (m, theirs, ruled) in enumerate(held)
                      if ruled == rule and m.sentence not in near and not any(_same(m.key, b) for b in beside)), default=None)
         if other and other[1] >= 3 and other[0] >= max(1.6 * mine, .45 * weight(words)):

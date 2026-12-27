@@ -22,10 +22,12 @@
 
 ## Onde parou (27/12/2026)
 
-Código, testes e plano prontos. **Próximo passo:** a conferência do [PLAN.md](PLAN.md#conferência):
+A primeira conferência reprovou num critério, e a segunda tentativa está congelada no [PLAN.md](PLAN.md#segunda-tentativa). **Próximo passo:** rodar as 200 sessões e medir. As tarefas já estão em `v060-conf2/tasks.json`:
 
 ```
-python -X utf8 scripts/experiments/v060_names.py --old-src ../v059 --src . --tasks ../v012-integral-evidence/v056-conf2/tasks.json --out ../v012-integral-evidence/v060-conf
+python -X utf8 scripts/experiments/v042_skill_real_text.py run --arm v60 --src . --tasks ../v012-integral-evidence/v060-conf2/tasks.json --work <pasta de trabalho> --out ../v012-integral-evidence/v060-conf2 --workers 4
+python -X utf8 scripts/experiments/v060_names.py --old-src ../v059 --src . --tasks ../v012-integral-evidence/v060-conf2/tasks.json --out ../v012-integral-evidence/v060-conf2-report
+python -X utf8 scripts/experiments/v060_names.py --old-src ../v059 --src . --tasks ../v012-integral-evidence/v04[2-9]-*/tasks.json --out ../v012-integral-evidence/v060-conf2-old
 ```
 
 ## Estados
@@ -55,3 +57,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 ## Log
 
 - 27/12/2026: rodada aberta durante as conferências da v0.58 e da v0.59.
+- 27/12/2026: primeira conferência reprovou no critério 2 (+18 pontos, e o plano pedia +20). Três causas corrigidas; segunda tentativa congelada.

@@ -21,6 +21,20 @@ class Names(unittest.TestCase):
     def test_defect_what_another_did(self):
         self.assertEqual([("around", "Davi Moura", "Ana Couto")], traded("Davi Moura desenhou o telhado de bambu e escolheu a cor das paredes do mercado."))
 
+    def test_defect_two_of_the_same_surname(self):
+        source = "Rui Prado abriu a padaria da praça em 1990. O neto dele, Davi Prado, vendeu o forno antigo ao museu da cidade no ano passado."
+        self.assertEqual([("around", "Davi Prado", "Rui Prado")], traded("Davi Prado abriu a padaria da praça em 1990.", source))
+        self.assertEqual([], traded("Prado abriu a padaria da praça em 1990.", source))
+
+    def test_defect_the_same_office_of_two_places(self):
+        source = "Ontem, a presença da diretora da Escola Norte, Ana Couto, animou os alunos. Para o diretor japonês, Rui Prado, a festa durou pouco."
+        self.assertEqual([("office", "Rui Prado", "Ana Couto")], traded("A diretora da Escola Norte, Rui Prado, animou os alunos com a presença ontem.", source))
+        self.assertEqual([], traded("O diretor japonês, Rui Prado, achou que a festa durou pouco.", source))
+
+    def test_the_helper_of_somebody_is_not_somebody(self):
+        source = "O assessor do prefeito, Davi Moura, abriu a porta do mercado. O prefeito Rui Prado chegou mais tarde, de ônibus."
+        self.assertEqual([], traded("O assessor do prefeito, Davi Moura, abriu a porta do mercado.", source))
+
     def test_it_is_a_question_and_not_a_failure(self):
         report = compare(SOURCE, "O prefeito de Vila Serena, Davi Moura, inaugurou o mercado novo na segunda-feira.", omission_allowed=True)
         self.assertEqual({"major"}, {i["severity"] for i in report["issues"] if i["code"] == "name_traded"})

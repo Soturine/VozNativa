@@ -44,6 +44,34 @@ Depois deste commit, `v060_names.py` nos textos entregues na segunda conferênci
 
 Se um critério falhar, a regra sai ou tem uma segunda tentativa com textos novos.
 
+## Primeira conferência: reprovou no critério 2
+
+514 textos entregues na segunda conferência da v0.56.
+
+| critério | limite | resultado | |
+|---|---|---|---|
+| 1. pergunta errada em texto sem troca | 1% | 1 de 514 (0,2%) | passou |
+| 2. duas pessoas trocadas entre si | 60% e +20 pontos | 23 → 30 de 39: 77%, mas só +18 pontos | **falhou** |
+| 3. órgãos e lugares | não menos | 4 → 4 de 5; 60 → 63 de 74 | passou |
+| 4. outro alerta, ou texto que muda de resultado | 0 | 0 | passou |
+
+Eram poucas trocas de pessoas, porque esses ensaios citam pouca gente, e a versão anterior já dizia algo em mais da metade. A leitura das que passaram mostrou três causas que são da regra:
+
+- **"A presença do ministro da Saúde, Eduardo Pazuello"** era lido como "o assessor do ministro, Fulano", e o cargo ficava sem dono.
+- **"Ex-presidente dos Estados Unidos" e "presidente francês"** contavam como o mesmo cargo.
+- **Fidel e Raúl Castro** contavam como a mesma pessoa, por causa do sobrenome.
+
+### Segunda tentativa
+
+Congelada neste commit. Os critérios são os mesmos, com mais trocas e textos com mais gente:
+
+- 200 sessões novas, um resumo e uma mensagem de cada um de 100 artigos do Global Voices que nenhuma rodada usou e que citam duas pessoas ou mais (`v060_draw.py`). O sorteio já foi feito, e nenhum texto foi lido. Valem para os cinco critérios.
+- Para o critério 2, também os resumos das v0.42 a v0.49, em que nenhuma troca foi plantada até hoje. São cerca de 380 trocas de pessoas.
+
+Nos textos de desenvolvimento, que agora são 2.164, a pergunta aparece em 9 sem troca plantada, e a troca de pessoas é vista em 261 de 335 (78%; antes, 112).
+
+Se um critério falhar de novo, a regra sai.
+
 ## O que isso não prova
 
 - Uma em cada quatro trocas de pessoas ainda passa sem pergunta no desenvolvimento, e mais da metade das trocas de órgãos.
