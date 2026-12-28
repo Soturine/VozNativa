@@ -92,6 +92,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
                 continue                                        # "para que é que existe?"
             if m["so"] and m["so"].lower().startswith("antes") and _SAID.search(text[:m.start()]) or m["wish"] and m["wish"].lower().startswith("desejo") and not _WISH_ITSELF.search(text[:m.start()]):
                 continue
+            if m["at"] == "São":
+                continue                                        # "embora São Vicente tenha", "talvez São Paulo"
             if verb == "está" and not who and not _IN_A_STATE.match(after):
                 continue                                        # "embora está rejeite a proposta", of "esta"
             if verb == "está" and (nxt := re.match(r"\s+([^\W\d_]+)", after)) and crase._is_female(nxt[1]) and not nxt[1].endswith("da"):

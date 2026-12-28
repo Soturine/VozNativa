@@ -61,6 +61,8 @@ As causas dos erros de `subjunctive`: "o grande desejo que ele tem", em que "des
 
 Congelada neste commit, antes de colher. `--split second` usa outro terço das páginas dos mesmos arquivos, com as mesmas exclusões e mais as da primeira tentativa. Os critérios são os mesmos. Leio `subjunctive`, que reprovou, e também `bastante_plural`, `ha_time` e "perca de tempo", que tinham poucos casos: neles vale a soma das duas leituras. Se `subjunctive` reprovar de novo, sai.
 
+Depois de congelar, e antes de medir ou ler a segunda coleta, as formas do `--split forms` mostraram outro erro: em "embora São Vicente tenha", o programa oferecia "sejam". Nome de santo agora cala. Os critérios não mudaram.
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Wikipédia não é redação de escola nem e-mail de trabalho.
