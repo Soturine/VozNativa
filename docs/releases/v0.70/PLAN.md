@@ -94,6 +94,34 @@ Li também os 105 achados desses tipos raros nos 269 mil parágrafos já lidos e
 
 Os textos novos são os outros dois terços das páginas dos mesmos arquivos (`--split second` e `--split third`), fora as que alguma rodada já guardou. Leio até 40 achados por fonte e por terço dos sete tipos com menos de dez achados. Os quatro tipos grandes passaram, e as mudanças neles só calam ou trocam a forma; deles valem as formas aplicadas. **Os critérios não mudam.** As formas de todos os tipos, nas duas coletas, têm de dar zero reprovação fora de citação.
 
+## Resultado da segunda tentativa: três dos cinco ficam de fora
+
+45.868 parágrafos novos. Li os 35 achados dos sete tipos raros.
+
+| Tipo | Errados | | Resultado |
+|---|---|---|---|
+| `subject_verb` | 1 de 11 | 9% | passa |
+| `pleonasm` | 0 de 5 | — | passa pelo critério 2, com medida pequena |
+| `self_agreement` | 0 de 5 | — | passa pelo critério 2, com medida pequena |
+| `verb_form` | 0 de 3 | — | passa pelo critério 2, com medida pequena |
+| `group_verb` | 4 de 10 | 40% | **sai** |
+| `more_better` | 1 de 2 | — | **sai** |
+| `for_sale` | nenhum achado | — | **sai** |
+
+Em `group_verb`, três dos quatro erros são "a empresa São Paulo", com o "São" tomado por verbo, e o outro é "seu povo são mineradores". Em `more_better`, "um ou mais menores de idade" está certo.
+
+Nenhum achado anterior sumiu. Das 9.162 formas aplicadas, o `compare` reprovou sete fora de citação. **O critério 3 ainda não passou.** As causas:
+
+- em três, a regra tomou por pronome o "A" de "não-A", numa explicação de lógica;
+- "16 Bi-direcional" era lido como 16 bilhões;
+- em "na segunda e terça feira de Páscoa", ele não via o dia da semana;
+- "co-relação" não contava como correlação, e "correlação" sim;
+- "auto-estrada/autostrada/avtocesta" era lido como caminho de arquivo. Ali a regra agora se cala.
+
+Como na v0.68, antes de medir de novo procurei os casos raros nos textos já lidos: pus 31.183 descuidos, um por vez, e apliquei a forma oferecida em 15.028. Saíram daí mais cinco correções ("o atraso se deverá à geada", "um ex associado", "sexta feira última", "co-incide", "Tele-cinco").
+
+**Última medida, só das formas**, congelada antes de colher (`--split forms`): as páginas de debate, de projeto e de usuário da Wikipédia e todas as páginas do Wikilivros, do Wikcionário, da Wikiversidade, do Wikiquote e do Wikivoyage, na versão de 01/12/2026. Fica de fora todo parágrafo que alguma rodada guardou. O critério não muda: 1.700 formas ou mais, **zero** reprovada fora de citação.
+
 ## O que isso não prova
 
 - Quem lê os achados é o agente que escreveu as regras; não há revisão de outra pessoa.

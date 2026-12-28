@@ -37,7 +37,7 @@ MULTIPLIERS = {"mil": 1000, "milhao": 10**6, "milhoes": 10**6, "bilhao": 10**9, 
                "mi": 10**6, "bi": 10**9}
 # v0.11: longest first; "mil" is a prefix of "milhões", and a pattern without a word boundary after the
 # group read "2 milhões" as 2 mil (see the number key below)
-_MULT_ALT = r"milh(?:ão|ões|ao|oes)|bilh(?:ão|ões|ao|oes)|mil|mi|bi"
+_MULT_ALT = r"milh(?:ão|ões|ao|oes)|bilh(?:ão|ões|ao|oes)|(?:mil|mi|bi)(?!-\w)"
 
 UNITS = {
     "ms": "ms", "milissegundo": "ms", "milissegundos": "ms",
@@ -344,7 +344,7 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
         r"\b(?:duplic|triplic|quadruplic)(?:a|ou|aram|am|ar|ará|arão|ando|ado|ada|ados|adas|aria|ariam)\b", re.I)),
     ("number", re.compile(
         r"\bdobr(?:a|ou|aram|am|ará|arão|aria|ariam)\b(?!\s+(?:[ao]s?|um|uma|seu|sua|meu|minha)\b)", re.I)),
-    ("weekday", re.compile(r"\b(?:segunda|ter[cç]a|quarta|quinta|sexta)(?:-feira|\sfeira(?!\s+(?:d[aeo]|inter|nac|est|livre|\w+l)))\b|\bs[aá]bado\b|\bdomingo\b", re.I)),
+    ("weekday", re.compile(r"\b(?:segunda|ter[cç]a|quarta|quinta|sexta)(?:-feira|\sfeira(?!\s+(?:d[aeo]\s+(?!cinzas|manhã|tarde|noite|carnaval|páscoa)|inter|nac|est|livre|\w+l\b)))\b|\bs[aá]bado\b|\bdomingo\b", re.I)),
     ("weekday", re.compile(
         r"\b(?:at[eé]|na|nesta|pr[oó]xima|esta|toda|de|pra|para)\s+(?:a\s+)?(?P<v>segunda|ter[cç]a|quarta|quinta|sexta)\b",
         re.I)),

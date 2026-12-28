@@ -66,7 +66,7 @@ _SET = [(signs, re.compile(p, re.I), fix) for signs, p, fix in (
 _OF_SOCIETY = re.compile(r"(?:econ|polít|polit|cultur|hist|ambient|educa|psic|demogr|linguí|técnic|espaci|jur|biol|geogr|emocion|afetiv|profission|relig|comunit)")
 _NOT_AFTER_POS = frozenset("primeira segunda terceira todas todos três dois quatro conceito conceitos".split())
 # "Re-formada" is formed again, and "reformada" is another thing; the lottery is "Mega-Sena"
-_ANOTHER_THING = re.compile(r"re-(?:form|cri|conhe|lembr|produ|present|solv|cort|ver|cobr|mover|part)|mega-sena|co-(?:mandante|missão)")
+_ANOTHER_THING = re.compile(r"re-(?:form|cri|conhe|lembr|produ|present|solv|cort|ver|cobr|mover|part)|mega-sena|co-(?:mandante|missão|incid)")
 PREFIXES = frozenset((*_PREFIXES, "sócio", "aero", "agro", "eletro", "foto", "geo", "psico", "radio", "termo", "vídeo", "video", "bio", "moto"))
 _FOREIGN = re.compile(r"[kwy]|th|^s[bcdfgklmnpqtvx]|tions?$|sh$|ing$|ch$|dl|ier$|(?:tune|fair|contest|bots?|covers?|trust|runner|play)$")
 # The word list has not "inflamatório"
@@ -94,6 +94,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     out = []
 
     def add(kind: str, m: re.Match, fix: str, why: str, group: str = "at") -> None:
+        if "/" in (text[m.start(group) - 1:m.start(group)], text[m.end(group):m.end(group) + 1]) and re.search(r"/\S*/|(?:^|\s)[~.]*/", text[text.rfind(" ", 0, m.start(group)) + 1:].split(" ")[0]):
+            return                                              # "auto-estrada/autostrada/avtocesta", "/home/auto-escola": one name after the other, or a path
         if m[group].lower() != fix.lower() and not re.search(r"[\s-][A-ZÀ-Ý]", m[group]):
             out.append((kind, *m.span(group), f"'{m[group]}' is written '{fix}'{why}", _cased(fix, m[group])))
 
@@ -116,7 +118,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         for m in _BOUND.finditer(text):
             pre, word = m["pre"].lower().replace("sócio", "socio").replace("vídeo", "video"), m["word"].lower()
             fix = joined(pre, word)
-            if "-" in fix or _FOREIGN.search(word) or pre == "socio" and not _OF_SOCIETY.match(word) or _ANOTHER_THING.match(m["at"].lower()) or m["at"].lower().startswith("auto-falante") or not oldspelling.is_current(word) or word in ("se", "lhe", "nos", "las", "los") or pre in ("video", "foto", "radio", "moto", "sobre", "contra", "re") and not oldspelling.is_current(fix):
+            if "-" in fix or _FOREIGN.search(word) or pre == "socio" and not _OF_SOCIETY.match(word) or _ANOTHER_THING.match(m["at"].lower()) or m["at"].lower().startswith("auto-falante") or not oldspelling.is_current(word) or word in ("se", "lhe", "nos", "las", "los", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez") or pre in ("video", "foto", "radio", "moto", "sobre", "contra", "re") and not oldspelling.is_current(fix):
                 continue
             add("old_hyphen", m, fix, ", with no hyphen since the agreement of 2009")
     for signs, pattern, fix in _SET:

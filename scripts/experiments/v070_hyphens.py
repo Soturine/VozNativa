@@ -54,7 +54,7 @@ def _collect(job: tuple) -> list[dict]:
         if event == "start" or not page.tag.endswith("}page"):
             continue
         pageid = page.find("{*}id").text
-        if page.find("{*}ns").text in spaces and page.find("{*}redirect") is None and int(pageid) % 3 == part:
+        if page.find("{*}ns").text in spaces and page.find("{*}redirect") is None and part in (3, int(pageid) % 3):
             for k, p in enumerate(_clean(page.findtext("{*}revision/{*}text") or "").split("\n\n")):
                 if len(p.split()) >= 6 and (zlib.crc32(f"{pageid}:{k}".encode()) % 300 == 0 or any(rule.find(s.text) for s in sentences(p) for rule in (hyphens, placement, commas))):
                     found.append({"id": f"{source}:{pageid}:{k}", "text": p})
@@ -85,6 +85,9 @@ def main() -> int:
         del sys.argv[i:i + 2]
     base.SPLITS.clear()
     base.SPLITS.update({name: [(*f, part) for f in _FILES] for part, name in enumerate(("conf", "second", "third"))})
+    base.SPLITS["forms"] = [("debate", f"content-20261201/ptwiki-2026-12-01-{name}.xml.bz2", ("2", "4", "11", "13", "15", "119"), 3) for name in ("p220p4946062", "p4946064p8031690")] + [
+        (name[2:], f"content-20261201/{name}.xml.bz2", tuple(map(str, range(0, 2700))), 3) for name in ("ptwikibooks-2026-12-01-p2p131832", "ptwiktionary-2026-12-01-p2p708655", "ptwikiversity-2026-12-01-p2p35429",
+                                                                                                        "ptwikiquote-2026-12-01-p1p44457", "ptwikivoyage-2026-12-01-p1p13492")]
     base.PLANT, base.sample = _PLANT, _sample
     if "--split" not in sys.argv:
         sys.argv += ["--split", "conf"]
@@ -96,6 +99,9 @@ def main() -> int:
     seen = set().union(*map(pages, skip))
     rows = json.loads((folder / "paragraphs.json").read_text(encoding="utf-8"))
     kept = [p for p in rows if p["id"].split(":")[1] not in seen]
+    if "forms" in sys.argv:                                             # page numbers of other wikis: what counts is the text
+        old = {p["text"] for f in skip for p in json.loads((f / "paragraphs.json").read_text(encoding="utf-8"))}
+        kept = [p for p in rows if p["text"] not in old]
     print(len(rows), "paragraphs;", len(kept), "after leaving out the pages of earlier rounds")
     if len(kept) > _ENOUGH:                                             # enough to draw from; measuring them all would take hours
         kept = sorted(random.Random(70).sample(kept, _ENOUGH), key=lambda p: p["id"])

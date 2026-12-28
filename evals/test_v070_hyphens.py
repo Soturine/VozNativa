@@ -5,7 +5,7 @@ from voznativa import commas, hyphens, placement
 from voznativa.compare import compare
 from voznativa.diagnose import diagnose, proofread
 
-TYPES = {"written_apart", "old_hyphen", "pronoun_place", "verb_form", "subject_verb", "group_verb", "for_sale", "self_agreement", "more_better", "pleonasm", "subject_comma"}
+TYPES = {"written_apart", "old_hyphen", "pronoun_place", "verb_form", "subject_verb", "self_agreement", "pleonasm", "subject_comma"}
 FOUND = {                                                                # sentence: [(kind, what is wrong, the form offered)]
     "A feira abre na segunda feira.": [("written_apart", "segunda feira", "segunda-feira")],
     "O recém nascido dormiu cedo.": [("written_apart", "recém nascido", "recém-nascido")],
@@ -25,14 +25,9 @@ FOUND = {                                                                # sente
     "Se eu tive-se tempo, iria.": [("verb_form", "tive-se", "tivesse")],
     "Eles quer sair cedo.": [("subject_verb", "quer", "querem")],
     "Fui eu que fez o bolo.": [("subject_verb", "fez", "fiz")],
-    "A turma saíram cedo.": [("group_verb", "saíram", "saiu")],
-    "Vende-se ovos frescos.": [("for_sale", "Vende-se", "Vendem-se")],
     "Ela mesmo fez o bolo.": [("self_agreement", "mesmo", "mesma")],
-    "Este pão é mais melhor.": [("more_better", "mais melhor", "melhor")],
-    "Este pão é mais bom do que o outro.": [("more_better", "mais bom", "melhor")],
     "Você saíram cedo.": [("subject_verb", "saíram", None)],
     "A loja vende longas e curtas metragem.": [("written_apart", "curtas metragem", "curtas-metragens")],
-    "Aluga-se quartos na serra.": [("for_sale", "Aluga-se", "Alugam-se")],
     "Ele subiu para cima e dormiu.": [("pleonasm", "subiu para cima", None)],
     "O dono da padaria, chegou cedo.": [("subject_comma", ",", "")],
     "Eu acho, que o bolo queimou.": [("subject_comma", ",", "")],
@@ -46,6 +41,8 @@ RIGHT = (
     "A mãe e a turma saíram cedo.", "Vende-se pão fresco.", "Ela mesmo assim foi.", "Quanto mais melhor.", "Ele é mais bom do que mau.", "O preço subiu para cima de cem reais.",
     "O total desceu para baixo dos vinte.", "O gato subiu para cima deles.", "Oferecem-se bolos na feira.", "Vendem-se casas na serra.", "Alugam-se quartos.", "O grupo Vende-se Barcos tocou ontem.", "Essa dupla são os padeiros da vila.",
     "A banda teve um co-headliner na serra.", "A página :Curta metragem foi apagada.",
+    "Se não-A é falso, então não não-A é verdadeiro.", "A rota passa pela auto-estrada/autostrada/avtocesta até a vila.", "A peça :Fui Eu que criou estreou.", "O canal Tele-cinco saiu do ar.",
+    "A turma saíram cedo.", "Este pão é mais melhor.",
     "A página carece de fontes, é claramente parcial.", "O hino, foi eu que redigi.", "A mim, fica parecendo outra coisa.", "Esse sim, pode crescer.", "O dono, José, chegou cedo.", "Este forno entretanto, tem defeito.",
 )
 
@@ -94,12 +91,15 @@ class SameMeaning(unittest.TestCase):
                          ("Poderia-se esperar isso.", "Poder-se-ia esperar isso."), ("Não deixou-se de usar o forno.", "Não se deixou de usar o forno."), ("A perda deve-se à geada.", "A perda se deve à geada."),
                          ("Abriu até a meia noite.", "Abriu até a meia-noite."), ("Foi numa sexta feira, 15 de janeiro, cedo.", "Foi numa sexta-feira, 15 de janeiro, cedo."), ("A Semi-final foi hoje.", "A Semifinal foi hoje."),
                          ("A Semifinal foi hoje.", "A Semi-final foi hoje."), ("Ele é muito anti social, mas gosta de festa na vila.", "Ele é muito antissocial, mas gosta de festa na vila."),
-                         ("É recordista sul americano, conquistado na duríssima prova de ontem.", "É recordista sul-americano, conquistado na duríssima prova de ontem.")):
+                         ("É recordista sul americano, conquistado na duríssima prova de ontem.", "É recordista sul-americano, conquistado na duríssima prova de ontem."),
+                         ("A missa é na segunda e terça feira de Páscoa.", "A missa é na segunda e terça-feira de Páscoa."), ("A placa tem 16 Bi-direcional.", "A placa tem 16 Bidirecional."),
+                         ("Esta co-relação é clara.", "Esta correlação é clara."), ("Choveu na sexta feira última.", "Choveu na sexta-feira última."), ("O atraso deverá-se à geada.", "O atraso se deverá à geada."), ("Falei com um ex associado do clube.", "Falei com um ex-associado do clube."), ("O imposto rende multi-milhões de reais.", "O imposto rende multimilhões de reais.")):
             with self.subTest(new):
                 self.assertEqual("no_deterministic_issues", compare(old, new)["status"])
 
     def test_control_what_changes_the_meaning_is_still_seen(self):
-        for old, new in (("Pode-se nadar no lago.", "Deve-se nadar no lago."), ("Foi na sexta feira, 15.", "Foi na quinta-feira, 15."), ("A Semi-final foi hoje.", "A Final foi hoje.")):
+        for old, new in (("Pode-se nadar no lago.", "Deve-se nadar no lago."), ("Foi na sexta feira, 15.", "Foi na quinta-feira, 15."), ("A Semi-final foi hoje.", "A Final foi hoje."),
+                         ("Rendeu 16 bi de reais.", "Rendeu 16 mi de reais."), ("Rendeu multimilhões de reais.", "Rendeu multibilhões de reais.")):
             with self.subTest(new):
                 self.assertEqual("fail", compare(old, new)["status"])
 

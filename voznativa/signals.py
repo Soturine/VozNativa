@@ -305,7 +305,9 @@ def _other_reading(text: str, tokens: list, folded: list[str], i: int) -> bool:
     nxt = folded[i + 1] if i + 1 < len(folded) else None
     if word == "estima" and (prev == "auto" or prev in h.get("determiners", ())):
         return True                                             # "a autoestima", "a auto estima": the noun
-    if word in ("deve", "devem") and prev == "se" and nxt in ("a", "ao", "aos", "as"):
+    if word.startswith("associad") and prev == "ex":
+        return True                                             # "um ex associado", "um ex-associado": who left the club
+    if word in ("deve", "devem", "devera", "deverao", "devia", "deviam", "deveria", "deveriam") and prev == "se" and nxt in ("a", "ao", "aos", "as"):
         return True                                             # "se deve à fome" tells a cause, like "deve-se à fome"
     if word in h.get("noun_after_determiner", ()):
         return prev in h.get("determiners", ())
