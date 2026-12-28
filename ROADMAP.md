@@ -313,6 +313,12 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.78.0 — release candidate `0.78.0rc1` (`docs/releases/v0.78/`): uma frase sozinha sem acento ("Ele nao veio."), "chego as 8h", "por ai" e "segue os links" passam a ser apontados
+- [x] o acento que falta numa frase sozinha
+- [x] "chego as 8h", "por ai", "segue os links"
+- [x] "agente vai" e "esta tudo certo": tentados, falharam, ficaram fora
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.77.0 — release candidate `0.77.0rc1` (`docs/releases/v0.77/`): "não sei porque", "a cidade que eu moro", "os mesmo critérios", "pode vim" e "cuja foi premiada" passam a ser apontados
 - [x] "não sei porque", "a cidade que eu moro", "os mesmo critérios", "pode vim"
 - [x] `compare`: corrigir "não sei porque" deixa de reprovar o texto
