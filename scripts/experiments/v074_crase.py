@@ -10,17 +10,6 @@ Are the new suggestions right in text nobody opened for these rules, and how man
 The draw and the counts are those of ``v070_hyphens.py``: the rules themselves choose the paragraphs, one paragraph in 300 comes along whatever they
 say of it, and of each form at most three findings are read. Nobody reads the split "forms": each form offered there is put in place and compared.
 ``--skip`` takes the folders of the earlier rounds: a page that any of them drew is left out.
-"""v0.72: "casos onde", "foi eu que", "o filme que eu gosto", "meia escura", "mal educado", "prefiro chá do que café".
-Are the new suggestions right in text nobody opened for these rules, and how many slips do they see?
-
-    python scripts/experiments/v072_usage.py collect --split conf|second|forms --dir <folder outside the checkout> [--skip <folder> ...]
-    python scripts/experiments/v072_usage.py measure --src <checkout> --name old|new --dir <folder>
-    python scripts/experiments/v072_usage.py sample|reach --dir <folder> [--take 50]
-    python scripts/experiments/v072_usage.py score --labels <file> --dir <folder>
-
-The draw and the counts are those of ``v070_hyphens.py``: the rules themselves choose the paragraphs, one paragraph in 300 comes along whatever they
-say of it, and of each form at most three findings are read. Nobody reads the split "forms": each form offered there is put in place and compared.
-``--skip`` takes the folders of the earlier rounds: a page that any of them drew is left out.
 """
 from __future__ import annotations
 
