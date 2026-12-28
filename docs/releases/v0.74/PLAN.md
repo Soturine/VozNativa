@@ -49,7 +49,7 @@ Colhi 2.802 parágrafos de páginas que nenhuma rodada tinha usado. Li os 177 ac
 | `tampouco` | 1 de 17 | 6% |
 | `distance_a` | 0 de 16 | 0% |
 
-Os erros de crase: "como no ano anterior a sede havia sido transferida", "receberam de volta a indiferença do governante", "devido a tamanha gravidade", "vê como equivalentes a realização e a significação". As quatro causas foram corrigidas depois da leitura, e o conserto só cala. Ao ler o que ele calou, vi que "trazer de volta a ideia" era o falso mais comum: 32 dos 40 achados que saíram, de 4.771. Junto saíram uns cinco avisos certos, como "no ano anterior a Copa".
+Os erros de crase: "como no ano anterior a sede havia sido transferida", "receberam de volta a indiferença do governante", "devido a tamanha gravidade", "vê como equivalentes a realização e a significação". As quatro causas foram corrigidas depois da leitura, e o conserto só cala. Ao ler o que ele calou, vi que "trazer de volta a ideia" era o falso mais comum: 31 dos 41 achados que saíram, de 4.771. Junto saíram cinco avisos certos, como "no ano anterior a Copa".
 
 Formas oferecidas e aplicadas: 4.656. O `compare` reprovou 2, as duas dentro de citação.
 

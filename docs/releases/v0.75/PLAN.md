@@ -41,6 +41,26 @@ Leio até **50** achados de cada tipo e fonte, um por página; de palavra escrit
 5. Tempo do `diagnose`: no máximo **5%** a mais que na v0.74, na mediana de seis medidas, três em cada ordem. O do `compare`: também 5%.
 6. A suíte inteira passa, e nada passa a ser corrigido sozinho.
 
+## Resultado da primeira tentativa: um tipo reprovou
+
+Colhi 730 parágrafos de páginas que nenhuma rodada tinha usado e li os 275 achados sorteados. Caso duvidoso contou como errado. Nenhum achado da v0.74 sumiu.
+
+| Tipo | Errados | | |
+|---|---|---|---|
+| `misspelling`, formas novas | 0 de 58 | 0% | passou |
+| `owner_number` | 1 de 101 | 1% | passou |
+| `thousand_gender` | 1 de 36 | 3% | passou |
+| `bastante_plural` | 1 de 12 | 8% | passou; medida pequena |
+| `ha_time`, forma nova | 0 de 6 | — | passou; medida pequena |
+| `subjunctive` | 7 de 61 | 11,5% | reprovou |
+| `connective`, "perca de tempo" | nenhum achado | — | sai, se a segunda também não achar |
+
+As causas dos erros de `subjunctive`: "o grande desejo que ele tem", em que "desejo" é nome; "embora está [esta] rejeite a proposta"; "é dito pouco antes que o número é maior"; "caso o contrário é preferível". E um de `bastante_plural`: "foram bastante críticas da série". O conserto cala sete achados em 1.060, todos falsos.
+
+## Segunda tentativa
+
+Congelada neste commit, antes de colher. `--split second` usa outro terço das páginas dos mesmos arquivos, com as mesmas exclusões e mais as da primeira tentativa. Os critérios são os mesmos. Leio `subjunctive`, que reprovou, e também `bastante_plural`, `ha_time` e "perca de tempo", que tinham poucos casos: neles vale a soma das duas leituras. Se `subjunctive` reprovar de novo, sai.
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Wikipédia não é redação de escola nem e-mail de trabalho.

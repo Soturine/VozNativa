@@ -23,7 +23,7 @@ class Concord(unittest.TestCase):
 
     def test_enough_things(self):
         self.check("bastante_plural", {"Vieram bastante pessoas.": ("bastante", "bastantes"), "Ele fez bastante perguntas.": ("bastante", "bastantes")},
-                   ["Vieram bastantes pessoas.", "Elas são bastante simples.", "São ruas bastante escuras.", "Choveu bastante."])
+                   ["Vieram bastantes pessoas.", "Elas são bastante simples.", "São ruas bastante escuras.", "Elas foram bastante críticas da peça.", "Choveu bastante."])
 
     def test_a_thousand_is_masculine(self):
         self.check("thousand_gender", {"As milhares de cartas chegaram.": ("As", "Os"), "Falou às milhares de moradoras.": ("às", "aos"), "Vendeu duas milhões de peças.": ("duas", "dois")},
@@ -35,9 +35,9 @@ class Concord(unittest.TestCase):
 
     def test_the_mood(self):
         self.check("subjunctive", {"Embora ele é novo, sabe muito.": ("é", "seja"), "Talvez ela vai amanhã.": ("vai", "vá"), "Caso existe alguma dúvida, ligue.": ("existe", "exista"), "É importante que o texto tem um título.": ("tem", "tenha"),
-                                   "Quero que você faz o bolo.": ("faz", "faça"), "Embora os cavalos pode correr, ficam.": ("pode", None)},
+                                   "Quero que você faz o bolo.": ("faz", "faça"), "Embora os cavalos pode correr, ficam.": ("pode", None), "Embora está cansado, trabalha.": ("está", "esteja"), "Eu desejo que ele tem sorte.": ("tem", "tenha")},
                    ["Embora ele seja novo, sabe muito.", "Ela foi embora é cedo.", "Ele vai embora está tarde.", "O caso é grave.", "Para que é que serve a chave?", "Embora a data precisa seja incerta, foi no verão.", "É um desejo que pode se realizar.",
-                    "Embora há poucas horas tenha chovido, faz sol.", "Eu já disse antes que é tarde.", "São cinco, ou antes que são seis.", "Não acho que está certo.", "Isso sugere que a porta está aberta."])
+                    "Embora há poucas horas tenha chovido, faz sol.", "Eu já disse antes que é tarde.", "São cinco, ou antes que são seis.", "Não acho que está certo.", "Falou do grande desejo que ele tem de viajar.", "Embora está rejeite a ideia, a outra aceita.", "É dito pouco antes que o número é maior.", "Assine a carta, caso o contrário é melhor esperar.", "Isso sugere que a porta está aberta."])
 
     def test_words_and_a_phrase(self):
         self.check("misspelling", {"O juíz chegou cedo.": ("juíz", "juiz"), "Faltam dois ítens na lista.": ("ítens", "itens"), "Infelismente a chuva parou a festa da vila.": ("Infelismente", "Infelizmente"), "Quem fez isso está infrigindo a regra.": ("infrigindo", "infringindo")},
