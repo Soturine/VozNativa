@@ -11,7 +11,7 @@ Release candidate, not stable: blind human review and an independent holdout rem
 
 ### Measured
 - In new text: the missing accent 4 wrong of 100, long participles 2 of 44, "tampouco" 1 of 17, distances 0 of 16.
-- Of 4,656 offered forms, `compare` rejects 2, both inside quotations.
+- Of 4,655 offered forms, `compare` rejects 2, both inside quotations.
 
 ### Known limits
 - Only 29 of 150 planted missing accents are seen. When the sentence does not say which thing it means, the accent may not belong there, so the program stays silent.

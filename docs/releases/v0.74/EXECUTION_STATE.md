@@ -65,5 +65,5 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 ## Log
 
 - 28/12/2026: rodada aberta a partir da v0.73; critérios congelados antes da coleta.
-- 28/12/2026: conferência, 177 achados lidos: 7 errados, os quatro tipos passaram; 4.656 formas aplicadas, 2 reprovadas, dentro de citação.
+- 28/12/2026: conferência, 177 achados lidos: 7 errados, os quatro tipos passaram; 4.655 formas aplicadas, 2 reprovadas, dentro de citação.
 - 28/12/2026: "trazer de volta a ideia" e outras três causas corrigidas depois da leitura; o conserto só cala.

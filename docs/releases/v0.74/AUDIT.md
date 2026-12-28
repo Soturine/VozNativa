@@ -30,7 +30,7 @@ Em páginas que ninguém tinha lido para estas regras:
 | "e tão pouco avisou" | 1 de 17 | 6% |
 | "fica há 20 km" | 0 de 16 | 0% |
 
-De 4.656 formas oferecidas e aplicadas, o `compare` só reprovou 2, dentro de citação, onde nada deve mudar.
+De 4.655 formas oferecidas e aplicadas, o `compare` só reprovou 2, dentro de citação, onde nada deve mudar.
 
 ## Limites
 
