@@ -106,6 +106,19 @@ Estas correções não contam no resultado acima.
 
 Com elas, os 350 avisos ficam com 13 dos 32 falsos e com todos os 318 certos. **Isso não é medida.**
 
+## Qualificação
+
+| critério | limite | primeira leitura | segunda leitura, a que vale |
+|---|---|---|---|
+| 1. avisos falsos em textos inteiros | 8%; 0,4 por 10 mil palavras | **reprovou**: 12,8% e 0,61 | **reprovou**: 9,1% e 0,35 |
+| 2. correção automática errada | zero | zero, em 5 | **reprovou**: 1 em 9 |
+| 3. tipo com dez avisos ou mais | 10% | **reprovou** em quatro | **reprovou** em quatro |
+| 4. avisos da v0.78 que somem | 10% podiam ter ficado | 2, os dois falsos | 1, falso |
+| 5. tempo do `diagnose` | +5% | +1,7% | +1,7% |
+| 6. suíte inteira; nada corrigido sozinho | — | passa | passa |
+
+Como o plano mandava, os documentos dizem o número medido e a versão não promete nada.
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Textos publicados têm poucos descuidos: a conta não diz quantos avisos falsos saem num rascunho.

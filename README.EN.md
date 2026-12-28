@@ -123,7 +123,7 @@ The texts are new, but the project itself chose how to collect them, and most of
 
 - **It does not prove that the meaning is the same.** When nothing is found, the answer is still "a judge is missing".
 - **It is strict.** On texts from a small model, the checker refuses about one rewrite in three, and most of the refused ones are good. You get the original instead of a risk.
-- **Some warnings are false.** On published texts, 58 of 460 were wrong, about one in eight ([0.76](docs/releases/v0.76/AUDIT.md)).
+- **Some warnings are false.** On published texts, 9% to 13% were wrong, in three readings ([0.79](docs/releases/v0.79/AUDIT.md)). Scientific articles have more.
 - **It is not a spell checker** and does not promise to pass an AI detector.
 - **It sends your text to nobody** on its own. If you connect an external model, the text goes to that model.
 - **PDF** has no OCR and no layout editing. **Word** covers text paragraphs; tables, notes and tracked changes stay untouched.

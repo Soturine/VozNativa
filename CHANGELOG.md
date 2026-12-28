@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.79.0rc1 — release candidate (2026-12-28; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.79/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Measured
+- False warnings of `diagnose` on whole published texts nobody had read for the project, twice: **56 of 437 (12.8%)**, then **32 of 350 (9.1%**, 95% interval 6.6% to 12.6%), 0.35 per 10,000 words. The limit is 8%: both readings **failed**.
+- The drop does not come from the fixes: on the texts of the second reading, 0.78 is wrong in 33 of 351 (9.4%).
+- One of the 9 automatic corrections of the second reading was wrong, inside a French quotation.
+
+### Fixed
+- A short piece of a French, English or Spanish paragraph goes with the paragraph: "difficile à maîtriser" is no longer changed.
+- No more warnings on an expression the text repeats ("os medida"), units ("kg kg⁻¹"), "onda de de Broglie", "um/a candidato/a a dirigente", "que a distancia da mãe", "eu digito", "considerou-se como referência a rotina", "termo-chave", and preferences about how an interviewed person spoke.
+- "As mídias socias" gets "sociais".
+
+### Known limits
+- The effect of the fixes made after the second reading was not measured on new text.
+- `missing_accent` and `repeated_word` stay as notes: 6 wrong of 56 and 3 of 25.
+
 ## 0.78.0rc1 — release candidate (2026-12-28; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.78/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

@@ -22,7 +22,7 @@
 
 ## Onde parou (28/12/2026)
 
-A primeira leitura reprovou, com 12,8% de avisos falsos, e as causas foram corrigidas ([resultado](PLAN.md#resultado-da-primeira-leitura-reprovou)). **Próximo passo:** com o sorteio `fifth` baixado (`scripts/v071_build_published_corpora.py <estrato> fifth`), rodar `scripts/experiments/v071_published.py <saída> --fifth` e ler todos os avisos (N46).
+As duas leituras reprovaram, com 12,8% e 9,1% de avisos falsos, e as causas foram corrigidas ([resultado](PLAN.md#resultado-da-segunda-leitura-reprovou)). **Próximo passo:** a qualificação final (E1).
 
 ## Estados
 
@@ -32,8 +32,8 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
-| N46 | P1 | avisos falsos em textos inteiros: baixar de 12,6% para 8% ou menos, medido em textos novos | IN_PROGRESS | [PLAN.md](PLAN.md) |
-| N45 | P1 | uma frase sozinha sem acento; "as 8h", "por ai", "segue os arquivos"; "agente vai" e "esta tudo certo" falharam e saíram | IN_PROGRESS | [v0.78](../v0.78/PLAN.md) |
+| N46 | P1 | avisos falsos em textos inteiros: baixar de 12,6% para 8% ou menos, medido em textos novos | reprovou duas vezes: 12,8% e 9,1%; causas corrigidas, sem promessa de taxa | [PLAN.md](PLAN.md#resultado-da-segunda-leitura-reprovou) |
+| N45 | P1 | uma frase sozinha sem acento; "as 8h", "por ai", "segue os arquivos" | DONE: o acento como nota, o resto como sugestão; "agente vai" e "esta tudo certo" falharam e ficaram fora | [v0.78](../v0.78/PLAN.md) |
 | N44 | P1 | "não sei porque", "a cidade que eu moro", "os mesmo critérios", "pode vim", "cuja foi premiada", "a muito tempo" | IN_PROGRESS | [v0.77](../v0.77/PLAN.md) |
 | N43 | P1 | avisos falsos em textos inteiros publicados, medidos de novo | IN_PROGRESS | [v0.76](../v0.76/PLAN.md) |
 | N42 | P1 | "sua mensagens", "embora ele é", "bastante pessoas", "as milhares", "estou aqui a quatro anos", "juíz" | IN_PROGRESS | [v0.75](../v0.75/PLAN.md) |
@@ -72,3 +72,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 28/12/2026: rodada aberta, empilhada sobre a v0.78; critérios congelados antes de abrir os textos.
 - 28/12/2026: primeira leitura, 437 avisos: 56 falsos (12,8%); causas corrigidas; segunda leitura congelada.
 - 28/12/2026: segunda leitura em andamento, sempre com o código de `186029b`. Reportagens lidas: 13 falsos em 179 avisos, e uma das correções automáticas estava errada (frase francesa curta, "difficile à maîtriser"). A correção dessa causa entra depois da medição e não conta no resultado. Faltam as notícias e os artigos.
+- 28/12/2026: segunda leitura, com o código de `186029b`: 32 falsos em 350 (9,1%), e 1 correção automática errada em 9; reprovou. As causas foram corrigidas depois da medida.
