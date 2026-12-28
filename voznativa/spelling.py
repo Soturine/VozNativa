@@ -26,6 +26,8 @@ _VERB_TOO = frozenset("publica publicas publico copia copias continuo continua n
                       "estipulas explicito explicita explicitas filosofa filosofo formulas incomodo incomoda incomodos indices intermedio intermedias invalido invalida invalidas invalidos licita licitas liquidas maculas matriculas operas orbitas oxido parodias praticas prestigio privilegio pronuncias propicias regulo reinicio renuncias replicas trafego trafico tramite validas vivencias vomito concilio computo credito medicas copula ancoras assedio catalise premie plagio presidio resido suicidio tumulo vinculo vinculos volume".split())
 _BEFORE_A_NOUN = re.compile(r"(?:^|[^\w])(?:[oa]s?|uma?|uns|umas|d[aeo]s?|n[ao]s?|pel[ao]s?|ao|aos|à|às|em|sem|com|por|para|est[ea]s?|ess[ea]s?|aquel[ea]s?|dest[ea]s?|dess[ea]s?|nest[ea]s?|ness[ea]s?|seus?|suas?|meus?|minhas?|noss[oa]s?|"
                             r"algu(?:m|ma|ns|mas)|nenhuma?|cada|tod[oa]s?|outr[oa]s?|primeir[oa]s?|segund[oa]s?|mesm[oa]s?|muit[oa]s?|pouc[oa]s?|dois|duas|tr[êe]s|v[áa]ri[oa]s|sob|sobre|entre|como|é|foi|ser)\s+$", re.I)
+_OBJECT_OF_A_VERB = re.compile(r"(?<!\w)[oa]s\s+$", re.I)          # a plural that the word after it does not follow is a pronoun
+_CUT_WORD = re.compile(r"(?<![\w'’])[b-df-hj-np-tv-z]\s$")
 _A_SPECIES = re.compile(r"\b(?:[A-Z]\.|v\.|([A-Z][a-z]{2,}[aeismx]))\s+$")                                         # "C. sanguinea", "Fasciola hepatica"
 # Latin, another language, a word the counts missed, or two words in one
 _LEAVE = frozenset("dubio pro alo articulos superavit california libertaria incrimina linfoides monolito blastoporo poco irma estan pokemon pokemons linha sic etc pos pre fas fara dara dera cre fe tera poe pes pe ve la "
@@ -138,6 +140,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             continue
         if not right and (word not in known or word in _LEAVE or word in _VERB_TOO and not _BEFORE_A_NOUN.search(text[max(0, m.start() - 16):m.start()])):
             continue
+        if word in _VERB_TOO and word[-1] != "s" and _OBJECT_OF_A_VERB.search(text[max(0, m.start() - 6):m.start()]) or _CUT_WORD.search(text[max(0, m.start() - 3):m.start()]):
+            continue                                            # v0.71: "o que os angustia", "as distancia das outras"; "índices de p so", of "peso"
         genus = _A_SPECIES.search(text[max(0, m.start() - 24):m.start()])
         if genus and (genus[1] or "").lower() not in oldspelling._words() or "\xad" in (text[m.start() - 1:m.start()], text[m.end():m.end() + 1]) or text.count("`", 0, m.start()) % 2:
             continue                                            # "C. sanguinea"; a word cut at the end of a line; code

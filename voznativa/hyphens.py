@@ -29,6 +29,8 @@ _FREE = {"auto": "estima|escola|escolas|retrato|retratos|ajuda|suficiente|sufici
          "co": "autor|autora|autores|autoria|fundador|fundadora|fundadores|piloto|produtor|produtora|produtores|produção|produções|responsável|diretor", "poli": "esportivo|esportiva|esportivos", "hidro": "elétrica|elétricas|elétrico|via|vias", "retro": "alimentação|escavadeira|visor|projetor"}
 _LATIN = frozenset("machina officio libris vivo situ nihilo ante post cathedra tunc nunc lege jure facto aequo opere iure professo more abrupto parte voto votos works factory dono".split())
 _NOT_VICE = frozenset("em no na de do da e o a que foi é era são ou não se com por para ao já como mais das dos versa".split())
+# v0.71: "no pré quanto no pós-operatório", "pós tal intervenção"
+_SMALL_WORDS = frozenset("tal tais quanto quando como cada este esta estes estas esse essa esses essas aquele aquela seu sua seus suas uma uns umas nos nas dos aos entre sobre até sem nem mas pois muito muita muitos muitas".split())
 _VICE = r"presid|campe|govern|prefeit|diret|reit|almirant|líder|lider|cônsul|consul|rei|rainha|chancel|minist|capit|secret|decan|artilh|campeonat|coorden|chef|president|primeir|treinad"
 
 _APART = re.compile(rf"(?<![\w-])(?P<at>(?P<pre>{'|'.join(sorted({*_ALWAYS, *_FREE}, key=len, reverse=True))})\s(?P<word>[a-zà-ú]{{3,}}))\b(?!-)", re.I)
@@ -105,7 +107,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         if re.search(r"\w\s+:$", text[:m.start()]):
             continue
         if pre in _ALWAYS:
-            if word in _LATIN or word in _NOT_VICE or word in _NOT_AFTER_POS or not oldspelling.is_current(word) or pre == "vice" and not re.match(_VICE, word) or pre == "recém" and (re.fullmatch(r"(?:es[ts]|aquel)[ea]s?|tod[oa]s?", word) or not re.search(r"(?:[ai]d|t|s)[oa]s?$", word)) or pre == "pós" and re.search(r"\b(?:os|dos|nos|aos|em|vários|uns|de)\s+$", text[:m.start()], re.I):
+            if word in _LATIN or word in _SMALL_WORDS or word in _NOT_VICE or word in _NOT_AFTER_POS or not oldspelling.is_current(word) or pre == "vice" and not re.match(_VICE, word) or pre == "recém" and (re.fullmatch(r"(?:es[ts]|aquel)[ea]s?|tod[oa]s?", word) or not re.search(r"(?:[ai]d|t|s)[oa]s?$", word)) or pre == "pós" and re.search(r"\b(?:os|dos|nos|aos|em|vários|uns|de)\s+$", text[:m.start()], re.I):
                 continue
         elif _FREE[pre] is None:
             if not (oldspelling.is_current(word) or _OF_MEDICINE.search(word)) or len(word) < 5 or re.search(r"\b(?:o|os|um|uns|do|dos)\s+$", text[:m.start()], re.I) and pre in ("anti", "neo") and not _OF_MEDICINE.search(word):

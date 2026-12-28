@@ -34,6 +34,7 @@ import unicodedata
 from functools import lru_cache
 from pathlib import Path
 
+from .oldspelling import _is_known
 from . import commas, forms, hyphens, mixups, nearwords, oldspelling, placement, slips, spelling
 
 SCHEMA_VERSION = 2   # v0.10 CP4: every diagnostic also has ``status`` and ``recommend_edit``
@@ -146,6 +147,21 @@ def _expansion(words: str, acronym: str) -> str | None:
     return None
 
 
+def _is_plain_definition(expansion: str, acronym: str) -> bool:
+    """v0.71: every word of the expansion gives a letter of the acronym. "Parlamento Juvenil de Moçambique (PJ)" says more than the acronym."""
+    from .text import fold
+    words = expansion.split()
+    return len(words) <= len(acronym) + 1 and all(fold(w)[0] in acronym.lower() for w in words)
+
+
+def _different_things(expansions: set[str], acronym: str) -> bool:
+    """v0.71 (ten warnings on published texts, ten wrong): whether two expansions name different things. An accent, a plural or
+    one more word does not: "Partido dos Trabalhadores" and "Partidos dos Trabalhadores", "Liga (Moçambicana) dos Direitos Humanos"."""
+    from .text import fold
+    stems = [{fold(w)[:5] for w in e.split() if len(w) > 2} for e in expansions if _is_plain_definition(e, acronym)]
+    return any(not a <= b and not b <= a for i, a in enumerate(stems) for b in stems[i + 1:])
+
+
 def _prefix_spelling(acronym: str, parts: list[str]) -> bool:
     """True when ``acronym`` is prefix(parts[0]) + ... + prefix(parts[-1]), every
     content word contributing 1-3 letters from its start and stopwords 0 or 1."""
@@ -201,6 +217,30 @@ def _kept_in_quotations(text: str, found: list[dict]) -> list[dict]:
         return [_left_as_quoted(d) if quoted and d["class"] == "formal_error" and d.get("fix")
                 and _bare_letters(d["fix"]) != _bare_letters(d["text"]) else d for d in found]
     return [_left_as_quoted(d) if (d["class"] == "formal_error" or d["action"] == "suggest" and d.get("fix")) and any(a <= d["start"] < b for a, b in quoted) else d for d in found]
+
+
+_TABLE_NOTE = re.compile(r"\s*(?:M[ée]dias?|Valores|Letras)\b.*\b(?:seguid[ao]s?|iguais|diferem?)\b|\s*(?:Fonte|Notas?|Legenda|Org\.)\s*[:“]", re.I | re.S)
+
+
+def _is_a_label(sentence: str) -> bool:
+    """v0.71: a caption, a key or the note of a table, which each figure repeats on purpose: no verb, or only what the symbols mean."""
+    from .morph import verbs
+    if sentence.count(" = ") > 1 or _TABLE_NOTE.match(sentence):
+        return True
+    if any(not _NOT_THE_VERB.search(v.form.lower()) for v in verbs(sentence)):
+        return False
+    words = re.findall(r"\w+", sentence)
+    return not any(len(w) > 4 and w.islower() and w.isascii() and w in _plurals()["verbs"] and before.lower() not in _DETERMINERS_AND_OF for before, w in zip(words, words[1:]))
+
+
+# "ausência" and "columela": the imperfect in -ia has no other accent, and nobody writes "vós" in a caption
+_NOT_THE_VERB = re.compile(r"[áéíóúâêô]\w*ia$|is$")
+_DETERMINERS_AND_OF = frozenset("o a os as um uma de do da dos das em no na nos nas ao à aos às por pelo pela com sem para e seu sua este esta esse essa".split())
+
+
+def _inside_a_quotation(text: str, at: int) -> bool:
+    from .spans import quotations
+    return any(a <= at < b for a, b in quotations(text))
 
 
 def _left_as_quoted(d: dict) -> dict:
@@ -270,9 +310,13 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
         # v0.20 M4 (seventh conference set, "os telefones e e-mails"): the second word starts a hyphenated compound
         # ("e-mails", "pré-escola"), so it is a different word; the auto-fix would delete the conjunction
         compound = text[m.end():m.end() + 1] == "-"
+        # v0.71: a subspecies ("A. sexdens sexdens"), the letter of a list ("integral; e e) percepções"), a name between quotation marks ("cação rola rola")
+        ahead = text[m.end():m.end() + 1]
+        named = (content and (re.search(r"(?<!\w)[A-Z]\.\s*$", text[:m.start()]) or ahead in ("”", '"', "»") and re.search(r"[“\"«][^”\"»\n]{0,25}$", text[:m.start()]))
+                 or len(word) == 1 and ahead == ")")
         spoken = word == "que" and (artistic or informal or _BEFORE_SPOKEN_QUE.search(text[:m.start()])
                                     or re.match(r"[^.!?…\n]*\?", text[m.end():]))
-        if (word in LEGIT_REPEATS or spoken or symbol or label or name_follows or symbol_before or name_in_bracket or run or compound
+        if (word in LEGIT_REPEATS or spoken or symbol or label or name_follows or symbol_before or name_in_bracket or named or run or compound
                 or (m.group(1)[:1].isupper() and second[:1].isupper())):
             # reduplicated names ("Dee Dee", "Boutros Boutros-Ghali"), grammatical pairs, symbols ("x x")
             continue
@@ -310,21 +354,28 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
         defs.setdefault(m.group(2), set()).add(expansion)
         positions.setdefault(m.group(2), (m.start(), m.end()))
     for acronym, expansions in defs.items():
-        if len(expansions) > 1:
+        if len(expansions) > 1 and _different_things(expansions, acronym):
             start, end = positions[acronym]
             out.append(_d("internal_contradiction", "acronym_redefined", "major", "medium", start, end, acronym,
                           f"{acronym} is introduced with different expansions: {sorted(expansions)}",
                           "terminology", "suggest"))
 
-    seen: dict[str, tuple] = {}
-    for entry in led.entries:
+    seen: dict[str, int] = {}
+    again = None                    # v0.71: where the passage now being repeated goes on, and its warning: ten sentences in a row are one repetition
+    for n, entry in enumerate(led.entries):
         key = " ".join(entry.sentence.text.lower().split())
-        if len(key.split()) >= 6 and key in seen:
+        if len(key.split()) >= 6 and key in seen and not _is_a_label(entry.sentence.text):
+            if again and again[:2] == (n, seen[key]):
+                first = again[2]
+                first.update(end=entry.sentence.end, text=text[first["start"]:entry.sentence.end], message="the same passage appears twice")
+                again = (n + 1, seen[key] + 1, first)
+                continue
             cls = "literary_license" if artistic else "possible_contextual_error"
             out.append(_d(cls, "repeated_sentence", "info" if artistic else "minor", "high", entry.sentence.start,
                           entry.sentence.end, entry.sentence.text, "the same sentence appears twice",
                           "none" if artistic else "redundancy", "preserve" if artistic else "suggest"))
-        seen.setdefault(key, (entry.sentence.start, entry.sentence.end))
+            again = (n + 1, seen[key] + 1, out[-1])
+        seen.setdefault(key, n)
 
     time_info = infer_time_of_text(text)
     if time_info["value"] == "pre_reform_orthography":
@@ -818,6 +869,12 @@ def _not_a_slip(det: str, previous: str, word: str, ahead: str) -> bool:
         return True                                                     # "por muitos vista como"
     if previous in _TER_HAVER and _PARTICIPLE.search(word):
         return True                                                     # "tinha os contatado"
+    if word in ("micro", "macro") and re.match(r"\s*(?:,|e\b|ou\b)\s*[^\W\d_]+s\b", ahead):
+        return True                                                     # "as micro e pequenas empresas"
+    if not _is_known(word) and not any(_is_known(word + end) for end in ("s", "es")):
+        return True                                                     # v0.71: a word of another language ("os izibongo"); "as informaçõe" lacks only its s
+    if previous == "e" and det in _SENTENCE_START_ONLY and word.endswith("e") and re.match(r"\s+de\s+[^\W\d_]+[aei]r\b", ahead) and not any(_has_plural(word, g) for g in genders):
+        return True                                                     # "congela os bens e os proíbe de entrar"
     if previous == "e" and det in _SENTENCE_START_ONLY and re.search(r"[ae]$", word) and re.match(r"\s+a\s+[^\W\d_]+[aei]r\b", ahead):
         return True                                                     # "entrega as passagens e as ajuda a fugir"
     article, pronoun = det in _SENTENCE_START_ONLY, det in _PRONOUN_DETERMINERS
@@ -1067,7 +1124,7 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                           "'pra mim' is a widespread spoken form",
                           "form only", "suggest" if not informal else "preserve"))
         m = _TER_EXIST.match(s.text)
-        if m and not artistic and _TER_SHOWS.match(s.text):
+        if m and not artistic and _TER_SHOWS.match(s.text) and not _inside_a_quotation(text, s.start + m.start(1)):     # v0.71: how a person spoke is not a preference to discuss
             cls = "legitimate_choice" if informal else "style_preference"
             out.append(_d(cls, "ter_existential", "info", "medium", s.start + m.start(1), s.start + m.end(1),
                           m.group(1), "existential 'ter': common Brazilian Portuguese; formal writing tends to "
@@ -1337,7 +1394,8 @@ def _tense_mix(text: str, artistic: bool) -> list[dict]:
         tenses = {next(iter(v)) for v in tense_profile(s.text, prefer_indicative=True).values() if len(v) == 1}
         labels.append((s, tenses))
     for (a, ta), (b, tb) in zip(labels, labels[1:]):
-        if ta == {"pret_perf"} and tb == {"pres_ind"} and not artistic and _tells_event(a.text, b.text):
+        if ta == {"pret_perf"} and tb == {"pres_ind"} and not artistic and _tells_event(a.text, b.text) and _inside_a_quotation(text, a.start + 1) == _inside_a_quotation(text, b.start + 1) \
+                and not b.text[:1].islower():                              # v0.71: from what is told to what somebody says, nothing switches
             out.append(_d("unresolved_ambiguity", "tense_switch", "info", "low", b.start, b.end, b.text,
                           "narration switches from preterite to present: a slip or a historical present",
                           "time of events", "suggest"))

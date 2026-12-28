@@ -124,7 +124,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     for m in _ONE_OF_MANY.finditer(text):
         if re.match(r"es[st]", m["one"]) and re.search(r"[ai]d[oa]s$", m["noun"]) or _foreign(text, m):
             continue                                            # "a obra por este enviada"
-        if _is_plural(m["noun"]):
+        if _is_plural(m["noun"]) and m["noun"] != "libras":              # v0.71: "da libras", the sign language
             out.append(("number_clash", *m.span("at"), f"'{m['at']}': one word is singular and the other plural", None))
     for m in seen(_ITSELF, "-se "):
         if re.match(r"(?:anos|dias|meses|semanas|horas|séculos|décadas)\s+(?:depois|antes|mais|após)\b", m["noun"] + text[m.end():], re.I):
