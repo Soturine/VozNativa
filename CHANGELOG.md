@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.77.0rc1 — release candidate (2026-12-28; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.77/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `diagnose` suggests "por que" in "não sei porque a loja fechou", "em que" in "a cidade que eu moro", "de que" in "os dados que dispomos", "mesmos" in "os mesmo critérios", "vir" in "pode vim", "que" in "a atriz, cuja foi premiada", "Seguem abaixo" in "Segue abaixo os nomes" and "há" in "terminou a muito tempo".
+- These are suggestions only.
+
+### Fixed
+- `compare` no longer fails a text because "não sei porque" was corrected to "não sei por que". It read the question as a cause that had been removed.
+
+### Measured
+- In new text, on the second reading: "não sei porque" 6 wrong of 95, "a cidade que eu moro" 3 of 71, "cuja foi" 1 of 29 (5 of 23 on the first reading), "os mesmo critérios" 0 of 43.
+- Of 1,112 offered forms, `compare` rejects none outside quotations.
+
+### Known limits
+- "Não sei porque é que" is the usual spelling in Portugal; the suggestion follows the Brazilian norm.
+
 ## 0.76.0rc1 — release candidate (2026-12-28; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.76/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
