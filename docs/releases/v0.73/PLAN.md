@@ -61,6 +61,10 @@ Feita em 28/12, com o código do commit `0e12ef1`: 2.059 pares.
 
 **Correções depois da conferência.** Uma das duas perguntas erradas vinha de um erro de digitação, um "i" colado antes do verbo, lido como negação. O "i" só nega antes de "l", "m" e "n" ("ilegal", "imoral"). E "é mais caro" → "é menos barato" ainda recebia pergunta no fim da frase, embora o plano dissesse que não: a segunda troca só contava quando as palavras vizinhas batiam. Repeti os mesmos 2.059 pares com as duas correções: 1 pergunta errada em vez de 2, e as mesmas 1.434 trocas apontadas. Isso não é medida nova, porque os textos já eram conhecidos.
 
+**Critério 4.** De 3% a 4,4% a mais: 3% entre as duas versões, e 4,4% com a regra ligada e desligada no mesmo programa. O limite era 5%.
+
+**Critério 5.** A suíte inteira passa.
+
 ## O que isso não prova
 
 - Só os pares da lista são vistos. A troca plantada usa a mesma lista: mede se a regra acha o lugar, não se a lista basta.

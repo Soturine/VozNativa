@@ -313,6 +313,11 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.73.0 — release candidate `0.73.0rc1` (`docs/releases/v0.73/`): o verificador pergunta quando uma palavra dá lugar à oposta: "a favor" por "contra", "culpado" por "inocente"
+- [x] perguntar quando uma palavra dá lugar à oposta
+- [x] a mesma entrada dá sempre a mesma mensagem
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.72.0 — release candidate `0.72.0rc1` (`docs/releases/v0.72/`): "casos onde", "foi eu que", "as músicas que você gosta", "meia escura" e "mal educada" passam a ser apontados
 - [x] "casos onde", "foi eu que", "as músicas que você gosta", "meia escura"
 - [x] "mal educada", "mal entendido", "mal sucedida"

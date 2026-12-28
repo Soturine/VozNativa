@@ -22,7 +22,7 @@
 
 ## Onde parou (28/12/2026)
 
-Regra escrita e conferência feita: os critérios 1, 2, 3 e 5 passaram (ver o plano). **Próximo passo:** soltar a v0.70, a v0.71 e a v0.72, trazer a v0.72 para cá, medir o tempo do `compare` com a máquina livre (critério 4), rodar a suíte e soltar.
+A conferência passou nos cinco critérios ([resultado](PLAN.md#a-conferência)). **Próximo passo:** a qualificação final (E1).
 
 ## Estados
 
@@ -32,11 +32,11 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
-| N40 | P1 | o `compare` não vê a troca pelo oposto: "a favor" por "contra", "culpado" por "inocente"; 41 de 84 trocas passam sem aviso | EM ANDAMENTO | [PLAN.md](PLAN.md) |
-| N39 | P1 | "casos onde", "foi eu que", "que você gosta", "meia escura", "mal educado", "prefiro… do que" | EM ANDAMENTO | [v0.72](../v0.72/PLAN.md) |
-| N38 | P1 | avisos falsos em texto que alguém já revisou | EM ANDAMENTO | [v0.71](../v0.71/PLAN.md) |
-| N36 | P1 | "segunda feira", "recém nascido", "auto-estima", "dia-a-dia" | EM ANDAMENTO | [v0.70](../v0.70/PLAN.md) |
-| N37 | P1 | "não encontrei-o", "que tornou-se", "proporam", "eles quer", "a turma saíram", "vende-se ovos", "o dono da padaria, chegou" | EM ANDAMENTO | [v0.70](../v0.70/PLAN.md) |
+| N40 | P1 | o `compare` não vê a troca pelo oposto: "a favor" por "contra", "culpado" por "inocente"; 41 de 84 trocas passavam sem aviso | DONE para os pares da lista (89% das trocas plantadas) | [PLAN.md](PLAN.md#a-conferência) |
+| N39 | P1 | "casos onde", "foi eu que", "que você gosta", "meia escura", "mal educado", "prefiro… do que" | DONE, como sugestão; a forma de "preferir" falhou duas vezes e ficou fora | [v0.72](../v0.72/PLAN.md) |
+| N38 | P1 | avisos falsos em texto que alguém já revisou | DONE: medidos e reduzidos, de 17% para 8,4%; o limite de 8% não foi alcançado | [v0.71](../v0.71/PLAN.md#resultado-da-segunda-conferência-reprovou-por-pouco) |
+| N36 | P1 | "segunda feira", "recém nascido", "auto-estima", "dia-a-dia" | DONE, como sugestão | [v0.70](../v0.70/PLAN.md) |
+| N37 | P1 | "não encontrei-o", "que tornou-se", "proporam", "eles quer", "a turma saíram", "vende-se ovos", "o dono da padaria, chegou" | DONE, como sugestão, menos "a turma saíram", "vende-se ovos" e "mais melhor", que falharam duas vezes e ficaram fora | [v0.70](../v0.70/PLAN.md) |
 | N35 | P1 | "bom censo", "a medida que", "devem haver", "falta dois dias", "dois pão" | DONE, como sugestão | [v0.68](../v0.68/PLAN.md) |
 | N34 | P1 | "a policia chegou", "voce", "votacao"; "excessão", "atravez" | DONE, como sugestão | [v0.69](../v0.69/PLAN.md) |
 | N18 | P1 | número do original no lugar de outro, placar inclusive, passa sem aviso | DONE | [v0.61](../v0.61/PLAN.md) |
@@ -64,3 +64,5 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 ## Log
 
 - 28/12/2026: rodada aberta, empilhada sobre a v0.72; critérios congelados.
+- 28/12/2026: conferência em 2.059 reescritas: 2 perguntas erradas, nenhuma falha nova, 1.434 de 1.609 trocas plantadas apontadas.
+- 28/12/2026: a mensagem de um aviso dependia da ordem de um conjunto; corrigido, com teste.

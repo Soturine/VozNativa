@@ -85,6 +85,7 @@ Each version fixes its plan and criteria before the change and is tested **once*
 
 | Measured on new text | Before | After | Version |
 |---|---|---|---|
+| a word traded for its opposite in a rewrite, and pointed at | 493 of 1,609 | 1,434 of 1,609 | [0.73](docs/releases/v0.73/AUDIT.md) |
 | right findings of "casos onde", "foi eu que", "que você gosta" and "mal educada" | none before | 148 of 155 | [0.72](docs/releases/v0.72/AUDIT.md) |
 | right findings of hyphens, the place of the pronoun and the comma between subject and verb | none before | 283 of 286 | [0.70](docs/releases/v0.70/AUDIT.md) |
 | right findings of missing accents and misspellings ("voce", "excessão") | none before | 323 of 333 | [0.69](docs/releases/v0.69/AUDIT.md) |
