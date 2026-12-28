@@ -54,7 +54,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.62/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
 | H3 | P2 | conversa, DF e vocabulário de 1932 a 1993 | BLOCKED (fonte) | [SOURCES](../v0.54/SOURCES.md) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #189 8/8; PR #67; merge `4cd21ed`; tag e pre-release `v0.68.0rc1` |
 
 ## Log
 
@@ -63,3 +63,5 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 27/12/2026: segunda conferência, 340 achados lidos: seis tipos ficam e `subject_comma` sai (8 de 71). O `compare` ainda reprovava "seis ponto" → "seis pontos"; corrigido, e as formas voltam a ser medidas em outros artigos.
 - 27/12/2026: terceira medida, das formas: 1.310 formas e duas reprovadas. Corrigido; a quarta usa o segundo arquivo de conversa e outros artigos.
 - 27/12/2026: sexta medida, das formas: 2.069 formas em 14.090 parágrafos novos, 50 reprovadas, todas dentro de citação. O tempo do `diagnose` subiu 1,8%.
+- 27/12/2026: CI manual [#189](https://github.com/Soturine/VozNativa/actions/runs/52205498308) sobre `22384cc`: 8 de 8. Suíte local: 2.373 passaram, 4 puladas, nenhuma falha.
+- 27/12/2026: PR #67 integrado em `4cd21ed`; tag e pre-release `v0.68.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.69 continua em `evolution/v0.69`.
