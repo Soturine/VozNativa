@@ -504,6 +504,24 @@ _OF_OLD_BOOKS = frozenset({"fixed_expression", "tras_traz", "word_division", "wo
                            "written_apart", "old_hyphen", "pronoun_place", "self_agreement", "subject_comma"})
 
 
+# v0.70: the forms of these kinds are read by ``compare`` before anybody sees them. Mending the reading case by case left one form in
+# 7,400 that ``compare`` took for another number, another name or a path ("semi-duplicados", "pré-/pós processador")
+_READ_BEFORE_OFFERING = frozenset({"written_apart", "old_hyphen", "pronoun_place", "verb_form", "subject_verb", "self_agreement", "pleonasm", "subject_comma"})
+
+
+def _reads_the_same(text: str, start: int, end: int, fix: str) -> bool:
+    """Whether ``compare`` lets the paragraph pass with the form in its place. A changed quotation does not count: the warning says that
+    a person decides about it."""
+    from .compare import compare
+    a, b = text.rfind("\n\n", 0, start) + 1, text.find("\n\n", end)
+    a, b = a and a + 1, len(text) if b < 0 else b
+    if b - a > 3000:                                            # a page with no paragraphs: the words around are enough
+        a, b = text.rfind(" ", 0, max(a, start - 1200)) + 1, text.find(" ", min(b - 1, end + 1200))
+        b = len(text) if b < 0 else b
+    report = compare(text[a:b], text[a:start] + fix + text[end:b])
+    return not any(i["severity"] == "critical" and i.get("type") != "quote" for i in report["issues"])
+
+
 def _old_spelling_near(text: str, at: int) -> str | None:
     """A spelling older than the reforms close to ``at``, or None. Close, so that one old quotation does not mark a whole thesis."""
     start, end = text.rfind(" ", 0, max(0, at - _OLD_NEAR)) + 1, text.find(" ", at + _OLD_NEAR)
@@ -1191,6 +1209,8 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                     if fix and not artistic and not same[0].get("fix"):
                         same[0]["fix"] = fix
                     continue
+            if fix is not None and kind in _READ_BEFORE_OFFERING and not artistic and not _reads_the_same(text, s.start + start, s.start + end, fix):
+                fix, message = None, message + "; no form is offered here, because the check of meaning would read another thing in it"
             hint(kind, start, end, message, fix)
         for m in _LOST_ACCENT.finditer(s.text):
             if _TU_BEFORE.search(s.text[:m.start()]):

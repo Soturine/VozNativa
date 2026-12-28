@@ -151,6 +151,12 @@ Com os consertos, das 47.965 formas das duas medidas nenhuma é reprovada fora d
 
 **Mais uma medida**, congelada neste commit (`--split forms3`): um terço das páginas dos artigos 1629225 a 8024908 e do primeiro arquivo de páginas de conversa, que esta versão nunca abriu, menos as que alguma rodada guardou; 30.000 parágrafos sorteados. O critério é o mesmo, **zero** fora de citação ou de código, e exijo mais formas, **10.000**, para que o zero não venha só de uma amostra pequena. Seja qual for o resultado, o relatório da versão traz as três contas.
 
+**Resultado: quase, e não basta.** Em 29.489 formas, o `compare` reprovou 951 dentro de citação e **quatro fora** ("semi-duplicados", que ele lê como número; "re-escrita como …, porque …"; "pré-/pós processador"; o apelido "Ansio"), uma em cada 7.400. Uma quinta estava numa linha que começa com ">", que ele protege de propósito. O critério pede zero.
+
+Três medidas mostraram a mesma coisa: consertar caso por caso diminui o erro e nunca o acaba. **Mudei o desenho.** Antes de oferecer uma forma desses tipos, o `diagnose` agora passa o parágrafo pelo `compare` com a forma no lugar. Se o `compare` reprovar por algo que não seja a citação, o aviso sai sem forma. Nas 46.000 formas das duas últimas medidas ele segura cinco, justamente essas.
+
+**Última medida**, congelada neste commit (`--split forms4`): outro terço das páginas dos mesmos arquivos, 30.000 parágrafos sorteados, nas mesmas condições. **Zero** reprovada fora de citação ou de código, em 10.000 formas ou mais. E, para que a trava não vire um jeito de calar formas boas, ela pode segurar no máximo **uma em cada mil**.
+
 ## O que isso não prova
 
 - Quem lê os achados é o agente que escreveu as regras; não há revisão de outra pessoa.
