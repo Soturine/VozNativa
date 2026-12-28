@@ -91,6 +91,19 @@ As 165 formas que o programa ainda oferece nesses textos, postas no lugar e comp
 
 **O acento que falta sai como nota.** Depois desta conferência, a [v0.76](../v0.76/PLAN.md#segunda-leitura) mediu `missing_accent` em textos inteiros: 9 falsos em 60, acima do limite de 10%. O tipo inteiro virou nota, e isso vale também para a frase sozinha e para "por ai". O aviso mostra o lugar e diz a forma na mensagem, mas não a traz pronta para aplicar.
 
+## Qualificação
+
+| critério | limite | resultado |
+|---|---|---|
+| 1. achados errados, por tipo | 10% | "as 8h" 5%, "por ai" e "e ai" 7% |
+| 2. tipo com menos de dez achados | todos certos | "segue os links" 1 de 1, frase curta 3 de 3; "agente vai" e "esta tudo certo" reprovaram e saíram |
+| 3. frases em outra língua com sugestão nova | 1% | zero, em 1.500 |
+| 4. alcance sem acento nenhum | maior que o da v0.77 | 528 contra 473, de 1.000 |
+| 5. forma oferecida que faz o `compare` reprovar, fora de citação | zero | zero, em 165 |
+| 6. achado da v0.77 que some sem outro no lugar | zero | zero |
+| 7. tempo do `diagnose` | +5% | 0,6% a menos |
+| 8. suíte inteira; nada corrigido sozinho | — | passa |
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Conversa de editores da Wikipédia não é conversa de WhatsApp: lá quase não há "vc", "blz" nem frase sem ponto, e frase sem ponto continua sem a sugestão de acento.

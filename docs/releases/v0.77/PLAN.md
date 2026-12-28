@@ -84,6 +84,17 @@ A segunda tentativa usa páginas novas (`--split second`), com os mesmos critér
 
 Os erros de "não sei porque" vinham de causas de verdade ("ninguém sabe porque nunca contamos", "são fáceis de entender porque…") e do acento oferecido antes de um aparte ("isso explica porque, segundo ela, …" pede "por que"). O programa agora trata esses casos. As correções só calam ou trocam a forma nesses casos, e por isso não houve terceira leitura.
 
+## Qualificação
+
+| critério | limite | resultado |
+|---|---|---|
+| 1. achados errados, por tipo | 10% | "não sei porque" 6%, "a cidade que eu moro" 4%, "cuja foi premiada" 3%, "os mesmo critérios" 0% |
+| 2. tipo com menos de dez achados | todos certos | "segue abaixo" 11 de 11, "a pouco tempo" 10 de 10, "pode vim" 5 de 5, nas duas conferências |
+| 3. forma oferecida que faz o `compare` reprovar, fora de citação | zero | zero, em 1.112 |
+| 4. achado da v0.76 que some sem outro no lugar | zero | zero |
+| 5. tempo do `diagnose` e do `compare` | +5% | `diagnose` 3,1% a mais, `compare` 1,3% a mais |
+| 6. suíte inteira; nada corrigido sozinho | — | passa |
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Wikipédia não é redação de escola nem e-mail de trabalho.
