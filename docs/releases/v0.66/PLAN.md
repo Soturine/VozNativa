@@ -148,7 +148,7 @@ Leio os achados sorteados de todos os tipos, até 20 de cada tipo e fonte. `why_
 
 Nenhum achado anterior sumiu. Das formas aplicadas, o `compare` reprovou uma fora de citação: "POrque", em que ele viu um nome sumir. Agora, com maiúscula solta no meio da palavra, o aviso sai sem forma.
 
-**Terceira medida, só das formas.** O critério 3 pede zero em textos novos, e a correção veio depois da leitura. Aplico então as formas nos parágrafos que a v0.69 colheu para as regras dela e que ninguém leu para estas, fora as páginas que esta versão já usou. Tem de ser zero, fora de citação, em 1.700 formas ou mais.
+**Terceira medida, só das formas.** O critério 3 pede zero em textos novos, e a correção veio depois da leitura. Aplico então as formas em textos que esta versão não usou, sem leitura. Tem de ser zero, fora de citação, em 1.700 formas ou mais. Tentei antes com 29.505 parágrafos que a v0.69 colheu para outras regras: só nove formas, nenhuma reprovada. Por isso `--split forms` percorre os artigos 1 a 105695 e 513713 a 2880804, e são as próprias regras que escolhem os parágrafos.
 
 ## O que isso não prova
 
