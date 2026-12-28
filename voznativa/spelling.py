@@ -42,7 +42,9 @@ _ACUTE_FOR_CIRCUMFLEX = str.maketrans("âêô", "áéó")
 _SINCE_2009 = re.compile(r"(?:o[iï]d[eao]s?|[eo]ic[oa]s?|[eo]ias?|eem|oos?)$")
 _WORD = re.compile(r"(?<![\w./@#:&=%-])[A-Za-zà-ú][a-zà-ú]+(?![\w@/=-]|\.\w)")
 # With a capital, where a sentence starts, only the words that are never a name
-_OPENERS = {w.capitalize(): w for w in "nao voce voces tambem entao ate alem porem ninguem alguem apos atraves estao excessão atravez talves infelismente felismente simplismente ultimamente".split()}
+_OPENERS = {w.capitalize(): w for w in "nao voce voces tambem entao ate alem porem ninguem alguem apos atraves estao excessão atravez talves infelismente felismente simplismente ultimamente sao abracos saudacoes informacoes agradeco peco ola".split()}
+# ... and these only in a message of one sentence: "Ja" is German, "Ate" is English, "So" and "Ha" are names
+_OPEN_A_MESSAGE = {w.capitalize(): w for w in "ja ate so ha".split()}
 
 
 @lru_cache(maxsize=1)
@@ -85,7 +87,7 @@ _PLAIN_WORD = re.compile(r"[A-Za-zà-ú]+")
 
 @lru_cache(maxsize=1)
 def _all_forms() -> frozenset[str]:
-    return frozenset(_accented()).union(_MISSPELT, _OPENERS).difference(_LEAVE)
+    return frozenset(_accented()).union(_MISSPELT, _OPENERS, _OPEN_A_MESSAGE).difference(_LEAVE)
 
 
 def _english(text: str, start: int, end: int) -> bool:
@@ -104,6 +106,30 @@ _SENTENCE_ENDS = re.compile(r"[.!?…]\s|\n")
 _WHOLE = re.compile(r"[^\W\d_]+(?:['’-][^\W\d_]+)*")
 
 
+_ENGLISH = frozenset("what is the much many are can do not of to and this that with was were have has long".split())
+
+
+# "eu peco por excesso" (pecar), "Peco Energy"; "Ola Toivonen marcou" is a name, "Ola Maria, tudo bem?" a greeting, and "a ola" the wave of a crowd
+_NOT_AS = {"peco": re.compile(r"\s+(?:por|em|contra|quando|se|ao|pel[oa]s?|n[oa]s?|[A-ZÀ-Ú]\w*)\b"), "ola": re.compile(r"\s+[A-ZÀ-Ú][\w-]*(?!\s*[,!.:?]|[\w-])")}
+
+
+def _whole_message(text: str, left: int, start: int, end: int, right: re.Match | None) -> bool:
+    """v0.78: "Ele nao veio.", "Obrigado pela atencao.": a short sentence, closed, in which every other word is of Portuguese."""
+    stop = right.start() + 1 if right else len(text)
+    said = text[left:stop].strip()
+    if not said[:1].isupper() or right and right[0] == "\n" or said[-1:] not in ".!?…":
+        return False
+    others = [w.lower() for w in _WHOLE.findall(text[left:start]) + _WHOLE.findall(text[end:stop]) if len(w) > 1]
+    if not 0 < len(others) <= 12 or not (_SPANISH - {"su", "no"} | _SURELY_SPANISH | _NOT_HERE | _ENGLISH).isdisjoint(others) or not all(w in _SMALL or w in oldspelling._words() or w in _all_forms() or _MADE_IN_PORTUGUESE.search(w) for w in others):
+        return False
+    # a message that is this sentence and no more was written to be read as Portuguese; inside a longer text it may be a title or a line in another language
+    return len(said) >= len(text.strip()) or text[start:end].lower() in _NEVER_A_WORD or any(w in _SMALL and w not in _SPANISH_TOO or _MADE_IN_PORTUGUESE.search(w) for w in others)
+
+
+# Small words that Spanish and Italian have as well: "La historia es para todos"
+_SPANISH_TOO = frozenset("para no nos se como mas ser esta este por a o e que as os da un una".split())
+
+
 def _in_prose(text: str, start: int, end: int) -> bool:
     """Whether the word stands in a sentence of today's Portuguese: not in a list, a heading, a card, a quotation or a title, nor beside words nobody knows."""
     if _NOT_PROSE.match(text, text.rfind("\n", 0, start) + 1):
@@ -115,6 +141,8 @@ def _in_prose(text: str, start: int, end: int) -> bool:
     right = _SENTENCE_ENDS.search(text, end)
     words = _WHOLE.findall(text[left:start]) , _WHOLE.findall(text[end:right.start() if right else end + 600])
     others = {w for w in words[0] + words[1] if w.islower()}
+    if _whole_message(text, left, start, end, right) and not (words[0] and words[0][-1][:1].isupper() and len(words[0]) > 1):
+        return True
     if len(_SMALL & others) < 2 and sum(len(w) > 2 and (w in _SMALL or w in _all_forms() or oldspelling.is_current(w) or _MADE_IN_PORTUGUESE.search(w) is not None) for w in others) < 2:
         return False
     if text[start:end].lower() not in _NEVER_A_WORD and any(len(w) > 2 and w.islower() and w not in _all_forms() and not oldspelling._is_known(w) and not _MADE_IN_PORTUGUESE.search(w)
@@ -135,7 +163,11 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
 
     for m in _WORD.finditer(text):
         word = _OPENERS.get(m[0], m[0])
+        if m[0] in _OPEN_A_MESSAGE and not text[:m.start()].strip() and _whole_message(text, 0, *m.span(), _SENTENCE_ENDS.search(text.strip(), m.end())):
+            word = _OPEN_A_MESSAGE[m[0]]
         right = _MISSPELT.get(word)
+        if m[0].lower() in _NOT_AS and _NOT_AS[m[0].lower()].match(text, m.end()) or m[0] == "ola":
+            continue
         if word != m[0] and not _SENTENCE_START_RE.search(text[:m.start()]):
             continue
         if not right and (word not in known or word in _LEAVE or word in _VERB_TOO and not _BEFORE_A_NOUN.search(text[max(0, m.start() - 16):m.start()])):

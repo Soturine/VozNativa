@@ -70,6 +70,39 @@ _PAST = re.compile(r"(?<![\w-])(?:[^\W\d_]{2,}(?:ei|ou|eu|iu|aram|eram|iram|ava|
 _NOT_AGO = re.compile(r"(?<![\w-])(?:daqui|daki|dali|dela|dele|devido|graças|quanto|relação|restrit\w+|limitad\w+|reduzid\w+|equival\w+|correspond\w+|igual|referentes?|relativ\w+|junto|até|d.aqui|dedic\w+|frente|respeito|inferior|superior|refer\w+|lev\w+|resum\w+|sujeit\w+)\s+(?:\w+\s+)?$", re.I)
 
 
+# v0.78: how people write in messages
+_OPENS = r"(?:^|(?<=[.!?,;:(]\s)|(?<=\bque\s)|(?<=\be\s)|(?<=\bmas\s)|(?<=\bmais\s)|(?<=\bse\s)|(?<=\bquando\s)|(?<=\bporque\s)|(?<=\bcomo\s)|(?<=\baí\s)|(?<=\bhoje\s)|(?<=\bamanhã\s)|(?<=\bentão\s))"
+_THE_PEOPLE = re.compile(_OPENS + r"(?P<at>[Aa]gente)\s+(?:vai|vamos|tem|não|nem|se|pode|quer|fica|faz|fez|sabe|vê|viu|precisa|já|nunca|só|sempre|tava|estava|ia|podia|deve|fala|usa|gosta|conversa|combina|chega|sai|volta|espera|manda|compra|te|lhe|mesmo)(?![\w-])")
+_OF_THE_POLICE = re.compile(r"\b(?:agentes|pol[ií]ci\w+|secret[oa]|pres[oa]|detid[oa]|FBI|CIA|PF|KGB|delegad[oa]|suspeit[oa]|crimes?|penitenciári[oa]|espi[ãa]o|espionagem|federal|serviço|funcionári[oa]|causador|patogênic[oa]|químic[oa]|infeccios[oa]|trânsito|saúde)\b", re.I)
+_AT_THE_HOUR = re.compile(r"(?P<before>[^\W_]+)(?P<gap>,?\s+)(?P<at>as)\s+(?:\d{1,2}(?:h(?:oras?)?(?:\d\d)?(?:min)?|:\d\d(?:\s*h)?)|\d{1,2}\s+horas)\s*(?=[.,;!?)]|$)", re.I)
+_NO_ACCENT_THERE = frozenset("é sao será até ate para pra após desde entre e ou todas das nas durante sobre contra por com sem antes depois às são eram foram só apenas de do da quase próximas primeiras últimas pelas perante ante".split())
+_THERE = re.compile(r"(?<![\w-])(?P<before>por|e|até|daqui|dali)\s+(?P<at>(?-i:ai))(?![\w-])(?!!|\s+(?:de|d[aeo]s?|daquel[ea]s?|meu|que|jesus|minha)\b)(?!\s*,?\s*ai\b)", re.I)
+_IT_IS = re.compile(r"(?:^|(?<=[.!?]\s))(?P<at>[Ee]sta)\s+(?=(?:tudo|faltando|errado|certo|pronto|cheio|bem|bom|ótimo|lindo|frio|quente|difícil|caro|quebrado|funcionando|chovendo)\b)")
+_HERE_ARE = re.compile(r"(?:^|(?<=[.!?,;]\s))(?P<at>[Ss]egue)\s+(?=(?:os|as)\s+(?:arquivos|documentos|fotos|links|dados|comprovantes|anexos|informações|imagens|planilhas|relatórios|notas|fontes|datas|horários|orientações|instruções|respostas|contatos|boletos|recibos|referências|perguntas)\b)")
+
+
+def _in_messages(text: str, have: set[str]) -> list:
+    out = []
+    if "agente" in have:
+        for m in _THE_PEOPLE.finditer(text):
+            if not _OF_THE_POLICE.search(text):
+                out.append(("word_division", *m.span("at"), "who speaks says 'a gente', two words; 'agente' is who acts for a police or a company", _cased("a gente", m["at"])))
+    if "as" in have:
+        for m in _AT_THE_HOUR.finditer(text):
+            if m["before"].lower() not in _NO_ACCENT_THERE and not (m["before"].endswith("r") and "horas" in m[0]) and not re.search(r"\bdas\s+\d[^.;]{0,12}$", text[:m.start("at")], re.I):
+                out.append(("hour_crase", *m.span("at"), "the hour takes 'às'", _cased("às", m["at"])))
+    if "ai" in have:
+        for m in _THERE.finditer(text):
+            out.append(("missing_accent", *m.span("at"), "the place is 'aí'; 'ai' is a cry", _cased("aí", m["at"])))
+    if "esta" in have:
+        for m in _IT_IS.finditer(text):
+            out.append(("esta_estar", *m.span("at"), "'está', of the verb, has an accent", _cased("está", m["at"])))
+    if "segue" in have:
+        for m in _HERE_ARE.finditer(text):
+            out.append(("sent_plural", *m.span("at"), "what is sent is plural", _cased("seguem", m["at"])))
+    return out
+
+
 def _asked(text: str) -> list[re.Match]:
     return [m for m in _WHY_ASKED.finditer(text) if not (_NOT_BECAUSE.match(text, m.end("at"))
                                                          or m["want"] and _WILL_NOT.search(text[:m.start()]))]        # "não posso explicar porque é segredo"
@@ -123,6 +156,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         for m in _COME.finditer(text):
             if m["at"] == "vim" and not _WHERE_FROM.search(text[:m.start()]):
                 out.append(("vir_form", *m.span("at"), "after another verb it is 'vir'; 'vim' is 'eu vim'", "vir"))
+    out += _in_messages(text, have)
     if have & {"mesmo", "mesma", "próprio", "própria", "outro", "outra", "último", "última"}:
         for m in (*_SAME.finditer(text), *_SAME_ALONE.finditer(text)):
             out.append(("same_plural", *m.span("at"), f"'{' '.join(m[0].split())}': the word before it is plural", m["at"] + "s"))
