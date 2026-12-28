@@ -88,7 +88,9 @@ class SameMeaning(unittest.TestCase):
 
     def test_defect_the_same_sentence_written_as_it_should(self):
         for old, new in (("Aqui pode-se ver o rio.", "Aqui se pode ver o rio."), ("Acho que deve-se evitar isso.", "Acho que se deve evitar isso."), ("Me parece que vai chover.", "Parece-me que vai chover."),
-                         ("Poderia-se esperar isso.", "Poder-se-ia esperar isso."), ("Não deixou-se de usar o forno.", "Não se deixou de usar o forno."), ("A perda deve-se à geada.", "A perda se deve à geada."),
+                         ("Poderia-se esperar isso.", "Poder-se-ia esperar isso."), ("Me fez parecer tolo na vila.", "Fez-me parecer tolo na vila."), ("Me causa espanto o frio.", "Causa-me espanto o frio."), ("Me fez parecer ter medo do rio.", "Fez-me parecer ter medo do rio."),
+                         ("Nós poderia-mos sair cedo.", "Nós poderíamos sair cedo."), ("Não deve-mos correr.", "Não devemos correr."), ("Faria-me o favor de abrir a porta?", "Far-me-ia o favor de abrir a porta?"), ("São assuntos co-relacionados.", "São assuntos correlacionados."),
+                         ("Também não pode-se deixar de ver o rio.", "Também não se pode deixar de ver o rio."), ("Defende a renda recém garantida pela lei.", "Defende a renda recém-garantida pela lei."), ("Não deixou-se de usar o forno.", "Não se deixou de usar o forno."), ("A perda deve-se à geada.", "A perda se deve à geada."),
                          ("Abriu até a meia noite.", "Abriu até a meia-noite."), ("Foi numa sexta feira, 15 de janeiro, cedo.", "Foi numa sexta-feira, 15 de janeiro, cedo."), ("A Semi-final foi hoje.", "A Semifinal foi hoje."),
                          ("A Semifinal foi hoje.", "A Semi-final foi hoje."), ("Ele é muito anti social, mas gosta de festa na vila.", "Ele é muito antissocial, mas gosta de festa na vila."),
                          ("É recordista sul americano, conquistado na duríssima prova de ontem.", "É recordista sul-americano, conquistado na duríssima prova de ontem."),
@@ -99,7 +101,7 @@ class SameMeaning(unittest.TestCase):
 
     def test_control_what_changes_the_meaning_is_still_seen(self):
         for old, new in (("Pode-se nadar no lago.", "Deve-se nadar no lago."), ("Foi na sexta feira, 15.", "Foi na quinta-feira, 15."), ("A Semi-final foi hoje.", "A Final foi hoje."),
-                         ("Rendeu 16 bi de reais.", "Rendeu 16 mi de reais."), ("Rendeu multimilhões de reais.", "Rendeu multibilhões de reais.")):
+                         ("Rendeu 16 bi de reais.", "Rendeu 16 mi de reais."), ("O frio causa-me tosse.", "O frio evita-me a tosse."), ("Rendeu multimilhões de reais.", "Rendeu multibilhões de reais.")):
             with self.subTest(new):
                 self.assertEqual("fail", compare(old, new)["status"])
 

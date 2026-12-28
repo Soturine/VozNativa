@@ -87,6 +87,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
                 continue                                        # "se não-A é falso", in logic
             if _NOT_FINITE.search(verb) or verb[0].isupper() or not _known(verb.lower()):
                 continue
+            if pro == "se" and verb.lower() in ("tem", "têm", "tinha", "teve", "tenha", "tivesse", "terá", "teria") and re.match(r"\s+(?:de|que)\b", text[m.end("at"):], re.I):
+                continue                                        # "onde tem-se que o valor cai": "se tem que" would be a duty
             unsure = pro == "nos" and verb.lower().endswith(("m", "ão")) or pro == "se" and bool(_ASKED.search(text[:m.start()]))
             add("pronoun_place", m, f"after '{m['pull']}' the pronoun comes before the verb", None if unsure else f"{pro} {verb.lower()}")
         for m in _FUTURE.finditer(text) if _FUTURE_END.search(low) else ():
@@ -94,6 +96,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             if stem in _NOT_FUTURE or stem not in ("far", "dir", "trar") and not oldspelling.is_current(stem):
                 continue
             begins = not re.search(r"[\w)]\s+$", text[:m.start()])
+            if begins and stem[0] != m["stem"][0] and text[:m.start()].strip(" \t\n\"'“”‘’«»—–-•*…"):
+                continue                                        # "mediação., Poderia-se": what is before it is not the end of a sentence
             add("pronoun_place", m, "a verb in the future takes the pronoun before it or in its middle, never after", f"{stem}-{pro}-{m['end'].lower()}" if begins and pro not in ("o", "a", "os", "as") else f"{pro} {stem}{m['end'].lower()}" if not begins else None)
     for m in () if _WRONG.keys().isdisjoint(have) else _BAD_VERB.finditer(text):
         if m["at"][0].isupper() and re.search(r"[\w,;)]\s+$", text[:m.start()]):
