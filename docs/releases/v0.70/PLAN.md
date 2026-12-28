@@ -151,6 +151,33 @@ Com os consertos, das 47.965 formas das duas medidas nenhuma é reprovada fora d
 
 **Mais uma medida**, congelada neste commit (`--split forms3`): um terço das páginas dos artigos 1629225 a 8024908 e do primeiro arquivo de páginas de conversa, que esta versão nunca abriu, menos as que alguma rodada guardou; 30.000 parágrafos sorteados. O critério é o mesmo, **zero** fora de citação ou de código, e exijo mais formas, **10.000**, para que o zero não venha só de uma amostra pequena. Seja qual for o resultado, o relatório da versão traz as três contas.
 
+**Resultado: quase, e não basta.** Em 29.489 formas, o `compare` reprovou 951 dentro de citação e **quatro fora** ("semi-duplicados", que ele lê como número; "re-escrita como …, porque …"; "pré-/pós processador"; o apelido "Ansio"), uma em cada 7.400. Uma quinta estava numa linha que começa com ">", que ele protege de propósito. O critério pede zero.
+
+Três medidas mostraram a mesma coisa: consertar caso por caso diminui o erro e nunca o acaba. **Mudei o desenho.** Antes de oferecer uma forma desses tipos, o `diagnose` agora passa o parágrafo pelo `compare` com a forma no lugar. Se o `compare` reprovar por algo que não seja a citação, o aviso sai sem forma. Nas 46.000 formas das duas últimas medidas ele segura cinco, justamente essas.
+
+**Última medida**, congelada neste commit (`--split forms4`): outro terço das páginas dos mesmos arquivos, 30.000 parágrafos sorteados, nas mesmas condições. **Zero** reprovada fora de citação ou de código, em 10.000 formas ou mais. E, para que a trava não vire um jeito de calar formas boas, ela pode segurar no máximo **uma em cada mil**.
+
+**Resultado: passou.** Em 29.191 formas oferecidas, o `compare` reprovou 862, **todas dentro de citação**. A trava segurou cinco, 0,17 em cada mil.
+
+**O tempo reprovou, e a trava ficou mais barata.** Lendo o parágrafo inteiro, ela levava o `diagnose` a 19% a mais que na v0.69. Três mudanças, sem mudar nenhum dos 37.447 avisos de 73.788 parágrafos já lidos:
+
+- a trava lê a **frase**, e não o parágrafo. Na última medida o resultado é o mesmo: zero reprovada, as mesmas cinco seguradas. Nas amostras anteriores escapa uma, numa página de fórmulas cheia de reticências;
+- duas contas que se repetiam à toa saíram de `text.py` e `morph.py`;
+- as três tabelas que todo comando lê passam a usar o leitor de YAML em C, dez vezes mais rápido.
+
+Meço agora o tempo por texto, com o pacote já carregado, e a carga à parte. Por texto: **3,3% a 3,7%** a mais, em três medidas. O primeiro aviso desses tipos num comando carrega o `compare`, e isso custa cerca de 80 milésimos de segundo, uma vez só. O jeito antigo de medir misturava as duas coisas.
+
+## Qualificação
+
+| critério | limite | resultado |
+|---|---|---|
+| 1. achados errados, por tipo | 10% | o pior dos que ficam tem 9%, em 11 achados; os quatro grandes, até 2,5% |
+| 2. tipo com menos de dez achados | todos certos | `pleonasm` (5), `self_agreement` (5) e `verb_form` (3); três tipos saíram |
+| 3. forma oferecida que faz o `compare` reprovar, fora de citação | zero | cinco, sete, 11, 10 e quatro, em cinco medidas; com a trava, **zero** em 29.191, em textos novos |
+| 4. achado da versão anterior que some | zero | zero |
+| 5. tempo do `diagnose` | +5% | 5,2% no começo e 19% com a trava; depois de baratear, 3,3% a 3,7% por texto |
+| 6. suíte inteira; nada corrigido sozinho | — | passa |
+
 ## O que isso não prova
 
 - Quem lê os achados é o agente que escreveu as regras; não há revisão de outra pessoa.
