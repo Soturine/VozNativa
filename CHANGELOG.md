@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.72.0rc1 — release candidate (2026-12-28; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.72/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `diagnose` suggests "em que" for "casos onde" and "época onde", "fui" for "foi eu que", "de que" for "as músicas que você gosta", and "meio" for "meia escura".
+- It suggests "mal-educada", "mal-entendido" and "malsucedida" for the forms written apart.
+- These are suggestions only. In informal text the first four are not counted as errors.
+
+### Fixed
+- `diagnose` no longer questions "prefiro um livro mais curto do que este", which compares two things.
+- `compare` reads "mal sucedida" and "malsucedida" as the same word.
+
+### Measured
+- In new text: "casos onde" 5 wrong of 58, "que você gosta" 1 of 23, "mal educada" 1 of 48, "foi eu que" 0 of 26.
+- Offering a form for "prefiro o chá do que o café" failed twice and was left out; the warning stays.
+- Of 1,510 offered forms, `compare` rejects 57, all inside quotations.
+
+### Known limits
+- "Meia escura" was found only once in the texts read.
+
 ## 0.71.0rc1 — release candidate (2026-12-28; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.71/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

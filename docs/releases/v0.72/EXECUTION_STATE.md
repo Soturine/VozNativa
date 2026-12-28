@@ -20,9 +20,9 @@
 | Autorizado | branch, PR, CI manual final, merge e push na `main`, tag e pre-release; apagar as branches e as worktrees desta rodada; abrir a rodada seguinte sem perguntar |
 | Não autorizado | PyPI, force push, reescrita de histórico, 1.0 estável sem revisão humana cega e holdout independente, API paga, outros repositórios, publicar qualquer dado dos documentos privados |
 
-## Onde parou (27/12/2026)
+## Onde parou (28/12/2026)
 
-A primeira conferência passou em três tipos e reprovou em três ([resultado](PLAN.md#resultado-da-primeira-tentativa-três-passaram-três-reprovaram)). As causas estão corrigidas. **Próximo passo:** `v072_usage.py collect --split second`, medir, ler; depois `--split forms`.
+Todos os tipos que ficaram passaram ([resultado](PLAN.md#resultado-da-segunda-tentativa-os-dois-tipos-passaram-a-forma-de-preferir-saiu)). **Próximo passo:** a qualificação final (E1).
 
 ## Estados
 
@@ -33,10 +33,10 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | N40 | P1 | o `compare` não vê a troca pelo oposto: "a favor" por "contra", "culpado" por "inocente"; 41 de 84 trocas passam sem aviso | READY, v0.73 | — |
-| N39 | P1 | "casos onde", "foi eu que", "que você gosta", "meia escura", "mal educado", "prefiro… do que" | EM ANDAMENTO | [PLAN.md](PLAN.md) |
-| N38 | P1 | avisos falsos em texto que alguém já revisou | EM ANDAMENTO | [v0.71](../v0.71/PLAN.md) |
-| N36 | P1 | "segunda feira", "recém nascido", "auto-estima", "dia-a-dia" | EM ANDAMENTO | [v0.70](../v0.70/PLAN.md) |
-| N37 | P1 | "não encontrei-o", "que tornou-se", "proporam", "eles quer", "a turma saíram", "vende-se ovos", "o dono da padaria, chegou" | EM ANDAMENTO | [v0.70](../v0.70/PLAN.md) |
+| N39 | P1 | "casos onde", "foi eu que", "que você gosta", "meia escura", "mal educado", "prefiro… do que" | DONE, como sugestão; a forma de "preferir" falhou duas vezes e ficou fora | [PLAN.md](PLAN.md#resultado-da-segunda-tentativa-os-dois-tipos-passaram-a-forma-de-preferir-saiu) |
+| N38 | P1 | avisos falsos em texto que alguém já revisou | DONE: medidos e reduzidos, de 17% para 8,4%; o limite de 8% não foi alcançado | [v0.71](../v0.71/PLAN.md#resultado-da-segunda-conferência-reprovou-por-pouco) |
+| N36 | P1 | "segunda feira", "recém nascido", "auto-estima", "dia-a-dia" | DONE, como sugestão | [v0.70](../v0.70/PLAN.md) |
+| N37 | P1 | "não encontrei-o", "que tornou-se", "proporam", "eles quer", "a turma saíram", "vende-se ovos", "o dono da padaria, chegou" | DONE, como sugestão, menos "a turma saíram", "vende-se ovos" e "mais melhor", que falharam duas vezes e ficaram fora | [v0.70](../v0.70/PLAN.md) |
 | N35 | P1 | "bom censo", "a medida que", "devem haver", "falta dois dias", "dois pão" | DONE, como sugestão | [v0.68](../v0.68/PLAN.md) |
 | N34 | P1 | "a policia chegou", "voce", "votacao"; "excessão", "atravez" | DONE, como sugestão | [v0.69](../v0.69/PLAN.md) |
 | N18 | P1 | número do original no lugar de outro, placar inclusive, passa sem aviso | DONE | [v0.61](../v0.61/PLAN.md) |
@@ -65,3 +65,5 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 27/12/2026: rodada aberta, empilhada sobre a v0.71.
 - 28/12/2026: primeira conferência, 139 achados lidos: três tipos passaram, três reprovaram; causas corrigidas.
+- 28/12/2026: primeira tentativa, 139 achados lidos: três tipos passaram, três reprovaram; segunda, 101 lidos: dois passaram, e a forma de "preferir" saiu.
+- 28/12/2026: 1.510 formas aplicadas: 57 reprovadas, todas dentro de citação.
