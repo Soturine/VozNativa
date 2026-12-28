@@ -66,3 +66,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 28/12/2026: rodada aberta, empilhada sobre a v0.72; critérios congelados.
 - 28/12/2026: conferência em 2.059 reescritas: 2 perguntas erradas, nenhuma falha nova, 1.434 de 1.609 trocas plantadas apontadas.
 - 28/12/2026: a mensagem de um aviso dependia da ordem de um conjunto; corrigido, com teste.
+- 28/12/2026: CI manual [#194](https://github.com/Soturine/VozNativa/actions/runs/52244937823) sobre `cfdfa56`: 8 de 8. Suíte local: 2.435 passaram, 4 puladas, nenhuma falha.
