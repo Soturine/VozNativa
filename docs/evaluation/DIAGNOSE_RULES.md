@@ -73,6 +73,8 @@ Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o 
 | `number_noun` | Comprei dois pão na esquina. | suggest | suggest | suggest | preserve |
 | `pronoun_case` | O bilhete veio para eu. | suggest | suggest | suggest | preserve |
 | `hour_verb` | Já é duas horas da tarde. | suggest | suggest | suggest | preserve |
+| `missing_accent` | A policia fechou a rua. | suggest | suggest | suggest | preserve |
+| `misspelling` | Foi uma excessão à regra. | suggest | suggest | suggest | preserve |
 | `nos_agreement` | No fim, nós vai para casa. | suggest | suggest | suggest | preserve |
 | `a_gente_plural` | Hoje a gente vamos ao mercado. | suggest | suggest | suggest | preserve |
 | `para_mim_infinitive` | Ela trouxe o relatório para mim ler. | suggest | suggest | preserve | — |
@@ -151,5 +153,5 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 
 1. **O risco de estragar texto está concentrado em `crase`, `existential_haver` e `impersonal_fazer`**, que já foram conferidas em texto novo. `menas` e `nonstandard_subjunctive` corrigem sozinhas e quase não têm medida: em quase 30 mil parágrafos, cada uma falou uma vez, e as duas eram menção à palavra. Entre aspas a trava já segura.
 2. **O que se perde fica calado.** `nos_agreement` deixa passar 4 em 10 erros. É escolha: uma lista de verbos não acusa em falso, mas não conjuga.
-3. **O `diagnose` não é corretor ortográfico nem analisador sintático.** Ortografia comum ("excessão") e vírgula entre sujeito e verbo não têm regra. Da regência e da concordância, só os casos da tabela acima. Para o resto existem ferramentas próprias.
+3. **O `diagnose` não é corretor ortográfico nem analisador sintático.** Da ortografia ele só vê as palavras das suas listas ("voce", "excessão"), em texto corrido. Vírgula entre sujeito e verbo não tem regra. Da regência e da concordância, só os casos da tabela acima. Para o resto existem ferramentas próprias.
 4. **`plural_agreement` usa uma regra que reprovou por um aviso** e foi adotada por [decisão do mantenedor](../releases/v0.38/AUDIT.md#decisão-que-cabe-ao-mantenedor) (v0.40): some com 149 de 170 avisos falsos e perde 7 de 221 certos.
