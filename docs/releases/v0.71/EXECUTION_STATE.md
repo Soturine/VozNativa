@@ -57,7 +57,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.62/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
 | H3 | P2 | conversa, DF e vocabulário de 1932 a 1993 | BLOCKED (fonte) | [SOURCES](../v0.54/SOURCES.md) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #192 8/8; PR #70; merge `78a3752`; tag e pre-release `v0.71.0rc1` |
 
 ## Log
 
@@ -66,3 +66,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 28/12/2026: segunda conferência, 418 avisos lidos em 1.298 textos: 8,4% falsos; `plural_agreement`, `number_clash` e `repeated_sentence` viram nota.
 - 28/12/2026: a página das regras diz quais são notas e quanto cada uma errou em textos inteiros.
 - 28/12/2026: CI manual [#192](https://github.com/Soturine/VozNativa/actions/runs/52241795736) sobre `9a2b4b6`: 8 de 8. Suíte local: 2.419 passaram, 4 puladas, nenhuma falha.
+- 28/12/2026: PR #70 integrado em `78a3752`; tag e pre-release `v0.71.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.72 continua em `evolution/v0.72`.
