@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.69.0rc1 — release candidate (2026-12-27; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.69/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `diagnose` suggests the accent that is missing in common words: "a policia" (polícia), "voce" (você), "votacao" (votação).
+- `diagnose` suggests the right spelling of words often written wrong: "excessão" (exceção), "atravez" (através). These are suggestions only; nothing changes by itself.
+- Both rules speak only in running text in today's Portuguese. They are silent in titles, list items, quotations, old texts and beside words of another language.
+
+### Measured
+- 333 findings read in new text: 323 are right (2.5% wrong for accents, 3.8% for spelling; the limit is 5%). It is the third try; the first two were wrong 7% of the time and were never released.
+- The forms suggested were applied one at a time, 3,162 in all. `compare` rejected four, all inside quotations.
+
+### Known limits
+- It is not a spell checker: it knows the words in its lists. It saw 106 of 150 accents removed on purpose, and 91 of 150 misspellings put in on purpose.
+
 ## 0.68.0rc1 — release candidate (2026-12-27; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.68/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
