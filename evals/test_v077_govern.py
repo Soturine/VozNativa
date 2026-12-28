@@ -13,7 +13,7 @@ def _fixes(text: str) -> list[tuple[str, str, str | None]]:
 class Govern(unittest.TestCase):
     def test_the_reason_somebody_asks_for(self):
         for text, fix in (("Não sei porque a loja fechou.", "por que"), ("A loja fechou e ninguém sabe porque.", "por quê"), ("Gostaria de saber porque a feira mudou de rua.", "por que"),
-                          ("Quero entender o porque.", "porquê"), ("Não sei porque mas gostei da peça.", "por quê"), ("Isso explica porque, segundo ela, a loja fechou.", "por que"), ("Agora entendo porque ela viajou.", "por que")):
+                          ("Quero entender o porque.", "porquê"), ("Não sei porque mas gostei da peça.", "por quê"), ("Ela perguntou porque nunca voltei.", "por que"), ("É difícil de entender porque a loja fechou.", "por que"), ("Isso explica porque, segundo ela, a loja fechou.", "por que"), ("Agora entendo porque ela viajou.", "por que")):
             self.assertEqual(_fixes(text), [("why_form", "porque", fix)], text)
         for text in ("Eu sei porque vi a porta aberta.", "Ninguém sabe porque nunca contamos.", "Os planos são fáceis de entender porque são curtos.", "Não posso explicar porque é segredo.", "Não sei, porque ninguém me contou.", "Leu «Se Não Sabe Porque É Que Pergunta».", "Fez nova pergunta porque não ouviu."):
             self.assertEqual(_fixes(text), [], text)

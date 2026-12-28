@@ -13,9 +13,10 @@ _KNOWS = (r"(?:(?P<not>(?:não|nem|nunca|ninguém|jamais)\s+(?:(?:se|me|te|lhe|e
           r"descobrir|explicar)(?:-me|-nos|-lhe|-te|-lhes)?)|(?P<told>(?:agora|finalmente|hoje|já)\s+(?:eu\s+)?(?:entendo|entendi|sei|compreendo|compreendi)|perguntou(?:-lhe|-me)?|perguntei(?:-lhe)?|se\s+pergunta|perguntam|perguntar(?:-lhe|-me)?|"
           r"(?:isso|isto|o\s+que|ele|ela|autor|autora|texto|artigo)\s+(?:já\s+)?(?:explica|explicou)))")
 _WHY_ASKED = re.compile(rf"(?<![\w-]){_KNOWS}\s+(?P<at>porque)(?![\w-])(?P<after>\s*(?:[.,;:!?)»”]|$)|\s+mas\b)?", re.I)
-_NOT_BECAUSE = re.compile(r"\s+(?:senão|de|d[ao]s?|nunca|não\s+(?:quer\w*|quis\w*))\b", re.I)                    # "ninguém sabe porque nunca contamos"
-_EASY = re.compile(r"(?<![\w-])(?:f[áa]c(?:il|eis)|dif[íi]c(?:il|eis))\s+$", re.I)                       # "fáceis de entender porque são curtos"
-_ASIDE = re.compile(r"\s*,\s+[^,.;:!?]+,\s+\w")
+_NOT_BECAUSE = re.compile(r"\s+(?:senão|de|d[ao]s?)\b", re.I)
+_NEVER_ASKED = re.compile(r"\s+(?:nunca|não\s+(?:quer\w*|quis\w*))\b", re.I)                        # "ninguém sabe porque nunca contamos"
+_EASY = re.compile(r"(?<![\w-])f[áa]c(?:il|eis)\s+$", re.I)                       # "fáceis de entender porque são curtos"
+_ASIDE = re.compile(r"\s*,\s+(?:segundo|conforme|apesar|mesmo|embora|ao|à|em|n[ao]s?|durante|depois|antes|para|de\s+acordo)\s+[^,.;:!?]+,\s+\w", re.I)
 _WILL_NOT = re.compile(r"(?<![\w-])(?:não|nem|nunca)\s+$", re.I)
 _THE_WHY = re.compile(r"(?<![\w-])(?:sab|entend|compreend|expli[cq]|sei|descobr|diz|diss|pergunt|mostr|perceb|justific|question|conhe[cç])\w*\s+o\s+(?P<at>porque)(?=\s*(?:[.,;:!?)»”]|$))", re.I)
 
@@ -77,7 +78,7 @@ _NOT_AGO = re.compile(r"(?<![\w-])(?:daqui|daki|dali|dela|dele|devido|graças|qu
 
 def _asked(text: str) -> list[re.Match]:
     return [m for m in _WHY_ASKED.finditer(text) if not (_NOT_BECAUSE.match(text, m.end("at")) or m["at"].istitle()        # a title: "Se Não Sabe Porque É Que Pergunta"
-                                                         or _EASY.search(text[:m.start()]) or m["want"] and _WILL_NOT.search(text[:m.start()]))]        # "não posso explicar porque é segredo"
+                                                         or m["not"] and _NEVER_ASKED.match(text, m.end("at")) or _EASY.search(text[:m.start()]) or m["want"] and _WILL_NOT.search(text[:m.start()]))]        # "não posso explicar porque é segredo"
 
 
 def asked_reasons(text: str) -> list[int]:
