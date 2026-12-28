@@ -43,6 +43,10 @@ class Inventory(unittest.TestCase):
         kinds |= set(re.findall(r'(?:out\.append\(\(|\badd\()"(\w+)"', slips))
         self.assertEqual(kinds - {"repetition"}, {r[0] for r in self.rows})
 
+    def test_every_rule_has_a_measure_or_is_said_to_have_none(self):
+        measured = DOC.read_text(encoding="utf-8").split("## O que se mediu")[1].split("## O que o inventário mostra")[0]
+        self.assertEqual([r[0] for r in self.rows if f"`{r[0]}`" not in measured], [])
+
     def test_nothing_is_fixed_alone_inside_a_quotation(self):
         for kind, example, *_ in self.rows:
             with self.subTest(kind):

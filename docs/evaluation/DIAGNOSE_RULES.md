@@ -142,7 +142,7 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | `tras_traz` | 25 de 25 | 42 de 53 | [v0.65](../releases/v0.65/AUDIT.md) |
 | `fixed_expression` | 79 de 80 | 140 de 150 | [v0.65](../releases/v0.65/AUDIT.md) |
 | `verb_agreement` | 42 de 45 | **26 de 150**: só com o sujeito junto do verbo | [v0.65](../releases/v0.65/AUDIT.md) |
-| `why_form` | 25 de 25 | 13 de 17 | [v0.66](../releases/v0.66/AUDIT.md) |
+| `why_form` | 25 de 25; "não sei porque" (v0.77), 89 de 95 | 13 de 17 | [v0.66](../releases/v0.66/AUDIT.md), [v0.77](../releases/v0.77/PLAN.md) |
 | `word_division` | 40 de 40 | 142 de 150 | [v0.66](../releases/v0.66/AUDIT.md) |
 | `word_form` | 12 de 13 | não medido | [v0.66](../releases/v0.66/AUDIT.md) |
 | `singular_accent` | 40 de 40 | **35 de 150**: só com o sujeito junto do verbo | [v0.66](../releases/v0.66/AUDIT.md) |
@@ -159,6 +159,40 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | `hour_crase` | 14 de 14 | **32 de 147**: só quando a frase mostra que se fala de horas | [v0.66](../releases/v0.66/AUDIT.md) |
 | `entre_mim` | 7 de 7: medida pequena | não medido | [v0.66](../releases/v0.66/AUDIT.md) |
 | `short_participle` | 3 de 3: medida pequena | não medido | [v0.66](../releases/v0.66/AUDIT.md) |
+| `connective` | 78 de 80 | 97 de 150 (primeira versão da regra) | [v0.68](../releases/v0.68/PLAN.md) |
+| `haver_modal` | 25 de 25 | 51 de 57 (primeira versão da regra) | [v0.68](../releases/v0.68/PLAN.md) |
+| `near_word` | 58 de 61 | 35 de 40 (primeira versão da regra) | [v0.68](../releases/v0.68/PLAN.md) |
+| `number_noun` | 74 de 77 | 127 de 150 (primeira versão da regra) | [v0.68](../releases/v0.68/PLAN.md) |
+| `verb_first` | 23 de 25 | 10 de 15 (primeira versão da regra) | [v0.68](../releases/v0.68/PLAN.md) |
+| `pronoun_case` | 2 de 2: medida muito pequena | não medido | [v0.68](../releases/v0.68/PLAN.md) |
+| `hour_verb` | 1 de 1: medida muito pequena | não medido | [v0.68](../releases/v0.68/PLAN.md) |
+| `missing_accent` | 195 de 200 | 106 de 150 | [v0.69](../releases/v0.69/PLAN.md) |
+| `misspelling` | 128 de 133; palavras acrescentadas na v0.75, 58 de 58 | 91 de 150 | [v0.69](../releases/v0.69/PLAN.md) |
+| `pronoun_place` | 80 de 80 | 115 de 150 | [v0.70](../releases/v0.70/PLAN.md), [AUDIT](../releases/v0.70/AUDIT.md) |
+| `subject_comma` | 46 de 46 | 94 de 150 | [v0.70](../releases/v0.70/PLAN.md), [AUDIT](../releases/v0.70/AUDIT.md) |
+| `old_hyphen` | 79 de 80 | não medido | [v0.70](../releases/v0.70/PLAN.md) |
+| `written_apart` | 78 de 80 | não medido | [v0.70](../releases/v0.70/PLAN.md) |
+| `subject_verb` | 10 de 11 | não medido | [v0.70](../releases/v0.70/PLAN.md) |
+| `pleonasm` | 5 de 5: medida pequena | não medido | [v0.70](../releases/v0.70/PLAN.md) |
+| `self_agreement` | 5 de 5: medida pequena | não medido | [v0.70](../releases/v0.70/PLAN.md) |
+| `verb_form` | 3 de 3: medida pequena | não medido | [v0.70](../releases/v0.70/PLAN.md) |
+| `it_was_me` | 26 de 26 | não medido | [v0.72](../releases/v0.72/PLAN.md) |
+| `missing_de` | 22 de 23 | não medido | [v0.72](../releases/v0.72/PLAN.md) |
+| `time_where` | 53 de 58 | não medido | [v0.72](../releases/v0.72/PLAN.md) |
+| `half_adverb` | 1 de 1: medida muito pequena | não medido | [v0.72](../releases/v0.72/PLAN.md) |
+| `singular_crase` | 96 de 100 | **29 de 150**: só quando algo diz qual é a coisa | [v0.74](../releases/v0.74/PLAN.md) |
+| `long_participle` | 42 de 44 | 55 de 56 | [v0.74](../releases/v0.74/PLAN.md) |
+| `tampouco` | 16 de 17 | 18 de 34 | [v0.74](../releases/v0.74/PLAN.md) |
+| `distance_a` | 16 de 16 | não medido | [v0.74](../releases/v0.74/PLAN.md) |
+| `owner_number` | 100 de 101 | 126 de 150 | [v0.75](../releases/v0.75/PLAN.md), [AUDIT](../releases/v0.75/AUDIT.md) |
+| `subjunctive` | 60 de 63 | 44 de 44 | [v0.75](../releases/v0.75/PLAN.md), [AUDIT](../releases/v0.75/AUDIT.md) |
+| `thousand_gender` | 35 de 36 | não medido | [v0.75](../releases/v0.75/PLAN.md) |
+| `bastante_plural` | 24 de 25 | 55 de 85 | [v0.75](../releases/v0.75/PLAN.md), [AUDIT](../releases/v0.75/AUDIT.md) |
+| `relative_preposition` | 68 de 71 | não medido | [v0.77](../releases/v0.77/PLAN.md) |
+| `whose_alone` | 28 de 29 | não medido | [v0.77](../releases/v0.77/PLAN.md) |
+| `same_plural` | 43 de 43 | não medido | [v0.77](../releases/v0.77/PLAN.md) |
+| `sent_plural` | 11 de 11, em duas leituras | não medido | [v0.77](../releases/v0.77/PLAN.md) |
+| `vir_form` | 5 de 5: medida pequena | não medido | [v0.77](../releases/v0.77/PLAN.md) |
 | `number_clash` | 76 de 80; em textos inteiros, **12 de 14**: por isso é nota | 137 de 150 | [v0.64](../releases/v0.64/AUDIT.md), [v0.71](../releases/v0.71/PLAN.md) |
 | `passive_agreement` | 29 de 31 | 24 de 27 | [v0.64](../releases/v0.64/AUDIT.md) |
 | `participle_gender` | 35 de 36 | 18 de 18 | [v0.64](../releases/v0.64/AUDIT.md) |
@@ -176,6 +210,8 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | `nonstandard_subjunctive` | 1 aviso, falso: o texto **falava da** palavra "seje" | 158 de 158 | esta página |
 | `menas` | 1 aviso, falso pelo mesmo motivo | sem caso | esta página |
 | `a_gente_plural` | nenhum aviso em texto publicado | sem caso | esta página |
+
+**Sem medida própria:** `devido_a`, `weekday_date_mismatch`, `acronym_redefined` e `historical_spelling`. Elas entraram na conta geral dos avisos em textos inteiros, e ninguém leu uma amostra só delas.
 
 ## O que o inventário mostra
 
