@@ -1,5 +1,45 @@
 # Changelog
 
+## 0.77.0rc1 — release candidate (2026-12-28; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.77/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `diagnose` suggests "por que" in "não sei porque a loja fechou", "em que" in "a cidade que eu moro", "de que" in "os dados que dispomos", "mesmos" in "os mesmo critérios", "vir" in "pode vim", "que" in "a atriz, cuja foi premiada", "Seguem abaixo" in "Segue abaixo os nomes" and "há" in "terminou a muito tempo".
+- These are suggestions only.
+
+### Fixed
+- `compare` no longer fails a text because "não sei porque" was corrected to "não sei por que". It read the question as a cause that had been removed.
+
+### Measured
+- In new text, on the second reading: "não sei porque" 6 wrong of 95, "a cidade que eu moro" 3 of 71, "cuja foi" 1 of 29 (5 of 23 on the first reading), "os mesmo critérios" 0 of 43.
+- Of 1,112 offered forms, `compare` rejects none outside quotations.
+
+### Known limits
+- "Não sei porque é que" is the usual spelling in Portugal; the suggestion follows the Brazilian norm.
+
+## 0.76.0rc1 — release candidate (2026-12-28; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.76/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Measured
+- False warnings of `diagnose` on 1,079 whole published texts nobody had read for the project: **58 of 460, or 12.6%** (95% interval 9.9% to 16.0%), 0.53 per 10,000 words. The limit was 8%, so this criterion **failed**. The 8.4% of 0.71 was optimistic.
+- No wrong automatic correction (2 made).
+- On 870 more new texts, three types were read again: missing crase 0 wrong of 14, missing accent 9 of 60 (15%), doubled word 6 of 31 (19%).
+
+### Changed
+- `missing_accent` and `repeated_word` are notes now: they show the place, with severity `info`, and offer no form to apply. The message of the accent note still says how the word is written. Both were above the limit of 10%.
+
+### Fixed
+- No more warnings on the language code "[ja]", "com respeito a decisão", "nos DE das", "uns aos outros melhor", songs made of vowels, refrains, the steps of a method and the notice at the foot of each page.
+- A long article that quotes "quasi" or "cousa" is no longer taken for an old text.
+
+### Documentation
+- The page of the rules now has a measure for every rule, or says that there is none.
+
+### Known limits
+- The effect of these fixes on the overall rate was not measured on new text.
+
 ## 0.75.0rc1 — release candidate (2026-12-28; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.75/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
