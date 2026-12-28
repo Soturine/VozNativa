@@ -50,6 +50,24 @@ Leio até **50** achados de cada tipo e fonte, um por página, e só o que a v0.
 5. Tempo do `diagnose` e do `compare`: no máximo **5%** a mais que na v0.76, na mediana de seis medidas, três em cada ordem.
 6. A suíte inteira passa, e nada passa a ser corrigido sozinho.
 
+## Resultado da primeira conferência: seis tipos passaram, um falhou
+
+364 parágrafos novos. A coleta foi pequena porque quase todas as páginas em que as regras acham algo já tinham dado trecho a uma rodada anterior. Li os 233 achados que a v0.76 não dizia.
+
+| Tipo | Errados | |
+|---|---|---|
+| "não sei porque" | 2 de 86 | 2% |
+| "a cidade que eu moro" | 3 de 64 | 5% |
+| "os mesmo critérios" | 2 de 52 | 4% |
+| "segue abaixo alguns exemplos" | 0 de 7 | menos de dez, todos certos |
+| "a pouco tempo" | 0 de 5 | menos de dez, todos certos |
+| "pode vim" | 0 de 2 | menos de dez, todos certos |
+| **"a atriz, cuja foi premiada"** | **5 de 23** | **22%: falhou** |
+
+"Cuja" caía em "o dito cujo", no Hotel Cujas, num título e em "cuja não aceitação". Agora o programa só fala quando depois de "cujo" vem mesmo um verbo. Corrigi também as causas dos sete erros dos outros tipos: "Se Não Sabe Porque É Que Pergunta" (título), "não sei porque mas" ("por quê"), "os prédios que o circundam pertencem", "os fatos que a lei dispõe", "os bens que precisamos nos esforçar para salvar", "essas mesmo pequenas" e "as mesmo foram" ("mesmas").
+
+A segunda tentativa usa páginas novas (`--split second`), com os mesmos critérios. Leio de novo todos os tipos.
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Wikipédia não é redação de escola nem e-mail de trabalho.

@@ -12,7 +12,7 @@ _KNOWS = (r"(?:(?P<not>(?:não|nem|nunca|ninguém|jamais)\s+(?:(?:se|me|te|lhe|e
           r"(?P<want>(?:quer|quero|queria|queriam|queremos|gostaria|gostariam|gostaríamos|desejo|desejaria|preciso|precisa|precisamos|tent[aeo]\w*|procur\w+|pode|poderia|podem|poderiam|posso|vou|vai|ajuda|para|a|de|e|ou)\s+(?:de\s+|a\s+)?(?:me\s+|nos\s+|te\s+|lhe\s+)?(?:saber|entender|compreender|"
           r"descobrir|explicar)(?:-me|-nos|-lhe|-te|-lhes)?)|(?P<told>(?:agora|finalmente|hoje|já)\s+(?:eu\s+)?(?:entendo|entendi|sei|compreendo|compreendi)|perguntou(?:-lhe|-me)?|perguntei(?:-lhe)?|se\s+pergunta|perguntam|perguntar(?:-lhe|-me)?|"
           r"(?:isso|isto|o\s+que|ele|ela|autor|autora|texto|artigo)\s+(?:já\s+)?(?:explica|explicou)))")
-_WHY_ASKED = re.compile(rf"(?<![\w-]){_KNOWS}\s+(?P<at>porque)(?![\w-])(?P<after>\s*(?:[.,;:!?)»”]|$))?", re.I)
+_WHY_ASKED = re.compile(rf"(?<![\w-]){_KNOWS}\s+(?P<at>porque)(?![\w-])(?P<after>\s*(?:[.,;:!?)»”]|$)|\s+mas\b)?", re.I)
 _NOT_BECAUSE = re.compile(r"\s+(?:senão|de|d[ao]s?)\b", re.I)
 _WILL_NOT = re.compile(r"(?<![\w-])(?:não|nem|nunca)\s+$", re.I)
 _THE_WHY = re.compile(r"(?<![\w-])(?:sab|entend|compreend|expli[cq]|sei|descobr|diz|diss|pergunt|mostr|perceb|justific|question|conhe[cç])\w*\s+o\s+(?P<at>porque)(?=\s*(?:[.,;:!?)»”]|$))", re.I)
@@ -28,7 +28,7 @@ _PLACE = (r"cidades?|casas?|pa[ií]s(?:es)?|lugar(?:es)?|loca(?:l|is)|bairros?|r
           r"projetos?|setor(?:es)?|lojas?|hospita(?:l|is)|jorna(?:l|is)|ambientes?|sociedade|comunidades?|departamentos?|laboratórios?|instituiç(?:ão|ões)|condições|laborat[óo]rio|continente|ilhas?|território|firma|fábricas?|escritórios?")
 _LIVED = (r"mor(?:o|a|am|amos|ei|ou|aram|ava|avam|ávamos)|trabalh(?:o|a|am|amos|ei|ou|aram|ava|avam|ávamos)|viv(?:o|e|em|emos|i|eu|eram|ia|iam|íamos)|nasc(?:i|eu|emos|eram)|estud(?:o|a|am|amos|ei|ou|aram|ava|avam|ávamos)|resid(?:o|e|em|imos|i|iu|iram|ia|iam)")
 _IN_IT = re.compile(rf"(?<![\w-]){_DET}\s+(?:(?:mesm|própri|pequen|grand|antig|nov|últim|primeir)\w+\s+)?(?P<noun>{_PLACE})\s+(?P<at>que)\s+{_WHO}{_BETWEEN}(?P<verb>{_LIVED})(?![\w-])(?P<after>\s+[^\W\d_]+)?", re.I)
-_ENDS = r"(?=\s*(?:[.,;:!?)»”]|$)|\s+(?:para|e|mas|quando|em\s+\d|n[ao]s?|naquel[ea]|hoje|agora|desde|até|durante|porque|pois|são|é|foi|foram|era|eram|está|estão|não)\b)"
+_ENDS = r"(?=\s*(?:[.,;:!?)»”]|$)|\s+(?:para|e|mas|quando|em\s+\d|n[ao]|nas|nos(?!\s+[^\W\d_]+r\b)|naquel[ea]|hoje|agora|desde|até|durante|porque|pois|são|é|foi|foram|era|eram|está|estão|não)\b)"
 _NEEDED = (r"precis(?:o|a|am|amos|ei|ou|aram|ava|avam|ávamos)|necessit(?:o|a|am|amos|ei|ou|ava|avam)|disp(?:onho|õe|õem|omos|unha|unham|ôs|us)|particip(?:o|a|am|amos|ei|ou|aram|ava|avam|ávamos)|depend(?:o|e|em|emos|ia|iam)")
 _OF_IT = re.compile(rf"(?<![\w-]){_DET}\s+{_LIKE}(?P<noun>[^\W\d_]{{3,}})\s+(?P<at>que)\s+{_WHO}{_BETWEEN}(?P<verb>{_NEEDED})(?![\w-]){_ENDS}", re.I)
 _TRUSTED = r"confi(?:o|a|am|amos|ei|ou|ava|avam)|acredit(?:o|a|am|amos|ei|ou|ava|avam)|insist(?:o|e|em|imos|i|iu)"
@@ -38,6 +38,7 @@ _FIRST_PERSON = re.compile(r"(?:o|i|ei|mos)$", re.I)
 _OPENS_A_CLAUSE = frozenset("impressão ideia fato facto certeza vez opinião sensação notícia prova hipótese possibilidade medida caso hora momento dia ano época conclusão esperança dúvida medo sinal modo maneira forma ponto exemplo verdade resposta "
                             "ele ela eles elas essa esse isso essas esses esta este estas estes qual quais que quem tudo nada algo isso isto isto aquilo mais menos sempre mesmo claro óbvio certo tranquilo visto dado sendo será também assim logo antes depois desde além para acho acha creio disse diz dizem saber sabe parece pena sorte "
                             "vontade desculpa crença jeito vezes dias anos vista consideração conta única primeira segunda última primeiro único último mínimo máximo tanto tal tão muito pouco todos todas cada lugar tese teoria afirmação alegação argumento informação".split())
+_LAW = re.compile(r"\b(?:lei|leis|código|decreto|artigo|constituição|norma|regulamento|estatuto|regimento|portaria)$")
 _IT_WAS_THERE = re.compile(r"(?<![\w-])(?:é|foi|era|será|seria|sendo|fosse)\s+(?:(?:[^\W\d_]+)\s+){0,2}$", re.I)
 
 def _spelled(alternatives: str) -> frozenset[str]:
@@ -59,6 +60,8 @@ _SAME_ALONE = re.compile(r"(?<![\w-])(?P<det>[oa]s|d[oa]s|n[oa]s|aos|às|pel[oa]
 
 # "A atriz, cuja foi premiada": "cujo" says whose, and what comes next has to be the thing owned
 _WHOSE = re.compile(r"(?<![\w-])(?P<at>cuj[oa]s?)\s+(?P<verb>foi|foram|é|são|era|eram|está|estão|estava|estavam|não|já|nunca|será|serão|fosse|seja|também|se|tem|têm|teve|ainda|pode|podem|deve|devem)\s+(?P<next>[^\W\d_]+)?", re.I)
+_SO_CALLED = re.compile(r"(?<![\w-])dit[oa]s?$", re.I)
+_FINITE = re.compile(r"(?:[aeio]u|[aei]ram|ava|avam|iam|[aei]mos|[^aeo]ia|se)$(?<!ncia)(?<!ória)")
 _BEING = frozenset("foi foram é são era eram está estão estava estavam será serão fosse seja tem têm teve pode podem deve devem".split())
 
 # "Segue anexo os documentos"
@@ -71,7 +74,7 @@ _NOT_AGO = re.compile(r"(?<![\w-])(?:daqui|daki|dali|dela|dele|devido|graças|qu
 
 
 def _asked(text: str) -> list[re.Match]:
-    return [m for m in _WHY_ASKED.finditer(text) if not (_NOT_BECAUSE.match(text, m.end("at"))
+    return [m for m in _WHY_ASKED.finditer(text) if not (_NOT_BECAUSE.match(text, m.end("at")) or m["at"].istitle()        # a title: "Se Não Sabe Porque É Que Pergunta"
                                                          or m["want"] and _WILL_NOT.search(text[:m.start()]))]        # "não posso explicar porque é segredo"
 
 
@@ -104,6 +107,10 @@ def _without_the_preposition(text: str, have: set[str]) -> list:
                     continue                                    # "foi nesta casa que ele nasceu"
             if right == "de que" and det[0] == "d" and _IT_WAS_THERE.search(text[:m.start()]) or right == "a que" and (det in ("ao", "aos", "à", "às") or re.match(r"a\s+(?:el|est|ess|aquel)[ea]s?$", who)):
                 continue                                        # "é dessa atitude que precisamos"; "é à tradução que me refiro"; "que a ela se refere"
+            if re.match(r"[oa]\s", who) and verb.endswith("m"):
+                continue                                        # "os prédios que o circundam pertencem à escola": the verb is not of "que"
+            if verb.startswith("disp") and _LAW.search(who):
+                continue                                        # "os fatos que a lei dispõe"
             if noun[0] != m["noun"][0]:
                 continue                                        # "convencer os Thals que eles precisam"
             if rule is _IN_IT and verb.startswith(("trabalh", "estud", "viv")) and (m["after"] or "").strip().lower() in ("intensamente", "bem", "melhor", "muito"):
@@ -125,10 +132,17 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
                 out.append(("vir_form", *m.span("at"), "after another verb it is 'vir'; 'vim' is 'eu vim'", "vir"))
     if have & {"mesmo", "mesma", "próprio", "própria", "outro", "outra", "último", "última"}:
         for m in (*_SAME.finditer(text), *_SAME_ALONE.finditer(text)):
-            out.append(("same_plural", *m.span("at"), f"'{' '.join(m[0].split())}': the word before it is plural", m["at"] + "s"))
+            hers, alone = text[m.start():m.start("at")].rstrip().lower().endswith(("as", "às")), "det" in m.groupdict()
+            if hers != m["at"].lower().endswith("a") and not alone:
+                continue                                        # "essas mesmo pequenas": even the small ones
+            out.append(("same_plural", *m.span("at"), f"'{' '.join(m[0].split())}': the word before it is plural", m["at"][:-1] + ("as" if hers else "os")))
     if have & {"cujo", "cuja", "cujos", "cujas"}:
         for m in _WHOSE.finditer(text):
-            out.append(("whose_alone", *m.span("at"), "'cujo' says whose, and the thing owned comes right after it; here it is 'que' or 'o qual'", "que" if m["verb"].lower() in _BEING else None))
+            before, verb, then = text[:m.start()].rstrip(), m["verb"].lower(), (m["next"] or "").lower()
+            if before and m["at"][0].isupper() or _SO_CALLED.search(before) or verb not in _BEING and verb != "se" and then not in _BEING and not _FINITE.search(then):
+                continue                                        # "o Hotel Cujas foi"; "o dito cujo não veio"; "cuja não aceitação", "cujo já famoso livro"
+            alone = verb in _BEING and not (verb in ("é", "são", "era", "eram") and then in ("o", "a", "os", "as"))        # "cuja é a capital" is "de que", "da qual" or "que"
+            out.append(("whose_alone", *m.span("at"), "'cujo' says whose, and the thing owned comes right after it; here it is 'que' or 'o qual'", "que" if alone else None))
     if "segue" in have:
         for m in _SENT.finditer(text):
             how = m["how"].lower()
