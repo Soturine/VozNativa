@@ -42,6 +42,10 @@ _SET = [(signs, re.compile(p, re.I), fix) for signs, p, fix in (
     ((" vind",), r"(?<![\w-])(?P<at>(?P<a>bem)\s(?P<b>vind[oa]s?))\b", None),
     ((" vindas",), r"(?<![\w-])(?P<at>(?P<a>boas)\s(?P<b>vindas))\b", None),
     ((" estar",), r"\b(?:o|do|no|ao|seu|pelo|de|meu|nosso|esse|este|um|e|maior|com)\s+(?P<at>(?P<a>bem|mal)\s(?P<b>estar))\b(?!\s+(?:com\s|em\s+casa))", None),
+    # v0.72: "gente mal educada", "um mal entendido"; "foi mal entendido" is another thing, somebody who was not understood
+    ((" intencionad", " humorad", " educad", " assombrad", " agradecid", " amad", " acostumad"), r"(?<![\w-])(?<!\bbem\se\s)(?P<at>(?P<a>mal)\s(?P<b>(?:intencionad|humorad|educad|assombrad|agradecid|amad|acostumad)[oa]s?))\b(?!\s+(?:por|pel[oa]s?)\b)", None),
+    ((" sucedid", " cheiros"), r"(?<![\w-])(?P<at>(?P<a>mal)\s(?P<b>(?:sucedid|cheiros)[oa]s?))\b", "+"),
+    ((" entendido",), r"\b(?:uma?|o|do|no|ao|pelo|este|esse|deste|desse|algum|qualquer|seu|os|dos|aos|pelos|uns|alguns|vários|muitos|por|houve|de|esses|estes)\s+(?P<at>(?P<a>mal)\s(?P<b>entendidos?))\b(?!\s+(?:por|pel[oa]s?)\b)", None),
     ((" american",), r"(?<![\w-])(?P<at>(?P<a>norte|sul|latino|centro)\s(?P<b>american[oa]s?))\b", None),
     ((" metrage",), r"(?<![\w-])(?P<at>(?P<a>curtas?|longas?|médias?)\s(?P<b>metrage(?:m|ns)))\b", None),
     ((" ministr",), r"(?<![\w-])(?P<at>(?P<a>primeir[oa]s?)\s(?P<b>ministr[oa]s?))\b(?!\s+(?:d[aeo]s?|a|negr[oa]|mulher|evangélic[oa])\s)(?<!os primeiros ministros)", None),
@@ -136,7 +140,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             continue
         for m in pattern.finditer(text):
             group = "at" if m["at"] else "too"
-            right = fix or "-".join(m[group].lower().split())
+            right = m["a"].lower() + m["b"].lower() if fix == "+" else fix or "-".join(m[group].lower().split())
             if re.search(r"\w\s+:$", text[:m.start(group)]):
                 continue                                        # "a página :Curta metragem": the name of a page
             if m[group][0].isupper() and re.search(r"[\w,;]\s+$", text[:m.start(group)]) and not re.search(r"feira|ministr", m[group]):

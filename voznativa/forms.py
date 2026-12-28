@@ -75,7 +75,7 @@ _WHERE_TO = re.compile(r"(?<![\w-])(?P<at>aonde)\s+(?=(?:(?:ele|ela|eles|elas|vo
 # "Assisti o jogo", "obedecer o regulamento", "prefiro chá do que café"
 _SEE = re.compile(r"\bassist(?:i|ir|iu|imos|iram|indo|ia|iam|ido|e|em|a|am)\s+(?P<at>os?|as|um|uma)\s+(?=(?:[a-zà-ú]+\s+)?(?:jogos?|filmes?|vídeos?|episódios?|séries?|programas?|aulas?|partidas?|shows?|novelas?|peças?|televisão|tv|palestras?|apresentaç(?:ão|ões)|temporadas?|espetáculos?|corridas?|cenas?|animes?|desenhos?|documentários?|lutas?|missas?|finais?)\b)", re.I)
 _OBEY = re.compile(r"\b(?:des)?obede(?:cer|ce|cem|ceu|ceram|cendo|cia|ciam|ça|çam|ço)\s+(?P<at>os?|as)\s+(?=[a-zà-ú]{3,})", re.I)
-_RATHER = re.compile(r"\bprefir[oa]m?\s+[^.,;:!?]{2,40}?\s+(?P<at>do\s+que)\b(?!\s+(?:tem|tinha|há|havia|é|era|foi)\b)|\bprefer(?:e|em|imos|iu|iram|ia|iam|ir)\s+[^.,;:!?]{2,40}?\s+(?P<than>do\s+que)\b(?!\s+(?:tem|tinha|há|havia|é|era|foi)\b)", re.I)
+_RATHER = re.compile(r"\bprefir[oa]m?\s+[^.,;:!?]{2,40}?\s+(?P<at>do\s+que(?:\s+(?:os?|as?)(?=\s))?)\b(?!\s+(?:tem|tinha|há|havia|é|era|foi)\b)|\bprefer(?:e|em|imos|iu|iram|ia|iam|ir)\s+[^.,;:!?]{2,40}?\s+(?P<than>do\s+que(?:\s+(?:os?|as?)(?=\s))?)\b(?!\s+(?:tem|tinha|há|havia|é|era|foi)\b)", re.I)
 _JOIN = {"o": "ao", "os": "aos", "a": "à", "as": "às", "um": "a um", "uma": "a uma"}
 
 # "Foram vendido", "foi realizada duas reuniões"
@@ -220,7 +220,10 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     for m in seen(_RATHER, "prefir", "prefer"):
         if re.match(r"\s*\d", text[m.end():]):
             continue                                            # "preferem águas mais quentes do que 20 °C"
-        add("verb_government", m, "one prefers a thing 'a' another, not 'do que' another", None, "at" if m["at"] else "than")
+        group, between = "at" if m["at"] else "than", m[0].split(None, 1)[1]
+        if re.search(r"(?<=\s)(?:mais|menos|tão)\s+[a-zà-ú]+|\b(?:melhor(?:es)?|pior(?:es)?|maior(?:es)?|menor(?:es)?|diferentes?|acima|além|outr[oa]s?)\b", between, re.I):
+            continue                                            # v0.72: "prefiro um livro mais curto do que este" compares two books
+        add("verb_government", m, "one prefers a thing 'a' another, not 'do que' another", None, group)      # the form offered failed twice: "ao jogo do que a casa", "do que a Zengui"
     for m in seen(_DONE_ONE, "foram ", "serão ", "eram ", "sejam ", "seriam ", "fossem ", "estão ", "estavam ", "são "):
         word, after, lone = m["at"], text[m.end():], m["be"].lower().startswith("est")
         if m["be"] == "Serão" and re.search(r"\w\s+$", text[:m.start()]) or word in _NOT_DONE or re.match(r"\s+(?:e|a|ou)\s+[a-zà-ú]+mente\b", after) or not _from_a_verb(word):
