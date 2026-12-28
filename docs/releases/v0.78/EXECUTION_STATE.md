@@ -14,7 +14,7 @@
 | Item | Valor |
 |---|---|
 | Pedido | ordem permanente do mantenedor, repetida em 27/12/2026: abrir as versões seguintes sem perguntar |
-| Alvo | uma frase sozinha sem acento, e como se escreve em mensagem: "agente vai", "as 8h", "por ai", "esta tudo certo" (N45) |
+| Alvo | uma frase sozinha sem acento, e como se escreve em mensagem: "as 8h", "por ai", "segue os links" (N45); "agente vai" e "esta tudo certo" foram tentados e saíram |
 | Base | branch da v0.77 em `320f551` |
 | Branch | `evolution/v0.78` |
 | Autorizado | branch, PR, CI manual final, merge e push na `main`, tag e pre-release; apagar as branches e as worktrees desta rodada; abrir a rodada seguinte sem perguntar |
@@ -22,7 +22,7 @@
 
 ## Onde parou (28/12/2026)
 
-Regras escritas e ligadas ao `diagnose`; critérios congelados no [plano](PLAN.md). **Próximo passo:** colher e ler a conferência com `scripts/experiments/v078_messages.py` (N45).
+As duas conferências foram lidas e o resultado está no [plano](PLAN.md): três tipos passaram, dois saíram. **Próximo passo:** medir o tempo contra a v0.77 e publicar, depois da v0.76 e da v0.77 (N45).
 
 ## Estados
 
@@ -32,7 +32,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
-| N45 | P1 | uma frase sozinha sem acento; "agente vai", "as 8h", "por ai", "esta tudo certo", "segue os arquivos" | IN_PROGRESS | [PLAN.md](PLAN.md) |
+| N45 | P1 | uma frase sozinha sem acento; "as 8h", "por ai", "segue os arquivos"; "agente vai" e "esta tudo certo" falharam e saíram | IN_PROGRESS | [PLAN.md](PLAN.md) |
 | N44 | P1 | "não sei porque", "a cidade que eu moro", "os mesmo critérios", "pode vim", "cuja foi premiada", "a muito tempo" | IN_PROGRESS | [v0.77](../v0.77/PLAN.md) |
 | N43 | P1 | avisos falsos em textos inteiros publicados, medidos de novo | IN_PROGRESS | [v0.76](../v0.76/PLAN.md) |
 | N42 | P1 | "sua mensagens", "embora ele é", "bastante pessoas", "as milhares", "estou aqui a quatro anos", "juíz" | IN_PROGRESS | [v0.75](../v0.75/PLAN.md) |
@@ -69,3 +69,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 ## Log
 
 - 28/12/2026: rodada aberta, empilhada sobre a v0.77; critérios congelados antes da coleta.
+- 28/12/2026: segunda conferência lida; "agente vai" e "esta tudo certo" saíram do programa.

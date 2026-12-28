@@ -46,7 +46,7 @@ def _collect(job: tuple) -> tuple[list, list]:
     from voznativa import govern
     from voznativa.text import sentences
     (source, name, spaces, parts), root, short, found = job, None, [], []
-    rules = (govern._THE_PEOPLE, govern._AT_THE_HOUR, govern._THERE, govern._IT_IS, govern._HERE_ARE)
+    rules = (govern._AT_THE_HOUR, govern._THERE, govern._HERE_ARE)          # two more were read in both draws and left the program
     for event, page in ElementTree.iterparse(bz2.open(base.HOME / name), events=("start", "end")):
         if root is None:
             root = page

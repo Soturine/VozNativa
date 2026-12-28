@@ -6,7 +6,7 @@ Aberta em 28/12/2026, por ordem permanente do mantenedor. Congelada neste commit
 
 Muita gente cola no programa uma frase só: um recado, um pedido, a legenda de uma foto. Desde a v0.69, o programa só sugere o acento que falta em **texto corrido**, porque numa linha solta a palavra pode ser de um título em espanhol ou de um nome. Uma frase sozinha não tem vizinhas que mostrem em que língua ela está, e por isso "Ele nao veio." e "Ele mudou o intinerário." passavam sem aviso.
 
-De 55 mensagens curtas com um descuido que escrevi para esta rodada, 40 ficavam sem a sugestão certa. Com as regras novas, são 4.
+De 55 mensagens curtas com um descuido que escrevi para esta rodada, 40 ficavam sem a sugestão certa. Com as regras novas eram 4; sem as duas que falharam na conferência, são 6.
 
 ## O que muda
 
@@ -16,14 +16,14 @@ De 55 mensagens curtas com um descuido que escrevi para esta rodada, 40 ficavam 
 
 | No texto | Sugestão | Tipo |
 |---|---|---|
-| **Agente** vai sair cedo. | A gente | `word_division` |
 | Chego amanhã **as** 8h. | às | `hour_crase` |
 | Ele anda por **ai**. | aí | `missing_accent` |
-| **Esta** tudo certo com a entrega. | Está | `esta_estar` |
 | **Segue** os arquivos da semana. | Seguem | `sent_plural` |
 | **Ola** Maria, tudo bem? **Abracos**. | Olá, Abraços | `misspelling` |
 
-O programa se cala onde a frase pode estar certa: "segundo a polícia, agente não estava armado", "a loja abre até as 22h", "eu peco por excesso", "Ola Toivonen marcou dois gols", "segue as regras da casa".
+"Agente vai sair cedo" e "Esta tudo certo com a entrega" estavam nesta tabela, falharam na conferência e ficaram fora.
+
+O programa se cala onde a frase pode estar certa: "a loja abre até as 22h", "eu peco por excesso", "Ola Toivonen marcou dois gols", "segue as regras da casa".
 
 Nos 2.402 textos inteiros já conhecidos, que alguém revisou antes de publicar, as regras deram dois avisos novos, os dois certos ("saindo por ai a processar cada pessoa").
 
@@ -67,6 +67,27 @@ Leio até **60** achados de cada tipo em cada conjunto, um por página, e só o 
 Os quatro erros: "marcado paras as 18 horas", uma variável de matemática ("e ai seu comprimento"), uma frase que discutia a palavra "agente" e "a afinação mais usada, chamada de natural, segue as notas". O programa agora se cala nos quatro casos. "Segue" só é apontado quando abre a frase, ou depois de uma saudação curta.
 
 A segunda tentativa (`--split second`) lê os outros dois terços das páginas, porque a primeira achou poucos casos dos tipos raros. Os critérios são os mesmos, com um a mais: o tipo que não tiver **nenhum** achado nem na segunda **sai**.
+
+## Resultado da segunda conferência: três tipos passaram, dois saíram
+
+6.000 frases curtas, 179 parágrafos e 1.500 frases em outras línguas, em textos que a primeira não usou.
+
+| | Errados | | |
+|---|---|---|---|
+| "as 8h" | 3 de 60 | 5% | passou |
+| "por ai", "e ai" | 4 de 60 | 7% | passou |
+| "segue os links" | 0 de 1 | — | passou pelo critério 2; na primeira, o único achado estava errado |
+| frase curta sozinha: acento e "Ola" | 0 de 3 | — | passou pelo critério 2, com medida muito pequena |
+| "agente vai" | 1 de 3 | — | falhou de novo: **saiu** |
+| "esta tudo certo" | 1 de 6 | — | falhou: **saiu** |
+| frases em outra língua com sugestão nova | 0 de 1.500 | | passou |
+| alcance sem acento nenhum: v0.77 e v0.78 | 473 e 528 de 1.000 | | passou |
+
+"Esta tudo certo" não teve achado na primeira conferência, e por isso esta foi a única leitura dele. Pelos critérios caberia outra tentativa, mas parágrafos de duas coletas só deram seis achados, e o errado ("Esta bem-sucedida insurreição") é frase comum em texto publicado. A regra antiga de `esta_estar` continua.
+
+Os erros dos tipos que ficaram: "ronda as 5 horas", "excede as 14 horas", "compreendiam as 20h", os nomes de letras "ae e ai", uma variável de matemática e dois casos duvidosos ("e ai estudar", "E ai Deus!"). O programa se cala agora em todos, menos em "e ai estudar". Isso foi corrigido depois da leitura, e por isso os números de cima não mudam.
+
+As 165 formas que o programa ainda oferece nesses textos, postas no lugar e comparadas com o texto de origem, não reprovaram nenhuma vez. Nenhum achado da v0.77 sumiu.
 
 ## O que isso não prova
 
