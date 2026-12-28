@@ -1351,7 +1351,7 @@ def _span_forms(issues: list[dict], src, out) -> list[dict]:
              and not result[k].get("actual_count" if result[k]["code"] == "span_missing" else "rewording")]
     if open_:
         there, here, home = stated_mod.Values(src.text), stated_mod.Values(out.text), src.text
-        for passage in {*otherlanguage.passages(src.text), *otherlanguage.dates(src.text)}:
+        for passage in sorted({*otherlanguage.passages(src.text), *otherlanguage.dates(src.text)}, key=lambda p: (-len(p), p)):   # v0.73: the longest first; a date inside a passage broke it up
             home = home.replace(passage, " " * len(passage))
         at_home = there if home == src.text else stated_mod.Values(home)
         for k in open_:

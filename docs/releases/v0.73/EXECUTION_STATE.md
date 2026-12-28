@@ -22,7 +22,7 @@
 
 ## Onde parou (28/12/2026)
 
-Plano congelado, regra por escrever. **Próximo passo:** ler as reescritas de desenvolvimento, escrever a regra em `compare.py`, os testes e o experimento `v073_opposites.py`.
+Regra escrita e conferência feita: os critérios 1, 2, 3 e 5 passaram (ver o plano). **Próximo passo:** soltar a v0.70, a v0.71 e a v0.72, trazer a v0.72 para cá, medir o tempo do `compare` com a máquina livre (critério 4), rodar a suíte e soltar.
 
 ## Estados
 

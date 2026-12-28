@@ -1,8 +1,14 @@
 """v0.73: a word put in the place of its opposite. The sentences are invented."""
+import os
+import subprocess
+import sys
 import unittest
+from pathlib import Path
 
 from voznativa.compare import compare
 from voznativa.opposites import _PAIRS, _forms, _table, turned
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def asked(before: str, after: str, **how) -> list[tuple[str, str]]:
@@ -41,9 +47,20 @@ class Opposites(unittest.TestCase):
         self.assertEqual([], asked("A placa dizia “rua segura à noite” na ponte.", "A placa dizia “rua perigosa à noite” na ponte."))
 
     def test_control_a_longer_word_is_not_always_the_denial(self):
-        for before, after in (("O valor posto na conta subiu.", "O valor imposto na conta subiu."), ("O grupo formado na vila saiu.", "O grupo informado na vila saiu.")):
+        for before, after in (("O valor posto na conta subiu.", "O valor imposto na conta subiu."), ("O grupo formado na vila saiu.", "O grupo informado na vila saiu."),
+                              ("As contas aparecerão na vila.", "As contas iaparecerão na vila.")):
             with self.subTest(after):
                 self.assertEqual([], turned(before, after))
+
+    def test_the_message_does_not_depend_on_the_order_of_a_set(self):
+        """A date in English inside an English passage: blanked before the passage, it left the passage in the text of the source."""
+        source = ("O barco saiu do porto. Os dias foram frios.\nThe harbour was closed on January 15, 2025 for 5 days and the boats stayed there "
+                  "with the crew of the ship.\nO porto abriu 5 vezes. Dias depois, fechou.")
+        code = ("import sys, json; from voznativa.compare import compare; "
+                "print(json.dumps(compare(sys.argv[1], sys.argv[2], omission_allowed=True)['issues'], sort_keys=True))")
+        said = {subprocess.run([sys.executable, "-c", code, source, "O porto ficou fechado por 5 dias."], capture_output=True, text=True, check=True,
+                               cwd=ROOT, env={**os.environ, "PYTHONHASHSEED": str(seed)}).stdout for seed in range(5)}
+        self.assertEqual(1, len(said))
 
     def test_the_list_is_well_written(self):
         self.assertEqual(["rico", "ricos", "rica", "ricas"], sorted(_forms("ric[oa]s?"), key=["rico", "ricos", "rica", "ricas"].index))

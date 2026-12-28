@@ -145,7 +145,7 @@ def _denied(one: str, other: str) -> bool:
     """"legal" and "ilegal", "suficiente" and "insuficiente"."""
     short, long = sorted((one, other), key=len)
     return len(short) >= 5 and long.endswith(short) and bool(_PREFIX.fullmatch(long[:-len(short)]) or long[:-len(short)] in
-                                                             {"in", "im", "ir", "i", "des"}) and not _NO_DENIAL.match(long)
+                                                             {"in", "im", "ir", "des"} or long[0] == "i" and long[1:] == short and short[0] in "lmn") and not _NO_DENIAL.match(long)
 
 
 _folded = lru_cache(maxsize=1 << 15)(fold)
@@ -230,7 +230,7 @@ class Source:
     def may_be_turned(self, sentence: str) -> bool:
         """Whether a word of the sentence is the opposite of one of the original."""
         return any((n, 1 - side) in self.sides for _, w in _read(sentence) for n, side, _ in _sides(w)) or any(
-            len(w) >= 5 and (any(p + w in self.words for p in ("in", "im", "ir", "i", "des")) or _PREFIX.match(w) and any(
+            len(w) >= 5 and (any(p + w in self.words for p in ("in", "im", "ir", "des", *"i" * (w[0] in "lmn"))) or _PREFIX.match(w) and any(
                 w[k:] in self.words for k in (1, 2, 3))) for _, w in _read(sentence))
 
     def has_it_there(self, word: str, sentence: str) -> bool:

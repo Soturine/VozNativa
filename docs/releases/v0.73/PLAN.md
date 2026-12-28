@@ -46,6 +46,21 @@ Em cada texto da conferência troco uma palavra da lista pela oposta, sorteada, 
 
 Se o critério 1 ou o 3 falhar, corrijo a causa e há uma segunda tentativa, com textos novos. Se falhar de novo, a regra sai.
 
+## A conferência
+
+Feita em 28/12, com o código do commit `0e12ef1`: 2.059 pares.
+
+| Critério | Limite | Resultado |
+|---|---|---|
+| 1. Pergunta nova em reescrita que diz o mesmo | 10 textos | **2 textos**, as duas perguntas erradas |
+| 2. Texto que passa a falhar | 0 | **0** |
+| 3. Trocas plantadas apontadas | 85% | **1.434 de 1.609, ou 89,1%** (a v0.72 aponta 493, ou 30,6%) |
+| 5. Avisos da v0.72 que somem | 0 | **0**; em 3 textos a mensagem de um aviso mudou, por outra causa |
+
+**Os 3 textos.** O aviso sobre "5 dias" alternava entre duas mensagens, com o mesmo código e a mesma gravidade. A v0.72 sozinha também alterna, de uma execução para outra: o `compare` apagava os trechos em outra língua na ordem de um conjunto do Python, que muda a cada execução. Quando uma data em inglês ficava dentro de um trecho em inglês, a ordem decidia a resposta. Agora o trecho mais longo sai primeiro. Em 2.559 pares lidos três vezes, com ordens diferentes, esses eram os únicos três que mudavam.
+
+**Correção depois da conferência.** Uma das duas perguntas erradas vinha de um erro de digitação, um "i" colado antes do verbo, lido como negação. O "i" só nega antes de "l", "m" e "n" ("ilegal", "imoral").
+
 ## O que isso não prova
 
 - Só os pares da lista são vistos. A troca plantada usa a mesma lista: mede se a regra acha o lugar, não se a lista basta.
