@@ -12,7 +12,7 @@ from functools import lru_cache
 
 from .text import fold, stem
 
-# One pair a line, without accents: every form of a word is a regular expression. "~" marks the pairs that say the same when the sides trade
+# One pair a line, without accents: ``_forms`` spells out every form of a word. "~" marks the pairs that say the same when the sides trade
 # ("A é maior que B", "B é menor que A"): they need the same word after them.
 _PAIRS = """
 afavorde|favorave(l|is)|favoravelmente = contra|contrari[oa]s?|desfavorave(l|is)|contrariamente
@@ -20,7 +20,7 @@ culpad[oa]s? = inocentes?
 condena(d[oa]s?|r|ram|m)?|condenou|condenac(ao|oes) = absolv(id[oa]s?|er|eram|eu|e|em)|absolvic(ao|oes)
 bem = mal
 ~mais = menos
-~muit[oa]s? = pouc[oa]s?
+muit[oa]s? = pouc[oa]s?
 alt[oa]s? = baix[oa]s?
 faci(l|eis)|facilmente = dific(il|eis)|dificilmente
 facilidades? = dificuldades?
@@ -102,19 +102,43 @@ _SMALL = frozenset("a o as os um uma uns umas de do da dos das em no na nos nas 
                    "foi e era sao foram ser esta estava ficou seu sua seus suas ele ela eles elas isso este esta esse essa como ja mais muito".split())
 
 
+def _forms(pattern: str) -> list[str]:
+    """Every word that a pattern of the list stands for: "ric[oa]s?" is "rico", "ricos", "rica", "ricas"."""
+    whole, out, k = [], [""], 0
+    while k < len(pattern):
+        c, k = pattern[k], k + 1
+        if c == "|":
+            whole, out = whole + out, [""]
+            continue
+        if c == "(":
+            depth, start = 1, k
+            while depth:
+                depth, k = depth + {"(": 1, ")": -1}.get(pattern[k], 0), k + 1
+            part = _forms(pattern[start:k - 1])
+        elif c == "[":
+            end = pattern.index("]", k)
+            part, k = list(pattern[k:end]), end + 1
+        else:
+            part = [c]
+        if pattern[k:k + 1] == "?":
+            part, k = [*part, ""], k + 1
+        out = [x + y for x in out for y in part]
+    return whole + out
+
+
 @lru_cache(maxsize=1)
-def _table() -> tuple[tuple[bool, re.Pattern, re.Pattern], ...]:
-    rows = []
-    for line in _PAIRS.strip().splitlines():
-        one, other = line.lstrip("~").split(" = ")
-        rows.append((line[0] == "~", re.compile(one), re.compile(other)))
-    return tuple(rows)
+def _table() -> dict[str, tuple[tuple[int, int, bool], ...]]:
+    """folded word -> (pair, which side, whether the sides may trade) for every pair it is in."""
+    found: dict[str, list] = {}
+    for n, line in enumerate(_PAIRS.strip().splitlines()):
+        for side, pattern in enumerate(line.lstrip("~").split(" = ")):
+            for word in dict.fromkeys(_forms(pattern)):
+                found.setdefault(word, []).append((n, side, line[0] == "~"))
+    return {w: tuple(v) for w, v in found.items()}
 
 
-@lru_cache(maxsize=1 << 15)
-def _sides(word: str) -> tuple[tuple[int, bool, bool], ...]:
-    """(pair, which side, whether the sides may trade) for every pair the folded word is in."""
-    return tuple((n, side, trade) for n, (trade, *both) in enumerate(_table()) for side, form in enumerate(both) if form.fullmatch(word))
+def _sides(word: str) -> tuple[tuple[int, int, bool], ...]:
+    return _table().get(word, ())
 
 
 def _denied(one: str, other: str) -> bool:
@@ -124,14 +148,19 @@ def _denied(one: str, other: str) -> bool:
                                                              {"in", "im", "ir", "i", "des"}) and not _NO_DENIAL.match(long)
 
 
+_folded = lru_cache(maxsize=1 << 15)(fold)
+
+
+@lru_cache(maxsize=256)
 def _read(sentence: str) -> list[tuple[str, str]]:
-    return [(m[0], fold(m[0])) for m in _WORD.finditer(_IN_FAVOUR.sub("afavorde ", sentence))]
+    """(word, folded word) of a sentence; not to be changed by who asks for it."""
+    return [(w, _folded(w)) for w in _WORD.findall(_IN_FAVOUR.sub("afavorde ", sentence) if "a" in sentence and ("favor" in sentence or "defesa" in sentence) else sentence)]
 
 
-def _near(row: list[tuple[str, str]], at: int, step: int) -> list[str]:
-    """The stems of the two words of content nearest to ``at`` on one side."""
+def _near(row: list[tuple[str, str]], at: int, step: int, many: int = 2) -> list[str]:
+    """The stems of the ``many`` words of content nearest to ``at`` on one side."""
     out, k = [], at + step
-    while 0 <= k < len(row) and len(out) < 2 and abs(k - at) <= 5:
+    while 0 <= k < len(row) and len(out) < many and abs(k - at) <= 1 + 2 * many:
         if row[k][1] not in _SMALL and row[k][1] not in _DENIAL:
             out.append(stem(row[k][1]))
         k += step
@@ -148,18 +177,17 @@ def _denials(row: list[tuple[str, str]], at: int) -> int:
 
 
 def _sides_traded(one, i: int, two, j: int) -> bool:
-    """"Ana chegou antes de Rui" -> "Rui chegou depois de Ana": what came after comes before now."""
-    content = lambda row, span: {stem(row[k][1]) for k in span if row[k][1] not in _SMALL}
-    first, last = content(one, range(i)), content(one, range(i + 1, len(one)))
-    first_too, last_too = content(two, range(j)), content(two, range(j + 1, len(two)))
-    return bool(last_too & (first - last) - first_too or first_too & (last - first) - last_too)
+    """"Ana chegou antes de Rui" -> "Rui chegou depois de Ana": what was before is after now, and the other way round."""
+    before, after = ({stem(w) for _, w in part if w not in _SMALL} for part in (one[:i], one[i + 1:]))
+    return bool(set(_near(two, j, 1)) & (before - after) and set(_near(two, j, -1)) & (after - before))
 
 
 def _same_place(one, i: int, two, j: int, pair, loose: bool) -> bool:
     """Whether the words beside the two places are the same; ``loose`` when nobody said that the sentences are the same one."""
     if {one[i][1], two[j][1]} & {"antes", "depois"} and _governs(one, i) != _governs(two, j):
         return False
-    left, left_too, right, right_too = _near(one, i, -1), _near(two, j, -1), _near(one, i, 1), _near(two, j, 1)
+    many = 4 if loose else 2
+    left, left_too, right, right_too = (_near(row, at, step, many) for step in (-1, 1) for row, at in ((one, i), (two, j)))
     shared = len(set(left) & set(left_too)) + len(set(right) & set(right_too))
     if not shared or pair and pair[2] and _sides_traded(one, i, two, j):
         return False

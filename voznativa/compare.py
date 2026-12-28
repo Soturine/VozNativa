@@ -2866,26 +2866,23 @@ _SAYS_IT_TURNED = {"polarity_flipped", "claim_denied", "denial_dropped", "compar
 
 
 def _opposite_issues(src, out, alignment, issues) -> list[dict]:
-    """v0.73: a word in the place of its opposite, outside quotations and where nothing said so yet. A sentence with no pair is read
-    against the ones of the source that share most of its words."""
+    """v0.73: a word in the place of its opposite, outside the quotations of the candidate and where nothing said so yet. What the pair of
+    the sentence does not show is looked for in the sentences of the source that share most of its words, quotations included."""
     said = {(i.get("location") or {}).get("candidate_sentence") for i in issues if i["code"] in _SAYS_IT_TURNED}
     paired = {j: i for i, j, sim in alignment if j is not None and sim >= ALIGN_MIN_SIMILARITY}
-    source = opposites.Source("\n".join(ledger_mod.prose(e) for e in src.entries))
-    found = []
+    texts = [e.sentence.text for e in src.entries]
+    source, written, stems, found = opposites.Source("\n".join(texts)), set(texts), None, []
     for j, entry in enumerate(out.entries):
-        text = entry.sentence.text
-        if text in said or not entry.stems or not source.may_be_turned(ledger_mod.prose(entry)):
+        text, prose = entry.sentence.text, ledger_mod.prose(entry)
+        if text in said or text in written or not entry.stems or not source.may_be_turned(prose):
             continue
-        mine = set(entry.stems)
-        near = [paired[j]] if j in paired else sorted((i for i, e in enumerate(src.entries) if len(mine & set(e.stems)) >= 2),
-                                                      key=lambda i: -len(mine & set(src.entries[i].stems)))[:3]
-        if any(src.entries[i].sentence.text == text for i in near):
-            continue
-        for i in near:
-            pairs = [p for p in opposites.turned(ledger_mod.prose(src.entries[i]), ledger_mod.prose(entry), loose=j not in paired)
-                     if not source.has_it_there(p[1], ledger_mod.prose(entry))]
+        stems = stems or [set(content_stems(t)) for t in texts]
+        mine = set(content_stems(prose))
+        near = sorted((i for i, those in enumerate(stems) if len(mine & those) >= 2), key=lambda i: -len(mine & stems[i]))[:3]
+        for i, loose in ([(paired[j], False)] if j in paired else []) + [(i, True) for i in near]:
+            pairs = [p for p in opposites.turned(texts[i], prose, loose) if not source.has_it_there(p[1], prose)]
             found += [_issue("opposite_word", "major", f"'{before}' gave place to its opposite '{after}'", before=before, after=after,
-                             location={"source_sentence": src.entries[i].sentence.text, "candidate_sentence": text}) for before, after in pairs]
+                             location={"source_sentence": texts[i], "candidate_sentence": text}) for before, after in pairs]
             if pairs:
                 break
     return found
