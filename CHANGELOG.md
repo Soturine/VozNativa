@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.78.0rc1 — release candidate (2026-12-28; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.78/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `diagnose` points out the missing accent in a single sentence given alone ("Ele nao veio."), when it ends with a full stop, "!" or "?" and every other word is known Portuguese.
+- It suggests "às" in "chego as 8h", "Seguem" in "Segue os links" and "Olá" in "Ola Maria", and points out "por ai".
+- Nothing is corrected by itself. A missing accent is a note, as in 0.76: the message says the right form, and there is no fix to apply.
+
+### Measured
+- In new text, on the second reading: "as 8h" 3 wrong of 60, "por ai" and "e ai" 4 of 60, "segue os links" 0 of 1, short sentences 0 of 3.
+- No new suggestion on 1,500 sentences in six other languages.
+- Of 1,000 short sentences stripped of every accent, 528 get a warning (473 in 0.77).
+- Of 165 offered forms, `compare` rejects none outside quotations.
+
+### Tried and left out
+- "Agente vai" (1 wrong of 5, then 1 of 3) and "Esta tudo certo" (1 of 6).
+
+### Known limits
+- A sentence with no final punctuation still gets no accent warning.
+
 ## 0.77.0rc1 — release candidate (2026-12-28; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.77/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

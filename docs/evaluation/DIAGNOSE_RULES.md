@@ -156,7 +156,7 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | `cujo_article` | 22 de 22 | 148 de 150 | [v0.66](../releases/v0.66/AUDIT.md) |
 | `future_subjunctive` | 22 de 22 | 6 de 8 | [v0.66](../releases/v0.66/AUDIT.md) |
 | `participle_number` | 20 de 20 | 141 de 150 | [v0.66](../releases/v0.66/AUDIT.md) |
-| `hour_crase` | 14 de 14 | **32 de 147**: só quando a frase mostra que se fala de horas | [v0.66](../releases/v0.66/AUDIT.md) |
+| `hour_crase` | 14 de 14; "chego as 8h" (v0.78), 57 de 60 | **32 de 147**: só quando a frase mostra que se fala de horas | [v0.66](../releases/v0.66/AUDIT.md), [v0.78](../releases/v0.78/PLAN.md) |
 | `entre_mim` | 7 de 7: medida pequena | não medido | [v0.66](../releases/v0.66/AUDIT.md) |
 | `short_participle` | 3 de 3: medida pequena | não medido | [v0.66](../releases/v0.66/AUDIT.md) |
 | `connective` | 78 de 80 | 97 de 150 (primeira versão da regra) | [v0.68](../releases/v0.68/PLAN.md) |
@@ -166,8 +166,8 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | `verb_first` | 23 de 25 | 10 de 15 (primeira versão da regra) | [v0.68](../releases/v0.68/PLAN.md) |
 | `pronoun_case` | 2 de 2: medida muito pequena | não medido | [v0.68](../releases/v0.68/PLAN.md) |
 | `hour_verb` | 1 de 1: medida muito pequena | não medido | [v0.68](../releases/v0.68/PLAN.md) |
-| `missing_accent` | 195 de 200 em parágrafos escolhidos; em textos inteiros, **51 de 60**: por isso é nota | 106 de 150 | [v0.69](../releases/v0.69/PLAN.md) |
-| `misspelling` | 128 de 133; palavras acrescentadas na v0.75, 58 de 58 | 91 de 150 | [v0.69](../releases/v0.69/PLAN.md) |
+| `missing_accent` | 195 de 200 em parágrafos escolhidos; em textos inteiros, **51 de 60**: por isso é nota; "por ai" e "e ai" (v0.78), 56 de 60 | 106 de 150 | [v0.69](../releases/v0.69/PLAN.md), [v0.78](../releases/v0.78/PLAN.md) |
+| `misspelling` | 128 de 133; palavras acrescentadas na v0.75, 58 de 58; "Ola" (v0.78), 2 de 2 | 91 de 150 | [v0.69](../releases/v0.69/PLAN.md), [v0.78](../releases/v0.78/PLAN.md) |
 | `pronoun_place` | 80 de 80 | 115 de 150 | [v0.70](../releases/v0.70/PLAN.md), [AUDIT](../releases/v0.70/AUDIT.md) |
 | `subject_comma` | 46 de 46 | 94 de 150 | [v0.70](../releases/v0.70/PLAN.md), [AUDIT](../releases/v0.70/AUDIT.md) |
 | `old_hyphen` | 79 de 80 | não medido | [v0.70](../releases/v0.70/PLAN.md) |
@@ -191,7 +191,7 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | `relative_preposition` | 68 de 71 | não medido | [v0.77](../releases/v0.77/PLAN.md) |
 | `whose_alone` | 28 de 29 | não medido | [v0.77](../releases/v0.77/PLAN.md) |
 | `same_plural` | 43 de 43 | não medido | [v0.77](../releases/v0.77/PLAN.md) |
-| `sent_plural` | 11 de 11, em duas leituras | não medido | [v0.77](../releases/v0.77/PLAN.md) |
+| `sent_plural` | 11 de 11, em duas leituras; "segue os links" (v0.78), 1 de 1 na segunda leitura e nenhum de 1 na primeira | não medido | [v0.77](../releases/v0.77/PLAN.md), [v0.78](../releases/v0.78/PLAN.md) |
 | `vir_form` | 5 de 5: medida pequena | não medido | [v0.77](../releases/v0.77/PLAN.md) |
 | `number_clash` | 76 de 80; em textos inteiros, **12 de 14**: por isso é nota | 137 de 150 | [v0.64](../releases/v0.64/AUDIT.md), [v0.71](../releases/v0.71/PLAN.md) |
 | `passive_agreement` | 29 de 31 | 24 de 27 | [v0.64](../releases/v0.64/AUDIT.md) |

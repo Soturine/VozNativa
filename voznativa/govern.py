@@ -76,6 +76,30 @@ _PAST = re.compile(r"(?<![\w-])(?:[^\W\d_]{2,}(?:ei|ou|eu|iu|aram|eram|iram|ava|
 _NOT_AGO = re.compile(r"(?<![\w-])(?:daqui|daki|dali|dela|dele|devido|graças|quanto|relação|restrit\w+|limitad\w+|reduzid\w+|equival\w+|correspond\w+|igual|referentes?|relativ\w+|junto|até|d.aqui|dedic\w+|frente|respeito|inferior|superior|refer\w+|lev\w+|resum\w+|sujeit\w+)\s+(?:\w+\s+)?$", re.I)
 
 
+# v0.78: how people write in messages. "Agente vai" and "Esta tudo certo" were tried twice and are out: "agente pode ser sinônimo de", "Esta bem-sucedida campanha"
+_AT_THE_HOUR = re.compile(r"(?P<before>[^\W_]+)(?P<gap>,?\s+)(?P<at>as)\s+(?:\d{1,2}(?:h(?:oras?)?(?:\d\d)?(?:min)?|:\d\d(?:\s*h)?)|\d{1,2}\s+horas)\s*(?=[.,;!?)]|$)", re.I)
+_NO_ACCENT_THERE = frozenset("é sao será até ate para paras pra após desde entre e ou todas das nas durante sobre contra por com sem antes depois às são eram foram só apenas de do da quase próximas primeiras últimas pelas perante ante ronda rondam excede excedem supera superam ultrapassa ultrapassam atinge atingem completa completou soma somam dura duram".split())
+_THERE = re.compile(r"(?<![\w-])(?P<before>por|e|até|daqui|dali)\s+(?P<at>(?-i:ai))(?![\w-])(?!!|\s+(?:de|d[aeo]s?|daquel[ea]s?|meu|seu|sua|que|jesus|deus|minha|para(?=\s+\w\s*=))\b)(?!\s*,?\s*ai\b)", re.I)
+_HERE_ARE = re.compile(r"(?:^\W*(?:[^\W\d_]+\s+){0,3}[^\W\d_]+[,!]\s|^|(?<=[.!?]\s))(?P<at>[Ss]egue)\s+(?=(?:os|as)\s+(?:arquivos|documentos|fotos|links|dados|comprovantes|anexos|informações|imagens|planilhas|relatórios|notas|fontes|datas|horários|orientações|instruções|respostas|contatos|boletos|recibos|referências|perguntas)\b)")
+
+
+def _in_messages(text: str, have: set[str]) -> list:
+    out = []
+    if "as" in have:
+        for m in _AT_THE_HOUR.finditer(text):
+            if m["before"].lower() not in _NO_ACCENT_THERE and not m["before"].lower().startswith("compreend") and not (m["before"].endswith("r") and "horas" in m[0]) and not re.search(r"\bdas\s+\d[^.;]{0,12}$", text[:m.start("at")], re.I):
+                out.append(("hour_crase", *m.span("at"), "the hour takes 'às'", _cased("às", m["at"])))
+    if "ai" in have:
+        for m in _THERE.finditer(text):
+            if re.search(r"\b(?:ae|ei|au)\s+$", text[max(0, m.start() - 4):m.start()]):
+                continue                                        # "as vogais escritas ae e ai"
+            out.append(("missing_accent", *m.span("at"), "the place is 'aí'; 'ai' is a cry", _cased("aí", m["at"])))
+    if "segue" in have:
+        for m in _HERE_ARE.finditer(text):
+            out.append(("sent_plural", *m.span("at"), "what is sent is plural", _cased("seguem", m["at"])))
+    return out
+
+
 def _asked(text: str) -> list[re.Match]:
     return [m for m in _WHY_ASKED.finditer(text) if not (_NOT_BECAUSE.match(text, m.end("at")) or m["at"].istitle()        # a title: "Se Não Sabe Porque É Que Pergunta"
                                                          or m["not"] and _NEVER_ASKED.match(text, m.end("at")) or _EASY.search(text[:m.start()]) or m["want"] and _WILL_NOT.search(text[:m.start()]))]        # "não posso explicar porque é segredo"
@@ -135,6 +159,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         for m in _COME.finditer(text):
             if m["at"] == "vim" and not _WHERE_FROM.search(text[:m.start()]):
                 out.append(("vir_form", *m.span("at"), "after another verb it is 'vir'; 'vim' is 'eu vim'", "vir"))
+    out += _in_messages(text, have)
     if have & {"mesmo", "mesma", "próprio", "própria", "outro", "outra", "último", "última"}:
         for m in (*_SAME.finditer(text), *_SAME_ALONE.finditer(text)):
             hers, alone = text[m.start():m.start("at")].rstrip().lower().endswith(("as", "às")), "det" in m.groupdict()
