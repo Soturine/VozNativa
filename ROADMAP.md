@@ -313,6 +313,11 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.74.0 — release candidate `0.74.0rc1` (`docs/releases/v0.74/`): "quanto a história do bairro", "fica há 20 km daqui", "e tão pouco avisou" e "foi entregado" passam a ser apontados
+- [x] A crase que falta em "quanto a história do bairro" e "fomos a praia"
+- [x] "fica há 20 km", "e tão pouco avisou", "foi entregado"
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.73.0 — release candidate `0.73.0rc1` (`docs/releases/v0.73/`): o verificador pergunta quando uma palavra dá lugar à oposta: "a favor" por "contra", "culpado" por "inocente"
 - [x] perguntar quando uma palavra dá lugar à oposta
 - [x] a mesma entrada dá sempre a mesma mensagem

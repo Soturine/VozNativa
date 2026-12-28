@@ -86,6 +86,10 @@ Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o 
 | `it_was_me` | Não foi eu que abri a porta. | suggest | suggest | suggest | preserve |
 | `missing_de` | Escolha os livros que você gosta. | suggest | suggest | suggest | preserve |
 | `half_adverb` | A sala ficou meia escura. | suggest | suggest | suggest | preserve |
+| `singular_crase` | Quanto a história do Brasil, falta muito. | suggest | suggest | suggest | preserve |
+| `distance_a` | A vila fica há 20 km da capital. | suggest | suggest | suggest | preserve |
+| `tampouco` | Ele não veio, e tão pouco avisou. | suggest | suggest | suggest | preserve |
+| `long_participle` | O prêmio foi entregado ontem. | suggest | suggest | suggest | preserve |
 | `self_agreement` | Ela mesmo fez o bolo. | suggest | suggest | suggest | preserve |
 | `pleonasm` | Ele subiu para cima e dormiu. | suggest | suggest | suggest | preserve |
 | `subject_comma` | O dono da padaria, chegou cedo. | suggest | suggest | suggest | preserve |
