@@ -35,7 +35,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from .oldspelling import _is_known
-from . import commas, concord, crase, forms, hyphens, mixups, nearwords, oldspelling, placement, slips, spelling, usage
+from . import commas, concord, crase, forms, govern, hyphens, mixups, nearwords, oldspelling, placement, slips, spelling, usage
 
 SCHEMA_VERSION = 2   # v0.10 CP4: every diagnostic also has ``status`` and ``recommend_edit``
 CLASSES = ("formal_error", "possible_contextual_error", "internal_contradiction", "source_mismatch",
@@ -445,6 +445,10 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
         foreign = foreign_passages(text) if out else []
         out = [d for d in out if not any(p["start"] <= d["start"] < p["end"] for p in foreign)]
     out = [_only_a_note(d) if d["type"] in _NOTES and d["severity"] == "minor" and d["action"] != "preserve" else d for d in _kept_in_quotations(text, _beside_a_doubled_word(out, text))]
+    seen_at = {}
+    for d in out:                                                           # v0.77: "terminou a muito tempo", which two rules know
+        seen_at.setdefault((d["type"], d["start"], d["end"], d.get("fix")), d)
+    out = list(seen_at.values())
     out += _tense_mix(text, artistic)
     grounding = _grounding(text, facts, context)
     out += grounding["diagnostics"]
@@ -606,14 +610,15 @@ _OLD_NEAR = 1500                                                                
 # What is a slip today and was how one wrote before the reforms
 _OF_OLD_BOOKS = frozenset({"fixed_expression", "tras_traz", "word_division", "word_form", "male_crase", "why_form", "onde_aonde", "look_alike", "singular_accent",
                            "near_word", "connective", "haver_modal", "verb_first", "number_noun",
-                           "written_apart", "old_hyphen", "pronoun_place", "self_agreement", "subject_comma", "half_adverb", "time_where", "singular_crase", "tampouco", "long_participle", "thousand_gender", "subjunctive"})
+                           "written_apart", "old_hyphen", "pronoun_place", "self_agreement", "subject_comma", "half_adverb", "time_where", "singular_crase", "tampouco", "long_participle", "thousand_gender", "subjunctive", "relative_preposition", "whose_alone", "same_plural"})
 
 
 # v0.70: the forms of these kinds are read by ``compare`` before anybody sees them. Mending the reading case by case left one form in
 # 7,400 that ``compare`` took for another number, another name or a path ("semi-duplicados", "pré-/pós processador")
 _READ_BEFORE_OFFERING = frozenset({"written_apart", "old_hyphen", "pronoun_place", "verb_form", "subject_verb", "self_agreement", "pleonasm", "subject_comma",
                                   "singular_crase", "distance_a", "tampouco", "long_participle",
-                                  "owner_number", "bastante_plural", "thousand_gender", "subjunctive"})
+                                  "owner_number", "bastante_plural", "thousand_gender", "subjunctive",
+                                  "relative_preposition", "vir_form", "same_plural", "whose_alone", "sent_plural"})
 
 
 def _reads_the_same(sentence: str, start: int, end: int, fix: str) -> bool:
@@ -1324,13 +1329,15 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
         for m in _ONE_VERB.finditer(s.text):
             hint("verb_agreement", m.start("verb"), m.end("verb"), f"'{m.group(0)}': the verb agrees with what exists",
                  (lambda w: w.capitalize() if m.group("verb")[0].isupper() else w)(_THEY_EXIST[m.group("verb").lower()]))
-        for kind, start, end, message, fix in (*slips.find(s.text), *mixups.find(s.text), *forms.find(s.text), *nearwords.find(s.text), *hyphens.find(s.text), *placement.find(s.text), *commas.find(s.text), *usage.find(s.text), *crase.find(s.text), *concord.find(s.text)):
+        for kind, start, end, message, fix in (*slips.find(s.text), *mixups.find(s.text), *forms.find(s.text), *nearwords.find(s.text), *hyphens.find(s.text), *placement.find(s.text), *commas.find(s.text), *usage.find(s.text), *crase.find(s.text), *concord.find(s.text), *govern.find(s.text)):
             if kind in _OF_OLD_BOOKS and _old_spelling_near(text, s.start + start):
                 continue                                                    # "afim de ver", "olhou para traz": how old books wrote them
             if kind == "pronoun_place" and "does not open" in message and _inside_a_quotation(text, s.start + start):
                 continue                                                    # "Me ajudou", somebody said
             if kind in ("subject_verb", "verb_form") and any(d["start"] < s.start + end and s.start + start < d["end"] for d in out):
                 continue                                                    # an older rule already says it
+            if kind == "same_plural" and fix:                               # v0.77: the note without a form gives way to the form
+                out[:] = [d for d in out if not (d["type"] == "plural_agreement" and d["start"] < s.start + end and s.start + start < d["end"])]
             if kind in ("near_word", "number_noun"):
                 same = [d for d in out if d["start"] == s.start + start and d["end"] == s.start + end]
                 if same:                                                    # "risco eminente", "alguns trecho": an older rule says it already

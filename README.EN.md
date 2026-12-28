@@ -85,6 +85,7 @@ Each version fixes its plan and criteria before the change and is tested **once*
 
 | Measured on new text | Before | After | Version |
 |---|---|---|---|
+| right findings of "não sei porque", "a cidade que eu moro", "os mesmo critérios" and "cuja foi premiada" | none before | 228 of 238 | [0.77](docs/releases/v0.77/AUDIT.md) |
 | right findings of "sua mensagens", "bastante pessoas", "embora ele é" and "as milhares" | none before | 219 of 225 | [0.75](docs/releases/v0.75/AUDIT.md) |
 | right findings of "quanto a história do bairro", "há 20 km", "tão pouco" and "foi entregado" | none before | 170 of 177 | [0.74](docs/releases/v0.74/AUDIT.md) |
 | a word traded for its opposite in a rewrite, and pointed at | 493 of 1,609 | 1,434 of 1,609 | [0.73](docs/releases/v0.73/AUDIT.md) |

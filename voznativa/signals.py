@@ -293,6 +293,12 @@ def _sentence_initial(text: str, tokens: list, i: int) -> bool:
     return i == 0
 
 
+@lru_cache(maxsize=64)
+def _told_questions(text: str) -> frozenset[int]:
+    from .govern import asked_reasons
+    return frozenset(asked_reasons(text))
+
+
 _ASKS_WHY = re.compile(r"[^.!?\n]*\?")
 
 
@@ -307,6 +313,8 @@ def _other_reading(text: str, tokens: list, folded: list[str], i: int) -> bool:
         # v0.66: "você saiu porque?" and "Porque a loja fechou?" ask for a cause; they do not state one
         if _sentence_initial(text, tokens, i) or text[:tokens[i][1]].rstrip()[-1:] == ":" or text[tokens[i][2]:].lstrip()[:1] == "?":
             return True
+    if word == "porque" and tokens[i][1] in _told_questions(text):
+        return True                                             # v0.77: "não sei porque a loja fechou", which is "por que"
     prev = folded[i - 1] if i and not _sentence_initial(text, tokens, i) else None
     nxt = folded[i + 1] if i + 1 < len(folded) else None
     if word == "estima" and (prev == "auto" or prev in h.get("determiners", ())):
