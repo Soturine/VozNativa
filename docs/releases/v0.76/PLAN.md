@@ -40,6 +40,40 @@ Conta como **falso** o aviso em que o texto está certo como está, ou em que o 
 
 Se o critério 1 passar, os documentos podem dizer o número medido como resultado dentro do limite, com o intervalo de 95%. Se reprovar, os limites trazem o número medido, como na v0.71, e a causa mais comum é corrigida sem nova afirmação.
 
+## Resultado: reprovou
+
+1.079 textos inteiros, 1.090.291 palavras. O programa deu 460 avisos, e li todos.
+
+| Critério | Limite | Resultado | |
+|---|---|---|---|
+| 1. avisos falsos | 8%; 0,4 por 10 mil palavras | **12,6%** (58 de 460, intervalo de 95% de 9,9% a 16,0%); 0,53 por 10 mil | **reprovou** |
+| 2. correção automática errada | zero | zero, em 2 | passou |
+| 3. tipo com dez avisos ou mais | 10% de falsos | seis tipos acima | **reprovou** |
+| 4. avisos da v0.71 que somem | 10% podiam ter ficado | nenhum aviso sumiu | passou |
+
+O número da v0.71, 8,4%, era otimista: quem mede de novo em textos novos encontra 12,6%. Este é o número que os documentos passam a dizer.
+
+Os tipos acima de 10%:
+
+| Tipo | Falsos | A causa |
+|---|---|---|
+| `repeated_sentence` (nota) | 12 de 13 | passos de um método, refrão, o aviso que fecha cada página |
+| `repeated_word` | 6 de 24 | a letra de uma canção só de vogais, uma fórmula |
+| `number_clash` (nota) | 5 de 25 | "do logos", "whats app", frases em inglês |
+| `singular_crase` | 2 de 12 | "com serenidade e respeito a decisão", "como ponto de referência a" |
+| `missing_accent` | 11 de 75 | seis vezes o código "[ja]", de japonês, num artigo só; texto do século XVIII citado |
+| `plural_agreement` (nota) | 4 de 30 | "uns aos outros melhor", "diversos cultural, política e socialmente" |
+
+Corrigi as causas desses tipos e também "caso o façam estão", "foi/foram mencionado(s)", "nos DE das", "esta seção de análise", "faz a auto-critica" e o artigo de 7 mil palavras que virava "texto antigo" por citar "quasi" e "cousa". A frase repetida agora só vira nota quando está perto da outra (até quatro frases), ou quando é um parágrafo inteiro, próximo ou de 40 palavras ou mais.
+
+Relidos com as correções, esses mesmos textos ficam com 13 dos 58 avisos falsos e perdem 1 dos 402 certos. Isso não mede nada: as correções foram feitas olhando para eles.
+
+## Segunda leitura
+
+`v071_build_published_corpora.py <estrato> fourth` continua os sorteios: mais 300 reportagens, 480 notícias e 90 artigos. Discursos não há mais. Leio todos os avisos dos três tipos que passaram do limite e ainda oferecem uma forma: `missing_accent`, `repeated_word` e `singular_crase`. Cada um tem de ficar em **10%** de falsos ou menos. O que passar disso vira nota.
+
+Como o plano mandava, o critério 1 **não** ganha segunda tentativa: nenhum documento dirá que os avisos falsos ficaram abaixo de 12,6%.
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Os textos são publicados, e por isso têm poucos descuidos: a conta não diz quantos avisos falsos saem num rascunho de estudante, nem quantos descuidos passam calados.

@@ -226,6 +226,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         add("verb_government", m, "one prefers a thing 'a' another, not 'do que' another", None, group)      # the form offered failed twice: "ao jogo do que a casa", "do que a Zengui"
     for m in seen(_DONE_ONE, "foram ", "serão ", "eram ", "sejam ", "seriam ", "fossem ", "estão ", "estavam ", "são "):
         word, after, lone = m["at"], text[m.end():], m["be"].lower().startswith("est")
+        if after.startswith("("):
+            continue                                            # v0.76: "foi/foram mencionado(s)"
         if m["be"] == "Serão" and re.search(r"\w\s+$", text[:m.start()]) or word in _NOT_DONE or re.match(r"\s+(?:e|a|ou)\s+[a-zà-ú]+mente\b", after) or not _from_a_verb(word):
             continue                                            # "Grande Serão organizado pela rádio", "são moderada a fortemente"
         if word == "assado" and re.search(r"\bassim\b", text[:m.start()], re.I):

@@ -13,10 +13,11 @@ The earlier sets were passages chosen for a rule. These are whole texts, drawn w
 The script prints counts only: nobody reads a text before the plan that uses it is committed. Text goes to
 ``~/.voznativa/published-v071/<stratum>.jsonl``; the repository gets the manifests in ``evals/v071/``.
 
-    python scripts/v071_build_published_corpora.py voices|science|speech|news [second|third]
+    python scripts/v071_build_published_corpora.py voices|science|speech|news [second|third|fourth]
 
 ``second`` draws the texts that follow those in the same shuffled lists, for the second conference: ``~/.voznativa/published-v071-second/`` and the
-manifests ``evals/v071/<STRATUM>_SECOND_MANIFEST.json``. ``third`` goes on from there, for the measure of v0.76: ``~/.voznativa/published-v076/`` and ``evals/v076/``.
+manifests ``evals/v071/<STRATUM>_SECOND_MANIFEST.json``. ``third`` goes on from there, for the measure of v0.76: ``~/.voznativa/published-v076/`` and ``evals/v076/``; ``fourth`` is its second reading
+(``published-v076-second/``, ``evals/v076/<STRATUM>_SECOND_MANIFEST.json``), with no speeches: the third draw took the last of them.
 """
 from __future__ import annotations
 
@@ -42,11 +43,11 @@ import v028_build_conference_corpora as v028
 HOME = Path("~/.voznativa").expanduser()
 OUT, MANIFESTS = HOME / "published-v071", ROOT / "evals" / "v071"
 SEED, VOICES, ARTICLES, NEWS = 71, 300, 90, 480
-DRAW = next((n for n, word in ((2, "third"), (1, "second")) if word in sys.argv[2:]), 0)
-OUT, MANIFESTS = [(OUT, MANIFESTS), (HOME / "published-v071-second", MANIFESTS), (HOME / "published-v076", ROOT / "evals" / "v076")][DRAW]
-NAME = "{}_SECOND_MANIFEST.json" if DRAW == 1 else "{}_MANIFEST.json"
-WORD = ("", " second", " third")[DRAW]
-BEFORE = [ROOT / "evals" / "v071" / name for name in ("{}_MANIFEST.json", "{}_SECOND_MANIFEST.json")][:DRAW]          # what the draws before this one kept
+DRAW = next((n for n, word in ((3, "fourth"), (2, "third"), (1, "second")) if word in sys.argv[2:]), 0)
+OUT, MANIFESTS = [(OUT, MANIFESTS), (HOME / "published-v071-second", MANIFESTS), (HOME / "published-v076", ROOT / "evals" / "v076"), (HOME / "published-v076-second", ROOT / "evals" / "v076")][DRAW]
+NAME = "{}_SECOND_MANIFEST.json" if DRAW in (1, 3) else "{}_MANIFEST.json"
+WORD = ("", " second", " third", " fourth")[DRAW]
+BEFORE = [ROOT / "evals" / name for name in ("v071/{}_MANIFEST.json", "v071/{}_SECOND_MANIFEST.json", "v076/{}_MANIFEST.json")][:DRAW]          # what the draws before this one kept
 SCIENCE_WINDOW, SPEECH_YEARS, PER_PERSON, MIN_WORDS = ("2026-01-01", "2026-11-30"), (2025, 2026), 2, 150
 
 
@@ -83,7 +84,7 @@ def build_voices() -> dict:
     for a in pool:
         text = v028._paragraphs(a["content"]["rendered"])
         if len(text.split()) >= MIN_WORDS:
-            rows.append({"id": f"p{'vwx'[DRAW]}-{len(rows) + 1:04d}", "url": a["link"], "title": html.unescape(a["title"]["rendered"]), "text": text})
+            rows.append({"id": f"p{'vwxy'[DRAW]}-{len(rows) + 1:04d}", "url": a["link"], "title": html.unescape(a["title"]["rendered"]), "text": text})
         if len(rows) == VOICES:
             break
     return _save("voices", rows, "globalvoices-pt", "CC-BY-3.0", "Global Voices em Português and its authors and translators, https://pt.globalvoices.org (CC BY 3.0)", pool=len(pool))
@@ -127,7 +128,7 @@ def build_science() -> dict:
         if d["skip"] or (d["doi"] or "").lower() in used:
             skipped[d["skip"] or "used"] = skipped.get(d["skip"] or "used", 0) + 1
             continue
-        rows.append({"id": f"p{'stu'[DRAW]}-{len(rows) + 1:04d}", "pid": code, "doi": d["doi"], "url": d["url"], "license": f"CC-BY-{d['version']}", "text": d["text"]})
+        rows.append({"id": f"p{'stua'[DRAW]}-{len(rows) + 1:04d}", "pid": code, "doi": d["doi"], "url": d["url"], "license": f"CC-BY-{d['version']}", "text": d["text"]})
         print(len(rows), file=sys.stderr, flush=True)
         if len(rows) == ARTICLES:
             break
@@ -136,6 +137,8 @@ def build_science() -> dict:
 
 
 def build_speech() -> dict:
+    if DRAW == 3:
+        raise SystemExit("the third draw took the speeches of everybody left in the list")
     people = {}
     for legislature in (57,):
         page = 1
@@ -164,12 +167,12 @@ def build_news() -> dict:
     for path in sorted((ROOT / "evals").glob("v0*/*_MANIFEST.json")):
         manifest = json.loads(path.read_text(encoding="utf-8"))
         items = manifest.get("items") or []
-        if path.parent.name != "v076" and (path.parent.name != "v071" or path.name in [b.name.format("NEWS") for b in BEFORE]) and manifest.get("source") == "wikinoticias" and items and all("pageid" in i for i in items):
+        if (path.parent.name not in ("v071", "v076") or path in [Path(str(b).format("NEWS")) for b in BEFORE]) and manifest.get("source") == "wikinoticias" and items and all("pageid" in i for i in items):
             used.append(path.relative_to(ROOT).as_posix())
-    start = first._items(("evals/v054/NEWS_NINETEENTH_MANIFEST.json", "evals/v071/NEWS_MANIFEST.json", "evals/v071/NEWS_SECOND_MANIFEST.json")[DRAW])[-1]["pageid"]
+    start = first._items(("evals/v054/NEWS_NINETEENTH_MANIFEST.json", "evals/v071/NEWS_MANIFEST.json", "evals/v071/NEWS_SECOND_MANIFEST.json", "evals/v076/NEWS_MANIFEST.json")[DRAW])[-1]["pageid"]
     MANIFESTS.mkdir(parents=True, exist_ok=True)
     first.MANIFESTS = MANIFESTS
-    return first.build_news(target=NEWS, out=OUT / "news.jsonl", prefix=("n20", "n21", "n22")[DRAW], name="NEWS_SECOND" if DRAW == 1 else "NEWS", after=start,
+    return first.build_news(target=NEWS, out=OUT / "news.jsonl", prefix=("n20", "n21", "n22", "n23")[DRAW], name="NEWS_SECOND" if DRAW in (1, 3) else "NEWS", after=start,
                             rule="scripts/v071_build_published_corpora.py news" + WORD, used_paths=tuple(used))
 
 
