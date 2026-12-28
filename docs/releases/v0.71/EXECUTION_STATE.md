@@ -22,7 +22,7 @@
 
 ## Onde parou (27/12/2026)
 
-As regras estão escritas e o [PLAN.md](PLAN.md) está congelado. **Próximo passo:** terminar `v071_build_published_corpora.py science`, `speech` e `news`; rodar `v071_published.py` com a v0.70 (`--root`) e a v0.71; ler os avisos.
+A primeira conferência reprovou: 17% de avisos falsos ([resultado](PLAN.md#resultado-da-primeira-conferência-reprovou)). As causas estão corrigidas. **Próximo passo:** `v071_build_published_corpora.py <estrato> second`, `v071_published.py --second` com a v0.70 (`--root`) e a v0.71, ler os avisos.
 
 ## Estados
 
@@ -62,3 +62,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 ## Log
 
 - 27/12/2026: rodada aberta, empilhada sobre a v0.70.
+- 28/12/2026: primeira conferência, 398 avisos lidos em 1.104 textos: 17% falsos, acima do limite de 8%; causas corrigidas, segunda conferência congelada.

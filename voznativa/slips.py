@@ -36,7 +36,7 @@ _WHEN = frozenset("vezes dias anos meses semanas noites tardes manhãs horas seg
 
 _ONE = r"(?:d[oa]|n[oa]|pel[oa]|ao|ess[ea]|est[ea]|dess[ea]|dest[ea]|ness[ea]|nest[ea])"
 _ONE_OF_MANY = re.compile(rf"(?<![\w-])(?P<at>(?P<one>{_ONE})\s+(?P<noun>[a-zà-ú]{{4,}}s))\b(?!-)")
-_LOOKS_PLURAL = frozenset("simples menos mais demais pais reais atrás através detrás antes depois três dois seis lápis ônibus vírus campus tênis cais país mês gás bis plus status corpus bônus ânus ônus vênus atlas aids herpes "
+_LOOKS_PLURAL = frozenset("cosmos deus blues multitarefas news simples menos mais demais pais reais atrás através detrás antes depois três dois seis lápis ônibus vírus campus tênis cais país mês gás bis plus status corpus bônus ânus ônus vênus atlas aids herpes "
                           "diabetes pires oásis chassis tórax marques jamais aliás quais tais cães dias duas várias muitos muitas poucos poucas todos todas ambos ambas outros outras entes trans libertadores palmeiras imigrantes bandeirantes americanas".split())
 _SINGULAR = (("ões", ("ão",)), ("ães", ("ão",)), ("ais", ("al",)), ("éis", ("el",)), ("eis", ("el", "il")), ("óis", ("ol",)), ("uis", ("ul",)), ("ns", ("m",)), ("ores", ("or",)), ("ares", ("ar",)), ("eres", ("er",)),
              ("izes", ("iz",)), ("ozes", ("oz",)), ("ses", ("s", "se")), ("s", ("",)))

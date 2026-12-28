@@ -13,7 +13,10 @@ The earlier sets were passages chosen for a rule. These are whole texts, drawn w
 The script prints counts only: nobody reads a text before the plan that uses it is committed. Text goes to
 ``~/.voznativa/published-v071/<stratum>.jsonl``; the repository gets the manifests in ``evals/v071/``.
 
-    python scripts/v071_build_published_corpora.py voices|science|speech|news
+    python scripts/v071_build_published_corpora.py voices|science|speech|news [second]
+
+``second`` draws the texts that follow those in the same shuffled lists, for the second conference: ``~/.voznativa/published-v071-second/`` and the
+manifests ``evals/v071/<STRATUM>_SECOND_MANIFEST.json``.
 """
 from __future__ import annotations
 
@@ -39,6 +42,10 @@ import v028_build_conference_corpora as v028
 HOME = Path("~/.voznativa").expanduser()
 OUT, MANIFESTS = HOME / "published-v071", ROOT / "evals" / "v071"
 SEED, VOICES, ARTICLES, NEWS = 71, 300, 90, 480
+SECOND = "second" in sys.argv[2:]
+if SECOND:
+    OUT = HOME / "published-v071-second"
+NAME = "{}_SECOND_MANIFEST.json" if SECOND else "{}_MANIFEST.json"
 SCIENCE_WINDOW, SPEECH_YEARS, PER_PERSON, MIN_WORDS = ("2026-01-01", "2026-11-30"), (2025, 2026), 2, 150
 
 
@@ -50,12 +57,18 @@ def _save(stratum: str, rows: list[dict], source: str, licence: str, attribution
             out.write(json.dumps({"stratum": stratum, **r}, ensure_ascii=False) + "\n")
     summary = {"kept": len(rows), "words": sum(len(r["text"].split()) for r in rows)}
     MANIFESTS.mkdir(parents=True, exist_ok=True)
-    (MANIFESTS / f"{stratum.upper()}_MANIFEST.json").write_text(json.dumps({
+    (MANIFESTS / NAME.format(stratum.upper())).write_text(json.dumps({
         "kind": "voznativa.corpus_manifest", "source": source, "license": licence, "role": "unread_until_the_plan", "attribution": attribution,
-        "selection": {"rule": f"scripts/v071_build_published_corpora.py {stratum}", "seed": SEED, **selection, **summary},
+        "selection": {"rule": f"scripts/v071_build_published_corpora.py {stratum}" + " second" * SECOND, "seed": SEED, **selection, **summary},
         "items": [{**{k: v for k, v in r.items() if k != "text"}, "words": len(r["text"].split())} for r in rows]},
         ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return summary
+
+
+def _first(stratum: str, key: str) -> set:
+    """What the first draw of the round kept."""
+    path = MANIFESTS / f"{stratum}_MANIFEST.json"
+    return {i.get(key) for i in json.loads(path.read_text(encoding="utf-8"))["items"]} if SECOND else set()
 
 
 def _used_links() -> set[str]:
@@ -63,14 +76,14 @@ def _used_links() -> set[str]:
 
 
 def build_voices() -> dict:
-    used = _used_links()
+    used = _used_links() | _first("VOICES", "url")
     pool = [a for a in v028._articles() if a["link"] not in used]
     random.Random(SEED).shuffle(pool)
     rows = []
     for a in pool:
         text = v028._paragraphs(a["content"]["rendered"])
         if len(text.split()) >= MIN_WORDS:
-            rows.append({"id": f"pv-{len(rows) + 1:04d}", "url": a["link"], "title": html.unescape(a["title"]["rendered"]), "text": text})
+            rows.append({"id": f"p{'w' if SECOND else 'v'}-{len(rows) + 1:04d}", "url": a["link"], "title": html.unescape(a["title"]["rendered"]), "text": text})
         if len(rows) == VOICES:
             break
     return _save("voices", rows, "globalvoices-pt", "CC-BY-3.0", "Global Voices em Português and its authors and translators, https://pt.globalvoices.org (CC BY 3.0)", pool=len(pool))
@@ -99,7 +112,7 @@ def build_science() -> dict:
     science.AGENT = "corpus-research-client/1.0"
     science.WINDOW, science.OUT = SCIENCE_WINDOW, OUT / "science-pool" / "items.jsonl"      # pool() keeps its list there
     old = [i for path in (ROOT / "evals").glob("v0*/*SCIENCE*_MANIFEST.json") for i in json.loads(path.read_text(encoding="utf-8"))["items"]]
-    used = {i.get("pid") for i in old} | {(i.get("doi") or "").lower() for i in old} - {""}
+    used = _first("SCIENCE", "pid") | {i.get("pid") for i in old} | {(i.get("doi") or "").lower() for i in old} - {""}
     codes = [c for c in science.pool() if c not in used]
     random.Random(SEED).shuffle(codes)
     cache, decided, rows, skipped = science.OUT.with_name("decisions.jsonl"), {}, [], {}
@@ -114,7 +127,7 @@ def build_science() -> dict:
         if d["skip"] or (d["doi"] or "").lower() in used:
             skipped[d["skip"] or "used"] = skipped.get(d["skip"] or "used", 0) + 1
             continue
-        rows.append({"id": f"ps-{len(rows) + 1:04d}", "pid": code, "doi": d["doi"], "url": d["url"], "license": f"CC-BY-{d['version']}", "text": d["text"]})
+        rows.append({"id": f"p{'t' if SECOND else 's'}-{len(rows) + 1:04d}", "pid": code, "doi": d["doi"], "url": d["url"], "license": f"CC-BY-{d['version']}", "text": d["text"]})
         print(len(rows), file=sys.stderr, flush=True)
         if len(rows) == ARTICLES:
             break
@@ -134,7 +147,7 @@ def build_speech() -> dict:
     order = sorted(people)
     random.Random(SEED).shuffle(order)
     rows = []
-    for person in order[:200]:
+    for person in order[200:500] if SECOND else order[:200]:
         kept = 0
         for year in SPEECH_YEARS:
             url = f"{speech.API}deputados/{person}/discursos?dataInicio={year}-01-01&dataFim={year}-11-30&itens=30&ordem=ASC&ordenarPor=dataHoraInicio"
@@ -142,8 +155,8 @@ def build_speech() -> dict:
                 text = speech.spoken(d.get("transcricao") or "")
                 if text and len(text.split()) >= MIN_WORDS and kept < PER_PERSON * (1 + (year == SPEECH_YEARS[1])) / 2:
                     kept += 1
-                    rows.append({"id": f"pf-{len(rows) + 1:04d}", "when": d["dataHoraInicio"], "text": text})
-    return _save("speech", rows, "camara-dos-deputados", "public domain, naming the source", "Câmara dos Deputados, floor speeches, https://dadosabertos.camara.leg.br", years=list(SPEECH_YEARS), people=200)
+                    rows.append({"id": f"p{'g' if SECOND else 'f'}-{len(rows) + 1:04d}", "when": d["dataHoraInicio"], "text": text})
+    return _save("speech", rows, "camara-dos-deputados", "public domain, naming the source", "Câmara dos Deputados, floor speeches, https://dadosabertos.camara.leg.br", years=list(SPEECH_YEARS), people="200 to 500 of the shuffled list" if SECOND else 200)
 
 
 def build_news() -> dict:
@@ -151,13 +164,13 @@ def build_news() -> dict:
     for path in sorted((ROOT / "evals").glob("v0*/*_MANIFEST.json")):
         manifest = json.loads(path.read_text(encoding="utf-8"))
         items = manifest.get("items") or []
-        if path.parent != MANIFESTS and manifest.get("source") == "wikinoticias" and items and all("pageid" in i for i in items):
+        if (path.parent != MANIFESTS or SECOND and path.name == "NEWS_MANIFEST.json") and manifest.get("source") == "wikinoticias" and items and all("pageid" in i for i in items):
             used.append(path.relative_to(ROOT).as_posix())
-    start = first._items("evals/v054/NEWS_NINETEENTH_MANIFEST.json")[-1]["pageid"]
+    start = first._items("evals/v071/NEWS_MANIFEST.json" if SECOND else "evals/v054/NEWS_NINETEENTH_MANIFEST.json")[-1]["pageid"]
     MANIFESTS.mkdir(parents=True, exist_ok=True)
     first.MANIFESTS = MANIFESTS
-    return first.build_news(target=NEWS, out=OUT / "news.jsonl", prefix="n20", name="NEWS", after=start,
-                            rule="scripts/v071_build_published_corpora.py news", used_paths=tuple(used))
+    return first.build_news(target=NEWS, out=OUT / "news.jsonl", prefix="n21" if SECOND else "n20", name="NEWS_SECOND" if SECOND else "NEWS", after=start,
+                            rule="scripts/v071_build_published_corpora.py news" + " second" * SECOND, used_paths=tuple(used))
 
 
 if __name__ == "__main__":

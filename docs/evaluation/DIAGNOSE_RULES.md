@@ -95,7 +95,7 @@ A palavra repetida em texto literário não some: aparece como `repetition`, com
 
 | Regra | Exemplo | Desconhecido | Formal | Informal | Literário |
 |---|---|---|---|---|---|
-| `repeated_sentence` | O gerente abriu a porta da loja. Choveu. O gerente abriu a porta da loja. | suggest | suggest | suggest | preserve |
+| `repeated_sentence` | O gerente abriu a porta da loja antes da chuva. Choveu. O gerente abriu a porta da loja antes da chuva. | suggest | suggest | suggest | preserve |
 | `weekday_date_mismatch` | A reunião será na segunda-feira, 25/12/2026. | suggest | suggest | suggest | suggest |
 | `acronym_redefined` | O Conselho Regional de Medicina (CRM) respondeu. Depois, o Cadastro de Registro de Marcas (CRM) mudou. | suggest | suggest | suggest | suggest |
 | `tense_switch` | Em 1920 ele fundou o jornal e contratou dois redatores. Em 1922 vende a empresa e viaja para Lisboa. Depois voltou e abriu uma livraria. | suggest | suggest | suggest | — |

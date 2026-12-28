@@ -45,6 +45,37 @@ Conta como **falso** o aviso em que o texto está certo como está, ou em que o 
 5. Tempo do `diagnose`: no máximo **5%** a mais que na v0.70, na mediana de seis medidas, três em cada ordem.
 6. A suíte inteira passa, e nada passa a ser corrigido sozinho.
 
+## Resultado da primeira conferência: reprovou
+
+Foram 1.104 textos inteiros que ninguém tinha lido, com 1.056.383 palavras: 300 reportagens, 90 artigos, 480 notícias e 234 discursos. A v0.71 deu 398 avisos, e li todos.
+
+| Critério | Limite | Resultado | |
+|---|---|---|---|
+| 1. avisos falsos | 8%, e 0,4 por 10 mil palavras | 68 de 398, ou **17%**; 0,64 por 10 mil | reprovou |
+| 2. correção automática errada | zero | zero, em 5 | passou |
+| 3. tipo com dez avisos ou mais | 10% de falsos | seis passaram do limite | reprovou |
+| 4. avisos da v0.70 que somem | 10% podiam ter ficado | 1 de 55 | passou |
+
+Nos textos conhecidos eu tinha contado 6%. A diferença tem duas razões: desta vez caso duvidoso contou como falso, e as reportagens traziam coisas que os outros textos não tinham.
+
+| Aviso | Falsos | Causa | O que mudou |
+|---|---|---|---|
+| `repeated_sentence` | 22 de 23 | "Este post faz parte da nossa cobertura", refrão, nome de quem fala, trecho citado de novo | pede 18 palavras ou mais, ou 10 a até três frases de distância; cala quando uma das duas está entre aspas. Das 69 repetições dos textos conhecidos, as úteis eram as longas |
+| `repeated_word` | 10 de 35 | "bunga bunga", "toc toc", "wakka wakka", "*sapiens sapiens*" | a palavra repetida tem de existir no português de hoje, ou outra regra tem de conhecê-la |
+| `plural_agreement` | 5 de 20 | "os offline", "os top 10", "teriam, provavelmente, os responsabilizado", um nome próprio | cala nos quatro |
+| `number_clash` | 4 de 18 | "do cosmos" | "cosmos" e outras quatro palavras em -s são singulares, como mostra a contagem em 250 mil parágrafos |
+| `pronoun_place` | 4 de 19 | "Me ajudou", na fala de alguém | cala dentro de aspas |
+| `written_apart` | 3 de 20 | nome de disco; "pós segundo surto" | cala nos dois |
+| `nos_agreement` | 3 de 3 | "para todos nós era"; "nós sabe", na fala de alguém | cala nos dois |
+| `missing_accent` | 4 de 86 | "isso nos distancia", "Amaral republica", palavra partida, tétum | cala nos três primeiros |
+| `old_hyphen` | 4 de 48 | "antivirus" sem acento; "anti-meio ambiente"; "co-ação" | oferece "antivírus"; cala nos outros |
+
+Outros tipos tinham um ou dois falsos cada. Nos textos da conferência, os consertos calaram 57 dos 68 falsos, deram a forma certa a outros dois e não calaram nenhum aviso certo. Agora esses textos são conhecidos e não provam mais nada.
+
+## Segunda conferência
+
+Congelada neste commit, antes de baixar os textos. `v071_build_published_corpora.py <estrato> second` continua os mesmos sorteios de onde pararam: mais 300 reportagens, 90 artigos, até 480 notícias e os discursos de outros 300 deputados. Os critérios e o jeito de contar são os mesmos. Se o critério 1 reprovar de novo, a versão sai sem a afirmação de quantos avisos são falsos, com o número medido escrito nos limites; o tipo que passar de 10% com dez avisos ou mais sai do programa ou vira nota sem sugestão.
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Os textos são publicados, e por isso têm poucos descuidos: a conta não diz quantos avisos falsos saem num rascunho de estudante, nem quantos descuidos passam calados.
