@@ -56,7 +56,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.62/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
 | H3 | P2 | conversa, DF e vocabulário de 1932 a 1993 | BLOCKED (fonte) | [SOURCES](../v0.54/SOURCES.md) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #191 8/8; PR #69; merge `f1d9c5b`; tag e pre-release `v0.70.0rc1` |
 
 ## Log
 
@@ -66,3 +66,5 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 28/12/2026: formas: cinco medidas com casos raros; o `diagnose` passa a conferir cada forma antes de oferecer, e a última medida deu zero em 29.191.
 - 28/12/2026: a trava levou o tempo a 19% a mais; barateada, com os mesmos avisos em 73.788 parágrafos, 3,3% a 3,7%.
 - 28/12/2026: portão de privacidade: um achado, um caminho de pasta inventado num comentário desta rodada, já trocado; aceito com `--allow`. Não é dado de ninguém.
+- 28/12/2026: CI manual [#191](https://github.com/Soturine/VozNativa/actions/runs/52240609253) sobre `7c05272`: 8 de 8. Suíte local: 2.391 passaram, 4 puladas, nenhuma falha.
+- 28/12/2026: PR #69 integrado em `f1d9c5b`; tag e pre-release `v0.70.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.71 continua em `evolution/v0.71`.

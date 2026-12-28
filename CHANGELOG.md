@@ -1,5 +1,44 @@
 # Changelog
 
+## 0.72.0rc1 — release candidate (2026-12-28; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.72/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `diagnose` suggests "em que" for "casos onde" and "época onde", "fui" for "foi eu que", "de que" for "as músicas que você gosta", and "meio" for "meia escura".
+- It suggests "mal-educada", "mal-entendido" and "malsucedida" for the forms written apart.
+- These are suggestions only. In informal text the first four are not counted as errors.
+
+### Fixed
+- `diagnose` no longer questions "prefiro um livro mais curto do que este", which compares two things.
+- `compare` reads "mal sucedida" and "malsucedida" as the same word.
+
+### Measured
+- In new text: "casos onde" 5 wrong of 58, "que você gosta" 1 of 23, "mal educada" 1 of 48, "foi eu que" 0 of 26.
+- Offering a form for "prefiro o chá do que o café" failed twice and was left out; the warning stays.
+- Of 1,510 offered forms, `compare` rejects 57, all inside quotations.
+
+### Known limits
+- "Meia escura" was found only once in the texts read.
+
+## 0.71.0rc1 — release candidate (2026-12-28; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.71/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Changed
+- Three checks of `diagnose` are now notes: a plural without agreement ("os livro"), a singular next to a plural ("pelo atrasos") and a repeated sentence. They point at the place, offer no form and ask for no edit. They were wrong in 10 of 24, 2 of 14 and 6 of 8 findings on whole published texts.
+
+### Fixed
+- `diagnose` is silent on right sentences it used to question: "bunga bunga", "Atta sexdens sexdens", "do cosmos", "as micro e pequenas empresas", "a ponte as distancia", and an acronym whose two expansions differ by one word.
+- It recognizes passages in Spanish, and English inside lists, and does not check Portuguese grammar there.
+
+### Measured
+- False warnings on whole published texts nobody had read for the project: 17% in the first reading (68 of 398), then 8.4% in new texts after the causes were fixed (35 of 418), or 0.30 per 10,000 words. **The limit was 8%, so this criterion failed**, and the project claims no rate.
+- No wrong automatic correction in either reading.
+
+### Known limits
+- About one warning in twelve was false on published text. Drafts by students were not measured.
+
 ## 0.70.0rc1 — release candidate (2026-12-28; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.70/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

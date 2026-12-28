@@ -22,7 +22,7 @@
 
 ## Onde parou (28/12/2026)
 
-A segunda conferência reprovou por pouco: 8,4% de avisos falsos, com limite de 8% ([resultado](PLAN.md#resultado-da-segunda-conferência-reprovou-por-pouco)). O combinado foi cumprido: a versão sai sem a afirmação, e dois tipos viraram nota. **Próximo passo:** juntar a v0.70 quando ela sair, medir o tempo, rodar a suíte, publicar.
+A segunda conferência reprovou por pouco (8,4%, com limite de 8%), e a versão sai sem a afirmação ([resultado](PLAN.md#resultado-da-segunda-conferência-reprovou-por-pouco)). **Próximo passo:** a qualificação final (E1).
 
 ## Estados
 
@@ -32,9 +32,9 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
-| N38 | P1 | avisos falsos em texto que alguém já revisou | EM ANDAMENTO | [PLAN.md](PLAN.md) |
-| N36 | P1 | "segunda feira", "recém nascido", "auto-estima", "dia-a-dia" | EM ANDAMENTO | [v0.70](../v0.70/PLAN.md) |
-| N37 | P1 | "não encontrei-o", "que tornou-se", "proporam", "eles quer", "a turma saíram", "vende-se ovos", "o dono da padaria, chegou" | EM ANDAMENTO | [v0.70](../v0.70/PLAN.md) |
+| N38 | P1 | avisos falsos em texto que alguém já revisou | DONE: medidos e reduzidos, de 17% para 8,4%; o limite de 8% não foi alcançado | [PLAN.md](PLAN.md#resultado-da-segunda-conferência-reprovou-por-pouco) |
+| N36 | P1 | "segunda feira", "recém nascido", "auto-estima", "dia-a-dia" | DONE, como sugestão | [v0.70](../v0.70/PLAN.md) |
+| N37 | P1 | "não encontrei-o", "que tornou-se", "proporam", "eles quer", "a turma saíram", "vende-se ovos", "o dono da padaria, chegou" | DONE, como sugestão, menos "a turma saíram", "vende-se ovos" e "mais melhor", que falharam duas vezes e ficaram fora | [v0.70](../v0.70/PLAN.md) |
 | N35 | P1 | "bom censo", "a medida que", "devem haver", "falta dois dias", "dois pão" | DONE, como sugestão | [v0.68](../v0.68/PLAN.md) |
 | N34 | P1 | "a policia chegou", "voce", "votacao"; "excessão", "atravez" | DONE, como sugestão | [v0.69](../v0.69/PLAN.md) |
 | N18 | P1 | número do original no lugar de outro, placar inclusive, passa sem aviso | DONE | [v0.61](../v0.61/PLAN.md) |
@@ -57,10 +57,13 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.62/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
 | H3 | P2 | conversa, DF e vocabulário de 1932 a 1993 | BLOCKED (fonte) | [SOURCES](../v0.54/SOURCES.md) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #192 8/8; PR #70; merge `78a3752`; tag e pre-release `v0.71.0rc1` |
 
 ## Log
 
 - 27/12/2026: rodada aberta, empilhada sobre a v0.70.
 - 28/12/2026: primeira conferência, 398 avisos lidos em 1.104 textos: 17% falsos, acima do limite de 8%; causas corrigidas, segunda conferência congelada.
 - 28/12/2026: segunda conferência, 418 avisos lidos em 1.298 textos: 8,4% falsos; `plural_agreement`, `number_clash` e `repeated_sentence` viram nota.
+- 28/12/2026: a página das regras diz quais são notas e quanto cada uma errou em textos inteiros.
+- 28/12/2026: CI manual [#192](https://github.com/Soturine/VozNativa/actions/runs/52241795736) sobre `9a2b4b6`: 8 de 8. Suíte local: 2.419 passaram, 4 puladas, nenhuma falha.
+- 28/12/2026: PR #70 integrado em `78a3752`; tag e pre-release `v0.71.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.72 continua em `evolution/v0.72`.

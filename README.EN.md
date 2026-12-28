@@ -85,6 +85,7 @@ Each version fixes its plan and criteria before the change and is tested **once*
 
 | Measured on new text | Before | After | Version |
 |---|---|---|---|
+| right findings of "casos onde", "foi eu que", "que você gosta" and "mal educada" | none before | 148 of 155 | [0.72](docs/releases/v0.72/AUDIT.md) |
 | right findings of hyphens, the place of the pronoun and the comma between subject and verb | none before | 283 of 286 | [0.70](docs/releases/v0.70/AUDIT.md) |
 | right findings of missing accents and misspellings ("voce", "excessão") | none before | 323 of 333 | [0.69](docs/releases/v0.69/AUDIT.md) |
 | right findings of "bom censo", "a medida que", "devem haver", "dois pão" and the like | 39 warnings, 36 without the right form | 259 of 269 | [0.68](docs/releases/v0.68/AUDIT.md) |
@@ -117,6 +118,7 @@ The texts are new, but the project itself chose how to collect them, and most of
 
 - **It does not prove that the meaning is the same.** When nothing is found, the answer is still "a judge is missing".
 - **It is strict.** On texts from a small model, the checker refuses about one rewrite in three, and most of the refused ones are good. You get the original instead of a risk.
+- **Some warnings are false.** On published texts, 35 of 418 were wrong ([0.71](docs/releases/v0.71/AUDIT.md)).
 - **It is not a spell checker** and does not promise to pass an AI detector.
 - **It sends your text to nobody** on its own. If you connect an external model, the text goes to that model.
 - **PDF** has no OCR and no layout editing. **Word** covers text paragraphs; tables, notes and tracked changes stay untouched.

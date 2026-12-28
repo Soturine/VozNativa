@@ -90,6 +90,17 @@ Ele também pedia revisão em 50 trocas de "mal sucedida" por "malsucedida", com
 
 Ao testar isso apareceu um buraco antigo: "foi mal recebida" virava "foi bem recebida" sem aviso. É assunto da v0.73.
 
+## Qualificação
+
+| critério | limite | resultado |
+|---|---|---|
+| 1. achados errados, por tipo | 10% | `time_where` 8,6%, `missing_de` 4%, "mal …" 2%, `it_was_me` 0% |
+| 2. tipo com menos de dez achados | todos certos | `half_adverb`: 1 de 1, medida muito pequena |
+| 3. forma oferecida que faz o `compare` reprovar, fora de citação | zero | zero, em 1.510 |
+| 4. achado da versão anterior que some | só os de "preferir" que comparam | só eles |
+| 5. tempo do `diagnose` | +5% | 0,6% e 1,3% a mais, em duas medidas |
+| 6. suíte inteira; nada corrigido sozinho | — | passa |
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Wikipédia não é redação de escola nem e-mail de trabalho.

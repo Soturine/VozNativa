@@ -97,6 +97,19 @@ Outros tipos com dez avisos ou mais: `old_hyphen` 1 falso em 137, `missing_accen
 
 Corrigi depois as causas que tinham conserto claro: "ao desaparecer, as interrompera", "das zero horas", "um aumento no daquelas que", "para que a ministra desse evidências", "cheias de manha", "o percurso substancia", "condenou a muitos anos de prisão", "falta muitas vezes o apoio", "dia pós dia", "assim e assado". Nesses mesmos textos, 20 dos 35 falsos somem, um ganha a forma certa e nenhum aviso certo se perde. Isso não é medida: os textos já eram conhecidos.
 
+## Qualificação
+
+| critério | limite | resultado |
+|---|---|---|
+| 1. avisos falsos | 8%, e 0,4 por 10 mil palavras | **8,4%: reprovou**; 0,30 por 10 mil, dentro do limite |
+| 2. correção automática errada | zero | zero |
+| 3. tipo com dez avisos ou mais | 10% de falsos | dois passaram do limite e viraram nota |
+| 4. avisos da v0.70 que somem | 10% podiam ter ficado | 4 de 56 |
+| 5. tempo do `diagnose` | +5% | entre 1% a menos e igual, em duas medidas |
+| 6. suíte inteira; nada corrigido sozinho | — | passa |
+
+A versão sai como o plano previa para este caso: sem afirmar que os avisos falsos ficam abaixo de um limite.
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Os textos são publicados, e por isso têm poucos descuidos: a conta não diz quantos avisos falsos saem num rascunho de estudante, nem quantos descuidos passam calados.
