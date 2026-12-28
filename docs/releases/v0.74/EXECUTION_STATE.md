@@ -67,3 +67,5 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 28/12/2026: rodada aberta a partir da v0.73; critérios congelados antes da coleta.
 - 28/12/2026: conferência, 177 achados lidos: 7 errados, os quatro tipos passaram; 4.655 formas aplicadas, 2 reprovadas, dentro de citação.
 - 28/12/2026: "trazer de volta a ideia" e outras três causas corrigidas depois da leitura; o conserto só cala.
+- 28/12/2026: CI #195 cancelada antes de terminar, para corrigir um número nos documentos (4.655 formas, e não 4.656); a CI que vale é a seguinte.
+- 28/12/2026: CI manual [#196](https://github.com/Soturine/VozNativa/actions/runs/52261532446) sobre `40a8f34`: 8 de 8. Suíte local: 2.441 passaram, 4 puladas, nenhuma falha.
