@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Every warning of ``diagnose`` on the published texts of ``scripts/v071_build_published_corpora.py``, for a person to read (v0.71).
 
-    python scripts/experiments/v071_published.py <out.json> [--root <another checkout>] [--workers 4] [--second | --third | --fourth]
+    python scripts/experiments/v071_published.py <out.json> [--root <another checkout>] [--workers 4] [--second | --third | --fourth | --fifth]
 
 The output has excerpts of the texts: it stays outside the repository.
 """
@@ -38,8 +38,9 @@ def main() -> int:
     ap.add_argument("--second", action="store_true", help="the texts of the second conference")
     ap.add_argument("--third", action="store_true", help="the texts of v0.76")
     ap.add_argument("--fourth", action="store_true", help="the texts of its second reading")
+    ap.add_argument("--fifth", action="store_true", help="the texts of the second reading of v0.79")
     args = ap.parse_args()
-    folder = TEXTS.with_name("published-v076-second") if args.fourth else TEXTS.with_name("published-v076") if args.third else TEXTS.with_name("published-v071-second") if args.second else TEXTS
+    folder = TEXTS.with_name("published-v079") if args.fifth else TEXTS.with_name("published-v076-second") if args.fourth else TEXTS.with_name("published-v076") if args.third else TEXTS.with_name("published-v071-second") if args.second else TEXTS
     jobs, words = [], Counter()
     for path in sorted(folder.glob("*.jsonl")):
         for line in path.read_text(encoding="utf-8").splitlines():

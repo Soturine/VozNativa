@@ -313,6 +313,12 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.79.0 — release candidate `0.79.0rc1` (`docs/releases/v0.79/`): os avisos falsos em textos publicados foram contados mais duas vezes: 12,8% e 9,1%, acima do limite; as causas foram corrigidas, sem promessa de taxa
+- [x] contar os avisos falsos em textos inteiros mais duas vezes: 12,8% e 9,1%, acima do limite de 8%
+- [x] corrigir as causas, entre elas uma correção automática errada em citação em francês
+- [ ] taxa de 8% ou menos: não alcançada em três leituras
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.78.0 — release candidate `0.78.0rc1` (`docs/releases/v0.78/`): uma frase sozinha sem acento ("Ele nao veio."), "chego as 8h", "por ai" e "segue os links" passam a ser apontados
 - [x] o acento que falta numa frase sozinha
 - [x] "chego as 8h", "por ai", "segue os links"

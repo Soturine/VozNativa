@@ -72,7 +72,7 @@ _SET = [(signs, re.compile(p, re.I), fix) for signs, p, fix in (
 _OF_SOCIETY = re.compile(r"(?:econ|polít|polit|cultur|hist|ambient|educa|psic|demogr|linguí|técnic|espaci|jur|biol|geogr|emocion|afetiv|profission|relig|comunit)")
 _NOT_AFTER_POS = frozenset("primeiro segundo terceiro primeira segunda terceira todas todos três dois quatro conceito conceitos".split())
 # "Re-formada" is formed again, and "reformada" is another thing; the lottery is "Mega-Sena"
-_ANOTHER_THING = re.compile(r"sub-zero|re-(?:form|cri|conhe|lembr|produ|present|solv|cort|ver|cobr|mover|part)|mega-sena|infra-red\b|re-volta\b|co-(?:mandante|missão|incid|aç(?:ão|ões)$)")
+_ANOTHER_THING = re.compile(r"sub-zero|re-(?:form|cri|conhe|lembr|produ|present|solv|cort|ver|cobr|mover|part)|mega-sena|termo-chave|infra-red\b|re-volta\b|co-(?:mandante|missão|incid|aç(?:ão|ões)$)")
 PREFIXES = frozenset((*_PREFIXES, "sócio", "aero", "agro", "eletro", "foto", "geo", "psico", "radio", "termo", "vídeo", "video", "bio", "moto"))
 _FOREIGN = re.compile(r"[kwy]|th|^s[bcdfgklmnpqtvx]|tions?$|sh$|ing$|ch$|dl|ier$|(?:tune|fair|contest|bots?|covers?|trust|runner|play)$")
 # The word list has not "inflamatório"
@@ -106,6 +106,12 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             return                                              # "auto-estrada/autostrada/avtocesta", "~/auto-escola": one name after the other, or a path
         if re.search(r"\bprefixo\s+$", text[:m.start(group)]) or m[group].lower() == "pós dia" and re.search(r"\bdia\s+$", text[:m.start(group)]):
             return                                              # v0.71: "o prefixo auto- designa"; "dia pós dia" lacks an "a" ("após")
+        before = text[:m.start(group)]
+        if m[group][:1].isupper() and re.search(r"[A-ZÀ-Ý][a-zà-ÿ]+\s+$", before) and (text[m.end(group):m.end(group) + 1] == "]" or re.search(r"\b(?i:no|na|do|da|o|a)\s+[A-ZÀ-Ý]\w+\s+$", before)
+                                              or re.match(r"\s+(?:d[aeo]s?|em|n[ao]s?|e|para)\s+[A-ZÀ-Ý]", text[m.end(group):])) or before[-1:] == "(" and text[m.end(group):m.end(group) + 1] == ")" and "-" in m[group]:
+            return                                              # v0.79: "Atividades Agro-marítimas em Portugal (1975)", "no Sina Micro-blog": a name is copied as it is; "(auto-móvel)" shows the parts of a word
+        if re.search(r"\blong[ao]s?\s+(?:e|ou)\s+$", before, re.I) and m[group].lower().endswith("s") and not m[group].lower().startswith("curtas"):
+            return                                              # "finalistas em longa e curta metragens"
         if m[group].lower() != fix.lower() and not re.search(r"[\s-][A-ZÀ-Ý]", m[group]):
             out.append((kind, *m.span(group), f"'{m[group]}' is written '{fix}'{why}", _cased(fix, m[group])))
 

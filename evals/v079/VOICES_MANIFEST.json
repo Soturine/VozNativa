@@ -1,0 +1,1816 @@
+{
+ "kind": "voznativa.corpus_manifest",
+ "source": "globalvoices-pt",
+ "license": "CC-BY-3.0",
+ "role": "unread_until_the_plan",
+ "attribution": "Global Voices em Português and its authors and translators, https://pt.globalvoices.org (CC BY 3.0)",
+ "selection": {
+  "rule": "scripts/v071_build_published_corpora.py voices fifth",
+  "seed": 71,
+  "pool": 6706,
+  "kept": 300,
+  "words": 293647
+ },
+ "items": [
+  {
+   "id": "pz-0001",
+   "url": "https://pt.globalvoices.org/2021/01/21/bangladesh-tenta-reviver-producao-da-musseline-o-lendario-tecido/",
+   "title": "Bangladesh tenta reviver produção da musseline, o lendário tecido",
+   "words": 1399
+  },
+  {
+   "id": "pz-0002",
+   "url": "https://pt.globalvoices.org/2010/10/02/equador-acusacoes-e-avaliacao-apos-revolta-da-policia/",
+   "title": "Equador: Acusações e Avaliação Após Revolta da Polícia",
+   "words": 1819
+  },
+  {
+   "id": "pz-0003",
+   "url": "https://pt.globalvoices.org/2018/10/25/nova-lei-ameaca-a-expressao-artistica-em-cuba/",
+   "title": "Nova lei ameaça a expressão artística em Cuba",
+   "words": 1019
+  },
+  {
+   "id": "pz-0004",
+   "url": "https://pt.globalvoices.org/2017/11/14/documentario-argentino-la-educacion-en-movimiento-mostra-outra-educacao-na-america-latina/",
+   "title": "Documentário argentino ‘La educación en movimiento’ mostra outra educação na América Latina",
+   "words": 992
+  },
+  {
+   "id": "pz-0005",
+   "url": "https://pt.globalvoices.org/2026/01/29/na-rdc-a-capital-mundial-do-cobalto-enfrenta-serios-confrontos-entre-os-mineradores-artesanais-e-industriais/",
+   "title": "Na RDC, a capital mundial do cobalto enfrenta sérios confrontos entre mineradores artesanais e mineradores industriais",
+   "words": 774
+  },
+  {
+   "id": "pz-0006",
+   "url": "https://pt.globalvoices.org/2011/01/26/afeganistao-protesto-em-cabul-contra-o-governo-iraniano/",
+   "title": "Afeganistão: Protesto em Cabul contra o governo iraniano",
+   "words": 236
+  },
+  {
+   "id": "pz-0007",
+   "url": "https://pt.globalvoices.org/2018/10/10/enquanto-alguns-brasileiros-tentaram-ensinar-aos-alemaes-sobre-o-nazismo-outros-se-desculparam-envergonhados/",
+   "title": "Enquanto alguns brasileiros tentaram ensinar aos alemães sobre o nazismo, outros se desculparam envergonhados",
+   "words": 967
+  },
+  {
+   "id": "pz-0008",
+   "url": "https://pt.globalvoices.org/2025/08/26/como-a-serie-o-eternauta-reacendeu-as-buscas-por-desaparecidos-na-argentina/",
+   "title": "Como a série “O Eternauta”  reacendeu as buscas por desaparecidos na Argentina",
+   "words": 1368
+  },
+  {
+   "id": "pz-0009",
+   "url": "https://pt.globalvoices.org/2021/09/28/comunidade-de-trinidad-diz-nao-a-operador-de-pedreira-que-se-dirige-a-ultima-bacia-virgem-da-regiao/",
+   "title": "Comunidade de Trindade diz “não” a operador de pedreira que se dirige à última bacia virgem da região",
+   "words": 1549
+  },
+  {
+   "id": "pz-0010",
+   "url": "https://pt.globalvoices.org/2017/02/02/lideres-da-onu-em-uma-conversa-com-a-global-voices-sobre-trump-mudanca-climatica-imigracao-e-reservas-hidricas/",
+   "title": "Líderes da ONU conversam com o Global Voices sobre Trump, mudanças climáticas, imigração e recursos hídricos",
+   "words": 2487
+  },
+  {
+   "id": "pz-0011",
+   "url": "https://pt.globalvoices.org/2019/04/15/russia-envia-dirigente-envolvido-em-escandalo-de-assedio-sexual-para-a-comissao-da-onu-sobre-a-situacao-das-mulheres-de-2019/",
+   "title": "Rússia envia dirigente envolvido em escândalo de assédio sexual para a Comissão sobre a Situação das Mulheres, organizada pela ONU em 2019",
+   "words": 755
+  },
+  {
+   "id": "pz-0012",
+   "url": "https://pt.globalvoices.org/2011/01/30/eua-vozes-de-apoio-aos-manifestantes-egipcios/",
+   "title": "EUA: Vozes de apoio aos manifestantes egípcios",
+   "words": 1259
+  },
+  {
+   "id": "pz-0013",
+   "url": "https://pt.globalvoices.org/2012/05/31/catar-incendio-mortal-em-shopping-center/",
+   "title": "Catar: Incêndio Mortal em Shopping Center",
+   "words": 1223
+  },
+  {
+   "id": "pz-0014",
+   "url": "https://pt.globalvoices.org/2011/03/24/mundo-arabe-manual-do-tirano-arabe/",
+   "title": "Mundo Árabe: Manual do Tirano Árabe",
+   "words": 1565
+  },
+  {
+   "id": "pz-0015",
+   "url": "https://pt.globalvoices.org/2010/06/10/curdistao-a-hipocrisia-de-defender-a-turquia/",
+   "title": "Curdistão: A Hipocrisia de Defender a Turquia",
+   "words": 1357
+  },
+  {
+   "id": "pz-0016",
+   "url": "https://pt.globalvoices.org/2010/02/28/video-o-terremoto-do-chile-atraves-dos-olhos-dos-cidadaos/",
+   "title": "Vídeo: O Terremoto do Chile através dos Olhos dos Cidadãos",
+   "words": 499
+  },
+  {
+   "id": "pz-0017",
+   "url": "https://pt.globalvoices.org/2009/08/29/brazil-despejo-violento-em-sao-paulo-causa-revolta/",
+   "title": "Brasil: Despejo violento em São Paulo causa revoltas",
+   "words": 924
+  },
+  {
+   "id": "pz-0018",
+   "url": "https://pt.globalvoices.org/2022/09/15/prisao-de-cantora-popular-na-turquia-provoca-debate-sobre-sistema-judicial/",
+   "title": "Prisão de cantora popular na Turquia provoca debate sobre sistema judicial",
+   "words": 1717
+  },
+  {
+   "id": "pz-0019",
+   "url": "https://pt.globalvoices.org/2012/04/11/espanha-violencia-policial-greve-geral/",
+   "title": "Espanha: Imagens da Violência Policial Durante a Greve Geral",
+   "words": 660
+  },
+  {
+   "id": "pz-0020",
+   "url": "https://pt.globalvoices.org/2017/07/29/musicos-etiopes-acusados-de-terrorismo-por-suas-letras-incitadoras/",
+   "title": "Músicos etíopes acusados de terrorismo por suas letras ‘incitadoras’",
+   "words": 594
+  },
+  {
+   "id": "pz-0021",
+   "url": "https://pt.globalvoices.org/2024/07/19/nao-podemos-desanimar-os-ativistas-do-mother-nature-continuam-desafiadores-apos-a-sentenca-do-tribunal-cambojano/",
+   "title": "“Não podemos desanimar”: os ativistas do Mother Nature continuam desafiadores após a sentença do tribunal cambojano",
+   "words": 880
+  },
+  {
+   "id": "pz-0022",
+   "url": "https://pt.globalvoices.org/2017/11/09/ex-refugiado-que-dormia-ao-relento-em-roma-agora-e-dono-de-restaurante-e-hoteis-e-sonha-com-a-reconstrucao-do-afeganistao/",
+   "title": "Ex-refugiado que dormia ao relento em Roma, agora é dono de restaurante e hotéis e sonha com a reconstrução do Afeganistão",
+   "words": 936
+  },
+  {
+   "id": "pz-0023",
+   "url": "https://pt.globalvoices.org/2009/09/29/brasil-inclusao-socio-digital-por-meio-da-revolucao-das-lan-houses/",
+   "title": "Brasil: Inclusão sócio-digital por meio da Revolução das Lan Houses",
+   "words": 2158
+  },
+  {
+   "id": "pz-0024",
+   "url": "https://pt.globalvoices.org/2007/10/03/equador-alianza-pais-ganha-a-maioria-dos-assentos/",
+   "title": "Equador: Alianza Pais ganha a maioria dos assentos",
+   "words": 626
+  },
+  {
+   "id": "pz-0025",
+   "url": "https://pt.globalvoices.org/2009/03/12/brasil-blogando-comunidades-ribeirinhas/",
+   "title": "Brasil: Blogando de comunidades ribeirinhas na Amazônia",
+   "words": 878
+  },
+  {
+   "id": "pz-0026",
+   "url": "https://pt.globalvoices.org/2013/10/08/video-qual-e-o-pente-que-te-penteia-estudante-debate-racismo-no-brasil/",
+   "title": "VÍDEO: “Qual é o pente que te penteia?” Estudante debate racismo no Brasil",
+   "words": 242
+  },
+  {
+   "id": "pz-0027",
+   "url": "https://pt.globalvoices.org/2023/12/14/tumulos-de-soldados-imigrantes-nepaleses-na-russia-comovem-seus-familiares/",
+   "title": "Túmulos de soldados imigrantes nepaleses na Rússia comovem seus familiares",
+   "words": 1030
+  },
+  {
+   "id": "pz-0028",
+   "url": "https://pt.globalvoices.org/2020/06/05/do-contraterrorismo-a-covid-19-governos-usam-crises-para-impor-estados-de-emergencia-continuos-no-oriente-medio/",
+   "title": "Do contraterrorismo à Covid-19, governos usam crises para impor estados de emergência contínuos no Oriente Médio",
+   "words": 1316
+  },
+  {
+   "id": "pz-0029",
+   "url": "https://pt.globalvoices.org/2021/08/03/a-violencia-contra-mulheres-cresceu-no-mexico-qual-e-a-percepcao-dos-mexicanos/",
+   "title": "A violência contra mulheres cresceu no México. Qual é a percepção dos mexicanos?",
+   "words": 956
+  },
+  {
+   "id": "pz-0030",
+   "url": "https://pt.globalvoices.org/2010/06/29/angola-era-uma-vez-o-roque-santeiro/",
+   "title": "Angola: Era uma vez o Roque Santeiro",
+   "words": 611
+  },
+  {
+   "id": "pz-0031",
+   "url": "https://pt.globalvoices.org/2018/06/18/o-mascote-da-copa-tem-um-nome-hilario-com-significados-sutis/",
+   "title": "A mascote da Copa tem um nome hilário com significados sutis",
+   "words": 605
+  },
+  {
+   "id": "pz-0032",
+   "url": "https://pt.globalvoices.org/2017/12/11/suicidio-de-aluna-no-afeganistao-alerta-o-pais-sobre-as-exigencias-de-reformas-na-educacao-superior/",
+   "title": "Suicídio de aluna no Afeganistão alerta o país sobre as exigências de reformas na educação superior",
+   "words": 1330
+  },
+  {
+   "id": "pz-0033",
+   "url": "https://pt.globalvoices.org/2018/08/17/como-as-maiores-empresas-de-tecnologia-estao-silenciosamente-cerceando-a-liberdade-de-expressao-no-oriente-medio/",
+   "title": "Como as maiores empresas de tecnologia estão silenciosamente cerceando a liberdade de expressão no Oriente Médio",
+   "words": 1395
+  },
+  {
+   "id": "pz-0034",
+   "url": "https://pt.globalvoices.org/2021/04/05/turquia-sai-da-convencao-de-istambul-citando-normalizacao-da-homossexualidade/",
+   "title": "Turquia sai da Convenção de Istambul, citando “normalização da homossexualidade”",
+   "words": 1309
+  },
+  {
+   "id": "pz-0035",
+   "url": "https://pt.globalvoices.org/2022/04/20/falta-de-transparencia-e-debate-marcam-a-ratificacao-da-convencao-de-budapeste-pelo-brasil/",
+   "title": "Falta de transparência e debate marcam a ratificação da Convenção de Budapeste pelo Brasil",
+   "words": 1389
+  },
+  {
+   "id": "pz-0036",
+   "url": "https://pt.globalvoices.org/2010/04/19/brasil-agressao-a-professores-em-greve-em-sao-paulo/",
+   "title": "Brasil: Agressão a Professores em Greve em São Paulo",
+   "words": 1005
+  },
+  {
+   "id": "pz-0037",
+   "url": "https://pt.globalvoices.org/2014/02/24/eles-nao-se-afogaram-foram-mortos-imigrantes-morrem-em-ceuta-na-espanha/",
+   "title": "“Eles não se afogaram; foram mortos!”. Imigrantes morrem em Ceuta, na Espanha",
+   "words": 604
+  },
+  {
+   "id": "pz-0038",
+   "url": "https://pt.globalvoices.org/2014/05/08/quem-se-beneficia-com-o-trafico-de-mulheres-de-madagascar-para-o-medio-oriente/",
+   "title": "Quem beneficia com o tráfico de mulheres de Madagáscar para o Médio Oriente?",
+   "words": 168
+  },
+  {
+   "id": "pz-0039",
+   "url": "https://pt.globalvoices.org/2024/12/13/ainda-estou-aqui-a-historia-brasileira-de-desaparecimentos-forcados-durante-a-ditadura-militar/",
+   "title": "‘Ainda Estou Aqui': uma história sobre desaparecimentos forçados durante a ditadura militar no Brasil",
+   "words": 1423
+  },
+  {
+   "id": "pz-0040",
+   "url": "https://pt.globalvoices.org/2012/07/20/como-organizar-campanha-anti-acta/",
+   "title": "Como Organizar uma Campanha Anti-ACTA?",
+   "words": 990
+  },
+  {
+   "id": "pz-0041",
+   "url": "https://pt.globalvoices.org/2015/08/10/timor-leste-ex-guerrilheiro-morto-a-tiro-pelas-forcas-de-seguranca/",
+   "title": "Timor-Leste: Ex-guerrilheiro morto a tiro pelas forças de segurança",
+   "words": 518
+  },
+  {
+   "id": "pz-0042",
+   "url": "https://pt.globalvoices.org/2016/06/03/estara-a-biodiversidade-do-lago-mais-antigo-da-europa-ameacada/",
+   "title": "Estará a biodiversidade do lago mais antigo da Europa ameaçada?",
+   "words": 1098
+  },
+  {
+   "id": "pz-0043",
+   "url": "https://pt.globalvoices.org/2020/11/15/relato-de-uma-reporter-de-hong-kong-sobre-censura-a-imprensa-apos-adocao-da-lei-de-seguranca-nacional/",
+   "title": "Relato de uma repórter de Hong Kong sobre censura à imprensa após adoção da lei de segurança nacional",
+   "words": 1109
+  },
+  {
+   "id": "pz-0044",
+   "url": "https://pt.globalvoices.org/2022/07/03/o-codigo-de-vestuario-profissional-pos-covid-19-ainda-e-relevante-no-trabalho/",
+   "title": "O código de vestuário profissional pós-COVID-19 ainda é relevante no trabalho?",
+   "words": 1945
+  },
+  {
+   "id": "pz-0045",
+   "url": "https://pt.globalvoices.org/2023/01/24/russia-esta-travando-uma-guerra-de-informacao-na-america-latina/",
+   "title": "Rússia está travando uma guerra de informação na América Latina",
+   "words": 1349
+  },
+  {
+   "id": "pz-0046",
+   "url": "https://pt.globalvoices.org/2011/02/22/libia-qaradawi-addafi-fatwa/",
+   "title": "Líbia: Qaradawi lança decreto pedindo pena de morte a Gaddafi",
+   "words": 817
+  },
+  {
+   "id": "pz-0047",
+   "url": "https://pt.globalvoices.org/2012/10/31/conversa-com-rebecca-mackinnon-sobre-o-livro-consent-of-the-networked/",
+   "title": "Conversa com Rebecca MacKinnon sobre o livro ‘Consent Of The Networked’",
+   "words": 938
+  },
+  {
+   "id": "pz-0048",
+   "url": "https://pt.globalvoices.org/2010/12/17/demotix-e-global-voices-juntam-forcas/",
+   "title": "Demotix e Global Voices juntam forças",
+   "words": 285
+  },
+  {
+   "id": "pz-0049",
+   "url": "https://pt.globalvoices.org/2012/08/27/peru-maria-acha-kutscher-ativista-artista-feminista/",
+   "title": "Peru: María María Acha-Kutscher, Ativista-Artista e Feminista",
+   "words": 1074
+  },
+  {
+   "id": "pz-0050",
+   "url": "https://pt.globalvoices.org/2016/12/15/conheca-eufrasia-vieira-a-angelina-jolie-de-timor-leste/",
+   "title": "Conheça Eufrásia Vieira, a ‘Angelina Jolie’ de Timor-Leste",
+   "words": 736
+  },
+  {
+   "id": "pz-0051",
+   "url": "https://pt.globalvoices.org/2013/01/09/china-culpa-forcas-estrangeiras-pelos-protestos-por-liberdade-de-imprensa/",
+   "title": "China culpa “forças estrangeiras” pelos protestos por liberdade de imprensa",
+   "words": 846
+  },
+  {
+   "id": "pz-0052",
+   "url": "https://pt.globalvoices.org/2011/03/18/japao-videos-do-terremoto-feitos-pelos-cidadaos/",
+   "title": "Japão: Vídeos do terremoto feitos pelos cidadãos",
+   "words": 223
+  },
+  {
+   "id": "pz-0053",
+   "url": "https://pt.globalvoices.org/2025/10/17/protestos-na-georgia-em-meio-a-eleicoes-municipais-resultaram-em-prisoes-e-forte-intervencao-policial/",
+   "title": "Protestos na Geórgia em meio a eleições municipais resultaram em prisões e forte intervenção policial",
+   "words": 1301
+  },
+  {
+   "id": "pz-0054",
+   "url": "https://pt.globalvoices.org/2014/01/06/compreender-os-direitos-humanos-nos-paises-de-lingua-portuguesa/",
+   "title": "Compreender os Direitos Humanos nos países de língua portuguesa",
+   "words": 201
+  },
+  {
+   "id": "pz-0055",
+   "url": "https://pt.globalvoices.org/2021/07/05/ate-quando-a-australia-podera-proteger-suas-florestas-tropicais-e-fauna-unica/",
+   "title": "Até quando a Austrália poderá proteger suas florestas tropicais e fauna única?",
+   "words": 1494
+  },
+  {
+   "id": "pz-0056",
+   "url": "https://pt.globalvoices.org/2023/01/31/australia-explora-formas-de-combater-greenwashing-extenso-de-emissoes-de-carbono/",
+   "title": "Austrália explora formas de combater greenwashing extenso de emissões de carbono",
+   "words": 1440
+  },
+  {
+   "id": "pz-0057",
+   "url": "https://pt.globalvoices.org/2024/10/13/a-verdade-merece-ser-vista-artistas-denunciam-censura-a-filmes-nas-filipinas/",
+   "title": "‘A verdade merece ser vista’: artistas denunciam censura a filmes nas Filipinas",
+   "words": 992
+  },
+  {
+   "id": "pz-0058",
+   "url": "https://pt.globalvoices.org/2017/01/10/quantas-vacas-sao-necessarias-para-concluir-uma-carreira-no-paraguai/",
+   "title": "Quantas vacas são necessárias para concluir uma carreira no Paraguai?",
+   "words": 1457
+  },
+  {
+   "id": "pz-0059",
+   "url": "https://pt.globalvoices.org/2014/01/06/video-um-bilhao-de-estorias/",
+   "title": "Vídeo: Um bilhão de estórias",
+   "words": 171
+  },
+  {
+   "id": "pz-0060",
+   "url": "https://pt.globalvoices.org/2018/03/19/mulheres-sami-tentam-salvar-sua-lingua-materna/",
+   "title": "Mulheres sámi tentam salvar sua língua materna",
+   "words": 1078
+  },
+  {
+   "id": "pz-0061",
+   "url": "https://pt.globalvoices.org/2022/07/24/a-deterioracao-da-nigeria-em-uma-nacao-perigosamente-insegura/",
+   "title": "A deterioração da Nigéria em uma nação perigosamente insegura  ",
+   "words": 832
+  },
+  {
+   "id": "pz-0062",
+   "url": "https://pt.globalvoices.org/2008/01/19/coreia-taean-um-blogueiro-e-a-verdade/",
+   "title": "Coréia: Taean, um blogueiro e a verdade",
+   "words": 3045
+  },
+  {
+   "id": "pz-0063",
+   "url": "https://pt.globalvoices.org/2014/06/07/video-metroviarios-em-greve-sao-agredidos-pela-policia-militar-de-sao-paulo/",
+   "title": "Video: Metroviários em greve são agredidos pela Polícia Militar de São Paulo",
+   "words": 207
+  },
+  {
+   "id": "pz-0064",
+   "url": "https://pt.globalvoices.org/2017/07/13/cadeia-assistencial-no-paraguai-ajuda-maes-a-estudarem-sem-ajuda-do-governo/",
+   "title": "“Cadeia assistencial” no Paraguai ajuda mães a estudarem sem ajuda do governo",
+   "words": 1072
+  },
+  {
+   "id": "pz-0065",
+   "url": "https://pt.globalvoices.org/2022/07/13/jamaica-anuncia-seu-primeiro-caso-de-variola-dos-macacos/",
+   "title": "Jamaica anuncia seu primeiro caso de varíola dos macacos",
+   "words": 1426
+  },
+  {
+   "id": "pz-0066",
+   "url": "https://pt.globalvoices.org/2013/01/11/india-debate-a-pena-de-morte-para-estupro/",
+   "title": "Índia debate a pena de morte para estupro",
+   "words": 610
+  },
+  {
+   "id": "pz-0067",
+   "url": "https://pt.globalvoices.org/2025/02/10/madagascar-mudancas-climaticas-impactam-ecossistemas-e-comunidades/",
+   "title": "Madagascar: Mudanças climáticas impactam ecossistemas e comunidades",
+   "words": 1131
+  },
+  {
+   "id": "pz-0068",
+   "url": "https://pt.globalvoices.org/2014/01/20/autoridades-sul-coreanas-desacreditam-vozes-dissidentes-e-as-chamam-de-noticias-nao-verdadeiras/",
+   "title": "Autoridades sul-coreanas desacreditam vozes dissidentes e as chamam de notícias “não verdadeiras”",
+   "words": 965
+  },
+  {
+   "id": "pz-0069",
+   "url": "https://pt.globalvoices.org/2011/01/31/portugal-pontos-de-encontro-e-reflexao-sobre-o-egipto/",
+   "title": "Portugal: Pontos de encontro e reflexão sobre o Egipto",
+   "words": 955
+  },
+  {
+   "id": "pz-0070",
+   "url": "https://pt.globalvoices.org/2011/01/11/tunisia-protestos-ecoam-por-todo-o-mundo/",
+   "title": "Tunísia: Protestos ecoam por todo o mundo",
+   "words": 811
+  },
+  {
+   "id": "pz-0071",
+   "url": "https://pt.globalvoices.org/2020/01/23/deputada-mocambicana-de-23-anos-e-sem-membros-superiores-pretende-focar-na-area-de-educacao/",
+   "title": "Deputada moçambicana sem membros superiores pretende focar na área de educação",
+   "words": 670
+  },
+  {
+   "id": "pz-0072",
+   "url": "https://pt.globalvoices.org/2014/06/12/o-brasil-que-nao-vai-ver-a-copa-do-mundo/",
+   "title": "O Brasil que não vai ver a Copa do Mundo",
+   "words": 1014
+  },
+  {
+   "id": "pz-0073",
+   "url": "https://pt.globalvoices.org/2017/03/21/em-meio-a-chuvas-e-inundacoes-o-peru-resiste-como-unasolafuerza/",
+   "title": "Em meio a chuvas e inundações, Peru resiste como #UnaSolaFuerza",
+   "words": 829
+  },
+  {
+   "id": "pz-0074",
+   "url": "https://pt.globalvoices.org/2013/12/16/pintar-toda-uma-favela-no-rio-de-janeiro/",
+   "title": "Pintar toda uma favela no Rio de Janeiro",
+   "words": 207
+  },
+  {
+   "id": "pz-0075",
+   "url": "https://pt.globalvoices.org/2012/09/24/brasil-midiacidada2012/",
+   "title": "Brasil: Mídia, Cidadania e Políticas Públicas em Debate",
+   "words": 705
+  },
+  {
+   "id": "pz-0076",
+   "url": "https://pt.globalvoices.org/2010/04/13/italia-condena-tres-executivos-da-google-por-violarem-leis-de-privacidade/",
+   "title": "Itália condena três executivos da Google por violarem leis de privacidade",
+   "words": 572
+  },
+  {
+   "id": "pz-0077",
+   "url": "https://pt.globalvoices.org/2022/07/12/colombianos-reagem-as-eleicoes-com-memes/",
+   "title": "Colombianos reagem às eleições com memes",
+   "words": 1176
+  },
+  {
+   "id": "pz-0078",
+   "url": "https://pt.globalvoices.org/2017/06/15/com-saude-das-contas-publicas-ameacada-mocambique-aprova-compra-de-carros-luxuosos-para-deputados/",
+   "title": "Com saúde das contas públicas ameaçada, Moçambique aprova compra de carros luxuosos para deputados",
+   "words": 966
+  },
+  {
+   "id": "pz-0079",
+   "url": "https://pt.globalvoices.org/2008/01/30/blogue-por-uma-causa-o-guia-do-global-voices-para-campanhas-em-blogues/",
+   "title": "Blogue por uma Causa!: O Guia do Global Voices para Campanhas em Blogues",
+   "words": 421
+  },
+  {
+   "id": "pz-0080",
+   "url": "https://pt.globalvoices.org/2025/04/24/os-ultimos-mestres-da-esgrima-com-machete-afro-colombiana-lutam-para-preservar-a-sua-tradicao/",
+   "title": "Os últimos mestres da esgrima com machete afro-colombiana lutam para preservar a sua tradição",
+   "words": 1345
+  },
+  {
+   "id": "pz-0081",
+   "url": "https://pt.globalvoices.org/2018/03/01/netizen-report-ataques-ciberneticos-atingem-meios-de-comunicacao-independentes-no-azerbaijao-e-nas-filipinas/",
+   "title": "Netizen Report: Ataques cibernéticos atingem meios de comunicação independentes no Azerbaijão e nas Filipinas",
+   "words": 1167
+  },
+  {
+   "id": "pz-0082",
+   "url": "https://pt.globalvoices.org/2018/03/01/libertem-nganang-escritor-camarones-detido-em-prisao-de-seguranca-maxima-em-iaunde/",
+   "title": "Libertem Nganang: escritor camaronês detido em prisão de segurança máxima em Iaundé",
+   "words": 1225
+  },
+  {
+   "id": "pz-0083",
+   "url": "https://pt.globalvoices.org/2024/07/06/vendo-o-mundo-atraves-das-palavras-como-os-livros-nos-permitem-viajar/",
+   "title": "Vendo o mundo através das palavras: Como os livros nos permitem viajar",
+   "words": 1355
+  },
+  {
+   "id": "pz-0084",
+   "url": "https://pt.globalvoices.org/2007/08/09/siria-fronteira-libanesa-e-etiqueta-de-sanitario/",
+   "title": "Síria: Fronteira libanesa e etiqueta de sanitário",
+   "words": 900
+  },
+  {
+   "id": "pz-0085",
+   "url": "https://pt.globalvoices.org/2014/09/02/felicidade-democracia-butao/",
+   "title": "Como encontrar a felicidade na democracia",
+   "words": 411
+  },
+  {
+   "id": "pz-0086",
+   "url": "https://pt.globalvoices.org/2014/01/22/brasil-como-refugio-posicionamento-do-pais-face-aos-deslocamentos-forcados-pelo-mundo/",
+   "title": "Brasil como refúgio? Posicionamento do país face aos deslocamentos forçados pelo mundo",
+   "words": 1086
+  },
+  {
+   "id": "pz-0087",
+   "url": "https://pt.globalvoices.org/2020/05/24/conheca-tumi-tanakyuwan-ativista-da-lingua-thao/",
+   "title": "Conheça Tumi Tanakyuwan, ativista da língua thao",
+   "words": 485
+  },
+  {
+   "id": "pz-0088",
+   "url": "https://pt.globalvoices.org/2012/09/10/portugal-austeridade-passos-indignados-revolucao/",
+   "title": "Portugal: Mais Austeridade, Porque Tarda a Revolução?",
+   "words": 827
+  },
+  {
+   "id": "pz-0089",
+   "url": "https://pt.globalvoices.org/2014/02/06/fotos-humanos-dos-protestos-euromaidan-na-ucrania/",
+   "title": "FOTOS: Humanos dos protestos #Euromaidan na Ucrânia",
+   "words": 462
+  },
+  {
+   "id": "pz-0090",
+   "url": "https://pt.globalvoices.org/2020/07/03/o-caribe-esta-vencendo-a-luta-contra-a-covid-19/",
+   "title": "O Caribe está vencendo a luta contra a Covid-19?",
+   "words": 1275
+  },
+  {
+   "id": "pz-0091",
+   "url": "https://pt.globalvoices.org/2014/05/07/anunciando-o-projeto-amazonia-rising-voices/",
+   "title": "Anunciando o Projeto Amazônia do Rising Voices",
+   "words": 425
+  },
+  {
+   "id": "pz-0092",
+   "url": "https://pt.globalvoices.org/2020/07/10/inspiracao-pre-hispanica-luta-e-satira-a-arte-do-mexicano-manuel-ruelas/",
+   "title": "Inspiração pré-hispânica, luta e sátira: a arte do mexicano Manuel Ruelas",
+   "words": 1433
+  },
+  {
+   "id": "pz-0093",
+   "url": "https://pt.globalvoices.org/2017/11/29/sosmanus-policia-expulsa-refugiados-de-antigo-centro-de-detencao-australiano-na-papua-nova-guine/",
+   "title": "#SOSManus: Polícia expulsa refugiados de antigo centro de detenção australiano na Papua Nova Guiné",
+   "words": 964
+  },
+  {
+   "id": "pz-0094",
+   "url": "https://pt.globalvoices.org/2007/08/30/marrocos-a-morte-do-carniceiro-basri/",
+   "title": "Marrocos: A morte do Carniceiro Basri",
+   "words": 1287
+  },
+  {
+   "id": "pz-0095",
+   "url": "https://pt.globalvoices.org/2014/10/06/withsyria/",
+   "title": "#WithSyria quer acabar com o bombardeio indiscriminado da população síria",
+   "words": 647
+  },
+  {
+   "id": "pz-0096",
+   "url": "https://pt.globalvoices.org/2020/07/16/maes-yanomami-lutam-pelo-direito-de-enterrar-filhos-em-meio-a-pandemia-no-brasil/",
+   "title": "Mães Yanomami lutam pelo direito de enterrar filhos em meio à pandemia no Brasil",
+   "words": 1164
+  },
+  {
+   "id": "pz-0097",
+   "url": "https://pt.globalvoices.org/2009/10/26/maldivas-preparando-se-para-copenhague/",
+   "title": "Maldivas: Preparando-se para Copenhague",
+   "words": 2501
+  },
+  {
+   "id": "pz-0098",
+   "url": "https://pt.globalvoices.org/2016/12/09/no-poder-ha-37-anos-jose-eduardo-dos-santos-promete-retirar-se-mas-ha-quem-nao-acredite-em-grandes-mudancas/",
+   "title": "No poder há 37 anos, José Eduardo dos Santos promete retirar-se mas há quem não acredite em grandes mudanças",
+   "words": 812
+  },
+  {
+   "id": "pz-0099",
+   "url": "https://pt.globalvoices.org/2008/09/02/caribe-furacao-gustav/",
+   "title": "Caribe: Furacão Gustav",
+   "words": 1679
+  },
+  {
+   "id": "pz-0100",
+   "url": "https://pt.globalvoices.org/2007/10/15/poptech-em-versao-internacional-e-multilingue/",
+   "title": "Pop!Tech em versão internacional e multilíngüe",
+   "words": 811
+  },
+  {
+   "id": "pz-0101",
+   "url": "https://pt.globalvoices.org/2016/04/16/brasileiro-kaka-sirio-iamsyrian-campanha-orgulho/",
+   "title": "Como o brasileiro Kaká se tornou sírio: #IamSyrian, uma campanha que faz todo sírio ter orgulho",
+   "words": 631
+  },
+  {
+   "id": "pz-0102",
+   "url": "https://pt.globalvoices.org/2012/04/04/grecia-suicidio-sintagma/",
+   "title": "Grécia: Homem de 77 Anos Suicida-se em Público na Praça Sintagma",
+   "words": 1033
+  },
+  {
+   "id": "pz-0103",
+   "url": "https://pt.globalvoices.org/2013/04/06/bangladesh-global-voices-condena-detencao-de-blogueiros/",
+   "title": "Bangladesh: Global Voices condena detenção de blogueiros",
+   "words": 472
+  },
+  {
+   "id": "pz-0104",
+   "url": "https://pt.globalvoices.org/2007/06/27/madagascar-uma-nova-esperanca-e-forcando-a-entrada-no-debate-auxilio-a-africa/",
+   "title": "Madagascar: Uma nova esperança e forçando a entrada no debate “Auxílio à África”",
+   "words": 845
+  },
+  {
+   "id": "pz-0105",
+   "url": "https://pt.globalvoices.org/2014/02/13/lusofalante-aproximando-falantes-de-uma-lingua-comum-atraves-da-radio/",
+   "title": "Lusofalante: aproximando falantes de uma língua comum através da rádio",
+   "words": 892
+  },
+  {
+   "id": "pz-0106",
+   "url": "https://pt.globalvoices.org/2007/10/07/tropa-de-elite-provoca-policia-piratas-e-antenados/",
+   "title": "“Tropa de Elite” provoca polícia, piratas e antenados",
+   "words": 2041
+  },
+  {
+   "id": "pz-0107",
+   "url": "https://pt.globalvoices.org/2010/02/28/chile-medo-de-tsunami-na-ilha-de-pascoa/",
+   "title": "Chile: Medo de Tsunami na Ilha de Páscoa",
+   "words": 450
+  },
+  {
+   "id": "pz-0108",
+   "url": "https://pt.globalvoices.org/2011/02/07/egito-utopia-tahrir/",
+   "title": "Egito: A mini utopia da Praça Tahrir",
+   "words": 708
+  },
+  {
+   "id": "pz-0109",
+   "url": "https://pt.globalvoices.org/2013/10/21/jornalista-chines-e-preso-apos-mostrar-corrupcao-online/",
+   "title": "Jornalista chinês é preso após mostrar corrupção online",
+   "words": 628
+  },
+  {
+   "id": "pz-0110",
+   "url": "https://pt.globalvoices.org/2011/01/21/tailandia-os-camisas-vermelhas-estao-de-volta/",
+   "title": "Tailândia: Os Camisas Vermelhas estão de volta",
+   "words": 1045
+  },
+  {
+   "id": "pz-0111",
+   "url": "https://pt.globalvoices.org/2020/01/23/as-origens-entrelacadas-do-kawaii-e-a-cultura-gay-no-japao/",
+   "title": "As origens entrelaçadas do “kawaii” e a cultura gay no Japão",
+   "words": 1168
+  },
+  {
+   "id": "pz-0112",
+   "url": "https://pt.globalvoices.org/2022/07/29/como-a-nigeria-enfrenta-a-persistente-pratica-de-mutilacao-genital-feminina-entrevista-com-o-dr-chris-ugwu/",
+   "title": "Como a Nigéria enfrenta a persistente prática de mutilação genital feminina? Entrevista com o Dr. Chris Ugwu",
+   "words": 1464
+  },
+  {
+   "id": "pz-0113",
+   "url": "https://pt.globalvoices.org/2024/04/28/filme-servio-sobre-cantor-cigano-e-sucesso-em-varios-paises-balticos/",
+   "title": "Filme sérvio sobre cantor cigano é sucesso em vários países bálticos",
+   "words": 1137
+  },
+  {
+   "id": "pz-0114",
+   "url": "https://pt.globalvoices.org/2017/08/18/hit-despacito-e-censurado-na-malasia/",
+   "title": "Hit “Despacito” é censurado na Malásia",
+   "words": 987
+  },
+  {
+   "id": "pz-0115",
+   "url": "https://pt.globalvoices.org/2011/06/29/libia-fotografias-de-um-tempo-rico-vibrante-e-historico/",
+   "title": "Líbia: Fotografias de um Tempo Rico, Vibrante e Histórico",
+   "words": 387
+  },
+  {
+   "id": "pz-0116",
+   "url": "https://pt.globalvoices.org/2024/05/13/repercussoes-do-conflito-atual-nas-tics-e-esforcos-de-transformacao-digital-no-sudao/",
+   "title": "Repercussões do conflito atual nas TICs e esforços de transformação digital no Sudão",
+   "words": 1234
+  },
+  {
+   "id": "pz-0117",
+   "url": "https://pt.globalvoices.org/2011/03/08/libia-numero-de-mortos-aumenta-para-6-000-eua-estuda-intervencao/",
+   "title": "Líbia: Número de mortos aumenta para 6.000, EUA estuda intervenção",
+   "words": 2134
+  },
+  {
+   "id": "pz-0118",
+   "url": "https://pt.globalvoices.org/2012/02/28/guatemala-manifesto-genocidio-mulheres-indigenas/",
+   "title": "Guatemala: Manifesto sobre o Genocídio de Mulheres Indígenas",
+   "words": 1096
+  },
+  {
+   "id": "pz-0119",
+   "url": "https://pt.globalvoices.org/2018/07/15/a-sindrome-do-ninho-vazio-como-jovens-familias-de-pescadores-no-camboja-estao-lutando-para-sobreviver/",
+   "title": "A síndrome do ninho vazio: como jovens famílias de pescadores no Camboja estão lutando para sobreviver",
+   "words": 1575
+  },
+  {
+   "id": "pz-0120",
+   "url": "https://pt.globalvoices.org/2008/10/13/angola-poucos-reagem-a-reabertura-do-escandalo-angolagate/",
+   "title": "Angola: Poucos reagem à reabertura do escândalo Angolagate",
+   "words": 630
+  },
+  {
+   "id": "pz-0121",
+   "url": "https://pt.globalvoices.org/2018/04/16/jovens-produzem-reportagens-que-denunciam-o-sofrimento-de-civis-na-guerra-da-siria/",
+   "title": "Jovens produzem reportagens que denunciam o sofrimento de civis na guerra da Síria",
+   "words": 965
+  },
+  {
+   "id": "pz-0122",
+   "url": "https://pt.globalvoices.org/2017/02/09/blogueiro-argelino-merzoug-touati-pode-ser-condenado-a-25-anos-de-prisao-por-entrevistar-representante-do-governo-israelense-no-youtube/",
+   "title": "Blogueiro argelino pode ser condenado a 25 anos de prisão por entrevistar oficial israelense no YouTube",
+   "words": 539
+  },
+  {
+   "id": "pz-0123",
+   "url": "https://pt.globalvoices.org/2009/08/18/japao-lei-limita-uso-de-celulares-por-criancas-em-ishikawa/",
+   "title": "Japão: Lei limita uso de celulares por crianças em Ishikawa",
+   "words": 669
+  },
+  {
+   "id": "pz-0124",
+   "url": "https://pt.globalvoices.org/2023/01/19/mocambique-video-mostra-violacao-grave-de-direitos-humanos-em-cabo-delgado/",
+   "title": "Moçambique: vídeo mostra violação grave de direitos humanos em Cabo Delgado",
+   "words": 627
+  },
+  {
+   "id": "pz-0125",
+   "url": "https://pt.globalvoices.org/2017/07/18/frase-primeiro-ministro-ruim-e-censurada-em-exame-nacional-de-lingua-grega/",
+   "title": "Frase “primeiro-ministro ruim” é censurada em exame nacional de língua grega",
+   "words": 622
+  },
+  {
+   "id": "pz-0126",
+   "url": "https://pt.globalvoices.org/2023/03/05/organizacoes-da-sociedade-civil-lutam-pelo-direito-de-associacao-em-mocambique/",
+   "title": "Organizações da sociedade civil lutam pelo direito de associação em Moçambique",
+   "words": 902
+  },
+  {
+   "id": "pz-0127",
+   "url": "https://pt.globalvoices.org/2022/04/23/musica-de-protesto-jovens-musicos-nigerianos-cantam-contra-a-injustica-social/",
+   "title": "Música de Protesto: jovens músicos nigerianos cantam contra a injustiça social",
+   "words": 1068
+  },
+  {
+   "id": "pz-0128",
+   "url": "https://pt.globalvoices.org/2007/09/01/feliz-dia-do-blogue-2007/",
+   "title": "Feliz Dia do Blogue 2007",
+   "words": 1874
+  },
+  {
+   "id": "pz-0129",
+   "url": "https://pt.globalvoices.org/2022/11/08/longe-de-casa-e-sozinhos-devido-a-pandemia-estudantes-cambojanos-convivem-na-tailandia-durante-a-quarentena/",
+   "title": "Longe de casa e sozinhos: devido à pandemia, estudantes cambojanos convivem na Tailândia durante a quarentena",
+   "words": 1320
+  },
+  {
+   "id": "pz-0130",
+   "url": "https://pt.globalvoices.org/2011/02/08/brasil-livro-infantil-incita-debate-sobre-racismo/",
+   "title": "Brasil: Livro Infantil Incita Debate sobre Racismo",
+   "words": 916
+  },
+  {
+   "id": "pz-0131",
+   "url": "https://pt.globalvoices.org/2015/11/21/workshop-reune-ativistas-digitais-que-revitalizam-linguas-indigenas-na-colombia/",
+   "title": "Workshop reúne ativistas digitais que revitalizam línguas indígenas na Colômbia",
+   "words": 1163
+  },
+  {
+   "id": "pz-0132",
+   "url": "https://pt.globalvoices.org/2014/04/23/brasil-marcocivil-netmundial2014-senado-dilma/",
+   "title": "Marco Civil aprovado: Brasil marca gol na “Copa do Mundo da Internet”",
+   "words": 310
+  },
+  {
+   "id": "pz-0133",
+   "url": "https://pt.globalvoices.org/2016/01/19/esta-a-sociedade-portuguesa-preparada-para-a-lei-de-adocao-de-criancas-por-casais-homossexuais/",
+   "title": "Está a sociedade portuguesa preparada para a lei de adoção de crianças por casais homossexuais?",
+   "words": 1041
+  },
+  {
+   "id": "pz-0134",
+   "url": "https://pt.globalvoices.org/2022/03/03/beirute-o-sabor-amargo-da-crise-em-uma-xicara-de-cafe/",
+   "title": "Beirute: o sabor amargo da crise em uma xícara de café",
+   "words": 971
+  },
+  {
+   "id": "pz-0135",
+   "url": "https://pt.globalvoices.org/2019/03/13/jornalista-e-defensor-dos-direitos-humanos-luis-carlos-diaz-e-detido-por-forcas-de-seguranca-na-venezuela/",
+   "title": "Jornalista e defensor dos direitos humanos Luis Carlos Díaz é detido por forças de segurança na Venezuela",
+   "words": 1003
+  },
+  {
+   "id": "pz-0136",
+   "url": "https://pt.globalvoices.org/2007/06/19/agregador-de-videos-de-direitos-humanos-do-witnessglobal-voices-ganha-o-premio-one-world-media/",
+   "title": "Agregador de Vídeos de Direitos Humanos do WITNESS/Global Voices ganha o prêmio One World Media.",
+   "words": 544
+  },
+  {
+   "id": "pz-0137",
+   "url": "https://pt.globalvoices.org/2011/01/18/brasil-aumento-de-salario-dos-parlamentares-em-discussao/",
+   "title": "Brasil: Aumento de salário dos parlamentares em discussão",
+   "words": 1173
+  },
+  {
+   "id": "pz-0138",
+   "url": "https://pt.globalvoices.org/2010/01/16/egito-blogueiros-detidos-em-decorrencia-de-visita-a-nag-hammadi/",
+   "title": "Egito: Blogueiros detidos em decorrência de visita a Nag Hammadi",
+   "words": 664
+  },
+  {
+   "id": "pz-0139",
+   "url": "https://pt.globalvoices.org/2009/10/11/argentina-de-luto-pela-morte-da-cantora-mercedes-sosa/",
+   "title": "Argentina: De luto pela morte da cantora Mercedes Sosa",
+   "words": 338
+  },
+  {
+   "id": "pz-0140",
+   "url": "https://pt.globalvoices.org/2014/10/17/s-tome-e-principe-maioria-absoluta-para-patrice-trovoada/",
+   "title": "S. Tomé e Príncipe: Maioria Absoluta para Patrice Trovoada",
+   "words": 586
+  },
+  {
+   "id": "pz-0141",
+   "url": "https://pt.globalvoices.org/2017/10/11/grupo-extremista-somali-al-shabaab-pode-estar-por-tras-de-ataques-em-mocambique/",
+   "title": "Grupo extremista somali al-Shabaab pode estar por trás de ataques em Moçambique",
+   "words": 907
+  },
+  {
+   "id": "pz-0142",
+   "url": "https://pt.globalvoices.org/2009/06/16/eleicoes-marroquinas-o-partido-do-rei-triunfa/",
+   "title": "Eleições Marroquinas: O partido do rei triunfa",
+   "words": 1385
+  },
+  {
+   "id": "pz-0143",
+   "url": "https://pt.globalvoices.org/2017/07/08/colombianos-escrevem-a-guerrilheiros-para-reintegra-los-a-sociedade/",
+   "title": "Colombianos escrevem a guerrilheiros para reintegrá-los à sociedade",
+   "words": 1711
+  },
+  {
+   "id": "pz-0144",
+   "url": "https://pt.globalvoices.org/2012/07/18/russia-apresentando-spasibo-o-brecho-do-bem/",
+   "title": "Rússia: Apresentando “Spasibo!”, o Brechó do Bem",
+   "words": 374
+  },
+  {
+   "id": "pz-0145",
+   "url": "https://pt.globalvoices.org/2024/02/02/minorias-religiosas-no-ira-enfrentam-violencia-cultural/",
+   "title": "Minorias religiosas no Irã enfrentam violência cultural",
+   "words": 1479
+  },
+  {
+   "id": "pz-0146",
+   "url": "https://pt.globalvoices.org/2017/04/27/revendo-o-desafio-de-memes-da-lingua-materna-2017/",
+   "title": "Revendo o Desafio de Memes da Língua Materna 2017",
+   "words": 877
+  },
+  {
+   "id": "pz-0147",
+   "url": "https://pt.globalvoices.org/2025/07/11/justica-social-fotografica-e-periferica-para-quem-um-fotografo-brasileiro-se-pergunta/",
+   "title": "‘Justiça social, fotográfica e periférica para quem?’: Um fotógrafo brasileiro se pergunta",
+   "words": 1237
+  },
+  {
+   "id": "pz-0148",
+   "url": "https://pt.globalvoices.org/2007/10/24/china-altas-taxas-escolares-e-trabalhadores-imigrantes/",
+   "title": "China: altas taxas escolares e trabalhadores imigrantes",
+   "words": 1730
+  },
+  {
+   "id": "pz-0149",
+   "url": "https://pt.globalvoices.org/2024/10/29/buscando-independencia-das-exportacoes-chinesas-brasil-aposta-na-exploracao-de-terras-raras/",
+   "title": "Buscando independência das exportações chinesas, Brasil aposta na exploração de terras raras",
+   "words": 1673
+  },
+  {
+   "id": "pz-0150",
+   "url": "https://pt.globalvoices.org/2011/06/28/co-fundador-do-global-voices-vai-dirigir-centro-de-midia-civica-do-mit/",
+   "title": "Co-Fundador do Global Voices Vai Dirigir Centro de Mídia Cívica do MIT",
+   "words": 662
+  },
+  {
+   "id": "pz-0151",
+   "url": "https://pt.globalvoices.org/2009/02/06/iraque-as-eleicoes-chegaram-e-ja-se-foram/",
+   "title": "Iraque: As eleições chegaram e já se foram",
+   "words": 2976
+  },
+  {
+   "id": "pz-0152",
+   "url": "https://pt.globalvoices.org/2007/11/29/rising-voices-prazo-de-financiamento-estendido-ate-312/",
+   "title": "Rising Voices – Prazo de financiamento estendido até 3/12",
+   "words": 341
+  },
+  {
+   "id": "pz-0153",
+   "url": "https://pt.globalvoices.org/2015/07/14/vem-ai-a-terceira-edicao-do-tedxsaotome-e-principe/",
+   "title": "Vem aí a terceira edição do TEDxSãoTomé",
+   "words": 526
+  },
+  {
+   "id": "pz-0154",
+   "url": "https://pt.globalvoices.org/2018/05/28/tornando-as-fontes-termais-do-japao-mais-receptivas-para-a-comunidade-lgbt/",
+   "title": "Tornando as fontes termais do Japão mais receptivas para a comunidade LGBT",
+   "words": 891
+  },
+  {
+   "id": "pz-0155",
+   "url": "https://pt.globalvoices.org/2008/08/29/angola-e-o-mercado-historico-veio-abaixo/",
+   "title": "Angola: E o mercado histórico veio abaixo",
+   "words": 1248
+  },
+  {
+   "id": "pz-0156",
+   "url": "https://pt.globalvoices.org/2014/09/07/com-apoio-de-fas-azagaia-consegue-fundos-para-operar-tumor-na-india/",
+   "title": "Com apoio de fãs, Azagaia consegue fundos para operar tumor na Índia",
+   "words": 293
+  },
+  {
+   "id": "pz-0157",
+   "url": "https://pt.globalvoices.org/2014/10/12/mexicanos-seguranca-estudantes-desaparecidos/",
+   "title": "Mexicanos exigem regresso em segurança dos estudantes desaparecidos",
+   "words": 525
+  },
+  {
+   "id": "pz-0158",
+   "url": "https://pt.globalvoices.org/2018/01/09/netizen-report-autoridades-iranianas-estao-bloqueando-trafego-e-plataformas-de-mensagem-estrangeiras/",
+   "title": "Netizen Report: autoridades iranianas estão bloqueando tráfego e plataformas de mensagem estrangeiras",
+   "words": 1280
+  },
+  {
+   "id": "pz-0159",
+   "url": "https://pt.globalvoices.org/2009/01/18/brasil-reflexoes-sobre-a-nossa-propria-faixa-de-gaza/",
+   "title": "Brasil: Reflexões sobre a nossa própria Faixa de Gaza",
+   "words": 1180
+  },
+  {
+   "id": "pz-0160",
+   "url": "https://pt.globalvoices.org/2021/02/17/presidente-de-mocambique-recebe-em-seu-gabinete-cidadaos-que-o-haviam-insultado-em-video-viral/",
+   "title": "Presidente de Moçambique recebe em seu gabinete cidadãos que o haviam insultado em vídeo viral",
+   "words": 737
+  },
+  {
+   "id": "pz-0161",
+   "url": "https://pt.globalvoices.org/2007/09/19/gestao-de-internet-privacidade-global-e-igf-rio/",
+   "title": "Gestão de internet, privacidade global e IGF-Rio",
+   "words": 1679
+  },
+  {
+   "id": "pz-0162",
+   "url": "https://pt.globalvoices.org/2021/04/16/aborto-na-argentina-a-luta-continua/",
+   "title": "Aborto na Argentina: a luta continua",
+   "words": 1003
+  },
+  {
+   "id": "pz-0163",
+   "url": "https://pt.globalvoices.org/2017/01/23/oscar-lopez-rivera-preso-politico-mais-antigo-de-porto-rico-tem-sentenca-comutada-pelo-presidente-obama/",
+   "title": "Oscar López Rivera, preso político mais antigo de Porto Rico, tem sentença comutada pelo presidente Obama",
+   "words": 214
+  },
+  {
+   "id": "pz-0164",
+   "url": "https://pt.globalvoices.org/2014/12/14/peshmerga-amamentando-filho-midia-curda/",
+   "title": "Foto de uma peshmerga amamentando o filho fascina a mídia curda",
+   "words": 204
+  },
+  {
+   "id": "pz-0165",
+   "url": "https://pt.globalvoices.org/2025/05/05/quando-o-agente-da-ice-no-aeroporto-ecoa-o-slogan-de-trump-uma-jornalista-brasileira-na-fronteira-dos-eua/",
+   "title": "Quando o agente da ICE no aeroporto ecoa o slogan de Trump: uma jornalista brasileira na fronteira dos EUA",
+   "words": 1353
+  },
+  {
+   "id": "pz-0166",
+   "url": "https://pt.globalvoices.org/2024/02/10/o-fardo-das-mulheres-com-hiv-na-bolivia/",
+   "title": "O fardo das mulheres com HIV na Bolívia",
+   "words": 1408
+  },
+  {
+   "id": "pz-0167",
+   "url": "https://pt.globalvoices.org/2017/06/22/video-de-menina-somali-sendo-torturada-expoe-pratica-comum-de-traficantes-contra-refugiados-tentando-entrar-na-europa/",
+   "title": "Vídeo de menina somali sendo torturada expõe prática comum de traficantes contra refugiados tentando entrar na Europa",
+   "words": 457
+  },
+  {
+   "id": "pz-0168",
+   "url": "https://pt.globalvoices.org/2008/02/20/bolivia-o-festival-de-alasitas/",
+   "title": "Bolívia: o festival de Alasitas",
+   "words": 1508
+  },
+  {
+   "id": "pz-0169",
+   "url": "https://pt.globalvoices.org/2007/10/11/uganda-sobre-objecoes-carros-e-perda-do-emprego-por-causa-de-um-blog/",
+   "title": "Uganda: sobre objeções, carros e perda do emprego por causa de um blog",
+   "words": 958
+  },
+  {
+   "id": "pz-0170",
+   "url": "https://pt.globalvoices.org/2022/07/20/tradicoes-culinarias-bulgaras-como-forma-de-restaurar-memoria-cultural-a-inesquecivel-tarhana-da-vovo/",
+   "title": "Tradições culinárias búlgaras como forma de restaurar memória cultural: a inesquecível tarhana da vovó",
+   "words": 846
+  },
+  {
+   "id": "pz-0171",
+   "url": "https://pt.globalvoices.org/2010/08/11/paquistao-chame-de-pornistao/",
+   "title": "Paquistão: Ou Seria Pornistão?",
+   "words": 1311
+  },
+  {
+   "id": "pz-0172",
+   "url": "https://pt.globalvoices.org/2013/12/07/mocambicanos-despedem-se-de-mandela-com-palavras-de-apreco/",
+   "title": "Moçambicanos despedem-se de Mandela com palavras de apreço",
+   "words": 515
+  },
+  {
+   "id": "pz-0173",
+   "url": "https://pt.globalvoices.org/2011/12/13/brasil-genocidio-guarani-kaiowa/",
+   "title": "Brasil: Quantas Vidas Custam as Terras de Guaraní Kaiowá?",
+   "words": 697
+  },
+  {
+   "id": "pz-0174",
+   "url": "https://pt.globalvoices.org/2010/07/21/croacia-policia-dispersa-manifestacao-pacifica-em-zagreb/",
+   "title": "Croácia: Polícia Dispersa Manifestação Pacífica em Zagreb",
+   "words": 375
+  },
+  {
+   "id": "pz-0175",
+   "url": "https://pt.globalvoices.org/2014/05/22/o-machismo-na-publicidade/",
+   "title": "O machismo na publicidade",
+   "words": 191
+  },
+  {
+   "id": "pz-0176",
+   "url": "https://pt.globalvoices.org/2022/08/28/enfermeira-australiana-fala-sobre-sua-missao-humanitaria-na-linha-de-frente-na-ucrania/",
+   "title": "Enfermeira australiana fala sobre sua missão humanitária na linha de frente na Ucrânia",
+   "words": 3021
+  },
+  {
+   "id": "pz-0177",
+   "url": "https://pt.globalvoices.org/2017/04/15/guerra-entre-espanha-e-reino-unido-por-gibraltar-nem-pensar-edgar/",
+   "title": "Guerra entre Espanha e Reino Unido por Gibraltar? Nem pensar, Édgar!",
+   "words": 1215
+  },
+  {
+   "id": "pz-0178",
+   "url": "https://pt.globalvoices.org/2020/07/01/conheca-walis-taywang-ativista-linguistico-do-seediq/",
+   "title": "Conheça Walis Taywang, ativista linguístico do seediq",
+   "words": 897
+  },
+  {
+   "id": "pz-0179",
+   "url": "https://pt.globalvoices.org/2018/07/24/netizen-report-israel-analisa-novas-leis-para-vigilancia-publica-e-repressao-a-liberdade-de-expressao/",
+   "title": "Netizen Report: Israel analisa novas leis para vigilância pública e repressão à liberdade de expressão",
+   "words": 1158
+  },
+  {
+   "id": "pz-0180",
+   "url": "https://pt.globalvoices.org/2013/11/20/fotos-gente-da-america-latina/",
+   "title": "FOTOS: Gente da América Latina",
+   "words": 878
+  },
+  {
+   "id": "pz-0181",
+   "url": "https://pt.globalvoices.org/2026/08/17/mocambique-mulheres-capulanas-e-violencia-policial-marcam-protestos-em-nampula/",
+   "title": "Moçambique: Mulheres, capulanas e violência policial marcam protestos em Nampula",
+   "words": 614
+  },
+  {
+   "id": "pz-0182",
+   "url": "https://pt.globalvoices.org/2026/02/05/senegal-quando-o-corpo-da-mulher-pertence-a-todos-menos-a-ela/",
+   "title": "Senegal: Quando o corpo da mulher pertence a todos menos a ela",
+   "words": 906
+  },
+  {
+   "id": "pz-0183",
+   "url": "https://pt.globalvoices.org/2012/06/01/brasil-facebook-censura-fotos-vadias/",
+   "title": "Brasil: Facebook Censura Fotos da Marcha das Vadias",
+   "words": 869
+  },
+  {
+   "id": "pz-0184",
+   "url": "https://pt.globalvoices.org/2025/08/19/contagem-regressiva-para-o-dia-zero-do-ira-uma-crise-de-agua-nao-de-guerra/",
+   "title": "Contagem regressiva para o dia zero do Irã: uma crise de água, não de guerra",
+   "words": 1329
+  },
+  {
+   "id": "pz-0185",
+   "url": "https://pt.globalvoices.org/2021/08/19/jogos-olimpicos-de-toquio-um-simbolo-que-divide-a-sociedade-japonesa/",
+   "title": "Jogos Olímpicos de Tóquio: um símbolo que divide a sociedade japonesa",
+   "words": 1307
+  },
+  {
+   "id": "pz-0186",
+   "url": "https://pt.globalvoices.org/2009/03/19/blogueiro-iraniano-omid-reza-mir-sayafi-morre-na-prisao/",
+   "title": "Blogueiro iraniano Omid Reza Mir Sayafi morre na prisão",
+   "words": 266
+  },
+  {
+   "id": "pz-0187",
+   "url": "https://pt.globalvoices.org/2017/07/09/as-personalidades-da-historia-africana-que-o-mundo-deveria-conhecer-melhor-richard-ratsimandrava/",
+   "title": "As personalidades da história africana que o mundo deveria conhecer melhor: Richard Ratsimandrava",
+   "words": 784
+  },
+  {
+   "id": "pz-0188",
+   "url": "https://pt.globalvoices.org/2021/06/08/pesquisadores-de-ciencias-humanas-se-tornaram-inimigos-da-nacao-no-brasil-diz-antropologa/",
+   "title": "Pesquisadores de ciências humanas se tornaram ‘inimigos da nação’ no Brasil, diz antropóloga",
+   "words": 1670
+  },
+  {
+   "id": "pz-0189",
+   "url": "https://pt.globalvoices.org/2011/01/17/venezuela-reacoes-a-comentarios-da-oea-sobre-a-lei-habilitante/",
+   "title": "Venezuela: Reações a comentários da OEA sobre a Lei Habilitante",
+   "words": 1032
+  },
+  {
+   "id": "pz-0190",
+   "url": "https://pt.globalvoices.org/2014/12/01/programa-de-capacitacao-promove-curso-de-fotojornalismo-em-mocambique/",
+   "title": "Programa de capacitação promove curso de fotojornalismo em Moçambique",
+   "words": 218
+  },
+  {
+   "id": "pz-0191",
+   "url": "https://pt.globalvoices.org/2012/01/20/reino-unido-nao-podes-desalojar-uma-ideia/",
+   "title": "Reino Unido: Não Podes Desalojar Uma Ideia",
+   "words": 1735
+  },
+  {
+   "id": "pz-0192",
+   "url": "https://pt.globalvoices.org/2019/05/29/producao-de-teatro-juvenil-e-proibida-pelas-autoridades-russas-por-promover-relacoes-familiares-nao-tradicionais/",
+   "title": "Produção de teatro juvenil é proibida pelas autoridades russas por promover “relações familiares não tradicionais”",
+   "words": 485
+  },
+  {
+   "id": "pz-0193",
+   "url": "https://pt.globalvoices.org/2007/07/13/expatriados-etiopes-refletem-sobre-os-sons-e-cheiros-de-casa/",
+   "title": "Expatriados etíopes refletem sobre os sons e cheiros de casa",
+   "words": 1354
+  },
+  {
+   "id": "pz-0194",
+   "url": "https://pt.globalvoices.org/2021/09/18/nossa-terra-natal-e-onde-esta-o-dinheiro-cidadania-pragmatica-no-tajiquistao/",
+   "title": "‘Nossa terra natal é onde está o dinheiro': cidadania pragmática no Tajiquistão",
+   "words": 2076
+  },
+  {
+   "id": "pz-0195",
+   "url": "https://pt.globalvoices.org/2012/12/20/india-estupro-coletivo-delhi-furor/",
+   "title": "Índia: Estupro coletivo em Delhi causa furor no país",
+   "words": 1149
+  },
+  {
+   "id": "pz-0196",
+   "url": "https://pt.globalvoices.org/2010/02/18/quirguistao-polemica-com-a-venda-de-operadora-nacional-de-telecomunicacoes/",
+   "title": "Quirguistão: Polêmica com a Venda de Operadora Nacional de Telecomunicações",
+   "words": 470
+  },
+  {
+   "id": "pz-0197",
+   "url": "https://pt.globalvoices.org/2008/08/09/angola-contagem-regressiva-para-as-eleicoes/",
+   "title": "Angola: Expectativa na contagem regressiva para as eleições",
+   "words": 573
+  },
+  {
+   "id": "pz-0198",
+   "url": "https://pt.globalvoices.org/2012/10/05/librebus-compartilhando-conhecimento-no-cone-sul/",
+   "title": "LibreBus: Compartilhando Conhecimento no Cone Sul",
+   "words": 639
+  },
+  {
+   "id": "pz-0199",
+   "url": "https://pt.globalvoices.org/2011/12/15/china-foto-captura-a-situacao-de-58-milhoes-de-%e2%80%98criancas-deixadas-para-tras%e2%80%99/",
+   "title": "China: Foto Captura a Situação de 58 Milhões de ‘Crianças Deixadas para Trás’",
+   "words": 800
+  },
+  {
+   "id": "pz-0200",
+   "url": "https://pt.globalvoices.org/2016/02/20/estudantes-de-goias-presos-apos-ocupar-sede-da-secretaria-de-educacao/",
+   "title": "Estudantes de Goiás presos após ocupar sede da Secretaria de Educação",
+   "words": 962
+  },
+  {
+   "id": "pz-0201",
+   "url": "https://pt.globalvoices.org/2012/09/05/paraolimpiadas-2012-historias-unicas/",
+   "title": "Paraolimpíadas 2012: Início Bem-Sucedido, Histórias Únicas",
+   "words": 577
+  },
+  {
+   "id": "pz-0202",
+   "url": "https://pt.globalvoices.org/2012/02/17/espanha-carga-policial-violenta-sobre-estudantes-em-valencia/",
+   "title": "Espanha: Carga Policial Violenta Sobre Estudantes em Valencia",
+   "words": 315
+  },
+  {
+   "id": "pz-0203",
+   "url": "https://pt.globalvoices.org/2007/10/29/coreia-a-lei-pode-mudar-as-perspectivas-da-sociedade-e-das-pessoas/",
+   "title": "Coréia: A lei pode mudar as perspectivas da sociedade e das pessoas?",
+   "words": 1979
+  },
+  {
+   "id": "pz-0204",
+   "url": "https://pt.globalvoices.org/2019/05/03/fotos-drone-leva-vacinas-a-ilha-remota-em-vanuatu/",
+   "title": "FOTOS: Drone leva vacinas a ilha remota em Vanuatu",
+   "words": 607
+  },
+  {
+   "id": "pz-0205",
+   "url": "https://pt.globalvoices.org/2022/05/02/artistas-servios-sao-presos-no-museu-de-arte-apos-protesto-contra-autoritarismo/",
+   "title": "Artistas sérvios são presos no Museu de Arte após protesto contra autoritarismo",
+   "words": 1183
+  },
+  {
+   "id": "pz-0206",
+   "url": "https://pt.globalvoices.org/2007/08/18/peru-cobertura-online-do-terremoto/",
+   "title": "Peru: Cobertura online do terremoto",
+   "words": 946
+  },
+  {
+   "id": "pz-0207",
+   "url": "https://pt.globalvoices.org/2010/08/12/georgia-segundo-aniversario-da-guerra-da-ossetia-do-sul/",
+   "title": "Geórgia: Segundo aniversário da Guerra da Ossétia do Sul",
+   "words": 1204
+  },
+  {
+   "id": "pz-0208",
+   "url": "https://pt.globalvoices.org/2021/05/30/na-america-latina-a-saude-mental-so-pode-ser-alcancada-atraves-da-memoria-coletiva/",
+   "title": "Na América Latina, a saúde mental só pode ser alcançada através da memória coletiva",
+   "words": 1091
+  },
+  {
+   "id": "pz-0209",
+   "url": "https://pt.globalvoices.org/2015/02/24/indonesa-pena-de-morte-execucoes-drogas/",
+   "title": "Indonésios analisam a pena de morte ante as execuções por tráfico de drogas",
+   "words": 1195
+  },
+  {
+   "id": "pz-0210",
+   "url": "https://pt.globalvoices.org/2013/04/29/ruanda-justica-ong-genocidas/",
+   "title": "Ruanda: A busca por justiça de uma ONG contrária aos genocidas",
+   "words": 1446
+  },
+  {
+   "id": "pz-0211",
+   "url": "https://pt.globalvoices.org/2020/01/31/ativismo-de-linguas-para-o-futuro-da-humanidade/",
+   "title": "Ativismo de línguas para o futuro da humanidade",
+   "words": 1984
+  },
+  {
+   "id": "pz-0212",
+   "url": "https://pt.globalvoices.org/2007/08/26/guiana-georgetown-esta-alagada/",
+   "title": "Guiana: Georgetown está alagada",
+   "words": 338
+  },
+  {
+   "id": "pz-0213",
+   "url": "https://pt.globalvoices.org/2024/03/28/sucesso-de-bilheteria-do-quirguistao-conta-uma-historia-comovente-sobre-o-vinculo-entre-mae-e-filho/",
+   "title": "Sucesso de bilheteria do Quirguistão conta uma história comovente sobre o vínculo entre mãe e filho",
+   "words": 601
+  },
+  {
+   "id": "pz-0214",
+   "url": "https://pt.globalvoices.org/2015/05/06/brasil-vitima-de-racismo-em-escola-menina-e-obrigada-a-pedir-desculpas-aos-agressores/",
+   "title": "Brasil: vítima de racismo em escola, menina é obrigada a pedir desculpas aos agressores",
+   "words": 1408
+  },
+  {
+   "id": "pz-0215",
+   "url": "https://pt.globalvoices.org/2020/08/13/faculdade-para-mulheres-em-gana-lidera-ensino-a-distancia-durante-a-pandemia/",
+   "title": "Faculdade para mulheres em Gana lidera ensino à distância durante a pandemia",
+   "words": 1602
+  },
+  {
+   "id": "pz-0216",
+   "url": "https://pt.globalvoices.org/2010/08/16/quirguistao-cresce-a-agenda-nacionalista-em-meio-a-novos-protestos/",
+   "title": "Quirguistão: Cresce a Agenda Nacionalista em Meio a Novos Protestos",
+   "words": 911
+  },
+  {
+   "id": "pz-0217",
+   "url": "https://pt.globalvoices.org/2014/06/28/forcas-da-paz-envolvidas-no-desaparecimento-de-11-rebeldes-na-republica-centro-africana/",
+   "title": "Forças da paz envolvidas no desaparecimento de 11 rebeldes na República Centro Africana",
+   "words": 156
+  },
+  {
+   "id": "pz-0218",
+   "url": "https://pt.globalvoices.org/2021/06/09/trinidad-e-tobago-esta-prestes-a-retificar-lei-de-igualdade-de-oportunidades-para-incluir-orientacao-sexual/",
+   "title": "Trinidad e Tobago está prestes a retificar Lei de Igualdade de Oportunidades para incluir orientação sexual",
+   "words": 561
+  },
+  {
+   "id": "pz-0219",
+   "url": "https://pt.globalvoices.org/2014/05/15/mocambicanos-organizam-protesto-contra-as-regalias-dos-ex-governantes/",
+   "title": "Moçambicanos organizam protesto contra as regalias dos ex-governantes",
+   "words": 544
+  },
+  {
+   "id": "pz-0220",
+   "url": "https://pt.globalvoices.org/2009/06/20/ira-blogueiros-reformistas-e-ativistas-sao-presos/",
+   "title": "Irã: Blogueiros reformistas e ativistas são presos",
+   "words": 521
+  },
+  {
+   "id": "pz-0221",
+   "url": "https://pt.globalvoices.org/2011/02/23/eau-consulado-libio-em-dubai-e-ocupado-e-as-bandeiras-sao-removidas/",
+   "title": "EAU: Consulado Líbio em Dubai é Ocupado e as Bandeiras são Removidas",
+   "words": 566
+  },
+  {
+   "id": "pz-0222",
+   "url": "https://pt.globalvoices.org/2017/04/26/crime-contra-poeta-indiano-provoca-controversia-sobre-direitos-de-discurso/",
+   "title": "Poeta indiano pode ser condenado a 3 anos de prisão por ‘ofender sentimentos hindus’",
+   "words": 1002
+  },
+  {
+   "id": "pz-0223",
+   "url": "https://pt.globalvoices.org/2009/11/09/angola-o-alto-custo-de-vida-em-luanda/",
+   "title": "Angola: O alto custo de vida em Luanda",
+   "words": 717
+  },
+  {
+   "id": "pz-0224",
+   "url": "https://pt.globalvoices.org/2009/12/29/global-voices-e-google-lancam-premio-pela-liberdade-de-expressao/",
+   "title": "Global Voices e Google lançam prêmio pela liberdade de expressão",
+   "words": 352
+  },
+  {
+   "id": "pz-0225",
+   "url": "https://pt.globalvoices.org/2011/05/25/fotos-gente-diferenciada/",
+   "title": "Brasil: As mais diferenciadas imagens do churrascão",
+   "words": 549
+  },
+  {
+   "id": "pz-0226",
+   "url": "https://pt.globalvoices.org/2014/11/24/kremlin-imagens-falsas-mh17/",
+   "title": "Kremlin entende de propaganda, mas não de photoshop: imagens falsas do MH17 fazem sucesso na internet",
+   "words": 767
+  },
+  {
+   "id": "pz-0227",
+   "url": "https://pt.globalvoices.org/2011/07/01/india-logo-atras-da-china-no-continente-africano/",
+   "title": "Índia: Logo atrás da China no Continente Africano",
+   "words": 1516
+  },
+  {
+   "id": "pz-0228",
+   "url": "https://pt.globalvoices.org/2018/07/07/a-vida-de-uma-etiope-trabalhadora-domestica-no-libano-eles-me-batiam-todos-os-dias-com-um-fio-eletrico/",
+   "title": "A vida de uma etíope, trabalhadora doméstica no Líbano: “Eles me batiam todos os dias com um fio elétrico”",
+   "words": 1234
+  },
+  {
+   "id": "pz-0229",
+   "url": "https://pt.globalvoices.org/2025/05/11/na-russia-dezenas-de-voluntarios-trabalham-para-salvar-populacoes-de-morcegos/",
+   "title": "Na Rússia, dezenas de voluntários trabalham para salvar populações de morcegos",
+   "words": 942
+  },
+  {
+   "id": "pz-0230",
+   "url": "https://pt.globalvoices.org/2017/04/18/georgia-queria-muito-acordo-de-isencao-de-vistos-com-a-ue-e-agora-ja-ha-motivo-para-festejar/",
+   "title": "Geórgia queria muito acordo de isenção de vistos com UE e agora já há motivo para festejar",
+   "words": 750
+  },
+  {
+   "id": "pz-0231",
+   "url": "https://pt.globalvoices.org/2019/06/25/kutoo-peticao-japonesa-contra-salto-alto-no-ambiente-de-trabalho-ganha-apoio-internacional/",
+   "title": "#KuToo: petição japonesa contra salto alto no ambiente de trabalho ganha apoio internacional",
+   "words": 977
+  },
+  {
+   "id": "pz-0232",
+   "url": "https://pt.globalvoices.org/2012/10/22/estados-unidos-jovens-imigrantes-indocumentados/",
+   "title": "Estados Unidos: Ação a favor de jovens imigrantes indocumentados",
+   "words": 674
+  },
+  {
+   "id": "pz-0233",
+   "url": "https://pt.globalvoices.org/2007/11/30/no-olho-do-furacao-blogueiras-de-bangladesh-contam/",
+   "title": "No olho do furação: Blogueiras de Bangladesh falam",
+   "words": 1021
+  },
+  {
+   "id": "pz-0234",
+   "url": "https://pt.globalvoices.org/2024/11/13/no-azerbaijao-ter-e-operar-drones-nao-e-tarefa-facil/",
+   "title": "No Azerbaijão, ter e operar drones não é tarefa fácil  ",
+   "words": 601
+  },
+  {
+   "id": "pz-0235",
+   "url": "https://pt.globalvoices.org/2024/06/27/peru-pessoas-trans-sao-oficialmente-categorizadas-como-deficientes-intelectuais/",
+   "title": "Peru: Pessoas trans são oficialmente categorizadas como “deficientes intelectuais”",
+   "words": 1037
+  },
+  {
+   "id": "pz-0236",
+   "url": "https://pt.globalvoices.org/2021/05/11/ativista-feminista-russa-yulia-tsvetkova-anuncia-greve-de-fome/",
+   "title": "Ativista feminista russa Yulia Tsvetkova anuncia greve de fome",
+   "words": 989
+  },
+  {
+   "id": "pz-0237",
+   "url": "https://pt.globalvoices.org/2023/01/07/abordando-a-natureza-mutavel-do-twitter-e-o-cenario-emergente-das-midias-sociais/",
+   "title": "Abordando a natureza mutável do Twitter e o cenário emergente das mídias sociais",
+   "words": 933
+  },
+  {
+   "id": "pz-0238",
+   "url": "https://pt.globalvoices.org/2012/05/28/quenia-mark-kaigwa-tecnologias-oriente-africa-midia/",
+   "title": "Quênia: Mark Kaigwa para o Global Voices: “O Oriente está Chegando à África”",
+   "words": 898
+  },
+  {
+   "id": "pz-0239",
+   "url": "https://pt.globalvoices.org/2017/05/19/derrubem-este-muro-o-protesto-artistico-da-orquestra-sinfonica-de-dresden-na-fronteira-dos-eua-e-mexico/",
+   "title": "“Derrubem este muro”: o protesto artístico da Orquestra Sinfônica de Dresden na fronteira dos EUA e México",
+   "words": 765
+  },
+  {
+   "id": "pz-0240",
+   "url": "https://pt.globalvoices.org/2017/04/26/jogo-produzido-por-iraniano-oferece-um-olhar-diferenciado-da-revolucao-iraniana-de-1979/",
+   "title": "Jogo produzido por iraniano apresenta um olhar diferenciado da Revolução Iraniana de 1979",
+   "words": 798
+  },
+  {
+   "id": "pz-0241",
+   "url": "https://pt.globalvoices.org/2023/07/05/ambientalista-premiado-empodera-mulheres-coletoras-de-algodao-no-paquistao/",
+   "title": "Ambientalista premiado empodera mulheres coletoras de algodão no Paquistão",
+   "words": 1738
+  },
+  {
+   "id": "pz-0242",
+   "url": "https://pt.globalvoices.org/2022/06/22/decodificando-o-vocabulario-on-line-chines-como-jade-passou-a-representar-o-presidente-chines-xi-jinping/",
+   "title": "Decodificando o vocabulário on-line chinês: como Jade passou a representar o presidente chinês Xi Jinping",
+   "words": 413
+  },
+  {
+   "id": "pz-0243",
+   "url": "https://pt.globalvoices.org/2011/02/13/egito-tamer-hosni-virou-a-casaca/",
+   "title": "Egito: Tamer Hosni Virou a Casaca?",
+   "words": 1069
+  },
+  {
+   "id": "pz-0244",
+   "url": "https://pt.globalvoices.org/2012/05/17/jordania-campanha-contra-lei-estupro-casamento/",
+   "title": "Jordânia: Lançada Campanha Contra Lei de “Estupro-seguido-de-Casamento”",
+   "words": 1048
+  },
+  {
+   "id": "pz-0245",
+   "url": "https://pt.globalvoices.org/2023/01/06/apresentamos-novos-conceitos-da-gv-no-instagram-para-2022/",
+   "title": "Apresentamos novos conceitos da GV no Instagram para 2022",
+   "words": 1471
+  },
+  {
+   "id": "pz-0246",
+   "url": "https://pt.globalvoices.org/2024/07/07/o-que-claudia-sheinbaum-fez-para-se-tornar-a-nova-presidente-do-mexico/",
+   "title": "O que Claudia Sheinbaum fez para se tornar a nova presidente do México?",
+   "words": 1179
+  },
+  {
+   "id": "pz-0247",
+   "url": "https://pt.globalvoices.org/2014/04/10/oriente-medio-e-norte-da-africa-hijab-e-discriminacao-ocidental/",
+   "title": "Oriente Médio e Norte da África: Hijab e Discriminação Ocidental",
+   "words": 240
+  },
+  {
+   "id": "pz-0248",
+   "url": "https://pt.globalvoices.org/2012/08/07/guatemala-vilarejo-indigena-internet-direito-humano/",
+   "title": "Guatemala: Vilarejo Indígena Declara o Acesso à Internet um Direito Humano",
+   "words": 649
+  },
+  {
+   "id": "pz-0249",
+   "url": "https://pt.globalvoices.org/2022/04/12/o-protesto-do-cla-kuti-por-meio-da-musica-e-outros-nigerianos-que-cantaram-contra-o-apartheid/",
+   "title": "O protesto do clã Kuti por meio da música, e outros nigerianos que cantaram contra o apartheid",
+   "words": 941
+  },
+  {
+   "id": "pz-0250",
+   "url": "https://pt.globalvoices.org/2011/01/26/mundo-arabe-palestino-abed-raboo-vai-na-jugular-catariana/",
+   "title": "Mundo Árabe: Palestino “Abed Raboo vai na jugular catariana”",
+   "words": 774
+  },
+  {
+   "id": "pz-0251",
+   "url": "https://pt.globalvoices.org/2009/04/20/colombia-mutirao-humanitario-recupera-corpos-de-indigenas-awa/",
+   "title": "Colômbia: Mutirão humanitário recupera corpos de indígenas Awá",
+   "words": 2342
+  },
+  {
+   "id": "pz-0252",
+   "url": "https://pt.globalvoices.org/2011/03/16/angola-manobra-de-antecipacao-anula-revolucao/",
+   "title": "Angola: Manobra de Antecipação Anula Revolução",
+   "words": 904
+  },
+  {
+   "id": "pz-0253",
+   "url": "https://pt.globalvoices.org/2022/08/13/relatorio-do-unfreedom-monitor-turquia/",
+   "title": "Relatório do Unfreedom Monitor: Turquia",
+   "words": 541
+  },
+  {
+   "id": "pz-0254",
+   "url": "https://pt.globalvoices.org/2017/05/04/cinco-pratos-do-vietna-dificeis-de-encarar/",
+   "title": "Cinco pratos do Vietnã difíceis de encarar",
+   "words": 525
+  },
+  {
+   "id": "pz-0255",
+   "url": "https://pt.globalvoices.org/2013/12/27/impulso-incontornavel-registrar-ativista-cobertura-protestos-fortaleza/",
+   "title": "“O impulso incontornável de registrar”: ativista relembra cobertura de protestos em Fortaleza",
+   "words": 214
+  },
+  {
+   "id": "pz-0256",
+   "url": "https://pt.globalvoices.org/2009/01/28/tuitando-direto-de-madagascar-antananarivo-em-chamas-rumores-de-fuga-do-presidente/",
+   "title": "Tuitando direto de Madagáscar: Antananarivo em chamas, rumores de fuga do presidente",
+   "words": 556
+  },
+  {
+   "id": "pz-0257",
+   "url": "https://pt.globalvoices.org/2025/01/23/apos-466-dias-de-guerra-um-cessar-fogo-e-declarado-em-gaza-e-iniciara-no-ultimo-dia-de-mandato-de-biden/",
+   "title": "Após 466 dias de guerra, um cessar-fogo é declarado em Gaza e iniciará no último dia de mandato de Biden",
+   "words": 1514
+  },
+  {
+   "id": "pz-0258",
+   "url": "https://pt.globalvoices.org/2012/08/17/brasil-belomonte-paralisada-ate-quando/",
+   "title": "Brasil: Belo Monte Paralisada, Mas Até Quando?",
+   "words": 954
+  },
+  {
+   "id": "pz-0259",
+   "url": "https://pt.globalvoices.org/2025/03/04/aceitar-a-imperfeicao-e-a-chave-para-a-evolucao-artistica-entrevista-com-o-artista-iraniano-sadegh-adham/",
+   "title": "‘Aceitar a imperfeição é a chave para a evolução artística': Entrevista com o artista iraniano Sadegh Adham",
+   "words": 1166
+  },
+  {
+   "id": "pz-0260",
+   "url": "https://pt.globalvoices.org/2017/06/12/homens-calvos-estao-a-ser-raptados-e-mortos-em-mocambique/",
+   "title": "Homens calvos estão a ser raptados e mortos em Moçambique",
+   "words": 544
+  },
+  {
+   "id": "pz-0261",
+   "url": "https://pt.globalvoices.org/2008/10/19/angola-sobre-a-alegria-e-tristeza-de-ser-um-retornado/",
+   "title": "Angola: Sobre a alegria e tristeza de ser um retornado",
+   "words": 977
+  },
+  {
+   "id": "pz-0262",
+   "url": "https://pt.globalvoices.org/2018/11/07/quem-e-sergio-moro-juiz-que-condenou-lula-e-sera-superministro-de-jair-bolsonaro/",
+   "title": "Quem é Sérgio Moro: juiz que condenou Lula e será superministro de Jair Bolsonaro",
+   "words": 1118
+  },
+  {
+   "id": "pz-0263",
+   "url": "https://pt.globalvoices.org/2016/01/27/sexto-protesto-do-mpl-acaba-em-paz-mas-secretaria-ainda-quer-divulgacao-do-trajeto/",
+   "title": "Sexto protesto do MPL acaba em paz, mas Secretaria ainda quer divulgação do trajeto",
+   "words": 825
+  },
+  {
+   "id": "pz-0264",
+   "url": "https://pt.globalvoices.org/2012/06/12/angola-musica-resistencia-ikonoklasta-ngola-ritmos/",
+   "title": "Angola: Passado e Presente da Música de Resistência",
+   "words": 708
+  },
+  {
+   "id": "pz-0265",
+   "url": "https://pt.globalvoices.org/2011/02/16/rotatoria-perola-a-praca-da-liberdade-do-bahrein/",
+   "title": "Rotatória Pérola, A Praça da Liberdade do Bahrein",
+   "words": 327
+  },
+  {
+   "id": "pz-0266",
+   "url": "https://pt.globalvoices.org/2011/10/20/libia-noticias-da-captura-de-gaddafi-nao-confirmadas/",
+   "title": "Líbia: Notícias da captura de Gaddafi (não-confirmadas)",
+   "words": 393
+  },
+  {
+   "id": "pz-0267",
+   "url": "https://pt.globalvoices.org/2008/08/28/quenia-lei-dos-direitos-reprodutivos-incendeia-debate-sobre-aborto/",
+   "title": "Quênia: Lei dos Direitos Reprodutivos Incendeia Debate sobre Aborto",
+   "words": 1426
+  },
+  {
+   "id": "pz-0268",
+   "url": "https://pt.globalvoices.org/2019/12/12/queijo-curado-favorito-dos-nepaleses-conquista-a-populacao-canina/",
+   "title": "Queijo curado, favorito dos nepaleses conquista a população canina",
+   "words": 1020
+  },
+  {
+   "id": "pz-0269",
+   "url": "https://pt.globalvoices.org/2024/09/17/global-voices-anuncia-sua-nova-diretora-executiva/",
+   "title": "Global Voices anuncia sua nova diretora executiva",
+   "words": 847
+  },
+  {
+   "id": "pz-0270",
+   "url": "https://pt.globalvoices.org/2014/01/20/blogueiro-libanes-parodia-roupas-femininas-oriente-medio/",
+   "title": "Blogueiro libanês parodia um estudo sobre as roupas femininas no Oriente Médio",
+   "words": 217
+  },
+  {
+   "id": "pz-0271",
+   "url": "https://pt.globalvoices.org/2013/01/17/mais-quantos-sirios-devem-morrer/",
+   "title": "Mais quantos sírios devem morrer?",
+   "words": 1241
+  },
+  {
+   "id": "pz-0272",
+   "url": "https://pt.globalvoices.org/2021/10/24/reputacao-da-china-e-desafiada-por-percepcoes-de-produtos-e-projetos-de-baixa-qualidade-na-etiopia/",
+   "title": "Reputação da China é desafiada por percepções de produtos e projetos de baixa qualidade na Etiópia",
+   "words": 1080
+  },
+  {
+   "id": "pz-0273",
+   "url": "https://pt.globalvoices.org/2014/01/29/expansao-canal-panama-desafio/",
+   "title": "A expansão do Canal do Panamá se depara com um novo desafio",
+   "words": 1467
+  },
+  {
+   "id": "pz-0274",
+   "url": "https://pt.globalvoices.org/2017/05/26/nos-balcas-tres-decadas-e-varios-filmes-depois-a-traducao-criativa-de-alien-resiste/",
+   "title": "Nos Bálcãs, três décadas e vários filmes depois, a tradução criativa de “Alien” resiste",
+   "words": 769
+  },
+  {
+   "id": "pz-0275",
+   "url": "https://pt.globalvoices.org/2020/08/13/a-venezuela-retrocedeu-nos-direitos-lgbtqi-diz-a-congressista-tamara-adrian/",
+   "title": "“A Venezuela retrocedeu” nos direitos LGBTQI+, diz a congressista Tamara Adrián",
+   "words": 1781
+  },
+  {
+   "id": "pz-0276",
+   "url": "https://pt.globalvoices.org/2022/06/17/como-os-russos-protestam-contra-a-guerra-na-ucrania-em-um-estado-totalitario/",
+   "title": "Como os russos protestam contra a guerra na Ucrânia em um estado totalitário",
+   "words": 344
+  },
+  {
+   "id": "pz-0277",
+   "url": "https://pt.globalvoices.org/2018/06/21/vitoria-lgbt-em-angola-unica-associacao-do-pais-e-legalizada-apos-cinco-anos/",
+   "title": "Vitória LGBT em Angola: única associação do país é legalizada após cinco anos",
+   "words": 569
+  },
+  {
+   "id": "pz-0278",
+   "url": "https://pt.globalvoices.org/2013/04/16/brasil-ribeirinhos-removidos-pela-usina-de-jirau-lutam-para-ganhar-a-vida/",
+   "title": "Brasil: Ribeirinhos removidos pela usina de Jirau lutam para ganhar a vida",
+   "words": 705
+  },
+  {
+   "id": "pz-0279",
+   "url": "https://pt.globalvoices.org/2014/02/03/envie-caricaturas-contra-o-vigilantismo-da-nsa-e-concorra-a-us-1-00000/",
+   "title": "Envie caricaturas contra o vigilantismo da NSA e concorra a US$ 1.000,00",
+   "words": 277
+  },
+  {
+   "id": "pz-0280",
+   "url": "https://pt.globalvoices.org/2010/05/30/rising-voices-anunciando-os-novos-projetos-beneficiados-do-egito/",
+   "title": "Rising Voices: Anunciando os Novos Projetos Beneficiados do Egito",
+   "words": 909
+  },
+  {
+   "id": "pz-0281",
+   "url": "https://pt.globalvoices.org/2013/08/06/revista-sobreontem-angaria-fundos-para-movimento-passe-livre/",
+   "title": "Revista #sobreontem angaria fundos para Movimento Passe Livre",
+   "words": 152
+  },
+  {
+   "id": "pz-0282",
+   "url": "https://pt.globalvoices.org/2008/01/31/china-familia-de-hu-jia-se-transforma-em-segredos-de-estado-humanos/",
+   "title": "China: Família de Hu Jia se transforma em segredo de estado humano",
+   "words": 628
+  },
+  {
+   "id": "pz-0283",
+   "url": "https://pt.globalvoices.org/2024/11/29/protestos-marcam-crise-politica-na-guine-bissau/",
+   "title": "Protestos marcam crise política na Guiné-Bissau",
+   "words": 910
+  },
+  {
+   "id": "pz-0284",
+   "url": "https://pt.globalvoices.org/2016/04/04/as-mudancas-climaticas-continuaram-a-mostrar-a-sua-face-horrenda-em-2015/",
+   "title": "As mudanças climáticas continuaram a mostrar a sua face horrenda em 2015",
+   "words": 631
+  },
+  {
+   "id": "pz-0285",
+   "url": "https://pt.globalvoices.org/2011/01/01/eu-paguei-suborno-uma-empreitada-na-india/",
+   "title": "Eu Paguei Suborno: Uma empreitada na Índia",
+   "words": 832
+  },
+  {
+   "id": "pz-0286",
+   "url": "https://pt.globalvoices.org/2008/10/07/america-latina-historias-fantasmas-demonios-e-assombracoes/",
+   "title": "América Latina: Histórias, fantasmas, demônios e assombrações.",
+   "words": 1003
+  },
+  {
+   "id": "pz-0287",
+   "url": "https://pt.globalvoices.org/2011/01/31/egito-quando-o-discurso-de-mubarak-contra-ataca/",
+   "title": "Egito: Quando o Discurso de Mubarak Contra-Ataca",
+   "words": 1339
+  },
+  {
+   "id": "pz-0288",
+   "url": "https://pt.globalvoices.org/2012/12/10/america-latina-caribe-netizen-report-crimes-informaticos/",
+   "title": "América Latina e Caribe: Netizen Report edição crimes informáticos",
+   "words": 1810
+  },
+  {
+   "id": "pz-0289",
+   "url": "https://pt.globalvoices.org/2015/01/16/amantes-do-oriente-medio/",
+   "title": "Apaixonados do Oriente Médio, unam-se!",
+   "words": 588
+  },
+  {
+   "id": "pz-0290",
+   "url": "https://pt.globalvoices.org/2024/09/18/tentei-terapia-on-line-em-uganda-e-uma-alternativa-de-saude-mental-acessivel-para-todos/",
+   "title": "Tentei terapia on-line em Uganda; é uma alternativa de saúde mental acessível para todos?",
+   "words": 1332
+  },
+  {
+   "id": "pz-0291",
+   "url": "https://pt.globalvoices.org/2021/12/14/traducao-literaria-e-trabalho-artesanal-diz-tradutor-de-chines-portugues/",
+   "title": "Tradução literária é trabalho artesanal, diz tradutor de chinês-português",
+   "words": 898
+  },
+  {
+   "id": "pz-0292",
+   "url": "https://pt.globalvoices.org/2017/06/21/apos-anos-de-casadas-mulheres-indianas-ousam-dizer-os-nomes-dos-maridos-pela-primeira-vez/",
+   "title": "Após anos de casadas, mulheres indianas ousam dizer os nomes dos maridos pela primeira vez",
+   "words": 1807
+  },
+  {
+   "id": "pz-0293",
+   "url": "https://pt.globalvoices.org/2011/02/03/egito-apoio-internacional-marcha-egipcios/",
+   "title": "Egito: Cresce Apoio Internacional Para a Marcha dos Egípcios",
+   "words": 989
+  },
+  {
+   "id": "pz-0294",
+   "url": "https://pt.globalvoices.org/2017/08/01/com-a-china-agora-lider-no-mercado-em-ofertas-publicas-iniciais-de-acoes-um-economista-teme-pelos-pequenos-investidores/",
+   "title": "Com a China agora líder no mercado em ofertas públicas iniciais de ações, um economista teme pelos pequenos investidores",
+   "words": 1022
+  },
+  {
+   "id": "pz-0295",
+   "url": "https://pt.globalvoices.org/2025/02/28/jardins-chacaras-e-santos-o-significado-por-tras-de-nomes-das-favelas-de-sao-paulo/",
+   "title": "Jardins, chácaras e santos: o significado por trás de nomes das favelas de São Paulo",
+   "words": 1372
+  },
+  {
+   "id": "pz-0296",
+   "url": "https://pt.globalvoices.org/2008/06/23/republica-dominicana-questionando-o-leite-dado-as-criancas-na-escola/",
+   "title": "República Dominicana: Questionando o Leite Dado às Crianças na Escola",
+   "words": 682
+  },
+  {
+   "id": "pz-0297",
+   "url": "https://pt.globalvoices.org/2007/07/04/um-tour-pelos-blogues-libios-rock-frances-em-tripoli-e-assuntos-da-embaixada-americana-em-uma-cafeteria/",
+   "title": "Um Tour pelos blogues Líbios: Rock Francês em Trípoli e Assuntos da Embaixada Americana em uma cafeteria.",
+   "words": 637
+  },
+  {
+   "id": "pz-0298",
+   "url": "https://pt.globalvoices.org/2011/01/15/cuba-canal-do-youtube-do-cubadebate-tirado-do-ar/",
+   "title": "Cuba: Canal do Youtube do Cubadebate Tirado do Ar",
+   "words": 966
+  },
+  {
+   "id": "pz-0299",
+   "url": "https://pt.globalvoices.org/2014/10/20/perguntas-madagascar-famadihana-malgaxe-hasoavana/",
+   "title": "8 perguntas sobre Madagascar que você sempre quis fazer mas nunca teve coragem",
+   "words": 2405
+  },
+  {
+   "id": "pz-0300",
+   "url": "https://pt.globalvoices.org/2017/12/07/presidente-da-servia-nao-deu-nome-de-criminoso-de-guerra-a-rua/",
+   "title": "Presidente da Sérvia não deu nome de criminoso de guerra a rua",
+   "words": 634
+  }
+ ]
+}

@@ -166,7 +166,7 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | `verb_first` | 23 de 25 | 10 de 15 (primeira versão da regra) | [v0.68](../releases/v0.68/PLAN.md) |
 | `pronoun_case` | 2 de 2: medida muito pequena | não medido | [v0.68](../releases/v0.68/PLAN.md) |
 | `hour_verb` | 1 de 1: medida muito pequena | não medido | [v0.68](../releases/v0.68/PLAN.md) |
-| `missing_accent` | 195 de 200 em parágrafos escolhidos; em textos inteiros, **51 de 60**: por isso é nota; "por ai" e "e ai" (v0.78), 56 de 60 | 106 de 150 | [v0.69](../releases/v0.69/PLAN.md), [v0.78](../releases/v0.78/PLAN.md) |
+| `missing_accent` | 195 de 200 em parágrafos escolhidos; em textos inteiros, **51 de 60** (v0.76) e **50 de 56** (v0.79): por isso é nota; "por ai" e "e ai" (v0.78), 56 de 60 | 106 de 150 | [v0.69](../releases/v0.69/PLAN.md), [v0.78](../releases/v0.78/PLAN.md) |
 | `misspelling` | 128 de 133; palavras acrescentadas na v0.75, 58 de 58; "Ola" (v0.78), 2 de 2 | 91 de 150 | [v0.69](../releases/v0.69/PLAN.md), [v0.78](../releases/v0.78/PLAN.md) |
 | `pronoun_place` | 80 de 80 | 115 de 150 | [v0.70](../releases/v0.70/PLAN.md), [AUDIT](../releases/v0.70/AUDIT.md) |
 | `subject_comma` | 46 de 46 | 94 de 150 | [v0.70](../releases/v0.70/PLAN.md), [AUDIT](../releases/v0.70/AUDIT.md) |
@@ -180,7 +180,7 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | `missing_de` | 22 de 23 | não medido | [v0.72](../releases/v0.72/PLAN.md) |
 | `time_where` | 53 de 58 | não medido | [v0.72](../releases/v0.72/PLAN.md) |
 | `half_adverb` | 1 de 1: medida muito pequena | não medido | [v0.72](../releases/v0.72/PLAN.md) |
-| `singular_crase` | 96 de 100; em textos inteiros, 14 de 14 (v0.76) | **29 de 150**: só quando algo diz qual é a coisa | [v0.74](../releases/v0.74/PLAN.md) |
+| `singular_crase` | 96 de 100; em textos inteiros, 14 de 14 (v0.76) e 11 de 14 (v0.79) | **29 de 150**: só quando algo diz qual é a coisa | [v0.74](../releases/v0.74/PLAN.md) |
 | `long_participle` | 42 de 44 | 55 de 56 | [v0.74](../releases/v0.74/PLAN.md) |
 | `tampouco` | 16 de 17 | 18 de 34 | [v0.74](../releases/v0.74/PLAN.md) |
 | `distance_a` | 16 de 16 | não medido | [v0.74](../releases/v0.74/PLAN.md) |
@@ -199,12 +199,12 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | `double_preposition` | 74 de 80 | 147 de 150 | [v0.64](../releases/v0.64/AUDIT.md) |
 | `existential_haver` | 3 de 3 nos mesmos parágrafos | 14 de 16 | [v0.33](../releases/v0.33/AUDIT.md) |
 | `impersonal_fazer` | em registro formal, "fazer" e "haver" juntos estragavam 79 plurais certos de 354; agora 1 | sem caso nos dez conjuntos | [v0.33](../releases/v0.33/AUDIT.md) |
-| `plural_agreement` | era 221 de 391 (57%); com a regra adotada na v0.40, 127 de 140 avisos lidos (91%); em textos inteiros, **14 de 24**: por isso é nota | 298 de 349 (85%), igual antes e depois; em texto publicado, perde 7 de 221 certos | [v0.38](../releases/v0.38/AUDIT.md), [v0.71](../releases/v0.71/PLAN.md) |
+| `plural_agreement` | era 221 de 391 (57%); com a regra adotada na v0.40, 127 de 140 avisos lidos (91%); em textos inteiros, **14 de 24** (v0.71), **12 de 39** e **20 de 27** (v0.79): por isso é nota | 298 de 349 (85%), igual antes e depois; em texto publicado, perde 7 de 221 certos | [v0.38](../releases/v0.38/AUDIT.md), [v0.71](../releases/v0.71/PLAN.md) |
 | `repeated_sentence` | em textos inteiros, **2 de 8**: por isso é nota | não medido | [v0.71](../releases/v0.71/PLAN.md) |
 | `para_mim_infinitive` | calou 173 de 176 falsos sorteados | mantém 52 de 66 certos | [v0.36](../releases/v0.36/AUDIT.md) |
 | `ter_existential` | calou 165 de 166 falsos sorteados | mantém 10 de 37 certos; é preferência, não erro | [v0.35](../releases/v0.35/AUDIT.md) |
 | `tense_switch` | calou 296 de 296 falsos sorteados | mantém 11 de 16 certos | [v0.37](../releases/v0.37/AUDIT.md) |
-| `repeated_word` | cerca de dois terços; em textos inteiros, **25 de 31** (v0.76): por isso é nota | 308 de 363 (85%) antes da v0.39, que passou a ver "disse que que há": em texto novo, 50 de 55 deslizes, com 50 de 51 avisos certos | [v0.35](../releases/v0.35/AUDIT.md), [v0.39](../releases/v0.39/PLAN_QUE.md) |
+| `repeated_word` | cerca de dois terços; em textos inteiros, **25 de 31** (v0.76) e **22 de 25** (v0.79): por isso é nota | 308 de 363 (85%) antes da v0.39, que passou a ver "disse que que há": em texto novo, 50 de 55 deslizes, com 50 de 51 avisos certos | [v0.35](../releases/v0.35/AUDIT.md), [v0.39](../releases/v0.39/PLAN_QUE.md) |
 | `nos_agreement` | 1 aviso em 27.346 parágrafos, falso (um título) | **39 de 65 (60%)**: a lista de verbos é fechada | esta página |
 | `daqui_ha` | 1 aviso, certo | 2 de 2 | esta página |
 | `nonstandard_subjunctive` | 1 aviso, falso: o texto **falava da** palavra "seje" | 158 de 158 | esta página |
@@ -219,4 +219,4 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 2. **O que se perde fica calado.** `nos_agreement` deixa passar 4 em 10 erros. É escolha: uma lista de verbos não acusa em falso, mas não conjuga.
 3. **O `diagnose` não é corretor ortográfico nem analisador sintático.** Da ortografia ele só vê as palavras das suas listas ("voce", "excessão"), em texto corrido. Da vírgula, só a que separa o sujeito do verbo, e nem sempre. `pleonasm`, `self_agreement` e `verb_form` foram medidos em poucos casos (três a cinco). Da regência e da concordância, só os casos da tabela acima. Para o resto existem ferramentas próprias.
 4. **`plural_agreement` errou 10 de 24 avisos em textos inteiros** que ninguém tinha lido (v0.71). A regra tinha sido adotada por [decisão do mantenedor](../releases/v0.38/AUDIT.md#decisão-que-cabe-ao-mantenedor) (v0.40), depois de reprovar por um aviso. Ela continua no programa, como nota.
-5. **Em texto publicado, 12,6% dos avisos foram falsos**, ou 0,53 por 10 mil palavras: 58 de 460, em 1.079 textos inteiros que ninguém tinha lido (v0.76; intervalo de 95% de 9,9% a 16,0%). A medida anterior, de 8,4%, era otimista. O limite do projeto é 8%, e por isso ele não promete uma taxa. As causas mais comuns foram corrigidas depois da medida, mas o efeito não foi medido de novo em textos novos.
+5. **Em texto publicado, de 9% a 13% dos avisos foram falsos.** Foram três leituras de textos inteiros que ninguém tinha lido: 58 de 460 (12,6%, v0.76), 56 de 437 (12,8%, v0.79) e 32 de 350 (9,1%, v0.79). A última dá 0,35 por 10 mil palavras. A medida anterior, de 8,4%, era otimista. O limite do projeto é 8%, e por isso ele não promete uma taxa. As causas são corrigidas depois de cada leitura, mas quase não se repetem na seguinte: a diferença entre 12,8% e 9,1% veio dos textos, não das correções ([v0.79](../releases/v0.79/PLAN.md#resultado-da-segunda-leitura-reprovou)). Artigos científicos erram mais (18 de 97) que notícias (1 de 74).

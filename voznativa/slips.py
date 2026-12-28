@@ -110,6 +110,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         word, article = (m["word"] or "quanto").lower(), m["at"].lower()
         if word.endswith("do") and re.search(r"\b(?:t[eê]m|tinham?|ter|tendo|teve|haviam?|haver)\s+$", text[:m.start()], re.I):
             continue                                            # "tem relacionado os filhos"
+        if word == "quanto" and re.match(r"\W*quanto\s+[oa]s\s[^?]*\?\W*$", text, re.I):
+            continue                                            # v0.79: "Quanto os presidentes pressionam?"
         if "Relação" in m[0] or word == "quanto" and re.search(r"\b(?:tanto|tão|tant[oa]s)\b", text[:m.start()], re.I):
             continue
         if _AGREES.search(word) and word[-2:] == article and not (word.startswith("relativ")) or word in ("inferiores", "superiores", "semelhantes", "equivalentes", "pertencentes", "referentes") and m["next"].lower() not in _AFTER_COMPARING \
