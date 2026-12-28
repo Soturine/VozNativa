@@ -49,6 +49,25 @@ Leio até **60** achados de cada tipo em cada conjunto, um por página, e só o 
 7. Tempo do `diagnose`: no máximo **5%** a mais que na v0.77, na mediana de seis medidas, três em cada ordem.
 8. A suíte inteira passa, e nada passa a ser corrigido sozinho.
 
+## Resultado da primeira conferência: dois tipos falharam
+
+4.731 frases curtas, 98 parágrafos e 1.500 frases em outras línguas. Li os achados que a v0.77 não dizia, um por página.
+
+| | Errados | |
+|---|---|---|
+| frase curta sozinha | 0 de 1 | quase nada a apontar: essas frases já vinham com acento |
+| "as 8h" | 2 de 29 | 7% |
+| "por ai", "e ai" | 1 de 43 | 2% |
+| **"agente vai"** | **1 de 5** | **menos de dez, e nem todos certos: falhou** |
+| **"segue os arquivos"** | **1 de 1** | **falhou** |
+| "esta tudo certo", "Ola", "Abracos" | nenhum achado | não medidos |
+| frases em outra língua com sugestão nova | 0 de 1.500 | |
+| alcance sem acento nenhum: v0.77 e v0.78 | 481 e 534 de 1.000 | |
+
+Os quatro erros: "marcado paras as 18 horas", uma variável de matemática ("e ai seu comprimento"), uma frase que discutia a palavra "agente" e "a afinação mais usada, chamada de natural, segue as notas". O programa agora se cala nos quatro casos. "Segue" só é apontado quando abre a frase, ou depois de uma saudação curta.
+
+A segunda tentativa (`--split second`) lê os outros dois terços das páginas, porque a primeira achou poucos casos dos tipos raros. Os critérios são os mesmos, com um a mais: o tipo que não tiver **nenhum** achado nem na segunda **sai**.
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Conversa de editores da Wikipédia não é conversa de WhatsApp: lá quase não há "vc", "blz" nem frase sem ponto, e frase sem ponto continua sem a sugestão de acento.

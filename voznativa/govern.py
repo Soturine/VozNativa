@@ -75,17 +75,18 @@ _OPENS = r"(?:^|(?<=[.!?,;:(]\s)|(?<=\bque\s)|(?<=\be\s)|(?<=\bmas\s)|(?<=\bmais
 _THE_PEOPLE = re.compile(_OPENS + r"(?P<at>[Aa]gente)\s+(?:vai|vamos|tem|não|nem|se|pode|quer|fica|faz|fez|sabe|vê|viu|precisa|já|nunca|só|sempre|tava|estava|ia|podia|deve|fala|usa|gosta|conversa|combina|chega|sai|volta|espera|manda|compra|te|lhe|mesmo)(?![\w-])")
 _OF_THE_POLICE = re.compile(r"\b(?:agentes|pol[ií]ci\w+|secret[oa]|pres[oa]|detid[oa]|FBI|CIA|PF|KGB|delegad[oa]|suspeit[oa]|crimes?|penitenciári[oa]|espi[ãa]o|espionagem|federal|serviço|funcionári[oa]|causador|patogênic[oa]|químic[oa]|infeccios[oa]|trânsito|saúde)\b", re.I)
 _AT_THE_HOUR = re.compile(r"(?P<before>[^\W_]+)(?P<gap>,?\s+)(?P<at>as)\s+(?:\d{1,2}(?:h(?:oras?)?(?:\d\d)?(?:min)?|:\d\d(?:\s*h)?)|\d{1,2}\s+horas)\s*(?=[.,;!?)]|$)", re.I)
-_NO_ACCENT_THERE = frozenset("é sao será até ate para pra após desde entre e ou todas das nas durante sobre contra por com sem antes depois às são eram foram só apenas de do da quase próximas primeiras últimas pelas perante ante".split())
-_THERE = re.compile(r"(?<![\w-])(?P<before>por|e|até|daqui|dali)\s+(?P<at>(?-i:ai))(?![\w-])(?!!|\s+(?:de|d[aeo]s?|daquel[ea]s?|meu|que|jesus|minha)\b)(?!\s*,?\s*ai\b)", re.I)
+_NO_ACCENT_THERE = frozenset("é sao será até ate para paras pra após desde entre e ou todas das nas durante sobre contra por com sem antes depois às são eram foram só apenas de do da quase próximas primeiras últimas pelas perante ante".split())
+_THERE = re.compile(r"(?<![\w-])(?P<before>por|e|até|daqui|dali)\s+(?P<at>(?-i:ai))(?![\w-])(?!!|\s+(?:de|d[aeo]s?|daquel[ea]s?|meu|seu|sua|que|jesus|minha)\b)(?!\s*,?\s*ai\b)", re.I)
 _IT_IS = re.compile(r"(?:^|(?<=[.!?]\s))(?P<at>[Ee]sta)\s+(?=(?:tudo|faltando|errado|certo|pronto|cheio|bem|bom|ótimo|lindo|frio|quente|difícil|caro|quebrado|funcionando|chovendo)\b)")
-_HERE_ARE = re.compile(r"(?:^|(?<=[.!?,;]\s))(?P<at>[Ss]egue)\s+(?=(?:os|as)\s+(?:arquivos|documentos|fotos|links|dados|comprovantes|anexos|informações|imagens|planilhas|relatórios|notas|fontes|datas|horários|orientações|instruções|respostas|contatos|boletos|recibos|referências|perguntas)\b)")
+_OF_THE_WORD = re.compile(r"\b(?:singular|plural|ortogr\w+|gram[aá]t\w+|palavras?|escrev\w+|escrit[oa]s?|separad[oa]|significa)\b", re.I)
+_HERE_ARE = re.compile(r"(?:^\W*(?:[^\W\d_]+\s+){0,3}[^\W\d_]+[,!]\s|^|(?<=[.!?]\s))(?P<at>[Ss]egue)\s+(?=(?:os|as)\s+(?:arquivos|documentos|fotos|links|dados|comprovantes|anexos|informações|imagens|planilhas|relatórios|notas|fontes|datas|horários|orientações|instruções|respostas|contatos|boletos|recibos|referências|perguntas)\b)")
 
 
 def _in_messages(text: str, have: set[str]) -> list:
     out = []
     if "agente" in have:
         for m in _THE_PEOPLE.finditer(text):
-            if not _OF_THE_POLICE.search(text):
+            if not _OF_THE_POLICE.search(text) and not _OF_THE_WORD.search(text):        # nor "escreveu 'agente vai', que é singular"
                 out.append(("word_division", *m.span("at"), "who speaks says 'a gente', two words; 'agente' is who acts for a police or a company", _cased("a gente", m["at"])))
     if "as" in have:
         for m in _AT_THE_HOUR.finditer(text):

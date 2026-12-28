@@ -5,7 +5,7 @@
     python scripts/experiments/v078_messages.py foreign --dir <folder>
     python scripts/experiments/v078_messages.py measure --old <checkout> --new <checkout> --dir <folder> [--take 60]
 
-``collect`` reads the talk pages and the articles of the dumps of ``v077_govern.py``, one third of the pages by number, and keeps two things: short closed
+``collect`` reads the talk pages and the articles of the dumps of ``v077_govern.py``, one third of the pages by number (the other two in the second reading), and keeps two things: short closed
 sentences (3 to 12 words) drawn by their place and not by what they say, each to be given alone to ``diagnose``; and the paragraphs with a pattern of
 ``govern._in_messages``. ``foreign`` takes sentences of the first lines of random Wikipedia articles in six languages: no Portuguese slip can be there.
 ``measure`` lists for a person what only the new version says, counts what it says of the foreign sentences, and takes the accents off the short sentences
@@ -45,7 +45,7 @@ def _collect(job: tuple) -> tuple[list, list]:
     from v030_doubled import _clean
     from voznativa import govern
     from voznativa.text import sentences
-    (source, name, spaces, part), root, short, found = job, None, [], []
+    (source, name, spaces, parts), root, short, found = job, None, [], []
     rules = (govern._THE_PEOPLE, govern._AT_THE_HOUR, govern._THERE, govern._IT_IS, govern._HERE_ARE)
     for event, page in ElementTree.iterparse(bz2.open(base.HOME / name), events=("start", "end")):
         if root is None:
@@ -53,7 +53,7 @@ def _collect(job: tuple) -> tuple[list, list]:
         if event == "start" or not page.tag.endswith("}page"):
             continue
         pageid = page.find("{*}id").text
-        if page.find("{*}ns").text in spaces and page.find("{*}redirect") is None and int(pageid) % 3 == part:
+        if page.find("{*}ns").text in spaces and page.find("{*}redirect") is None and int(pageid) % 3 in parts:
             for k, p in enumerate(_clean(page.findtext("{*}revision/{*}text") or "").split("\n\n")):
                 if any(r.search(p) for r in rules) and any(govern._in_messages(s.text, govern._word_set(s.text)) for s in sentences(p)):
                     found.append({"id": f"{source}:{pageid}:{k}", "text": p})
@@ -66,9 +66,9 @@ def _collect(job: tuple) -> tuple[list, list]:
 
 def collect(split: str, folder: Path, skip: list[Path]) -> None:
     from v077_govern import _FILES
-    part = ("conf", "second").index(split)
+    parts = {"conf": (0,), "second": (1, 2)}[split]                 # the first reading found too few of the rarer kinds
     with ProcessPoolExecutor(3) as pool:
-        got = list(pool.map(_collect, [(*f, part) for f in _FILES]))
+        got = list(pool.map(_collect, [(*f, parts) for f in _FILES]))
     seen = set().union(*map(pages, skip))
     folder.mkdir(parents=True, exist_ok=True)
     for name, k in (("short", 0), ("paragraphs", 1)):
