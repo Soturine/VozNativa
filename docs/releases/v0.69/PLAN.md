@@ -51,6 +51,23 @@ Depois deste commit, `v069_spelling.py collect --split conf` colhe parágrafos q
 
 Um achado é errado quando a frase estava certa ou quando a forma oferecida não serve ali. Conta como errado o que está em outra língua, em título, em citação, em campo de ficha ou na grafia da época, se a palavra estava certa ali.
 
+## Resultado: os dois tipos passaram
+
+122.952 parágrafos novos, dos quais 30.000 sorteados para a medida. Li 333 achados.
+
+| Tipo | Errados | | Limite |
+|---|---|---|---|
+| `missing_accent` | 5 de 200 | 2,5% | 5% |
+| `misspelling` | 5 de 133 | 3,8% | 5% |
+
+Na v0.67, com as mesmas listas e sem a exigência de texto corrido, os dois erravam 7%.
+
+Os dez errados: "arte e manha", "carreira de acessoria" (era "assessoria"), "a mulher copula com", "video blogging", dois textos que falavam da própria grafia ("foi digitado ciencias, sem acento"), uma citação antiga ("por detraz do cemitério"), duas vezes "disfrutar", que os dicionários aceitam, e "acresentado" no lugar de "acrescentando".
+
+Das 3.162 formas aplicadas, o `compare` reprovou quatro, todas dentro de citação (três em linhas que começam com ">"). Nenhum achado anterior sumiu.
+
+Depois da leitura, três correções que só calam ou melhoram a forma: "copula" pede artigo antes; "acessoria" e "disfrutar" saíram das listas; em "eleições presidencias" a sugestão é "presidenciais", e não "presidências".
+
 ## O que isso não prova
 
 - Quem leu os achados foi o agente que escreveu as regras; não houve revisão de outra pessoa.

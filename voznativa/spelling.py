@@ -23,7 +23,7 @@ _VERB_TOO = frozenset("publica publicas publico copia copias continuo continua n
                       "calculo calculos catalogo modulo orbita anuncio anuncios inicio parodia termino musica habito habitos domestico pratico lirico fabrica fabricas maquina analise analises arbitro numero secretario plastico contrario equilibrio "
                       "divorcio premia sequencia sequencias evidencia evidencias referencia referencias providencia existencia licencia financia vario medio media ultimo legitimo legitima solicito valida valido liquido liquida fluido "
                       "comodo integra integro proposito principio principia principe odio obvio opera apostolo domino rotulo rotulos veiculo simbolo esta reune reuna distancia distancias experiencia experiencias indico destitui repudio previas perdoes sitia angustia calunia injuria copio principio sumario salario inventario refugio remedio contagio divida dividas regia perpetua perpetuo pacifica pacifico solida domestica estimulo intima intimo animo estatua angulo moveis mascara mascaras rapidos solitario patrimonio libero homologa homologas pecas taca tacas supero arbitra autentica autenticas celebres continuas diagnosticas dizima coreografa coreografo descontinua descontinuas descontinuo domesticas "
-                      "estipulas explicito explicita explicitas filosofa filosofo formulas incomodo incomoda incomodos indices intermedio intermedias invalido invalida invalidas invalidos licita licitas liquidas maculas matriculas operas orbitas oxido parodias praticas prestigio privilegio pronuncias propicias regulo reinicio renuncias replicas trafego trafico tramite validas vivencias vomito concilio computo credito medicas ancoras assedio catalise premie plagio presidio resido suicidio tumulo vinculo vinculos volume".split())
+                      "estipulas explicito explicita explicitas filosofa filosofo formulas incomodo incomoda incomodos indices intermedio intermedias invalido invalida invalidas invalidos licita licitas liquidas maculas matriculas operas orbitas oxido parodias praticas prestigio privilegio pronuncias propicias regulo reinicio renuncias replicas trafego trafico tramite validas vivencias vomito concilio computo credito medicas copula ancoras assedio catalise premie plagio presidio resido suicidio tumulo vinculo vinculos volume".split())
 _BEFORE_A_NOUN = re.compile(r"(?:^|[^\w])(?:[oa]s?|uma?|uns|umas|d[aeo]s?|n[ao]s?|pel[ao]s?|ao|aos|à|às|em|sem|com|por|para|est[ea]s?|ess[ea]s?|aquel[ea]s?|dest[ea]s?|dess[ea]s?|nest[ea]s?|ness[ea]s?|seus?|suas?|meus?|minhas?|noss[oa]s?|"
                             r"algu(?:m|ma|ns|mas)|nenhuma?|cada|tod[oa]s?|outr[oa]s?|primeir[oa]s?|segund[oa]s?|mesm[oa]s?|muit[oa]s?|pouc[oa]s?|dois|duas|tr[êe]s|v[áa]ri[oa]s|sob|sobre|entre|como|é|foi|ser)\s+$", re.I)
 _A_SPECIES = re.compile(r"\b(?:[A-Z]\.|v\.|([A-Z][a-z]{2,}[aeismx]))\s+$")                                         # "C. sanguinea", "Fasciola hepatica"
@@ -33,7 +33,7 @@ _LEAVE = frozenset("dubio pro alo articulos superavit california libertaria incr
                    "calcadas calcados calcado calcada loucas trocos lidia paria forcas romas suca saba sabas bales bones canada coupes gambas logos metis polio servio servios sopes vies desacredita reanima recaia tiria bumbas deficits editos mangakas gales maltes serias taxons infero traia extraia extraiam nomea revende conserta calca poem deja marques termitas ana isla asi loa porno ioruba avo grena taro plato raja treno uca "
                    "acude acudes agar angel augure augures baco bale buque buques cabaca cagado cagados carie destrocada destrocado dispares dubia forcado forcados ganza genica goes joao cesar juris lacado lapides leones lilas "
                    "maios maracas paleto palmares pareo parias patina platos pornos rajas roca rocas servias tao tenca trenos daimio daimios "
-                   "acer ansia ansias boer boers caja cantones cipos corazon cumbia deco derbi derbis estudios etudes ima iman imanes julio kristang munus nee oscar oscares ras sec telson tilia tripe birmanes dao numenorianos regia bebes".split())
+                   "acer ansia ansias boer boers caja cantones cipos corazon cumbia deco derbi derbis estudios etudes ima iman imanes julio kristang munus nee oscar oscares ras sec telson tilia tripe birmanes dao numenorianos regia bebes acessoria acessorias".split())
 _NOT_A_PAST = frozenset("sera mascara mascaras colera satira vespera vesperas aspera operas inumeras camara camaras cameras cairam sairam contribuiram avancaram lancaram comecaram".split())
 _ACUTE_FOR_CIRCUMFLEX = str.maketrans("âêô", "áéó")
 # "corticoide", "heroico", "ideia", "proveem", "voo": the agreement of 2009 took the accent out, so the form with it is the old one
@@ -160,6 +160,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             continue
         if right:
             add("misspelling", m, right)
+        elif word == "presidencias" and not _BEFORE_A_NOUN.search(text[max(0, m.start() - 16):m.start()]):
+            add("misspelling", m, "presidenciais")              # "eleições presidencias"
         else:
             add("missing_accent", m, known[word])
     return out

@@ -22,7 +22,7 @@
 
 ## Onde parou (27/12/2026)
 
-Regras no programa e [plano](PLAN.md) congelado. **Próximo passo:** `v069_spelling.py collect --split conf`, medir com a v0.68 e a v0.69, sortear e ler.
+Os dois tipos passaram na conferência ([resultado](PLAN.md#resultado-os-dois-tipos-passaram)). **Próximo passo:** esperar a v0.66 e a v0.68, trazer a `main` para cá e fazer a qualificação final (E1).
 
 ## Estados
 

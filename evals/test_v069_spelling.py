@@ -18,6 +18,8 @@ FOUND = {                                                                # sente
     "Nossa historia começa numa feira.": [("historia", "história")],
     "Eu nao terminei o bolo.": [("nao", "não")],
     "Ela disse que oje atua como diretora.": [("oje", "hoje")],
+    "As eleições presidencias foram adiadas.": [("presidencias", "presidenciais")],
+    "As presidencias dos dois clubes mudaram.": [("presidencias", "presidências")],
     "Na minha opnião, o bolo ficou exelente.": [("opnião", "opinião"), ("exelente", "excelente")],
 }
 RIGHT = (
@@ -35,6 +37,7 @@ RIGHT = (
     # the second version: other languages, books and laws of their time, names, records and films, and real words the counts lack
     "O padre citou um documento de motu proprio.", "Ela atuou em El derecho de nacer.", "A palavra vem do francês dolmen.", "O filme saiu em home video.",
     "A faixa saiu numa versão radio edit.", "Estudo da lingua portugueza, Porto, 1889.", "O musgo Ulva rigida cresce na pedra.", "Os forcados e os campinos usam colete.",
+    "A lagarta não copula com outra espécie.", "Ela segue carreira de acessoria esportiva.", "Eles disfrutam da praia no verão.",
     "As maracas marcavam o ritmo, entre flores lilas.", "O texto é divida em três partes.", "Falei com Paulo cesar na feira.",
 )
 
