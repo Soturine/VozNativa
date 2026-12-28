@@ -115,6 +115,10 @@ Depois da leitura, "chefe da seção de cinema", "quando isso não ocorreu as me
 
 **Terceira medida, só das formas**, congelada antes de colher: os artigos 105696 a 1629224 e 2880805 a 5024908, fora as páginas de rodadas guardadas (`--split forms`). As próprias regras escolhem os parágrafos, e ninguém lê os achados. O `compare` não pode reprovar nenhuma forma fora de citação, em 1.700 ou mais. Os outros critérios já estão decididos e não mudam.
 
+**Resultado da terceira medida: ainda não.** Em 11.925 parágrafos houve só 1.310 formas, menos que as 1.700 pedidas, e o `compare` reprovou duas fora de citação. Em "estes dois fruto do seu casamento" o achado é que era errado: faltava uma vírgula, não o plural. A regra agora cala antes de "fruto de", "resultado de" e "parte de". Em "duas vez um contra o outro", ele tomava "um" por continuação do número; isso só vale para "ponto" ("dois ponto cinco").
+
+**Quarta medida**, igual à terceira, em outros textos (`--split forms2`): o segundo arquivo de páginas de conversa e os artigos 1 a 105695 e 6524909 a 8024908. O critério não muda.
+
 ## O que isso não prova
 
 - Quem leu os achados foi o agente que escreveu as regras; não houve revisão de outra pessoa.

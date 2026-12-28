@@ -498,7 +498,7 @@ class _Occupied:
 
 _CURRENCY_AFTER = re.compile(r"\s+(?:de\s+)?(reais|real|d[oó]lares|d[oó]lar|euros|euro)\b", re.I)
 # v0.68: "duas vez", "seis ponto": the unit is there and lost its plural. "Dois ponto cinco" is a number read aloud
-_UNIT_NO_PLURAL = re.compile(r"\s+(vez|ponto|grau|pé)(?!\w)(?!\s+(?:\d|zero|um|dois|três|quatro|cinco|seis|sete|oito|nove|noventa)\b)", re.I)
+_UNIT_NO_PLURAL = re.compile(r"\s+(vez|grau|pé|ponto(?!\s+(?:\d|zero|um|dois|três|quatro|cinco|seis|sete|oito|nove|noventa)\b))(?!\w)", re.I)
 _UNIT_AFTER = re.compile(rf"\s+({_UNIT_ALT}){_UNIT_ENDS}", re.I)
 # v0.11: "e meio" / "e meia" after a value adds half of its last unit ("2 milhões e meio", "2 horas e meia");
 # it used to be left out of the span, so cutting it read as the same value. "meio ambiente" is a noun.

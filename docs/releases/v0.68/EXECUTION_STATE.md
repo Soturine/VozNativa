@@ -61,3 +61,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 27/12/2026: rodada aberta, empilhada sobre a v0.66. O código da v0.67 ficou de fora.
 - 27/12/2026: primeira conferência, 361 achados lidos. `verb_first`, `number_noun` e `subject_comma` erraram de 11% a 14%; `gram_gender` não apareceu e saiu.
 - 27/12/2026: segunda conferência, 340 achados lidos: seis tipos ficam e `subject_comma` sai (8 de 71). O `compare` ainda reprovava "seis ponto" → "seis pontos"; corrigido, e as formas voltam a ser medidas em outros artigos.
+- 27/12/2026: terceira medida, das formas: 1.310 formas e duas reprovadas. Corrigido; a quarta usa o segundo arquivo de conversa e outros artigos.

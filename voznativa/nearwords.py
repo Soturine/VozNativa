@@ -103,7 +103,7 @@ _LIKE_A_PARTICIPLE = frozenset("estado lado dado mercado resultado soldado parti
 # "A fase dois ano 2035": the number belongs to the word before it. "Cinco pole positions", "três vice campeonatos", "dois ano 2035": the word is not the noun counted
 _NOT_COUNTED = re.compile(r"(?:^|\s)(?:[oa](?!\s+quatro)|uma?|fase|capítulo|número|parte|grupo|nível|temporada|artigo|classe|tipo|categoria|volume|lote|zona|setor|etapa|faixa|lema|tamanho|top)\s+$"
                           r"|\b(?:bolas?|cestas?|arremessos?|linha)\s+de\s+$|\b(?:considerad[oa]s?|tid[oa]s?|vist[oa]s?|chamad[oa]s?|apontad[oa]s?)\s+por\s+$", re.I)
-_HALF_A_NOUN = re.compile(r"(?:vice|áudio|vídeo|video|super|mini|ex|extra|micro|macro|web)\s+(?:e\s+)?[a-zà-ú]+\b|inicial\s*[:,.]|[a-zà-ú]+\s+\d", re.I)
+_HALF_A_NOUN = re.compile(r"(?:vice|áudio|vídeo|video|super|mini|ex|extra|micro|macro|web)\s+(?:e\s+)?[a-zà-ú]+\b|inicial\s*[:,.]|(?:fruto|resultado|produto|parte)\s+d[aeo]s?\b|[a-zà-ú]+\s+\d", re.I)
 _NEXT = re.compile(r"[a-zà-ú]+\s+([a-zà-ú]{4,})")
 # "Ficou em quatro lugar", "no quatro trimestre": the ordinal, with two letters traded
 _FOURTH = re.compile(r"\b(?:[oa]|ao|no|do|d[eé]cimo|seu)\s+$", re.I)
