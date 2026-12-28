@@ -60,4 +60,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 27/12/2026: primeira conferência, 482 achados lidos: `why_form` e `entre_mim` reprovam.
 - 27/12/2026: segunda, 463 achados lidos: 17 tipos passam, três saem. A terceira medida, das formas, reprova duas de 3.186; corrigido, a quarta passa com zero de 2.951. O tempo do `diagnose` subiu 4,5%.
 - 27/12/2026: CI manual [#188](https://github.com/Soturine/VozNativa/actions/runs/52196613054) sobre `bc28add`: 8 de 8. Suíte local: 2.363 passaram, 4 puladas, nenhuma falha.
-- 27/12/2026: PR #66 integrado em `eca3637`; tag e pre-release `v0.66.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.67 continua em `evolution/v0.67`.
+- 27/12/2026: PR #66 integrado em `eca3637`; tag e pre-release `v0.66.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.67 fechou sem versão; a rodada seguinte é a [v0.68](../v0.68/EXECUTION_STATE.md).

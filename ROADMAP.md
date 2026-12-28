@@ -313,6 +313,11 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.68.0 — release candidate `0.68.0rc1` (`docs/releases/v0.68/`): palavras parecidas ("bom censo", "a medida que"), verbo e nome no número errado ("devem haver", "dois pão") passam a ser apontados
+- [x] palavras trocadas por outras parecidas ("bom censo", "risco eminente", "a medida que") apontadas como sugestão
+- [x] "devem haver", "falta dois parafusos", "dois pão"
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.66.0 — release candidate `0.66.0rc1` (`docs/releases/v0.66/`): formas que os livros escolares corrigem ("se ele propor", "tinha chego", "cujo o autor", "das 8h as 18h") passam a ser apontadas
 - [x] formas que os livros escolares corrigem apontadas como sugestão ("se ele propor", "tinha chego", "cujo o", "das 8h as 18h")
 - [x] "foram vendido", "foi realizada duas reuniões"

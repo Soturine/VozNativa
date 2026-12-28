@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.68.0rc1 — release candidate (2026-12-27; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.68/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+There is no 0.67: an attempt to point at missing accents was wrong more often than its limit, twice, and closed without a version.
+
+### Added
+- `diagnose` suggests the right word where another that looks like it was written: "bom censo" (senso), "risco eminente" (iminente), "infligiu a lei" (infringiu), "em cheque" (xeque), "a medida que", "haja visto", "nem se quer", "as vezes".
+- `diagnose` suggests the right number in "devem haver", "falta dois parafusos", "dois pão", "eles próprio" and "já é duas horas", and "mim" in "veio para eu". They are suggestions only; nothing changes by itself.
+
+### Fixed
+- `compare` reads "haja vista que" as a cause, like "haja visto que", and "senão houver verba" as "se não houver verba".
+- `compare` reads "seis ponto" and "seis pontos" as the same amount, and "AS vezes" as a shouted article, not an acronym.
+
+### Measured
+- 269 findings read in new text: 259 are right, and the worst kind has 8% wrong. In 39 of them 0.66 already gave a warning, 36 times without the right form; now there is one warning, with the form. It is the second try; in the first one three kinds missed the limit of 10%. The forms suggested were applied one at a time: in the last of six draws `compare` rejected 50 of 2,069, all inside quotations.
+- A rule for the comma between the subject and its verb was wrong in 11% of the cases, twice, and was taken out.
+
+### Known limits
+- "Veio para eu" and "já é duas horas" were read in only two cases and one.
+
 ## 0.66.0rc1 — release candidate (2026-12-27; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.66/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
