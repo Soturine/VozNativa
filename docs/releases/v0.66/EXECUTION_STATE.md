@@ -59,3 +59,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 27/12/2026: rodada aberta. De 152 frases inventadas com formas de livro escolar, a v0.65 apontava 15.
 - 27/12/2026: primeira conferência, 482 achados lidos: `why_form` e `entre_mim` reprovam.
 - 27/12/2026: segunda, 463 achados lidos: 17 tipos passam, três saem. A terceira medida, das formas, reprova duas de 3.186; corrigido, a quarta passa com zero de 2.951. O tempo do `diagnose` subiu 4,5%.
+- 27/12/2026: CI manual [#188](https://github.com/Soturine/VozNativa/actions/runs/52196613054) sobre `bc28add`: 8 de 8. Suíte local: 2.363 passaram, 4 puladas, nenhuma falha.
