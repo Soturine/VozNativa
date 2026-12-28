@@ -22,7 +22,7 @@
 
 ## Onde parou (27/12/2026)
 
-A primeira tentativa passou em cinco tipos e reprovou em três ([resultado](PLAN.md#resultado-da-primeira-tentativa-cinco-tipos-passaram-três-reprovaram-um-saiu)). As regras foram corrigidas e a segunda tentativa está congelada. **Próximo passo:** `v068_nearwords.py collect --split second`, medir com a v0.66 e a v0.68, sortear e ler.
+Seis tipos passaram na segunda tentativa, e a sexta medida das formas fechou o critério 3 ([resultado](PLAN.md#resultado-da-segunda-tentativa-seis-tipos-ficam-um-sai)). **Próximo passo:** a qualificação final (E1).
 
 ## Estados
 
@@ -32,12 +32,12 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
-| N35 | P1 | "bom censo", "a medida que", "devem haver", "falta dois dias", "dois pão" | EM ANDAMENTO | [PLAN.md](PLAN.md) |
+| N35 | P1 | "bom censo", "a medida que", "devem haver", "falta dois dias", "dois pão" | DONE, como sugestão; a vírgula entre sujeito e verbo ficou fora e volta na v0.70 | [PLAN.md](PLAN.md#resultado-da-segunda-tentativa-seis-tipos-ficam-um-sai) |
 | N34 | P1 | "a policia chegou", "voce", "votacao"; "excessão", "atravez" | falhou duas vezes; fora do programa. Volta com outra ideia: só em texto corrido | [v0.67](https://github.com/Soturine/VozNativa/blob/evolution/v0.67/docs/releases/v0.67/PLAN.md) |
 | N18 | P1 | número do original no lugar de outro, placar inclusive, passa sem aviso | DONE | [v0.61](../v0.61/PLAN.md) |
-| N33 | P1 | "se ele propor", "tinha chego", "tratam-se de", "cujo o", "ela têm", "das 8h as 18h", "mandato de prisão" e outras formas de livro escolar | EM ANDAMENTO | [v0.66](../v0.66/PLAN.md) |
+| N33 | P1 | "se ele propor", "tinha chego", "tratam-se de", "cujo o", "ela têm", "das 8h as 18h", "mandato de prisão" e outras formas de livro escolar | DONE, como sugestão | [v0.66](../v0.66/PLAN.md) |
 | N31 | P1 | "esta sendo", "mais ele não veio", "não e verdade", "tem haver com", "trás resultados", "os documentos está"; "tem" por "têm" com o sujeito longe | DONE, como sugestão | [v0.65](../v0.65/PLAN.md#resultado-da-segunda-tentativa-oito-tipos-passaram-um-saiu) |
-| N32 | P2 | "foram realizado", "foi feita duas reuniões": o particípio sem o plural | EM ANDAMENTO, segunda versão da regra | [v0.66](../v0.66/PLAN.md) |
+| N32 | P2 | "foram realizado", "foi feita duas reuniões": o particípio sem o plural | DONE, como sugestão | [v0.66](../v0.66/PLAN.md) |
 | N30 | P1 | "ainda sim", "existe a séculos", "graças as", "os alunos tem", "pelo metais", "destaca-se as obras", "foi realizado a venda", "de das" | DONE, como sugestão | [PLAN.md](../v0.64/PLAN.md#resultado-da-segunda-tentativa-passou) |
 | N28 | P1 | texto reprovado por um valor que o original tem, escrito de outro jeito | DONE | [v0.63](../v0.63/PLAN.md#resultado-da-segunda-tentativa-passou) |
 | N29 | P2 | o mesmo com nome ou citação: "Moscou" para "Moscow", fala traduzida, "ONGs" para "organizações" | tentado e recusado: libera poucos textos, e metade dos órgãos trocados deixaria de reprovar | [PLAN.md](../v0.63/PLAN.md#o-que-foi-medido-e-recusado) |
@@ -62,3 +62,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 27/12/2026: primeira conferência, 361 achados lidos. `verb_first`, `number_noun` e `subject_comma` erraram de 11% a 14%; `gram_gender` não apareceu e saiu.
 - 27/12/2026: segunda conferência, 340 achados lidos: seis tipos ficam e `subject_comma` sai (8 de 71). O `compare` ainda reprovava "seis ponto" → "seis pontos"; corrigido, e as formas voltam a ser medidas em outros artigos.
 - 27/12/2026: terceira medida, das formas: 1.310 formas e duas reprovadas. Corrigido; a quarta usa o segundo arquivo de conversa e outros artigos.
+- 27/12/2026: sexta medida, das formas: 2.069 formas em 14.090 parágrafos novos, 50 reprovadas, todas dentro de citação. O tempo do `diagnose` subiu 1,8%.

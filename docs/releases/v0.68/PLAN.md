@@ -136,6 +136,21 @@ O ramo recebeu também as últimas correções da v0.66.
 
 **Sexta medida**, congelada antes de colher (`--split forms4`): todas as páginas, também as de conversa e de projeto, dos projetos irmãos da Wikipédia em português (Wikilivros, Wikisource, Wikcionário, Wikiversidade, Wikiquote e Wikivoyage), na versão de 01/12/2026. Fica de fora todo parágrafo que alguma rodada guardou. O critério é o mesmo: 1.700 formas ou mais, **zero** reprovada fora de citação.
 
+**Resultado da sexta medida: passou**
+
+Em 14.090 parágrafos dos projetos irmãos houve 2.069 formas. O `compare` reprovou 50, todas dentro de citação.
+
+### Qualificação
+
+| critério | limite | resultado |
+|---|---|---|
+| 1. achados errados, por tipo | 10% | o pior dos que ficam tem 8% |
+| 2. tipo com menos de dez achados | todos certos | `pronoun_case` (2) e `hour_verb` (1) |
+| 3. forma oferecida que faz o `compare` reprovar, fora de citação | zero | duas em cada uma das três primeiras medidas e três na quinta, corrigidas; **zero** na sexta, em textos novos |
+| 4. achado da versão anterior que some | zero | zero |
+| 5. tempo do `diagnose` | +5% | 1,8% (mediana de seis medidas) |
+| 6. suíte inteira; nada corrigido sozinho | — | passa |
+
 ## O que isso não prova
 
 - Quem leu os achados foi o agente que escreveu as regras; não houve revisão de outra pessoa.

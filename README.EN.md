@@ -85,6 +85,7 @@ Each version fixes its plan and criteria before the change and is tested **once*
 
 | Measured on new text | Before | After | Version |
 |---|---|---|---|
+| right findings of "bom censo", "a medida que", "devem haver", "dois pão" and the like | 39 warnings, 36 without the right form | 259 of 269 | [0.68](docs/releases/v0.68/AUDIT.md) |
 | right findings of "se ele propor", "tinha chego", "cujo o", "das 8h as 18h" and thirteen other slips | none before | 438 of 441 | [0.66](docs/releases/v0.66/AUDIT.md) |
 | right findings of "esta sendo", "mais ele não", "nada haver", "derrepente" and four other slips | none before | 368 of 379 | [0.65](docs/releases/v0.65/AUDIT.md) |
 | right findings of "ainda sim", "graças as doações", "os alunos tem" and five other slips | none before | 464 of 481 | [0.64](docs/releases/v0.64/AUDIT.md) |
