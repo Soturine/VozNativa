@@ -141,7 +141,18 @@ def foreign_passages(text: str) -> list[dict]:
         outside[a:b] = " " * (b - a)
     outside = "".join(outside)
     found = [(a, b, _passage_language(plain[a:b])) for a, b in quoted]
-    found += [(s.start, s.end, _passage_language(outside[s.start:s.end])) for s in sentences(text)]
+    # v0.79: a short piece of a French paragraph ("nettement plus difficile à maîtriser.") goes with the paragraph, unless it has a word that is only Portuguese
+    whole: dict[int, str | None] = {}
+    for s in sentences(text):
+        language = _passage_language(outside[s.start:s.end])
+        if not language and outside[s.start:s.end].strip():
+            line = text.rfind("\n", 0, s.start) + 1
+            if line not in whole:
+                whole[line] = _passage_language(outside[line:(text.find("\n", s.start) + 1 or len(text) + 1) - 1])
+            shared = {"fr": _PT_AND_FR, "en": _EN_AND_PT, "es": _PT_AND_ES}.get(whole[line], frozenset())
+            if whole[line] and not any(w.lower() in _PT_WORD and w.lower() not in shared for w in re.findall(r"[^\W\d_]+", outside[s.start:s.end])):
+                language = whole[line]
+        found.append((s.start, s.end, language))
     return [{"start": a, "end": b, "language": lang} for a, b, lang in sorted(found, key=lambda f: f[:2]) if lang]
 
 

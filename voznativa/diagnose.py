@@ -166,6 +166,7 @@ def _different_things(expansions: set[str], acronym: str) -> bool:
     one more word does not: "Partido dos Trabalhadores" and "Partidos dos Trabalhadores", "Liga (Moçambicana) dos Direitos Humanos"."""
     from .text import fold
     expansions = {re.sub(r"sec[cç]([aã]o|[oõ]es)", r"seç\1", e) for e in expansions}                  # "Secção" and "Seção"
+    expansions = {e.replace("rendimento", "renda") for e in expansions}
     stems = [{fold(w)[:5] for w in e.split() if len(w) > 2} for e in expansions if _is_plain_definition(e, acronym) and not _in_another_language(e)]
     return any(not a <= b and not b <= a for i, a in enumerate(stems) for b in stems[i + 1:])
 
@@ -302,6 +303,18 @@ def _beside(text: str, start: int, end: int, many: int = 2) -> list[str]:
     return re.findall(r"[^\W\d_]+(?:'[a-z]+)?", text[max(0, start - 60):start].rpartition("\n")[2])[-many:] + re.findall(r"[^\W\d_]+(?:'[a-z]+)?", text[end:end + 60].partition("\n")[0])[:many]
 
 
+def _second_reading_explains(kind: str, text: str, a: int, b: int) -> bool:
+    """The causes found in the second reading of v0.79; written after its measure, so its numbers do not count them."""
+    before, said, after = text[max(0, a - 40):a], text[a:b], text[b:b + 30]
+    if kind == "repeated_word":                                 # "o comprimento de onda de de Broglie", "um/a candidato/a a dirigente", "Z e e"
+        return bool(re.fullmatch(r"de\s+de", said) and re.match(r"\s+(?:Broglie|Gaulle|Beauvoir|Saussure|Moivre|Man|Certeau|Gennes|Tocqueville|Sade|Vries|Sitter)\b", after) or before.endswith("/") or re.fullmatch(r"e\s+e", said) and re.search(r"(?<!\w)[A-Z]\W+$", before))
+    if kind == "missing_accent":                                # "enquanto eu digito", "que o republica com a permissão", "forte e fortissimo"
+        return bool(re.search(r"(?<!\w)eu\s+$", before) or said.lower() == "republica" and re.search(r"(?<!\w)[oa]s?\s+$", before) and re.match(r"\s+(?:com|em|sem|aqui|hoje)\b", after) or said.lower() in ("fortissimo", "pianissimo"))
+    if kind == "plural_agreement":                              # "somos todos meio ruins", "eu os estudo e então os rasgo", "dos iorubá": peoples are often left without the plural
+        return bool(re.fullmatch(r"tod[oa]s\s+meio", said) or re.fullmatch(r"os\s+[^\W\d_]+o", said) and re.match(r"\s+(?:um a um|uma a uma)\b", after) or re.search(r"\sioruba?á?$|\sbanto$|\snagô$", said))
+    return False
+
+
 def _settled_by_the_text(found: list[dict], text: str) -> list[dict]:
     """Drops what the text itself explains: an expression it repeats ("os medida", 17 times in one article), a word of another language beside it,
     a letter written with the accent apart, a unit ("kg kg-1"), and preferences about how somebody spoke."""
@@ -326,6 +339,8 @@ def _settled_by_the_text(found: list[dict], text: str) -> list[dict]:
             if any(w in _FOREIGN_BESIDE or _FOREIGN_SHAPE.match(w) for w in near):
                 continue
         if kind == "repeated_word" and _UNIT_AFTER.match(text, b) or kind == "repeated_word" and d["text"].lower().split()[0] == "tanto" or kind == "missing_accent" and re.match(r"\s*[~=^_]", text[b:]):
+            continue
+        if _second_reading_explains(kind, text, a, b):
             continue
         if kind == "ter_existential" or kind == "pronoun_place" and d["text"][:1].isupper():
             line = text[text.rfind("\n", 0, a) + 1:(text.find("\n", b) + 1 or len(text) + 1) - 1]
@@ -900,7 +915,7 @@ _NOS_SUBJECT = re.compile(
     r"veio|gosta|mora|trabalha|fala|falou|diz|disse|viu|entrega|entregou|compra|comprou|pega|pegou|come|comeu|"
     r"anda|andou|sai|saiu|acha|achou|ganha|ganhou|perde|perdeu|joga|jogou|leva|levou|manda|mandou|passa|passou)\b"
     r"(?!\s+que\b)", re.I)
-_PREPOSITIONS = frozenset("a para pra entre de por com sem sobre contra perante até após ante desde trás".split())
+_PREPOSITIONS = frozenset("a em para pra entre de por com sem sobre contra perante até após ante desde trás".split())
 _PREPOSITION_NOT_NOUN = _PREPOSITIONS | {"durante", "mediante", "exceto", "sob"}     # v0.19 L3: "estagiárias/os sob"
 # v0.17 K3 (G6 of v0.16, "que os oprime e os explora"): after "e"/"ou"/"nem", an "os"/"as" whose clause began with the
 # same pronoun three or four words before is that pronoun again, before a third-person singular verb (-a, -e). A

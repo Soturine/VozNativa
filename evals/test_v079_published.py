@@ -45,6 +45,23 @@ class Published(unittest.TestCase):
                            ("lost_crase", "Quanto os presidentes da região, falta contar o começo."), ("misspelling", "As mídias socias mudaram a campanha."), ("ter_existential", "Tem muita gente na fila.")):
             self.assertIn(kind, _types(text), text)
 
+    def test_a_short_piece_of_a_french_paragraph_is_french(self):
+        self.assertNotIn("crase", _types("Les boulangers de la ville sont dans la rue avec les enfants et travaillent la nuit… nettement difficile à organiser."))
+        self.assertIn("crase", _types("Les boulangers de la ville sont dans la rue avec les enfants et travaillent la nuit. Depois ele saiu à pé."))
+
+    def test_what_the_second_reading_showed(self):
+        silent = (("repeated_word", "O feixe tem comprimento de onda de de Broglie pequeno."), ("repeated_word", "O texto define o mérito de um/a candidato/a a dirigente de escola."), ("repeated_word", "As cargas do projétil e do elétron são Z e e, nesta ordem."),
+                  ("missing_accent", "Por que o telefone trava sempre que eu digito a senha?"), ("missing_accent", "O jornal editou o texto e o republica com a permissão do autor."), ("missing_accent", "Na partitura, forte e fortissimo são conjuntos de parâmetros."),
+                  ("plural_agreement", "Somos todos meio ruins no começo."), ("plural_agreement", "Eu leio os bilhetes e então os rasgo um a um."), ("plural_agreement", "Olodumare é o criador supremo dos iorubá, segundo o mito."),
+                  ("old_hyphen", "O termo-chave foi filtrado pela plataforma."), ("singular_crase", "Considerou-se como cenário de referência a rotina atual do atendimento."), ("singular_crase", "Os custos tiveram como referência a última compra feita em 2024."),
+                  ("singular_crase", "Os cartazes encontram adesão junto a parte do público do festival."), ("subjunctive", "O presidente disse em uma entrevista dias antes que o país não pode continuar pagando a conta."), ("nos_agreement", "O que essa dúvida reflete em nós é a negação de qualquer escolha."),
+                  ("acronym_redefined", "Usamos o rendimento domiciliar per capita (RDPC) da pesquisa. Os outros estratos de renda domiciliar per capita (RDPC) vêm depois."))
+        for kind, text in silent:
+            self.assertNotIn(kind, _types(text), text)
+        for kind, text in (("repeated_word", "Contava com 92 casos até 31 de dezembro de de 2020."), ("repeated_word", "Falou a secretária de de Gestão do Trabalho."), ("repeated_word", "Era o último cargo para para o qual concorreu."), ("missing_accent", "O municipio republica o edital com auxilio da gráfica."), ("old_hyphen", "A usina termo-elétrica parou."),
+                           ("singular_crase", "O ministro também fez críticas a decisão do arcebispo."), ("singular_crase", "Os custos subiram em relação a última compra."), ("subjunctive", "Vamos sair antes que o dono pode reclamar."), ("nos_agreement", "Amanhã nós vai pagar a conta.")):
+            self.assertIn(kind, _types(text), text)
+
 
 if __name__ == "__main__":
     unittest.main()

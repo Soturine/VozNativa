@@ -45,6 +45,7 @@ _OPENED = re.compile(r"(?:(?<![\w-])(?P<though>embora)|(?<![\w-])(?P<maybe>talve
 _FOR_WHAT = re.compile(r"(?:aten\w+|alert\w+|apont\w+)\s+$", re.I)                                             # "aponta para que só tem um"
 _SOME_TIME = re.compile(r"\s+(?:[^\W\d_]+\s+|\d+\s+){0,3}(?:horas?|dias?|semanas?|m[eê]s(?:es)?|anos?|décadas?|séculos?|tempos?)\b", re.I)
 _WISH_ITSELF = re.compile(r"(?:^|[.,;:!?(]\s*|(?<![\w-])(?:eu|não|só|e|mas|também|sempre|te|lhe|vos)\s+)$", re.I)                    # "eu desejo que", and not "o grande desejo que ele tem"
+_SAID_SOME_TIME_BEFORE = re.compile(r"(?<![\w-])(?:di(?:sse|z|zia)|disseram|afirm\w+|declar\w+|inform\w+|explic\w+|cont(?:ou|aram))\b[^,;:]*\s(?:dias?|semanas?|m[eê]s(?:es)?|anos?|horas?|minutos?|pouco)\s+$", re.I)      # "disse em uma entrevista dias antes que o país não pode continuar"
 _SAID = re.compile(r"(?<![\w-])(?:ou|pouco|logo|já|como|di[tsz]\w*|mencion\w+|fal\w+|escrev\w+|escrit\w+|cit\w+|afirm\w+|explic\w+|inform\w+|coment\w+|coloqu\w+|vi|viu|vimos|visto|mostr\w+)\s+$", re.I)          # "é dito antes que o número é maior"
 _IN_A_STATE = re.compile(r"\s+(?:(?:não|já|ainda|sempre|também|bem|muito|mais|um|pouco|quase|tão|completamente|totalmente|atualmente|agora|hoje)\s+)*(?:[^\W\d_]+(?:ndo|[aií]d[oa]s?|nte|vel|os[oa])|em|n[oa]s?|n[eu]ma?|entre|sob|sobre|com|sem|a|de|dentro|fora|longe|perto|próxim[oa]|certo|errado|pront[oa]|chei[oa]|presente|livre|vivo|viva|aqui|ali|lá)\b", re.I)
 _BEING = re.compile(r"(?<![\w-])(?:é|são|foi|foram|era|eram|ser|serem|sendo|está|estão|estava|estavam|ficou|ficaram|parecem?)\s+$", re.I)
@@ -92,7 +93,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
                 continue                                        # "vai embora é bom"; "embora há poucas horas tenha"; "embora a data precisa seja"
             if m["so"] and m["so"].lower().startswith("para") and (not who and verb not in ("podemos", "podem", "pode", "estamos", "temos") or text.rstrip().endswith("?") or _FOR_WHAT.search(text[:m.start()])):
                 continue                                        # "para que é que existe?"
-            if m["so"] and m["so"].lower().startswith("antes") and _SAID.search(text[:m.start()]) or m["wish"] and m["wish"].lower().startswith("desejo") and not _WISH_ITSELF.search(text[:m.start()]):
+            if m["so"] and m["so"].lower().startswith("antes") and (_SAID.search(text[:m.start()]) or _SAID_SOME_TIME_BEFORE.search(text[:m.start()])) or m["wish"] and m["wish"].lower().startswith("desejo") and not _WISH_ITSELF.search(text[:m.start()]):
                 continue
             if m["case"] and not who and not re.search(r",(?!\s*(?:diz|dizem|disse|disseram|afirm|segundo|conforme|garant|inform)\w*)", after):
                 continue                                        # "Caso é sem gravidade", a headline: the case itself
