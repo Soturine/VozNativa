@@ -238,7 +238,7 @@ def cmd_benchmark(args):
 
 
 def _contract_args(p):
-    from .router import TASKS
+    from .modes import TASKS
     p.add_argument("--task", default="rewrite", choices=TASKS)
     p.add_argument("--genre")
     p.add_argument("--channel")
@@ -1158,7 +1158,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("plan", help="rewrite plan: what to change, why, how much (no model call)")
     p.add_argument("text")
-    from .diagnose import MODES as _PLAN_MODES
+    from .modes import MODES as _PLAN_MODES
     p.add_argument("--mode", choices=[m for m in _PLAN_MODES if m != "CREATE"],
                    help="editorial mode chosen from the user's request: POLISH/ADAPT open every prose sentence to "
                         "the requested change, PROOFREAD acts only on formal errors, REVIEW/PRESERVE edit nothing")
@@ -1180,7 +1180,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("diagnose", help="typed diagnostics of the source: errors, contradictions, legitimate "
                                         "choices, ambiguities (no model call, nothing changed)")
     p.add_argument("text")
-    from .diagnose import MODES
+    from .modes import MODES
     p.add_argument("--mode", choices=list(MODES),
                    help="report what this editorial mode would authorise")
     _contract_args(p)

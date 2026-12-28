@@ -34,6 +34,7 @@ import unicodedata
 from functools import lru_cache
 from pathlib import Path
 
+from .modes import MODES
 from .oldspelling import _is_known
 from . import commas, concord, crase, forms, govern, hyphens, mixups, nearwords, oldspelling, placement, slips, spelling, usage
 
@@ -90,15 +91,6 @@ def status_of(d: dict, informal: bool) -> str:
         return "ACCEPTABLE_VARIANT" if informal and d["type"] in VARIANT_IN_INFORMAL else "CONTEXT_DEPENDENT"
     return {"literary_license": "LITERARY_CHOICE", "legitimate_choice": "ACCEPTABLE_VARIANT",
             "style_preference": "STYLE_PREFERENCE"}.get(cls, "UNCERTAIN")
-MODES = {
-    "PRESERVE": {"task": "audit", "rewrite": False, "authorized": []},
-    "REVIEW": {"task": "audit", "rewrite": False, "authorized": []},
-    "PROOFREAD": {"task": "rewrite", "rewrite": False, "authorized": ["formal_error"]},
-    "POLISH": {"task": "rewrite", "rewrite": True, "authorized": ["formal_error", "style", "formula"]},
-    "ADAPT": {"task": "rewrite", "rewrite": True,
-              "authorized": ["formal_error", "style", "formula", "destination"]},
-    "CREATE": {"task": "create", "rewrite": True, "authorized": ["new_text_from_sources"]},
-}
 NEVER_AUTO = ("facts", "plot", "causality", "intent", "commitments")
 # Spaces only between the two words: a heading followed by a paragraph that starts with
 # the same word ("Registro\n\nRegistro é...") is not a typo (v0.7.0 CP9D, human-text check).
