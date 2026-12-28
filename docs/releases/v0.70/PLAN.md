@@ -139,6 +139,18 @@ Com os consertos, das 31.449 formas só uma é reprovada fora de citação, e es
 
 **Medida de novo**, congelada neste commit: os parágrafos da mesma coleta que o sorteio deixou de fora (`--split forms --all`, menos os já usados). Ninguém os abriu. O critério é o mesmo: 1.700 formas ou mais, **zero** reprovada fora de citação ou de código. Desta vez aplico todas, sem limite por tipo.
 
+**Resultado: ainda não.** Em 16.522 formas, o `compare` reprovou 10 fora de citação, uma em cada 1.650. O critério pede zero. As causas, já corrigidas:
+
+- "deva-se à" e "tende-se a" eram lidos de um modo, e "se deva à" e "se tende a", de outro;
+- "Quarta feira estarei" não contava como dia da semana, nem "entre 7AM e meia noite" como hora;
+- "má fé/spam/etc" e "semi-presencial/b.learning" parecem caminhos de arquivo: ali a regra se cala;
+- em "não foi preciso, que a resposta veio logo" e "Pseudo porque", o achado é que era errado;
+- com maiúscula solta no meio da palavra ("POderia-me"), o aviso sai sem forma.
+
+Com os consertos, das 47.965 formas das duas medidas nenhuma é reprovada fora de citação ou de código. Isso não vale como prova, porque o programa foi corrigido com esses textos.
+
+**Mais uma medida**, congelada neste commit (`--split forms3`): um terço das páginas dos artigos 1629225 a 8024908 e do primeiro arquivo de páginas de conversa, que esta versão nunca abriu, menos as que alguma rodada guardou; 30.000 parágrafos sorteados. O critério é o mesmo, **zero** fora de citação ou de código, e exijo mais formas, **10.000**, para que o zero não venha só de uma amostra pequena. Seja qual for o resultado, o relatório da versão traz as três contas.
+
 ## O que isso não prova
 
 - Quem lê os achados é o agente que escreveu as regras; não há revisão de outra pessoa.

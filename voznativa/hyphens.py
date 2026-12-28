@@ -93,6 +93,9 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         return out
 
     def add(kind: str, m: re.Match, fix: str, why: str, group: str = "at") -> None:
+        around = re.split(r"[\s,;)]", text[m.end(group):], maxsplit=1)[0]
+        if around.startswith("/") and (around.count("/") > 1 or "." in around[:-1]):
+            return                                              # "má fé/spam/etc", "semi-presencial/b.learning": ``compare`` reads a path
         if "/" in (text[m.start(group) - 1:m.start(group)], text[m.end(group):m.end(group) + 1]) and re.search(r"/\S*/|(?:^|\s)[~.]*/", text[text.rfind(" ", 0, m.start(group)) + 1:].split(" ")[0]):
             return                                              # "auto-estrada/autostrada/avtocesta", "/home/auto-escola": one name after the other, or a path
         if m[group].lower() != fix.lower() and not re.search(r"[\s-][A-ZÀ-Ý]", m[group]):
@@ -102,7 +105,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         pre, word = m["pre"].lower(), m["word"].lower()
         if m["pre"][0].isupper() and re.search(r"[\w,;)]\s+$", text[:m.start()]):
             continue                                            # "a cidade viu Neo alegando que": a name
-        if re.search(r"\w\s+:$|\.$", text[:m.start()]) or text.count("`", 0, m.start()) % 2 or word in ("sem", "com") or pre == "pseudo" and (word in ("dois", "duas", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez") or re.search(r"[aei]ria$", word)):
+        if re.search(r"\w\s+:$|\.$", text[:m.start()]) or text.count("`", 0, m.start()) % 2 or word in ("sem", "com", "porque", "quando", "como", "mas", "para", "pois") or pre == "pseudo" and (word in ("dois", "duas", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez") or re.search(r"[aei]ria$", word)):
             continue                                            # "a extensão .ex podem": the end of a file name
         if pre in _ALWAYS:
             if word in _LATIN or word in _NOT_VICE or word in _NOT_AFTER_POS or not oldspelling.is_current(word) or pre == "vice" and not re.match(_VICE, word) or pre == "recém" and (re.fullmatch(r"(?:es[ts]|aquel)[ea]s?|tod[oa]s?", word) or not re.search(r"(?:[ai]d|t|s)[oa]s?$", word)) or pre == "pós" and re.search(r"\b(?:os|dos|nos|aos|em|vários|uns|de)\s+$", text[:m.start()], re.I):
