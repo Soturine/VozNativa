@@ -1,0 +1,133 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: inep-enem-redacao-cartilha-2024
+authority: Inep
+series: enem-redacao-cartilha
+category: cartilha
+title: A Redação do Enem 2024 | Cartilha do(a) Participante
+urls:
+  official: https://www.gov.br/inep/pt-br/centrais-de-conteudo/acervo-linha-editorial/publicacoes-institucionais/avaliacoes-e-exames-da-educacao-basica/a-redacao-do-enem-cartilha-do-a-participante
+  file: https://download.inep.gov.br/publicacoes/institucionais/avaliacoes_e_exames_da_educacao_basica/a_redacao_no_enem_2024_cartilha_do_participante.pdf
+edition: '2024'
+published: '2024-10-02'
+validity:
+  from: '2024-10-02'
+  until: '2025-10-02'
+  note: publication date shown by the official page; it governs the exam of its own year, never another
+applies_to:
+  document_types:
+  - redacao-enem
+  event: enem
+  event_year: 2024
+rights:
+  text: metadata_only
+  note: the booklet and its sample essays are not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: publication
+  checked_at: '2026-12-28'
+  evidence: 'official file read on 2026-12-28: the five competences, the points of each and the reasons for a zero; pages read as images,
+    because the text layer is damaged'
+  sha256: d359a8894491090efb8f0c7f2834cce5ea327e49665d9292d8c62124171133eb
+criteria:
+- id: competencia-1
+  kind: subjective
+  verification: VERIFIED
+  statement: masters the formal written standard of Portuguese
+  source: official booklet, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-2
+  kind: subjective
+  verification: VERIFIED
+  statement: understands the task and develops the theme with concepts from several fields of knowledge, inside the structure of a dissertative-argumentative
+    prose text
+  source: official booklet, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-3
+  kind: subjective
+  verification: VERIFIED
+  statement: selects, relates, organises and interprets information, facts, opinions and arguments in defence of a point of view
+  source: official booklet, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-4
+  kind: subjective
+  verification: VERIFIED
+  statement: knows and uses the linguistic means (cohesion) an argument needs
+  source: official booklet, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-5
+  kind: subjective
+  verification: VERIFIED
+  statement: proposes an intervention for the problem discussed, respecting human rights
+  source: official booklet, paraphrased
+  weight: 200
+  weight_official: true
+- id: zero-fuga-ao-tema
+  kind: subjective
+  verification: VERIFIED
+  statement: complete departure from the theme
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-outro-tipo-textual
+  kind: subjective
+  verification: VERIFIED
+  statement: the text is not dissertative-argumentative
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-poucas-linhas
+  kind: objective
+  verification: VERIFIED
+  statement: at most 7 handwritten lines, or at most 10 in Braille
+  source: official booklet, paraphrased
+  effect: zero
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'
+- id: zero-anulacao-proposital
+  kind: subjective
+  verification: VERIFIED
+  statement: insults, drawings or another deliberate way of annulling the essay
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-parte-desconectada
+  kind: subjective
+  verification: VERIFIED
+  statement: a part deliberately disconnected from the theme
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-identificacao
+  kind: subjective
+  verification: VERIFIED
+  statement: a name, signature or other identification in the space meant for the text
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-lingua-estrangeira
+  kind: subjective
+  verification: VERIFIED
+  statement: the text is wholly or mostly in a foreign language
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-em-branco
+  kind: subjective
+  verification: VERIFIED
+  statement: the answer sheet is blank, even when the draft sheet has text
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-ilegivel
+  kind: subjective
+  verification: VERIFIED
+  statement: the text cannot be read by two independent evaluators
+  source: official booklet, paraphrased
+  effect: zero
+- id: linhas-copiadas-descontadas
+  kind: subjective
+  verification: VERIFIED
+  statement: lines copied from the exam do not count towards the minimum
+  source: official booklet, paraphrased
+- id: titulo-opcional
+  kind: subjective
+  verification: VERIFIED
+  statement: the title is optional and counts as a written line; it is not evaluated, but can annul the essay
+  source: official booklet, paraphrased

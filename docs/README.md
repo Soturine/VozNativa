@@ -16,6 +16,7 @@ Comece pelo [`README`](../README.md) do projeto. Esta página leva cada pessoa a
 | usar como Agent Skill (Claude Code, Codex, Gemini CLI) | [guide/AGENT_SKILL.md](guide/AGENT_SKILL.md) e [`SKILL.md`](../SKILL.md) |
 | criar ou validar um pack de comunidade | [guide/PACKS.md](guide/PACKS.md) e [policy/CONTRIBUTING_LINGUISTIC_DATA.md](policy/CONTRIBUTING_LINGUISTIC_DATA.md) |
 | consultar todos os comandos e opções | [guide/CLI.md](guide/CLI.md) (gerado do `--help`) |
+| ver as regras de uma prova ou do manual de uma universidade | [guide/STANDARDS.md](guide/STANDARDS.md) |
 | resolver um erro | [guide/TROUBLESHOOTING.md](guide/TROUBLESHOOTING.md) |
 | saber o que é seguro, privado e licenciado | [LICENSING.md](policy/LICENSING.md); seção "Limites" do [README](../README.md) |
 

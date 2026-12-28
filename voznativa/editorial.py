@@ -35,7 +35,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from functools import lru_cache
 
-from .text import sentences
+from .text import YAML_LOADER, sentences
 
 SCHEMA_VERSION = 1
 MIN_ADDED = 3
@@ -140,7 +140,7 @@ def _spelling_groups() -> tuple[tuple[str, ...], ...]:
     import yaml
     path = Path(__file__).resolve().parent / "data" / "community_packs" / "tech.yml"
     try:
-        items = yaml.safe_load(path.read_text(encoding="utf-8")).get("items", [])
+        items = yaml.load(path.read_text(encoding="utf-8"), Loader=YAML_LOADER).get("items", [])
     except (OSError, AttributeError, yaml.YAMLError):
         return ()
     groups = []

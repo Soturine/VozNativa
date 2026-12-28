@@ -1027,10 +1027,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--document-profile", help="JSON file: document_type, submission_date, authority/series, event_year")
     p.add_argument("--document-type", help="instead of a profile file: the document type (see standards list)")
     p.add_argument("--authority", help="the destination (journal, exam board) as standards list names it")
-    p.add_argument("--submission-date", help="ISO date the document is for (default: today)")
+    p.add_argument("--submission-date", help="ISO date the document is for (default: today, or the year of the exam when given)")
+    p.add_argument("--event-year", type=int, help="year of the exam: the essay follows the rules of that year, not of the newest booklet")
+    p.add_argument("--own", metavar="DIR", help="folder with your own standards (.yml), such as the manual of a course; it is read, never copied")
     p.set_defaults(func=cmd_rubric)
 
     p = sub.add_parser("standards", help="Standards Registry: registered editais, manuals, norms and rubrics, and which edition applies to a document (never the latest by default)")
+    p.add_argument("--own", metavar="DIR", help="folder with your own standards (.yml), read together with the registered ones")
     ss = p.add_subparsers(dest="standards_command", required=True)
     q = ss.add_parser("list", help="registered sources with edition, validity and verification")
     q.set_defaults(func=cmd_standards)
@@ -1039,10 +1042,14 @@ def build_parser() -> argparse.ArgumentParser:
     q.set_defaults(func=cmd_standards)
     q = ss.add_parser("resolve", help="which source applies to a document on its submission date")
     q.add_argument("--document-type", required=True)
-    q.add_argument("--submission-date", required=True, help="YYYY-MM-DD")
+    q.add_argument("--submission-date", help="YYYY-MM-DD; needed unless --event-year is given")
     q.add_argument("--authority")
     q.add_argument("--series")
     q.add_argument("--event-year", type=int)
+    q.set_defaults(func=cmd_standards)
+    q = ss.add_parser("changes", help="which criteria came in, left or changed between two editions")
+    q.add_argument("old")
+    q.add_argument("new")
     q.set_defaults(func=cmd_standards)
 
     p = sub.add_parser("genres", help="open genre catalogue: conventions (what to keep, what is legitimate, what "
@@ -1404,12 +1411,14 @@ def cmd_rubric(args):
         profile = json.loads(_read(args.document_profile))
     elif args.document_type:
         from datetime import date
-        profile = {"document_type": args.document_type, "authority": args.authority,
-                   "submission_date": args.submission_date or date.today().isoformat()}
+        # v0.81: the year of the exam names the edition; today's date would say that an essay of 2019 has none
+        profile = {"document_type": args.document_type, "authority": args.authority, "event_year": args.event_year,
+                   "submission_date": args.submission_date or (None if args.event_year else date.today().isoformat())}
         profile = {k: v for k, v in profile.items() if v}
     else:
         raise ValueError("rubric needs --document-profile or --document-type (see standards list)")
-    report = evaluate(_read(args.text), profile)
+    from .standards import with_own
+    report = evaluate(_read(args.text), profile, with_own(args.own))
     _emit(report)
     return 1 if report["counts"]["NOT_MET"] else 0
 
@@ -1468,24 +1477,31 @@ def cmd_atlas(args):
 
 def cmd_standards(args):
     from . import standards
+    entries = standards.with_own(args.own)
+    if args.standards_command == "changes":
+        by_id = {e["id"]: e for e in entries}
+        if missing := [i for i in (args.old, args.new) if i not in by_id]:
+            raise ValueError(f"no registered source {missing} (see standards list)")
+        _emit(dict(standards.changes(by_id[args.old], by_id[args.new]), kind="voznativa.standards_changes"))
+        return 0
     if args.standards_command == "list":
         _emit({"kind": "voznativa.standards_list", "sources": [
             {k: e[k] for k in ("id", "authority", "series", "category", "edition", "published", "validity")}
             | {"document_types": e["applies_to"]["document_types"],
                "requires_authority": bool(e["applies_to"].get("requires_authority")),
                "verification": e["verification"]["status"], "criteria": len(e["criteria"])}
-            for e in standards.load()]})
+            for e in entries]})
         return 0
     if args.standards_command == "show":
-        entry = next((e for e in standards.load() if e["id"] == args.id), None)
+        entry = next((e for e in entries if e["id"] == args.id), None)
         if entry is None:
             raise ValueError(f"no registered source {args.id!r} (see standards list)")
         _emit(dict(entry, kind="voznativa.standards_entry"))
         return 0
-    profile = {"document_type": args.document_type, "submission_date": args.submission_date,
-               **{k: v for k, v in (("authority", args.authority), ("series", args.series),
+    profile = {"document_type": args.document_type,
+               **{k: v for k, v in (("submission_date", args.submission_date), ("authority", args.authority), ("series", args.series),
                                     ("event_year", args.event_year)) if v is not None}}
-    result = standards.resolve(profile)
+    result = standards.resolve(profile, entries)
     _emit(dict(result, kind="voznativa.standards_resolution", profile=profile))
     return 0 if result["decision"] in ("APPLICABLE", "APPLICABLE_UNVERIFIED") else 2
 

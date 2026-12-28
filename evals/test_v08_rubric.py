@@ -68,9 +68,8 @@ class EnemPilot(unittest.TestCase):
         report = rubric.evaluate("Uma redação.", profile)
         self.assertEqual(report["counts"]["MET"] + report["counts"]["NOT_MET"], 0)
         by_id = {c["criterion"]: c["status"] for c in report["criteria"]}
-        self.assertEqual(by_id["cinco-competencias"], "NOT_ENFORCED")
-        self.assertEqual(by_id["limite-de-linhas"], "NOT_ENFORCED")
-        self.assertEqual(by_id["proposta-de-intervencao-direitos-humanos"], "NEEDS_JUDGMENT")
+        self.assertEqual(by_id["zero-poucas-linhas"], "NOT_ENFORCED")
+        self.assertEqual(by_id["competencia-5"], "NEEDS_JUDGMENT")
 
     def test_cli(self):
         with tempfile.TemporaryDirectory() as tmp:

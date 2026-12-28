@@ -48,6 +48,8 @@ from pathlib import Path
 
 import yaml
 
+from .text import YAML_LOADER
+
 KIND = "voznativa.knowledge_registry"
 SCHEMA_VERSION = 1
 DATA = Path(__file__).resolve().parent / "data" / "knowledge_pt_br.yml"
@@ -142,13 +144,13 @@ def validate(registry: dict, origin: str = "bundled") -> tuple[dict, list[str]]:
 
 @lru_cache(maxsize=4)
 def _load(extra_dir: str | None) -> tuple[dict, tuple[str, ...]]:
-    base, errors = validate(yaml.safe_load(DATA.read_text(encoding="utf-8")))
+    base, errors = validate(yaml.load(DATA.read_text(encoding="utf-8"), Loader=YAML_LOADER))
     if errors:
         raise KnowledgeError("bundled knowledge registry is invalid: " + "; ".join(errors))
     if extra_dir:
         for path in sorted(Path(extra_dir).glob("*.yml")):
             try:
-                data = yaml.safe_load(path.read_text(encoding="utf-8"))
+                data = yaml.load(path.read_text(encoding="utf-8"), Loader=YAML_LOADER)
             except (OSError, yaml.YAMLError) as error:
                 errors.append(f"{path.name}: unreadable ({error.__class__.__name__})")
                 continue

@@ -1,0 +1,84 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: fuvest-guia-provas-2027
+authority: Fuvest
+series: fuvest-redacao
+category: manual
+title: Vestibular Fuvest 2027 | Guia de Provas
+urls:
+  official: https://www.fuvest.br/vestibular-da-usp/
+  file: https://www.fuvest.br/wp-content/uploads/fuvest2027-guia-provas.pdf
+edition: '2027'
+published: '2026-08-27'
+validity:
+  from: '2026-08-27'
+  until: null
+  note: closing date of the official file; it governs the 2027 entrance exam
+applies_to:
+  document_types:
+  - redacao-fuvest
+  event: fuvest
+  event_year: 2027
+rights:
+  text: metadata_only
+  note: the document is not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: file
+  checked_at: '2026-12-28'
+  evidence: 'official file read on 2026-12-28: four criteria graded from 1 to 4, their weights and the reasons for a zero'
+  sha256: 94115ff44f908a7ce2f0ce9527010f33873ab0f1015552a5db6713693bd8c52e
+criteria:
+- id: tema-coletanea-autoria
+  kind: subjective
+  verification: VERIFIED
+  statement: understands and develops the theme, uses the source texts with reference to them, and shows signs of authorship
+  source: official document, paraphrased
+  weight: 3
+  weight_official: true
+- id: modalidade-textual
+  kind: subjective
+  verification: VERIFIED
+  statement: fits the type and genre of the proposal chosen
+  source: official document, paraphrased
+  weight: 2
+  weight_official: true
+- id: coesao-coerencia-progressao
+  kind: subjective
+  verification: VERIFIED
+  statement: relates facts and arguments with cohesion, coherence and progression
+  source: official document, paraphrased
+  weight: 3
+  weight_official: true
+- id: correcao-vocabulario
+  kind: subjective
+  verification: VERIFIED
+  statement: keeps to the grammatical and written standard, with vocabulary that suits the genre
+  source: official document, paraphrased
+  weight: 2
+  weight_official: true
+- id: genero-escolhido
+  kind: subjective
+  verification: VERIFIED
+  statement: 'there may be more than one proposal, of different genres: the candidate marks one, and an essay without that choice gets
+    zero'
+  source: official document, paraphrased
+  effect: zero
+- id: zero-fuga-ao-tema
+  kind: subjective
+  verification: VERIFIED
+  statement: the theme proposed is not addressed
+  source: official document, paraphrased
+  effect: zero
+- id: zero-outro-genero
+  kind: subjective
+  verification: VERIFIED
+  statement: the text does not fit the proposal chosen
+  source: official document, paraphrased
+  effect: zero
+- id: zero-copia
+  kind: subjective
+  verification: VERIFIED
+  statement: whole or partial copy of the source texts
+  source: official document, paraphrased
+  effect: zero

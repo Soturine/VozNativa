@@ -1,0 +1,131 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: inep-enem-redacao-cartilha-2017
+authority: Inep
+series: enem-redacao-cartilha
+category: cartilha
+title: Redação no Enem 2017 | Cartilha do Participante
+urls:
+  official: https://download.inep.gov.br/educacao_basica/enem/guia_participante/2017/manual_de_redacao_do_enem_2017.pdf
+  file: https://download.inep.gov.br/educacao_basica/enem/guia_participante/2017/manual_de_redacao_do_enem_2017.pdf
+edition: '2017'
+published: '2017-10-13'
+validity:
+  from: '2017-10-13'
+  until: '2017-12-31'
+  note: closing date of the official file (2017-10-13); the page that announced it was not located; it governs the exam of its own year,
+    never another
+applies_to:
+  document_types:
+  - redacao-enem
+  event: enem
+  event_year: 2017
+rights:
+  text: metadata_only
+  note: the booklet and its sample essays are not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: file
+  checked_at: '2026-12-28'
+  evidence: 'official file read on 2026-12-28: the five competences, the points of each and the reasons for a zero'
+  sha256: e7d9e126e70a8a6bf35c25cb508f48758627d847a1ecb34e23e5e1c0ff2046fd
+criteria:
+- id: competencia-1
+  kind: subjective
+  verification: VERIFIED
+  statement: masters the formal written standard of Portuguese
+  source: official booklet, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-2
+  kind: subjective
+  verification: VERIFIED
+  statement: understands the task and develops the theme with concepts from several fields of knowledge, inside the structure of a dissertative-argumentative
+    prose text
+  source: official booklet, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-3
+  kind: subjective
+  verification: VERIFIED
+  statement: selects, relates, organises and interprets information, facts, opinions and arguments in defence of a point of view
+  source: official booklet, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-4
+  kind: subjective
+  verification: VERIFIED
+  statement: knows and uses the linguistic means (cohesion) an argument needs
+  source: official booklet, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-5
+  kind: subjective
+  verification: VERIFIED
+  statement: proposes an intervention for the problem discussed, respecting human rights
+  source: official booklet, paraphrased
+  weight: 200
+  weight_official: true
+- id: zero-fuga-ao-tema
+  kind: subjective
+  verification: VERIFIED
+  statement: complete departure from the theme
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-outro-tipo-textual
+  kind: subjective
+  verification: VERIFIED
+  statement: the text is not dissertative-argumentative
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-poucas-linhas
+  kind: objective
+  verification: VERIFIED
+  statement: at most 7 lines written
+  source: official booklet, paraphrased
+  effect: zero
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'
+- id: zero-copia
+  kind: subjective
+  verification: VERIFIED
+  statement: the whole essay copies the texts of the exam
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-anulacao-proposital
+  kind: subjective
+  verification: VERIFIED
+  statement: insults, drawings or another deliberate way of annulling the essay
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-parte-desconectada
+  kind: subjective
+  verification: VERIFIED
+  statement: a part deliberately disconnected from the theme
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-direitos-humanos
+  kind: subjective
+  verification: VERIFIED
+  statement: 'disrespect for human rights: the booklet lists it, but a court order suspended the rule and the Supreme Court kept the
+    order on 2017-11-04, the day before the exam; it did not lead to a zero'
+  source: official booklet, paraphrased; https://agenciabrasil.ebc.com.br/geral/noticia/2017-11/stf-mantem-decisao-que-proibe-zerar-redacao-que-desrespeitar-direitos-humanos
+  effect: suspended
+  note: competence 5 still asks for respect for human rights
+- id: zero-identificacao
+  kind: subjective
+  verification: VERIFIED
+  statement: a name, signature or other identification outside the place meant for the signature
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-lingua-estrangeira
+  kind: subjective
+  verification: VERIFIED
+  statement: the whole text is in a foreign language
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-em-branco
+  kind: subjective
+  verification: VERIFIED
+  statement: the answer sheet is blank, even when the draft sheet has text
+  source: official booklet, paraphrased
+  effect: zero

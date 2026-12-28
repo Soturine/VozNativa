@@ -31,6 +31,8 @@ from pathlib import Path
 
 import yaml
 
+from .text import YAML_LOADER
+
 SCHEMA_VERSION = 2
 LEXICON = Path(__file__).resolve().parent / "data" / "slang" / "lexicon.yml"
 ATTESTATIONS = "attestations.yml"   # next to the lexicon; written by scripts/slang_attest.py
@@ -169,7 +171,7 @@ def _with_attestations(raw: dict, path: Path) -> dict:
     att_path = path.parent / ATTESTATIONS
     if not att_path.is_file():
         return raw
-    att = yaml.safe_load(att_path.read_text(encoding="utf-8")) or {}
+    att = yaml.load(att_path.read_text(encoding="utf-8"), Loader=YAML_LOADER) or {}
     by_id = att.get("entries") or {}
     unknown = sorted(set(by_id) - {e.get("id") for e in raw.get("entries") or []})
     if unknown:
@@ -183,7 +185,7 @@ def _with_attestations(raw: dict, path: Path) -> dict:
 
 @lru_cache(maxsize=4)
 def _load(path: str) -> dict:
-    raw = _with_attestations(yaml.safe_load(Path(path).read_text(encoding="utf-8")), Path(path))
+    raw = _with_attestations(yaml.load(Path(path).read_text(encoding="utf-8"), Loader=YAML_LOADER), Path(path))
     problems = validate_lexicon(raw)
     if problems:
         raise ValueError(f"invalid slang lexicon {path}: " + "; ".join(problems))

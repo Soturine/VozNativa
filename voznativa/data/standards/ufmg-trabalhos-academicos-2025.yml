@@ -1,0 +1,82 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: ufmg-trabalhos-academicos-2025
+authority: UFMG
+series: ufmg-trabalhos-academicos
+category: manual
+title: Diretrizes para normalização de trabalhos acadêmicos, 3ª edição
+urls:
+  official: https://repositorio.ufmg.br/assets/public_html/diretrizes-para-normalizacao-de-trabalhos-academicos-da-UFMG.pdf
+edition: '2025'
+published: '2025-06-09'
+validity:
+  from: '2025-06-09'
+  until: null
+  note: closing date of the official file; a course or programme may have rules of its own, which come first
+applies_to:
+  document_types:
+  - tcc
+  - monografia
+  - dissertacao
+  - tese
+  requires_authority: true
+  event: null
+  event_year: null
+rights:
+  text: metadata_only
+  note: the manual is not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: file
+  checked_at: '2026-12-28'
+  evidence: official file read on 2026-12-28
+  sha256: 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff
+criteria:
+- id: resumo-tamanho
+  kind: objective
+  verification: VERIFIED
+  statement: the abstract in Portuguese has 150 to 500 words
+  source: official document, paraphrased
+  check:
+    type: labelled_block_words
+    label: RESUMO
+    min: 150
+    max: 500
+- id: partes-obrigatorias
+  kind: objective
+  verification: VERIFIED
+  statement: an abstract in Portuguese, keywords, an abstract in another language and the list of references are mandatory
+  source: official document, paraphrased
+  check:
+    type: required_labels
+    labels:
+    - RESUMO
+    - PALAVRAS-CHAVE
+    - ABSTRACT
+    - REFERÊNCIAS
+  note: the abstract in another language is looked for as ABSTRACT; in Spanish or French, read by eye
+- id: palavras-chave
+  kind: objective
+  verification: VERIFIED
+  statement: keywords come below the abstract
+  source: official document, paraphrased
+  check:
+    type: labelled_list_count
+    label: PALAVRAS-CHAVE
+    separator: ;
+    min: 2
+- id: resumo-conteudo
+  kind: subjective
+  verification: VERIFIED
+  statement: the abstract covers the object, the aims, the method, the results and the conclusion
+  source: official document, paraphrased
+- id: textuais
+  kind: subjective
+  verification: VERIFIED
+  statement: introduction, development and conclusion are mandatory
+  source: official document, paraphrased
+- id: partes-graficas
+  kind: subjective
+  verification: VERIFIED
+  statement: 'cover, title page, approval sheet and table of contents are mandatory: they are seen in the document, not in the text'
+  source: official document, paraphrased

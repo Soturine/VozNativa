@@ -1364,7 +1364,7 @@ options:
 ## `voznativa rubric`
 
 ```text
-usage: voznativa rubric [-h] [--document-profile DOCUMENT_PROFILE] [--document-type DOCUMENT_TYPE] [--authority AUTHORITY] [--submission-date SUBMISSION_DATE] text
+usage: voznativa rubric [-h] [--document-profile DOCUMENT_PROFILE] [--document-type DOCUMENT_TYPE] [--authority AUTHORITY] [--submission-date SUBMISSION_DATE] [--event-year EVENT_YEAR] [--own DIR] text
 
 positional arguments:
   text
@@ -1378,22 +1378,44 @@ options:
   --authority AUTHORITY
                         the destination (journal, exam board) as standards list names it
   --submission-date SUBMISSION_DATE
-                        ISO date the document is for (default: today)
+                        ISO date the document is for (default: today, or the year of the exam when
+                        given)
+  --event-year EVENT_YEAR
+                        year of the exam: the essay follows the rules of that year, not of the
+                        newest booklet
+  --own DIR             folder with your own standards (.yml), such as the manual of a course; it
+                        is read, never copied
 ```
 
 ## `voznativa standards`
 
 ```text
-usage: voznativa standards [-h] {list,show,resolve} ...
+usage: voznativa standards [-h] [--own DIR] {list,show,resolve,changes} ...
 
 positional arguments:
-  {list,show,resolve}
-    list               registered sources with edition, validity and verification
-    show               one registered source with its criteria and how each is checked
-    resolve            which source applies to a document on its submission date
+  {list,show,resolve,changes}
+    list                registered sources with edition, validity and verification
+    show                one registered source with its criteria and how each is checked
+    resolve             which source applies to a document on its submission date
+    changes             which criteria came in, left or changed between two editions
 
 options:
-  -h, --help           show this help message and exit
+  -h, --help            show this help message and exit
+  --own DIR             folder with your own standards (.yml), read together with the registered
+                        ones
+```
+
+### `voznativa standards changes`
+
+```text
+usage: voznativa standards changes [-h] old new
+
+positional arguments:
+  old
+  new
+
+options:
+  -h, --help  show this help message and exit
 ```
 
 ### `voznativa standards list`
@@ -1408,13 +1430,13 @@ options:
 ### `voznativa standards resolve`
 
 ```text
-usage: voznativa standards resolve [-h] --document-type DOCUMENT_TYPE --submission-date SUBMISSION_DATE [--authority AUTHORITY] [--series SERIES] [--event-year EVENT_YEAR]
+usage: voznativa standards resolve [-h] --document-type DOCUMENT_TYPE [--submission-date SUBMISSION_DATE] [--authority AUTHORITY] [--series SERIES] [--event-year EVENT_YEAR]
 
 options:
   -h, --help            show this help message and exit
   --document-type DOCUMENT_TYPE
   --submission-date SUBMISSION_DATE
-                        YYYY-MM-DD
+                        YYYY-MM-DD; needed unless --event-year is given
   --authority AUTHORITY
   --series SERIES
   --event-year EVENT_YEAR

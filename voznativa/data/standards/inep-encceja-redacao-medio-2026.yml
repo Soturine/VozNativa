@@ -1,0 +1,112 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: inep-encceja-redacao-medio-2026
+authority: Inep
+series: encceja-redacao-medio
+category: cartilha
+title: Encceja 2026 – Ensino Médio | Cartilha do(a) participante – Redação
+urls:
+  official: https://www.gov.br/inep/pt-br/centrais-de-conteudo/acervo-linha-editorial/publicacoes-institucionais/avaliacoes-e-exames-da-educacao-basica/encceja-2026-2013-ensino-medio-cartilha-do-a-participante-2013-redacao
+  file: https://download.inep.gov.br/publicacoes/institucionais/avaliacoes_e_exames_da_educacao_basica/cartilha_encceja_2026_redacao_ensino_medio.pdf
+edition: '2026'
+published: '2026-07-31'
+validity:
+  from: '2026-07-31'
+  until: null
+  note: publication date shown by the official page; it governs the exam of its own year
+applies_to:
+  document_types:
+  - redacao-encceja-medio
+  event: encceja
+  event_year: 2026
+rights:
+  text: metadata_only
+  note: the document is not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: publication
+  checked_at: '2026-12-28'
+  evidence: 'official file read on 2026-12-28: competences, reasons for a zero and number of lines'
+  sha256: 4de1fd0177803b17196ad8ae805df7667476f30b890f54790dcc2b75f98d6d13
+criteria:
+- id: competencia-1
+  kind: subjective
+  verification: VERIFIED
+  statement: masters the formal written standard of Portuguese
+  source: official document, paraphrased
+- id: competencia-2
+  kind: subjective
+  verification: VERIFIED
+  statement: understands the task and develops the theme with concepts from several fields of knowledge, inside the structure of a dissertative-argumentative
+    prose text
+  source: official document, paraphrased
+- id: competencia-3
+  kind: subjective
+  verification: VERIFIED
+  statement: selects, relates, organises and interprets information, facts, opinions and arguments in defence of a point of view
+  source: official document, paraphrased
+- id: competencia-4
+  kind: subjective
+  verification: VERIFIED
+  statement: knows and uses the linguistic means (cohesion) an argument needs
+  source: official document, paraphrased
+- id: competencia-5
+  kind: subjective
+  verification: VERIFIED
+  statement: proposes an intervention for the problem discussed, respecting human rights
+  source: official document, paraphrased
+- id: zero-poucas-linhas
+  kind: objective
+  verification: VERIFIED
+  statement: fewer than 5 lines of the participant's own, legible and in Portuguese
+  source: official document, paraphrased
+  effect: zero
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'
+- id: zero-fuga-ao-tema
+  kind: subjective
+  verification: VERIFIED
+  statement: complete departure from the theme
+  source: official document, paraphrased
+  effect: zero
+- id: zero-outro-tipo-textual
+  kind: subjective
+  verification: VERIFIED
+  statement: the text is not dissertative-argumentative
+  source: official document, paraphrased
+  effect: zero
+- id: zero-copia
+  kind: subjective
+  verification: VERIFIED
+  statement: the text only copies the exam; copied lines do not count
+  source: official document, paraphrased
+  effect: zero
+- id: zero-improperios
+  kind: subjective
+  verification: VERIFIED
+  statement: insults, or an offence to a person or a group, even when related to the theme
+  source: official document, paraphrased
+  effect: zero
+- id: zero-anulacao-proposital
+  kind: subjective
+  verification: VERIFIED
+  statement: drawings, jokes, recipes or another text unrelated to the theme
+  source: official document, paraphrased
+  effect: zero
+- id: zero-lingua-estrangeira
+  kind: subjective
+  verification: VERIFIED
+  statement: the text is not in Portuguese
+  source: official document, paraphrased
+  effect: zero
+- id: zero-ilegivel
+  kind: subjective
+  verification: VERIFIED
+  statement: the handwriting cannot be read
+  source: official document, paraphrased
+  effect: zero
+- id: limite-de-linhas
+  kind: objective
+  verification: VERIFIED
+  statement: 'at most 30 lines: what is written outside them is not evaluated'
+  source: official document, paraphrased
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'

@@ -104,6 +104,8 @@ def envelope_problems(pack, file_name: str | None = None, external: bool = False
 def validate_file(path: str | Path, external: bool = True) -> dict:
     """Envelope and kind validation of one pack file."""
     import yaml
+
+    from .text import YAML_LOADER
     path = Path(path)
     report = {"file": path.name, "id": None, "kind": None, "errors": [], "warnings": []}
     try:
@@ -115,7 +117,7 @@ def validate_file(path: str | Path, external: bool = True) -> dict:
         report["errors"].append(f"file of {size} bytes exceeds {MAX_BYTES}")
         return report
     try:
-        pack = yaml.safe_load(path.read_text(encoding="utf-8"))
+        pack = yaml.load(path.read_text(encoding="utf-8"), Loader=YAML_LOADER)
     except (UnicodeDecodeError, yaml.YAMLError) as error:
         report["errors"].append(f"not safe YAML: {type(error).__name__}")
         return report

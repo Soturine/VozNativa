@@ -32,6 +32,8 @@ from pathlib import Path
 
 import yaml
 
+from .text import YAML_LOADER
+
 KIND = "voznativa.standard_source"
 SCHEMA_VERSION = 1
 REGISTRY_DIR = Path(__file__).resolve().parent / "data" / "standards"
@@ -47,7 +49,8 @@ DECISIONS = ("APPLICABLE", "APPLICABLE_UNVERIFIED", "UNKNOWN", "CONFLICTED", "ST
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,80}$")
 # v0.14 (B5): an official page with no date of its own (journal guidelines) is dated by the day it was read
 # ("access"): valid from then on, never before, and the resolver says the criteria must be rechecked.
-DATED_BY = ("publication", "access")
+# v0.81: "file" is the day the official file was closed and "address" the month in its official address, when no page says the day it came out
+DATED_BY = ("publication", "access", "file", "address")
 # v0.14 (B5): the same decision in the vocabulary of template discovery
 DISCOVERY = {"APPLICABLE": "CONFIRMED", "APPLICABLE_UNVERIFIED": "FOUND", "UNKNOWN": "PROBABLE",
              "NOT_FOUND": "NOT_FOUND", "CONFLICTED": "CONFLICTED", "STALE": "UNKNOWN", "BLOCKED": "UNKNOWN",
@@ -154,13 +157,39 @@ def load(directory: Path | None = None) -> tuple[dict, ...]:
     return _load(str(directory))
 
 
+def with_own(directory: Path | None) -> tuple[dict, ...]:
+    """v0.81: the registry plus the user's own entries (the manual of a course, the notice of one exam), read from a folder outside the
+    package. An entry that says ``replaces: <id>`` stands in the place of the registered one; without that, two entries valid for the same
+    document stay CONFLICTED for a person to decide."""
+    if directory is None:
+        return load()
+    if not Path(directory).is_dir():
+        raise ValueError(f"no folder {directory}")
+    own, known = _load(str(directory)), {e["id"] for e in load()}
+    if unknown := [e["replaces"] for e in own if e.get("replaces") and e["replaces"] not in known]:
+        raise ValueError(f"replaces names no registered source: {unknown}")
+    gone = {e.get("replaces") for e in own}
+    if same := sorted((known - gone) & {e["id"] for e in own}):
+        raise ValueError(f"ids already registered: {same}; choose another id, and add replaces to stand in the place of the registered source")
+    return tuple(e for e in load() if e["id"] not in gone) + own
+
+
+def changes(old: dict, new: dict) -> dict:
+    """v0.81: which criteria came in, left or changed between two editions, so that a rule of one year is not taken for a rule of another."""
+    one, two = ({c["id"]: c for c in e["criteria"]} for e in (old, new))
+    return {"from": old["id"], "to": new["id"], "same_series": (old["authority"], old["series"]) == (new["authority"], new["series"]),
+            "came_in": [two[i] for i in two if i not in one], "left": [one[i] for i in one if i not in two],
+            "changed": [{"id": i, "from": one[i]["statement"], "to": two[i]["statement"]} for i in one if i in two and one[i]["statement"] != two[i]["statement"]],
+            "unchanged": [i for i in one if i in two and one[i]["statement"] == two[i]["statement"]]}
+
+
 @lru_cache(maxsize=4)
 def _load(directory: str) -> tuple[dict, ...]:
     entries, problems = [], []
     for path in sorted(Path(directory).glob("*.yml")):
         try:
-            # safe_load: tags such as !!python/object are refused, never constructed (v0.8 CP13).
-            entry = _iso_dates(yaml.safe_load(path.read_text(encoding="utf-8")))
+            # a safe loader: tags such as !!python/object are refused, never constructed (v0.8 CP13); the C one is ten times faster (v0.81)
+            entry = _iso_dates(yaml.load(path.read_text(encoding="utf-8"), Loader=YAML_LOADER))
         except yaml.YAMLError as error:
             problems.append(f"{path.name}: not valid YAML ({type(error).__name__})")
             continue
@@ -202,10 +231,12 @@ def _resolve(profile: dict, entries: tuple[dict, ...] | None = None, today: date
     """Which registered sources apply to a document described by ``profile``:
     ``authority`` and ``series`` (or ``institution``), ``document_type``,
     ``event_year`` (optional) and ``submission_date`` (ISO; required - the
-    edition is chosen by the date the document is for, never by recency)."""
+    edition is chosen by the date the document is for, never by recency - unless
+    the year of the exam is given, which names the edition by itself: v0.81)."""
     entries = load() if entries is None else entries
     day = _date(profile.get("submission_date"))
-    if day is None:
+    by_year = day is None and not profile.get("submission_date") and isinstance(profile.get("event_year"), int)
+    if day is None and not by_year:
         return {"decision": "UNKNOWN", "selected": [], "reason": "submission_date is required to pick an edition",
                 "candidates": []}
     doc_type = profile.get("document_type")
@@ -244,10 +275,10 @@ def _resolve(profile: dict, entries: tuple[dict, ...] | None = None, today: date
         return {"decision": "NOT_APPLICABLE", "selected": [], "candidates": _trail(for_type),
                 "reason": f"the registered sources for this document type govern event year(s) {years}, not "
                           f"{profile['event_year']}; other norms may still apply"}
-    valid = [e for e in candidates if _valid_on(e, day)]
+    valid = [e for e in candidates if (e["applies_to"].get("event_year") == profile["event_year"] if by_year else _valid_on(e, day))]
     if not valid:
         return {"decision": "UNKNOWN", "selected": [], "candidates": trail,
-                "reason": f"no registered edition was valid on {day.isoformat()}; the newest edition is not "
+                "reason": f"no registered edition {'names the year ' + str(profile['event_year']) if by_year else 'was valid on ' + day.isoformat()}; the newest edition is not "
                           "assumed to apply to an earlier or later document"}
     by_series: dict[tuple, list[dict]] = {}
     for e in valid:
@@ -275,10 +306,10 @@ def _resolve(profile: dict, entries: tuple[dict, ...] | None = None, today: date
     applicable = decision in ("APPLICABLE", "APPLICABLE_UNVERIFIED")
     return {"decision": decision, "selected": [e["id"] for e in selected] if applicable else [],
             "edition_found": [e["id"] for e in selected], "candidates": trail,
-            "reason": {"APPLICABLE": "edition valid on the date, official file verified by hash",
+            "reason": {"APPLICABLE": f"edition {'of that year of the exam' if by_year else 'valid on the date'}, official file verified by hash",
                        "APPLICABLE_UNVERIFIED": "edition valid on the date, cited from the official page; the "
                                                 "official file was not hashed, so criteria are not enforced as rules",
                        "UNKNOWN": "the only valid edition is merely catalogued: not enough evidence to apply it",
                        "STALE": "the source's verification is stale", "CONFLICTED": "the source is marked conflicted",
                        "BLOCKED": "the source is blocked"}[decision],
-            "date": day.isoformat()}
+            "date": day.isoformat() if day else None}

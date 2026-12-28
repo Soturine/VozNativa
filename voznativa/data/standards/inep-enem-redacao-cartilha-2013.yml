@@ -1,0 +1,116 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: inep-enem-redacao-cartilha-2013
+authority: Inep
+series: enem-redacao-cartilha
+category: cartilha
+title: A Redação no Enem 2013 | Guia do Participante
+urls:
+  official: https://download.inep.gov.br/educacao_basica/enem/guia_participante/2013/guia_participante_redacao_enem_2013.pdf
+  file: https://download.inep.gov.br/educacao_basica/enem/guia_participante/2013/guia_participante_redacao_enem_2013.pdf
+edition: '2013'
+published: '2013-09-06'
+validity:
+  from: '2013-09-06'
+  until: '2013-12-31'
+  note: closing date of the official file (2013-09-06); the page that announced it was not located; it governs the exam of its own year,
+    never another
+applies_to:
+  document_types:
+  - redacao-enem
+  event: enem
+  event_year: 2013
+rights:
+  text: metadata_only
+  note: the booklet and its sample essays are not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: file
+  checked_at: '2026-12-28'
+  evidence: 'official file read on 2026-12-28: the five competences, the points of each and the reasons for a zero'
+  sha256: 80ab414820a8685a46cf6b9a9db737f634ad939d8980712eabbb64d72ecd044b
+criteria:
+- id: competencia-1
+  kind: subjective
+  verification: VERIFIED
+  statement: masters the formal written standard of Portuguese
+  source: official booklet, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-2
+  kind: subjective
+  verification: VERIFIED
+  statement: understands the task and develops the theme with concepts from several fields of knowledge, inside the structure of a dissertative-argumentative
+    prose text
+  source: official booklet, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-3
+  kind: subjective
+  verification: VERIFIED
+  statement: selects, relates, organises and interprets information, facts, opinions and arguments in defence of a point of view
+  source: official booklet, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-4
+  kind: subjective
+  verification: VERIFIED
+  statement: knows and uses the linguistic means (cohesion) an argument needs
+  source: official booklet, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-5
+  kind: subjective
+  verification: VERIFIED
+  statement: proposes an intervention for the problem discussed, respecting human rights
+  source: official booklet, paraphrased
+  weight: 200
+  weight_official: true
+- id: zero-fuga-ao-tema
+  kind: subjective
+  verification: VERIFIED
+  statement: complete departure from the theme
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-outro-tipo-textual
+  kind: subjective
+  verification: VERIFIED
+  statement: the text is not dissertative-argumentative
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-poucas-linhas
+  kind: objective
+  verification: VERIFIED
+  statement: at most 7 lines written
+  source: official booklet, paraphrased
+  effect: zero
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'
+- id: zero-anulacao-proposital
+  kind: subjective
+  verification: VERIFIED
+  statement: insults, drawings or another deliberate way of annulling the essay
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-parte-desconectada
+  kind: subjective
+  verification: VERIFIED
+  statement: a part deliberately disconnected from the theme
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-direitos-humanos
+  kind: subjective
+  verification: VERIFIED
+  statement: disrespect for human rights
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-em-branco
+  kind: subjective
+  verification: VERIFIED
+  statement: the answer sheet is blank, even when the draft sheet has text
+  source: official booklet, paraphrased
+  effect: zero
+- id: titulo-opcional
+  kind: subjective
+  verification: VERIFIED
+  statement: the title is optional and counts as a written line
+  source: official booklet, paraphrased

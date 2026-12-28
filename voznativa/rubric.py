@@ -95,7 +95,7 @@ def evaluate(text: str, profile: dict, entries: tuple[dict, ...] | None = None) 
                 "source_verification": source["verification"]["status"]}
         for c in source["criteria"]:
             base = dict(cite, criterion=c["id"], kind=c["kind"], statement=c.get("statement"),
-                        criterion_verification=c["verification"])
+                        criterion_verification=c["verification"], **{k: c[k] for k in ("effect", "note") if c.get(k)})
             # Evidence first, for every kind: an unverified criterion is not presented as applicable.
             if resolution["decision"] not in ENFORCEABLE_SOURCE:
                 results.append(dict(base, status="NOT_ENFORCED",
