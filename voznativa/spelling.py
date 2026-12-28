@@ -142,6 +142,9 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             continue
         if word in _VERB_TOO and word[-1] != "s" and _OBJECT_OF_A_VERB.search(text[max(0, m.start() - 6):m.start()]) or _CUT_WORD.search(text[max(0, m.start() - 3):m.start()]):
             continue                                            # v0.71: "o que os angustia", "as distancia das outras"; "índices de p so", of "peso"
+        if word == "manha" and re.search(r"\bchei[oa]s?\s+de\s+$", text[max(0, m.start() - 14):m.start()], re.I) or word == "substancia" and re.match(r"\s+(?:a|o|as|os|um|uma)\s", text[m.end():m.end() + 6]) and not re.search(
+                r"\b(?:a|as|uma|da|na|pela|essa|esta|sua|de|outra|nova)\s+$", text[max(0, m.start() - 8):m.start()], re.I):
+            continue                                            # v0.71: "cheias de manha"; "esse percurso substancia a análise"
         genus = _A_SPECIES.search(text[max(0, m.start() - 24):m.start()])
         if genus and (genus[1] or "").lower() not in oldspelling._words() or not {"\xad", "•", "¬"}.isdisjoint((text[m.start() - 1:m.start()], text[m.end():m.end() + 1])) or text.count("`", 0, m.start()) % 2:
             continue                                            # "C. sanguinea"; a word cut at the end of a line; code

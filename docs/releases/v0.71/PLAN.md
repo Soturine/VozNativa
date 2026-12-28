@@ -76,6 +76,27 @@ Outros tipos tinham um ou dois falsos cada. Nos textos da conferência, os conse
 
 Congelada neste commit, antes de baixar os textos. `v071_build_published_corpora.py <estrato> second` continua os mesmos sorteios de onde pararam: mais 300 reportagens, 90 artigos, até 480 notícias e os discursos de outros 300 deputados. Os critérios e o jeito de contar são os mesmos. Se o critério 1 reprovar de novo, a versão sai sem a afirmação de quantos avisos são falsos, com o número medido escrito nos limites; o tipo que passar de 10% com dez avisos ou mais sai do programa ou vira nota sem sugestão.
 
+## Resultado da segunda conferência: reprovou por pouco
+
+Foram 1.298 textos inteiros, com 1.167.243 palavras: 300 reportagens, 90 artigos, 480 notícias e 428 discursos. A v0.71 deu 418 avisos, contra 474 da v0.70, e li todos.
+
+| Critério | Limite | Resultado | |
+|---|---|---|---|
+| 1. avisos falsos | 8%, e 0,4 por 10 mil palavras | 35 de 418, ou **8,4%**; 0,30 por 10 mil | reprovou no primeiro número |
+| 2. correção automática errada | zero | nenhuma correção automática nesses textos | passou |
+| 3. tipo com dez avisos ou mais | 10% de falsos | `plural_agreement`, 10 de 24; `number_clash`, 2 de 14 | reprovou |
+| 4. avisos da v0.70 que somem | 10% podiam ter ficado | 4 de 56 | passou |
+
+Vale o que estava combinado antes de baixar os textos:
+
+- **A versão não afirma que os avisos falsos ficam abaixo de um limite.** Os limites trazem o número medido.
+- **`plural_agreement` e `number_clash` viram nota**: apontam o lugar, não oferecem forma, não corrigem sozinhos e não pedem edição.
+- `repeated_sentence` teve 6 falsos em 8 avisos. São menos de dez, e o critério não o alcança, mas também vira nota.
+
+Outros tipos com dez avisos ou mais: `old_hyphen` 1 falso em 137, `missing_accent` 2 em 54, `crase` 0 em 41, `written_apart` 1 em 25, `repeated_word` 1 em 17, `pronoun_place` 1 em 13, `plural_accent` 0 em 12.
+
+Corrigi depois as causas que tinham conserto claro: "ao desaparecer, as interrompera", "das zero horas", "um aumento no daquelas que", "para que a ministra desse evidências", "cheias de manha", "o percurso substancia", "condenou a muitos anos de prisão", "falta muitas vezes o apoio", "dia pós dia", "assim e assado". Nesses mesmos textos, 20 dos 35 falsos somem, um ganha a forma certa e nenhum aviso certo se perde. Isso não é medida: os textos já eram conhecidos.
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Os textos são publicados, e por isso têm poucos descuidos: a conta não diz quantos avisos falsos saem num rascunho de estudante, nem quantos descuidos passam calados.
