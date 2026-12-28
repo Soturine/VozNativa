@@ -31,6 +31,20 @@ class Published(unittest.TestCase):
         self.assertNotIn("pronoun_place", _types("Me di cuenta de que a muchas personas les pasa lo mismo porque el folklore está pensado así."))
         self.assertIn("pronoun_place", _types("Me parece que vai chover hoje à tarde."))
 
+    def test_what_the_first_reading_showed(self):
+        silent = (("plural_agreement", "Os presos cuidavam dos medida. Todos sabiam quem eram os medida. A cela dos medida ficava no fundo."),
+                  ("plural_agreement", "A empresa manteve o chamado business as usual depois da crise."),
+                  ("repeated_word", "O solo tinha 0,34 kg kg -1 de água na coleta."), ("repeated_word", "Queremos escola boa e tanto tanto mais para o bairro."),
+                  ("missing_accent", "Ela teve uma origem que a distancia da mãe."), ("missing_accent", "O texto instancia o tipo de risco que ele corre."),
+                  ("missing_accent", "Ele vive em outra e\u0301poca e lê muito sobre ela."), ("missing_accent", "Voces Bolivianas é um projeto de mídia cidadã."),
+                  ("lost_crase", "Quanto os presidentes pressionam?"), ("old_hyphen", "No Sina Micro-blog, a notícia correu."), ("old_hyphen", "O nome vem de movido por si (auto-móvel) e ficou."),
+                  ("written_apart", "Escolheram os finalistas em longa e curta metragens."), ("ter_existential", "A enfermeira contou: Tem mulheres que ficam inibidas [...] e saem."))
+        for kind, text in silent:
+            self.assertNotIn(kind, _types(text), text)
+        for kind, text in (("plural_agreement", "Os vizinhos cuidavam dos cachorro da casa."), ("repeated_word", "O filho comprou um um caderno."), ("missing_accent", "A distancia entre as casas aumentou muito."),
+                           ("lost_crase", "Quanto os presidentes da região, falta contar o começo."), ("misspelling", "As mídias socias mudaram a campanha."), ("ter_existential", "Tem muita gente na fila.")):
+            self.assertIn(kind, _types(text), text)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -38,6 +38,39 @@ Conta-se como nas leituras anteriores: é **falso** o aviso em que o texto está
 
 Se o critério 1 ou o 3 reprovar, há **uma** segunda tentativa, com os textos do sorteio `fifth`, depois de corrigidas as causas. Vale o número da segunda, e o da primeira fica escrito ao lado. Se reprovar de novo, os documentos dizem o número medido e a versão não promete nada.
 
+## Resultado da primeira leitura: reprovou
+
+870 textos novos, 921.034 palavras. O programa deu 437 avisos, e li todos.
+
+| Critério | Limite | Resultado | |
+|---|---|---|---|
+| 1. avisos falsos | 8%; 0,4 por 10 mil palavras | **12,8%** (56 de 437, intervalo de 95% de 10,0% a 16,3%); 0,61 por 10 mil | **reprovou** |
+| 2. correção automática errada | zero | zero, em 5 | passou |
+| 3. tipo com dez avisos ou mais | 10% de falsos | `plural_agreement` 27 de 39, `repeated_word` 6 de 31, `missing_accent` 9 de 60, `pronoun_place` 3 de 23 | **reprovou** |
+| 4. avisos da v0.78 que somem | 10% podiam ter ficado | 2 somem, os dois falsos | passou |
+
+O grupo dos artigos científicos concentrou o erro: 41 de 110. Nas reportagens foram 14 de 252, e nas notícias, 1 de 75. Um artigo sozinho deu 17 avisos falsos, porque usa a gíria "os medida", dos presídios, do começo ao fim.
+
+O que mudou depois da leitura:
+
+| Causa | O que o programa faz agora |
+|---|---|
+| "os medida", 17 vezes no mesmo artigo | a mesma discordância três vezes ou mais é expressão do texto: cala |
+| "business as usual", "mes représentations", "rouler à 60" | cala quando há palavra de outra língua ao lado |
+| "kg kg⁻¹", "tanto tanto mais" | unidade e ênfase não são palavra repetida |
+| "uma origem que a distancia da mãe", "ele instancia" | verbo, não nome sem acento |
+| "época" com o acento solto, separado da letra | cala |
+| "Tem mulheres que…", "Me libertei…" em entrevista ou trecho citado | é fala de alguém, não escolha de quem escreve |
+| "Quanto os presidentes pressionam?", "longa e curta metragens", "no Sina Micro-blog", "(auto-móvel)" | cala |
+
+Com isso, dos 1.643 avisos que o programa dava nos 4.351 textos já lidos, somem 49 dos 81 falsos e 2 dos certos. **Isso não é medida.**
+
+## Segunda leitura
+
+Congelada neste commit, antes de abrir os textos do sorteio `fifth`: 300 reportagens, até 480 notícias e 90 artigos. Leio todos os avisos, com os mesmos seis critérios.
+
+Um acréscimo: a v0.76 transformou `missing_accent` e `repeated_word` em notas, porque passaram de 10%. Se um deles tiver dez avisos ou mais nesta leitura e ficar em **10% de falsos ou menos**, volta a ser sugestão, com a forma. Se não, continua nota.
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Textos publicados têm poucos descuidos: a conta não diz quantos avisos falsos saem num rascunho.

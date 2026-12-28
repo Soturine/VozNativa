@@ -290,6 +290,51 @@ def _beside_a_doubled_word(found: list[dict], text: str = "") -> list[dict]:
             if d["action"] == "auto_fix" and any(d["start"] < b and a < d["end"] for a, b in held) else d for d in found]
 
 
+# v0.79: what the first reading of its plan found wrong (docs/releases/v0.79/PLAN.md)
+_BESIDE_ANOTHER_LANGUAGE = frozenset("plural_agreement missing_accent crase number_clash repeated_word".split())
+_FOREIGN_BESIDE = frozenset("business usual such factors we you he she it's je tu nous vous mes ses ces aux devais usage muestras las los el una y del".split()) | oldspelling._NOT_PORTUGUESE
+_FOREIGN_SHAPE = re.compile(r"[a-zàâéèêîôû]{3,}(?:tions?|eurs?|eaux|ness)$")
+_SAID_OR_QUOTED = re.compile(r"\[(?:\.\.\.|…)\]|\((?:[A-ZÀ-Ý][\w.]{0,14}\s*\d{0,3}|[^()\n]{2,60},\s*(?:19|20)\d\d[^()\n]*)\)\W*\Z|\ba gente\b|\bné\b")
+_UNIT_AFTER = re.compile(r"\s*[-−–⁻]\s?[\d¹²³]")
+
+
+def _beside(text: str, start: int, end: int, many: int = 2) -> list[str]:
+    return re.findall(r"[^\W\d_]+(?:'[a-z]+)?", text[max(0, start - 60):start].rpartition("\n")[2])[-many:] + re.findall(r"[^\W\d_]+(?:'[a-z]+)?", text[end:end + 60].partition("\n")[0])[:many]
+
+
+def _settled_by_the_text(found: list[dict], text: str) -> list[dict]:
+    """Drops what the text itself explains: an expression it repeats ("os medida", 17 times in one article), a word of another language beside it,
+    a letter written with the accent apart, a unit ("kg kg-1"), and preferences about how somebody spoke."""
+    from collections import Counter
+
+    from .text import fold
+    says = Counter(fold(d["text"]).split()[-1] for d in found if d["type"] in ("plural_agreement", "number_clash") and d["text"].split())
+    out = []
+    for d in found:
+        kind, a, b = d["type"], d["start"], d["end"]
+        if d["action"] == "preserve" or a == b:
+            out.append(d)
+            continue
+        if any(unicodedata.combining(c) for c in (text[max(0, a - 1):a] + text[b:b + 1])):
+            continue
+        if kind == "plural_agreement" and (d["text"].lower().split()[-1] in ("nao", "cada") or d["text"].lower().split()[-1] in ("mídia", "media") and re.search(r"os\s", d["text"])):
+            continue                                            # "desde as cada vez mais raras vagas"
+        if kind in ("plural_agreement", "number_clash") and says[fold(d["text"]).split()[-1]] > 2:
+            continue
+        if kind in _BESIDE_ANOTHER_LANGUAGE:
+            near = [w for w in _beside(text, a, b) if w.islower()]
+            if any(w in _FOREIGN_BESIDE or _FOREIGN_SHAPE.match(w) for w in near):
+                continue
+        if kind == "repeated_word" and _UNIT_AFTER.match(text, b) or kind == "repeated_word" and d["text"].lower().split()[0] == "tanto" or kind == "missing_accent" and re.match(r"\s*[~=^_]", text[b:]):
+            continue
+        if kind == "ter_existential" or kind == "pronoun_place" and d["text"][:1].isupper():
+            line = text[text.rfind("\n", 0, a) + 1:(text.find("\n", b) + 1 or len(text) + 1) - 1]
+            if _SAID_OR_QUOTED.search(line) or re.search(r"\([A-ZÀ-Ý][\w.]{0,14}\s*\d{0,3}\)\s*$", text[max(0, a - 24):a]):
+                continue
+        out.append(d)
+    return out
+
+
 # v0.71: on texts somebody had revised these were wrong in 10 of 24, 2 of 14 and 6 of 8 (docs/releases/v0.71/PLAN.md)
 _NOTES = frozenset({"plural_agreement", "number_clash", "repeated_sentence", "missing_accent", "repeated_word"})
 
@@ -447,6 +492,7 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
         out += _grammar(text, informal, artistic, unknown_register)
         foreign = foreign_passages(text) if out else []
         out = [d for d in out if not any(p["start"] <= d["start"] < p["end"] for p in foreign)]
+    out = _settled_by_the_text(out, text)
     out = [_only_a_note(d) if d["type"] in _NOTES and d["severity"] == "minor" and d["action"] != "preserve" else d for d in _kept_in_quotations(text, _beside_a_doubled_word(out, text))]
     seen_at = {}
     for d in out:                                                           # v0.77: "terminou a muito tempo", which two rules know

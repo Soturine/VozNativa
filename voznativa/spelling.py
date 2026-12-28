@@ -18,7 +18,7 @@ _NEVER_A_WORD = frozenset("sao nao dao apos vitimas vitima vitoria virus veiculo
                           "estadio espanhois empresario dolares cientifico cientifica cientificas areas aniversario albuns album videos video audio radio sera ate mes juri dificil dai penalti penaltis bonus "
                           "camera misseis construiram substituido substituida atribuido cha propos simbolo especificas".split())
 # Also a form of a verb ("ele publica", "eu duvido"): a slip only after a word that asks for a noun
-_VERB_TOO = frozenset("amalgama publica publicas publico copia copias continuo continua negocio negocios influencia influencias noticia noticias duvida duvidas critico critica criticas celebre exercito deposito depositos transito premio premios "
+_VERB_TOO = frozenset("instancia potencia amalgama publica publicas publico copia copias continuo continua negocio negocios influencia influencias noticia noticias duvida duvidas critico critica criticas celebre exercito deposito depositos transito premio premios "
                       "medico historia titulo circulo auxilio beneficio beneficios silencio vicio vicios sacrificio indicio indicios incendio exilio dialogo diagnostico pronuncia renuncia denuncia denuncias agencia comercio oficio estagio "
                       "calculo calculos catalogo modulo orbita anuncio anuncios inicio parodia termino musica habito habitos domestico pratico lirico fabrica fabricas maquina analise analises arbitro numero secretario plastico contrario equilibrio "
                       "divorcio premia sequencia sequencias evidencia evidencias referencia referencias providencia existencia licencia financia vario medio media ultimo legitimo legitima solicito valida valido liquido liquida fluido "
@@ -193,6 +193,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         if len(word) < 4 and _CODE_OF_A_LANGUAGE.match(text[max(0, m.start() - 1):m.end() + 6]) or len(_PUT_BY_THE_EDITOR.findall(text[max(0, m.start() - 200):m.end() + 200])) > 1 or word in _OF_A_COUNTRY and _MANY_BEFORE.search(
                 text[max(0, m.start() - 24):m.start()]):
             continue                                            # v0.76: "[ja]", in Japanese; "[cinco] ordens de tejolo"; "leitores frances" lacks more than the accent
+        if word == "distancia" and re.search(r"\b(?:que|não)\s+[oa]\s+$", text[:m.start()]) or word.endswith("ncias") and re.search(r"\b(?:[od]os|n?os|aos|[snv]e?[uo]s|nossos|esses|estes)\s+$", text[:m.start()], re.I) or m[0][:1].isupper() and re.match(r"\s+[A-ZÀ-Ý][a-zà-ÿ]+s\b", text[m.end():]):
+            continue                                            # v0.79: "uma origem que a distancia da mãe"; "seus referencias" (referenciais); "Voces Bolivianas"
         if word == "camara" and re.search(r"[A-ZÀ-Ú][a-zà-ú]+ $", text[:m.start()]):
             continue                                            # a surname: "Luís camara"
         if around is None:
@@ -208,7 +210,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             continue
         if right:
             add("misspelling", m, right)
-        elif word == "socias" and re.search(r"[eo]s\s+$", text[max(0, m.start() - 8):m.start()]):
+        elif word == "socias" and re.search(r"(?:[eo]s|\bmídias|\bmidias|ências|íticas)\s+$", text[max(0, m.start() - 8):m.start()]):
             add("misspelling", m, "sociais")                    # v0.76: "os meios socias"
         elif word == "presidencias" and not _BEFORE_A_NOUN.search(text[max(0, m.start() - 16):m.start()]):
             add("misspelling", m, "presidenciais")              # "eleições presidencias"

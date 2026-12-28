@@ -106,8 +106,12 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             return                                              # "auto-estrada/autostrada/avtocesta", "~/auto-escola": one name after the other, or a path
         if re.search(r"\bprefixo\s+$", text[:m.start(group)]) or m[group].lower() == "pós dia" and re.search(r"\bdia\s+$", text[:m.start(group)]):
             return                                              # v0.71: "o prefixo auto- designa"; "dia pós dia" lacks an "a" ("após")
-        if m[group][:1].isupper() and re.search(r"[a-zà-ÿ]\s+$", text[:m.start(group)]) and re.search(r"[A-ZÀ-Ý][\w-]+\s+$", text[:m.start(group)]) and re.match(r"\s+(?:d[aeo]s?|em|n[ao]s?|e|para)\s+[A-ZÀ-Ý]", text[m.end(group):]):
-            return                                              # v0.79: "Atividades Agro-marítimas em Portugal (1975)": the title of a book is copied as it is
+        before = text[:m.start(group)]
+        if m[group][:1].isupper() and re.search(r"[A-ZÀ-Ý][a-zà-ÿ]+\s+$", before) and (text[m.end(group):m.end(group) + 1] == "]" or re.search(r"\b(?i:no|na|do|da|o|a)\s+[A-ZÀ-Ý]\w+\s+$", before)
+                                              or re.match(r"\s+(?:d[aeo]s?|em|n[ao]s?|e|para)\s+[A-ZÀ-Ý]", text[m.end(group):])) or before[-1:] == "(" and text[m.end(group):m.end(group) + 1] == ")" and "-" in m[group]:
+            return                                              # v0.79: "Atividades Agro-marítimas em Portugal (1975)", "no Sina Micro-blog": a name is copied as it is; "(auto-móvel)" shows the parts of a word
+        if re.search(r"\blong[ao]s?\s+(?:e|ou)\s+$", before, re.I) and m[group].lower().endswith("s") and not m[group].lower().startswith("curtas"):
+            return                                              # "finalistas em longa e curta metragens"
         if m[group].lower() != fix.lower() and not re.search(r"[\s-][A-ZÀ-Ý]", m[group]):
             out.append((kind, *m.span(group), f"'{m[group]}' is written '{fix}'{why}", _cased(fix, m[group])))
 

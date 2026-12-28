@@ -22,7 +22,7 @@
 
 ## Onde parou (28/12/2026)
 
-Quatro consertos feitos nos textos conhecidos; critérios congelados no [plano](PLAN.md). **Próximo passo:** com o sorteio `fourth` baixado, rodar `scripts/experiments/v071_published.py <saída> --fourth` e ler todos os avisos (N46).
+A primeira leitura reprovou, com 12,8% de avisos falsos, e as causas foram corrigidas ([resultado](PLAN.md#resultado-da-primeira-leitura-reprovou)). **Próximo passo:** com o sorteio `fifth` baixado (`scripts/v071_build_published_corpora.py <estrato> fifth`), rodar `scripts/experiments/v071_published.py <saída> --fifth` e ler todos os avisos (N46).
 
 ## Estados
 
@@ -70,3 +70,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 ## Log
 
 - 28/12/2026: rodada aberta, empilhada sobre a v0.78; critérios congelados antes de abrir os textos.
+- 28/12/2026: primeira leitura, 437 avisos: 56 falsos (12,8%); causas corrigidas; segunda leitura congelada.
