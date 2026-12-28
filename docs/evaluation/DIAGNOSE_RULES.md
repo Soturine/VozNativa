@@ -13,7 +13,7 @@ O que cada regra faz, em que condição, e o que já se mediu dela. **Todas as m
 | `preserve` | ninguém; o achado explica por que a forma fica |
 | — | a regra não dá aviso |
 
-**Três regras são notas** desde a v0.71: `plural_agreement`, `number_clash` e `repeated_sentence`. Elas aparecem na tabela como `suggest`, mas só apontam o lugar: não oferecem forma, têm gravidade `info` e não pedem edição.
+**Cinco regras são notas:** `plural_agreement`, `number_clash` e `repeated_sentence`, desde a v0.71, e `missing_accent` e `repeated_word`, desde a v0.76. Elas aparecem na tabela como `suggest`, mas só apontam o lugar: não oferecem forma, têm gravidade `info` e não pedem edição. A nota de acento ainda diz, na mensagem, como a palavra se escreve.
 
 Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o registro é desconhecido; em registro informal, só `daqui_ha`, que é grafia. Três travas valem para todas:
 
@@ -154,6 +154,35 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | `hour_crase` | 14 de 14 | **32 de 147**: só quando a frase mostra que se fala de horas | [v0.66](../releases/v0.66/AUDIT.md) |
 | `entre_mim` | 7 de 7: medida pequena | não medido | [v0.66](../releases/v0.66/AUDIT.md) |
 | `short_participle` | 3 de 3: medida pequena | não medido | [v0.66](../releases/v0.66/AUDIT.md) |
+| `connective` | 78 de 80 | 97 de 150 (primeira versão da regra) | [v0.68](../releases/v0.68/PLAN.md) |
+| `haver_modal` | 25 de 25 | 51 de 57 (primeira versão da regra) | [v0.68](../releases/v0.68/PLAN.md) |
+| `near_word` | 58 de 61 | 35 de 40 (primeira versão da regra) | [v0.68](../releases/v0.68/PLAN.md) |
+| `number_noun` | 74 de 77 | 127 de 150 (primeira versão da regra) | [v0.68](../releases/v0.68/PLAN.md) |
+| `verb_first` | 23 de 25 | 10 de 15 (primeira versão da regra) | [v0.68](../releases/v0.68/PLAN.md) |
+| `pronoun_case` | 2 de 2: medida muito pequena | não medido | [v0.68](../releases/v0.68/PLAN.md) |
+| `hour_verb` | 1 de 1: medida muito pequena | não medido | [v0.68](../releases/v0.68/PLAN.md) |
+| `missing_accent` | 195 de 200 em parágrafos escolhidos; em textos inteiros, **51 de 60**: por isso é nota | 106 de 150 | [v0.69](../releases/v0.69/PLAN.md) |
+| `misspelling` | 128 de 133; palavras acrescentadas na v0.75, 58 de 58 | 91 de 150 | [v0.69](../releases/v0.69/PLAN.md) |
+| `pronoun_place` | 80 de 80 | 115 de 150 | [v0.70](../releases/v0.70/PLAN.md), [AUDIT](../releases/v0.70/AUDIT.md) |
+| `subject_comma` | 46 de 46 | 94 de 150 | [v0.70](../releases/v0.70/PLAN.md), [AUDIT](../releases/v0.70/AUDIT.md) |
+| `old_hyphen` | 79 de 80 | não medido | [v0.70](../releases/v0.70/PLAN.md) |
+| `written_apart` | 78 de 80 | não medido | [v0.70](../releases/v0.70/PLAN.md) |
+| `subject_verb` | 10 de 11 | não medido | [v0.70](../releases/v0.70/PLAN.md) |
+| `pleonasm` | 5 de 5: medida pequena | não medido | [v0.70](../releases/v0.70/PLAN.md) |
+| `self_agreement` | 5 de 5: medida pequena | não medido | [v0.70](../releases/v0.70/PLAN.md) |
+| `verb_form` | 3 de 3: medida pequena | não medido | [v0.70](../releases/v0.70/PLAN.md) |
+| `it_was_me` | 26 de 26 | não medido | [v0.72](../releases/v0.72/PLAN.md) |
+| `missing_de` | 22 de 23 | não medido | [v0.72](../releases/v0.72/PLAN.md) |
+| `time_where` | 53 de 58 | não medido | [v0.72](../releases/v0.72/PLAN.md) |
+| `half_adverb` | 1 de 1: medida muito pequena | não medido | [v0.72](../releases/v0.72/PLAN.md) |
+| `singular_crase` | 96 de 100; em textos inteiros, 14 de 14 (v0.76) | **29 de 150**: só quando algo diz qual é a coisa | [v0.74](../releases/v0.74/PLAN.md) |
+| `long_participle` | 42 de 44 | 55 de 56 | [v0.74](../releases/v0.74/PLAN.md) |
+| `tampouco` | 16 de 17 | 18 de 34 | [v0.74](../releases/v0.74/PLAN.md) |
+| `distance_a` | 16 de 16 | não medido | [v0.74](../releases/v0.74/PLAN.md) |
+| `owner_number` | 100 de 101 | 126 de 150 | [v0.75](../releases/v0.75/PLAN.md), [AUDIT](../releases/v0.75/AUDIT.md) |
+| `subjunctive` | 60 de 63 | 44 de 44 | [v0.75](../releases/v0.75/PLAN.md), [AUDIT](../releases/v0.75/AUDIT.md) |
+| `thousand_gender` | 35 de 36 | não medido | [v0.75](../releases/v0.75/PLAN.md) |
+| `bastante_plural` | 24 de 25 | 55 de 85 | [v0.75](../releases/v0.75/PLAN.md), [AUDIT](../releases/v0.75/AUDIT.md) |
 | `number_clash` | 76 de 80; em textos inteiros, **12 de 14**: por isso é nota | 137 de 150 | [v0.64](../releases/v0.64/AUDIT.md), [v0.71](../releases/v0.71/PLAN.md) |
 | `passive_agreement` | 29 de 31 | 24 de 27 | [v0.64](../releases/v0.64/AUDIT.md) |
 | `participle_gender` | 35 de 36 | 18 de 18 | [v0.64](../releases/v0.64/AUDIT.md) |
@@ -165,12 +194,14 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | `para_mim_infinitive` | calou 173 de 176 falsos sorteados | mantém 52 de 66 certos | [v0.36](../releases/v0.36/AUDIT.md) |
 | `ter_existential` | calou 165 de 166 falsos sorteados | mantém 10 de 37 certos; é preferência, não erro | [v0.35](../releases/v0.35/AUDIT.md) |
 | `tense_switch` | calou 296 de 296 falsos sorteados | mantém 11 de 16 certos | [v0.37](../releases/v0.37/AUDIT.md) |
-| `repeated_word` | cerca de dois terços; por isso só sugere | 308 de 363 (85%) antes da v0.39, que passou a ver "disse que que há": em texto novo, 50 de 55 deslizes, com 50 de 51 avisos certos | [v0.35](../releases/v0.35/AUDIT.md), [v0.39](../releases/v0.39/PLAN_QUE.md) |
+| `repeated_word` | cerca de dois terços; em textos inteiros, **25 de 31** (v0.76): por isso é nota | 308 de 363 (85%) antes da v0.39, que passou a ver "disse que que há": em texto novo, 50 de 55 deslizes, com 50 de 51 avisos certos | [v0.35](../releases/v0.35/AUDIT.md), [v0.39](../releases/v0.39/PLAN_QUE.md) |
 | `nos_agreement` | 1 aviso em 27.346 parágrafos, falso (um título) | **39 de 65 (60%)**: a lista de verbos é fechada | esta página |
 | `daqui_ha` | 1 aviso, certo | 2 de 2 | esta página |
 | `nonstandard_subjunctive` | 1 aviso, falso: o texto **falava da** palavra "seje" | 158 de 158 | esta página |
 | `menas` | 1 aviso, falso pelo mesmo motivo | sem caso | esta página |
 | `a_gente_plural` | nenhum aviso em texto publicado | sem caso | esta página |
+
+**Sem medida própria:** `devido_a`, `weekday_date_mismatch`, `acronym_redefined` e `historical_spelling`. Elas entraram na conta geral dos avisos em textos inteiros, e ninguém leu uma amostra só delas.
 
 ## O que o inventário mostra
 
@@ -178,4 +209,4 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 2. **O que se perde fica calado.** `nos_agreement` deixa passar 4 em 10 erros. É escolha: uma lista de verbos não acusa em falso, mas não conjuga.
 3. **O `diagnose` não é corretor ortográfico nem analisador sintático.** Da ortografia ele só vê as palavras das suas listas ("voce", "excessão"), em texto corrido. Da vírgula, só a que separa o sujeito do verbo, e nem sempre. `pleonasm`, `self_agreement` e `verb_form` foram medidos em poucos casos (três a cinco). Da regência e da concordância, só os casos da tabela acima. Para o resto existem ferramentas próprias.
 4. **`plural_agreement` errou 10 de 24 avisos em textos inteiros** que ninguém tinha lido (v0.71). A regra tinha sido adotada por [decisão do mantenedor](../releases/v0.38/AUDIT.md#decisão-que-cabe-ao-mantenedor) (v0.40), depois de reprovar por um aviso. Ela continua no programa, como nota.
-5. **Em texto publicado, 8,4% dos avisos foram falsos**, ou 0,30 por 10 mil palavras: 35 de 418, em 1.298 textos inteiros (v0.71). O limite era 8%, e por isso o projeto não promete uma taxa. Depois da medida, 20 dos 35 foram corrigidos.
+5. **Em texto publicado, 12,6% dos avisos foram falsos**, ou 0,53 por 10 mil palavras: 58 de 460, em 1.079 textos inteiros que ninguém tinha lido (v0.76; intervalo de 95% de 9,9% a 16,0%). A medida anterior, de 8,4%, era otimista. O limite do projeto é 8%, e por isso ele não promete uma taxa. As causas mais comuns foram corrigidas depois da medida, mas o efeito não foi medido de novo em textos novos.

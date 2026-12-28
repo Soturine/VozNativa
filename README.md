@@ -219,20 +219,20 @@ Cada versão fixa o plano e os critérios antes da mudança e é testada **uma v
 
 São mais de 2.000 testes, conferidos em Linux e Windows com Python 3.11, 3.12 e 3.13. Toda correção entra com um teste que falhava antes dela.
 
-Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto. Isso mostra que o código faz o que promete, não que leitores preferem o resultado. O estado de cada promessa está na [matriz](docs/releases/v0.75/PROMISE_MATRIX.md).
+Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto. Isso mostra que o código faz o que promete, não que leitores preferem o resultado. O estado de cada promessa está na [matriz](docs/releases/v0.76/PROMISE_MATRIX.md).
 
 ## Limites
 
 - **Não prova que o sentido é igual.** Quando nada é encontrado, a resposta ainda é "falta um juiz". Troca de pronome passa, e também o oposto que não está na lista ou é dito com outras palavras.
 - **É severo.** Em textos de um modelo pequeno, o comparador recusa cerca de uma reescrita em cada três, e a maioria das recusadas é boa. Você recebe o original em vez de um risco.
-- **Também acusa em falso.** Em textos já publicados, 35 de 418 avisos estavam errados ([0.71](docs/releases/v0.71/AUDIT.md)).
+- **Também acusa em falso.** Em textos já publicados, 58 de 460 avisos estavam errados, cerca de um em oito ([0.76](docs/releases/v0.76/AUDIT.md)).
 - **Não é corretor ortográfico.** Ele só sugere a forma certa das palavras que mais gente erra ("voce", "excessão"). Para os outros erros de grafia, use o [LanguageTool](docs/releases/v0.39/BENCHMARK.md), que acha quase todos.
 - **Não promete passar em detector de IA** nem atribui autoria. O projeto mede detectores; não ensina a contorná-los.
 - **Não envia seu texto a ninguém** por conta própria. Se você ligar um modelo externo, o texto vai para ele.
 - **Não remove marca d'água estatística** nem diz que um texto não tem.
 - **PDF** não tem OCR nem edição de layout. **Word** cobre parágrafos de texto; tabelas, notas e revisões ficam intactas.
 
-**Estado:** `0.75.0rc1`, candidata a versão final. A última estável é a `0.10.0`. Para a 1.0 faltam duas coisas que código não resolve: [revisão humana cega](docs/releases/v0.62/HUMAN_REVIEW.md) e um conjunto de teste escrito por alguém de fora.
+**Estado:** `0.76.0rc1`, candidata a versão final. A última estável é a `0.10.0`. Para a 1.0 faltam duas coisas que código não resolve: [revisão humana cega](docs/releases/v0.62/HUMAN_REVIEW.md) e um conjunto de teste escrito por alguém de fora.
 
 ## Contribuir
 

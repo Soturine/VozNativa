@@ -110,7 +110,7 @@ _ACRONYM_DEF = re.compile(r"([A-ZÁÉÍÓÚÂÊÔÃÕÇ][\w ÁÉÍÓÚÂÊÔÃÕ
 LEGIT_REPEATS = {"bem", "muito", "pouco", "corre", "pisca", "quase", "agora", "não", "nao", "sim", "já", "ja",
                  "logo", "devagar", "bate", "pega", "lambe", "puxa", "mata", "quebra", "tão", "tao", "mais",
                  "se",          # "se se deixar" (conjunction + reflexive)
-                 "bla", "blá", "ai", "ok", "ha", "há", "he", "hum", "oi", "ei", "tchau", "bora", "pois", "tá", "ta"}
+                 "bla", "blá", "ai", "ok", "ha", "há", "he", "hum", "oi", "ei", "tchau", "bora", "pois", "tá", "ta", "chega"}
 
 
 _EXPANSION_STOP = {"pelo", "pela", "pelos", "pelas", "de", "da", "do", "das", "dos", "e", "a", "o", "as", "os", "em", "na", "no", "nas", "nos", "por",
@@ -155,12 +155,18 @@ def _is_plain_definition(expansion: str, acronym: str) -> bool:
     return len(words) <= len(acronym) + 1 and all(fold(w)[0] in acronym.lower() for w in words)
 
 
+def _in_another_language(expansion: str) -> bool:
+    """v0.76: "Fonds monétaire international (FMI)" is no second meaning of the letters."""
+    words = [w for w in re.findall(r"[^\W\d_]{4,}", expansion.lower())]
+    return bool(words) and 2 * sum(oldspelling.is_current(w) for w in words) < len(words)
+
+
 def _different_things(expansions: set[str], acronym: str) -> bool:
     """v0.71 (ten warnings on published texts, ten wrong): whether two expansions name different things. An accent, a plural or
     one more word does not: "Partido dos Trabalhadores" and "Partidos dos Trabalhadores", "Liga (Moçambicana) dos Direitos Humanos"."""
     from .text import fold
     expansions = {re.sub(r"sec[cç]([aã]o|[oõ]es)", r"seç\1", e) for e in expansions}                  # "Secção" and "Seção"
-    stems = [{fold(w)[:5] for w in e.split() if len(w) > 2} for e in expansions if _is_plain_definition(e, acronym)]
+    stems = [{fold(w)[:5] for w in e.split() if len(w) > 2} for e in expansions if _is_plain_definition(e, acronym) and not _in_another_language(e)]
     return any(not a <= b and not b <= a for i, a in enumerate(stems) for b in stems[i + 1:])
 
 
@@ -224,10 +230,13 @@ def _kept_in_quotations(text: str, found: list[dict]) -> list[dict]:
 _TABLE_NOTE = re.compile(r"\s*(?:M[ée]dias?|Valores|Letras)\b.*\b(?:seguid[ao]s?|iguais|diferem?)\b|\s*(?:Fonte|Notas?|Legenda|Org\.)\s*[:“]", re.I | re.S)
 
 
+_KEY_OF_LETTERS = re.compile(r"[A-Z][\w-]{1,7}: [^;:.]+; [A-Z][\w-]{1,7}: ")           # v0.76: "TC: tomografia; RM: ressonância"
+
+
 def _is_a_label(sentence: str) -> bool:
     """v0.71: a caption, a key or the note of a table, which each figure repeats on purpose: no verb, or only what the symbols mean."""
     from .morph import verbs
-    if sentence.count(" = ") > 1 or _TABLE_NOTE.match(sentence):
+    if sentence.count(" = ") > 1 or sentence.rstrip().endswith("/") or _KEY_OF_LETTERS.match(sentence) or _TABLE_NOTE.match(sentence):
         return True
     if any(not _NOT_THE_VERB.search(v.form.lower()) for v in verbs(sentence)):
         return False
@@ -250,7 +259,8 @@ _SINGLE_OPEN = re.compile(r"(?<![^\W_])‘(?:[^‘’\n]|(?<=[^\W_])’(?=[^\W_]
 
 # v0.71, second try: of 69 repetitions in published texts, the useful ones had 18 words or more. The short ones were captions, refrains, the name of who
 # speaks and the notice that closes every page of a site; side by side, any length is a slip, and three sentences away ten words are enough
-_LONG_ENOUGH = 18
+# v0.76: 12 of 13 in a third set were wrong too, the steps of a method, a notice, a refrain; what is pasted twice is a whole paragraph, close by or long
+_LONG_ENOUGH = 40
 
 
 def _left_as_quoted(d: dict) -> dict:
@@ -280,7 +290,7 @@ def _beside_a_doubled_word(found: list[dict], text: str = "") -> list[dict]:
 
 
 # v0.71: on texts somebody had revised these were wrong in 10 of 24, 2 of 14 and 6 of 8 (docs/releases/v0.71/PLAN.md)
-_NOTES = frozenset({"plural_agreement", "number_clash", "repeated_sentence"})
+_NOTES = frozenset({"plural_agreement", "number_clash", "repeated_sentence", "missing_accent", "repeated_word"})
 
 
 def _only_a_note(d: dict) -> dict:
@@ -343,6 +353,7 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
         ahead = text[m.end():m.end() + 1]
         named = (content and (re.search(r"(?<!\w)[A-Z]\.\s*$", text[:m.start()]) or ahead in ("”", '"', "»") and re.search(r"[“\"«][^”\"»\n]{0,25}$", text[:m.start()]))
                  or len(word) == 1 and (ahead == ")" or re.search(r"\d\s*$", text[:m.start()]) and re.match(r"\s*\d", text[m.end():]))      # "Figuras 1 e e 1f"
+                 or len(word) == 1 and len(re.findall(r"(?<!\S)[^\W\d_](?!\S)", text[max(0, m.start() - 12):m.start()] + " " + text[m.end():m.end() + 12])) > 2       # v0.76: "A a e e a a e e", of a song
                  or word == "sapiens")
         spoken = word == "que" and (artistic or informal or _BEFORE_SPOKEN_QUE.search(text[:m.start()])
                                     or re.match(r"[^.!?…\n]*\?", text[m.end():]))
@@ -410,7 +421,8 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
             words, at, before = 0, n, seen[key]
             while at < len(keys) and before < n and keys[at] == keys[before] and words < _LONG_ENOUGH:
                 words, at, before = words + len(keys[at].split()), at + 1, before + 1
-            if words < (10 if n - seen[key] < 4 else _LONG_ENOUGH) and n - seen[key] > 1 and not artistic or not artistic and any(_inside_a_quotation(text, led.entries[k].sentence.start + 1) for k in (n, seen[key])):
+            near, apart = n - seen[key] < 5, n - seen[key] > 1
+            if (words < 10 if near else words < (18 if n - seen[key] < 7 else _LONG_ENOUGH) or text[:entry.sentence.start].rstrip(" ")[-1:] not in ("", "\n")) and apart and not artistic or keys[n - 2:n] == [key, key] or keys[n + 1:n + 3] == [key, key] or keys[n - 1:n] == keys[n + 1:n + 2] == [key] or not artistic and any(_inside_a_quotation(text, led.entries[k].sentence.start + 1) for k in (n, seen[key])):
                 continue                # a passage and the place where it is quoted again
             cls = "literary_license" if artistic else "possible_contextual_error"
             out.append(_d(cls, "repeated_sentence", "info" if artistic else "minor", "high", entry.sentence.start,
@@ -1118,6 +1130,8 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                 continue        # "Pritom Das comenta", a name; "teriam, provavelmente, os responsabilizado"
             if low.startswith("divers") and _PARTICIPLE.search(word) and k and re.search(r"[ao]s$", tokens[k - 1].group(0)):
                 continue        # v0.71: "o setor de indústrias diversas usado no cálculo"
+            if low in ("outros", "outras") and word in ("melhor", "pior") or low in ("todos", "todas") and word in ("algum", "alguma", "algo") or re.match(r",\s+[a-zà-ú]+\s+e\s+[a-zà-ú]+mente\b", s.text[tokens[k + 1].end():]):
+                continue        # v0.76: "entenderiam uns aos outros melhor"; "somos todos alguma coisa"; "diversos cultural, política e socialmente"
             if _not_a_slip(low, tokens[k - 1].group(0).lower() if k else "", word, s.text[tokens[k + 1].end():]):
                 continue
             start, end = s.start + tokens[k].start(), s.start + tokens[k + 1].end()
@@ -1472,7 +1486,7 @@ def _tense_mix(text: str, artistic: bool) -> list[dict]:
         labels.append((s, tenses))
     for (a, ta), (b, tb) in zip(labels, labels[1:]):
         if ta == {"pret_perf"} and tb == {"pres_ind"} and not artistic and _tells_event(a.text, b.text) and _inside_a_quotation(text, a.start + 1) == _inside_a_quotation(text, b.start + 1) \
-                and not b.text[:1].islower():                              # v0.71: from what is told to what somebody says, nothing switches
+                and not b.text[:1].islower() and not b.text.rstrip().endswith(":"):                              # v0.71: from what is told to what somebody says, nothing switches
             out.append(_d("unresolved_ambiguity", "tense_switch", "info", "low", b.start, b.end, b.text,
                           "narration switches from preterite to present: a slip or a historical present",
                           "time of events", "suggest"))

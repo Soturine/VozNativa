@@ -183,6 +183,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             group = next(g for g in ("at", "too", "also") if g in m.re.groupindex and m[g])
             if m[group].lower() == "seção" and _FILM.match(text, m.end(group)) and re.search(r"\b(?:[nd]?a|à)\s+$", text[:m.start(group)], re.I):
                 continue                                        # "chefe da seção de cinema": a part of a paper, a shop or a site
+            if m[group].lower() == "seção" and re.match(r"\s+de\s+análise\b", text[m.end(group):]) and re.search(r"\b(?:[nd]?est[ae]|presente|próxima|seguinte|última|primeira|segunda)\s+$", text[:m.start(group)], re.I):
+                continue                                        # v0.76: "iniciamos esta seção de análise", of an article
             word = " ".join(m[group].lower().split())
             right = fix[word] if isinstance(fix, dict) else word.replace(*fix) if isinstance(fix, tuple) else fix
             add(kind, m, f"'{word}' is another word; here it is '{right}'" if kind == "near_word" else f"'{word}' is written '{right}' here", right, group)

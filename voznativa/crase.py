@@ -48,7 +48,10 @@ _WHOSE = re.compile(r"(?<![\w-])(?:às?\s+qua(?:l|is)|aos?\s+qua(?:l|is)|a\s+que
 # "Tinha pela frente a favorita da prova"; "uma ideia do quanto a área da pesquisa cresceu"
 _NOT_ASKING = re.compile(r"(?<![\w-])(?:(?:pela|na|à|a)\s+frente|(?:[dn]?o|ao|de|sab\w+|mostr\w+|ver|vej\w+|tão|mais|menos)\s+quanto|"
                          # "como no ano anterior a sede mudou"; "receberam de volta a indiferença do rei"; "vê como equivalentes a fala e a escrita"
-                         r"[dn]?[oa]\s+(?:ano|mês|dia|século|noite|semana|década|temporada)\s+anterior|(?:receb|coloc|pe[dç]|quer|quis|ped|pega|peg|dev|traz|trou|obt|ganh|compr)\w*\s+(?:\w+\s+)?de\s+volta|como\s+(?:equivalentes?|semelhantes?|iguais))$", re.I)
+                         r"[dn]?[oa]\s+(?:ano|mês|dia|século|noite|semana|década|temporada)\s+anterior|(?:receb|coloc|pe[dç]|quer|quis|ped|pega|peg|dev|traz|trou|obt|ganh|compr)\w*\s+(?:\w+\s+)?de\s+volta|como\s+(?:equivalentes?|semelhantes?|iguais)|"
+                         # v0.76: "adotou como referência a média do ano"; "caso contrário a candidatura cai"
+                         r"(?:adot|tom|us|utiliz|escolh|eleg|consider|colo[cq]|te(?:r|m|ve|ndo)|tê[mn]|tinha)\w*\s+(?:\w+\s+)?como\s+(?:[^\W\d_]+\s+de\s+)?[^\W\d_]+|com\s+[^\W\d_]+\s+e\s+respeito|(?:caso|pelo|ao|do)\s+contrário)$", re.I)
+_REFERS = re.compile(r"(?<![\w-])(?:se|me|nos)\s+(?:\w+\s+)?$", re.I)                                      # "que se refere a"; "os estudos referem a latência" reports it
 _AS_MUCH = re.compile(r"(?<![\w-])(?:tão|tant[oa]s?)\b", re.I)
 
 # "Fomos a praia": the place has its article, except "casa" and the towns
@@ -86,6 +89,11 @@ def _is_female(noun: str) -> bool:
     return not (low[-1] == "a" and _MALE_IN_A.search(low) and not _ALSO_FEMALE_IN_MA.search(low)) and (noun[0].isupper() or oldspelling.is_current(low))
 
 
+def _reports(verb: str | None, before: str) -> bool:
+    """Referir something is to report it; referir-se a something is to be about it."""
+    return bool(verb) and re.match(r"refer(?!ente)", verb, re.I) is not None and not verb.lower().endswith("-se") and not _REFERS.search(before)
+
+
 def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     """(kind, start, end, message, right form) of each in a sentence."""
     out, low, have = [], _flat(text), _word_set(text)
@@ -94,7 +102,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             the, before = _THE.match(text, m.end()), text[:m.start()]
             if not the or not (the["which"] or the["after"]) or not _is_female(the["noun"]) or m["at"] == "A" and not m[0].isupper():
                 continue
-            if m["noun"] and not _SHOWS_A_NOUN.search(before) or (m["sure"] or "").lower() == "quanto" and _AS_MUCH.search(before) or _WHOSE.search(before) or _NOT_ASKING.search(text[:m.start("at")].rstrip()):
+            if m["noun"] and not _SHOWS_A_NOUN.search(before) or (m["sure"] or "").lower() == "quanto" and _AS_MUCH.search(before) or _WHOSE.search(before) or _NOT_ASKING.search(text[:m.start("at")].rstrip()) or _reports(m["sure"], before):
                 continue                                        # "eu apoio a decisão da turma"; "tanto o pai quanto a mãe do noivo"; "à qual pertence a casa do lago"
             out.append(("singular_crase", *m.span("at"), f"'{' '.join((m[0] + the[0]).split())}': the word before it asks for 'a', which joins the article ('à')", _cased("à", m["at"])))
         for m in _GO.finditer(text):

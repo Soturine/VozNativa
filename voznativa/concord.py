@@ -94,6 +94,10 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
                 continue                                        # "para que é que existe?"
             if m["so"] and m["so"].lower().startswith("antes") and _SAID.search(text[:m.start()]) or m["wish"] and m["wish"].lower().startswith("desejo") and not _WISH_ITSELF.search(text[:m.start()]):
                 continue
+            if m["case"] and not who and not re.search(r",(?!\s*(?:diz|dizem|disse|disseram|afirm|segundo|conforme|garant|inform)\w*)", after):
+                continue                                        # "Caso é sem gravidade", a headline: the case itself
+            if re.match(r"[oa]\s+\w+[ae]m$", who):
+                continue                                        # v0.76: "caso o façam estão sujeitos à multa"
             if verb == "dá" and re.match(r"\s+(?:próxima|última|mesma|outra|primeira)\b", after, re.I):
                 continue                                        # "peço que dá próxima vez avise", of "da"
             if m["at"] == "São":
