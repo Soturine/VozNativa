@@ -70,3 +70,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 28/12/2026: rodada aberta, empilhada sobre a v0.76; critérios congelados antes da coleta.
 - 28/12/2026: primeira conferência, 233 achados lidos: `whose_alone` reprovou com 5 de 23; as causas foram corrigidas.
 - 28/12/2026: segunda conferência em páginas novas, 250 achados lidos, 10 errados; todos os tipos passaram; 1.112 formas aplicadas, nenhuma reprovada fora de citação.
+- 28/12/2026: CI manual [#199](https://github.com/Soturine/VozNativa/actions/runs/52294951265) sobre `e20c760`: 8 de 8. Suíte local: 2.467 passaram, 4 puladas, nenhuma falha.
