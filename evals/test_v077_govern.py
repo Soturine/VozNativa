@@ -13,9 +13,9 @@ def _fixes(text: str) -> list[tuple[str, str, str | None]]:
 class Govern(unittest.TestCase):
     def test_the_reason_somebody_asks_for(self):
         for text, fix in (("Não sei porque a loja fechou.", "por que"), ("A loja fechou e ninguém sabe porque.", "por quê"), ("Gostaria de saber porque a feira mudou de rua.", "por que"),
-                          ("Quero entender o porque.", "porquê"), ("Não sei porque mas gostei da peça.", "por quê"), ("Agora entendo porque ela viajou.", "por que")):
+                          ("Quero entender o porque.", "porquê"), ("Não sei porque mas gostei da peça.", "por quê"), ("Isso explica porque, segundo ela, a loja fechou.", "por que"), ("Agora entendo porque ela viajou.", "por que")):
             self.assertEqual(_fixes(text), [("why_form", "porque", fix)], text)
-        for text in ("Eu sei porque vi a porta aberta.", "Não posso explicar porque é segredo.", "Não sei, porque ninguém me contou.", "Leu «Se Não Sabe Porque É Que Pergunta».", "Fez nova pergunta porque não ouviu."):
+        for text in ("Eu sei porque vi a porta aberta.", "Ninguém sabe porque nunca contamos.", "Os planos são fáceis de entender porque são curtos.", "Não posso explicar porque é segredo.", "Não sei, porque ninguém me contou.", "Leu «Se Não Sabe Porque É Que Pergunta».", "Fez nova pergunta porque não ouviu."):
             self.assertEqual(_fixes(text), [], text)
 
     def test_que_without_its_preposition(self):
@@ -24,7 +24,7 @@ class Govern(unittest.TestCase):
             self.assertEqual(_fixes(text), [("relative_preposition", "que", fix)], text)
         for text in ("As famílias que precisam, avisem.", "Tenho a impressão que ele precisa.", "Foi nesta casa que ela nasceu.", "É dessa atitude que precisamos.", "É à tradução que me refiro.",
                      "Existe um registro que a ela se refere.", "O teste demonstra que os alunos precisam.", "Os dados que ele precisa enviar chegaram.", "A realidade que eu vivi foi outra.",
-                     "São os muros que o circundam pertencem à escola.", "Os fatos que a lei dispõe são outros.", "São bens que precisamos nos esforçar para manter.", "Um fato que a maioria acredita não ter ocorrido.", "A cidade em que eu moro é pequena."):
+                     "São os muros que o circundam pertencem à escola.", "Os fatos que a lei dispõe são outros.", "Ela afirmou aos jornais que ela nasceu na vila.", "São bens que precisamos nos esforçar para manter.", "Um fato que a maioria acredita não ter ocorrido.", "A cidade em que eu moro é pequena."):
             self.assertEqual(_fixes(text), [], text)
 
     def test_vir_after_another_verb(self):

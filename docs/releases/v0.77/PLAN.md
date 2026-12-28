@@ -68,6 +68,22 @@ Leio até **50** achados de cada tipo e fonte, um por página, e só o que a v0.
 
 A segunda tentativa usa páginas novas (`--split second`), com os mesmos critérios. Leio de novo todos os tipos.
 
+## Resultado da segunda conferência: passou
+
+391 parágrafos de outras páginas. Li os 250 achados que a v0.76 não dizia. Caso duvidoso conta como errado.
+
+| Tipo | Errados | |
+|---|---|---|
+| "não sei porque" | 6 de 95 | 6% |
+| "a cidade que eu moro" | 3 de 72 | 4% |
+| "a atriz, cuja foi premiada" | 1 de 29 | 3% |
+| "os mesmo critérios" | 0 de 43 | 0% |
+| "a pouco tempo" | 0 de 5 | nas duas conferências, 0 de 10 |
+| "segue abaixo alguns exemplos" | 0 de 4 | nas duas, 0 de 11 |
+| "pode vim" | 0 de 3 | nas duas, 0 de 5 |
+
+Os erros de "não sei porque" vinham de causas de verdade ("ninguém sabe porque nunca contamos", "são fáceis de entender porque…") e do acento oferecido antes de um aparte ("isso explica porque, segundo ela, …" pede "por que"). O programa agora trata esses casos. As correções só calam ou trocam a forma nesses casos, e por isso não houve terceira leitura.
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Wikipédia não é redação de escola nem e-mail de trabalho.
