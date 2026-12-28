@@ -117,6 +117,13 @@ class SameMeaning(unittest.TestCase):
                 self.assertFalse([d for d in diagnose(text, {"register": {"value": "professional-formal"}})["diagnostics"] if d["type"] in ("written_apart", "old_hyphen", "subject_comma")])
         self.assertEqual([None], [d.get("fix") for d in diagnose("É só isso. POderia-me ajudar?", {"register": {"value": "professional-formal"}})["diagnostics"] if d["type"] == "pronoun_place"])
 
+    def test_defect_a_form_that_would_read_as_another_thing_is_not_offered(self):
+        """The check of meaning takes "semi-duplicados" for a number and "pré-/pós processador" for a path: the warning stays, with no form."""
+        for text, form in (("Encontrei dois artigos semi-duplicados na vila.", None), ("O kit traz um pré-/pós processador novo.", None), ("Comprei um auto-retrato na vila.", "autorretrato"),
+                           ("A placa diz “auto-escola da vila” na porta.", "autoescola")):
+            with self.subTest(text):
+                self.assertEqual([form], [d.get("fix") for d in diagnose(text, {"register": {"value": "professional-formal"}})["diagnostics"]])
+
 
 if __name__ == "__main__":
     unittest.main()

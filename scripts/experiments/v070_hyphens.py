@@ -93,6 +93,7 @@ def main() -> int:
     base.SPLITS["forms3"] = [("article", f"dumps-20261201/ptwiki-20261201-pages-articles{name}.bz2", ("0",), 0) for name in (
         "4.xml-p1629225p2880804", "5.xml-p2880805p4380804", "5.xml-p4380805p5024908", "6.xml-p5024909p6524908", "6.xml-p6524909p8024908")] + [
         ("talk", "content-20261201/ptwiki-2026-12-01-p220p4946062.xml.bz2", ("1", "3", "5"), 0)]
+    base.SPLITS["forms4"] = [(*f[:3], 1) for f in base.SPLITS["forms3"]]
     base.PLANT, base.sample = _PLANT, _sample
     if "--split" not in sys.argv:
         sys.argv += ["--split", "conf"]
@@ -104,7 +105,7 @@ def main() -> int:
     seen = set().union(*map(pages, skip))
     rows = json.loads((folder / "paragraphs.json").read_text(encoding="utf-8"))
     kept = [p for p in rows if p["id"].split(":")[1] not in seen]
-    if "forms" in sys.argv or "forms3" in sys.argv:                                             # page numbers of other wikis: what counts is the text
+    if "forms" in sys.argv or "forms3" in sys.argv or "forms4" in sys.argv:                                             # page numbers of other wikis: what counts is the text
         old = {p["text"] for f in skip for p in json.loads((f / "paragraphs.json").read_text(encoding="utf-8"))}
         kept = [p for p in rows if p["text"] not in old]
     print(len(rows), "paragraphs;", len(kept), "after leaving out the pages of earlier rounds")

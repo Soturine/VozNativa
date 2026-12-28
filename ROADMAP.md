@@ -313,6 +313,17 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.70.0 — release candidate `0.70.0rc1` (`docs/releases/v0.70/`): hífen ("segunda feira", "auto-estima"), lugar do pronome ("não encontrei-o") e vírgula entre sujeito e verbo passam a ser apontados
+- [x] hífen que falta ("segunda feira", "recém nascido") e hífen que caiu em 2009 ("auto-estima")
+- [x] lugar do pronome na escrita formal ("não encontrei-o", "a rua que tornou-se")
+- [x] vírgula entre o sujeito e o verbo; "proporam", "eles quer", "ela mesmo"
+- [ ] para a estável: revisão humana cega, holdout independente
+
+## v0.69.0 — release candidate `0.69.0rc1` (`docs/releases/v0.69/`): palavras sem acento ("a policia", "voce") e erros comuns de grafia ("excessão", "atravez") passam a ser apontados
+- [x] falta de acento em palavras comuns ("a policia", "voce", "votacao") apontada como sugestão
+- [x] erros comuns de grafia ("excessão", "atravez")
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.68.0 — release candidate `0.68.0rc1` (`docs/releases/v0.68/`): palavras parecidas ("bom censo", "a medida que"), verbo e nome no número errado ("devem haver", "dois pão") passam a ser apontados
 - [x] palavras trocadas por outras parecidas ("bom censo", "risco eminente", "a medida que") apontadas como sugestão
 - [x] "devem haver", "falta dois parafusos", "dois pão"
