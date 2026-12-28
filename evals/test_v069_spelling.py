@@ -1,4 +1,5 @@
 """v0.69 (first tried in v0.67): a word without its accent and the common misspellings. Every sentence here is invented."""
+import re
 import unittest
 
 from voznativa import oldspelling, spelling
@@ -43,7 +44,8 @@ RIGHT = (
 
 
 def found(text, context=None):
-    return [(d["text"], d.get("fix")) for d in diagnose(text, context)["diagnostics"] if d["type"] in TYPES]
+    """The word and its right form. Since v0.76 a missing accent is a note: it names the form in the message and offers no fix."""
+    return [(d["text"], d.get("fix") or re.search(r"is written '(.+?)'", d["message"])[1]) for d in diagnose(text, context)["diagnostics"] if d["type"] in TYPES]
 
 
 class Spelling(unittest.TestCase):

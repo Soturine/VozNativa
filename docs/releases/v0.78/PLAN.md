@@ -89,6 +89,8 @@ Os erros dos tipos que ficaram: "ronda as 5 horas", "excede as 14 horas", "compr
 
 As 165 formas que o programa ainda oferece nesses textos, postas no lugar e comparadas com o texto de origem, não reprovaram nenhuma vez. Nenhum achado da v0.77 sumiu.
 
+**O acento que falta sai como nota.** Depois desta conferência, a [v0.76](../v0.76/PLAN.md#segunda-leitura) mediu `missing_accent` em textos inteiros: 9 falsos em 60, acima do limite de 10%. O tipo inteiro virou nota, e isso vale também para a frase sozinha e para "por ai". O aviso mostra o lugar e diz a forma na mensagem, mas não a traz pronta para aplicar.
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Conversa de editores da Wikipédia não é conversa de WhatsApp: lá quase não há "vc", "blz" nem frase sem ponto, e frase sem ponto continua sem a sugestão de acento.
