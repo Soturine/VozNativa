@@ -6,7 +6,7 @@ from __future__ import annotations
 import re
 
 from . import oldspelling
-from .slips import _cased
+from .slips import _cased, _flat, _word_set
 
 _VOWELS = "aeiouáéíóúâêôãõ"
 _PLAIN = str.maketrans("áéíóúâêôãõ", "aeiouaeoao")
@@ -71,7 +71,7 @@ PREFIXES = frozenset((*_PREFIXES, "sócio", "aero", "agro", "eletro", "foto", "g
 _FOREIGN = re.compile(r"[kwy]|th|^s[bcdfgklmnpqtvx]|tions?$|sh$|ing$|ch$|dl|ier$|(?:tune|fair|contest|bots?|covers?|trust|runner|play)$")
 # The word list has not "inflamatório"
 _OF_MEDICINE = re.compile(r"(?:matóri|alérgic|biótic|séptic|bacterian|virais|viral|térmic|ácid|coagulant|depressiv|oxidant)[oa]?s?$")
-_WORD = re.compile(r"[^\W\d_]+")
+_LOOSE = frozenset((*_ALWAYS, *_FREE))
 _STARTS = frozenset((*_ALWAYS, *_FREE, *_PREFIXES, "sócio", "aero", "agro", "eletro", "foto", "geo", "psico", "radio", "termo", "vídeo", "video", "bio", "moto",
                      *"segunda segundas terça terças quarta quartas quinta quintas sexta sextas bem mal boas norte sul latino centro curta curtas longa longas média médias primeiro primeira primeiros guarda porta quebra obra obras matéria matérias alto abaixo má boa pronto palavra palavras bate vira meia meio arco ante para pára dia fim fins mão".split()))
 
@@ -88,10 +88,9 @@ def joined(prefix: str, word: str) -> str:
 
 def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     """(kind, start, end, message, right form) of each in a sentence."""
-    low = " " + " ".join(text.lower().split()) + " "
-    if _STARTS.isdisjoint(_WORD.findall(low)):
-        return []
-    out = []
+    low, have, out = _flat(text), _word_set(text), []
+    if _STARTS.isdisjoint(have):
+        return out
 
     def add(kind: str, m: re.Match, fix: str, why: str, group: str = "at") -> None:
         if "/" in (text[m.start(group) - 1:m.start(group)], text[m.end(group):m.end(group) + 1]) and re.search(r"/\S*/|(?:^|\s)[~.]*/", text[text.rfind(" ", 0, m.start(group)) + 1:].split(" ")[0]):
@@ -99,7 +98,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         if m[group].lower() != fix.lower() and not re.search(r"[\s-][A-ZÀ-Ý]", m[group]):
             out.append((kind, *m.span(group), f"'{m[group]}' is written '{fix}'{why}", _cased(fix, m[group])))
 
-    for m in _APART.finditer(text):
+    for m in () if _LOOSE.isdisjoint(have) else _APART.finditer(text):
         pre, word = m["pre"].lower(), m["word"].lower()
         if m["pre"][0].isupper() and re.search(r"[\w,;)]\s+$", text[:m.start()]):
             continue                                            # "a cidade viu Neo alegando que": a name
@@ -114,7 +113,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         elif not re.fullmatch(_FREE[pre], word) or pre == "contra" and re.search(r"\w\s+$", text[:m.start()]) and not re.search(r"\b(?:o|um|em|no|de|do|seu|os|dos|uns|a|na)\s+$", text[:m.start()], re.I):
             continue
         add("written_apart", m, joined(pre, word), "")
-    if "-" in low:
+    if "-" in low and not PREFIXES.isdisjoint(have):
         for m in _BOUND.finditer(text):
             pre, word = m["pre"].lower().replace("sócio", "socio").replace("vídeo", "video"), m["word"].lower()
             fix = joined(pre, word)

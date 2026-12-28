@@ -78,9 +78,19 @@ def _cased(word: str, like: str) -> str:
 
 
 @lru_cache(maxsize=2)                                           # the three modules of slips ask for the same sentence, one after the other
+@lru_cache(maxsize=4)                                                    # every family of rules asks for the same sentence
 def _flat(text: str) -> str:
     """The sentence in small letters, with one space between words and at both ends: what the signs of each rule are looked up in."""
     return " " + " ".join(text.lower().split()) + " "
+
+
+_WORD = re.compile(r"[^\W\d_]+")
+
+
+@lru_cache(maxsize=4)
+def _word_set(text: str) -> frozenset[str]:
+    """The words of the sentence, in small letters: a rule whose words are not here has nothing to look for."""
+    return frozenset(_WORD.findall(_flat(text)))
 
 
 def find(text: str) -> list[tuple[str, int, int, str, str | None]]:

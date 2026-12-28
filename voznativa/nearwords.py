@@ -8,7 +8,7 @@ import re
 
 from . import oldspelling
 from .mixups import _like_a_name
-from .slips import _cased, _flat, _is_plural
+from .slips import _cased, _flat, _is_plural, _word_set
 
 _CARGO = r"(?:cirurgião|cirurgiã|professora?|jurista|escritora?|político|política|advogad[oa]|cientista|médic[oa]|filósof[oa]|pesquisadora?|historiadora?|pensadora?|autoridade|figura|personalidade)"
 _FIXED = r"(?:carros?|telhados?|ruas?|estradas?|celular(?:es)?|relógios?|geladeiras?|máquinas?|motos?|motor(?:es)?|bicicletas?|televis(?:ão|ões)|TV|computador(?:es)?|sapatos?|roupas?|aparelhos?|equipamentos?|eletrodomésticos|veículos?|barcos?|navios?|redes?|telefones?|encanamentos?|portão|elevador(?:es)?|ventilador(?:es)?|cano|canos)"
@@ -161,7 +161,7 @@ _OTHERS = frozenset(("haver", "fazer", "eu", "meio", "meia", "hora", "horas", "p
 def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     """(kind, start, end, message, right form) of each in a sentence."""
     out, low = [], _flat(text)
-    words = set(_WORD.findall(low))
+    words = _word_set(text)
     rules, others = sorted({k for word in words for k in _BY_STEM.get(word[:4], ())}), not words.isdisjoint(_OTHERS)
     if not rules and not others and "," not in low:
         return out

@@ -7,12 +7,13 @@ from __future__ import annotations
 import re
 
 from . import oldspelling
-from .slips import _cased, _flat
+from .slips import _cased, _flat, _word_set
 
 _PRO = r"(?:me|te|se|lhes?|nos|os?|as?)"
 _PULLS = r"(?:não|nunca|jamais|ninguém|que|quem|quando|embora|enquanto|porque|onde|cujos?|cujas?|conforme|caso)"
 _AFTER_PULL = re.compile(rf"(?<![\w-])(?P<pull>{_PULLS})\s+(?P<at>(?P<verb>[a-zà-úA-Z]+)-(?P<pro>{_PRO}))\b(?!-)", re.I)
 # "Peço que utiliza-se": it may be "utilizasse" cut in two
+_CLITIC = re.compile(r"-(?:me|te|se|lhes?|nos|os?|as?)\b")
 _ASKED = re.compile(r"(?:pe[dç]\w+|solicit\w+|agrade[cç]\w+|gostaria|queria|quis|espero|esperava)(?:-lhes?)?\s+$", re.I)
 _NOT_FINITE = re.compile(r"(?:[aeio]r|ndo|[áêéíô])$", re.I)
 _FUTURE = re.compile(rf"(?<![\w-])(?P<at>(?P<stem>[a-zà-ú]+[aeio]r|p[oô]r|dir|far|trar)(?P<end>ei|ás|á|emos|ão|ia|iam|íamos)-(?P<pro>{_PRO}))\b(?!-)", re.I)
@@ -49,6 +50,13 @@ _I_DID = {"fez": "fiz", "disse": "disse", "foi": "fui", "pôs": "pus", "quis": "
 _TWICE = re.compile(r"(?<![\w-])(?P<at>(?:sub(?:ir|iu|iram|i|indo|a|am)|sob(?:e|em))\s+(?:l[áa]\s+)?p(?:a)?ra\s+cima(?!\s+(?:d[aeo]s?|d?(?:el|est|ess|aquel)[ea]s?)\b)|(?:desc(?:er|eu|eram|i|endo|e|em))\s+(?:l[áa]\s+)?p(?:a)?ra\s+baixo(?!\s+(?:d[aeo]s?|d?(?:el|est|ess|aquel)[ea]s?)\b)|entr(?:ar|ou|aram|ei|ando|a|am|em)\s+(?:l[áa]\s+)?p(?:a)?ra\s+dentro|sa(?:ir|iu|íram|í|indo|i|em)\s+(?:l[áa]\s+)?p(?:a)?ra\s+fora|surpresas?\s+inesperadas?|hemorragias?\s+de\s+sangue|monopólios?\s+exclusivos?|encar(?:ar|ou|aram|ando)\s+de\s+frente|conviver\s+junt[oa]s?|panaceia\s+universal)\b(?!\s+de\s+(?:\d|cem|mil|um\s+milhão))", re.I)
 
 
+_PULLING = frozenset("não nunca jamais ninguém que quem quando embora enquanto porque onde cujo cujos cuja cujas conforme caso".split())
+_FUTURE_END = re.compile(r"r(?:ei|ás|á|emos|ão|iam?|íamos)-")
+_CUT_STEMS = frozenset("tive pude fize quise estive puse fô".split())
+_THEY, _HE, _WHO = frozenset(("eles", "elas")), frozenset(("ele", "ela", "você", "alguém", "ninguém")), frozenset(("ela", "elas", "eles"))
+_THEIRS = frozenset("são foram estão têm vão estavam tinham fazem querem podem devem disseram fizeram tiveram gostam precisam".split())
+
+
 def _known(verb: str) -> bool:
     """The word list has "encontrou" and not "encontrei": the first person is known by its infinitive."""
     ends = next((e for e in (("ei", "ar"), ("i", "er"), ("i", "ir"), ("ávamos", "ar"), ("íamos", "er"), ("íamos", "ir")) if verb.endswith(e[0]) and oldspelling.is_current(verb[:-len(e[0])] + e[1])), None)
@@ -57,7 +65,7 @@ def _known(verb: str) -> bool:
 
 def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     """(kind, start, end, message, right form) of each in a sentence."""
-    out, low = [], _flat(text)
+    out, low, have = [], _flat(text), _word_set(text)
 
     def seen(pattern: re.Pattern, *signs: str):
         for sign in signs:
@@ -68,8 +76,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     def add(kind: str, m: re.Match, message: str, fix: str | None, group: str = "at") -> None:
         out.append((kind, *m.span(group), message, fix and _cased(fix, m[group])))
 
-    if "-" in low:
-        for m in _AFTER_PULL.finditer(text):
+    if "-" in low and _CLITIC.search(low):
+        for m in () if _PULLING.isdisjoint(have) else _AFTER_PULL.finditer(text):
             verb, pro = m["verb"], m["pro"].lower()
             if m["pull"].lower() == "caso" and re.search(r"\w\s+$", text[:m.start()]):
                 continue                                        # "nesse caso criam-se dois problemas"
@@ -81,13 +89,13 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
                 continue
             unsure = pro == "nos" and verb.lower().endswith(("m", "ão")) or pro == "se" and bool(_ASKED.search(text[:m.start()]))
             add("pronoun_place", m, f"after '{m['pull']}' the pronoun comes before the verb", None if unsure else f"{pro} {verb.lower()}")
-        for m in _FUTURE.finditer(text):
+        for m in _FUTURE.finditer(text) if _FUTURE_END.search(low) else ():
             stem, pro = m["stem"].lower(), m["pro"].lower()
             if stem in _NOT_FUTURE or stem not in ("far", "dir", "trar") and not oldspelling.is_current(stem):
                 continue
             begins = not re.search(r"[\w)]\s+$", text[:m.start()])
             add("pronoun_place", m, "a verb in the future takes the pronoun before it or in its middle, never after", f"{stem}-{pro}-{m['end'].lower()}" if begins and pro not in ("o", "a", "os", "as") else f"{pro} {stem}{m['end'].lower()}" if not begins else None)
-    for m in seen(_BAD_VERB, "eiou", "teu", "eram", "oram", "viram", "reav", "ponh", "cabeu", "sabeu", "vinhe", "ansi", "fizemo ", "freia"):
+    for m in () if _WRONG.keys().isdisjoint(have) else _BAD_VERB.finditer(text):
         if m["at"][0].isupper() and re.search(r"[\w,;)]\s+$", text[:m.start()]):
             continue                                            # a name
         fix = _WRONG[m["at"].lower()]
@@ -98,24 +106,24 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             fix = next((w for w in (stem + "mos", stem[:-1] + _ACCENT.get(stem[-1], stem[-1]) + "mos", stem[:-2] + _ACCENT.get(stem[-2], stem[-2]) + stem[-1] + "mos") if oldspelling.is_current(w) or w.endswith("íamos") and _known(w)), None)
             if fix:
                 add("verb_form", m, f"'-mos' is the end of the verb, not a pronoun: '{fix}'", fix)
-    for m in seen(_CUT_SSE, "-se "):
+    for m in () if "-se" not in low or _CUT_STEMS.isdisjoint(have) else _CUT_SSE.finditer(text):
         add("verb_form", m, "'-sse' is the end of the verb, not the pronoun 'se'", {"fô": "fosse"}.get(m["stem"].lower()) or m["stem"].lower() + "sse")
-    for m in seen(_THEY_ONE, "eles ", "elas "):
+    for m in () if _THEY.isdisjoint(have) or _MANY_OF.keys().isdisjoint(have) else _THEY_ONE.finditer(text):
         if not _COMPARED.search(text[:m.start("at")]):         # "eles está localizado": which of the two is wrong, the text does not say
             add("subject_verb", m, f"'{m['who']} {m['at']}': one is plural and the other singular", None if _ONE_THING.match(text, m.end()) else _MANY_OF[m["at"].lower()])
-    for m in seen(_HE_MANY, "ele ", "ela ", "você ", "alguém ", "ninguém "):
+    for m in () if _HE.isdisjoint(have) or not any(w in _THEIRS or w.endswith(("aram", "eram", "iram", "íram")) for w in have) else _HE_MANY.finditer(text):
         if m["at"].lower() != "têm" and not _COMPARED.search(text[:m.start("at")]):
             add("subject_verb", m, f"'{m['who']} {m['at']}': one is singular and the other plural", None)
     for m in seen(_I_WHO, "fui eu que"):
         if " Eu " not in m[0] and m["at"].lower() != _I_DID.get(m["at"].lower()):
             add("subject_verb", m, "after 'fui eu que' the verb goes with 'eu'", _I_DID.get(m["at"].lower()))
-    for m in seen(_TWICE, "ra cima", "ra baixo", "ra dentro", "ra fora", "inesperada", "de sangue", "exclusivo", "de frente", " junt", "panaceia"):
+    for m in seen(_TWICE, "ra cima", "ra baixo", "ra dentro", "ra fora", "inesperada", "de sangue", "exclusivo", "de frente", "conviver", "panaceia"):
         add("pleonasm", m, f"'{m['at']}' says the same thing twice", None)
     m = _OPENS.match(text)
     if m and _known(m["verb"].lower()) and not _NOT_FINITE.search(m["verb"]):
         verb, pro = m["verb"], m["pro"].lower()
         add("pronoun_place", m, "in formal writing a sentence does not open with the pronoun", None if re.search(r"(?:rei|rá|rão|remos|ria|riam)$", verb.lower()) else f"{verb.lower()}-{pro}")
-    for m in seen(_SELF, " mesmo"):
+    for m in () if "mesmo" not in have or _WHO.isdisjoint(have) else _SELF.finditer(text):
         who = m["who"].lower()
         add("self_agreement", m, f"'{m[0].strip()}': 'mesmo' agrees with the person", {"ela": "mesma", "elas": "mesmas", "eles": "mesmos"}.get(who))
     return out
