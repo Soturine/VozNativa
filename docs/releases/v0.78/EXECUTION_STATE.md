@@ -71,3 +71,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 28/12/2026: rodada aberta, empilhada sobre a v0.77; critérios congelados antes da coleta.
 - 28/12/2026: segunda conferência lida; "agente vai" e "esta tudo certo" saíram do programa.
 - 28/12/2026: 165 formas aplicadas, nenhuma reprovada fora de citação.
+- 28/12/2026: CI manual [#200](https://github.com/Soturine/VozNativa/actions/runs/52296875567) sobre `018c270`: 8 de 8. Suíte local: 2.470 passaram, 4 puladas, nenhuma falha.
