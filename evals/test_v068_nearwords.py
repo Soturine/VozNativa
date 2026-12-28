@@ -30,7 +30,7 @@ FOUND = {                                                                # sente
     "Eles próprio pintaram o muro.": ("number_noun", "próprio", "próprios"),
     "O barco chegou em quatro lugar.": ("number_noun", "quatro lugar", None),
     "O bilhete veio para eu.": ("pronoun_case", "eu", "mim"),
-    "Precisei de algumas ajuda na mudança.": ("number_noun", "algumas ajuda", None),
+    "Precisei de algumas ajuda na mudança.": ("plural_agreement", "algumas ajuda", None),
     "Senão me engano, a feira é hoje.": ("connective", "Senão", "Se não"),
     "Já é duas horas da tarde.": ("hour_verb", "é", "são"),
     "São uma hora da tarde.": ("hour_verb", "São", "É"),
@@ -38,7 +38,7 @@ FOUND = {                                                                # sente
 }
 RIGHT = (
     "O censo de 2022 contou os moradores.", "Ele é um jurista eminente.", "O cheque especial venceu.", "O juiz infligiu uma pena leve.", "O concerto de piano foi lindo.",
-    "Respondi a um quiz sobre aves.", "Estou a três dias da prova.", "Está a duas horas de carro daqui.", "A seção de cinema da loja fechou.", "Ela chefiou a seção de cinema do jornal.", "Quando isso não ocorreu as duas saíram.", "Já basta as empresas vizinhas não ajudar.", "Cinco inicial: Ana, Bia, Caio, Davi e Eva.", "A sessão eleitoral terminou.",
+    "Respondi a um quiz sobre aves.", "Estou a três dias da prova.", "Está a duas horas de carro daqui.", "A seção de cinema da loja fechou.", "Ela chefiou a seção de cinema do jornal.", "Quando isso não ocorreu as duas saíram.", "Já basta as empresas vizinhas não ajudar.", "Nasceram estes dois, fruto do casamento, e aqueles dois fruto do acaso.", "Cinco inicial: Ana, Bia, Caio, Davi e Eva.", "A sessão eleitoral terminou.",
     "A medida que exige registro foi vetada.", "A medida que entrou em vigor é dura.", "As vezes em que ela cantou foram poucas.", "Se quer sair, avise.", "As cegas e as surdas chegaram.",
     "Devem haver-se com o dono.", "Eles devem haver chegado.", "Vão ver as festas.", "Falta de dois parafusos atrasou a obra.", "Dois mil parafusos sumiram.",
     "Nove é três multiplicado por três.", "Foram dois ou três, quatro no máximo.", "Os três combinado com o dono saíram.", "Trinta e três vírgula cinco por cento.",
@@ -59,10 +59,27 @@ def found(text, context=None):
     return [(d["type"], d["text"], d.get("fix")) for d in diagnose(text, context)["diagnostics"] if d["type"] in {k for k, *_ in FOUND.values()}]
 
 
+class ReadLikeTheRightForm(unittest.TestCase):
+    def test_senao_for_se_nao_is_a_negation_of_its_own(self):
+        old = "Não sei por que ele não abriu a loja e que, senão me engano, fechou cedo."
+        self.assertEqual(compare(old, old.replace("senão", "se não"))["status"], "no_deterministic_issues")
+        self.assertEqual(compare(old, old.replace("senão me engano, ", "").replace("não abriu", "abriu"))["status"], "fail")
+
+    def test_a_shouted_article_is_not_an_acronym(self):
+        self.assertEqual(compare("AS vezes o dono sai cedo.", "Às vezes o dono sai cedo.")["status"], "no_deterministic_issues")
+        self.assertEqual(compare("O OS travou ontem.", "O carro travou ontem.")["status"], "fail")
+
+
+class OneWarningEach(unittest.TestCase):
+    def test_defect_a_slip_that_an_older_rule_knows_is_said_once_with_its_form(self):
+        for text, form in (("Há risco eminente de queda.", "iminente"), ("Li alguns trecho do livro.", "alguns trechos"), ("Comprei muitas coisa na feira.", "muitas coisas")):
+            self.assertEqual([form], [d.get("fix") for d in diagnose(text)["diagnostics"]], text)
+
+
 class LostPluralOfAUnit(unittest.TestCase):
     def test_a_unit_that_lost_its_plural_is_the_same_amount(self):
         for old, new in (("O sino toca duas vez por dia, e duas vilas, as duas, ouvem.", "O sino toca duas vezes por dia, e duas vilas, as duas, ouvem."),
-                         ("Ganhou com seis ponto de vantagem.", "Ganhou com seis pontos de vantagem."), ("Fez trinta grau à tarde.", "Fez trinta graus à tarde.")):
+                         ("Ganhou com seis ponto de vantagem.", "Ganhou com seis pontos de vantagem."), ("Jogaram duas vez um contra o outro.", "Jogaram duas vezes um contra o outro."), ("Fez trinta grau à tarde.", "Fez trinta graus à tarde.")):
             self.assertEqual(compare(old, new)["status"], "no_deterministic_issues", new)
         self.assertEqual(compare("Ganhou com seis ponto de vantagem.", "Ganhou com sete pontos de vantagem.")["status"], "fail")
 
