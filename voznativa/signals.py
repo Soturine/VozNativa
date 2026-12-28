@@ -105,11 +105,17 @@ _WITH_PRONOUN = re.compile(r"(.+)-(?:se|me|te|lhes?|nos|[oa]s?)")
 
 @lru_cache(maxsize=1)
 def _modal_words() -> frozenset[str]:
-    return frozenset(fold(p) for phrases in lexicon()["categories"]["modality"].values() for p in phrases if " " not in p and not p.endswith("*"))
+    """The one-word marks of possibility, duty and cause, and the verbs that open a longer one ("fez com que")."""
+    marks = [p for name in ("modality", "causality") for phrases in lexicon()["categories"][name].values() for p in phrases if not p.endswith("*")]
+    return frozenset(fold(p.split()[0]) for p in marks if " " not in p or p.split()[0] in ("faz", "fazem", "fez", "fizeram", "leva", "levam", "levou", "levaram"))
 
 
 def _without_pronoun(token: str, after: str) -> str:
     """v0.70: "pode-se ver" and "se pode ver" say the same, and only the second was read as a possibility. "Deve-se à fome" tells a cause."""
+    if token.startswith("recem-"):
+        return token[6:]                                        # "recém-garantida" is still "garantida"
+    if token.endswith("-mos") and token[:-4] + "mos" in _modal_words():
+        return token[:-4] + "mos"                                # "poderia-mos", the end of the verb cut off
     middle = _PRONOUN_INSIDE.fullmatch(token)                   # "poder-se-ia" is "poderia"
     if middle:
         whole = middle[1] + middle[2]

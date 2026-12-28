@@ -122,6 +122,23 @@ Como na v0.68, antes de medir de novo procurei os casos raros nos textos já lid
 
 **Última medida, só das formas**, congelada antes de colher (`--split forms`): as páginas de debate, de projeto e de usuário da Wikipédia e todas as páginas do Wikilivros, do Wikcionário, da Wikiversidade, do Wikiquote e do Wikivoyage, na versão de 01/12/2026. Fica de fora todo parágrafo que alguma rodada guardou. O critério não muda: 1.700 formas ou mais, **zero** reprovada fora de citação.
 
+## Última medida: a amostra tinha causas novas
+
+A coleta guardou 46.718 parágrafos e sorteou 30.000. Um deles era uma página inteira, sem quebra de linha, com 1,8 milhão de letras, e travou a medida. Tirei os sete que passam de 20 mil letras, qualquer que fosse o resultado deles.
+
+Em 4.946 formas, o `compare` reprovou **11 fora de citação**. O critério 3 não passou. Antes de gastar texto novo, apliquei todas as formas da amostra, 31.513, e procurei as causas que o limite por tipo escondia:
+
+- "me fez parecer" contava como causa, e "fez-me parecer", não; o mesmo com "far-me-ia" e "causa-me";
+- "poderia-mos" não contava como possibilidade, e "poderíamos" sim;
+- "co-relacionado" não contava como correlação, e "recém-garantida" deixava de contar como certeza;
+- "não pode-se deixar de" e "não se pode deixar de" eram lidos de modos diferentes;
+- "onde tem-se que" virava "se tem que", que é um dever: a regra agora se cala;
+- ela também se cala em endereço, código, extensão de arquivo (".ex podem"), "sub-zero", "pseudo quatro", "pós sem" e em maiúscula no meio da frase.
+
+Com os consertos, das 31.449 formas só uma é reprovada fora de citação, e está dentro de um trecho de código, que o `compare` protege de propósito.
+
+**Medida de novo**, congelada neste commit: os parágrafos da mesma coleta que o sorteio deixou de fora (`--split forms --all`, menos os já usados). Ninguém os abriu. O critério é o mesmo: 1.700 formas ou mais, **zero** reprovada fora de citação ou de código. Desta vez aplico todas, sem limite por tipo.
+
 ## O que isso não prova
 
 - Quem lê os achados é o agente que escreveu as regras; não há revisão de outra pessoa.
