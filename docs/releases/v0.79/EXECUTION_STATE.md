@@ -73,3 +73,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 28/12/2026: primeira leitura, 437 avisos: 56 falsos (12,8%); causas corrigidas; segunda leitura congelada.
 - 28/12/2026: segunda leitura em andamento, sempre com o código de `186029b`. Reportagens lidas: 13 falsos em 179 avisos, e uma das correções automáticas estava errada (frase francesa curta, "difficile à maîtriser"). A correção dessa causa entra depois da medição e não conta no resultado. Faltam as notícias e os artigos.
 - 28/12/2026: segunda leitura, com o código de `186029b`: 32 falsos em 350 (9,1%), e 1 correção automática errada em 9; reprovou. As causas foram corrigidas depois da medida.
+- 28/12/2026: CI manual [#201](https://github.com/Soturine/VozNativa/actions/runs/52307152584) sobre `32270e5`: 8 de 8. Suíte local: 2.477 passaram, 4 puladas, nenhuma falha.
