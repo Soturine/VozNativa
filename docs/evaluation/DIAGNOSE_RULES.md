@@ -90,6 +90,10 @@ Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o 
 | `distance_a` | A vila fica há 20 km da capital. | suggest | suggest | suggest | preserve |
 | `tampouco` | Ele não veio, e tão pouco avisou. | suggest | suggest | suggest | preserve |
 | `long_participle` | O prêmio foi entregado ontem. | suggest | suggest | suggest | preserve |
+| `owner_number` | Li sua mensagens ontem. | suggest | suggest | suggest | preserve |
+| `bastante_plural` | Vieram bastante pessoas. | suggest | suggest | suggest | preserve |
+| `thousand_gender` | As milhares de cartas chegaram. | suggest | suggest | suggest | preserve |
+| `subjunctive` | Embora ele é novo, sabe muito. | suggest | suggest | suggest | preserve |
 | `self_agreement` | Ela mesmo fez o bolo. | suggest | suggest | suggest | preserve |
 | `pleonasm` | Ele subiu para cima e dormiu. | suggest | suggest | suggest | preserve |
 | `subject_comma` | O dono da padaria, chegou cedo. | suggest | suggest | suggest | preserve |

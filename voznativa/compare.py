@@ -2352,6 +2352,15 @@ def _plural_verb_changes(source: str, candidate: str):
                 break
 
 
+def _mood_put_right(source: str, candidate: str, before: str, after_: str) -> bool:
+    """v0.75: "embora ele é" -> "embora ele seja", "caso está saindo" -> "caso esteja saindo": the mood the sentence asks for, not another time."""
+    from . import concord
+    if "pres_ind" not in before or before.replace("pres_ind", "pres_sub") != after_:
+        return False
+    after = set(re.findall(r"[^\W\d_]+", candidate.lower()))
+    return any(kind == "subjunctive" and fix and fix.lower() in after for kind, _, _, _, fix in concord.find(source))
+
+
 def _tense_issues(src, out, alignment) -> list[dict]:
     """Tense, mood or periphrasis of the same verb changed between aligned
     sentences ("contratou" -> "contratará", "terminou" -> "está terminando").
@@ -2390,6 +2399,9 @@ def _tense_issues(src, out, alignment) -> list[dict]:
                 continue            # scheduled present with a future anchor: same time
             if len(a) == 1 and len(b) == 1 and _time_reference(next(iter(a))) != _time_reference(next(iter(b))) \
                     and None not in (_time_reference(next(iter(a))), _time_reference(next(iter(b)))):
+                if _mood_put_right(source_text, candidate_text, next(iter(a)), next(iter(b))):
+                    continue
+
                 def name(label):
                     base = label.split("@")[0]
                     return TENSES[base][0] if base in TENSES else label

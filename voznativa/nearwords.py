@@ -66,6 +66,7 @@ _PHRASES = [(signs, re.compile(p, re.I), fix) for signs, p, fix in (
     (("as vezes ",), r"(?:^|[,;:(]\s*|\b(?:e|mas|que|porque|pois|só|também|é|ou|eu|ele|ela)\s+)(?P<at>as\s+vezes)\s+(?!que\b|em\b|d[aeo]s?\b|n[ao]s?\b(?=\s+quais))(?=[a-zà-ú])", "às vezes"),
     ((" as pressas", " as escondidas", " as claras", " as cegas"), r"\b(?P<at>as\s+(?:pressas|escondidas|cegas(?!\s+(?:e|tão|que|são|eram|d\w+)\b)))\b", ("as ", "às ")),
     (("por hora,",), r"(?:^|[.;:]\s+|\b(?:mas|e|então|pois),?\s+)(?P<at>por\s+hora)(?=,)", "por ora"),
+    (("perca de tempo", "perca total"), r"\b(?:é|era|foi|seria|uma|a|sem|pura|muita|mais|só|haver|há|evitar)\s+(?P<at>perca)(?=\s+(?:de\s+tempo|total)\b)", "perda"),
     ((" a toa",), r"(?<![\w-])(?P<at>a\s+toa)\b(?!\s+d)", "à toa"),
     ((" as custas d", " as margens d"), r"\b(?:viv\w+|enriquec\w+|sustent\w+|mantid\w+)\s+(?P<at>as\s+custas)\s+(?=d)", "às custas"),
 )]

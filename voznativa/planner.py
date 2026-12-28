@@ -120,7 +120,9 @@ _GRAMMAR_TYPES = ("plural_agreement", "impersonal_fazer", "existential_haver", "
                   # v0.72
                   "time_where", "it_was_me", "missing_de", "half_adverb",
                   # v0.74
-                  "singular_crase", "distance_a", "tampouco", "long_participle")
+                  "singular_crase", "distance_a", "tampouco", "long_participle",
+                  # v0.75
+                  "owner_number", "bastante_plural", "thousand_gender", "subjunctive")
 
 
 # v0.11 (second addendum): a finding does not oblige an edit by itself. Only an objective invariant is

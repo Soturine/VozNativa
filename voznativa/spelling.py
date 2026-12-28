@@ -42,7 +42,7 @@ _ACUTE_FOR_CIRCUMFLEX = str.maketrans("âêô", "áéó")
 _SINCE_2009 = re.compile(r"(?:o[iï]d[eao]s?|[eo]ic[oa]s?|[eo]ias?|eem|oos?)$")
 _WORD = re.compile(r"(?<![\w./@#:&=%-])[A-Za-zà-ú][a-zà-ú]+(?![\w@/=-]|\.\w)")
 # With a capital, where a sentence starts, only the words that are never a name
-_OPENERS = {w.capitalize(): w for w in "nao voce voces tambem entao ate alem porem ninguem alguem apos atraves estao excessão atravez talves ultimamente".split()}
+_OPENERS = {w.capitalize(): w for w in "nao voce voces tambem entao ate alem porem ninguem alguem apos atraves estao excessão atravez talves infelismente felismente simplismente ultimamente".split()}
 
 
 @lru_cache(maxsize=1)
