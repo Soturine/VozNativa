@@ -253,6 +253,7 @@ def verbs(text: str, prefer_indicative: bool = False) -> list[VerbToken]:
     ("-o", "-a", "-ado"...) count only in a verbal context (after a subject
     pronoun, "não", a clitic or an auxiliary) and never right after a determiner."""
     tokens = [(m.group(0), m.start(), m.end()) for m in _WORD.finditer(text)]
+    low = [_nfc(word) for word, _, _ in tokens]
 
     def sentence_initial(k: int) -> bool:
         return k == 0 or bool(re.search(r"[.!?:;\n]", text[tokens[k - 1][2]:tokens[k][1]]))
@@ -262,8 +263,7 @@ def verbs(text: str, prefer_indicative: bool = False) -> list[VerbToken]:
 
     out = []
     for k, (word, start, end) in enumerate(tokens):
-        prev = _nfc(tokens[k - 1][0]) if k else ""
-        nxt = _nfc(tokens[k + 1][0]) if k + 1 < len(tokens) else ""
+        prev, nxt = low[k - 1] if k else "", low[k + 1] if k + 1 < len(tokens) else ""
         if prev in DETERMINERS or is_name(k):
             continue
         analyses = analyse_word(word)

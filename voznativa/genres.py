@@ -15,7 +15,7 @@ from pathlib import Path
 
 import yaml
 
-from .text import fold
+from .text import YAML_LOADER, fold
 
 DATA = Path(__file__).resolve().parent / "data" / "genres.yml"
 REQUIRED = ("id", "family", "names", "keep", "legitimate", "risks", "fidelity")
@@ -40,7 +40,7 @@ def validate(data: dict) -> list[str]:
 
 @lru_cache(maxsize=2)
 def _load(path: str) -> dict:
-    data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    data = yaml.load(Path(path).read_text(encoding="utf-8"), Loader=YAML_LOADER)
     problems = validate(data)
     if problems:
         raise ValueError(f"invalid genre catalogue: {problems}")

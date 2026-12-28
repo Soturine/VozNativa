@@ -10,6 +10,11 @@ import unicodedata
 from dataclasses import dataclass
 from functools import lru_cache
 
+import yaml
+
+# v0.70: the same safe reader, written in C where PyYAML brings it: ten times faster on the tables every command reads
+YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
 WORD_RE = re.compile(r"\w+(?:[-'’]\w+)*", re.UNICODE)
 
 # Abbreviations that end with a period but rarely end a sentence.
@@ -185,9 +190,13 @@ def _blocks(text: str):
     yield from flush()
 
 
+_ABBREVIATIONS = frozenset(fold(a) for a in ABBREVIATIONS)
+_LAST_WORD = re.compile(r"(\w+)\.$")
+
+
 def _is_abbreviation(chunk: str) -> bool:
-    found = re.search(r"(\w+)\.$", chunk)
-    return bool(found) and fold(found.group(1)) in {fold(a) for a in ABBREVIATIONS}
+    found = _LAST_WORD.search(chunk)
+    return bool(found) and fold(found.group(1)) in _ABBREVIATIONS
 
 
 # v0.58: a period after an initial closes no sentence: "E. coli", "D. João", "O Estado de S. Paulo", "J. F. Bell", "Silva et al. (2016)",

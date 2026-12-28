@@ -157,6 +157,16 @@ Três medidas mostraram a mesma coisa: consertar caso por caso diminui o erro e 
 
 **Última medida**, congelada neste commit (`--split forms4`): outro terço das páginas dos mesmos arquivos, 30.000 parágrafos sorteados, nas mesmas condições. **Zero** reprovada fora de citação ou de código, em 10.000 formas ou mais. E, para que a trava não vire um jeito de calar formas boas, ela pode segurar no máximo **uma em cada mil**.
 
+**Resultado: passou.** Em 29.191 formas oferecidas, o `compare` reprovou 862, **todas dentro de citação**. A trava segurou cinco, 0,17 em cada mil.
+
+**O tempo reprovou, e a trava ficou mais barata.** Lendo o parágrafo inteiro, ela levava o `diagnose` a 19% a mais que na v0.69. Três mudanças, sem mudar nenhum dos 37.447 avisos de 73.788 parágrafos já lidos:
+
+- a trava lê a **frase**, e não o parágrafo. Na última medida o resultado é o mesmo: zero reprovada, as mesmas cinco seguradas. Nas amostras anteriores escapa uma, numa página de fórmulas cheia de reticências;
+- duas contas que se repetiam à toa saíram de `text.py` e `morph.py`;
+- as três tabelas que todo comando lê passam a usar o leitor de YAML em C, dez vezes mais rápido.
+
+Meço agora o tempo por texto, com o pacote já carregado, e a carga à parte. Por texto: **3,3% a 3,7%** a mais, em três medidas. O primeiro aviso desses tipos num comando carrega o `compare`, e isso custa cerca de 80 milésimos de segundo, uma vez só. O jeito antigo de medir misturava as duas coisas.
+
 ## O que isso não prova
 
 - Quem lê os achados é o agente que escreveu as regras; não há revisão de outra pessoa.

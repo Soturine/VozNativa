@@ -26,7 +26,7 @@ from pathlib import Path
 
 import yaml
 
-from .text import fold, sentences
+from .text import YAML_LOADER, fold, sentences
 
 DATA = Path(__file__).resolve().parent / "data" / "ptbr_contextual.yml"
 _QUOTES = re.compile(r"\"[^\"\n]*\"|“[^”\n]*”|«[^»\n]*»")
@@ -34,7 +34,7 @@ _QUOTES = re.compile(r"\"[^\"\n]*\"|“[^”\n]*”|«[^»\n]*»")
 
 @lru_cache(maxsize=1)
 def data() -> dict:
-    raw = yaml.safe_load(DATA.read_text(encoding="utf-8"))
+    raw = yaml.load(DATA.read_text(encoding="utf-8"), Loader=YAML_LOADER)
     markers = []
     for kind in ("lexical", "spelling"):
         for m in raw["variant_markers"][kind]:
