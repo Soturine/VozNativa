@@ -21,6 +21,7 @@ from decimal import ROUND_FLOOR, ROUND_HALF_UP, Decimal, InvalidOperation
 from functools import lru_cache
 from pathlib import Path
 
+from . import hyphens
 from . import ledger as ledger_mod
 from . import morph
 from . import oldspelling
@@ -1034,6 +1035,29 @@ def _text_values(text: str) -> set:
     return values
 
 
+_BEGINS_WITH_PREFIX = re.compile(r"\b(\w+)[- ](?=(\w{3,}))")
+
+
+def _put_together(text: str, other: str) -> set[tuple[str, str]]:
+    """("semi", "semifinal") when this text writes "Semi-final" or "Semi final" and the other one "Semifinal"."""
+    return {(fold(m[1]), whole) for m in _BEGINS_WITH_PREFIX.finditer(text) if m[1].lower() in hyphens.PREFIXES
+            and "-" not in (whole := fold(hyphens.joined(m[1], m[2]))) and contains_word(fold(other), whole)}
+
+
+_TWO_WORDS = re.compile(r"\b([^\W\d_]+) (?=([^\W\d_]{3,}))")
+
+
+def _stems_put_together(text: str, other: str) -> frozenset[str]:
+    """The stems of "sul americano", "bem estar" and "anti social" when the other text has "sul-americano", "bem-estar" and "antissocial":
+    two words that became one are not a clause that was left out."""
+    compounds = {w.lower() for w in words(other) if "-" in w}
+    whole = {w for _, w in _put_together(text, other)}
+    if not compounds and not whole:
+        return frozenset()
+    return frozenset(stem(part) for m in _TWO_WORDS.finditer(text) for part in m.groups()
+                     if f"{m[1]}-{m[2]}".lower() in compounds or m[1].lower() in hyphens.PREFIXES and fold(hyphens.joined(m[1], m[2])) in whole)
+
+
 def _spelling_key(name: str) -> str:
     """Orthographic key of a name: folded, with historical digraphs and doubled letters
     simplified ("Annunciada" ~ "Anunciada", "Theodoro" ~ "Teodoro", "Shiva" ~ "Siva").
@@ -1341,6 +1365,15 @@ def _span_forms(issues: list[dict], src, out) -> list[dict]:
             elif how == "counted" and not gone or how == "apart" and not gone and not _took_the_place(item, starts, here, there, result, missing, src):
                 demote(k, "major", "value_put_together", message=f"{item['type']} '{item['text']}' is not written like this in the source, which has its parts; "
                        "check that they go together")
+
+    # v0.70: "Semi-final" -> "Semifinal", "Anti Vandalismo" -> "Antivandalismo": the same word, with or without its hyphen
+    names = [k for k in missing + added if result[k].get("type") == "entity" and not result[k].get("rewording")]
+    if names:
+        apart, together = _put_together(src.text, out.text), _put_together(out.text, src.text)
+        for k in names:
+            gone = result[k]["code"] == "span_missing"
+            if fold(result[k]["text"]) in {p for p, _ in (apart if gone else together)} | {w for _, w in (together if gone else apart)}:
+                demote(k, "info", "hyphenation")
 
     for i in missing:
         item = result[i]
@@ -3024,7 +3057,7 @@ def _coverage_issues(src, out) -> list[dict]:
         issues.append(_issue("sentence_dropped", "major",
                              "the sentences before and after it are kept word for word and now stand together: "
                              "this sentence was removed", sentence=part))
-    out_stems, src_stems = out.stems(), src.stems()
+    out_stems, src_stems = out.stems() | _stems_put_together(src.text, out.text), src.stems()
     index: dict[str, list[int]] = {}
     for j, entry in enumerate(out.entries):
         for stem in set(entry.stems):
@@ -3112,6 +3145,7 @@ def _omitted_clause_issues(src, out, alignment, found: list[dict]) -> list[dict]
                    for rx in formulas for m in rx.finditer(piece + ","))
 
     already = {i.get("sentence") for i in found if i["code"] == "possible_omission"}
+    joined = _stems_put_together(src.text, out.text)
     issues = []
     for i, j, _sim in alignment:
         if j is None:
@@ -3122,7 +3156,7 @@ def _omitted_clause_issues(src, out, alignment, found: list[dict]) -> list[dict]
         pieces = [p for p in _CLAUSE_SPLIT.split(entry.content) if p.strip()]
         if len(pieces) < 2:
             continue
-        near = set().union(*(set(out.entries[k].stems) for k in (j - 1, j, j + 1) if 0 <= k < len(out.entries)))
+        near = joined.union(*(set(out.entries[k].stems) for k in (j - 1, j, j + 1) if 0 <= k < len(out.entries)))
         for piece in pieces:
             stems = set(content_stems(piece))
             lost = stems - near

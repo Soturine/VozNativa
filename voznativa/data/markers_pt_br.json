@@ -62,6 +62,7 @@
         "provável",
         "prováveis",
         "tende a",
+        "tende-se a",
         "tendem a",
         "costuma",
         "costumam",
@@ -389,6 +390,11 @@
         "associadas",
         "associação",
         "correlação",
+        "co-relação",
+        "co-relacionado",
+        "co-relacionada",
+        "co-relacionados",
+        "co-relacionadas",
         "correlacionado",
         "correlacionada",
         "correlacionados",
@@ -557,6 +563,7 @@
         "não podemos deixar de",
         "não posso deixar de",
         "não pode deixar de",
+        "não se pode deixar de",
         "não deixa de",
         "não deixam de",
         "não deixou de"
@@ -943,7 +950,7 @@
     },
     {
       "label": "causality.causal",
-      "regex": "\\b(?:faz|fez|fazem|fizeram|fará|farão|fazia|faria|fizesse)\\b(?=\\s+(?:(?!para\\b|pra\\b|com\\b)[\\w-]+\\s+){1,3}?[\\w-]+(?:ar|er|ir|or)\\b)",
+      "regex": "\\b(?:(?:faz|fez|fazem|fizeram|fará|farão|fazia|faria|fizesse)(?:-(?:me|te|nos|lhes?|[oa]s?))?|far-(?:me|te|nos|lhes?)-(?:ia|iam|á|ão))\\b(?=\\s+(?:(?!para\\b|pra\\b|com\\b)[\\w-]+\\s+){1,3}?[\\w-]+(?:ar|er|ir|or)\\b)",
       "doc": "causative fazer + subject + infinitive (um vazamento fez o servidor reiniciar); 'para' excluded to avoid purpose clauses"
     },
     {
@@ -958,7 +965,7 @@
     },
     {
       "label": "negation.cessative",
-      "regex": "\\b(?:deix|par)(?:ou|a|am|aram|ará|arão|aria|ariam|ava|avam)\\s+de\\s+(?:se\\s+)?[^\\W\\d_]+(?:ar|er|ir|or)\\b",
+      "regex": "\\b(?:deix|par)(?:ou|a|am|aram|ará|arão|aria|ariam|ava|avam)(?:-se)?\\s+de\\s+(?:se\\s+)?[^\\W\\d_]+(?:ar|er|ir|or)\\b",
       "doc": "v0.9 CP4: 'deixou de enviar' = 'não envia mais' (negation total); an infinitive must follow, so 'deixou de lado' is not counted"
     },
     {

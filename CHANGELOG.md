@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.70.0rc1 — release candidate (2026-12-28; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.70/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `diagnose` suggests the hyphen that is missing ("segunda feira", "recém nascido", "micro ondas") and the form without the hyphen that the spelling agreement of 2009 dropped ("auto-estima", "infra-estrutura", "dia-a-dia").
+- `diagnose` suggests the place of the pronoun in formal writing: "não encontrei-o" (o encontrei), "a rua que tornou-se" (se tornou), "tornará-se" (se tornará), "Me parece" (Parece-me).
+- `diagnose` points at the comma between the subject and its verb ("O dono da padaria, chegou cedo"), at verb forms such as "proporam" and "tive-se", at "eles quer" and at "ela mesmo".
+- These are suggestions only; nothing changes by itself. In informal text the place of the pronoun, "eles quer" and "ela mesmo" are not counted as errors.
+
+### Fixed
+- Before it offers one of these forms, `diagnose` reads the sentence with the form in place. When `compare` would reject it, the warning comes without a form.
+- `compare` reads "pode-se ver" and "se pode ver" as the same, "se deve à geada" as a cause and not a duty, and "meia noite", "sexta feira", "Semi-final" and "multi-milhões" like their right forms.
+
+### Measured
+- In new text: pronoun 0 wrong of 80, comma 0 of 46, old hyphen 1 of 80, words written apart 2 of 80, "eles quer" 1 of 11.
+- Three rules were taken out after two tries: "a turma saíram", "mais melhor" and "vende-se ovos".
+- Offered forms that `compare` rejects outside a quotation: none of 29,191 in new text. Five earlier measures had found from 1 in 450 to 1 in 7,400, and led to the check above.
+
+### Known limits
+- "Proporam", "ela mesmo" and "subiu para cima" were read in only three, five and five cases.
+
 ## 0.69.0rc1 — release candidate (2026-12-27; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.69/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

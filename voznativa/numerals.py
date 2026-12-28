@@ -70,9 +70,12 @@ def _half_follows(text: str, tokens: list, j: int) -> bool:
     return not (text[tokens[j - 1][2]:tokens[j][1]].strip() or text[tokens[j][2]:tokens[j + 1][1]].strip())
 
 
+_MANY_MILLIONS = re.compile(r"^multi(?=[mb]ilhoes$)")                      # "multimilhões" is the "multi-milhões" of before 2009
+
+
 def find(text: str) -> list[tuple[int, int, Decimal]]:
     """(start, end, value) for each numeral sequence in ``text``."""
-    tokens = [(fold(m.group(0)), m.start(), m.end()) for m in _TOKEN.finditer(text)]
+    tokens = [(_MANY_MILLIONS.sub("", fold(m.group(0))), m.start(), m.end()) for m in _TOKEN.finditer(text)]
     out, i = [], 0
     while i < len(tokens):
         word = tokens[i][0]

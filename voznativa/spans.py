@@ -37,7 +37,7 @@ MULTIPLIERS = {"mil": 1000, "milhao": 10**6, "milhoes": 10**6, "bilhao": 10**9, 
                "mi": 10**6, "bi": 10**9}
 # v0.11: longest first; "mil" is a prefix of "milhões", and a pattern without a word boundary after the
 # group read "2 milhões" as 2 mil (see the number key below)
-_MULT_ALT = r"milh(?:ão|ões|ao|oes)|bilh(?:ão|ões|ao|oes)|mil|mi|bi"
+_MULT_ALT = r"milh(?:ão|ões|ao|oes)|bilh(?:ão|ões|ao|oes)|(?:mil|mi|bi)(?!-\w)"
 
 UNITS = {
     "ms": "ms", "milissegundo": "ms", "milissegundos": "ms",
@@ -89,7 +89,7 @@ RELATIVE_TIME = {
     "proxima semana": "next_week", "mes que vem": "next_month", "proximo mes": "next_month",
     "ano que vem": "next_year", "proximo ano": "next_year", "fim do mes": "end_of_month",
     "final do mes": "end_of_month", "fim de semana": "weekend", "agora": "now",
-    "meio-dia": "time:12:00", "meio dia": "time:12:00", "meia-noite": "time:00:00",
+    "meio-dia": "time:12:00", "meio dia": "time:12:00", "meia-noite": "time:00:00", "meia noite": "time:00:00",
 }
 
 # Types whose loss or unsupported addition is a hard failure.
@@ -344,7 +344,7 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
         r"\b(?:duplic|triplic|quadruplic)(?:a|ou|aram|am|ar|ará|arão|ando|ado|ada|ados|adas|aria|ariam)\b", re.I)),
     ("number", re.compile(
         r"\bdobr(?:a|ou|aram|am|ará|arão|aria|ariam)\b(?!\s+(?:[ao]s?|um|uma|seu|sua|meu|minha)\b)", re.I)),
-    ("weekday", re.compile(r"\b(?:segunda|ter[cç]a|quarta|quinta|sexta)-feira\b|\bs[aá]bado\b|\bdomingo\b", re.I)),
+    ("weekday", re.compile(r"\b(?:segunda|ter[cç]a|quarta|quinta|sexta)(?:-feira|\sfeira(?!\s+(?:d[aeo]\s+(?!cinzas|manhã|tarde|noite|carnaval|páscoa)|inter|nac|esta(?:d|t)|livre|\w+l\b)))\b|\bs[aá]bado\b|\bdomingo\b", re.I)),
     ("weekday", re.compile(
         r"\b(?:at[eé]|na|nesta|pr[oó]xima|esta|toda|de|pra|para)\s+(?:a\s+)?(?P<v>segunda|ter[cç]a|quarta|quinta|sexta)\b",
         re.I)),
@@ -366,7 +366,7 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
     ("relative_time", re.compile(
         r"\b(?:depois de amanh[aã]|anteontem|amanh[aã]|hoje|ontem|semana que vem|pr[oó]xima semana|"
         r"m[eê]s que vem|pr[oó]ximo m[eê]s|ano que vem|pr[oó]ximo ano|(?:fim|final) do m[eê]s|"
-        r"meio-dia|meio dia|meia-noite)\b", re.I)),
+        r"meio-dia|meio dia|meia-noite|(?<!\be )meia noite|(?<=\d[AaPp][Mm] e )meia noite)\b", re.I)),
 ]
 
 # Number words run after structural spans (code, URLs, quotes, dates, paths)
@@ -436,7 +436,7 @@ def _key(kind: str, raw: str) -> str:
         m = re.match(rf"({_NUM})(?:\s+({_MULT_ALT})\b)?", raw, re.I)
         return f"number:{_scaled(m.group(1), m.group(2))}"
     if kind == "weekday":
-        return "weekday:" + WEEKDAYS.get(low.split("-")[0].replace("ç", "c"), low)
+        return "weekday:" + WEEKDAYS.get(re.split(r"[-\s]", low)[0].replace("ç", "c"), low)
     if kind == "relative_time":
         value = RELATIVE_TIME.get(low, RELATIVE_TIME.get(low.replace("-", " "), low))
         return value if value.startswith("time:") else "relative_time:" + value
