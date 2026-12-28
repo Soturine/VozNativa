@@ -51,7 +51,9 @@ _MARKS = {
 # What may have changed, by alert. "{…}" are fields of the alert.
 _WHAT = {
     "polarity_flipped": "a ação virou o contrário",
-    "opposite_word": "“{before}” virou “{after}”, que diz o contrário",
+    "opposite_word": "{before} virou {after}, que diz o contrário",
+    "accusation_settled": "{before} virou {after}: quem é acusado ainda não foi condenado",
+    "allegation_dropped": "o original conta isto como suspeita ou acusação ({before}), e o texto conta como fato",
     "claim_denied": "o texto nega o que o original afirma",
     "denial_dropped": "o texto afirma o que o original nega",
     "causal_direction_reversed": "causa e efeito trocaram de lugar",
@@ -107,7 +109,7 @@ _WHAT = {
     "paragraphs_changed": "mudou o número de parágrafos",
 }
 # The order of the second list: first what most often hides a change of fact, last what a rewriting always sets off.
-_ORDER = ("name", "number", "attribution", "agent", "fact", "event", "closed", "lookalike", "recipient", "referent", "relation", "modality", "negation", "causality", "commitment", "span_added",
+_ORDER = ("allegation", "accusation", "name", "number", "attribution", "agent", "fact", "event", "closed", "lookalike", "recipient", "referent", "relation", "modality", "negation", "causality", "commitment", "span_added",
           "qualifier", "condition", "quantifier", "tense", "role", "possible_addition")
 _ONLY_NAMED = {"span_missing", "span_added", "span_repeated"}
 _QUOTATION = {"span_missing": "no original", "span_added": "no texto"}
