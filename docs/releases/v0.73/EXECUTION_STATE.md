@@ -59,7 +59,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.62/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
 | H3 | P2 | conversa, DF e vocabulário de 1932 a 1993 | BLOCKED (fonte) | [SOURCES](../v0.54/SOURCES.md) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #194 8/8; PR #72; merge `7dded62`; tag e pre-release `v0.73.0rc1` |
 
 ## Log
 
@@ -67,3 +67,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 28/12/2026: conferência em 2.059 reescritas: 2 perguntas erradas, nenhuma falha nova, 1.434 de 1.609 trocas plantadas apontadas.
 - 28/12/2026: a mensagem de um aviso dependia da ordem de um conjunto; corrigido, com teste.
 - 28/12/2026: CI manual [#194](https://github.com/Soturine/VozNativa/actions/runs/52244937823) sobre `cfdfa56`: 8 de 8. Suíte local: 2.435 passaram, 4 puladas, nenhuma falha.
+- 28/12/2026: PR #72 integrado em `7dded62`; tag e pre-release `v0.73.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.74 continua em `evolution/v0.74`.
