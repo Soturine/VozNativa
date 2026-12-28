@@ -3,6 +3,8 @@ import unittest
 
 from voznativa.diagnose import diagnose
 
+FORMAL = {"register": {"value": "professional-formal"}}
+
 
 def kinds(text, kind=None):
     found = [d for d in diagnose(text, {"register": {"value": "professional-formal"}})["diagnostics"]]
@@ -143,6 +145,33 @@ class SecondTry(unittest.TestCase):
 
     def test_spanish_does_not_date_the_text(self):
         self.check("historical_spelling", ["Elle foi ao theatro hontem com a família."], ["O portal cita a frase “ella y ellas vinieron” ao lado de “elle est partie”, sem traduzir."])
+
+class SecondConference(unittest.TestCase):
+    """What the second set of published texts showed, told of another subject."""
+
+    def test_defect_these_say_nothing_wrong(self):
+        for text in ("As barracas abriram cedo e, ao fechar, as interrompera de vez.", "Não fala da rádio, embora certamente as nutra.", "A trégua vale a partir das zero horas do dia 28.",
+                     "É a renda do setor de indústrias diversas usado no cálculo.", "A falta de verba deixa o Suas dependente do prefeito.", "Houve um aumento no daquelas que confiam.",
+                     "Pediu para que a ministra desse evidências do caso.", "Foi jogador de dribles cheios de manha.", "Esse percurso substancia a análise.", "O prefixo auto-designa o objeto.",
+                     "Uns são assim e as outras são assado.", "Falta muitas vezes o apoio da vila.", "Condenou os réus a muitos anos de prisão.", "O lema é o do do it yourself.", "Segue dia pós dia na vila."):
+            with self.subTest(text):
+                self.assertEqual([], [(d["type"], d["text"]) for d in diagnose(text, FORMAL)["diagnostics"]])
+
+    def test_control_the_slips_beside_them_are_still_said(self):
+        for text, kind in (("Foi o caso dos movimento de rua.", "plural_agreement"), ("A leitura do séculos 19 cansa.", "number_clash"), ("A substancia ativa sumiu.", "missing_accent"),
+                           ("Ele saiu daqui a muitos anos, foi a muito tempo.", "ha_time"), ("Falta muitas cadeiras na sala.", "verb_first")):
+            with self.subTest(text):
+                self.assertIn(kind, [d["type"] for d in diagnose(text, FORMAL)["diagnostics"]])
+
+    def test_defect_a_little_more_than_a_year_ago(self):
+        self.assertEqual(["há"], [d.get("fix") for d in diagnose("Defendi a tese à pouco mais de um ano.", FORMAL)["diagnostics"]])
+
+    def test_the_kinds_that_failed_are_notes_with_no_form(self):
+        for text in ("Li alguns trecho do livro.", "Surgiram ali as primeira padarias da rua.", "A leitura do séculos 19 cansa."):
+            with self.subTest(text):
+                (d,) = diagnose(text, FORMAL)["diagnostics"]
+                self.assertEqual(("info", "suggest", None, False), (d["severity"], d["action"], d.get("fix"), d["recommend_edit"]))
+
 
 if __name__ == "__main__":
     unittest.main()

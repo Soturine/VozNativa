@@ -72,7 +72,7 @@ class ReadLikeTheRightForm(unittest.TestCase):
 
 class OneWarningEach(unittest.TestCase):
     def test_defect_a_slip_that_an_older_rule_knows_is_said_once_with_its_form(self):
-        for text, form in (("Há risco eminente de queda.", "iminente"), ("Li alguns trecho do livro.", "alguns trechos"), ("Comprei muitas coisa na feira.", "muitas coisas")):
+        for text, form in (("Há risco eminente de queda.", "iminente"), ("Li alguns trecho do livro.", None), ("Comprei muitas coisa na feira.", None)):      # v0.71: a note offers no form
             self.assertEqual([form], [d.get("fix") for d in diagnose(text)["diagnostics"]], text)
 
 

@@ -56,7 +56,7 @@ class PluralAgreement(unittest.TestCase):
         for text in SLIP:
             with self.subTest(text):
                 self.assertEqual([d["action"] for d in _named(text)], ["suggest"])
-                self.assertEqual([d["class"] for d in _named(text, {"register": {"value": "academic", "source": "explicit"}})], ["formal_error"])
+                self.assertEqual([d["class"] for d in _named(text, {"register": {"value": "academic", "source": "explicit"}})], ["possible_contextual_error"])           # v0.71: a note in every register
 
     def test_the_gender_of_the_determiner_counts(self):
         """"As ajudas" is a noun in use and "os ajudas" is not: the same word is a slip after one and a verb after the other."""
