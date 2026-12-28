@@ -65,7 +65,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.62/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
 | H3 | P2 | conversa, DF e vocabulário de 1932 a 1993 | BLOCKED (fonte) | [SOURCES](../v0.54/SOURCES.md) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #201 8/8; PR #78; merge `88a6030`; tag e pre-release `v0.79.0rc1` |
 
 ## Log
 
@@ -74,3 +74,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 28/12/2026: segunda leitura em andamento, sempre com o código de `186029b`. Reportagens lidas: 13 falsos em 179 avisos, e uma das correções automáticas estava errada (frase francesa curta, "difficile à maîtriser"). A correção dessa causa entra depois da medição e não conta no resultado. Faltam as notícias e os artigos.
 - 28/12/2026: segunda leitura, com o código de `186029b`: 32 falsos em 350 (9,1%), e 1 correção automática errada em 9; reprovou. As causas foram corrigidas depois da medida.
 - 28/12/2026: CI manual [#201](https://github.com/Soturine/VozNativa/actions/runs/52307152584) sobre `32270e5`: 8 de 8. Suíte local: 2.477 passaram, 4 puladas, nenhuma falha.
+- 28/12/2026: PR #78 integrado em `88a6030`; tag e pre-release `v0.79.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.80 continua em `evolution/v0.80`.
