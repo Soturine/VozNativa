@@ -54,10 +54,11 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.62/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
 | H3 | P2 | conversa, DF e vocabulário de 1932 a 1993 | BLOCKED (fonte) | [SOURCES](../v0.54/SOURCES.md) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #190 8/8; PR #68; merge `3fe30ba`; tag e pre-release `v0.69.0rc1` |
 
 ## Log
 
 - 27/12/2026: rodada aberta, empilhada sobre a v0.68, com outra ideia para a falta de acento.
 - 27/12/2026: qualificação: 3.162 formas aplicadas, nenhuma reprovada fora de citação; o tempo do `diagnose` subiu 4,1%.
 - 27/12/2026: CI manual [#190](https://github.com/Soturine/VozNativa/actions/runs/52206944347) sobre `9bb5337`: 8 de 8. Suíte local: 2.381 passaram, 4 puladas, nenhuma falha.
+- 27/12/2026: PR #68 integrado em `3fe30ba`; tag e pre-release `v0.69.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.70 continua em `evolution/v0.70`.
