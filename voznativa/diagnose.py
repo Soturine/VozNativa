@@ -110,7 +110,7 @@ _ACRONYM_DEF = re.compile(r"([A-ZÁÉÍÓÚÂÊÔÃÕÇ][\w ÁÉÍÓÚÂÊÔÃÕ
 LEGIT_REPEATS = {"bem", "muito", "pouco", "corre", "pisca", "quase", "agora", "não", "nao", "sim", "já", "ja",
                  "logo", "devagar", "bate", "pega", "lambe", "puxa", "mata", "quebra", "tão", "tao", "mais",
                  "se",          # "se se deixar" (conjunction + reflexive)
-                 "bla", "blá", "ai", "ok", "ha", "há", "he", "hum", "oi", "ei", "tchau", "bora", "pois", "tá", "ta"}
+                 "bla", "blá", "ai", "ok", "ha", "há", "he", "hum", "oi", "ei", "tchau", "bora", "pois", "tá", "ta", "chega"}
 
 
 _EXPANSION_STOP = {"pelo", "pela", "pelos", "pelas", "de", "da", "do", "das", "dos", "e", "a", "o", "as", "os", "em", "na", "no", "nas", "nos", "por",
@@ -155,12 +155,18 @@ def _is_plain_definition(expansion: str, acronym: str) -> bool:
     return len(words) <= len(acronym) + 1 and all(fold(w)[0] in acronym.lower() for w in words)
 
 
+def _in_another_language(expansion: str) -> bool:
+    """v0.76: "Fonds monétaire international (FMI)" is no second meaning of the letters."""
+    words = [w for w in re.findall(r"[^\W\d_]{4,}", expansion.lower())]
+    return bool(words) and 2 * sum(oldspelling.is_current(w) for w in words) < len(words)
+
+
 def _different_things(expansions: set[str], acronym: str) -> bool:
     """v0.71 (ten warnings on published texts, ten wrong): whether two expansions name different things. An accent, a plural or
     one more word does not: "Partido dos Trabalhadores" and "Partidos dos Trabalhadores", "Liga (Moçambicana) dos Direitos Humanos"."""
     from .text import fold
     expansions = {re.sub(r"sec[cç]([aã]o|[oõ]es)", r"seç\1", e) for e in expansions}                  # "Secção" and "Seção"
-    stems = [{fold(w)[:5] for w in e.split() if len(w) > 2} for e in expansions if _is_plain_definition(e, acronym)]
+    stems = [{fold(w)[:5] for w in e.split() if len(w) > 2} for e in expansions if _is_plain_definition(e, acronym) and not _in_another_language(e)]
     return any(not a <= b and not b <= a for i, a in enumerate(stems) for b in stems[i + 1:])
 
 
@@ -224,10 +230,13 @@ def _kept_in_quotations(text: str, found: list[dict]) -> list[dict]:
 _TABLE_NOTE = re.compile(r"\s*(?:M[ée]dias?|Valores|Letras)\b.*\b(?:seguid[ao]s?|iguais|diferem?)\b|\s*(?:Fonte|Notas?|Legenda|Org\.)\s*[:“]", re.I | re.S)
 
 
+_KEY_OF_LETTERS = re.compile(r"[A-Z][\w-]{1,7}: [^;:.]+; [A-Z][\w-]{1,7}: ")           # v0.76: "TC: tomografia; RM: ressonância"
+
+
 def _is_a_label(sentence: str) -> bool:
     """v0.71: a caption, a key or the note of a table, which each figure repeats on purpose: no verb, or only what the symbols mean."""
     from .morph import verbs
-    if sentence.count(" = ") > 1 or _TABLE_NOTE.match(sentence):
+    if sentence.count(" = ") > 1 or sentence.rstrip().endswith("/") or _KEY_OF_LETTERS.match(sentence) or _TABLE_NOTE.match(sentence):
         return True
     if any(not _NOT_THE_VERB.search(v.form.lower()) for v in verbs(sentence)):
         return False
