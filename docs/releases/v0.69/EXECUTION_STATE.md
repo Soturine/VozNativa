@@ -60,3 +60,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 27/12/2026: rodada aberta, empilhada sobre a v0.68, com outra ideia para a falta de acento.
 - 27/12/2026: qualificação: 3.162 formas aplicadas, nenhuma reprovada fora de citação; o tempo do `diagnose` subiu 4,1%.
+- 27/12/2026: CI manual [#190](https://github.com/Soturine/VozNativa/actions/runs/52206944347) sobre `9bb5337`: 8 de 8. Suíte local: 2.381 passaram, 4 puladas, nenhuma falha.
