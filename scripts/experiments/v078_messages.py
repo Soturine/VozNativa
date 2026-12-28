@@ -21,6 +21,7 @@ import re
 import sys
 import time
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 import zlib
@@ -79,19 +80,29 @@ def collect(split: str, folder: Path, skip: list[Path]) -> None:
         print(name, len(rows))
 
 
+def _ask(url: str) -> dict:
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "corpus-research-client/1.0"}), timeout=60) as answer:
+                return json.load(answer)
+        except urllib.error.HTTPError as error:                 # wait as told, or longer each time
+            if error.code not in (429, 503) or attempt == 5:
+                raise
+            time.sleep(int(error.headers.get("Retry-After") or 0) or 20 * 2 ** attempt)
+    raise AssertionError
+
+
 def foreign(folder: Path, each: int = 250) -> None:
     out = []
     for language in _LANGUAGES:
         kept = []
         while len(kept) < each:
             query = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "random", "grnnamespace": 0, "grnlimit": 20, "prop": "extracts", "exintro": 1, "explaintext": 1, "exlimit": 20})
-            request = urllib.request.Request(f"https://{language}.wikipedia.org/w/api.php?{query}", headers={"User-Agent": "corpus-research-client/1.0"})
-            with urllib.request.urlopen(request, timeout=60) as answer:
-                got = json.load(answer)
+            got = _ask(f"https://{language}.wikipedia.org/w/api.php?{query}")
             for page in got.get("query", {}).get("pages", {}).values():
                 lines = [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ú])", page.get("extract") or "")]
                 kept += [{"id": f"{language}:{page['pageid']}", "text": s} for s in lines if _SHORT.fullmatch(s) and 3 <= len(s.split()) <= 12][:3]
-            time.sleep(1)
+            time.sleep(5)
         out += kept[:each]
         print(language, len(kept[:each]), flush=True)
     folder.mkdir(parents=True, exist_ok=True)
