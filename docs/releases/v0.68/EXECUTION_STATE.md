@@ -22,7 +22,7 @@
 
 ## Onde parou (27/12/2026)
 
-Regras no programa e [plano](PLAN.md) congelado. **Próximo passo:** `v068_nearwords.py collect --split conf`, medir com a v0.66 e a v0.68, sortear e ler.
+A primeira tentativa passou em cinco tipos e reprovou em três ([resultado](PLAN.md#resultado-da-primeira-tentativa-cinco-tipos-passaram-três-reprovaram-um-saiu)). As regras foram corrigidas e a segunda tentativa está congelada. **Próximo passo:** `v068_nearwords.py collect --split second`, medir com a v0.66 e a v0.68, sortear e ler.
 
 ## Estados
 
@@ -59,3 +59,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 ## Log
 
 - 27/12/2026: rodada aberta, empilhada sobre a v0.66. O código da v0.67 ficou de fora.
+- 27/12/2026: primeira conferência, 361 achados lidos. `verb_first`, `number_noun` e `subject_comma` erraram de 11% a 14%; `gram_gender` não apareceu e saiu.

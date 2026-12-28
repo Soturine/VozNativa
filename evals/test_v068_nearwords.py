@@ -28,10 +28,11 @@ FOUND = {                                                                # sente
     "Comprei dois pão na esquina.": ("number_noun", "dois pão", "dois pães"),
     "Três menino correram.": ("number_noun", "Três menino", "Três meninos"),
     "Eles próprio pintaram o muro.": ("number_noun", "próprio", "próprios"),
+    "O barco chegou em quatro lugar.": ("number_noun", "quatro lugar", None),
     "O bilhete veio para eu.": ("pronoun_case", "eu", "mim"),
-    "Pedi duzentas gramas de queijo.": ("gram_gender", "duzentas", "duzentos"),
-    "Saímos ao meio-dia e meio.": ("gram_gender", "meio", "meia"),
-    "O alface murchou na geladeira.": ("gram_gender", "O", "A"),
+    "Precisei de algumas ajuda na mudança.": ("number_noun", "algumas ajuda", None),
+    "Senão me engano, a feira é hoje.": ("connective", "Senão", "Se não"),
+    "O forno da vila, foi aceso cedo.": ("subject_comma", ",", ""),
     "Já é duas horas da tarde.": ("hour_verb", "é", "são"),
     "São uma hora da tarde.": ("hour_verb", "São", "É"),
     "Se ele vim cedo, almoçamos juntos.": ("future_subjunctive", "vim", "vier"),
@@ -47,6 +48,13 @@ RIGHT = (
     "Vieram dois homens e eu.", "Para eu sair, falta a chave.", "Por eu ser alto, bati a cabeça.", "O jogo é às duas horas.", "A viagem é duas horas mais longa.", "O posto é 24 horas.",
     "Eu vim cedo.", "Quando vim, ele já tinha saído.", "A partir de hoje, foi tudo diferente.", "A seu pedido, foi feita a troca.", "O dono, no entanto, chegou cedo.",
     "O artigo no entanto, foi aceito.", "A meu ver, é tarde.", "Um dia, foi ao mercado.", "Todo dia, tem feira.", "Maria, foi você?", "Tem, eu acho, que esperar.",
+    # what the first conference showed
+    "O grupo fez um concerto no telhado do museu.", "O tráfico de carros roubados cresceu.", "Só falta os donos das duas lojas assinarem o papel.", "A praça só surgiu dois séculos depois.",
+    "O vizinho contou o que aconteceu as crianças.", "Ele fez cinco pole positions.", "A loja vende três áudio livros.", "A obra da fase dois ano 2035 atrasou.", "Vamos ficar com dois visto que são baratos.",
+    "Achei dois subespécie no jardim.",
+    "Ele joga duas visual novels.", "O livro é considerado por muitos fundamental.", "A bola de três decisiva caiu.", "Foram dois naquele ano.", "O disco entrou no top dez britânico.", "Ela foi duas vencedor do prêmio.",
+    "Exibido na seção de Cinema Mundial do festival.", "Esta incorreto, é outro modelo.", "A alguns padeiros, foi oferecido um forno.", "A dada altura, saiu o ônibus.", "A priori, tem sentido.",
+    "As ruas da vila, foram encontrados três gatos.", "Sua receita é importante, que tal um livro?", "Não é porque você acha, que não é assim.",
 )
 
 
@@ -76,11 +84,12 @@ class NearWords(unittest.TestCase):
         for text, (kind, _, fix) in FOUND.items():
             with self.subTest(text):
                 d = next(d for d in diagnose(text)["diagnostics"] if d["type"] == kind)
-                self.assertNotEqual("fail", compare(text, text[:d["start"]] + fix + text[d["end"]:])["status"])
+                self.assertNotEqual("fail", compare(text, text[:d["start"]] + (fix if fix is not None else text[d["start"]:d["end"]]) + text[d["end"]:])["status"])
 
     def test_compare_reads_both_spellings_of_a_connective_alike(self):
         for wrong, right in (("O plano parou, haja visto que faltou verba.", "O plano parou, haja vista que faltou verba."),
                              ("O plano parou, haja visto o corte.", "O plano parou, haja vista o corte."),
+                             ("Senão me engano, a feira é hoje.", "Se não me engano, a feira é hoje."),
                              ("Senão houver verba, a obra para.", "Se não houver verba, a obra para.")):
             with self.subTest(wrong):
                 self.assertNotEqual("fail", compare(wrong, right)["status"])

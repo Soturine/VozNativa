@@ -112,7 +112,7 @@ _GRAMMAR_TYPES = ("plural_agreement", "impersonal_fazer", "existential_haver", "
                   "future_subjunctive", "short_participle", "meio_adverb", "needed_agreement", "impersonal_se", "cujo_article", "entre_mim", "ago_twice", "word_division", "word_form",
                   "singular_accent", "hour_crase", "crase_aquele", "male_crase", "why_form", "onde_aonde", "verb_government", "attached_agreement", "look_alike", "participle_number",
                   # v0.68
-                  "near_word", "connective", "haver_modal", "verb_first", "number_noun", "pronoun_case", "gram_gender", "hour_verb", "subject_comma")
+                  "near_word", "connective", "haver_modal", "verb_first", "number_noun", "pronoun_case", "hour_verb", "subject_comma")
 
 
 # v0.11 (second addendum): a finding does not oblige an edit by itself. Only an objective invariant is

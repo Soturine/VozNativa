@@ -47,7 +47,7 @@ STATUSES = ("ERROR_CONFIRMED", "ACCEPTABLE_VARIANT", "STYLE_PREFERENCE", "CONTEX
 # Grammar types that the knowledge registry describes as legitimate variants in informal registers.
 VARIANT_IN_INFORMAL = frozenset({"plural_agreement", "existential_haver", "impersonal_fazer", "para_mim_infinitive",
                                  "ter_existential", "nos_agreement", "verb_agreement", "number_clash", "passive_agreement",
-                                 "participle_number", "needed_agreement", "verb_government", "ago_twice", "haver_modal", "verb_first", "number_noun", "gram_gender", "hour_verb", "pronoun_case"})
+                                 "participle_number", "needed_agreement", "verb_government", "ago_twice", "haver_modal", "verb_first", "number_noun", "hour_verb", "pronoun_case"})
 
 
 # v0.11 (V011-GAP-13, maintainer decision): the register is three-valued. Registers the router knows as formal

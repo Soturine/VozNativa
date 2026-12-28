@@ -62,6 +62,36 @@ Depois deste commit, `v068_nearwords.py collect --split conf` percorre as págin
 
 Um achado é errado quando a frase estava certa ou quando a forma oferecida não serve ali. Trecho em outra língua ou citado conta como errado se a regra o acusa e a frase estava certa na língua dela. Nome de campo de ficha acusado conta como errado.
 
+## Resultado da primeira tentativa: cinco tipos passaram, três reprovaram, um saiu
+
+13.621 parágrafos novos. Li 361 achados.
+
+| Tipo | Errados | | Resultado |
+|---|---|---|---|
+| `connective` | 0 de 80 | 0% | passa |
+| `haver_modal` | 0 de 36 | 0% | passa |
+| `near_word` | 5 de 54 | 9% | passa |
+| `subject_comma` | 9 de 80 | **11%** | **reprova** |
+| `number_noun` | 10 de 80 | **12,5%** | **reprova** |
+| `verb_first` | 4 de 29 | **14%** | **reprova** |
+| `pronoun_case`, `hour_verb` | 0 de 1 cada | — | passam pelo critério 2, com medida mínima |
+| `gram_gender` | nenhum achado | — | sai |
+
+Nenhum achado anterior sumiu. Das 1.063 formas aplicadas, o `compare` reprovou duas fora de citação: "senão me engano", que ele não lia como "se não me engano", e "dois visto que", em que o achado já era errado. O critério 3 também não passou.
+
+### Segunda tentativa, congelada antes de colher os textos novos
+
+Li também os outros 655 achados da primeira coleta, que passa a ser texto de desenvolvimento. O que mudou:
+
+- **`verb_first`** cala diante de infinitivo ("só falta os donos assinarem"), de "depois" ("só ocorreu dois anos depois") e de "o que aconteceu as empresas", em que falta a crase, não o plural.
+- **`number_noun`** cala quando o número pertence à palavra anterior ("fase dois ano 2035", "top dez britânico"), quando a palavra seguinte é estrangeira ("cinco pole positions") e em "considerado por muitos fundamental". Em "chegou em quatro lugar" o aviso diz que o ordinal é "quarto".
+- **`subject_comma`** cala quando o particípio não concorda com o suposto sujeito ("as ruas da vila, foram encontrados três gatos") e quando a frase abre com preposição ("a alguns padeiros, foi oferecido", "a priori").
+- **`near_word`** cala em "concerto no telhado" e "tráfico de carros roubados".
+- O `compare` lê "senão me engano" como "se não me engano".
+- `gram_gender` saiu do programa.
+
+Os textos novos são as páginas ímpares dos mesmos arquivos (`--split second`), fora as que alguma rodada já guardou, a primeira coleta inclusive. Leio até 40 achados de cada tipo e fonte, de todos os tipos. **Os critérios não mudam**, e um tipo que passou na primeira e reprovar nesta também sai. Para o critério 3, contam as formas das duas metades, aplicadas com o programa corrigido: na segunda metade, que ninguém leu, tem de ser zero.
+
 ## O que isso não prova
 
 - Quem leu os achados foi o agente que escreveu as regras; não houve revisão de outra pessoa.

@@ -75,7 +75,6 @@ Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o 
 | `verb_first` | Falta dois parafusos na mesa. | suggest | suggest | suggest | preserve |
 | `number_noun` | Comprei dois pão na esquina. | suggest | suggest | suggest | preserve |
 | `pronoun_case` | O bilhete veio para eu. | suggest | suggest | suggest | preserve |
-| `gram_gender` | Pedi duzentas gramas de queijo. | suggest | suggest | suggest | preserve |
 | `hour_verb` | Já é duas horas da tarde. | suggest | suggest | suggest | preserve |
 | `subject_comma` | O dono da padaria, chegou cedo. | suggest | suggest | suggest | preserve |
 | `nos_agreement` | No fim, nós vai para casa. | suggest | suggest | suggest | preserve |
