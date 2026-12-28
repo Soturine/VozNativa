@@ -22,7 +22,7 @@
 
 ## Onde parou (27/12/2026)
 
-Os dois tipos passaram na conferência ([resultado](PLAN.md#resultado-os-dois-tipos-passaram)). **Próximo passo:** esperar a v0.66 e a v0.68, trazer a `main` para cá e fazer a qualificação final (E1).
+Os dois tipos passaram na conferência ([resultado](PLAN.md#resultado-os-dois-tipos-passaram)). **Próximo passo:** a qualificação final (E1).
 
 ## Estados
 
@@ -32,12 +32,12 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
-| N35 | P1 | "bom censo", "a medida que", "devem haver", "falta dois dias", "dois pão" | EM ANDAMENTO | [v0.68](../v0.68/PLAN.md) |
-| N34 | P1 | "a policia chegou", "voce", "votacao"; "excessão", "atravez" | EM ANDAMENTO: falhou duas vezes na [v0.67](../v0.67/PLAN.md); volta com outra ideia | [PLAN.md](PLAN.md) |
+| N35 | P1 | "bom censo", "a medida que", "devem haver", "falta dois dias", "dois pão" | DONE, como sugestão | [v0.68](../v0.68/PLAN.md) |
+| N34 | P1 | "a policia chegou", "voce", "votacao"; "excessão", "atravez" | DONE, como sugestão, só em texto corrido | [PLAN.md](PLAN.md#resultado-os-dois-tipos-passaram) |
 | N18 | P1 | número do original no lugar de outro, placar inclusive, passa sem aviso | DONE | [v0.61](../v0.61/PLAN.md) |
-| N33 | P1 | "se ele propor", "tinha chego", "tratam-se de", "cujo o", "ela têm", "das 8h as 18h", "mandato de prisão" e outras formas de livro escolar | EM ANDAMENTO | [v0.66](../v0.66/PLAN.md) |
+| N33 | P1 | "se ele propor", "tinha chego", "tratam-se de", "cujo o", "ela têm", "das 8h as 18h", "mandato de prisão" e outras formas de livro escolar | DONE, como sugestão | [v0.66](../v0.66/PLAN.md) |
 | N31 | P1 | "esta sendo", "mais ele não veio", "não e verdade", "tem haver com", "trás resultados", "os documentos está"; "tem" por "têm" com o sujeito longe | DONE, como sugestão | [v0.65](../v0.65/PLAN.md#resultado-da-segunda-tentativa-oito-tipos-passaram-um-saiu) |
-| N32 | P2 | "foram realizado", "foi feita duas reuniões": o particípio sem o plural | EM ANDAMENTO, segunda versão da regra | [v0.66](../v0.66/PLAN.md) |
+| N32 | P2 | "foram realizado", "foi feita duas reuniões": o particípio sem o plural | DONE, como sugestão | [v0.66](../v0.66/PLAN.md) |
 | N30 | P1 | "ainda sim", "existe a séculos", "graças as", "os alunos tem", "pelo metais", "destaca-se as obras", "foi realizado a venda", "de das" | DONE, como sugestão | [PLAN.md](../v0.64/PLAN.md#resultado-da-segunda-tentativa-passou) |
 | N28 | P1 | texto reprovado por um valor que o original tem, escrito de outro jeito | DONE | [v0.63](../v0.63/PLAN.md#resultado-da-segunda-tentativa-passou) |
 | N29 | P2 | o mesmo com nome ou citação: "Moscou" para "Moscow", fala traduzida, "ONGs" para "organizações" | tentado e recusado: libera poucos textos, e metade dos órgãos trocados deixaria de reprovar | [PLAN.md](../v0.63/PLAN.md#o-que-foi-medido-e-recusado) |
@@ -59,3 +59,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 ## Log
 
 - 27/12/2026: rodada aberta, empilhada sobre a v0.68, com outra ideia para a falta de acento.
+- 27/12/2026: qualificação: 3.162 formas aplicadas, nenhuma reprovada fora de citação; o tempo do `diagnose` subiu 4,1%.
