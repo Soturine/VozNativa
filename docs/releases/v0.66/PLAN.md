@@ -154,6 +154,21 @@ Nenhum achado anterior sumiu. Das formas aplicadas, o `compare` reprovou uma for
 
 **Quarta medida**, igual à terceira, em outros textos: os artigos 2880805 a 6524908 (`--split forms2`). O critério não muda.
 
+**Resultado da quarta medida: passou**
+
+Em 2.921 parágrafos, apliquei as 2.951 formas que as regras oferecem. O `compare` reprovou 92, todas dentro de citação, onde ele deve reprovar mesmo. Fora de citação, nenhuma.
+
+### Qualificação
+
+| critério | limite | resultado |
+|---|---|---|
+| 1. achados errados, por tipo | 10% | o pior dos 17 que ficam tem 8% |
+| 2. tipo com menos de dez achados | todos certos | `entre_mim` (7) e `short_participle` (3) |
+| 3. forma oferecida que faz o `compare` reprovar, fora de citação | zero | uma na segunda conferência e duas na terceira medida, corrigidas; **zero** na quarta, em textos novos |
+| 4. achado da versão anterior que some | zero | zero |
+| 5. tempo do `diagnose` | +5% | +4,5% (mediana de seis medidas) |
+| 6. suíte inteira; nada corrigido sozinho | — | passa |
+
 ## O que isso não prova
 
 - Quem leu os achados foi o agente que escreveu as regras; não houve revisão de outra pessoa.
