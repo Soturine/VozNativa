@@ -163,8 +163,8 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | `hour_verb` | 1 de 1: medida muito pequena | não medido | [v0.68](../releases/v0.68/PLAN.md) |
 | `missing_accent` | 195 de 200 | 106 de 150 | [v0.69](../releases/v0.69/PLAN.md) |
 | `misspelling` | 128 de 133; palavras acrescentadas na v0.75, 58 de 58 | 91 de 150 | [v0.69](../releases/v0.69/PLAN.md) |
-| `pronoun_place` | 80 de 80 | não medido | [v0.70](../releases/v0.70/PLAN.md) |
-| `subject_comma` | 46 de 46 | 104 de 150 na versão da v0.68, mais larga | [v0.70](../releases/v0.70/PLAN.md) |
+| `pronoun_place` | 80 de 80 | 115 de 150 | [v0.70](../releases/v0.70/PLAN.md), [AUDIT](../releases/v0.70/AUDIT.md) |
+| `subject_comma` | 46 de 46 | 94 de 150 | [v0.70](../releases/v0.70/PLAN.md), [AUDIT](../releases/v0.70/AUDIT.md) |
 | `old_hyphen` | 79 de 80 | não medido | [v0.70](../releases/v0.70/PLAN.md) |
 | `written_apart` | 78 de 80 | não medido | [v0.70](../releases/v0.70/PLAN.md) |
 | `subject_verb` | 10 de 11 | não medido | [v0.70](../releases/v0.70/PLAN.md) |
@@ -179,10 +179,10 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | `long_participle` | 42 de 44 | 55 de 56 | [v0.74](../releases/v0.74/PLAN.md) |
 | `tampouco` | 16 de 17 | 18 de 34 | [v0.74](../releases/v0.74/PLAN.md) |
 | `distance_a` | 16 de 16 | não medido | [v0.74](../releases/v0.74/PLAN.md) |
-| `owner_number` | 100 de 101 | não medido | [v0.75](../releases/v0.75/PLAN.md) |
-| `subjunctive` | 60 de 63 | não medido | [v0.75](../releases/v0.75/PLAN.md) |
+| `owner_number` | 100 de 101 | 126 de 150 | [v0.75](../releases/v0.75/PLAN.md), [AUDIT](../releases/v0.75/AUDIT.md) |
+| `subjunctive` | 60 de 63 | 44 de 44 | [v0.75](../releases/v0.75/PLAN.md), [AUDIT](../releases/v0.75/AUDIT.md) |
 | `thousand_gender` | 35 de 36 | não medido | [v0.75](../releases/v0.75/PLAN.md) |
-| `bastante_plural` | 24 de 25 | não medido | [v0.75](../releases/v0.75/PLAN.md) |
+| `bastante_plural` | 24 de 25 | 55 de 85 | [v0.75](../releases/v0.75/PLAN.md), [AUDIT](../releases/v0.75/AUDIT.md) |
 | `number_clash` | 76 de 80; em textos inteiros, **12 de 14**: por isso é nota | 137 de 150 | [v0.64](../releases/v0.64/AUDIT.md), [v0.71](../releases/v0.71/PLAN.md) |
 | `passive_agreement` | 29 de 31 | 24 de 27 | [v0.64](../releases/v0.64/AUDIT.md) |
 | `participle_gender` | 35 de 36 | 18 de 18 | [v0.64](../releases/v0.64/AUDIT.md) |
