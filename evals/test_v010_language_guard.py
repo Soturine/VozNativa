@@ -50,8 +50,8 @@ class LanguageGuard(unittest.TestCase):
         kinds = {d["type"] for d in diagnose(PORTUGUESE_WITH_TERMS, route(PORTUGUESE_WITH_TERMS, genre="technical"))
                  ["diagnostics"]}
         self.assertIn("plural_agreement", kinds)
-        self.assertEqual(plan(PORTUGUESE_WITH_TERMS, route(PORTUGUESE_WITH_TERMS, genre="technical"))["decision"],
-                         "edit")
+        wrong = PORTUGUESE_WITH_TERMS + " Houveram falhas na entrega."                # v0.71: the lost plural is a note, and asks for no edit
+        self.assertEqual(plan(wrong, route(wrong, genre="technical"))["decision"], "edit")
 
     def test_control_a_requested_destination_still_transforms(self):
         p = plan(ENGLISH, route(ENGLISH, genre="whatsapp"))

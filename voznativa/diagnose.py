@@ -34,6 +34,7 @@ import unicodedata
 from functools import lru_cache
 from pathlib import Path
 
+from .oldspelling import _is_known
 from . import commas, forms, hyphens, mixups, nearwords, oldspelling, placement, slips, spelling
 
 SCHEMA_VERSION = 2   # v0.10 CP4: every diagnostic also has ``status`` and ``recommend_edit``
@@ -111,7 +112,7 @@ LEGIT_REPEATS = {"bem", "muito", "pouco", "corre", "pisca", "quase", "agora", "n
                  "bla", "blá", "ai", "ok", "ha", "há", "he", "hum", "oi", "ei", "tchau", "bora", "pois", "tá", "ta"}
 
 
-_EXPANSION_STOP = {"de", "da", "do", "das", "dos", "e", "a", "o", "as", "os", "em", "na", "no", "nas", "nos", "por",
+_EXPANSION_STOP = {"pelo", "pela", "pelos", "pelas", "de", "da", "do", "das", "dos", "e", "a", "o", "as", "os", "em", "na", "no", "nas", "nos", "por",
                    "para", "via", "com", "the", "of", "and", "for", "to", "in", "on"}
 
 
@@ -144,6 +145,22 @@ def _expansion(words: str, acronym: str) -> str | None:
         if parts and _prefix_spelling(fold(acronym.lower()), parts):
             return " ".join(p for p in parts if p not in _EXPANSION_STOP) or None
     return None
+
+
+def _is_plain_definition(expansion: str, acronym: str) -> bool:
+    """v0.71: every word of the expansion gives a letter of the acronym. "Parlamento Juvenil de Moçambique (PJ)" says more than the acronym."""
+    from .text import fold
+    words = expansion.split()
+    return len(words) <= len(acronym) + 1 and all(fold(w)[0] in acronym.lower() for w in words)
+
+
+def _different_things(expansions: set[str], acronym: str) -> bool:
+    """v0.71 (ten warnings on published texts, ten wrong): whether two expansions name different things. An accent, a plural or
+    one more word does not: "Partido dos Trabalhadores" and "Partidos dos Trabalhadores", "Liga (Moçambicana) dos Direitos Humanos"."""
+    from .text import fold
+    expansions = {re.sub(r"sec[cç]([aã]o|[oõ]es)", r"seç\1", e) for e in expansions}                  # "Secção" and "Seção"
+    stems = [{fold(w)[:5] for w in e.split() if len(w) > 2} for e in expansions if _is_plain_definition(e, acronym)]
+    return any(not a <= b and not b <= a for i, a in enumerate(stems) for b in stems[i + 1:])
 
 
 def _prefix_spelling(acronym: str, parts: list[str]) -> bool:
@@ -203,6 +220,38 @@ def _kept_in_quotations(text: str, found: list[dict]) -> list[dict]:
     return [_left_as_quoted(d) if (d["class"] == "formal_error" or d["action"] == "suggest" and d.get("fix")) and any(a <= d["start"] < b for a, b in quoted) else d for d in found]
 
 
+_TABLE_NOTE = re.compile(r"\s*(?:M[ée]dias?|Valores|Letras)\b.*\b(?:seguid[ao]s?|iguais|diferem?)\b|\s*(?:Fonte|Notas?|Legenda|Org\.)\s*[:“]", re.I | re.S)
+
+
+def _is_a_label(sentence: str) -> bool:
+    """v0.71: a caption, a key or the note of a table, which each figure repeats on purpose: no verb, or only what the symbols mean."""
+    from .morph import verbs
+    if sentence.count(" = ") > 1 or _TABLE_NOTE.match(sentence):
+        return True
+    if any(not _NOT_THE_VERB.search(v.form.lower()) for v in verbs(sentence)):
+        return False
+    words = re.findall(r"\w+", sentence)
+    return not any(len(w) > 4 and w.islower() and w.isascii() and w in _plurals()["verbs"] and before.lower() not in _DETERMINERS_AND_OF for before, w in zip(words, words[1:]))
+
+
+# "ausência" and "columela": the imperfect in -ia has no other accent, and nobody writes "vós" in a caption
+_NOT_THE_VERB = re.compile(r"[áéíóúâêô]\w*ia$|is$")
+_DETERMINERS_AND_OF = frozenset("o a os as um uma de do da dos das em no na nos nas ao à aos às por pelo pela com sem para e seu sua este esta esse essa".split())
+
+
+def _inside_a_quotation(text: str, at: int) -> bool:
+    """Between quotation marks, single ones too, or in a quotation that runs over paragraphs."""
+    from .spans import across_paragraphs, quotations
+    return any(a <= at < b for a, b in (*quotations(text), *across_paragraphs(text))) or bool(_SINGLE_OPEN.search(text[max(0, at - 900):at]))
+
+
+_SINGLE_OPEN = re.compile(r"(?<![^\W_])‘(?:[^‘’\n]|(?<=[^\W_])’(?=[^\W_]))*$")
+
+# v0.71, second try: of 69 repetitions in published texts, the useful ones had 18 words or more. The short ones were captions, refrains, the name of who
+# speaks and the notice that closes every page of a site; side by side, any length is a slip, and three sentences away ten words are enough
+_LONG_ENOUGH = 18
+
+
 def _left_as_quoted(d: dict) -> dict:
     return {**d, "class": "possible_contextual_error", "confidence": "medium", "action": "suggest",
             "message": d["message"] + " (inside a quotation: it stays as quoted unless a person decides)"}
@@ -212,12 +261,31 @@ def _bare_letters(word: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFD", word.lower()) if c.isalnum())
 
 
-def _beside_a_doubled_word(found: list[dict]) -> list[dict]:
+def _of_no_dictionary(word: str) -> bool:
+    """v0.71: "bunga bunga", "toc toc", "wakka wakka": said twice by name or by sound, unless another rule knows the word ("menas menas")."""
+    return len(word) > 1 and not oldspelling.is_current(word.lower()) and word.lower() not in spelling._accented()
+
+
+def _beside_a_doubled_word(found: list[dict], text: str = "") -> list[dict]:
     """v0.35: a doubled word waits for a person, so no other fix may touch it: "à à partir" came out as "à a partir"."""
+    def ahead(d: dict) -> str:                                  # v0.71: "a ideia do do it yourself"
+        return text[d["end"]:d["end"] + 5]
+    found = [d for d in found if not (d["type"] == "repeated_word" and d["severity"] == "minor" and (_of_no_dictionary(d["text"].split()[0]) or re.match(r"\s+it\b", ahead(d)))
+                                      and not any(o is not d and o["start"] < d["end"] and d["start"] < o["end"] for o in found))]
     held = [(d["start"], d["end"]) for d in found if d["type"] == "repeated_word"]
     return [{**d, "class": "possible_contextual_error", "confidence": "medium", "action": "suggest",
              "message": d["message"] + " (on a doubled word: a person decides about both)"}
             if d["action"] == "auto_fix" and any(d["start"] < b and a < d["end"] for a, b in held) else d for d in found]
+
+
+# v0.71: on texts somebody had revised these were wrong in 10 of 24, 2 of 14 and 6 of 8 (docs/releases/v0.71/PLAN.md)
+_NOTES = frozenset({"plural_agreement", "number_clash", "repeated_sentence"})
+
+
+def _only_a_note(d: dict) -> dict:
+    """A place to look at, with no form offered and nothing changed by itself."""
+    return {**{k: v for k, v in d.items() if k != "fix"}, "class": "possible_contextual_error", "severity": "info", "confidence": "low", "action": "suggest",
+            "message": d["message"] + "; a note only: this check is often wrong on revised text"}
 
 
 def _artistic(context: dict | None, text: str) -> bool:
@@ -270,9 +338,14 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
         # v0.20 M4 (seventh conference set, "os telefones e e-mails"): the second word starts a hyphenated compound
         # ("e-mails", "pré-escola"), so it is a different word; the auto-fix would delete the conjunction
         compound = text[m.end():m.end() + 1] == "-"
+        # v0.71: a subspecies ("A. sexdens sexdens"), the letter of a list ("integral; e e) percepções"), a name between quotation marks ("cação rola rola")
+        ahead = text[m.end():m.end() + 1]
+        named = (content and (re.search(r"(?<!\w)[A-Z]\.\s*$", text[:m.start()]) or ahead in ("”", '"', "»") and re.search(r"[“\"«][^”\"»\n]{0,25}$", text[:m.start()]))
+                 or len(word) == 1 and (ahead == ")" or re.search(r"\d\s*$", text[:m.start()]) and re.match(r"\s*\d", text[m.end():]))      # "Figuras 1 e e 1f"
+                 or word == "sapiens")
         spoken = word == "que" and (artistic or informal or _BEFORE_SPOKEN_QUE.search(text[:m.start()])
                                     or re.match(r"[^.!?…\n]*\?", text[m.end():]))
-        if (word in LEGIT_REPEATS or spoken or symbol or label or name_follows or symbol_before or name_in_bracket or run or compound
+        if (word in LEGIT_REPEATS or spoken or symbol or label or name_follows or symbol_before or name_in_bracket or named or run or compound
                 or (m.group(1)[:1].isupper() and second[:1].isupper())):
             # reduplicated names ("Dee Dee", "Boutros Boutros-Ghali"), grammatical pairs, symbols ("x x")
             continue
@@ -309,22 +382,41 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
             continue
         defs.setdefault(m.group(2), set()).add(expansion)
         positions.setdefault(m.group(2), (m.start(), m.end()))
+    if any(len(expansions) > 1 for expansions in defs.values()):        # v0.71: the name in the French quotation is no second definition
+        from .ptbr import foreign_passages
+        abroad = [(p["start"], p["end"]) for p in foreign_passages(text)]
+        for m in _ACRONYM_DEF.finditer(text) if abroad else ():
+            if any(a <= m.start() < b for a, b in abroad) and len(defs.get(m.group(2), ())) > 1:
+                defs[m.group(2)].discard(_expansion(m.group(1), m.group(2)))
     for acronym, expansions in defs.items():
-        if len(expansions) > 1:
+        if len(expansions) > 1 and _different_things(expansions, acronym):
             start, end = positions[acronym]
             out.append(_d("internal_contradiction", "acronym_redefined", "major", "medium", start, end, acronym,
                           f"{acronym} is introduced with different expansions: {sorted(expansions)}",
                           "terminology", "suggest"))
 
-    seen: dict[str, tuple] = {}
-    for entry in led.entries:
-        key = " ".join(entry.sentence.text.lower().split())
-        if len(key.split()) >= 6 and key in seen:
+    seen: dict[str, int] = {}
+    keys = [" ".join(entry.sentence.text.lower().split()) for entry in led.entries]
+    again = None                    # v0.71: where the passage now being repeated goes on, and its warning: ten sentences in a row are one repetition
+    for n, entry in enumerate(led.entries):
+        key = keys[n]
+        if len(key.split()) >= 6 and key in seen and not _is_a_label(entry.sentence.text):
+            if again and again[:2] == (n, seen[key]):
+                first = again[2]
+                first.update(end=entry.sentence.end, text=text[first["start"]:entry.sentence.end], message="the same passage appears twice")
+                again = (n + 1, seen[key] + 1, first)
+                continue
+            words, at, before = 0, n, seen[key]
+            while at < len(keys) and before < n and keys[at] == keys[before] and words < _LONG_ENOUGH:
+                words, at, before = words + len(keys[at].split()), at + 1, before + 1
+            if words < (10 if n - seen[key] < 4 else _LONG_ENOUGH) and n - seen[key] > 1 and not artistic or not artistic and any(_inside_a_quotation(text, led.entries[k].sentence.start + 1) for k in (n, seen[key])):
+                continue                # a passage and the place where it is quoted again
             cls = "literary_license" if artistic else "possible_contextual_error"
             out.append(_d(cls, "repeated_sentence", "info" if artistic else "minor", "high", entry.sentence.start,
                           entry.sentence.end, entry.sentence.text, "the same sentence appears twice",
                           "none" if artistic else "redundancy", "preserve" if artistic else "suggest"))
-        seen.setdefault(key, (entry.sentence.start, entry.sentence.end))
+            again = (n + 1, seen[key] + 1, out[-1])
+        seen.setdefault(key, n)
 
     time_info = infer_time_of_text(text)
     if time_info["value"] == "pre_reform_orthography":
@@ -339,7 +431,7 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
         out += _grammar(text, informal, artistic, unknown_register)
         foreign = foreign_passages(text) if out else []
         out = [d for d in out if not any(p["start"] <= d["start"] < p["end"] for p in foreign)]
-    out = _kept_in_quotations(text, _beside_a_doubled_word(out))
+    out = [_only_a_note(d) if d["type"] in _NOTES and d["severity"] == "minor" and d["action"] != "preserve" else d for d in _kept_in_quotations(text, _beside_a_doubled_word(out, text))]
     out += _tense_mix(text, artistic)
     grounding = _grounding(text, facts, context)
     out += grounding["diagnostics"]
@@ -556,7 +648,7 @@ _OWED_CLAUSE = re.compile(r"\s+(?:[^\W\d_]+\s+){1,2}[^\W\d_]{2,}(?:aram|eram|ira
 _HOW_MANY = (r"(?:(?:cerca|mais|menos|pouco mais|aproximadamente)\s+(?:de\s+)?)?(?:\d+(?:[.,]\d+)?(?:\s+(?:mil|milhões\s+de|bilhões\s+de))?|uma?|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|doze|quinze|"
              r"vinte|trinta|quarenta|cinquenta|cem|muit[oa]s?|pouc[oa]s?|algu(?:ns|mas)|vári[oa]s|tant[oa]s)")
 _AGO = re.compile(rf"(?<![\w-])(?P<a>a)\s+{_HOW_MANY}\s+(?:anos?|m[eê]s(?:es)?|dias?|semanas?|décadas?|séculos?|milênios?|horas?|minutos?|tempo)\s+atrás\b", re.I)
-_LONG_AGO = re.compile(r"(?<![\w-])(?P<a>a)\s+(?:muito tempo|muitos anos)\b(?!\s+atrás)", re.I)
+_LONG_AGO = re.compile(r"(?<![\w-])(?P<a>a)\s+(?:muito tempo|muitos anos)\b(?!\s+(?:atrás|de\s+(?:pris|cade|recl|dist|dete|trabalho)))", re.I)
 # "em relação a duas semanas atrás", "de 25 a 30 mil anos atrás", "remonta a alguns anos atrás": here "a" is right
 _TO_THEN = re.compile(r"(?:\b(?:relação|comparad[oa]s?|comparação|comparando|compara-se|frente|igual|iguais|semelhantes?|similar(?:es)?|idêntic[oa]s?|equivalentes?|anterior(?:es)?|posterior(?:es)?|inferior(?:es)?|superior(?:es)?|"
                       r"remet\w+|remont\w+|cheg\w+|estimad[oa]s?|datad[oa]s?|volt\w+|retorn\w+|retroced\w+|regress\w+|viaj\w+|recu\w+|lev\w+|refer\w+|pertenc\w+|sobreviv\w+|resist\w+|devido|graças|condenad[oa]s?|daqui|daí|dali|até|e|ou|do que)|\d|%|\b(?:mil|milhões|bilhões|dois|três|quatro|"
@@ -797,7 +889,7 @@ _BARE_CONSTRUCTS = frozenset("caça limpa porta guarda salva para quebra conta l
 _NOT_AFTER_PRONOUN = frozenset("ele ela tudo nada algo logo sim vale merece porém inclusive conforme segundo contudo todavia portanto "
                                "sobretudo acerca convosco conosco vai vou está estava são porque enquanto devido exceto excepto adentro num numa "
                                "parte".split())
-_NO_PLURAL_IN_S = frozenset("media maria sumo homo roma daqui dali acerca art ref".split())
+_NO_PLURAL_IN_S = frozenset("online offline premium top media maria sumo homo roma daqui dali acerca art ref".split())
 # a word the counts do not have is still taken for a noun when its ending is one of a noun of that gender
 _NOUN_SHAPE = {"masculine": re.compile(r"(?:(?<!çã)o|vel|dor)$"), "feminine": re.compile(r"(?:ção|são|[çs]õe|dade|tude|ase|ose|ite|pole)$")}
 
@@ -814,11 +906,18 @@ _VERB_AFTER_PRONOUN = frozenset(
     "vence convence tece torce exerce percorre socorre acolhe escolhe recolhe encolhe tolhe enche preenche".split())
 
 
+_HAS_ASIDE = re.compile(r"\b(?:te(?:m|r|nha|nham|ria|riam|rá|rão|ndo)|têm|tinham?|hav(?:er|ia|iam|eria|eriam))\s*,[^,.;:]{2,40},\s+$", re.I)
+
+
 def _not_a_slip(det: str, previous: str, word: str, ahead: str) -> bool:
     """Whether ``word`` (lower case) after the plural determiner ``det`` is not a noun that lacks its plural: a verb, a word with no
     plural in -s, a cut word. ``previous`` is the word before the determiner and ``ahead`` the rest of the sentence."""
     if word in _NO_PLURAL_IN_S or re.match(r"['’]\w|\s['’]em\b", ahead):
         return True
+    if word in ("zero", "one") or ahead[:1] == "$" or previous in ("o", "a", "do", "da", "no", "na") and det[0] == "s":
+        return True                                                     # v0.71: "das zero horas"; "As one says"; "privilégio$"; "o Suas", the social service
+    if det in _SENTENCE_START_ONLY and (previous.endswith("mente") or re.search(r"[aei]ra$", word) and oldspelling.is_current(word[:-1])):
+        return True                                                     # v0.71: "embora certamente as nutra", "ao sumir, as interrompera"
     genders = _genders(det)
     if word == "média" and "masculine" in genders:
         return True                                                     # "os média", the European name of the press
@@ -835,6 +934,12 @@ def _not_a_slip(det: str, previous: str, word: str, ahead: str) -> bool:
         return True                                                     # "por muitos vista como"
     if previous in _TER_HAVER and _PARTICIPLE.search(word):
         return True                                                     # "tinha os contatado"
+    if word in ("micro", "macro") and re.match(r"\s*(?:,|e\b|ou\b)\s*[^\W\d_]+s\b", ahead):
+        return True                                                     # "as micro e pequenas empresas"
+    if not _is_known(word) and not any(_is_known(word + end) for end in ("s", "es")):
+        return True                                                     # v0.71: a word of another language ("os izibongo"); "as informaçõe" lacks only its s
+    if previous == "e" and det in _SENTENCE_START_ONLY and word.endswith("e") and re.match(r"\s+de\s+[^\W\d_]+[aei]r\b", ahead) and not any(_has_plural(word, g) for g in genders):
+        return True                                                     # "congela os bens e os proíbe de entrar"
     if previous == "e" and det in _SENTENCE_START_ONLY and re.search(r"[ae]$", word) and re.match(r"\s+a\s+[^\W\d_]+[aei]r\b", ahead):
         return True                                                     # "entrega as passagens e as ajuda a fugir"
     article, pronoun = det in _SENTENCE_START_ONLY, det in _PRONOUN_DETERMINERS
@@ -1005,6 +1110,11 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                     or word.endswith(("s", "x", "z")) or _NUMBER_WORDS.search(word) or _ANGLICISM_END.search(word)
                     or s.text[tokens[k].end():tokens[k + 1].start()].strip()):
                 continue
+            if (tokens[k].group(0)[:1].isupper() and k and tokens[k - 1].group(0)[:1].isupper() and not s.text[tokens[k - 1].end():tokens[k].start()].strip()
+                    or word.endswith("do") and _HAS_ASIDE.search(s.text[:tokens[k].start()])):
+                continue        # "Pritom Das comenta", a name; "teriam, provavelmente, os responsabilizado"
+            if low.startswith("divers") and _PARTICIPLE.search(word) and k and re.search(r"[ao]s$", tokens[k - 1].group(0)):
+                continue        # v0.71: "o setor de indústrias diversas usado no cálculo"
             if _not_a_slip(low, tokens[k - 1].group(0).lower() if k else "", word, s.text[tokens[k + 1].end():]):
                 continue
             start, end = s.start + tokens[k].start(), s.start + tokens[k + 1].end()
@@ -1084,7 +1194,7 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                           "'pra mim' is a widespread spoken form",
                           "form only", "suggest" if not informal else "preserve"))
         m = _TER_EXIST.match(s.text)
-        if m and not artistic and _TER_SHOWS.match(s.text):
+        if m and not artistic and _TER_SHOWS.match(s.text) and not _inside_a_quotation(text, s.start + m.start(1)):     # v0.71: how a person spoke is not a preference to discuss
             cls = "legitimate_choice" if informal else "style_preference"
             out.append(_d(cls, "ter_existential", "info", "medium", s.start + m.start(1), s.start + m.end(1),
                           m.group(1), "existential 'ter': common Brazilian Portuguese; formal writing tends to "
@@ -1096,8 +1206,8 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
             add("a_gente_plural", s.start + m.start(), s.start + m.end(), m.group(0),
                 f"'{m.group(0)}': 'a gente' takes the verb in the third person singular")
         for m in _NOS_SUBJECT.finditer(s.text):
-            if (m.group("before") or "").lower() in _PREPOSITIONS:
-                continue
+            if (m.group("before") or "").lower() in _PREPOSITIONS or re.search(r"\b(?:para|pra|de|a|por|com|sem|sobre|entre|contra|ante|perante)\s+(?:todos|ambos)\s+$", s.text[:m.start("nos")], re.I) or _inside_a_quotation(text, s.start + m.start("nos")):
+                continue                # "para todos nós era um exemplo"; how a person spoke
             start, end = s.start + m.start("nos"), s.start + m.end("verb")
             found_text = text[start:end]
             add("nos_agreement", start, end, found_text,
@@ -1200,6 +1310,8 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
         for kind, start, end, message, fix in (*slips.find(s.text), *mixups.find(s.text), *forms.find(s.text), *nearwords.find(s.text), *hyphens.find(s.text), *placement.find(s.text), *commas.find(s.text)):
             if kind in _OF_OLD_BOOKS and _old_spelling_near(text, s.start + start):
                 continue                                                    # "afim de ver", "olhou para traz": how old books wrote them
+            if kind == "pronoun_place" and "does not open" in message and _inside_a_quotation(text, s.start + start):
+                continue                                                    # "Me ajudou", somebody said
             if kind in ("subject_verb", "verb_form") and any(d["start"] < s.start + end and s.start + start < d["end"] for d in out):
                 continue                                                    # an older rule already says it
             if kind in ("near_word", "number_noun"):
@@ -1275,7 +1387,7 @@ _THEN = re.compile(_DATE, re.I)
 _THEN_OR_SO = re.compile(_DATE + r"|(?<!ou\s)\bentão\b", re.I)
 _THEN_AFTER = re.compile(rf"\s+(?:{_VERB_WORD},?\s+){{0,3}}?em\s+(?:{_VERB_WORD}\s+de\s+)?{_YEAR}\b", re.I)
 _DATE_OF_ANOTHER = re.compile(r"[^\W\d_](?:d|t)[oa]s?\s+(?:em|no|na)\s", re.I)             # "descoberto em 1988, é classificado"
-_TIMELESS = re.compile(r"\b(?:atualmente|actualmente|hoje|desde|agora|ainda|sempre|geralmente|normalmente|costumam?|anualmente|"
+_TIMELESS = re.compile(r"\b(?:a\s+partir\s+d[eoa](?!\s+ontem)|atualmente|actualmente|hoje|desde|agora|ainda|sempre|geralmente|normalmente|costumam?|anualmente|"
                        r"todos\s+os|todas\s+as|cada)\b|^\W*(?:se|quando|caso|embora|para)\b", re.I)
 _DESCRIBES = re.compile(r"\s+(?:parte|limites?|fronteira|referências?|uso|jus|sentido)\b", re.I)                     # after "faz"
 _STANDS = re.compile(r"\s+(?:sepultad\w+|enterrad\w+|localizad\w+|situad\w+|disponíve\w+|a(?:os|té)?\s+\d+)\b", re.I)
@@ -1356,7 +1468,8 @@ def _tense_mix(text: str, artistic: bool) -> list[dict]:
         tenses = {next(iter(v)) for v in tense_profile(s.text, prefer_indicative=True).values() if len(v) == 1}
         labels.append((s, tenses))
     for (a, ta), (b, tb) in zip(labels, labels[1:]):
-        if ta == {"pret_perf"} and tb == {"pres_ind"} and not artistic and _tells_event(a.text, b.text):
+        if ta == {"pret_perf"} and tb == {"pres_ind"} and not artistic and _tells_event(a.text, b.text) and _inside_a_quotation(text, a.start + 1) == _inside_a_quotation(text, b.start + 1) \
+                and not b.text[:1].islower():                              # v0.71: from what is told to what somebody says, nothing switches
             out.append(_d("unresolved_ambiguity", "tense_switch", "info", "low", b.start, b.end, b.text,
                           "narration switches from preterite to present: a slip or a historical present",
                           "time of events", "suggest"))

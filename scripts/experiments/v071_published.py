@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Every warning of ``diagnose`` on the published texts of ``scripts/v071_build_published_corpora.py``, for a person to read (v0.71).
+
+    python scripts/experiments/v071_published.py <out.json> [--root <another checkout>] [--workers 4] [--second]
+
+The output has excerpts of the texts: it stays outside the repository.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+TEXTS = Path("~/.voznativa/published-v071").expanduser()
+
+
+def _one(job: tuple[str, str, str, str]) -> list[dict]:
+    root, stratum, name, text = job
+    if sys.path[0] != root:
+        sys.path.insert(0, root)
+    from voznativa.diagnose import diagnose
+    out = []
+    for d in diagnose(text, {"register": {"value": "professional-formal"}})["diagnostics"]:
+        around = text[max(0, d["start"] - 160):d["start"]] + "[[" + text[d["start"]:d["end"]][:240] + "]]" + text[d["end"]:d["end"] + 120]
+        out.append({"stratum": stratum, "id": name, "type": d["type"], "severity": d["severity"], "action": d["action"], "fix": d.get("fix"), "message": d["message"][:160],
+                    "start": d["start"], "around": " ".join(around.split())})
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("out", type=Path)
+    ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
+    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--second", action="store_true", help="the texts of the second conference")
+    args = ap.parse_args()
+    folder = TEXTS.with_name("published-v071-second") if args.second else TEXTS
+    jobs, words = [], Counter()
+    for path in sorted(folder.glob("*.jsonl")):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            row = json.loads(line)
+            jobs.append((str(args.root.resolve()), path.stem, row["id"], row["text"]))
+            words[path.stem] += len(row["text"].split())
+    with ProcessPoolExecutor(args.workers) as pool:
+        found = [d for group in pool.map(_one, jobs, chunksize=4) for d in group]
+    args.out.write_text(json.dumps(found, ensure_ascii=False, indent=0), encoding="utf-8")
+    total = sum(words.values())
+    print(json.dumps({"texts": len(jobs), "words": dict(words), "warnings": len(found), "per_10000_words": round(len(found) / total * 10000, 2),
+                      "by_stratum": dict(Counter(d["stratum"] for d in found)), "by_type": dict(Counter(d["type"] for d in found).most_common())}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

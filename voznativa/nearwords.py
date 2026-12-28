@@ -199,6 +199,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             if re.match(r"\s+(?:[a-zà-ú]+\s+){0,5}?(?:[a-zà-ú]+(?:arem|erem|irem)|serem|terem|irem)\b", after) or verb.startswith("bast") and re.search(r"\bnão\s+(?:[a-zà-ú]+[aei]r|pôr)\b", after) or re.match(r"\s+(?:[a-zà-ú]+\s+)?(?:depois|antes|atrás|mais\s+tarde)\b", after) \
                     or re.search(r"\b(?:d?o\s+que|isso|isto|aquilo)\s+(?:(?:já|também|ainda|não|só)\s+)*$", text[:m.start("at")], re.I):
                 continue                                        # "basta as pessoas presenciarem"; "só ocorreu dois anos depois"; "o que aconteceu as empresas" (às); "isso não ocorreu, as mesmas saíram"
+            if verb.startswith("falt") and noun == "vezes":
+                continue                                        # v0.71: "falta muitas vezes o apoio"
             if not _is_plural(noun) and noun not in _TIME or verb not in _NEEDS_NOBODY or noun in _TIME and verb not in _HAS_A_THING:
                 continue
             add("verb_first", m, f"'{m['verb']} {m['many']} {m['noun']}': what follows is plural", _COMES[verb])

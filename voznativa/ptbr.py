@@ -107,6 +107,9 @@ def language_of(text: str) -> dict:
 _FR_ONLY = frozenset("le les des du est et une un dans pour je il elle nous vous ils elles qui sur avec pas ne cette ces "
                      "cet sont être où aux au mon ton son mes ses leur leurs plus très comme sans était".split())
 _FR_ELISION = re.compile(r"(?<![\w])(?:[jlcnmst]|qu)['’](?=[a-zà-ÿ])", re.I)
+# v0.71 (published text, "agregándole algunas de las ... entre todos con Movie maker"): Spanish, by the words Portuguese does not have
+_ES_ONLY = frozenset("el los las y del con una en al muy pero más también hasta donde cuando es son fue su sus lo hay sin luego nos ha está desde".split()) - {"nos", "está", "desde", "donde", "son"}
+_PT_AND_ES = frozenset("de que se para como entre sobre este esta o a e no do as os sua ser eu tem".split())
 _PT_WORD = _PT_ONLY | frozenset("o e os eu ele ela eles elas se foram tem ter havia do no".split())
 _PT_AND_FR = frozenset(("de", "que", "entre", "à", "se", "ou"))
 _EN_AND_PT = frozenset(("do", "no"))        # shared with English
@@ -120,13 +123,14 @@ def _passage_language(passage: str) -> str | None:
     scores = {"fr": (sum(w in _FR_ONLY for w in lower) + len(_FR_ELISION.findall(passage)),
                      sum(w not in _PT_AND_FR for w in pt)),
               "en": (sum(w in _EN_ONLY and w not in _EN_AND_PT for w in lower),
-                     sum(w not in _EN_AND_PT for w in pt))}
+                     sum(w not in _EN_AND_PT for w in pt)),
+              "es": (sum(w in _ES_ONLY for w in lower), sum(w not in _PT_AND_ES for w in pt))}
     language, (own, other) = max(scores.items(), key=lambda kv: kv[1][0])
     return language if own >= 2 and own >= 3 * other else None
 
 
 def foreign_passages(text: str) -> list[dict]:
-    """French and English passages of a text: a quotation, or a sentence without its quotations, whose function words
+    """French, English and Spanish passages of a text: a quotation, or a sentence without its quotations, whose function words
     are of that language. Only these two: they have the forms that Portuguese grammar mistakes for its own."""
     from .spans import quotations
     from .text import sentences
@@ -137,7 +141,7 @@ def foreign_passages(text: str) -> list[dict]:
         outside[a:b] = " " * (b - a)
     outside = "".join(outside)
     found = [(a, b, _passage_language(plain[a:b])) for a, b in quoted]
-    found += [(s.start, s.end, _passage_language(outside[s.start:s.end])) for s in sentences(text) if s.kind == "prose"]
+    found += [(s.start, s.end, _passage_language(outside[s.start:s.end])) for s in sentences(text)]
     return [{"start": a, "end": b, "language": lang} for a, b, lang in sorted(found, key=lambda f: f[:2]) if lang]
 
 

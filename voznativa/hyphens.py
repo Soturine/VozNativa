@@ -29,6 +29,8 @@ _FREE = {"auto": "estima|escola|escolas|retrato|retratos|ajuda|suficiente|sufici
          "co": "autor|autora|autores|autoria|fundador|fundadora|fundadores|piloto|produtor|produtora|produtores|produção|produções|responsável|diretor", "poli": "esportivo|esportiva|esportivos", "hidro": "elétrica|elétricas|elétrico|via|vias", "retro": "alimentação|escavadeira|visor|projetor"}
 _LATIN = frozenset("machina officio libris vivo situ nihilo ante post cathedra tunc nunc lege jure facto aequo opere iure professo more abrupto parte voto votos works factory dono".split())
 _NOT_VICE = frozenset("em no na de do da e o a que foi é era são ou não se com por para ao já como mais das dos versa".split())
+# v0.71: "no pré quanto no pós-operatório", "pós tal intervenção"
+_SMALL_WORDS = frozenset("tal tais quanto quando como cada este esta estes estas esse essa esses essas aquele aquela seu sua seus suas uma uns umas nos nas dos aos entre sobre até sem nem mas pois muito muita muitos muitas".split())
 _VICE = r"presid|campe|govern|prefeit|diret|reit|almirant|líder|lider|cônsul|consul|rei|rainha|chancel|minist|capit|secret|decan|artilh|campeonat|coorden|chef|president|primeir|treinad"
 
 _APART = re.compile(rf"(?<![\w-])(?P<at>(?P<pre>{'|'.join(sorted({*_ALWAYS, *_FREE}, key=len, reverse=True))})\s(?P<word>[a-zà-ú]{{3,}}))\b(?!-)", re.I)
@@ -64,9 +66,9 @@ _SET = [(signs, re.compile(p, re.I), fix) for signs, p, fix in (
 )]
 # "Sócio-fundador" is a partner who founded; "socioeconômico" is one word
 _OF_SOCIETY = re.compile(r"(?:econ|polít|polit|cultur|hist|ambient|educa|psic|demogr|linguí|técnic|espaci|jur|biol|geogr|emocion|afetiv|profission|relig|comunit)")
-_NOT_AFTER_POS = frozenset("primeira segunda terceira todas todos três dois quatro conceito conceitos".split())
+_NOT_AFTER_POS = frozenset("primeiro segundo terceiro primeira segunda terceira todas todos três dois quatro conceito conceitos".split())
 # "Re-formada" is formed again, and "reformada" is another thing; the lottery is "Mega-Sena"
-_ANOTHER_THING = re.compile(r"sub-zero|re-(?:form|cri|conhe|lembr|produ|present|solv|cort|ver|cobr|mover|part)|mega-sena|co-(?:mandante|missão|incid)")
+_ANOTHER_THING = re.compile(r"sub-zero|re-(?:form|cri|conhe|lembr|produ|present|solv|cort|ver|cobr|mover|part)|mega-sena|co-(?:mandante|missão|incid|aç(?:ão|ões)$)")
 PREFIXES = frozenset((*_PREFIXES, "sócio", "aero", "agro", "eletro", "foto", "geo", "psico", "radio", "termo", "vídeo", "video", "bio", "moto"))
 _FOREIGN = re.compile(r"[kwy]|th|^s[bcdfgklmnpqtvx]|tions?$|sh$|ing$|ch$|dl|ier$|(?:tune|fair|contest|bots?|covers?|trust|runner|play)$")
 # The word list has not "inflamatório"
@@ -98,6 +100,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             return                                              # "má fé/spam/etc", "semi-presencial/b.learning": ``compare`` reads a path
         if "/" in (text[m.start(group) - 1:m.start(group)], text[m.end(group):m.end(group) + 1]) and re.search(r"/\S*/|(?:^|\s)[~.]*/", text[text.rfind(" ", 0, m.start(group)) + 1:].split(" ")[0]):
             return                                              # "auto-estrada/autostrada/avtocesta", "~/auto-escola": one name after the other, or a path
+        if re.search(r"\bprefixo\s+$", text[:m.start(group)]) or m[group].lower() == "pós dia" and re.search(r"\bdia\s+$", text[:m.start(group)]):
+            return                                              # v0.71: "o prefixo auto- designa"; "dia pós dia" lacks an "a" ("após")
         if m[group].lower() != fix.lower() and not re.search(r"[\s-][A-ZÀ-Ý]", m[group]):
             out.append((kind, *m.span(group), f"'{m[group]}' is written '{fix}'{why}", _cased(fix, m[group])))
 
@@ -108,7 +112,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         if re.search(r"\w\s+:$|\.$", text[:m.start()]) or text.count("`", 0, m.start()) % 2 or word in ("sem", "com", "porque", "quando", "como", "mas", "para", "pois") or pre == "pseudo" and (word in ("dois", "duas", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez") or re.search(r"[aei]ria$", word)):
             continue                                            # "a extensão .ex podem": the end of a file name
         if pre in _ALWAYS:
-            if word in _LATIN or word in _NOT_VICE or word in _NOT_AFTER_POS or not oldspelling.is_current(word) or pre == "vice" and not re.match(_VICE, word) or pre == "recém" and (re.fullmatch(r"(?:es[ts]|aquel)[ea]s?|tod[oa]s?", word) or not re.search(r"(?:[ai]d|t|s)[oa]s?$", word)) or pre == "pós" and re.search(r"\b(?:os|dos|nos|aos|em|vários|uns|de)\s+$", text[:m.start()], re.I):
+            if word in _LATIN or word in _SMALL_WORDS or word in _NOT_VICE or word in _NOT_AFTER_POS or not oldspelling.is_current(word) or pre == "vice" and not re.match(_VICE, word) or pre == "recém" and (re.fullmatch(r"(?:es[ts]|aquel)[ea]s?|tod[oa]s?", word) or not re.search(r"(?:[ai]d|t|s)[oa]s?$", word)) or pre == "pós" and re.search(r"\b(?:os|dos|nos|aos|em|vários|uns|de)\s+$", text[:m.start()], re.I):
                 continue
         elif _FREE[pre] is None:
             if not (oldspelling.is_current(word) or _OF_MEDICINE.search(word)) or len(word) < 5 or re.search(r"\b(?:o|os|um|uns|do|dos)\s+$", text[:m.start()], re.I) and pre in ("anti", "neo") and not _OF_MEDICINE.search(word):
@@ -119,7 +123,9 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     if "-" in low and not PREFIXES.isdisjoint(have):
         for m in _BOUND.finditer(text):
             pre, word = m["pre"].lower().replace("sócio", "socio").replace("vídeo", "video"), m["word"].lower()
-            fix = joined(pre, word)
+            fix = joined(pre, "vírus" if word == "virus" else word)
+            if word == "meio" and re.match(r"\s+ambiente", text[m.end("at"):]):
+                continue                                        # "anti-meio ambiente": the prefix goes with both words
             if text.count("`", 0, m.start()) % 2 or text[m.start("at") - 1:m.start("at")] in ("@", "/") or text[m.end("at"):m.end("at") + 1] == "@":
                 continue                                        # code, an address
             if "-" in fix or _FOREIGN.search(word) or pre == "socio" and not _OF_SOCIETY.match(word) or _ANOTHER_THING.match(m["at"].lower()) or m["at"].lower().startswith("auto-falante") or not oldspelling.is_current(word) or word in ("se", "lhe", "nos", "las", "los", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez") or pre in ("video", "foto", "radio", "moto", "sobre", "contra", "re") and not oldspelling.is_current(fix):
@@ -133,6 +139,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             right = fix or "-".join(m[group].lower().split())
             if re.search(r"\w\s+:$", text[:m.start(group)]):
                 continue                                        # "a página :Curta metragem": the name of a page
+            if m[group][0].isupper() and re.search(r"[\w,;]\s+$", text[:m.start(group)]) and not re.search(r"feira|ministr", m[group]):
+                continue                                        # "no álbum Vira lata na Via Láctea"
             if (a := re.fullmatch(r"(\w+?)(s?)-(feira|metragem|metragens|prima|ministr[oa])(s?)", right)) and bool(a[2]) != bool(a[4] or a[3] == "metragens"):
                 right = f"{a[1]}s-{'metragens' if a[3].startswith('metrage') else a[3] + 's'}"      # "longas e curtas metragem"
             old = "-" in m[group]
