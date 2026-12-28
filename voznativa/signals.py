@@ -244,7 +244,7 @@ def _phrase_matches(phrase: tuple[str, ...], window: list[str]) -> bool:
         p == w or p == "a" and w.startswith("a+") or (p in _CONTRACTIONS and w in _CONTRACTIONS[p]) for p, w in zip(phrase[1:], window[1:]))
 
 
-_HEAD_NEGATORS = frozenset({"nao", "nn"})
+_HEAD_NEGATORS = frozenset({"nao", "nn", "senao"})                      # "senao" is counted only where it stands for "se não"
 
 
 def _negative_concord(found: list[Marker]) -> list[Marker]:

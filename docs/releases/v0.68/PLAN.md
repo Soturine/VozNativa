@@ -113,7 +113,43 @@ Nenhum achado anterior sumiu. Das formas aplicadas, o `compare` reprovou 17, dua
 
 Depois da leitura, "chefe da seção de cinema", "quando isso não ocorreu as mesmas saíram", "já basta as empresas não ajudar" e "cinco inicial:" deixaram de ser acusados.
 
+**Avisos repetidos.** Em 39 dos 269 achados dos tipos que ficam, a v0.66 já avisava no mesmo lugar: em 36, como "alguns trecho", sem dizer a forma certa; em três, "risco eminente", já com ela. O programa dava os dois avisos. Agora dá um só, com a forma. Sem esses 39, os erros são 3 em 41 de `number_noun` (7%) e 3 em 58 de `near_word` (5%): os dois continuam dentro do limite.
+
 **Terceira medida, só das formas**, congelada antes de colher: os artigos 105696 a 1629224 e 2880805 a 5024908, fora as páginas de rodadas guardadas (`--split forms`). As próprias regras escolhem os parágrafos, e ninguém lê os achados. O `compare` não pode reprovar nenhuma forma fora de citação, em 1.700 ou mais. Os outros critérios já estão decididos e não mudam.
+
+**Resultado da terceira medida: ainda não.** Em 11.925 parágrafos houve só 1.310 formas, menos que as 1.700 pedidas, e o `compare` reprovou duas fora de citação. Em "estes dois fruto do seu casamento" o achado é que era errado: faltava uma vírgula, não o plural. A regra agora cala antes de "fruto de", "resultado de" e "parte de". Em "duas vez um contra o outro", ele tomava "um" por continuação do número; isso só vale para "ponto" ("dois ponto cinco").
+
+**Quarta medida**, igual à terceira, em outros textos (`--split forms2`): o segundo arquivo de páginas de conversa e os artigos 1 a 105695 e 6524909 a 8024908. O critério não muda.
+
+**Resultado da quarta medida: nenhum erro, mas formas de menos.** Em 29.784 parágrafos houve 810 formas. O `compare` reprovou 15, todas dentro de citação. O critério pede 1.700, e as 1.310 da terceira medida não entram na soma: o programa foi corrigido depois dela.
+
+**Quinta medida**, congelada antes de colher, para completar a quarta (`--split forms3`). Os artigos e as páginas de conversa acabaram. Os textos agora são as páginas de debate, de projeto e de usuário dos mesmos arquivos, que nenhuma rodada desta versão usou. As regras e o `compare` são os mesmos da quarta. Somadas, as duas precisam ter 1.700 formas, com **zero** reprovada fora de citação. Se houver uma, a soma recomeça.
+
+**Resultado da quinta medida: ainda não.** Em 14.388 parágrafos houve 3.593 formas, e o `compare` reprovou três fora de citação. Em duas, "senão" estava no lugar de "se não" numa frase que já tinha um "não", e ele contava as duas negações como uma. Na terceira, tomava o "AS" de "AS vezes o que parece" por uma sigla. As duas leituras estão corrigidas, e **a soma recomeça**.
+
+Procurar um defeito raro por medida não ia acabar. Antes da próxima, fiz duas coisas com textos já lidos:
+
+- pus 9.812 descuidos, um por vez, em textos certos, e apliquei a forma que a regra oferecia em 4.968 deles: nenhuma reprovada fora de citação;
+- reapliquei, com o programa corrigido, as 7.204 formas das cinco coletas: também nenhuma.
+
+O ramo recebeu também as últimas correções da v0.66.
+
+**Sexta medida**, congelada antes de colher (`--split forms4`): todas as páginas, também as de conversa e de projeto, dos projetos irmãos da Wikipédia em português (Wikilivros, Wikisource, Wikcionário, Wikiversidade, Wikiquote e Wikivoyage), na versão de 01/12/2026. Fica de fora todo parágrafo que alguma rodada guardou. O critério é o mesmo: 1.700 formas ou mais, **zero** reprovada fora de citação.
+
+**Resultado da sexta medida: passou**
+
+Em 14.090 parágrafos dos projetos irmãos houve 2.069 formas. O `compare` reprovou 50, todas dentro de citação.
+
+### Qualificação
+
+| critério | limite | resultado |
+|---|---|---|
+| 1. achados errados, por tipo | 10% | o pior dos que ficam tem 8% |
+| 2. tipo com menos de dez achados | todos certos | `pronoun_case` (2) e `hour_verb` (1) |
+| 3. forma oferecida que faz o `compare` reprovar, fora de citação | zero | duas em cada uma das três primeiras medidas e três na quinta, corrigidas; **zero** na sexta, em textos novos |
+| 4. achado da versão anterior que some | zero | zero |
+| 5. tempo do `diagnose` | +5% | 1,8% (mediana de seis medidas) |
+| 6. suíte inteira; nada corrigido sozinho | — | passa |
 
 ## O que isso não prova
 

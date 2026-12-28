@@ -1185,6 +1185,12 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                 continue                                                    # "afim de ver", "olhou para traz": how old books wrote them
             if kind in ("subject_verb", "verb_form") and any(d["start"] < s.start + end and s.start + start < d["end"] for d in out):
                 continue                                                    # an older rule already says it
+            if kind in ("near_word", "number_noun"):
+                same = [d for d in out if d["start"] == s.start + start and d["end"] == s.start + end]
+                if same:                                                    # "risco eminente", "alguns trecho": an older rule says it already
+                    if fix and not artistic and not same[0].get("fix"):
+                        same[0]["fix"] = fix
+                    continue
             hint(kind, start, end, message, fix)
         for m in _LOST_ACCENT.finditer(s.text):
             if _TU_BEFORE.search(s.text[:m.start()]):
