@@ -261,6 +261,7 @@ _SINGLE_OPEN = re.compile(r"(?<![^\W_])‘(?:[^‘’\n]|(?<=[^\W_])’(?=[^\W_]
 # speaks and the notice that closes every page of a site; side by side, any length is a slip, and three sentences away ten words are enough
 # v0.76: 12 of 13 in a third set were wrong too, the steps of a method, a notice, a refrain; what is pasted twice is a whole paragraph, close by or long
 _LONG_ENOUGH = 40
+_IS_QUOTED_NEXT = re.compile(r"(?::|\(@\w+\)[^\n]{0,40}|pic\.twitter\.com/\w+)\s*\Z")
 
 
 def _left_as_quoted(d: dict) -> dict:
@@ -424,6 +425,8 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
             near, apart = n - seen[key] < 5, n - seen[key] > 1
             if (words < 10 if near else words < (18 if n - seen[key] < 7 else _LONG_ENOUGH) or text[:entry.sentence.start].rstrip(" ")[-1:] not in ("", "\n")) and apart and not artistic or keys[n - 2:n] == [key, key] or keys[n + 1:n + 3] == [key, key] or keys[n - 1:n] == keys[n + 1:n + 2] == [key] or not artistic and any(_inside_a_quotation(text, led.entries[k].sentence.start + 1) for k in (n, seen[key])):
                 continue                # a passage and the place where it is quoted again
+            if not artistic and _IS_QUOTED_NEXT.search(text[:entry.sentence.start]):
+                continue                # v0.79: "Cury destaca que:", or the post before it, says that the passage is a quotation
             cls = "literary_license" if artistic else "possible_contextual_error"
             out.append(_d(cls, "repeated_sentence", "info" if artistic else "minor", "high", entry.sentence.start,
                           entry.sentence.end, entry.sentence.text, "the same sentence appears twice",
@@ -1493,7 +1496,7 @@ def _tense_mix(text: str, artistic: bool) -> list[dict]:
         labels.append((s, tenses))
     for (a, ta), (b, tb) in zip(labels, labels[1:]):
         if ta == {"pret_perf"} and tb == {"pres_ind"} and not artistic and _tells_event(a.text, b.text) and _inside_a_quotation(text, a.start + 1) == _inside_a_quotation(text, b.start + 1) \
-                and not b.text[:1].islower() and not b.text.rstrip().endswith(":"):                              # v0.71: from what is told to what somebody says, nothing switches
+                and not b.text[:1].islower() and not b.text.rstrip().endswith(":") and not a.text.rstrip().endswith(":") and not re.match(r"então,", b.text, re.I):                              # v0.71: from what is told to what somebody says, nothing switches
             out.append(_d("unresolved_ambiguity", "tense_switch", "info", "low", b.start, b.end, b.text,
                           "narration switches from preterite to present: a slip or a historical present",
                           "time of events", "suggest"))
