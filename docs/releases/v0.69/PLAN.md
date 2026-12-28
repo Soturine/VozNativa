@@ -68,6 +68,16 @@ Das 3.162 formas aplicadas, o `compare` reprovou quatro, todas dentro de citaç�
 
 Depois da leitura, três correções que só calam ou melhoram a forma: "copula" pede artigo antes; "acessoria" e "disfrutar" saíram das listas; em "eleições presidencias" a sugestão é "presidenciais", e não "presidências".
 
+## Qualificação
+
+| critério | limite | resultado |
+|---|---|---|
+| 1. achados errados, por tipo | 5% | 2,5% e 3,8% |
+| 2. forma oferecida que faz o `compare` reprovar, fora de citação | zero | zero em 3.162 formas |
+| 3. achado da versão anterior que some | zero | zero |
+| 4. tempo do `diagnose` | +5% | 4,1% (mediana de seis medidas) |
+| 5. suíte inteira; nada corrigido sozinho | — | passa |
+
 ## O que isso não prova
 
 - Quem leu os achados foi o agente que escreveu as regras; não houve revisão de outra pessoa.

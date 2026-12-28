@@ -85,6 +85,8 @@ Each version fixes its plan and criteria before the change and is tested **once*
 
 | Measured on new text | Before | After | Version |
 |---|---|---|---|
+| right findings of hyphens, the place of the pronoun and the comma between subject and verb | none before | 283 of 286 | [0.70](docs/releases/v0.70/AUDIT.md) |
+| right findings of missing accents and misspellings ("voce", "excessão") | none before | 323 of 333 | [0.69](docs/releases/v0.69/AUDIT.md) |
 | right findings of "bom censo", "a medida que", "devem haver", "dois pão" and the like | 39 warnings, 36 without the right form | 259 of 269 | [0.68](docs/releases/v0.68/AUDIT.md) |
 | right findings of "se ele propor", "tinha chego", "cujo o", "das 8h as 18h" and thirteen other slips | none before | 438 of 441 | [0.66](docs/releases/v0.66/AUDIT.md) |
 | right findings of "esta sendo", "mais ele não", "nada haver", "derrepente" and four other slips | none before | 368 of 379 | [0.65](docs/releases/v0.65/AUDIT.md) |

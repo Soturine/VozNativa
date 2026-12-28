@@ -30,7 +30,7 @@ from pathlib import Path
 
 import yaml
 
-from .text import canonical, fold, sentences, words
+from .text import YAML_LOADER, canonical, fold, sentences, words
 
 DATA = Path(__file__).resolve().parent / "data" / "patterns_pt_br.yml"
 STRONG, WEAK = "strong", "weak"
@@ -43,7 +43,7 @@ def _compile(value: str | None):
 
 @lru_cache(maxsize=1)
 def catalog() -> list[dict]:
-    raw = yaml.safe_load(DATA.read_text(encoding="utf-8"))
+    raw = yaml.load(DATA.read_text(encoding="utf-8"), Loader=YAML_LOADER)
     out = []
     for p in raw["patterns"]:
         entry = dict(p)
@@ -58,7 +58,7 @@ def catalog() -> list[dict]:
 
 @lru_cache(maxsize=1)
 def sources() -> dict:
-    return yaml.safe_load(DATA.read_text(encoding="utf-8")).get("sources", {})
+    return yaml.load(DATA.read_text(encoding="utf-8"), Loader=YAML_LOADER).get("sources", {})
 
 
 def _strength(pattern: dict, contexts: set[str]) -> str | None:
