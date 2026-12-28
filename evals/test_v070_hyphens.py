@@ -70,12 +70,11 @@ class Hyphens(unittest.TestCase):
                 self.assertEqual(text, proofread(text, report, "PROOFREAD")["text"])
 
     def test_the_form_offered_is_not_a_change_of_meaning(self):
-        for text in FOUND:
-            for module in (hyphens, placement, commas):
-                for _, a, b, _, fix in module.find(text):
-                    if fix is not None:
-                        with self.subTest(text):
-                            self.assertNotEqual("fail", compare(text, text[:a] + fix + text[b:])["status"])
+        offered = [(text, a, b, fix) for text in FOUND for module in (hyphens, placement, commas) for _, a, b, _, fix in module.find(text) if fix is not None]
+        self.assertTrue(offered)
+        for text, a, b, fix in offered:
+            with self.subTest(text):
+                self.assertNotEqual("fail", compare(text, text[:a] + fix + text[b:])["status"])
 
     def test_a_prefix_is_joined_as_the_agreement_says(self):
         for pre, word, whole in (("micro", "ondas", "micro-ondas"), ("auto", "retrato", "autorretrato"), ("anti", "social", "antissocial"), ("anti", "herói", "anti-herói"), ("co", "autor", "coautor"), ("co", "herdeiro", "coerdeiro"),

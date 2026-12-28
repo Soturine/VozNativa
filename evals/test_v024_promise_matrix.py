@@ -33,9 +33,10 @@ class Matrix(unittest.TestCase):
             self.assertEqual(len([c for c in cells[1:] if c in STATES]), 1, cells[0])
 
     def test_each_requirement_names_its_test_family(self):
-        for cells in rows():
-            if re.fullmatch(r"L\d\d", cells[0]):
-                self.assertEqual(cells[1], "T" + cells[0][1:])
+        layers = [cells for cells in rows() if re.fullmatch(r"L\d\d", cells[0])]
+        self.assertTrue(layers)
+        for cells in layers:
+            self.assertEqual(cells[1], "T" + cells[0][1:])
 
     def test_nothing_is_left_to_fill(self):
         self.assertNotIn("@@", DOC.read_text(encoding="utf-8"))
