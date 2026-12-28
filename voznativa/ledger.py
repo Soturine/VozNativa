@@ -103,6 +103,12 @@ def build(text: str, protect: list[str] | tuple = ()) -> Ledger:
     return Ledger(text, entries, all_spans)
 
 
+def prose(entry: SentenceEntry) -> str:
+    """The sentence with its quotations, codes and addresses blanked."""
+    at = entry.sentence.start
+    return _mask(entry.sentence.text, [(s.start - at, s.end - at) for s in entry.spans if s.type in OPAQUE_TYPES])
+
+
 def _mask(text: str, ranges: list[tuple[int, int]]) -> str:
     """Blank out code/URL/quote spans so their words do not count as markers
     (a quoted "não" belongs to the quote, which is protected as a whole)."""

@@ -24,9 +24,9 @@ ORIGINAL = ("O cliente não aceitou a proposta porque o preço estava alto. "
 # client's opinion and "asked for" into "booked", so it was not equivalent and must not be the accepted case.)
 GOOD = ("O cliente recusou a proposta porque o preço estava alto. "
         "Depois ele pediu uma nova reunião com a equipe.")
-# reverses the time order; the gate sees nothing (no_deterministic_issues), the judge rejects it
+# puts one group of people in the place of another; the gate sees nothing (no_deterministic_issues), the judge rejects it
 BAD = ("O cliente não aceitou a proposta porque o preço estava alto. "
-       "Antes ele pediu outra reunião com a equipe.")
+       "Depois ele pediu outra reunião com a família.")      # v0.73: "Antes" is seen now
 # a paraphrase the gate leaves in review ("valor"/"time", a possible omission) and the judge leaves in review too
 # (it labels the alert "contextual"): never accepted, delivered for review only when nothing better is accepted
 REVIEWED = ("O cliente não aceitou a proposta porque o valor estava alto. "

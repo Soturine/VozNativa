@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.73.0rc1 — release candidate (2026-12-28; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.73/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `compare` asks whether the meaning turned when a word gives place to its opposite: "votou a favor da obra" and "votou contra a obra", "culpado" and "inocente", "mal recebida" and "bem recebida". It is a question (`review_required`, code `opposite_word`), not a failure.
+
+### Fixed
+- The message of one alert could change from one run to the next when the source had an English date inside an English passage. The same input now gives the same answer.
+
+### Measured
+- In 2,059 rewrites delivered by real sessions: 2 with a new, wrong question; none starts to fail.
+- Of 1,609 words traded for their opposites on purpose, 1,434 are pointed at (89%); before, 493 (31%).
+
+### Known limits
+- Only the listed pairs are seen, and the planted trades use the same list. An opposite said in other words still passes.
+
 ## 0.72.0rc1 — release candidate (2026-12-28; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.72/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
