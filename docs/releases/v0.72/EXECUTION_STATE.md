@@ -59,7 +59,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.62/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
 | H3 | P2 | conversa, DF e vocabulário de 1932 a 1993 | BLOCKED (fonte) | [SOURCES](../v0.54/SOURCES.md) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #193 8/8; PR #71; merge `4785c69`; tag e pre-release `v0.72.0rc1` |
 
 ## Log
 
@@ -68,3 +68,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 28/12/2026: primeira tentativa, 139 achados lidos: três tipos passaram, três reprovaram; segunda, 101 lidos: dois passaram, e a forma de "preferir" saiu.
 - 28/12/2026: 1.510 formas aplicadas: 57 reprovadas, todas dentro de citação.
 - 28/12/2026: CI manual [#193](https://github.com/Soturine/VozNativa/actions/runs/52243923711) sobre `446b7f9`: 8 de 8. Suíte local: 2.427 passaram, 4 puladas, nenhuma falha.
+- 28/12/2026: PR #71 integrado em `4785c69`; tag e pre-release `v0.72.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.73 continua em `evolution/v0.73`.
