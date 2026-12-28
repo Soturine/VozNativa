@@ -113,6 +113,8 @@ Nenhum achado anterior sumiu. Das formas aplicadas, o `compare` reprovou 17, dua
 
 Depois da leitura, "chefe da seção de cinema", "quando isso não ocorreu as mesmas saíram", "já basta as empresas não ajudar" e "cinco inicial:" deixaram de ser acusados.
 
+**Avisos repetidos.** Em 39 dos 269 achados dos tipos que ficam, a v0.66 já avisava no mesmo lugar: em 36, como "alguns trecho", sem dizer a forma certa; em três, "risco eminente", já com ela. O programa dava os dois avisos. Agora dá um só, com a forma. Sem esses 39, os erros são 3 em 41 de `number_noun` (7%) e 3 em 58 de `near_word` (5%): os dois continuam dentro do limite.
+
 **Terceira medida, só das formas**, congelada antes de colher: os artigos 105696 a 1629224 e 2880805 a 5024908, fora as páginas de rodadas guardadas (`--split forms`). As próprias regras escolhem os parágrafos, e ninguém lê os achados. O `compare` não pode reprovar nenhuma forma fora de citação, em 1.700 ou mais. Os outros critérios já estão decididos e não mudam.
 
 **Resultado da terceira medida: ainda não.** Em 11.925 parágrafos houve só 1.310 formas, menos que as 1.700 pedidas, e o `compare` reprovou duas fora de citação. Em "estes dois fruto do seu casamento" o achado é que era errado: faltava uma vírgula, não o plural. A regra agora cala antes de "fruto de", "resultado de" e "parte de". Em "duas vez um contra o outro", ele tomava "um" por continuação do número; isso só vale para "ponto" ("dois ponto cinco").

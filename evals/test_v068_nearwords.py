@@ -30,7 +30,7 @@ FOUND = {                                                                # sente
     "Eles próprio pintaram o muro.": ("number_noun", "próprio", "próprios"),
     "O barco chegou em quatro lugar.": ("number_noun", "quatro lugar", None),
     "O bilhete veio para eu.": ("pronoun_case", "eu", "mim"),
-    "Precisei de algumas ajuda na mudança.": ("number_noun", "algumas ajuda", None),
+    "Precisei de algumas ajuda na mudança.": ("plural_agreement", "algumas ajuda", None),
     "Senão me engano, a feira é hoje.": ("connective", "Senão", "Se não"),
     "Já é duas horas da tarde.": ("hour_verb", "é", "são"),
     "São uma hora da tarde.": ("hour_verb", "São", "É"),
@@ -57,6 +57,12 @@ RIGHT = (
 
 def found(text, context=None):
     return [(d["type"], d["text"], d.get("fix")) for d in diagnose(text, context)["diagnostics"] if d["type"] in {k for k, *_ in FOUND.values()}]
+
+
+class OneWarningEach(unittest.TestCase):
+    def test_defect_a_slip_that_an_older_rule_knows_is_said_once_with_its_form(self):
+        for text, form in (("Há risco eminente de queda.", "iminente"), ("Li alguns trecho do livro.", "alguns trechos"), ("Comprei muitas coisa na feira.", "muitas coisas")):
+            self.assertEqual([form], [d.get("fix") for d in diagnose(text)["diagnostics"]], text)
 
 
 class LostPluralOfAUnit(unittest.TestCase):
