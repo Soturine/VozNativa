@@ -66,6 +66,22 @@ Em 269 mil parágrafos já lidos, os consertos não calaram nenhum achado.
 
 Congelada neste commit, antes de colher. `--split second` usa outro terço das páginas dos mesmos arquivos, com as mesmas exclusões e mais as da primeira tentativa. Os critérios são os mesmos, e caso duvidoso conta como errado. Leio os três tipos que reprovaram, do mesmo jeito, e também `it_was_me` e `half_adverb`, que tinham poucos casos: neles vale a soma das duas leituras. O tipo que reprovar de novo sai.
 
+## Resultado da segunda tentativa: os dois tipos passaram, a forma de "preferir" saiu
+
+Textos novos, 149 achados sorteados. Li os 101 dos tipos em julgamento; caso duvidoso contou como errado.
+
+| Tipo | Errados | | |
+|---|---|---|---|
+| `time_where` | 5 de 58 | 8,6% | passou |
+| `missing_de` | 1 de 23 | 4% | passou |
+| `it_was_me` | 0 de 17; com a primeira, 0 de 26 | 0% | passou |
+| `half_adverb` | nenhum achado; com a primeira, 0 de 1 | — | fica, com medida muito pequena |
+| `verb_government`, a forma oferecida | 1 de 3 | — | reprovou de novo: **saiu** |
+
+Os erros de `time_where` são quase todos nomes: "a telenovela *Amar otra vez* onde", "a série *Um Dia* onde".
+
+Em "prefere submeter-se aos bizantinos do que a Zengui", o programa oferecia "à", mas Zengui é um homem. O aviso de "preferir… do que" continua como era na v0.71, sem forma. Fica só o conserto que cala quando se comparam duas coisas.
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Wikipédia não é redação de escola nem e-mail de trabalho.

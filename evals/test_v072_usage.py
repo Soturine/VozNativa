@@ -40,8 +40,7 @@ class Usage(unittest.TestCase):
                    ["A frase foi mal entendida pelo grupo.", "O recado foi mal entendido.", "O quadro ficou mal pendurado."])
 
     def test_to_prefer(self):
-        self.check("verb_government", {"Prefiro o chá do que o café.": ("do que o", "ao"), "Ela prefere andar do que correr.": ("do que", "a"), "Ele preferia a paz do que a guerra.": ("do que a", "à"),
-                                       "Ele prefere o senhor do que a mim.": ("do que a", "a"), "Prefiro viver no campo do que na cidade.": ("do que", None), "Ele prefere ir ao cinema do que a casa da tia.": ("do que a", None), "Prefiro mais o chá do que o café.": ("do que o", None)},
+        self.check("verb_government", {"Prefiro o chá do que o café.": ("do que o", None), "Ela prefere andar do que correr.": ("do que", None), "Prefiro viver no campo do que na cidade.": ("do que", None)},
                    ["Prefiro um livro mais curto do que este.", "Prefiro o chá ao café.", "Preferem águas mais quentes do que 20 °C."])
 
     def test_only_suggestions_and_quiet_beside_verse(self):

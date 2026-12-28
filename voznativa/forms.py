@@ -223,11 +223,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         group, between = "at" if m["at"] else "than", m[0].split(None, 1)[1]
         if re.search(r"(?<=\s)(?:mais|menos|tão)\s+[a-zà-ú]+|\b(?:melhor(?:es)?|pior(?:es)?|maior(?:es)?|menor(?:es)?|diferentes?|acima|além|outr[oa]s?)\b", between, re.I):
             continue                                            # v0.72: "prefiro um livro mais curto do que este" compares two books
-        article = m[group].lower().split()[2:]
-        ahead = text[m.end(group):]
-        fix = None if article and article[0] == "a" and re.search(r"\b(?:ir|vir|voltar|chegar|viajar|assistir)\s+(?:ao?s?|à|às|para)\b", between, re.I) or re.match(r"mais\b", between, re.I) or re.search(r"\bantes\s+do\s+que\b", between, re.I) or re.match(r"\s+(?:em|n[oa]s?|com|como|para|pra|por|pel[oa]s?|lá|ali|aqui|sem|ao?s?|às?|d[aeo]s?|que)\b", ahead, re.I) \
-            or re.match(r"que\b", between, re.I) and not re.match(r"\s+[a-zà-ú]+(?:[aeio]r|[áêíô]-l[oa]s?)\b", ahead, re.I) else {"o": "ao", "os": "aos", "a": "à", "as": "às"}[article[0]] if article and not re.match(r"\s+(?:mim|ti|si|el[ea]s?|você|vocês|nós|uma?|es[ts][ea]s?|minha|sua|nossa)\b", ahead, re.I) else None if article and article[0] != "a" else "a"
-        add("verb_government", m, "one prefers a thing 'a' another, not 'do que' another", fix, group)
+        add("verb_government", m, "one prefers a thing 'a' another, not 'do que' another", None, group)      # the form offered failed twice: "ao jogo do que a casa", "do que a Zengui"
     for m in seen(_DONE_ONE, "foram ", "serão ", "eram ", "sejam ", "seriam ", "fossem ", "estão ", "estavam ", "são "):
         word, after, lone = m["at"], text[m.end():], m["be"].lower().startswith("est")
         if m["be"] == "Serão" and re.search(r"\w\s+$", text[:m.start()]) or word in _NOT_DONE or re.match(r"\s+(?:e|a|ou)\s+[a-zà-ú]+mente\b", after) or not _from_a_verb(word):
