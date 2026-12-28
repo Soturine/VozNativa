@@ -10,7 +10,7 @@ FOUND = {                                                                # sente
     "Devido os buracos da estrada, o ônibus atrasou.": ("devido_a", "os", "aos"),
     "Ela se mudou para a vila a dois anos atrás.": ("ha_time", "a", "há"),
     "Não vejo o ferreiro a muito tempo.": ("ha_time", "a", "há"),
-    "As oficinas usam os mesmo moldes de barro.": ("plural_agreement", "mesmo", None),
+    "As oficinas usam os mesmo moldes de barro.": ("same_plural", "mesmo", "mesmos"),        # v0.77 offers the form
     "Surgiram ali as primeira padarias da rua.": ("plural_agreement", "primeira", None),
     "Na vila existe muitos ateliês.": ("verb_agreement", "existe", "existem"),
 }

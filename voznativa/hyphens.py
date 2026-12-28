@@ -72,7 +72,7 @@ _SET = [(signs, re.compile(p, re.I), fix) for signs, p, fix in (
 _OF_SOCIETY = re.compile(r"(?:econ|polít|polit|cultur|hist|ambient|educa|psic|demogr|linguí|técnic|espaci|jur|biol|geogr|emocion|afetiv|profission|relig|comunit)")
 _NOT_AFTER_POS = frozenset("primeiro segundo terceiro primeira segunda terceira todas todos três dois quatro conceito conceitos".split())
 # "Re-formada" is formed again, and "reformada" is another thing; the lottery is "Mega-Sena"
-_ANOTHER_THING = re.compile(r"sub-zero|re-(?:form|cri|conhe|lembr|produ|present|solv|cort|ver|cobr|mover|part)|mega-sena|co-(?:mandante|missão|incid|aç(?:ão|ões)$)")
+_ANOTHER_THING = re.compile(r"sub-zero|re-(?:form|cri|conhe|lembr|produ|present|solv|cort|ver|cobr|mover|part)|mega-sena|infra-red\b|re-volta\b|co-(?:mandante|missão|incid|aç(?:ão|ões)$)")
 PREFIXES = frozenset((*_PREFIXES, "sócio", "aero", "agro", "eletro", "foto", "geo", "psico", "radio", "termo", "vídeo", "video", "bio", "moto"))
 _FOREIGN = re.compile(r"[kwy]|th|^s[bcdfgklmnpqtvx]|tions?$|sh$|ing$|ch$|dl|ier$|(?:tune|fair|contest|bots?|covers?|trust|runner|play)$")
 # The word list has not "inflamatório"
@@ -127,6 +127,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     if "-" in low and not PREFIXES.isdisjoint(have):
         for m in _BOUND.finditer(text):
             pre, word = m["pre"].lower().replace("sócio", "socio").replace("vídeo", "video"), m["word"].lower()
+            if word in ("critica", "analise") and re.search(r"(?<![\w-])(?:a|à|uma|da|na|sua|essa|esta|pela|de)\s+$", text[max(0, m.start("at") - 8):m.start("at")], re.I):
+                word = {"critica": "crítica", "analise": "análise"}[word]        # v0.76: "faz a auto-critica"
             fix = joined(pre, "vírus" if word == "virus" else word)
             if word == "meio" and re.match(r"\s+ambiente", text[m.end("at"):]):
                 continue                                        # "anti-meio ambiente": the prefix goes with both words

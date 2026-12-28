@@ -92,7 +92,8 @@ def infer_time_of_text(text: str) -> dict:
         for p in foreign_passages(text):                        # "anno", "quasi", "delle" in Italian
             ours = ours[:p["start"]] + " " * (p["end"] - p["start"]) + ours[p["end"]:]
         found = sorted({m.group(0).lower() for m in _HISTORIC.finditer(ours)})
-    if len(found) >= 2 and not _IN_SPANISH_OR_FRENCH.issuperset(found):
+    # v0.76: "quasi" and "cousa" in two quotations do not make a book of 1890 of an article of 7,000 words
+    if len(found) >= 2 and not _IN_SPANISH_OR_FRENCH.issuperset(found) and len(found) * 1500 >= len(text.split()):
         return {"value": "pre_reform_orthography", "source": "inferred", "confidence": "medium",
                 "evidence": found[:10], "note": "spelling predates the 1911 (PT) / 1943 (BR) reforms; "
                                                 "current PT-PT markers in such text are not evidence of PT-PT"}

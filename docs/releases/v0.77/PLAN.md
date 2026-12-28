@@ -50,6 +50,40 @@ Leio até **50** achados de cada tipo e fonte, um por página, e só o que a v0.
 5. Tempo do `diagnose` e do `compare`: no máximo **5%** a mais que na v0.76, na mediana de seis medidas, três em cada ordem.
 6. A suíte inteira passa, e nada passa a ser corrigido sozinho.
 
+## Resultado da primeira conferência: seis tipos passaram, um falhou
+
+364 parágrafos novos. A coleta foi pequena porque quase todas as páginas em que as regras acham algo já tinham dado trecho a uma rodada anterior. Li os 233 achados que a v0.76 não dizia.
+
+| Tipo | Errados | |
+|---|---|---|
+| "não sei porque" | 2 de 86 | 2% |
+| "a cidade que eu moro" | 3 de 61 | 5% |
+| "os mesmo critérios" | 2 de 49 | 4% |
+| "segue abaixo alguns exemplos" | 0 de 7 | menos de dez, todos certos |
+| "a pouco tempo" | 0 de 5 | menos de dez, todos certos |
+| "pode vim" | 0 de 2 | menos de dez, todos certos |
+| **"a atriz, cuja foi premiada"** | **5 de 23** | **22%: falhou** |
+
+"Cuja" caía em "o dito cujo", no Hotel Cujas, num título e em "cuja não aceitação". Agora o programa só fala quando depois de "cujo" vem mesmo um verbo. Corrigi também as causas dos sete erros dos outros tipos: "Se Não Sabe Porque É Que Pergunta" (título), "não sei porque mas" ("por quê"), "os prédios que o circundam pertencem", "os fatos que a lei dispõe", "os bens que precisamos nos esforçar para salvar", "essas mesmo pequenas" e "as mesmo foram" ("mesmas").
+
+A segunda tentativa usa páginas novas (`--split second`), com os mesmos critérios. Leio de novo todos os tipos.
+
+## Resultado da segunda conferência: passou
+
+391 parágrafos de outras páginas. Li os 250 achados que a v0.76 não dizia. Caso duvidoso conta como errado.
+
+| Tipo | Errados | |
+|---|---|---|
+| "não sei porque" | 6 de 95 | 6% |
+| "a cidade que eu moro" | 3 de 71 | 4% |
+| "a atriz, cuja foi premiada" | 1 de 29 | 3% |
+| "os mesmo critérios" | 0 de 43 | 0% |
+| "a pouco tempo" | 0 de 5 | nas duas conferências, 0 de 10 |
+| "segue abaixo alguns exemplos" | 0 de 4 | nas duas, 0 de 11 |
+| "pode vim" | 0 de 3 | nas duas, 0 de 5 |
+
+Os erros de "não sei porque" vinham de causas de verdade ("ninguém sabe porque nunca contamos", "são fáceis de entender porque…") e do acento oferecido antes de um aparte ("isso explica porque, segundo ela, …" pede "por que"). O programa agora trata esses casos. As correções só calam ou trocam a forma nesses casos, e por isso não houve terceira leitura.
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Wikipédia não é redação de escola nem e-mail de trabalho.

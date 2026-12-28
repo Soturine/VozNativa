@@ -32,6 +32,27 @@ class PublishedTexts(unittest.TestCase):
         same = "A equipe mediu a altura das plantas duas vezes por semana durante os três meses do experimento de campo na estufa."
         self.assertIn("repeated_sentence", [t for t, _ in _found(f"{same} Os dados estão na tabela. {same}")])
 
+    def test_what_the_second_reading_showed(self):
+        silent = (("missing_accent", "A lista de espera [ja] saiu ontem e o portal [ja] mostra os nomes."), ("missing_accent", "Mandou pôr em [cinco] ordens de tejolo, [quatro] ao largo, e duas ao alto nas paredes [superfícies] concava e convexa do forno."),
+                  ("missing_accent", "É uma regra que amalgama hábito, medo e costume."), ("missing_accent", "Os leitores frances reclamaram da tradução."),
+                  ("repeated_word", "A letra da canção é só vogais, a a e e a a o o, do começo ao fim."), ("singular_crase", "Ouviu com calma e respeito a decisão da diretora."),
+                  ("singular_crase", "O curso tem como ponto de partida a leitura do edital."), ("number_clash", "A foto circulou em grupos do whats app da rua."),
+                  ("plural_agreement", "Assim entenderiam uns aos outros melhor."), ("plural_agreement", "São grupos diversos cultural, política e socialmente."),
+                  ("participle_number", "O fiscal anotou qual foi/foram multado(s) na rua."), ("subjunctive", "Caso o façam estão sujeitos a multa."),
+                  ("double_preposition", "Consta nos DE das disciplinas do curso."), ("near_word", "Fechamos esta seção de análise com a tabela."), ("old_hyphen", "A palavra re-volta aparece no título do livro."))
+        for kind, text in silent:
+            self.assertNotIn(kind, [t for t, _ in _found(text)], text)
+        for kind, fix, text in (("missing_accent", "já", "A lista ja saiu e todos podem ver os nomes no portal da escola."), ("missing_accent", "francês", "O leitor frances reclamou da tradução do livro."),
+                                ("misspelling", "sociais", "Usou os meios socias para avisar a turma da mudança de sala."), ("old_hyphen", "autocrítica", "O grupo fez a auto-critica depois do jogo."),
+                                ("subjunctive", "esteja", "Caso o aluno está doente, avise a escola."), ("double_preposition", "das", "Consta nos planos de das disciplinas do curso.")):
+            self.assertIn((kind, fix), _found(text), text)
+
+    def test_old_spelling_quoted_in_a_long_article(self):
+        old = "Disse que o assumpto era quasi segredo."
+        article = "A pesquisa leu as cartas da família e comparou as datas com os registros da igreja. " * 250
+        self.assertIn("historical_spelling", [t for t, _ in _found(old)])
+        self.assertNotIn("historical_spelling", [t for t, _ in _found(article + old)])
+
 
 if __name__ == "__main__":
     unittest.main()

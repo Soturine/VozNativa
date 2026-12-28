@@ -648,6 +648,26 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of the v0.73 round (PR #72), 0.73.0rc1; later commits only add evidence paths"
+      },
+      {
+        "run": 196,
+        "id": 52261532446,
+        "head_sha": "40a8f348a125f3e2d50af5d23bf04dd50cecd27f",
+        "branch": "evolution/v0.74",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of the v0.74 round (PR #73), 0.74.0rc1; later commits only add evidence paths"
+      },
+      {
+        "run": 197,
+        "id": 52266421040,
+        "head_sha": "f49e8f20ca137388d5e417c6079ca852dca51fca",
+        "branch": "evolution/v0.75",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of the v0.75 round (PR #74), 0.75.0rc1; later commits only add evidence paths"
       }
     ],
     "history": [

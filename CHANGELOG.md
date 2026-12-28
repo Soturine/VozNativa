@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.75.0rc1 — release candidate (2026-12-28; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.75/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `diagnose` suggests the plural in "sua mensagens" and "bastante pessoas", the subjunctive in "embora ele é", "os" in "as milhares de cartas" and "há" in "moro aqui a quatro anos".
+- It knows 91 more misspelled words, such as "felismente", "intinerário" and "reinvindicar".
+- These are suggestions only.
+
+### Changed
+- `compare` accepts the change from "embora ele é" to "embora ele seja".
+
+### Measured
+- In new text: "sua mensagens" 1 wrong of 101, "as milhares" 1 of 36, "bastante" 1 of 25, the subjunctive 3 of 63 on the second try (7 of 61 on the first), "a quatro anos" 1 of 14, misspelled words 0 of 58.
+- Of 1,647 offered forms, `compare` rejects none outside quotations.
+
+### Known limits
+- Only 55 of 85 planted cases of "bastante pessoas" are seen.
+
+## 0.74.0rc1 — release candidate (2026-12-28; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.74/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `diagnose` suggests the missing accent before a singular noun: "quanto a história do bairro", "pertence a mesma turma", "fomos a praia".
+- It suggests "a" for distances ("fica há 20 km da capital"), "tampouco" for "e tão pouco avisou", and "entregue" for "foi entregado".
+- These are suggestions only.
+
+### Measured
+- In new text: the missing accent 4 wrong of 100, long participles 2 of 44, "tampouco" 1 of 17, distances 0 of 16.
+- Of 4,655 offered forms, `compare` rejects 2, both inside quotations.
+
+### Known limits
+- Only 29 of 150 planted missing accents are seen. When the sentence does not say which thing it means, the accent may not belong there, so the program stays silent.
+
 ## 0.73.0rc1 — release candidate (2026-12-28; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.73/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

@@ -1,6 +1,7 @@
 """v0.75: words that do not agree, the mood after "embora", and words written wrong, each beside a sentence that is right."""
 import unittest
 
+from voznativa import concord
 from voznativa.diagnose import diagnose
 
 
@@ -59,6 +60,10 @@ class Concord(unittest.TestCase):
                 found = diagnose(text, {"register": {"value": "professional-formal"}})["diagnostics"]
                 self.assertTrue(found)
                 self.assertFalse([d for d in found if d["action"] == "auto_fix"])
+
+    def test_what_the_second_reading_showed(self):
+        for text in ("Embora há cerca de quinze anos que ele saiu, a casa está igual.", "Só peço que dá próxima vez avise.", "A vila está localizada a duas horas ao norte da capital."):
+            self.assertEqual(concord.find(text), [], text)
 
 
 if __name__ == "__main__":

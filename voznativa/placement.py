@@ -126,7 +126,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     for m in seen(_TWICE, "ra cima", "ra baixo", "ra dentro", "ra fora", "inesperada", "de sangue", "exclusivo", "de frente", "conviver", "panaceia"):
         add("pleonasm", m, f"'{m['at']}' says the same thing twice", None)
     m = _OPENS.match(text)
-    if m and _known(m["verb"].lower()) and not _NOT_FINITE.search(m["verb"]):
+    if m and _known(m["verb"].lower()) and not _NOT_FINITE.search(m["verb"]) and not oldspelling.in_another_language(re.findall(r"[^\W\d_]+", text[m.end():])[:6]):
         verb, pro = m["verb"], m["pro"].lower()
         add("pronoun_place", m, "in formal writing a sentence does not open with the pronoun", None if re.search(r"(?:rei|rá|rão|remos|ria|riam)$", verb.lower()) else f"{verb.lower()}-{pro}")
     for m in () if "mesmo" not in have or _WHO.isdisjoint(have) else _SELF.finditer(text):
