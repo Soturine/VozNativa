@@ -60,6 +60,12 @@ class Govern(unittest.TestCase):
             self.assertEqual(d["action"], "suggest", text)
             self.assertNotEqual(compare(text, text[:d["start"]] + d["fix"] + text[d["end"]:])["status"], "fail", text)
 
+    def test_two_rules_that_know_the_same_slip_say_it_once(self):
+        found = [(d["type"], d["text"], d.get("fix")) for d in diagnose("A votação terminou a muito tempo.", {"register": {"value": "professional-formal"}})["diagnostics"]]
+        self.assertEqual(found, [("ha_time", "a", "há")])
+        found = [(d["type"], d.get("fix")) for d in diagnose("Os último capítulos são bons.", {"register": {"value": "professional-formal"}})["diagnostics"]]
+        self.assertEqual(found, [("same_plural", "últimos")])
+
     def test_compare_reads_a_told_question(self):
         text = "Quero saber porque a feira fechou, e ela fechou porque choveu."
         self.assertEqual(compare(text, text.replace("porque a", "por que a"))["issues"], [])

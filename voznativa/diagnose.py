@@ -445,6 +445,10 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
         foreign = foreign_passages(text) if out else []
         out = [d for d in out if not any(p["start"] <= d["start"] < p["end"] for p in foreign)]
     out = [_only_a_note(d) if d["type"] in _NOTES and d["severity"] == "minor" and d["action"] != "preserve" else d for d in _kept_in_quotations(text, _beside_a_doubled_word(out, text))]
+    seen_at = {}
+    for d in out:                                                           # v0.77: "terminou a muito tempo", which two rules know
+        seen_at.setdefault((d["type"], d["start"], d["end"], d.get("fix")), d)
+    out = list(seen_at.values())
     out += _tense_mix(text, artistic)
     grounding = _grounding(text, facts, context)
     out += grounding["diagnostics"]
@@ -1332,6 +1336,8 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
                 continue                                                    # "Me ajudou", somebody said
             if kind in ("subject_verb", "verb_form") and any(d["start"] < s.start + end and s.start + start < d["end"] for d in out):
                 continue                                                    # an older rule already says it
+            if kind == "same_plural" and fix:                               # v0.77: the note without a form gives way to the form
+                out[:] = [d for d in out if not (d["type"] == "plural_agreement" and d["start"] < s.start + end and s.start + start < d["end"])]
             if kind in ("near_word", "number_noun"):
                 same = [d for d in out if d["start"] == s.start + start and d["end"] == s.start + end]
                 if same:                                                    # "risco eminente", "alguns trecho": an older rule says it already
