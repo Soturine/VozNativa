@@ -80,6 +80,10 @@ Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o 
 | `pronoun_place` | Não encontrei-o na padaria. | suggest | suggest | suggest | preserve |
 | `verb_form` | Os vizinhos proporam outra data. | suggest | suggest | suggest | preserve |
 | `subject_verb` | Eles quer sair cedo. | suggest | suggest | suggest | preserve |
+| `time_where` | Houve casos onde a regra falhou. | suggest | suggest | suggest | preserve |
+| `it_was_me` | Não foi eu que abri a porta. | suggest | suggest | suggest | preserve |
+| `missing_de` | Escolha os livros que você gosta. | suggest | suggest | suggest | preserve |
+| `half_adverb` | A sala ficou meia escura. | suggest | suggest | suggest | preserve |
 | `self_agreement` | Ela mesmo fez o bolo. | suggest | suggest | suggest | preserve |
 | `pleonasm` | Ele subiu para cima e dormiu. | suggest | suggest | suggest | preserve |
 | `subject_comma` | O dono da padaria, chegou cedo. | suggest | suggest | suggest | preserve |
