@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.76.0rc1 — release candidate (2026-12-28; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.76/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Measured
+- False warnings of `diagnose` on 1,079 whole published texts nobody had read for the project: **58 of 460, or 12.6%** (95% interval 9.9% to 16.0%), 0.53 per 10,000 words. The limit was 8%, so this criterion **failed**. The 8.4% of 0.71 was optimistic.
+- No wrong automatic correction (2 made).
+- On 870 more new texts, three types were read again: missing crase 0 wrong of 14, missing accent 9 of 60 (15%), doubled word 6 of 31 (19%).
+
+### Changed
+- `missing_accent` and `repeated_word` are notes now: they show the place, with severity `info`, and offer no form to apply. The message of the accent note still says how the word is written. Both were above the limit of 10%.
+
+### Fixed
+- No more warnings on the language code "[ja]", "com respeito a decisão", "nos DE das", "uns aos outros melhor", songs made of vowels, refrains, the steps of a method and the notice at the foot of each page.
+- A long article that quotes "quasi" or "cousa" is no longer taken for an old text.
+
+### Documentation
+- The page of the rules now has a measure for every rule, or says that there is none.
+
+### Known limits
+- The effect of these fixes on the overall rate was not measured on new text.
+
 ## 0.75.0rc1 — release candidate (2026-12-28; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.75/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
