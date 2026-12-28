@@ -22,7 +22,8 @@ class Crase(unittest.TestCase):
                                       "O texto se refere a segunda reunião.": ("a", "à"), "Fizeram uma homenagem a cidade de Olinda.": ("a", "à"), "O sítio fica próximo a estação do trem.": ("a", "à")},
                    ["Quanto à história do bairro, falta contar o começo.", "Todos têm direito a educação de qualidade.", "Devido a chuva forte, a feira parou.", "Devido a problema da rede, o caixa parou.", "Devido a um defeito da bomba, faltou água.",
                     "Eu apoio a decisão da turma.", "Tanto o pai quanto a mãe do noivo vieram.", "É a gaveta à qual pertence a chave da porta.", "Tinha pela frente a favorita da prova.", "Isso mostra o quanto a área da pesquisa cresceu.",
-                    "Ele se referiu a Ana de Souza."])
+                    "Ele se referiu a Ana de Souza.",
+                    "Como no ano anterior a sede do clube mudou, houve festa.", "Receberam de volta a indiferença do prefeito.", "Desistiu devido a tamanha gravidade da doença.", "Vê como equivalentes a leitura do texto e a escrita."])
 
     def test_one_goes_to_a_place(self):
         self.check("singular_crase", {"Fomos a praia no domingo.": ("a", "à"), "Ele voltou cedo e vai a escola amanhã.": ("a", "à")},

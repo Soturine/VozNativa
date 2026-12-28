@@ -38,6 +38,23 @@ Leio até **50** achados de cada tipo e fonte, um por página. De crase, no máx
 5. Tempo do `diagnose`: no máximo **5%** a mais que na v0.73, na mediana de seis medidas, três em cada ordem.
 6. A suíte inteira passa, e nada passa a ser corrigido sozinho.
 
+## Resultado da conferência: passou
+
+Colhi 2.802 parágrafos de páginas que nenhuma rodada tinha usado. Li os 177 achados sorteados; caso duvidoso contou como errado. Nenhum achado da v0.73 sumiu.
+
+| Tipo | Errados | |
+|---|---|---|
+| `singular_crase` | 4 de 100 | 4% |
+| `long_participle` | 2 de 44 | 5% |
+| `tampouco` | 1 de 17 | 6% |
+| `distance_a` | 0 de 16 | 0% |
+
+Os erros de crase: "como no ano anterior a sede havia sido transferida", "receberam de volta a indiferença do governante", "devido a tamanha gravidade", "vê como equivalentes a realização e a significação". As quatro causas foram corrigidas depois da leitura, e o conserto só cala. Ao ler o que ele calou, vi que "trazer de volta a ideia" era o falso mais comum: 32 dos 40 achados que saíram, de 4.771. Junto saíram uns cinco avisos certos, como "no ano anterior a Copa".
+
+Formas oferecidas e aplicadas: 4.656. O `compare` reprovou 2, as duas dentro de citação.
+
+Descuidos plantados em texto publicado: o programa vê 55 de 56 "foi entregado", 18 de 34 "tão pouco" e 29 de 150 "a" sem crase. Esse último número é baixo de propósito: sem algo que diga qual é a coisa, a crase pode não caber, e o programa se cala.
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Wikipédia não é redação de escola nem e-mail de trabalho.
