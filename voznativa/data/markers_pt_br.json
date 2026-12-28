@@ -958,7 +958,7 @@
     },
     {
       "label": "negation.cessative",
-      "regex": "\\b(?:deix|par)(?:ou|a|am|aram|ará|arão|aria|ariam|ava|avam)\\s+de\\s+(?:se\\s+)?[^\\W\\d_]+(?:ar|er|ir|or)\\b",
+      "regex": "\\b(?:deix|par)(?:ou|a|am|aram|ará|arão|aria|ariam|ava|avam)(?:-se)?\\s+de\\s+(?:se\\s+)?[^\\W\\d_]+(?:ar|er|ir|or)\\b",
       "doc": "v0.9 CP4: 'deixou de enviar' = 'não envia mais' (negation total); an infinitive must follow, so 'deixou de lado' is not counted"
     },
     {

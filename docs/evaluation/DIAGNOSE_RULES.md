@@ -75,6 +75,17 @@ Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o 
 | `hour_verb` | Já é duas horas da tarde. | suggest | suggest | suggest | preserve |
 | `missing_accent` | A policia fechou a rua. | suggest | suggest | suggest | preserve |
 | `misspelling` | Foi uma excessão à regra. | suggest | suggest | suggest | preserve |
+| `written_apart` | A feira abre na segunda feira. | suggest | suggest | suggest | preserve |
+| `old_hyphen` | A auto-estima dele melhorou. | suggest | suggest | suggest | preserve |
+| `pronoun_place` | Não encontrei-o na padaria. | suggest | suggest | suggest | preserve |
+| `verb_form` | Os vizinhos proporam outra data. | suggest | suggest | suggest | preserve |
+| `subject_verb` | Eles quer sair cedo. | suggest | suggest | suggest | preserve |
+| `group_verb` | A turma saíram cedo. | suggest | suggest | suggest | preserve |
+| `for_sale` | Vende-se ovos frescos. | suggest | suggest | suggest | preserve |
+| `self_agreement` | Ela mesmo fez o bolo. | suggest | suggest | suggest | preserve |
+| `more_better` | Este pão é mais melhor. | suggest | suggest | suggest | preserve |
+| `pleonasm` | Ele subiu para cima da mesa. | suggest | suggest | suggest | preserve |
+| `subject_comma` | O dono da padaria, chegou cedo. | suggest | suggest | suggest | preserve |
 | `nos_agreement` | No fim, nós vai para casa. | suggest | suggest | suggest | preserve |
 | `a_gente_plural` | Hoje a gente vamos ao mercado. | suggest | suggest | suggest | preserve |
 | `para_mim_infinitive` | Ela trouxe o relatório para mim ler. | suggest | suggest | preserve | — |

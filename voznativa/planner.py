@@ -114,7 +114,9 @@ _GRAMMAR_TYPES = ("plural_agreement", "impersonal_fazer", "existential_haver", "
                   # v0.68
                   "near_word", "connective", "haver_modal", "verb_first", "number_noun", "pronoun_case", "hour_verb",
                   # v0.69
-                  "missing_accent", "misspelling")
+                  "missing_accent", "misspelling",
+                  # v0.70
+                  "written_apart", "old_hyphen", "pronoun_place", "verb_form", "subject_verb", "group_verb", "for_sale", "self_agreement", "more_better", "pleonasm", "subject_comma")
 
 
 # v0.11 (second addendum): a finding does not oblige an edit by itself. Only an objective invariant is

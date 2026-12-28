@@ -99,11 +99,34 @@ def category_level() -> frozenset[str]:
 _AFTER_IF = frozenset("chover for forem houver tiver tiverem puder puderem vier quiser fizer der estiver fosse fossem tivesse houvesse".split())
 
 
+_PRONOUN_INSIDE = re.compile(r"(\w+r)-(?:se|me|te|lhes?|nos|l?[oa]s?)-(ei|as|a|emos|ao|ia|iam|iamos)")
+_WITH_PRONOUN = re.compile(r"(.+)-(?:se|me|te|lhes?|nos|[oa]s?)")
+
+
+@lru_cache(maxsize=1)
+def _modal_words() -> frozenset[str]:
+    return frozenset(fold(p) for phrases in lexicon()["categories"]["modality"].values() for p in phrases if " " not in p and not p.endswith("*"))
+
+
+def _without_pronoun(token: str, after: str) -> str:
+    """v0.70: "pode-se ver" and "se pode ver" say the same, and only the second was read as a possibility. "Deve-se à fome" tells a cause."""
+    middle = _PRONOUN_INSIDE.fullmatch(token)                   # "poder-se-ia" is "poderia"
+    if middle:
+        whole = middle[1] + middle[2]
+        return whole if whole in _modal_words() else token
+    m = _WITH_PRONOUN.fullmatch(token)
+    if not m or m[1] not in _modal_words() or m[1].startswith("dev") and after in ("a", "ao", "aos", "as"):
+        return token
+    return m[1]
+
+
 def markers(text: str) -> list[Marker]:
     tokens = [(fold(m.group(0)), m.start(), m.end()) for m in _TOKEN_RE.finditer(text)]
     folded = [t[0] for t in tokens]
+    if "-" in text:
+        folded = [_without_pronoun(t, folded[i + 1] if i + 1 < len(folded) else "") if "-" in t else t for i, t in enumerate(folded)]
     if "àqu" in text:                                           # v0.66: "devido àquela obra" is "devido a" + "aquela"; "levou aquela" is not
-        folded = ["a+" + t[0] if text.startswith("àqu", t[1]) else t[0] for t in tokens]
+        folded = ["a+" + w if text.startswith("àqu", t[1]) else w for w, t in zip(folded, tokens)]
     used = [False] * len(tokens)
     found: list[Marker] = []
 
@@ -280,6 +303,10 @@ def _other_reading(text: str, tokens: list, folded: list[str], i: int) -> bool:
             return True
     prev = folded[i - 1] if i and not _sentence_initial(text, tokens, i) else None
     nxt = folded[i + 1] if i + 1 < len(folded) else None
+    if word == "estima" and (prev == "auto" or prev in h.get("determiners", ())):
+        return True                                             # "a autoestima", "a auto estima": the noun
+    if word in ("deve", "devem") and prev == "se" and nxt in ("a", "ao", "aos", "as"):
+        return True                                             # "se deve à fome" tells a cause, like "deve-se à fome"
     if word in h.get("noun_after_determiner", ()):
         return prev in h.get("determiners", ())
     if word in h.get("participle_after_copula", ()):
