@@ -85,6 +85,7 @@ Each version fixes its plan and criteria before the change and is tested **once*
 
 | Measured on new text | Before | After | Version |
 |---|---|---|---|
+| right findings of "sua mensagens", "bastante pessoas", "embora ele é" and "as milhares" | none before | 219 of 225 | [0.75](docs/releases/v0.75/AUDIT.md) |
 | right findings of "quanto a história do bairro", "há 20 km", "tão pouco" and "foi entregado" | none before | 170 of 177 | [0.74](docs/releases/v0.74/AUDIT.md) |
 | a word traded for its opposite in a rewrite, and pointed at | 493 of 1,609 | 1,434 of 1,609 | [0.73](docs/releases/v0.73/AUDIT.md) |
 | right findings of "casos onde", "foi eu que", "que você gosta" and "mal educada" | none before | 148 of 155 | [0.72](docs/releases/v0.72/AUDIT.md) |

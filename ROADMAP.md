@@ -313,6 +313,11 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.75.0 — release candidate `0.75.0rc1` (`docs/releases/v0.75/`): "sua mensagens", "embora ele é", "bastante pessoas", "as milhares" e "felismente" passam a ser apontados
+- [x] "sua mensagens", "bastante pessoas", "embora ele é", "as milhares"
+- [x] Mais 91 palavras escritas errado: "felismente", "intinerário"
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.74.0 — release candidate `0.74.0rc1` (`docs/releases/v0.74/`): "quanto a história do bairro", "fica há 20 km daqui", "e tão pouco avisou" e "foi entregado" passam a ser apontados
 - [x] A crase que falta em "quanto a história do bairro" e "fomos a praia"
 - [x] "fica há 20 km", "e tão pouco avisou", "foi entregado"

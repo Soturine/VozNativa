@@ -78,6 +78,17 @@ Os erros: "embora há cerca de 14 anos que se tinha ausentado", em que "há" con
 
 Das 1.647 formas oferecidas nos três conjuntos, o `compare` não reprova nenhuma fora de citação. Outras duas o programa deixa de oferecer, porque o `compare` as leria como mudança de sentido.
 
+## Qualificação
+
+| critério | limite | resultado |
+|---|---|---|
+| 1. achados errados, por tipo | 10% | "sua mensagens" 1%, "as milhares" 3%, "bastante" 4%, "embora ele é" 5%, "a quatro anos" 7%, palavras escritas errado 0% |
+| 2. tipo com menos de dez achados | todos certos | "perca de tempo", 1 achado, certo |
+| 3. forma oferecida que faz o `compare` reprovar, fora de citação | zero | zero, em 1.647 |
+| 4. achado da v0.74 que some sem outro no lugar | zero | zero |
+| 5. tempo do `diagnose` e do `compare` | +5% | `diagnose` 1,5% a mais, `compare` 0,6% a mais |
+| 6. suíte inteira; nada corrigido sozinho | — | passa |
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Wikipédia não é redação de escola nem e-mail de trabalho.

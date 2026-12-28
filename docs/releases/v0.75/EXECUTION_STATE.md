@@ -22,7 +22,7 @@
 
 ## Onde parou (28/12/2026)
 
-Regras escritas e ligadas ao `diagnose`; critérios congelados no [plano](PLAN.md). **Próximo passo:** colher e ler a conferência (N42), depois da coleta da v0.74.
+A segunda conferência passou ([resultado](PLAN.md#resultado-da-segunda-tentativa-passou)). **Próximo passo:** a qualificação final (E1).
 
 ## Estados
 
@@ -32,7 +32,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
-| N42 | P1 | "sua mensagens", "embora ele é", "bastante pessoas", "as milhares", "estou aqui a quatro anos", "juíz" | IN_PROGRESS | [PLAN.md](PLAN.md) |
+| N42 | P1 | "sua mensagens", "embora ele é", "bastante pessoas", "as milhares", "estou aqui a quatro anos", "felismente" | DONE, como sugestão | [PLAN.md](PLAN.md#resultado-da-segunda-tentativa-passou) |
 | N41 | P1 | a crase que falta antes de nome no singular, "há 20 km", "tão pouco" por "tampouco", "foi entregado" | IN_PROGRESS | [v0.74](../v0.74/PLAN.md) |
 | N40 | P1 | o `compare` não vê a troca pelo oposto: "a favor" por "contra", "culpado" por "inocente"; 41 de 84 trocas passavam sem aviso | DONE para os pares da lista (89% das trocas plantadas) | [v0.73](../v0.73/PLAN.md#a-conferência) |
 | N39 | P1 | "casos onde", "foi eu que", "que você gosta", "meia escura", "mal educado", "prefiro… do que" | DONE, como sugestão; a forma de "preferir" falhou duas vezes e ficou fora | [v0.72](../v0.72/PLAN.md) |
@@ -66,3 +66,5 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 ## Log
 
 - 28/12/2026: rodada aberta, empilhada sobre a v0.74; critérios congelados antes da coleta.
+- 28/12/2026: primeira conferência, 275 achados lidos: `subjunctive` reprovou com 7 de 61; as causas foram corrigidas.
+- 28/12/2026: segunda conferência em páginas novas: `subjunctive` 3 errados de 63, `bastante_plural` 0 de 13, `ha_time` 1 de 8; 1.647 formas aplicadas, nenhuma reprovada fora de citação.
