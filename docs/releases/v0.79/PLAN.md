@@ -71,6 +71,41 @@ Congelada neste commit, antes de abrir os textos do sorteio `fifth`: 300 reporta
 
 Um acréscimo: a v0.76 transformou `missing_accent` e `repeated_word` em notas, porque passaram de 10%. Se um deles tiver dez avisos ou mais nesta leitura e ficar em **10% de falsos ou menos**, volta a ser sugestão, com a forma. Se não, continua nota.
 
+## Resultado da segunda leitura: reprovou
+
+870 textos novos, 914.584 palavras, medidos com o código de `186029b`. O programa deu 350 avisos, e li todos.
+
+| Critério | Limite | Resultado | |
+|---|---|---|---|
+| 1. avisos falsos | 8%; 0,4 por 10 mil palavras | **9,1%** (32 de 350, intervalo de 95% de 6,6% a 12,6%); 0,35 por 10 mil | **reprovou** na porcentagem |
+| 2. correção automática errada | zero | **1 em 9**: numa frase curta em francês, "difficile à maîtriser" virava "a maîtriser" | **reprovou** |
+| 3. tipo com dez avisos ou mais | 10% de falsos | `plural_agreement` 7 de 27, `singular_crase` 3 de 14, `repeated_word` 3 de 25, `missing_accent` 6 de 56 | **reprovou** |
+| 4. avisos da v0.78 que somem | 10% podiam ter ficado | some 1, e era falso | passou |
+| 5. tempo do `diagnose` | +5% | +1,7% | passou |
+| 6. suíte inteira; nada corrigido sozinho | — | passa | passou |
+
+Por grupo: artigos científicos, 18 falsos em 97; reportagens, 13 em 179; notícias, 1 em 74.
+
+**A queda de 12,8% para 9,1% não veio das correções.** Nestes mesmos textos a v0.78 dá 351 avisos, 33 deles falsos (9,4%). A diferença está nos textos sorteados. As causas de um sorteio quase não se repetem no seguinte: das 49 que sumiram nos textos já lidos, uma só apareceu aqui.
+
+`missing_accent` (11%) e `repeated_word` (12%) passaram de 10% e **continuam como notas**. `singular_crase` tinha dado 0 falso em 14 na v0.76; somadas as duas leituras, são 3 em 28. Continua como sugestão, porque o plano não previa outra coisa, e a causa dos três foi corrigida.
+
+### Corrigido depois da medida
+
+Estas correções não contam no resultado acima.
+
+| Causa | O que o programa faz agora |
+|---|---|
+| pedaço curto de um parágrafo em francês, inglês ou espanhol | vai com o parágrafo, se não tiver palavra só do português |
+| "considerou-se como referência a rotina", "junto a parte do público" | não pede crase |
+| "onda de de Broglie", "candidato/a a dirigente", "Z e e" | não é palavra repetida |
+| "eu digito", "o republica com a permissão", "fortissimo" | não pede acento |
+| "todos meio ruins", "os rasgo um a um", "dos iorubá" | não é falta de plural |
+| "disse dias antes que o país não pode" | não pede subjuntivo |
+| "reflete em nós é", "termo-chave", "renda" e "rendimento" na mesma sigla | cala |
+
+Com elas, os 350 avisos ficam com 13 dos 32 falsos e com todos os 318 certos. **Isso não é medida.**
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Textos publicados têm poucos descuidos: a conta não diz quantos avisos falsos saem num rascunho.
