@@ -1685,6 +1685,7 @@ _VOICE_MARK = re.compile(r"\b(?:pel[oa]s?|por)\b|\b(?:foi|foram|é|são|será|se
 
 
 _BESIDE, _SAME_SENTENCE = 2, 0.9
+_WHY = stem("porque")
 
 
 def _ordered_units(text: str) -> list[str]:
@@ -1729,6 +1730,8 @@ def _crossing_issues(src, out, alignment) -> list[dict]:
             continue
         a_text, b_text = src.entries[i].sentence.text, out.entries[j].sentence.text
         a, b = _ordered_units(a_text), _ordered_units(b_text)
+        if a.count(_WHY) != b.count(_WHY):                      # v0.77: one "porque" of two put right as "por que"
+            a, b = [u for u in a if u != _WHY], [u for u in b if u != _WHY]
         # Project both onto the words they share: a rewrite that also drops a
         # formula ("vale ressaltar que") and swaps the roles must still be seen
         # (false green found by the v0.5.0 demo). Each unit keeps at most the

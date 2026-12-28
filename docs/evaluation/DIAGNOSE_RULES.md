@@ -94,6 +94,11 @@ Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o 
 | `bastante_plural` | Vieram bastante pessoas. | suggest | suggest | suggest | preserve |
 | `thousand_gender` | As milhares de cartas chegaram. | suggest | suggest | suggest | preserve |
 | `subjunctive` | Embora ele é novo, sabe muito. | suggest | suggest | suggest | preserve |
+| `relative_preposition` | A cidade que eu moro é pequena. | suggest | suggest | suggest | preserve |
+| `vir_form` | Ele pode vim amanhã. | suggest | suggest | suggest | preserve |
+| `same_plural` | Os mesmo critérios valem para todos. | suggest | suggest | suggest | preserve |
+| `whose_alone` | A atriz, cuja foi premiada, saiu cedo. | suggest | suggest | suggest | preserve |
+| `sent_plural` | Segue anexo os documentos. | suggest | suggest | suggest | preserve |
 | `self_agreement` | Ela mesmo fez o bolo. | suggest | suggest | suggest | preserve |
 | `pleonasm` | Ele subiu para cima e dormiu. | suggest | suggest | suggest | preserve |
 | `subject_comma` | O dono da padaria, chegou cedo. | suggest | suggest | suggest | preserve |

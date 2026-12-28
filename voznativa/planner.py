@@ -122,7 +122,9 @@ _GRAMMAR_TYPES = ("plural_agreement", "impersonal_fazer", "existential_haver", "
                   # v0.74
                   "singular_crase", "distance_a", "tampouco", "long_participle",
                   # v0.75
-                  "owner_number", "bastante_plural", "thousand_gender", "subjunctive")
+                  "owner_number", "bastante_plural", "thousand_gender", "subjunctive",
+                  # v0.77
+                  "relative_preposition", "vir_form", "same_plural", "whose_alone", "sent_plural")
 
 
 # v0.11 (second addendum): a finding does not oblige an edit by itself. Only an objective invariant is
