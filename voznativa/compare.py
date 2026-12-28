@@ -396,22 +396,22 @@ def _idle(text: str, source: str | None) -> list[tuple[int, int]]:
     return spans
 
 
-def _uses(led, category: str, source: str | None = None) -> list[tuple[str, str, list[str], set[str]]]:
-    """(label, sense, what it is said of, its sentence) of each marker of a category, and of the words that say the same without counting: nouns
+def _uses(led, category: str, source: str | None = None) -> list[tuple[str, str, list[str], set[str], str, str]]:
+    """(label, sense, what it is said of, its sentence, the sentence as written, the word) of each marker of a category, and of the words that say the same without counting: nouns
     and verbs, and what stands inside a quotation, which the ledger does not mark (v0.54: the summary may tell it without the marks)."""
     uses = []
     for entry in led.entries:
         text, around = entry.sentence.text, set(content_stems(entry.sentence.text))
         idle = _idle(text, source) if category == "negation" else []
-        uses += [(m.label, _sense(category, m.label, m.phrase), _said_of(text, m.start, m.end), around)
+        uses += [(m.label, _sense(category, m.label, m.phrase), _said_of(text, m.start, m.end), around, text, m.phrase)
                  for m in entry.markers if m.category == category and not any(a <= m.start < b for a, b in idle)]
         for quote in (s for s in entry.spans if s.type == "quote"):
             at = quote.start - entry.sentence.start
-            uses += [("", _sense(category, m.label, m.phrase), _said_of(text, at + m.start, at + m.end), around)
+            uses += [("", _sense(category, m.label, m.phrase), _said_of(text, at + m.start, at + m.end), around, text, m.phrase)
                      for m in signals.markers(text[at:at + quote.end - quote.start]) if m.category == category]
         if category == "modality":
             for sense, pattern in (("forecast", _FORECAST), ("modality.possibility", _POSSIBLE)):
-                uses += [("", sense, _said_of(text, m.start(), m.end(), 8), around) for m in pattern.finditer(text)]
+                uses += [("", sense, _said_of(text, m.start(), m.end(), 8), around, text, m.group()) for m in pattern.finditer(text)]
     return uses
 
 
@@ -425,12 +425,31 @@ _SAYS_LESS = frozenset({"modality.certainty"})
 _CONCESSION = re.compile(r"\b(?:embora|apesar d[aeo]s?|mesmo com|ainda que|não obstante|a despeito d[aeo]s?)\b", re.I)
 
 
+def _same_but_for(word: str, sentence: str, other: str) -> bool:
+    """v0.80: the words around ``word`` stand together in the other text, without it: "a ponte não foi aberta em" x "a ponte foi aberta em".
+    The count is enough there: nothing was reworded that could say the same."""
+    words, there = re.findall(r"\w+", sentence.lower()), " " + " ".join(re.findall(r"\w+", other.lower())) + " "
+    mark = re.findall(r"\w+", word.lower())
+    for i in range(len(words) - len(mark) + 1):
+        if mark and words[i:i + len(mark)] == mark:
+            before, after = words[max(0, i - 2):i], words[i + len(mark):i + len(mark) + 4]
+            after = after[:4 - len(before)]
+            if after and len(before) + len(after) == 4 and " " + " ".join(before + after) + " " in there:
+                return True
+    return False
+
+
 def _words_followed_their_clause(issues: list[dict], src, out) -> list[dict]:
     """v0.51: a summary joins sentences and leaves clauses out, and the "não", "pode" or "devido a" of a clause goes with it. Under a requested
     cut the alert becomes a question when every such word that left was said of something that also left, and every one that came is
     in the source, said of the same thing. A word gone from what stayed ("não pode viajar" -> "pode viajar"), or put on what the
-    source says without it, keeps the alert as a failure. A cause may leave alone (the summary says less), unless a concession came."""
+    source says without it, is a failure when something else shows it (``_inverted_claims``). A cause may leave alone (the summary says less), unless a concession came.
+
+    v0.80: of 136 right summaries that failed by the count alone, nobody could tell by the count which were wrong. A "não" or a "pode" the count
+    cannot place is now a decision for whoever reads, with the sentences it came from or left (``counted``), unless the
+    sentence is the same but for that word (``_same_but_for``)."""
     held: dict[tuple[str, str], bool] = {}
+    placed: dict[tuple[str, str], list[dict]] = {}
     def starts(stems) -> set[str]:                              # "chegar" and "chegam" have different stems
         return {s[:4] for s in stems}
     sentences = [starts(content_stems(e.sentence.text)) for e in out.entries]
@@ -453,7 +472,7 @@ def _words_followed_their_clause(issues: list[dict], src, out) -> list[dict]:
         ours, theirs = _uses(src, category), _uses(out, category, src.text)
         pairs: list[tuple[int, int]] = []                       # each word of the source answers for one of the text: like with like first
         for alike in (True, False):
-            for j, (mine, sense, said, _) in enumerate(theirs):
+            for j, (mine, sense, said, *_) in enumerate(theirs):
                 if j not in {p[1] for p in pairs}:
                     i = next((i for i, u in enumerate(ours) if i not in {p[0] for p in pairs} and u[1] == sense
                               and (bool(u[0]) == bool(mine)) == alike and _same_use(said, u[2])), None)
@@ -462,13 +481,15 @@ def _words_followed_their_clause(issues: list[dict], src, out) -> list[dict]:
         left = [u for i, u in enumerate(ours) if i not in {p[0] for p in pairs} and u[0] and label in (u[0], category)]
         came = [u for j, u in enumerate(theirs) if j not in {p[1] for p in pairs} and u[0] and label in (u[0], category)]
         if came and len(came) <= len(abroad := otherlanguage.said(src.text, label)) and all(
-                not ours_too(said) and any(otherlanguage.share(p, around) >= 2 for p in abroad) for _, _, said, around in came):
+                not ours_too(said) and any(otherlanguage.share(p, around) >= 2 for p in abroad) for _, _, said, around, *_ in came):
             came = []                                           # v0.56: "no one was allowed" is the source's own "não"
+        placed[category, label] = ([{"side": "candidate", "sentence": u[4], "word": u[5]} for u in came]
+                                   + [{"side": "source", "sentence": u[4], "word": u[5]} for u in left if stayed(u[2], u[3])])
         if came or (category == "causality" and conceded):
             return False
         if category == "causality" or label in _SAYS_LESS:
             return True
-        return not any(stayed(said, around) for _, _, said, around in left)
+        return not any(stayed(said, around) for _, _, said, around, *_ in left)
     result = []
     for issue in issues:
         if issue["severity"] == "critical" and issue["code"] in _FOLLOWS and (label := issue.get("label")):
@@ -477,6 +498,9 @@ def _words_followed_their_clause(issues: list[dict], src, out) -> list[dict]:
                 held[key] = follows(*key)
             if held[key]:
                 issue = dict(issue, severity="major", rewording="word_followed_its_clause")
+            elif key[0] in ("negation", "modality") and placed[key] and not any(
+                    _same_but_for(c["word"], c["sentence"], src.text if c["side"] == "candidate" else out.text) for c in placed[key]):
+                issue = dict(issue, severity="major", rewording="reader_decides", counted=placed[key])
         result.append(issue)
     return result
 

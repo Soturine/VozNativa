@@ -23,11 +23,12 @@ class SaidInAQuotation(unittest.TestCase):
             with self.subTest(short):
                 self.assertEqual(failures(BRIDGE, short), set())
 
-    def test_a_denial_or_a_forecast_put_on_something_else(self):
-        for short in ("A prefeitura de Lagoa Verde não reabriu ontem a ponte da rua do Moinho para carros e ônibus.",
-                      "A prefeitura de Lagoa Verde deve reabrir a ponte da rua do Moinho para carros e ônibus."):
-            with self.subTest(short):
-                self.assertNotEqual(failures(BRIDGE, short), set())
+    def test_a_denial_put_on_something_else(self):
+        self.assertNotEqual(failures(BRIDGE, "A prefeitura de Lagoa Verde não reabriu ontem a ponte da rua do Moinho para carros e ônibus."), set())
+
+    def test_a_forecast_put_on_something_else_is_for_whoever_reads(self):  # v0.80: up to v0.79, a failure
+        report = compare(BRIDGE, "A prefeitura de Lagoa Verde deve reabrir a ponte da rua do Moinho para carros e ônibus.", omission_allowed=True)
+        self.assertEqual([c["word"] for i in report["issues"] if i.get("rewording") == "reader_decides" for c in i["counted"] if c["side"] == "candidate"], ["deve"])
 
 
 class AboutTheTextItself(unittest.TestCase):
