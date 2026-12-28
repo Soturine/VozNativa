@@ -28,7 +28,7 @@ class Usage(unittest.TestCase):
 
     def test_one_likes_of_something(self):
         self.check("missing_de", {"Escolha as canções que você gosta.": ("que", "de que"), "Achei algo que eu gosto, enfim.": ("que", "de que"), "Este é o quadro que eu mais gosto.": ("que", "de que"), "É uma coisa que eu gostei e respeitei muito.": ("que", None)},
-                   ["Acho que ele não gosta.", "O que mais gostei foi o bolo.", "As pessoas que gostam compram.", "São canções de que eu gosto.", "São canções que eu gosto de ouvir.", "Nós esperamos que você goste.", "Gravou \"O samba que eu gosto\" em casa.", "Mesmo que eles gostem, fica assim.",
+                   ["Acho que ele não gosta.", "O que mais gostei foi o bolo.", "As pessoas que gostam compram.", "São canções de que eu gosto.", "São canções que eu gosto de ouvir.", "Nós esperamos que você goste.", "Uma coisa que eu gosto é de andar descalço.", "Gravou \"O samba que eu gosto\" em casa.", "Mesmo que eles gostem, fica assim.",
                     "Foi por esses motivos que eu gostei muito desse passeio."])
 
     def test_half_before_a_quality(self):

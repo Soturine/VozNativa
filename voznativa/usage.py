@@ -59,6 +59,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             whole = text[max(0, m.start() - 1):m.start()], text[m.end():m.end() + 1]
             if whole[0] in tuple("\"“«'") and whole[1] in tuple("\"”»'") or not m["open"] and re.search(r"[aei]mos$", noun):
                 continue                                        # the name of a record; "esperamos que você goste"
+            if re.match(r"\s+(?:muito\s+)?(?:é|foi|era|seria)\s+(?:de|d[aeo]s?|disso|disto)\b", text[m.end():], re.I):
+                continue                                        # "uma coisa que eu gosto é de usar botas": the "de" is there
             if noun in _BARE or (m["open"] or m["who"] and noun[-1] == "s") and noun not in _NOT_LIKED and oldspelling.is_current(noun):
                 shared = re.match(r"\s+(?:(?:tanto|muito)\s+)?(?:e|mas|ou)\s+(?!(?:de\s+)?que\b)", text[m.end():], re.I)     # "que eu gostei e respeitei": only one of the verbs takes "de"
                 out.append(("missing_de", *m.span("at"), f"'{' '.join(m[0].split())}': one likes 'de' something, so it is 'de que' (or 'de quem', for a person)" + ("; the verb after it keeps its own 'que'" if shared else ""), None if shared else "de que"))
