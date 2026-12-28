@@ -290,7 +290,7 @@ def _beside_a_doubled_word(found: list[dict], text: str = "") -> list[dict]:
 
 
 # v0.71: on texts somebody had revised these were wrong in 10 of 24, 2 of 14 and 6 of 8 (docs/releases/v0.71/PLAN.md)
-_NOTES = frozenset({"plural_agreement", "number_clash", "repeated_sentence"})
+_NOTES = frozenset({"plural_agreement", "number_clash", "repeated_sentence", "missing_accent", "repeated_word"})
 
 
 def _only_a_note(d: dict) -> dict:
