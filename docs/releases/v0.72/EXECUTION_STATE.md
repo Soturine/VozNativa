@@ -67,3 +67,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 28/12/2026: primeira conferência, 139 achados lidos: três tipos passaram, três reprovaram; causas corrigidas.
 - 28/12/2026: primeira tentativa, 139 achados lidos: três tipos passaram, três reprovaram; segunda, 101 lidos: dois passaram, e a forma de "preferir" saiu.
 - 28/12/2026: 1.510 formas aplicadas: 57 reprovadas, todas dentro de citação.
+- 28/12/2026: CI manual [#193](https://github.com/Soturine/VozNativa/actions/runs/52243923711) sobre `446b7f9`: 8 de 8. Suíte local: 2.427 passaram, 4 puladas, nenhuma falha.
