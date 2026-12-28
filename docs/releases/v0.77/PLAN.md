@@ -57,8 +57,8 @@ Leio até **50** achados de cada tipo e fonte, um por página, e só o que a v0.
 | Tipo | Errados | |
 |---|---|---|
 | "não sei porque" | 2 de 86 | 2% |
-| "a cidade que eu moro" | 3 de 64 | 5% |
-| "os mesmo critérios" | 2 de 52 | 4% |
+| "a cidade que eu moro" | 3 de 61 | 5% |
+| "os mesmo critérios" | 2 de 49 | 4% |
 | "segue abaixo alguns exemplos" | 0 de 7 | menos de dez, todos certos |
 | "a pouco tempo" | 0 de 5 | menos de dez, todos certos |
 | "pode vim" | 0 de 2 | menos de dez, todos certos |
@@ -75,7 +75,7 @@ A segunda tentativa usa páginas novas (`--split second`), com os mesmos critér
 | Tipo | Errados | |
 |---|---|---|
 | "não sei porque" | 6 de 95 | 6% |
-| "a cidade que eu moro" | 3 de 72 | 4% |
+| "a cidade que eu moro" | 3 de 71 | 4% |
 | "a atriz, cuja foi premiada" | 1 de 29 | 3% |
 | "os mesmo critérios" | 0 de 43 | 0% |
 | "a pouco tempo" | 0 de 5 | nas duas conferências, 0 de 10 |
