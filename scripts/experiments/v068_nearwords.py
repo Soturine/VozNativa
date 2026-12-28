@@ -29,6 +29,7 @@ _FILES = [("articles", base.DUMPS + "ptwiki-20261201-pages-articles4.xml-p162922
           ("talk", "content-20261201/ptwiki-2026-12-01-p220p4946062.xml.bz2", base.TALK)]
 _UNREAD = [("articles", f"{base.DUMPS}ptwiki-20261201-pages-articles{name}.bz2", ("0",), None) for name in ("2.xml-p105696p513712", "3.xml-p513713p1629224", "5.xml-p2880805p4380804", "5.xml-p4380805p5024908")]
 _UNREAD_2 = [("talk", "content-20261201/ptwiki-2026-12-01-p4946064p8031690.xml.bz2", base.TALK, None), *(("articles", f"{base.DUMPS}ptwiki-20261201-pages-articles{name}.bz2", ("0",), None) for name in ("6.xml-p6524909p8024908", "1.xml-p1p105695"))]
+_UNREAD_3 = [("debate", f"content-20261201/ptwiki-2026-12-01-{name}.xml.bz2", ("2", "4", "11", "13", "15", "119"), None) for name in ("p220p4946062", "p4946064p8031690")]
 _PLANT = {
     "near_word": (r"\b(?:bom senso|risco iminente|perigo iminente|em xeque|despercebid[oa]s?|espectador(?:es)?|sessões de cinema)\b",
                   lambda m: m[0].replace("senso", "censo").replace("iminente", "eminente").replace("xeque", "cheque").replace("desper", "desaper").replace("espect", "expect").replace("sessões", "seções")),
@@ -72,7 +73,7 @@ def main() -> int:
         skip.append(Path(sys.argv[i + 1]))
         del sys.argv[i:i + 2]
     base.SPLITS.clear()
-    base.SPLITS.update({"conf": [(*f, 0) for f in _FILES], "second": [(*f, 1) for f in _FILES], "forms": _UNREAD, "forms2": _UNREAD_2})
+    base.SPLITS.update({"conf": [(*f, 0) for f in _FILES], "second": [(*f, 1) for f in _FILES], "forms": _UNREAD, "forms2": _UNREAD_2, "forms3": _UNREAD_3})
     base.PLANT = _PLANT
     if "--split" not in sys.argv:
         sys.argv += ["--split", "conf"]

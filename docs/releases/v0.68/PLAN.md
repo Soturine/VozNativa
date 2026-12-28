@@ -121,6 +121,10 @@ Depois da leitura, "chefe da seção de cinema", "quando isso não ocorreu as me
 
 **Quarta medida**, igual à terceira, em outros textos (`--split forms2`): o segundo arquivo de páginas de conversa e os artigos 1 a 105695 e 6524909 a 8024908. O critério não muda.
 
+**Resultado da quarta medida: nenhum erro, mas formas de menos.** Em 29.784 parágrafos houve 810 formas. O `compare` reprovou 15, todas dentro de citação. O critério pede 1.700, e as 1.310 da terceira medida não entram na soma: o programa foi corrigido depois dela.
+
+**Quinta medida**, congelada antes de colher, para completar a quarta (`--split forms3`). Os artigos e as páginas de conversa acabaram. Os textos agora são as páginas de debate, de projeto e de usuário dos mesmos arquivos, que nenhuma rodada desta versão usou. As regras e o `compare` são os mesmos da quarta. Somadas, as duas precisam ter 1.700 formas, com **zero** reprovada fora de citação. Se houver uma, a soma recomeça.
+
 ## O que isso não prova
 
 - Quem leu os achados foi o agente que escreveu as regras; não houve revisão de outra pessoa.
