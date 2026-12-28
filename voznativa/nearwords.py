@@ -1,6 +1,6 @@
 """v0.68: a word for another that looks like it, settled by the words beside it ("bom censo", "infligiu a lei"); connectives ("a medida que",
-"haja visto", "a cerca do tema"); the verb that stays or goes with its number ("devem haver", "falta dois dias"); a comma between the
-subject and the verb. Every one is a suggestion.
+"haja visto", "a cerca do tema"); the verb that stays or goes with its number ("devem haver", "falta dois dias"). Every one is a
+suggestion.
 """
 from __future__ import annotations
 
@@ -17,10 +17,10 @@ _SIZE = r"(?:mesa|sala|saia|corda|onda|pista|ponte|rio|cabelo|trilha|estrada|cor
 _BAD_ACT = r"(?:leis?|regras?|normas?|regulamentos?|códigos?|direitos|legislação|política|políticas|constituição|estatuto|mandamentos?|patentes?|cláusulas?)"
 # (kind, what a text without the slip lacks, the pattern with the wrong word as "at", the right one)
 _PAIRS = [(signs, re.compile(p, re.I), fix) for signs, p, fix in (
-    (("seção ", "seções "), r"\b(?P<at>seção|seções)\s+(?=(?:de\s+(?:cinema(?!\s+d[aeo]\s+(?:loja|livraria|jornal|revista|site|biblioteca|sebo|catálogo))|terapia|fotos|autógrafos|fisioterapia|treino|treinos|treinamento|julgamento|psicoterapia|análise|massagem|quimioterapia|radioterapia|hipnose)|solene|plenária|extraordinária|ordinária|legislativa|espírita|inaugural)\b)", {"seção": "sessão", "seções": "sessões"}),
+    (("seção ", "seções "), r"\b(?P<at>seção|seções)\s+(?=(?:de\s+(?:cinema(?!\s+(?:mundial|brasileiro|nacional|latino\S*|independente|contemporâneo|francês)\b)(?!\s+d[aeo]\s+(?:loja|livraria|jornal|revista|site|biblioteca|sebo|catálogo))|terapia|fotos|autógrafos|fisioterapia|treino|treinos|treinamento|julgamento|psicoterapia|análise|massagem|quimioterapia|radioterapia|hipnose)|solene|plenária|extraordinária|ordinária|legislativa|espírita|inaugural)\b)", {"seção": "sessão", "seções": "sessões"}),
     (("sessão ", "sessões "), r"\b(?P<at>sessão|sessões)\s+(?=(?:de\s+(?:frios|congelados|esportes|brinquedos|cartas|hortifrúti|laticínios|comentários|referências|notícias|bibliografia|classificados))\b)", {"sessão": "seção", "sessões": "seções"}),
     (("sessão de ", "seção de ", "sessão dos ", "seção dos "), r"\b(?P<at>sessão|seção)\s+(?=(?:de|dos)\s+(?:direitos?\s+(?:autorais|de|do|da|sobre|creditórios|hereditários)|crédito|uso\s+de|imagem|terras|terreno)\b)", "cessão"),
-    (("concerto",), rf"\b(?P<at>concertos?)\s+(?=(?:d[aeo]s?|em|n[ao]s?)\s+(?:(?:um|uma|meu|minha|seu|sua)\s+)?{_FIXED}\b)", {"concerto": "conserto", "concertos": "consertos"}),
+    (("concerto",), rf"\b(?P<at>concertos?)\s+(?=(?:d[ao]s?|de(?!\s+(?:TV|televisão))|em(?=\s+(?:um|uma|meu|minha|seu|sua)\s)|n[ao]s?(?!\s+(?:telhados?|ruas?|estradas?|TV|televisão|redes?|navios?|barcos?)\b))\s+(?:(?:um|uma|meu|minha|seu|sua)\s+)?{_FIXED}\b)", {"concerto": "conserto", "concertos": "consertos"}),
     (("conserto",), rf"\b(?P<at>consertos?)\s+(?=(?:de|para|musical|musicais|sinfônicos?)\s*(?:{_PLAYED})?\b)(?=\S+\s+{_PLAYED}\b|musica|sinfôn)", {"conserto": "concerto", "consertos": "concertos"}),
     (("cumprimento",), rf"\b(?:\d+(?:[.,]\d+)?|dois|três|quatro|cinco|seis|dez|vinte|cem)\s*(?:m|cm|km|mm|metros?|centímetros?|quilômetros?|milímetros?|pés|palmos)\s+(?:de|em)\s+(?P<at>cumprimento)\b|\b(?P<too>cumprimento)\s+(?=d[ao]s?\s+{_SIZE}s?\b)|\b(?:largura|altura|profundidade)\s+(?:e|x|,)\s+(?:(?:de|o)\s+)?(?P<also>cumprimento)\b", "comprimento"),
     (("comprimentos ",), r"\b(?:meus|seus|nossos|cordiais|os)\s+(?P<at>comprimentos)\s+(?=(?:a|à|ao|aos|às|pelo|pela|pelos|cordiais|de\s+(?:ano|natal|boas))\b)", "cumprimentos"),
@@ -31,7 +31,7 @@ _PAIRS = [(signs, re.compile(p, re.I), fix) for signs, p, fix in (
     (("inflig",), rf"\b(?P<at>inflig(?:iu|ir|iram|em|e|indo|ia|iam|ido|i))\s+(?=(?:a|as|o|os|qualquer|alguma|uma|várias|nossas|suas|essa|esta|nenhuma)\s+{_BAD_ACT}\b)", ("inflig", "infring")),
     (("desapercebid",), r"\bpass(?:ar|ou|a|am|ava|avam|ado|aram|ando|e|em|aria|ará)\s+(?:(?:quase|totalmente|completamente|muito|bem|meio)\s+)?(?P<at>desapercebid[oa]s?)\b", ("desapercebid", "despercebid")),
     (("vultuos",), r"\b(?:quantias?|somas?|valor(?:es)?|dívidas?|investimentos?|recursos|obras?|lucros?|cifras?|montantes?|prejuízos?|empréstimos?|gastos?|verbas?|despesas?|contratos?|negócios?|fortuna|prêmios?)\s+(?:(?:mais|muito|tão|bem|bastante)\s+)?(?P<at>vultuos[oa]s?)\b", ("vultuos", "vultos")),
-    (("tráfico ",), r"\b(?P<at>tráfico)\s+(?=(?:de\s+(?:veículos|caminhões|carros|aeronaves|trens|dados|pedestres|automóveis|rede|bondes|navios|passageiros|ônibus|internet|bicicletas)|aéreo|ferroviário|rodoviário|urbano|intenso\s+(?:de\s+veículos|na|no|nas|nos))\b)", "tráfego"),
+    (("tráfico ",), r"\b(?P<at>tráfico)\s+(?=(?:de\s+(?:veículos|caminhões|carros|aeronaves|trens|dados|pedestres|automóveis|rede|bondes|navios|passageiros|ônibus|internet|bicicletas)(?!\s+(?:roubad|furtad|clandestin|negreir|ilega))|aéreo|ferroviário|rodoviário|urbano|intenso\s+(?:de\s+veículos|na|no|nas|nos))\b)", "tráfego"),
     (("absorvid",), r"\b(?:réus?|rés?|acusad[oa]s?|suspeit[oa]s?|foi|foram|ser|sendo|sido)\s+(?:(?:foi|foram|sido|ser)\s+)?(?P<at>absorvid[oa]s?)\s+(?=(?:por\s+falta\s+de\s+provas|d[aeo]s?\s+(?:acusaç|crime|culpa|pecado)|pelo\s+(?:júri|juiz|tribunal)|em\s+(?:primeira|segunda)\s+instância))", ("absorv", "absolv")),
     (("mandado",), r"\b(?P<at>mandados?)\s+(?=(?:eletivos?|parlamentar(?:es)?|presidencia(?:l|is)|legislativos?|cassados?|de\s+(?:deputad[oa]|prefeit[oa]|vereador|senador|presidente|governador|quatro\s+anos)|como\s+(?:deputad[oa]|prefeit[oa]|vereador|senador|presidente|governador))\b)|\b(?:primeiro|segundo|terceiro|atual|último|seu)\s+(?P<too>mandado)\s+(?=(?:como|de|na|no|à)\s+(?:deputad|prefeit|vereador|senador|president|governador|presidência|prefeitura|câmara|senado))", {"mandado": "mandato", "mandados": "mandatos"}),
     (("caça",), r"\b(?P<at>caçar|caçou|caçaram|caça)\s+(?=(?:o|os|seu|seus)\s+(?:mandatos?|registros?|direitos|diplomas?|alvarás?)\b|a\s+(?:licença|liminar|candidatura)\b)", ("caç", "cass")),
@@ -85,19 +85,31 @@ _HAS_A_THING = frozenset("falta faltou faltava faltará sobra sobrou resta resto
 _NEEDS_NOBODY = frozenset("falta faltou faltava faltará sobra sobrou resta restou restava basta bastou bastava ocorre ocorreu aconteceu acontece surgiu surge existiu existia apareceu".split())
 
 # "Comprei dois pão", "três menino"
-_TWO_ONE = re.compile(r"(?<![\w-])(?P<at>(?<!\bos )(?<!\bas )(?<!dos )(?<!das )(?<!nos )(?<!nas )(?<!\baos )(?<!\bàs )(?<!ses )(?<!sas )(?<!pelos )(?<!pelas )(?P<many>dois|duas|três|quatro|cinco|seis|oito|nove|dez|vários|várias|muitos|muitas|alguns|algumas|poucos|poucas)\s+(?P<noun>[a-zà-ú]{3,}))\b(?![-’'/])", re.I)
+_TWO_ONE = re.compile(r"(?<![\w-])(?P<at>(?<!\bos )(?<!\bas )(?<!dos )(?<!das )(?<!nos )(?<!nas )(?<!\baos )(?<!\bàs )(?<!ses )(?<!sas )(?<!pelos )(?<!pelas )(?P<many>dois|duas|três|quatro|cinco|seis|oito|nove|dez|vários|várias|muitos|muitas|alguns|algumas|poucos|poucas)\s+(?P<noun>[a-zà-ú]{3,}))\b(?![-–’'/])", re.I)
 _MANY = ("dois", "duas", "três", "quatro", "cinco", "seis", "oito", "nove", "dez", "vários", "várias", "muitos", "muitas", "alguns", "algumas", "poucos", "poucas")
 _NOT_A_NOUN = frozenset("mil cento por com sem que até para entre sobre meio contra era foi pode deve tem vai são foram estão está ainda não também quando como onde seu sua dele dela deles desde perto dentro fora acima abaixo antes depois aqui ali mais menos bem mal então mesmo inclusive durante sob "
                         "ficou fica fala disse chegou bem jamais sempre nunca além logo hoje ontem cada ser estar ter fazer porque pois via versus grande "
                         "um uma uns umas este esta esse essa isso isto aquele aquela deste desta desse dessa neste nesta nesse nessa num numa dum duma ele ela você eu nós me te se lhe pelo pela ao do da no na dele devido fez verão vão muito muita bastante pouco pouca data porta padrão nem quase apenas "
                         "sido vírgula composta composto daquele daquela frente próximo próxima três sete quatro cinco seis oito nove dez zero sumo afim subtropical tropical leva sente "
-                        "tempo sozinho sozinha todo toda qual onde cujo cuja maior menor melhor pior junto junta juntos contudo portanto entretanto segundo conforme embora caso nada tudo algo alguém ninguém tipo".split())
+                        "naquele naquela visto posto pro pra pros pras tempo sozinho sozinha todo toda qual onde cujo cuja maior menor melhor pior junto junta juntos contudo portanto entretanto segundo conforme embora caso nada tudo algo alguém ninguém tipo".split())
 
 
 # "Seis executado em número um", "três multiplicado por três": a participle, unless it is one of the nouns that end like one
 _LIKE_A_PARTICIPLE = frozenset("estado lado dado mercado resultado soldado partido pedido sentido vestido feriado deputado advogado convidado empregado condado tratado significado machado "
                                "cuidado namorado marido ouvido apelido tecido líquido fluido sábado recado gramado telhado atentado campeonato entrada estrada temporada jogada chamada camada "
                                "escada rodada década saída partida medida bebida comida corrida vida ferida pegada parada chegada olhada".split())
+
+
+# "A fase dois ano 2035": the number belongs to the word before it. "Cinco pole positions", "três vice campeonatos", "dois ano 2035": the word is not the noun counted
+_NOT_COUNTED = re.compile(r"(?:^|\s)(?:[oa](?!\s+quatro)|uma?|fase|capítulo|número|parte|grupo|nível|temporada|artigo|classe|tipo|categoria|volume|lote|zona|setor|etapa|faixa|lema|tamanho|top)\s+$"
+                          r"|\b(?:bolas?|cestas?|arremessos?|linha)\s+de\s+$|\b(?:considerad[oa]s?|tid[oa]s?|vist[oa]s?|chamad[oa]s?|apontad[oa]s?)\s+por\s+$", re.I)
+_HALF_A_NOUN = re.compile(r"(?:vice|áudio|vídeo|video|super|mini|ex|extra|micro|macro|web)\s+(?:e\s+)?[a-zà-ú]+\b|inicial\s*[:,.]|[a-zà-ú]+\s+\d", re.I)
+_NEXT = re.compile(r"[a-zà-ú]+\s+([a-zà-ú]{4,})")
+# "Ficou em quatro lugar", "no quatro trimestre": the ordinal, with two letters traded
+_FOURTH = re.compile(r"\b(?:[oa]|ao|no|do|d[eé]cimo|seu)\s+$", re.I)
+
+# By its shape: "trawlers", "highs", "novels", "positions"
+_FOREIGN = re.compile(r"[kwy]|th|tions?$|sh$|ing$|[^\Waeiouáéíóúâêôãõàns]s$")
 
 
 def _plural_of(noun: str) -> str | None:
@@ -115,15 +127,13 @@ def _plural_of(noun: str) -> str | None:
 def _clash(many: str, noun: str) -> bool:
     """Whether the two words are of different genders, so that something else is wrong there ("alguns seção"), or nothing is ("muitos desejada")."""
     male, female = many in ("dois", "vários", "muitos", "alguns", "poucos"), many in ("duas", "várias", "muitas", "algumas", "poucas")
-    return male and (noun.endswith(("ção", "são", "dade", "gem")) or noun.endswith("a") and not noun.endswith(("ema", "oma", "ama", "ista", "dia", "mapa", "planeta", "poeta", "atleta", "colega"))) \
+    if female and noun.endswith("or") and noun not in ("cor", "flor", "dor"):
+        return True
+    return male and (noun.endswith(("ção", "são", "dade", "gem", "ície", "écie", "érie", "ariante")) or noun.endswith("a") and not noun.endswith(("ema", "oma", "ama", "ista", "dia", "mapa", "planeta", "poeta", "atleta", "colega"))) \
         or female and noun.endswith("o") and not noun.endswith(("ão", "foto", "moto", "tribo", "libido"))
 
 
 _FOR_ME = re.compile(r"\b(?:para|pra|de|por|sem|contra|sobre)\s+(?P<at>eu)(?=\s*(?:[.!?;)]|$))", re.I)
-_GRAMS = re.compile(r"(?<![\w-])(?P<at>duas|duzentas|trezentas|quatrocentas|quinhentas|seiscentas|setecentas|oitocentas|novecentas)\s+(?=gramas\b)", re.I)
-_HALF_PAST = re.compile(r"\b(?:meio-dia|meia-noite|meio\s+dia)\s+e\s+(?P<at>meio)\b", re.I)
-_LETTUCE = re.compile(r"(?<![\w-])(?P<at>o|do|no|um|meu|este|esse|os)\s+(?=alfaces?\b)|\b(?P<too>muita|tanta)\s+(?=dó\b)", re.I)
-_LETTUCE_HAS = {"o": "a", "do": "da", "no": "na", "um": "uma", "meu": "minha", "este": "esta", "esse": "essa", "os": "as", "muita": "muito", "tanta": "tanto"}
 # "Já é duas horas", "são uma hora", "são meio-dia"
 _IT_IS_TWO = re.compile(r"(?:^|[.,;:!?]\s*|\b(?:já|agora|ainda|quase|que|quando|mas|e|só)\s+)(?P<at>é|era)\s+(?=(?:quase\s+)?(?:duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|[2-9]|1\d|2[0-3])\s+(?:horas?\b(?!\s+(?:d\w+\s+(?!(?:manhã|tarde|noite|madrugada))\w|a\s+(?:mais|menos)|por|que|no|na|antes|depois))|e\s+(?:meia|pouco|quinze|dez|vinte)\b(?=\s*(?:[.,;!?]|d[ae]\s+(?:manhã|tarde|noite|madrugada)))))", re.I)
 _THEY_ARE_ONE = re.compile(r"\b(?P<at>são|eram)\s+(?=(?:quase\s+)?(?:uma\s+hora\s*(?:[.,;!?]|$|d[ae]\s+(?:manhã|tarde|madrugada))|uma\s+e\s+(?:meia|pouco|dez|quinze|vinte)\b|meio-dia\b|meia-noite\b))", re.I)
@@ -131,14 +141,7 @@ _THEY_ARE_ONE = re.compile(r"\b(?P<at>são|eram)\s+(?=(?:quase\s+)?(?:uma\s+hora
 _THEMSELVES = re.compile(r"\b(?P<who>ela|elas|eles)\s+(?P<at>próprio)\b(?!\s+d)", re.I)
 _CAME = re.compile(r"\b(?:se|caso|quando)\s+(?:você|ele|ela|alguém|ninguém|a\s+gente|isso)\s+(?:não\s+)?(?P<at>vim)\b", re.I)
 
-# "Os alunos da turma da manhã, chegaram cedo"; "eu acho, que"
-_FINITE = (r"(?:é|são|foi|foram|era|eram|será|serão|está|estão|estava|estavam|tem|têm|tinha|tinham|teve|tiveram|pode|podem|deve|devem|vai|vão|disse|disseram|afirmou|afirma|chegou|chegaram|saiu|saíram|começou|começaram|ficou|ficaram|"
-           r"fica|ficam|possui|possuem|representa|representam|mostra|mostram|mostrou|causou|causa|causam|decidiu|decidiram|recebeu|receberam|venceu|venceram|precisa|precisam|continua|continuam|permite|permitem|apresenta|apresentam|ocorre|ocorreu|aconteceu)")
-_NP = r"(?:[oa]s?|est[ea]s?|ess[ea]s?|aquel[ea]s?|noss[oa]s?|seus?|suas?|cada|tod[oa]s?\s+[oa]s?)\s+[a-zà-ú-]+(?:\s+[a-zà-ú-]+(?:[ai]d[oa]s?|os?|as?|a[li]s?|es?|is))?(?:\s+(?:d[aeo]s?|em|n[ao]s?)\s+[a-zà-ú-]+){0,2}"
-_COMMA_BEFORE_VERB = re.compile(rf"^(?P<who>{_NP})(?P<at>,)\s+(?:(?:não|já|também|ainda|sempre|nunca|só)\s+)?(?P<verb>{_FINITE})\s+(?!(?:que|a|o)\s*,)[a-zà-ú]", re.I)
-# "A seguir, foi": the "a" is a preposition; "a certa altura", "a meu ver"
-_NOT_A_SUBJECT = re.compile(r"a\s+(?!foto\b|moto\b|tribo\b|libido\b)(?:[a-zà-ú]+(?:o|r|os)|certa|meu|seu|nosso|curto|longo|médio|cada|nível|que|tal)\b|(?:cada|todos?|todas?)\s+(?:os?\s+|as?\s+)?(?:vez|dia|ano|semana|mês|noite|dias|anos)\b|ess[ea]s?\s+(?:vez|dia|ano|semana|noite)|(?:o|a)\s+(?:princípio|partir)", re.I)
-_COMMA_BEFORE_THAT = re.compile(r"\b(?:eu\s+(?:acho|sei|espero|acredito|creio|penso|quero)|(?:ele|ela|você|presidente|diretora?|professora?|ministr[oa]|autora?)\s+(?:disse|afirmou|acha|informou|falou|declarou|pediu|contou|explicou)|(?:é|foi)\s+(?:importante|necessário|possível|preciso))(?P<at>,)\s+que\s+(?!(?:eu\s+saiba|seja|aliás)\b)", re.I)
+_FILM = re.compile(r"\s*de\s+cinema\b(?!\s+(?:começ|termin|acab|foi|às|das\s+\d|lot|cancel|de\s+(?:hoje|ontem|amanhã|domingo|sábado)))", re.I)
 
 
 def _stem(sign: str) -> str:
@@ -152,7 +155,7 @@ _BY_STEM: dict[str, list[int]] = {}
 for _k, (_, _signs, _, _) in enumerate(_RULES):
     for _one in {_stem(sign) for sign in _signs}:
         _BY_STEM.setdefault(_one, []).append(_k)
-_OTHERS = frozenset(("haver", "fazer", "eu", "gramas", "meio", "meia", "alface", "alfaces", "dó", "hora", "horas", "pouco", "quinze", "dez", "vinte", "próprio", "vim", *_COMES, *_MANY))
+_OTHERS = frozenset(("haver", "fazer", "eu", "meio", "meia", "hora", "horas", "pouco", "quinze", "dez", "vinte", "próprio", "vim", *_COMES, *_MANY))
 
 
 def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
@@ -177,6 +180,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     for kind, signs, pattern, fix in (_RULES[k] for k in rules):
         for m in seen(pattern, *signs):
             group = next(g for g in ("at", "too", "also") if g in m.re.groupindex and m[g])
+            if m[group].lower() == "seção" and _FILM.match(text, m.end(group)) and re.search(r"\b(?:[nd]?a|à)\s+$", text[:m.start(group)], re.I):
+                continue                                        # "chefe da seção de cinema": a part of a paper, a shop or a site
             word = " ".join(m[group].lower().split())
             right = fix[word] if isinstance(fix, dict) else word.replace(*fix) if isinstance(fix, tuple) else fix
             add(kind, m, f"'{word}' is another word; here it is '{right}'" if kind == "near_word" else f"'{word}' is written '{right}' here", right, group)
@@ -190,8 +195,10 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     if not words.isdisjoint(_COMES):
         for m in _COMES_MANY.finditer(text):
             noun, verb = m["noun"].lower(), m["verb"].lower()
-            if re.match(r"\s+(?:[a-zà-ú]+\s+)?[a-zà-ú]+(?:arem|erem|irem)\b", text[m.end():]):
-                continue                                        # "basta as pessoas presenciarem"
+            after = text[m.end():]
+            if re.match(r"\s+(?:[a-zà-ú]+\s+){0,5}?(?:[a-zà-ú]+(?:arem|erem|irem)|serem|terem|irem)\b", after) or verb.startswith("bast") and re.search(r"\bnão\s+(?:[a-zà-ú]+[aei]r|pôr)\b", after) or re.match(r"\s+(?:[a-zà-ú]+\s+)?(?:depois|antes|atrás|mais\s+tarde)\b", after) \
+                    or re.search(r"\b(?:d?o\s+que|isso|isto|aquilo)\s+(?:(?:já|também|ainda|não|só)\s+)*$", text[:m.start("at")], re.I):
+                continue                                        # "basta as pessoas presenciarem"; "só ocorreu dois anos depois"; "o que aconteceu as empresas" (às); "isso não ocorreu, as mesmas saíram"
             if not _is_plural(noun) and noun not in _TIME or verb not in _NEEDS_NOBODY or noun in _TIME and verb not in _HAS_A_THING:
                 continue
             add("verb_first", m, f"'{m['verb']} {m['many']} {m['noun']}': what follows is plural", _COMES[verb])
@@ -199,18 +206,17 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         for m in _TWO_ONE.finditer(text):
             noun = m["noun"].lower()
             fix = _plural_of(noun)
-            if fix and not _clash(m["many"].lower(), noun) and not re.search(r"(?:^|\s)(?:[oa]|uma?)\s+$", text[:m.start()], re.I):
-                add("number_noun", m, f"'{m['at']}': the noun is plural too", f"{m['many']} {fix}")
+            if fix and not _clash(m["many"].lower(), noun) and not _NOT_COUNTED.search(text[:m.start()]) and not _HALF_A_NOUN.match(text, m.start("noun")):
+                after = _NEXT.match(text, m.start("noun"))
+                if after and _FOREIGN.search(after[1].lower()):
+                    continue                                    # "duas visual novels", "cinco pole positions"
+                if m["many"].lower() == "quatro" and (_FOURTH.search(text[:m.start()]) or noun == "lugar" and text[:m.start()].lower().endswith("em ")):
+                    add("number_noun", m, f"'{m['at']}': the ordinal is 'quarto'", None)
+                    continue
+                add("number_noun", m, f"'{m['at']}': the noun is plural too", None if noun == "ajuda" else f"{m['many']} {fix}")
     if others:
         for m in seen(_FOR_ME, " eu"):
             add("pronoun_case", m, "after a preposition, with no verb, it is 'mim'", "mim")
-        for m in seen(_GRAMS, " gramas"):
-            add("gram_gender", m, "'grama', the weight, is masculine", "dois" if m["at"].lower() == "duas" else m["at"].lower()[:-2] + "os")
-        for m in seen(_HALF_PAST, " e meio"):
-            add("gram_gender", m, "half an hour is 'meia'", "meia")
-        for m in seen(_LETTUCE, "alface", " dó"):
-            group = "at" if m["at"] else "too"
-            add("gram_gender", m, "'alface' is feminine" if m["at"] else "'dó' is masculine", _LETTUCE_HAS[m[group].lower()], group)
         for m in seen(_IT_IS_TWO, " horas", " e meia", " e pouco", " e quinze", " e dez", " e vinte"):
             add("hour_verb", m, "from two o'clock on, the hours are plural", {"é": "são", "era": "eram"}[m["at"].lower()])
         for m in seen(_THEY_ARE_ONE, "uma hora", "uma e ", "meio-dia", "meia-noite"):
@@ -219,12 +225,4 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             add("number_noun", m, f"'{m[0]}': 'próprio' agrees with the person", {"ela": "própria", "elas": "próprias", "eles": "próprios"}[m["who"].lower()])
         for m in seen(_CAME, " vim"):
             add("future_subjunctive", m, "after 'se' or 'quando' the form is 'vier'", "vier")
-    if "," in low:
-        m = _COMMA_BEFORE_VERB.match(text)
-        if m and text.count(",") == 1 and not _NOT_A_SUBJECT.match(m["who"]) and not re.search(r"\s(?:na\s+verdade|no\s+entanto|então|porém|contudo|portanto|assim|também|agora|hoje|trata\w*|depois|antes|por\s+exemplo)$", m["who"], re.I) and not re.search(rf"\s(?:{_FINITE}|que|esta|[a-zà-ú]+ndo)(?:\s|$)", m["who"], re.I) and not re.match(r"\s*,\s+(?:é|foi|era|será)\s+(?:de|possível|preciso|necessário|importante|provável|claro|evidente|que)\b", text[m.start("at"):], re.I):
-            add("subject_comma", m, "no comma between the subject and its verb", "")
-        for m in seen(_COMMA_BEFORE_THAT, ", que "):
-            if re.search(r"[,—–(-]\s*$", text[:m.start()]):
-                continue                                        # "tem, eu acho, que esperar"
-            add("subject_comma", m, "no comma between the verb and the 'que' it asks for", "")
     return out

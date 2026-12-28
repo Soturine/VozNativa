@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""v0.68: "bom censo", "a medida que", "devem haver", "falta dois dias", "dois pão", a comma between the subject and its verb.
+"""v0.68: "bom censo", "a medida que", "devem haver", "falta dois dias", "dois pão".
 Are the new suggestions right in text nobody opened for these rules, and how many slips do they see?
 
-    python scripts/experiments/v068_nearwords.py collect --split conf|second --dir <folder outside the checkout> [--skip <folder> ...]
+    python scripts/experiments/v068_nearwords.py collect --split conf|second|forms --dir <folder outside the checkout> [--skip <folder> ...]
     python scripts/experiments/v068_nearwords.py measure --src <checkout> --name old|new --dir <folder>
     python scripts/experiments/v068_nearwords.py sample|reach --dir <folder> [--take 40]
     python scripts/experiments/v068_nearwords.py score --labels <file> --dir <folder>
 
 The sampling and the counts are those of ``v064_slips.py``. The rules themselves choose the paragraphs, since only what they say is read;
-one paragraph in 300 comes along whatever they say of it, for the old findings. ``--skip`` takes the folders of the earlier rounds, in either
+one paragraph in 300 comes along whatever they say of it, for the old findings.
+Nobody reads the split "forms": each form the rules offer there is put in place and compared. ``--skip`` takes the folders of the earlier rounds, in either
 of the two ways they number a page: a page that any of them drew is left out.
 """
 from __future__ import annotations
@@ -26,6 +27,7 @@ import v064_slips as base  # noqa: E402
 
 _FILES = [("articles", base.DUMPS + "ptwiki-20261201-pages-articles4.xml-p1629225p2880804.bz2", ("0",)), ("articles", base.DUMPS + "ptwiki-20261201-pages-articles6.xml-p5024909p6524908.bz2", ("0",)),
           ("talk", "content-20261201/ptwiki-2026-12-01-p220p4946062.xml.bz2", base.TALK)]
+_UNREAD = [("articles", f"{base.DUMPS}ptwiki-20261201-pages-articles{name}.bz2", ("0",), None) for name in ("2.xml-p105696p513712", "3.xml-p513713p1629224", "5.xml-p2880805p4380804", "5.xml-p4380805p5024908")]
 _PLANT = {
     "near_word": (r"\b(?:bom senso|risco iminente|perigo iminente|em xeque|despercebid[oa]s?|espectador(?:es)?|sessões de cinema)\b",
                   lambda m: m[0].replace("senso", "censo").replace("iminente", "eminente").replace("xeque", "cheque").replace("desper", "desaper").replace("espect", "expect").replace("sessões", "seções")),
@@ -34,7 +36,6 @@ _PLANT = {
     "verb_first": (r"\b(?:faltam|existiam|surgiram|ocorreram|restam|existiram|aconteceram)(?=\s+(?:os|as|dois|duas|três|muit[oa]s|vári[oa]s|alguns|algumas)\s)",
                    lambda m: {"faltam": "falta", "existiam": "existia", "surgiram": "surgiu", "ocorreram": "ocorreu", "restam": "resta", "existiram": "existiu", "aconteceram": "aconteceu"}[m[0]]),
     "number_noun": (r"\b(?:dois|duas|três|seis|dez|vários|várias|muitos|muitas)\s(?:anos|dias|filhos|pessoas|vezes|livros|jogos|semanas|horas|cidades|casas)\b", lambda m: m[0][:-2] if m[0].endswith("vezes") else m[0][:-1]),
-    "subject_comma": (r"(?<=[.!?]\s)(?:O|A|Os|As)\s[a-zà-ú]+(?:\sd[aeo]s?\s[a-zà-ú]+)?(?=\s(?:é|são|foi|foram|tem|pode|deve)\s[a-zà-ú\s]+\.)", lambda m: m[0] + ","),
 }
 
 
@@ -50,7 +51,7 @@ def _collect(job: tuple) -> list[dict]:
         if event == "start" or not page.tag.endswith("}page"):
             continue
         pageid = page.find("{*}id").text
-        if page.find("{*}ns").text in spaces and page.find("{*}redirect") is None and int(pageid) % 2 == half:
+        if page.find("{*}ns").text in spaces and page.find("{*}redirect") is None and half in (None, int(pageid) % 2):
             for k, p in enumerate(_clean(page.findtext("{*}revision/{*}text") or "").split("\n\n")):
                 if len(p.split()) >= 6 and (zlib.crc32(f"{pageid}:{k}".encode()) % 300 == 0 or any(nearwords.find(s.text) for s in sentences(p))):
                     found.append({"id": f"{source}:{pageid}:{k}", "text": p})
@@ -70,7 +71,7 @@ def main() -> int:
         skip.append(Path(sys.argv[i + 1]))
         del sys.argv[i:i + 2]
     base.SPLITS.clear()
-    base.SPLITS.update({"conf": [(*f, 0) for f in _FILES], "second": [(*f, 1) for f in _FILES]})
+    base.SPLITS.update({"conf": [(*f, 0) for f in _FILES], "second": [(*f, 1) for f in _FILES], "forms": _UNREAD})
     base.PLANT = _PLANT
     if "--split" not in sys.argv:
         sys.argv += ["--split", "conf"]

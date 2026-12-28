@@ -137,7 +137,7 @@ def markers(text: str) -> list[Marker]:
                 found.append(Marker(category, cls, text[tokens[i][1]:tokens[i][2]], tokens[i][1], tokens[i][2]))
 
     for i in range(len(tokens) - 1):                             # v0.68: "senão houver verba" is "se não houver verba", written together
-        if folded[i] == "senao" and not used[i] and folded[i + 1] in _AFTER_IF:
+        if folded[i] == "senao" and not used[i] and (folded[i + 1] in _AFTER_IF or folded[i + 1:i + 3] == ["me", "engano"]):
             used[i] = True
             found += [Marker(category, cls, text[tokens[i][1]:tokens[i][2]], tokens[i][1], tokens[i][2]) for category, cls in (("condition", "conditional"), ("negation", "explicit"))]
 
