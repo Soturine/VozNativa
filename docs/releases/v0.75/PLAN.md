@@ -63,6 +63,32 @@ Congelada neste commit, antes de colher. `--split second` usa outro terço das p
 
 Depois de congelar, e antes de medir ou ler a segunda coleta, as formas do `--split forms` mostraram outro erro: em "embora São Vicente tenha", o programa oferecia "sejam". Nome de santo agora cala. Os critérios não mudaram.
 
+## Resultado da segunda tentativa: passou
+
+Colhi 1.447 parágrafos de páginas novas e li os 85 achados dos quatro tipos combinados. Nenhum achado da v0.74 sumiu.
+
+| Tipo | Errados na segunda | Nas duas leituras | |
+|---|---|---|---|
+| `subjunctive` | 3 de 63, ou 5% | vale só a segunda | passou |
+| `bastante_plural` | 0 de 13 | 1 de 25, ou 4% | passou |
+| `ha_time`, forma nova | 1 de 8 | 1 de 14, ou 7% | passou |
+| `connective`, "perca de tempo" | 0 de 1 | 0 de 1 | fica; a medida é de um caso só |
+
+Os erros: "embora há cerca de 14 anos que se tinha ausentado", em que "há" conta o tempo; "só peço que dá próxima vez", de "da"; "talvez não vai caia"; e "está localizada a duas horas ao norte", que é distância. Corrigi as causas depois da leitura, menos a de "vai caia". O conserto cala quatro achados nos três conjuntos, todos falsos.
+
+Das 1.647 formas oferecidas nos três conjuntos, o `compare` não reprova nenhuma fora de citação. Outras duas o programa deixa de oferecer, porque o `compare` as leria como mudança de sentido.
+
+## Qualificação
+
+| critério | limite | resultado |
+|---|---|---|
+| 1. achados errados, por tipo | 10% | "sua mensagens" 1%, "as milhares" 3%, "bastante" 4%, "embora ele é" 5%, "a quatro anos" 7%, palavras escritas errado 0% |
+| 2. tipo com menos de dez achados | todos certos | "perca de tempo", 1 achado, certo |
+| 3. forma oferecida que faz o `compare` reprovar, fora de citação | zero | zero, em 1.647 |
+| 4. achado da v0.74 que some sem outro no lugar | zero | zero |
+| 5. tempo do `diagnose` e do `compare` | +5% | `diagnose` 1,5% a mais, `compare` 0,6% a mais |
+| 6. suíte inteira; nada corrigido sozinho | — | passa |
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Wikipédia não é redação de escola nem e-mail de trabalho.

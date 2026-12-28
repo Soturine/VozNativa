@@ -43,7 +43,7 @@ _OPENED = re.compile(r"(?:(?<![\w-])(?P<though>embora)|(?<![\w-])(?P<maybe>talve
                      r"(?<![\w-])(?P<wish>(?:quero|queremos|querem|prefiro|preferimos|peço|pedimos|exijo|exige|exigem|proponho|recomendo|desejo|desejamos|tomara|duvido)\s+que))\s+"
                      rf"{_WHO}(?P<at>{'|'.join(sorted(_MOOD, key=len, reverse=True))})(?![\w-])", re.I)
 _FOR_WHAT = re.compile(r"(?:aten\w+|alert\w+|apont\w+)\s+$", re.I)                                             # "aponta para que só tem um"
-_SOME_TIME = re.compile(r"\s+(?:[^\W\d_]+\s+|\d+\s+){0,2}(?:horas?|dias?|semanas?|m[eê]s(?:es)?|anos?|décadas?|séculos?|tempos?)\b", re.I)
+_SOME_TIME = re.compile(r"\s+(?:[^\W\d_]+\s+|\d+\s+){0,3}(?:horas?|dias?|semanas?|m[eê]s(?:es)?|anos?|décadas?|séculos?|tempos?)\b", re.I)
 _WISH_ITSELF = re.compile(r"(?:^|[.,;:!?(]\s*|(?<![\w-])(?:eu|não|só|e|mas|também|sempre|te|lhe|vos)\s+)$", re.I)                    # "eu desejo que", and not "o grande desejo que ele tem"
 _SAID = re.compile(r"(?<![\w-])(?:ou|pouco|logo|já|como|di[tsz]\w*|mencion\w+|fal\w+|escrev\w+|escrit\w+|cit\w+|afirm\w+|explic\w+|inform\w+|coment\w+|coloqu\w+|vi|viu|vimos|visto|mostr\w+)\s+$", re.I)          # "é dito antes que o número é maior"
 _IN_A_STATE = re.compile(r"\s+(?:(?:não|já|ainda|sempre|também|bem|muito|mais|um|pouco|quase|tão|completamente|totalmente|atualmente|agora|hoje)\s+)*(?:[^\W\d_]+(?:ndo|[aií]d[oa]s?|nte|vel|os[oa])|em|n[oa]s?|n[eu]ma?|entre|sob|sobre|com|sem|a|de|dentro|fora|longe|perto|próxim[oa]|certo|errado|pront[oa]|chei[oa]|presente|livre|vivo|viva|aqui|ali|lá)\b", re.I)
@@ -82,6 +82,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         for m in _SINCE.finditer(text):
             if re.match(r"trabalho|estudo|jogo|uso|namoro|toco", m[0], re.I) and _THE_WORK.search(text[:m.start()]):
                 continue
+            if re.search(r"\b(?:localizad|situad|distante|afastad)", m[0], re.I) or re.match(r"\s+(?:ao?\s+(?:norte|sul|leste|oeste)|de\s+(?:carro|barco|ônibus|avião|trem|viagem|caminhada|distância))\b", text[m.end():], re.I):
+                continue                                        # "está localizada a duas horas ao norte da capital"
             out.append(("ha_time", *m.span("at"), "time gone by is written with 'há'", _cased("há", m["at"])))
     if any(w in low for w in ("embora ", "talvez ", "caso ", " que ")):
         for m in _OPENED.finditer(text):
@@ -96,6 +98,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
                 continue                                        # "Caso é sem gravidade", a headline: the case itself
             if re.match(r"[oa]\s+\w+[ae]m$", who):
                 continue                                        # v0.76: "caso o façam estão sujeitos à multa"
+            if verb == "dá" and re.match(r"\s+(?:próxima|última|mesma|outra|primeira)\b", after, re.I):
+                continue                                        # "peço que dá próxima vez avise", of "da"
             if m["at"] == "São":
                 continue                                        # "embora São Vicente tenha", "talvez São Paulo"
             if verb == "está" and not who and not _IN_A_STATE.match(after):
