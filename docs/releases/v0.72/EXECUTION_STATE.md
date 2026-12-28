@@ -22,7 +22,7 @@
 
 ## Onde parou (27/12/2026)
 
-As regras estão escritas e o [PLAN.md](PLAN.md) está congelado em `1f6f410`. **Próximo passo:** `v072_usage.py collect --split conf`, medir a v0.71 e a v0.72, ler a amostra; depois `--split forms`.
+A primeira conferência passou em três tipos e reprovou em três ([resultado](PLAN.md#resultado-da-primeira-tentativa-três-passaram-três-reprovaram)). As causas estão corrigidas. **Próximo passo:** `v072_usage.py collect --split second`, medir, ler; depois `--split forms`.
 
 ## Estados
 
@@ -63,3 +63,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 ## Log
 
 - 27/12/2026: rodada aberta, empilhada sobre a v0.71.
+- 28/12/2026: primeira conferência, 139 achados lidos: três tipos passaram, três reprovaram; causas corrigidas.

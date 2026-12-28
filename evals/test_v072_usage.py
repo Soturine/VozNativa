@@ -19,15 +19,16 @@ class Usage(unittest.TestCase):
 
     def test_a_case_is_not_a_place(self):
         self.check("time_where", {"Há casos onde a chuva atrasa a colheita.": ("onde", "em que"), "Foi uma época onde ninguém trancava a porta.": ("onde", "em que")},
-                   ["Vi a casa onde o ferreiro morava.", "Mudou-se aos cinco anos onde o pai trabalhava.", "O sítio era onde ficavam os cavalos.", "Neste momento onde estou faz frio.", "E nesse caso onde guardo a chave?"])
+                   ["Vi a casa onde o ferreiro morava.", "Mudou-se aos cinco anos onde o pai trabalhava.", "O sítio era onde ficavam os cavalos.", "Neste momento onde estou faz frio.", "E nesse caso onde guardo a chave?",
+                    "Viveu nos Alpes Baixos mais de uma década onde foi pastora.", "Voltou à Holanda neste último ano onde trabalhou como padeiro.", "É o lugar ou situação onde vale tudo.", "Havia hortas, regadas nos fins de semana onde cresciam couves."])
 
     def test_it_was_me(self):
         self.check("it_was_me", {"Não foi eu que abri o portão.": ("foi", "fui"), "Foi nós que pintamos o muro.": ("Foi", "Fomos"), "É eu quem cuida da horta.": ("É", "Sou")},
                    ["Fui eu que abri o portão.", "Era eu quem cuidava da horta.", "Foi ele que me chamou."])
 
     def test_one_likes_of_something(self):
-        self.check("missing_de", {"Escolha as canções que você gosta.": ("que", "de que"), "Achei algo que eu gosto, enfim.": ("que", "de que"), "Este é o quadro que eu mais gosto.": ("que", "de que")},
-                   ["Acho que ele não gosta.", "O que mais gostei foi o bolo.", "As pessoas que gostam compram.", "São canções de que eu gosto.", "São canções que eu gosto de ouvir.", "Mesmo que eles gostem, fica assim.",
+        self.check("missing_de", {"Escolha as canções que você gosta.": ("que", "de que"), "Achei algo que eu gosto, enfim.": ("que", "de que"), "Este é o quadro que eu mais gosto.": ("que", "de que"), "É uma coisa que eu gostei e respeitei muito.": ("que", None)},
+                   ["Acho que ele não gosta.", "O que mais gostei foi o bolo.", "As pessoas que gostam compram.", "São canções de que eu gosto.", "São canções que eu gosto de ouvir.", "Nós esperamos que você goste.", "Gravou \"O samba que eu gosto\" em casa.", "Mesmo que eles gostem, fica assim.",
                     "Foi por esses motivos que eu gostei muito desse passeio."])
 
     def test_half_before_a_quality(self):
@@ -40,7 +41,7 @@ class Usage(unittest.TestCase):
 
     def test_to_prefer(self):
         self.check("verb_government", {"Prefiro o chá do que o café.": ("do que o", "ao"), "Ela prefere andar do que correr.": ("do que", "a"), "Ele preferia a paz do que a guerra.": ("do que a", "à"),
-                                       "Ele prefere o senhor do que a mim.": ("do que a", "a"), "Prefiro viver no campo do que na cidade.": ("do que", None), "Prefiro mais o chá do que o café.": ("do que o", None)},
+                                       "Ele prefere o senhor do que a mim.": ("do que a", "a"), "Prefiro viver no campo do que na cidade.": ("do que", None), "Ele prefere ir ao cinema do que a casa da tia.": ("do que a", None), "Prefiro mais o chá do que o café.": ("do que o", None)},
                    ["Prefiro um livro mais curto do que este.", "Prefiro o chá ao café.", "Preferem águas mais quentes do que 20 °C."])
 
     def test_only_suggestions_and_quiet_beside_verse(self):

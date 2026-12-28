@@ -43,7 +43,7 @@ _SET = [(signs, re.compile(p, re.I), fix) for signs, p, fix in (
     ((" vindas",), r"(?<![\w-])(?P<at>(?P<a>boas)\s(?P<b>vindas))\b", None),
     ((" estar",), r"\b(?:o|do|no|ao|seu|pelo|de|meu|nosso|esse|este|um|e|maior|com)\s+(?P<at>(?P<a>bem|mal)\s(?P<b>estar))\b(?!\s+(?:com\s|em\s+casa))", None),
     # v0.72: "gente mal educada", "um mal entendido"; "foi mal entendido" is another thing, somebody who was not understood
-    ((" intencionad", " humorad", " educad", " assombrad", " agradecid", " amad", " acostumad"), r"(?<![\w-])(?P<at>(?P<a>mal)\s(?P<b>(?:intencionad|humorad|educad|assombrad|agradecid|amad|acostumad)[oa]s?))\b(?!\s+(?:por|pel[oa]s?)\b)", None),
+    ((" intencionad", " humorad", " educad", " assombrad", " agradecid", " amad", " acostumad"), r"(?<![\w-])(?<!\bbem\se\s)(?P<at>(?P<a>mal)\s(?P<b>(?:intencionad|humorad|educad|assombrad|agradecid|amad|acostumad)[oa]s?))\b(?!\s+(?:por|pel[oa]s?)\b)", None),
     ((" sucedid", " cheiros"), r"(?<![\w-])(?P<at>(?P<a>mal)\s(?P<b>(?:sucedid|cheiros)[oa]s?))\b", "+"),
     ((" entendido",), r"\b(?:uma?|o|do|no|ao|pelo|este|esse|deste|desse|algum|qualquer|seu|os|dos|aos|pelos|uns|alguns|vários|muitos|por|houve|de|esses|estes)\s+(?P<at>(?P<a>mal)\s(?P<b>entendidos?))\b(?!\s+(?:por|pel[oa]s?)\b)", None),
     ((" american",), r"(?<![\w-])(?P<at>(?P<a>norte|sul|latino|centro)\s(?P<b>american[oa]s?))\b", None),

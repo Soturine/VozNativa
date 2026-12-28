@@ -40,6 +40,32 @@ Leio até **50** achados de cada tipo e fonte, um por página, e no máximo trê
 5. Tempo do `diagnose`: no máximo **5%** a mais que na v0.71, na mediana de seis medidas, três em cada ordem.
 6. A suíte inteira passa, e nada passa a ser corrigido sozinho.
 
+## Resultado da primeira tentativa: três passaram, três reprovaram
+
+Colhi 522 parágrafos, depois de tirar as páginas de rodadas anteriores. Antes de ler, vi um defeito no sorteio: o limite de três achados "da mesma forma" olhava só a palavra marcada, que em "casos onde" é sempre "onde", e deixava ler 3 achados de 273. Passei a contar o nome junto ("casos onde", "época onde"), e nos tipos raros leio todos. O conserto só aumentou a leitura. Li 139 achados, e caso duvidoso contou como errado.
+
+| Tipo | Errados | | |
+|---|---|---|---|
+| `written_apart`, só "mal …" | 1 de 48 | 2% | passou |
+| `it_was_me` | 0 de 9 | — | passou; medida pequena |
+| `half_adverb` | 0 de 1 | — | passou; medida muito pequena |
+| `time_where` | 6 de 56 | 10,7% | reprovou |
+| `missing_de` | 4 de 23 | 17% | reprovou |
+| `verb_government`, a forma oferecida | 1 de 2 | — | reprovou |
+
+Nenhum achado da v0.71 sumiu. As causas dos erros:
+
+- "onde" que se refere a um lugar dito antes: "viveu nos Países Baixos mais de uma década onde foi professora", "o lugar ou situação onde vale tudo". Agora cala.
+- "esperamos que você goste", em que "que" liga duas orações, e nome de disco entre aspas. Agora cala.
+- "uma coisa que eu gostei e respeitei": só um dos dois verbos pede "de". O aviso fica, sem oferecer forma.
+- "prefere ir ao jogo do que a casa da namorada": a forma oferecida ficava pior. O aviso fica, sem forma.
+
+Em 269 mil parágrafos já lidos, os consertos não calaram nenhum achado.
+
+## Segunda tentativa
+
+Congelada neste commit, antes de colher. `--split second` usa outro terço das páginas dos mesmos arquivos, com as mesmas exclusões e mais as da primeira tentativa. Os critérios são os mesmos, e caso duvidoso conta como errado. Leio os três tipos que reprovaram, do mesmo jeito, e também `it_was_me` e `half_adverb`, que tinham poucos casos: neles vale a soma das duas leituras. O tipo que reprovar de novo sai.
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Wikipédia não é redação de escola nem e-mail de trabalho.

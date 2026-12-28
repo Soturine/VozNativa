@@ -17,6 +17,7 @@ import bz2
 import json
 import sys
 import zlib
+from collections import Counter
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -65,6 +66,22 @@ def _collect(job: tuple) -> list[dict]:
     return found
 
 
+def _sample(folder: Path, take: int) -> list[dict]:
+    """The draw of ``v070_hyphens.py``, but "casos onde" and "época onde" are two forms, though the mark is on "onde" in both;
+    of the kinds whose mark is always the same small word every finding is read, up to ``take``."""
+    out, of_form, of_kind = [], Counter(), Counter()
+    for r in before._every(folder, 10 ** 6):
+        ahead, rest = r["text"].split("[[", 1)
+        form, source = rest.split("]]")[0].lower(), r["id"].split(":")[0]
+        if r["type"] == "time_where":
+            form = " ".join([*ahead.lower().split()[-1:], form])
+        if of_kind[source, r["type"]] < take and (r["type"] in ("it_was_me", "missing_de", "half_adverb") or of_form[r["type"], form] < before._OF_EACH):
+            of_form[r["type"], form] += 1
+            of_kind[source, r["type"]] += 1
+            out.append({**r, "n": len(out) + 1})
+    return out
+
+
 def main() -> int:
     skip = []
     while "--skip" in sys.argv:
@@ -73,7 +90,7 @@ def main() -> int:
         del sys.argv[i:i + 2]
     base.SPLITS.clear()
     base.SPLITS.update({name: [(*f, part) for f in _FILES] for part, name in enumerate(("conf", "second", "forms"))})
-    base.PLANT, base.sample = _PLANT, before._sample
+    base.PLANT, base.sample = _PLANT, _sample
     if "--split" not in sys.argv:
         sys.argv += ["--split", "conf"]
     if "collect" not in sys.argv:

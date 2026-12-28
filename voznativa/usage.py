@@ -11,7 +11,9 @@ from .slips import _cased, _flat, _word_set
 # "Onde" is for places. A moment or a case is not one, whatever the sentence says of it
 _NOT_A_PLACE = (r"casos?|situaç(?:ão|ões)|momentos?|épocas?|períodos?|anos?|séculos?|décadas?|fases?|tempos?|dias?|semanas?|m(?:ês|eses)|instantes?|ocasi(?:ão|ões)|vez(?:es)?|temporadas?|noites?|manhãs?|tardes?")
 _TIME_WHERE = re.compile(rf"(?<![\w-])(?:{_NOT_A_PLACE})\s+(?P<at>onde)\b(?!\s+(?:quer|for|estiver)\b)", re.I)
-_WHERE_SIGNS = frozenset("onde".split())
+_A_PLACE_TOO = re.compile(r"(?<![\w-])(?:lugar(?:es)?|loca(?:l|is)|países|país|cidades?|mundos?|terras?|regi(?:ão|ões)|espaços?|casas?|sítios?)\s+(?:e|ou)\s+(?:(?:[oa]s?|em|n[oa]s?|d[oa]s?|uma?)\s+)?$", re.I)     # "o lugar ou situação onde"
+_STAYED = re.compile(r"(?<![\w-])(?:n[oa]s?|em|à|às|aos?|para(?:\s+[oa]s?)?|d[oa]s?)\s+(?:[A-ZÀ-Ú][\w-]+\s+)+(?:(?:n?[ea]st[ea]s?|ness[ea]s?|n[oa]s?|por|durante|mais\s+de|cerca\s+de|quase)\s+)(?:[a-zà-ú]+\s+){0,2}$")
+_FILLED = re.compile(r",\s+[a-zà-ú]+[aei]?d[oa]s\s+(?:n[oa]s|aos|durante\s+[oa]s)\s+(?:fins\s+de\s+)?$")     # "chácaras, ocupadas nos fins de semana, onde"
 
 # "Foi eu que fiz": the verb "ser" goes with "eu" and "nós"
 _IT_WAS_ME = re.compile(r"(?<![\w-])(?P<at>foi|é|seria)\s+(?P<who>eu|nós)\s+(?:mesm[oa]s?\s+)?(?:que|quem)\b", re.I)
@@ -41,6 +43,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
                     or re.search(r"\b[dn]?es[ts]e\s+$", before, re.I) and re.match(r"momento\b", m[0], re.I) or "?" in text[m.end():] and re.search(r"\b(?:nesse|neste|em\s+que|no|em\s+todo)\s+$", before, re.I) \
                     or re.search(r"\b(?:documento|livro|artigo|mapa|foto|registro|texto)s?\s+d[aeo]\s+$", before, re.I):
                 continue                                        # "aos cinco anos, onde foi criado", "neste momento, onde eu moro"; "nesse caso, onde fica?"; the document of the time
+            if _A_PLACE_TOO.search(text[max(0, m.start() - 40):m.start()]) or _STAYED.search(re.split(r"[,.;:()]", text[:m.start()])[-1]) or _FILLED.search(text[max(0, m.start() - 60):m.start()]):
+                continue                                        # the place comes before the time, and a comma is what is missing: "voltou à Espanha neste ano onde trabalhou"
             out.append(("time_where", *m.span("at"), f"'{' '.join(m[0].split())}': 'onde' is for places; here it is 'em que'", _cased("em que", m["at"])))
     if " eu " in low or " nós " in low:
         for m in _IT_WAS_ME.finditer(text):
@@ -52,8 +56,12 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             noun = m["noun"].lower()
             if not m["who"] and not re.search(r"\bgost(?:o|ei|amos|ávamos)\b", m[0], re.I):
                 continue                                        # "as pessoas que gostam compram": they are who likes
+            whole = text[max(0, m.start() - 1):m.start()], text[m.end():m.end() + 1]
+            if whole[0] in tuple("\"“«'") and whole[1] in tuple("\"”»'") or not m["open"] and re.search(r"[aei]mos$", noun):
+                continue                                        # the name of a record; "esperamos que você goste"
             if noun in _BARE or (m["open"] or m["who"] and noun[-1] == "s") and noun not in _NOT_LIKED and oldspelling.is_current(noun):
-                out.append(("missing_de", *m.span("at"), f"'{' '.join(m[0].split())}': one likes 'de' something, so it is 'de que' (or 'de quem', for a person)", "de que"))
+                shared = re.match(r"\s+(?:(?:tanto|muito)\s+)?(?:e|mas|ou)\s+(?!(?:de\s+)?que\b)", text[m.end():], re.I)     # "que eu gostei e respeitei": only one of the verbs takes "de"
+                out.append(("missing_de", *m.span("at"), f"'{' '.join(m[0].split())}': one likes 'de' something, so it is 'de que' (or 'de quem', for a person)" + ("; the verb after it keeps its own 'que'" if shared else ""), None if shared else "de que"))
     if "meia" in have:
         for m in _HALF.finditer(text):
             adj = m["adj"].lower()
