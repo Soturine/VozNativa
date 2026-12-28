@@ -65,3 +65,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 28/12/2026: primeira conferência, 398 avisos lidos em 1.104 textos: 17% falsos, acima do limite de 8%; causas corrigidas, segunda conferência congelada.
 - 28/12/2026: segunda conferência, 418 avisos lidos em 1.298 textos: 8,4% falsos; `plural_agreement`, `number_clash` e `repeated_sentence` viram nota.
 - 28/12/2026: a página das regras diz quais são notas e quanto cada uma errou em textos inteiros.
+- 28/12/2026: CI manual [#192](https://github.com/Soturine/VozNativa/actions/runs/52241795736) sobre `9a2b4b6`: 8 de 8. Suíte local: 2.419 passaram, 4 puladas, nenhuma falha.
