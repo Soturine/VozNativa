@@ -22,7 +22,13 @@
 
 ## Onde parou (28/12/2026)
 
-As duas leituras reprovaram, com 12,8% e 9,1% de avisos falsos, e as causas foram corrigidas ([resultado](PLAN.md#resultado-da-segunda-leitura-reprovou)). **Próximo passo:** a qualificação final (E1).
+Rodada encerrada, com a `v0.79.0rc1` publicada. As duas leituras reprovaram, com 12,8% e 9,1% de avisos falsos ([resultado](PLAN.md#resultado-da-segunda-leitura-reprovou)).
+
+**Próximo passo:** depende de pessoas. Enviar as duas páginas do pacote da [revisão cega](../v0.62/HUMAN_REVIEW.md) a gente de fora e, com as respostas, rodar:
+
+```
+python scripts/human_review_package.py summary --tasks ../v012-integral-evidence/v062-human/pairs.json respostas-1.json respostas-2.json
+```
 
 ## Estados
 
@@ -34,10 +40,10 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 |---|---|---|---|---|
 | N46 | P1 | avisos falsos em textos inteiros: baixar de 12,6% para 8% ou menos, medido em textos novos | reprovou duas vezes: 12,8% e 9,1%; causas corrigidas, sem promessa de taxa | [PLAN.md](PLAN.md#resultado-da-segunda-leitura-reprovou) |
 | N45 | P1 | uma frase sozinha sem acento; "as 8h", "por ai", "segue os arquivos" | DONE: o acento como nota, o resto como sugestão; "agente vai" e "esta tudo certo" falharam e ficaram fora | [v0.78](../v0.78/PLAN.md) |
-| N44 | P1 | "não sei porque", "a cidade que eu moro", "os mesmo critérios", "pode vim", "cuja foi premiada", "a muito tempo" | IN_PROGRESS | [v0.77](../v0.77/PLAN.md) |
-| N43 | P1 | avisos falsos em textos inteiros publicados, medidos de novo | IN_PROGRESS | [v0.76](../v0.76/PLAN.md) |
-| N42 | P1 | "sua mensagens", "embora ele é", "bastante pessoas", "as milhares", "estou aqui a quatro anos", "juíz" | IN_PROGRESS | [v0.75](../v0.75/PLAN.md) |
-| N41 | P1 | a crase que falta antes de nome no singular, "há 20 km", "tão pouco" por "tampouco", "foi entregado" | IN_PROGRESS | [v0.74](../v0.74/PLAN.md) |
+| N44 | P1 | "não sei porque", "a cidade que eu moro", "os mesmo critérios", "pode vim", "cuja foi premiada", "a muito tempo" | DONE, como sugestão | [v0.77](../v0.77/PLAN.md) |
+| N43 | P1 | avisos falsos em textos inteiros publicados, medidos de novo | DONE: 12,6%, acima do limite de 8%; medido de novo na v0.79 (N46) | [v0.76](../v0.76/PLAN.md) |
+| N42 | P1 | "sua mensagens", "embora ele é", "bastante pessoas", "as milhares", "estou aqui a quatro anos", "juíz" | DONE, como sugestão | [v0.75](../v0.75/PLAN.md) |
+| N41 | P1 | a crase que falta antes de nome no singular, "há 20 km", "tão pouco" por "tampouco", "foi entregado" | DONE, como sugestão | [v0.74](../v0.74/PLAN.md) |
 | N40 | P1 | o `compare` não vê a troca pelo oposto: "a favor" por "contra", "culpado" por "inocente"; 41 de 84 trocas passavam sem aviso | DONE para os pares da lista (89% das trocas plantadas) | [v0.73](../v0.73/PLAN.md#a-conferência) |
 | N39 | P1 | "casos onde", "foi eu que", "que você gosta", "meia escura", "mal educado", "prefiro… do que" | DONE, como sugestão; a forma de "preferir" falhou duas vezes e ficou fora | [v0.72](../v0.72/PLAN.md) |
 | N38 | P1 | avisos falsos em texto que alguém já revisou | DONE: medidos e reduzidos, de 17% para 8,4%; o limite de 8% não foi alcançado | [v0.71](../v0.71/PLAN.md#resultado-da-segunda-conferência-reprovou-por-pouco) |
@@ -74,4 +80,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 28/12/2026: segunda leitura em andamento, sempre com o código de `186029b`. Reportagens lidas: 13 falsos em 179 avisos, e uma das correções automáticas estava errada (frase francesa curta, "difficile à maîtriser"). A correção dessa causa entra depois da medição e não conta no resultado. Faltam as notícias e os artigos.
 - 28/12/2026: segunda leitura, com o código de `186029b`: 32 falsos em 350 (9,1%), e 1 correção automática errada em 9; reprovou. As causas foram corrigidas depois da medida.
 - 28/12/2026: CI manual [#201](https://github.com/Soturine/VozNativa/actions/runs/52307152584) sobre `32270e5`: 8 de 8. Suíte local: 2.477 passaram, 4 puladas, nenhuma falha.
-- 28/12/2026: PR #78 integrado em `88a6030`; tag e pre-release `v0.79.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.80 continua em `evolution/v0.80`.
+- 28/12/2026: PR #78 integrado em `88a6030`; tag e pre-release `v0.79.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.80 não foi aberta: da fila sobram N12 e N15, raros, e o que depende de pessoas ou de fonte (H1, H2, H3).
