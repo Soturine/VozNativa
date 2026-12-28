@@ -78,7 +78,9 @@ _every = base.sample
 
 
 def main() -> int:
-    skip = []
+    skip, whole = [], "--all" in sys.argv
+    if whole:
+        sys.argv.remove("--all")
     while "--skip" in sys.argv:
         i = sys.argv.index("--skip")
         skip.append(Path(sys.argv[i + 1]))
@@ -103,7 +105,8 @@ def main() -> int:
         old = {p["text"] for f in skip for p in json.loads((f / "paragraphs.json").read_text(encoding="utf-8"))}
         kept = [p for p in rows if p["text"] not in old]
     print(len(rows), "paragraphs;", len(kept), "after leaving out the pages of earlier rounds")
-    if len(kept) > _ENOUGH:                                             # enough to draw from; measuring them all would take hours
+    kept = [p for p in kept if len(p["text"]) <= 20000]                 # a page of 1.8 million letters with no line break takes hours of ``compare``
+    if len(kept) > _ENOUGH and not whole:                                             # enough to draw from; measuring them all would take hours
         kept = sorted(random.Random(70).sample(kept, _ENOUGH), key=lambda p: p["id"])
     (folder / "paragraphs.json").write_text(json.dumps(kept, ensure_ascii=False), encoding="utf-8")
     return done
