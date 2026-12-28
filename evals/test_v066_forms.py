@@ -116,7 +116,7 @@ RIGHT = (
     "Sentiu a necessidade de vagar pela praia.",
     "O tráfego de pessoas e cargas cresceu.",
     "As regras a que obedecem os sócios são antigas.",
-    "Porque eu sou artista, né?",
+    "Porque eu sou artista, né?", "A safra levou a baixo dos preços.",
     "Gostei dela porque a princípio têm pressa todos.",
 )
 TYPES = {kind for kind, _, _ in FOUND.values()}
@@ -160,6 +160,12 @@ class WhatCompareReads(unittest.TestCase):
         for before, after in (("Ele saiu porque chovia.", "Ele saiu. Chovia."), ("A feira fechou devido àquela obra.", "A feira fechou. Havia aquela obra.")):
             with self.subTest(before):
                 self.assertEqual("fail", compare(before, after)["status"])
+
+    def test_the_plural_of_a_marker_reads_like_its_singular(self):
+        for wrong, right in (("Os preços estão ligado à safra.", "Os preços estão ligados à safra."), ("Os lucros são garantido pelo dono.", "Os lucros são garantidos pelo dono."),
+                             ("As feiras foram malsucedida.", "As feiras foram malsucedidas.")):
+            with self.subTest(wrong):
+                self.assertNotEqual("fail", compare(wrong, right)["status"])
 
     def test_devido_aquela_with_the_accent_is_still_a_cause(self):
         self.assertEqual("no_deterministic_issues", compare("A feira parou devido a aquela obra.", "A feira parou devido àquela obra.")["status"])

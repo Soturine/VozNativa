@@ -175,8 +175,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         if kind == "enquanto" and re.search(r"\b(?:base|baseado|baseada|interesse|pensar|pensando|depende|em)\s+$", text[:m.start()], re.I) or kind == "devagar" and (
                 re.search(r"\b(?:depois|antes|além|fim|liberdade|direito|cans\w+|acab\w+|deix\w+|par\w+|gost\w+|hábito|ato|vontade|capaz)\s+$", text[:m.start()], re.I) or re.match(r"\s+(?:um\s+pouco|à\s+vontade|livremente)", text[m.end():], re.I)):
             continue                                            # "com base em quanto ele pagou", "depois de vagar pela cidade"
-        if kind in ("acima", "abaixo") and re.search(r"\b(?:de|do|da)\s+(?:\w+\s+)?$", text[:m.start()], re.I):
-            continue                                            # "de cima a baixo", "do alto a baixo"
+        if kind in ("acima", "abaixo") and re.search(r"\b(?:de|do|da)\s+(?:\w+\s+)?$", text[:m.start()], re.I) or re.search(r"\blev\w+\s+$", text[:m.start()], re.I):
+            continue                                            # "de cima a baixo", "do alto a baixo"; "levou a baixo dos preços": "a baixa"
         fix = _UNSTUCK[m[kind].lower()] if kind == "stuck" else kind
         add("word_division", m, f"'{' '.join(m[kind].split())}' is written '{fix}'", fix, kind)
     for m in seen(_THE_PEOPLE, " agente "):

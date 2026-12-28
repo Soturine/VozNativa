@@ -2,7 +2,7 @@
 """v0.66: "se ele propor", "tinha chego", "tratam-se de casos", "cujo o dono", "ela têm", "das 8h as 18h", "mandato de prisão".
 Are the new suggestions right in text nobody opened for these rules, and how many slips do they see?
 
-    python scripts/experiments/v066_forms.py collect --split dev|conf|second|third|fourth|forms --dir <folder outside the checkout> [--skip <folder> ...]
+    python scripts/experiments/v066_forms.py collect --split dev|conf|second|third|fourth|forms|forms2 --dir <folder outside the checkout> [--skip <folder> ...]
     python scripts/experiments/v066_forms.py measure --src <checkout> --name old|new --dir <folder>
     python scripts/experiments/v066_forms.py sample|reach --dir <folder> [--take 25]
     python scripts/experiments/v066_forms.py score --labels <file> --dir <folder>
@@ -89,11 +89,11 @@ def main() -> int:
     if "fourth" in sys.argv:                                            # earlier rounds used this file for other rules; nobody read it for these
         mixups._THIRD = [("articles", base.DUMPS + "ptwiki-20261201-pages-articles2.xml-p105696p513712.bz2", ("0",), 0)]
         sys.argv[sys.argv.index("fourth")] = "third"
-    forms_only = "forms" in sys.argv
+    forms_only = next((name for name in ("forms", "forms2") if name in sys.argv), None)
     if forms_only:
-        mixups._THIRD = [("articles", base.DUMPS + "ptwiki-20261201-pages-articles3.xml-p513713p1629224.bz2", ("0",)), ("articles", base.DUMPS + "ptwiki-20261201-pages-articles4.xml-p1629225p2880804.bz2", ("0",)),
-                         ("articles", base.DUMPS + "ptwiki-20261201-pages-articles1.xml-p1p105695.bz2", ("0",))]
-        sys.argv[sys.argv.index("forms")] = "third"
+        files = {"forms": ("3.xml-p513713p1629224", "4.xml-p1629225p2880804", "1.xml-p1p105695"), "forms2": ("6.xml-p5024909p6524908", "5.xml-p2880805p4380804", "5.xml-p4380805p5024908")}[forms_only]
+        mixups._THIRD = [("articles", f"{base.DUMPS}ptwiki-20261201-pages-articles{name}.bz2", ("0",)) for name in files]
+        sys.argv[sys.argv.index(forms_only)] = "third"
     if "collect" not in sys.argv:
         return mixups.main()
     import v066_forms as again
