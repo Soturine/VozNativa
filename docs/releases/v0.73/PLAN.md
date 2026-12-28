@@ -59,7 +59,7 @@ Feita em 28/12, com o código do commit `0e12ef1`: 2.059 pares.
 
 **Os 3 textos.** O aviso sobre "5 dias" alternava entre duas mensagens, com o mesmo código e a mesma gravidade. A v0.72 sozinha também alterna, de uma execução para outra: o `compare` apagava os trechos em outra língua na ordem de um conjunto do Python, que muda a cada execução. Quando uma data em inglês ficava dentro de um trecho em inglês, a ordem decidia a resposta. Agora o trecho mais longo sai primeiro. Em 2.559 pares lidos três vezes, com ordens diferentes, esses eram os únicos três que mudavam.
 
-**Correção depois da conferência.** Uma das duas perguntas erradas vinha de um erro de digitação, um "i" colado antes do verbo, lido como negação. O "i" só nega antes de "l", "m" e "n" ("ilegal", "imoral").
+**Correções depois da conferência.** Uma das duas perguntas erradas vinha de um erro de digitação, um "i" colado antes do verbo, lido como negação. O "i" só nega antes de "l", "m" e "n" ("ilegal", "imoral"). E "é mais caro" → "é menos barato" ainda recebia pergunta no fim da frase, embora o plano dissesse que não: a segunda troca só contava quando as palavras vizinhas batiam. Repeti os mesmos 2.059 pares com as duas correções: 1 pergunta errada em vez de 2, e as mesmas 1.434 trocas apontadas. Isso não é medida nova, porque os textos já eram conhecidos.
 
 ## O que isso não prova
 

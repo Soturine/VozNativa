@@ -29,7 +29,7 @@ class Opposites(unittest.TestCase):
                     self.assertEqual("review_required", report["status"])
 
     def test_control_the_same_said_the_other_way_is_not(self):
-        for before, after in (("O pão ficou mais caro.", "O pão ficou menos barato."), ("Não é fácil chegar lá.", "É difícil chegar lá."), ("Ana chegou antes de Rui.", "Rui chegou depois de Ana."),
+        for before, after in (("O pão ficou mais caro.", "O pão ficou menos barato."), ("O pão da vila é mais caro.", "O pão da vila é menos barato."), ("Não é fácil chegar lá.", "É difícil chegar lá."), ("Ana chegou antes de Rui.", "Rui chegou depois de Ana."),
                               ("Os fornos eram ineficientes na vila.", "Os fornos eram pouco eficientes na vila."), ("Falta respeito com a praça.", "Há desrespeito com a praça."),
                               ("O conserto saiu dois dias depois da chuva.", "Dois dias antes, a chuva tinha caído."), ("O conserto terminou cedo.", "O conserto não terminou tarde.")):
             with self.subTest(after):

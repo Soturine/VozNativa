@@ -200,16 +200,18 @@ def turned(before: str, after: str, loose: bool = False) -> list[tuple[str, str]
     have, given = Counter(w for _, w in one), Counter(w for _, w in two)
     gone = [k for k, (_, w) in enumerate(one) if given[w] < have[w]]
     come = [k for k, (_, w) in enumerate(two) if have[w] < given[w]]
-    found = []
+    found, traded = [], []
     for i in gone:
         mine = _sides(one[i][1])
         for j in come:
             pair = next((s for s in mine for t in _sides(two[j][1]) if s[0] == t[0] and s[1] != t[1]), None)
-            if (pair is not None or _denied(one[i][1], two[j][1])) and _same_place(one, i, two, j, pair, loose):
-                found.append((i, j))
+            if pair is not None or _denied(one[i][1], two[j][1]):
+                traded.append((i, j))
+                if _same_place(one, i, two, j, pair, loose):
+                    found.append((i, j))
     # an odd number of denials around the pair, or a second trade beside it, turns the sentence back
     kept = [(i, j) for i, j in found if _denials(one, i) % 2 == _denials(two, j) % 2
-            and not any(x != i and y != j and abs(x - i) <= 3 and abs(y - j) <= 3 for x, y in found)]
+            and not any(x != i and y != j and abs(x - i) <= 3 and abs(y - j) <= 3 for x, y in traded)]
     out = []
     for i, j in kept:
         words = tuple(re.sub("^afavorde$", "a favor", w) for w in (one[i][0], two[j][0]))
