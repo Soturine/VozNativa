@@ -49,11 +49,22 @@ Colhi 2.802 parágrafos de páginas que nenhuma rodada tinha usado. Li os 177 ac
 | `tampouco` | 1 de 17 | 6% |
 | `distance_a` | 0 de 16 | 0% |
 
-Os erros de crase: "como no ano anterior a sede havia sido transferida", "receberam de volta a indiferença do governante", "devido a tamanha gravidade", "vê como equivalentes a realização e a significação". As quatro causas foram corrigidas depois da leitura, e o conserto só cala. Ao ler o que ele calou, vi que "trazer de volta a ideia" era o falso mais comum: 32 dos 40 achados que saíram, de 4.771. Junto saíram uns cinco avisos certos, como "no ano anterior a Copa".
+Os erros de crase: "como no ano anterior a sede havia sido transferida", "receberam de volta a indiferença do governante", "devido a tamanha gravidade", "vê como equivalentes a realização e a significação". As quatro causas foram corrigidas depois da leitura, e o conserto só cala. Ao ler o que ele calou, vi que "trazer de volta a ideia" era o falso mais comum: 31 dos 41 achados que saíram, de 4.771. Junto saíram cinco avisos certos, como "no ano anterior a Copa".
 
 Formas oferecidas e aplicadas: 4.656. O `compare` reprovou 2, as duas dentro de citação.
 
 Descuidos plantados em texto publicado: o programa vê 55 de 56 "foi entregado", 18 de 34 "tão pouco" e 29 de 150 "a" sem crase. Esse último número é baixo de propósito: sem algo que diga qual é a coisa, a crase pode não caber, e o programa se cala.
+
+## Qualificação
+
+| critério | limite | resultado |
+|---|---|---|
+| 1. achados errados, por tipo | 10% | crase 4%, particípio 5%, "tampouco" 6%, distância 0% |
+| 2. tipo com menos de dez achados | todos certos | não houve |
+| 3. forma oferecida que faz o `compare` reprovar, fora de citação | zero | zero, em 4.656 |
+| 4. achado da v0.73 que some sem outro no lugar | zero | zero |
+| 5. tempo do `diagnose` | +5% | 2,2% a mais |
+| 6. suíte inteira; nada corrigido sozinho | — | passa |
 
 ## O que isso não prova
 

@@ -22,7 +22,7 @@
 
 ## Onde parou (28/12/2026)
 
-Regras escritas e ligadas ao `diagnose`; critérios congelados no [plano](PLAN.md). **Próximo passo:** colher e ler a conferência (N41).
+A conferência passou nos quatro tipos ([resultado](PLAN.md#resultado-da-conferência-passou)). **Próximo passo:** a qualificação final (E1).
 
 ## Estados
 
@@ -32,7 +32,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
-| N41 | P1 | a crase que falta antes de nome no singular, "há 20 km", "tão pouco" por "tampouco", "foi entregado" | IN_PROGRESS | [PLAN.md](PLAN.md) |
+| N41 | P1 | a crase que falta antes de nome no singular, "há 20 km", "tão pouco" por "tampouco", "foi entregado" | DONE, como sugestão | [PLAN.md](PLAN.md#resultado-da-conferência-passou) |
 | N40 | P1 | o `compare` não vê a troca pelo oposto: "a favor" por "contra", "culpado" por "inocente"; 41 de 84 trocas passavam sem aviso | DONE para os pares da lista (89% das trocas plantadas) | [v0.73](../v0.73/PLAN.md#a-conferência) |
 | N39 | P1 | "casos onde", "foi eu que", "que você gosta", "meia escura", "mal educado", "prefiro… do que" | DONE, como sugestão; a forma de "preferir" falhou duas vezes e ficou fora | [v0.72](../v0.72/PLAN.md) |
 | N38 | P1 | avisos falsos em texto que alguém já revisou | DONE: medidos e reduzidos, de 17% para 8,4%; o limite de 8% não foi alcançado | [v0.71](../v0.71/PLAN.md#resultado-da-segunda-conferência-reprovou-por-pouco) |
@@ -60,8 +60,10 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.62/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
 | H3 | P2 | conversa, DF e vocabulário de 1932 a 1993 | BLOCKED (fonte) | [SOURCES](../v0.54/SOURCES.md) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | depois da N41 |
+| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
 
 ## Log
 
 - 28/12/2026: rodada aberta a partir da v0.73; critérios congelados antes da coleta.
+- 28/12/2026: conferência, 177 achados lidos: 7 errados, os quatro tipos passaram; 4.656 formas aplicadas, 2 reprovadas, dentro de citação.
+- 28/12/2026: "trazer de volta a ideia" e outras três causas corrigidas depois da leitura; o conserto só cala.
