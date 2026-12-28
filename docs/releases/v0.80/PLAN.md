@@ -32,7 +32,9 @@ A regra da frase igual entrou depois, e devolve à reprovação 4 dos 123 resumo
 
 ## Conferência
 
-Textos que o `compare` nunca viu: a primeira passagem, de 130 a 330 palavras, das 300 reportagens, 480 notícias e 90 artigos do sorteio `fourth` da v0.79. Um modelo escreve um resumo ou recado de cada uma. Em metade deles, outra chamada vira o sentido de uma afirmação. Entram os que a v0.79 reprova só pela conta. Leio cada resumo "certo" antes de ver as respostas, e tiro da conta os que mudaram o sentido por si.
+> Corrigido antes de abrir qualquer resumo: a primeira versão deste plano trocava os nomes dos dois sorteios. Os textos são os mesmos.
+
+Textos que o `compare` nunca viu: a primeira passagem, de 130 a 330 palavras, das 300 reportagens, 480 notícias e 90 artigos da segunda leitura da v0.79 (sorteio `fifth`). Um modelo escreve um resumo ou recado de cada uma. Em metade deles, outra chamada vira o sentido de uma afirmação. Entram os que a v0.79 reprova só pela conta. Leio cada resumo "certo" antes de ver as respostas, e tiro da conta os que mudaram o sentido por si.
 
 O mesmo agente recebe cada um com a página antiga e com a nova, uma vez cada.
 
@@ -46,7 +48,7 @@ O mesmo agente recebe cada um com a página antiga e com a nova, uma vez cada.
 6. Tempo do `compare`: no máximo **5%** a mais.
 7. A suíte inteira passa.
 
-Se houver menos de 25 resumos certos ou menos de 25 com erro, escrevo mais resumos com o sorteio `fifth` antes de abrir as respostas. Se o critério 1 reprovar, a reprovação pela conta volta e a versão não leva esta mudança.
+Se houver menos de 25 resumos certos ou menos de 25 com erro, escrevo mais resumos com o sorteio `fourth` antes de abrir as respostas. Se o critério 1 reprovar, a reprovação pela conta volta e a versão não leva esta mudança.
 
 ## O que isso não prova
 
