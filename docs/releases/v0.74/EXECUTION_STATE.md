@@ -60,7 +60,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.62/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
 | H3 | P2 | conversa, DF e vocabulário de 1932 a 1993 | BLOCKED (fonte) | [SOURCES](../v0.54/SOURCES.md) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #196 8/8; PR #73; merge `006470f`; tag e pre-release `v0.74.0rc1` |
 
 ## Log
 
@@ -69,3 +69,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 28/12/2026: "trazer de volta a ideia" e outras três causas corrigidas depois da leitura; o conserto só cala.
 - 28/12/2026: CI #195 cancelada antes de terminar, para corrigir um número nos documentos (4.655 formas, e não 4.656); a CI que vale é a seguinte.
 - 28/12/2026: CI manual [#196](https://github.com/Soturine/VozNativa/actions/runs/52261532446) sobre `40a8f34`: 8 de 8. Suíte local: 2.441 passaram, 4 puladas, nenhuma falha.
+- 28/12/2026: PR #73 integrado em `006470f`; tag e pre-release `v0.74.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.75 continua em `evolution/v0.75`.
