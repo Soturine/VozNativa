@@ -105,6 +105,18 @@ class SameMeaning(unittest.TestCase):
             with self.subTest(new):
                 self.assertEqual("fail", compare(old, new)["status"])
 
+    def test_defect_what_sixteen_thousand_forms_showed(self):
+        for old, new in (("Acho que deva-se à geada de maio.", "Acho que se deva à geada de maio."), ("O gráfico mostra que tende-se a gastar menos.", "O gráfico mostra que se tende a gastar menos."),
+                         ("A balsa opera entre 6AM e meia noite.", "A balsa opera entre 6AM e meia-noite."), ("Quarta feira estarei na vila.", "Quarta-feira estarei na vila.")):
+            with self.subTest(new):
+                self.assertEqual("no_deterministic_issues", compare(old, new)["status"])
+
+    def test_control_no_form_where_it_would_not_fit(self):
+        for text in ("Não agiu de má fé/dolo/etc, disse o juiz.", "O curso é presencial ou semi-presencial/b.learning.", "Pseudo porque nunca existiu.", "Não foi preciso, que a resposta veio logo."):
+            with self.subTest(text):
+                self.assertFalse([d for d in diagnose(text, {"register": {"value": "professional-formal"}})["diagnostics"] if d["type"] in ("written_apart", "old_hyphen", "subject_comma")])
+        self.assertEqual([None], [d.get("fix") for d in diagnose("É só isso. POderia-me ajudar?", {"register": {"value": "professional-formal"}})["diagnostics"] if d["type"] == "pronoun_place"])
+
 
 if __name__ == "__main__":
     unittest.main()

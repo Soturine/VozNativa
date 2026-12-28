@@ -344,7 +344,7 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
         r"\b(?:duplic|triplic|quadruplic)(?:a|ou|aram|am|ar|ará|arão|ando|ado|ada|ados|adas|aria|ariam)\b", re.I)),
     ("number", re.compile(
         r"\bdobr(?:a|ou|aram|am|ará|arão|aria|ariam)\b(?!\s+(?:[ao]s?|um|uma|seu|sua|meu|minha)\b)", re.I)),
-    ("weekday", re.compile(r"\b(?:segunda|ter[cç]a|quarta|quinta|sexta)(?:-feira|\sfeira(?!\s+(?:d[aeo]\s+(?!cinzas|manhã|tarde|noite|carnaval|páscoa)|inter|nac|est|livre|\w+l\b)))\b|\bs[aá]bado\b|\bdomingo\b", re.I)),
+    ("weekday", re.compile(r"\b(?:segunda|ter[cç]a|quarta|quinta|sexta)(?:-feira|\sfeira(?!\s+(?:d[aeo]\s+(?!cinzas|manhã|tarde|noite|carnaval|páscoa)|inter|nac|esta(?:d|t)|livre|\w+l\b)))\b|\bs[aá]bado\b|\bdomingo\b", re.I)),
     ("weekday", re.compile(
         r"\b(?:at[eé]|na|nesta|pr[oó]xima|esta|toda|de|pra|para)\s+(?:a\s+)?(?P<v>segunda|ter[cç]a|quarta|quinta|sexta)\b",
         re.I)),
@@ -366,7 +366,7 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
     ("relative_time", re.compile(
         r"\b(?:depois de amanh[aã]|anteontem|amanh[aã]|hoje|ontem|semana que vem|pr[oó]xima semana|"
         r"m[eê]s que vem|pr[oó]ximo m[eê]s|ano que vem|pr[oó]ximo ano|(?:fim|final) do m[eê]s|"
-        r"meio-dia|meio dia|meia-noite|(?<!\be )meia noite)\b", re.I)),
+        r"meio-dia|meio dia|meia-noite|(?<!\be )meia noite|(?<=\d[AaPp][Mm] e )meia noite)\b", re.I)),
 ]
 
 # Number words run after structural spans (code, URLs, quotes, dates, paths)

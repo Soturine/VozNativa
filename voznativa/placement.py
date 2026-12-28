@@ -99,6 +99,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             if begins and stem[0] != m["stem"][0] and text[:m.start()].strip(" \t\n\"'“”‘’«»—–-•*…"):
                 continue                                        # "mediação., Poderia-se": what is before it is not the end of a sentence
             add("pronoun_place", m, "a verb in the future takes the pronoun before it or in its middle, never after", f"{stem}-{pro}-{m['end'].lower()}" if begins and pro not in ("o", "a", "os", "as") else f"{pro} {stem}{m['end'].lower()}" if not begins else None)
+            if re.search(r"[A-ZÀ-Ý]{2}\w*[a-zà-ú]", m["stem"]):
+                out[-1] = (*out[-1][:4], None)                  # "POderia-me": the capitals are a slip too, and the form would hide it
     for m in () if _WRONG.keys().isdisjoint(have) else _BAD_VERB.finditer(text):
         if m["at"][0].isupper() and re.search(r"[\w,;)]\s+$", text[:m.start()]):
             continue                                            # a name
