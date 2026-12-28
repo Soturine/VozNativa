@@ -34,7 +34,7 @@ Uso textos que sessões reais entregaram nas rodadas anteriores, com o original 
 
 Os da conferência já serviram para outras regras. Para esta, só os contei: não os leio nem rodo a regra neles antes de o código estar num commit.
 
-Em cada texto da conferência troco uma palavra da lista pela oposta, sorteada, e vejo se o aviso aparece.
+Em cada texto da conferência troco uma palavra da lista pela oposta, sorteada, e vejo se o aviso aparece. **Mudança feita em 28/12, antes de abrir a conferência:** a palavra trocada tem de existir no original. No desenvolvimento, quatro em cada dez trocas caladas eram de palavras que só a reescrita trazia, e aí nada no original diz o contrário.
 
 ### Critérios
 

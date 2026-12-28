@@ -48,6 +48,7 @@ _MARKS = {
 # What may have changed, by alert. "{…}" are fields of the alert.
 _WHAT = {
     "polarity_flipped": "a ação virou o contrário",
+    "opposite_word": "“{before}” virou “{after}”, que diz o contrário",
     "claim_denied": "o texto nega o que o original afirma",
     "denial_dropped": "o texto afirma o que o original nega",
     "causal_direction_reversed": "causa e efeito trocaram de lugar",

@@ -25,6 +25,7 @@ from . import hyphens
 from . import ledger as ledger_mod
 from . import morph
 from . import oldspelling
+from . import opposites
 from . import otherlanguage
 from . import spans as spans_mod
 from . import signals
@@ -110,6 +111,7 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = (), omis
     issues += _event_issues(src, out, alignment)
     issues += _coordination_issues(src, out, alignment)
     issues += _polarity_issues(src, out, alignment)
+    issues += _opposite_issues(src, out, alignment, issues)
     issues += _attribution_issues(src, out)
     issues += _coverage_issues(src, out)
     issues += _omitted_clause_issues(src, out, alignment, issues)
@@ -2858,6 +2860,35 @@ def _polarity_issues(src, out, alignment) -> list[dict]:
                                          location={"source_sentence": src.entries[i].sentence.text,
                                                    "candidate_sentence": out.entries[j].sentence.text}, **extra))
     return issues
+
+
+_SAYS_IT_TURNED = {"polarity_flipped", "claim_denied", "denial_dropped", "comparison_reversed"}
+
+
+def _opposite_issues(src, out, alignment, issues) -> list[dict]:
+    """v0.73: a word in the place of its opposite, outside quotations and where nothing said so yet. A sentence with no pair is read
+    against the ones of the source that share most of its words."""
+    said = {(i.get("location") or {}).get("candidate_sentence") for i in issues if i["code"] in _SAYS_IT_TURNED}
+    paired = {j: i for i, j, sim in alignment if j is not None and sim >= ALIGN_MIN_SIMILARITY}
+    source = opposites.Source("\n".join(ledger_mod.prose(e) for e in src.entries))
+    found = []
+    for j, entry in enumerate(out.entries):
+        text = entry.sentence.text
+        if text in said or not entry.stems or not source.may_be_turned(ledger_mod.prose(entry)):
+            continue
+        mine = set(entry.stems)
+        near = [paired[j]] if j in paired else sorted((i for i, e in enumerate(src.entries) if len(mine & set(e.stems)) >= 2),
+                                                      key=lambda i: -len(mine & set(src.entries[i].stems)))[:3]
+        if any(src.entries[i].sentence.text == text for i in near):
+            continue
+        for i in near:
+            pairs = [p for p in opposites.turned(ledger_mod.prose(src.entries[i]), ledger_mod.prose(entry), loose=j not in paired)
+                     if not source.has_it_there(p[1], ledger_mod.prose(entry))]
+            found += [_issue("opposite_word", "major", f"'{before}' gave place to its opposite '{after}'", before=before, after=after,
+                             location={"source_sentence": src.entries[i].sentence.text, "candidate_sentence": text}) for before, after in pairs]
+            if pairs:
+                break
+    return found
 
 
 def _negated_pole(entry, label: str) -> int:
