@@ -128,6 +128,28 @@ Os textos novos, que ninguém leu para estas regras:
 
 Leio os achados sorteados de todos os tipos, até 20 de cada tipo e fonte. `why_form`, `entre_mim`, `participle_number`, `meio_adverb` e `attached_agreement` ficam ou saem por eles, pelos critérios 1 e 2, que não mudam. Se outro tipo passar de 10% nestes textos, também sai.
 
+## Resultado da segunda tentativa: 17 tipos passaram, três saíram
+
+2.444 parágrafos novos de conversa e 190 achados de artigos. Li os 273 sorteados da conversa e os 190 dos artigos.
+
+| Tipo | Conversa | Artigos | Resultado |
+|---|---|---|---|
+| `why_form` | 0 de 20 | 0 de 5 | passa; na primeira errava 14% |
+| `entre_mim` | 0 de 7 | — | passa pelo critério 2, com medida pequena |
+| `participle_number` | — | 0 de 20 | passa |
+| `needed_agreement` | 0 de 18 | 2 de 16 | 6%: passa |
+| `word_form` | 1 de 13 | — | 8%: passa. O errado é um comentário que fala da própria palavra |
+| `short_participle` | 0 de 1 | — | fica, com três casos ao todo |
+| `ago_twice`, `cujo_article`, `future_subjunctive`, `hour_crase`, `impersonal_se`, `look_alike`, `male_crase`, `onde_aonde`, `singular_accent`, `verb_government`, `word_division` | 0 de 205 | 0 de 136 | passam |
+| `crase_aquele` | 2 de 9 | 1 de 13 | **14%: sai** |
+| `meio_adverb`, `attached_agreement` | nenhum | nenhum | **saem**: não apareceram em três coletas |
+
+`crase_aquele` tinha passado na primeira, mas a regra desta tentativa vale para todos. O erro dela é tomar por preposição um "a" que sobrou: "é a aquela que coloquei".
+
+Nenhum achado anterior sumiu. Das formas aplicadas, o `compare` reprovou uma fora de citação: "POrque", em que ele viu um nome sumir. Agora, com maiúscula solta no meio da palavra, o aviso sai sem forma.
+
+**Terceira medida, só das formas.** O critério 3 pede zero em textos novos, e a correção veio depois da leitura. Aplico então as formas nos parágrafos que a v0.69 colheu para as regras dela e que ninguém leu para estas, fora as páginas que esta versão já usou. Tem de ser zero, fora de citação, em 1.700 formas ou mais.
+
 ## O que isso não prova
 
 - Quem leu os achados foi o agente que escreveu as regras; não houve revisão de outra pessoa.
