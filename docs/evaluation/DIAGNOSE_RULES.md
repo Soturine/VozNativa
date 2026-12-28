@@ -142,7 +142,7 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | `tras_traz` | 25 de 25 | 42 de 53 | [v0.65](../releases/v0.65/AUDIT.md) |
 | `fixed_expression` | 79 de 80 | 140 de 150 | [v0.65](../releases/v0.65/AUDIT.md) |
 | `verb_agreement` | 42 de 45 | **26 de 150**: só com o sujeito junto do verbo | [v0.65](../releases/v0.65/AUDIT.md) |
-| `why_form` | 25 de 25 | 13 de 17 | [v0.66](../releases/v0.66/AUDIT.md) |
+| `why_form` | 25 de 25; "não sei porque" (v0.77), 89 de 95 | 13 de 17 | [v0.66](../releases/v0.66/AUDIT.md), [v0.77](../releases/v0.77/PLAN.md) |
 | `word_division` | 40 de 40 | 142 de 150 | [v0.66](../releases/v0.66/AUDIT.md) |
 | `word_form` | 12 de 13 | não medido | [v0.66](../releases/v0.66/AUDIT.md) |
 | `singular_accent` | 40 de 40 | **35 de 150**: só com o sujeito junto do verbo | [v0.66](../releases/v0.66/AUDIT.md) |
@@ -188,6 +188,11 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | `subjunctive` | 60 de 63 | 44 de 44 | [v0.75](../releases/v0.75/PLAN.md), [AUDIT](../releases/v0.75/AUDIT.md) |
 | `thousand_gender` | 35 de 36 | não medido | [v0.75](../releases/v0.75/PLAN.md) |
 | `bastante_plural` | 24 de 25 | 55 de 85 | [v0.75](../releases/v0.75/PLAN.md), [AUDIT](../releases/v0.75/AUDIT.md) |
+| `relative_preposition` | 68 de 71 | não medido | [v0.77](../releases/v0.77/PLAN.md) |
+| `whose_alone` | 28 de 29 | não medido | [v0.77](../releases/v0.77/PLAN.md) |
+| `same_plural` | 43 de 43 | não medido | [v0.77](../releases/v0.77/PLAN.md) |
+| `sent_plural` | 11 de 11, em duas leituras | não medido | [v0.77](../releases/v0.77/PLAN.md) |
+| `vir_form` | 5 de 5: medida pequena | não medido | [v0.77](../releases/v0.77/PLAN.md) |
 | `number_clash` | 76 de 80; em textos inteiros, **12 de 14**: por isso é nota | 137 de 150 | [v0.64](../releases/v0.64/AUDIT.md), [v0.71](../releases/v0.71/PLAN.md) |
 | `passive_agreement` | 29 de 31 | 24 de 27 | [v0.64](../releases/v0.64/AUDIT.md) |
 | `participle_gender` | 35 de 36 | 18 de 18 | [v0.64](../releases/v0.64/AUDIT.md) |
