@@ -48,9 +48,9 @@ class UnknownRegister(unittest.TestCase):
     def test_a_declared_formal_register_keeps_the_confirmed_error(self):
         for kw in ({"register": "professional-formal"}, {"genre": "corporate"}):
             with self.subTest(**kw):
-                diagnosis, pairs = found("As vacina chegaram ao posto na terça-feira.", **kw)
+                diagnosis, pairs = found("Fazem cinco meses que o posto está fechado.", **kw)
                 self.assertEqual(diagnosis["register"]["value"], "formal")
-                self.assertIn(("plural_agreement", "ERROR_CONFIRMED"), pairs)
+                self.assertIn(("impersonal_fazer", "ERROR_CONFIRMED"), pairs)
 
     def test_a_declared_informal_register_keeps_the_acceptable_variant(self):
         diagnosis, pairs = found("Nós vai chegar umas oito.", register="colloquial")
@@ -58,7 +58,7 @@ class UnknownRegister(unittest.TestCase):
         self.assertIn(("nos_agreement", "ACCEPTABLE_VARIANT"), pairs)
 
     def test_the_plan_does_not_require_an_edit_for_a_variant_in_unknown_register(self):
-        text = "As vacina chegaram ao posto na terça-feira."
+        text = "Fazem cinco meses que o posto está fechado."
         self.assertEqual(plan(text, route(text))["decision"], "no_change")
         self.assertEqual(plan(text, route(text, genre="corporate"))["decision"], "edit")
 

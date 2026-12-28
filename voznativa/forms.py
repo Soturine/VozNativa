@@ -197,7 +197,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         one = re.match(r"(?:1|01)\s*(?:h|:|$|[.,;)])|uma\s+hora", text[m.end():], re.I)
         add("hour_crase", m, "the hour takes 'à' or 'às'", "à" if one else "às", "at" if m["at"] else "late")
     for m in seen(_MALE_A, "à "):
-        add("male_crase", m, f"'{m[0].strip()}' before a masculine word has no accent", "a")
+        add("male_crase", m, f"'{m[0].strip()}' before a masculine word has no accent", "há" if re.match(r"\s*(?:muito|pouco)\s+(?:mais|menos)\s+de\s+(?:um|uma|dois|duas|\w+)\s+(?:ano|m[eê]s|semana|dia|década)", text[m.end("at"):], re.I) else "a")
     for m in seen(_WHY_END, "porque", "por que"):
         named = re.search(r"\b(?:o|um|do|no|seu)\s+$", text[:m.start("at")], re.I)
         add("why_form", m, "'the reason' is one word: 'porquê'" if named else "at the end of a question it is 'por quê'", "porquê" if named else "por quê")
@@ -225,6 +225,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         word, after, lone = m["at"], text[m.end():], m["be"].lower().startswith("est")
         if m["be"] == "Serão" and re.search(r"\w\s+$", text[:m.start()]) or word in _NOT_DONE or re.match(r"\s+(?:e|a|ou)\s+[a-zà-ú]+mente\b", after) or not _from_a_verb(word):
             continue                                            # "Grande Serão organizado pela rádio", "são moderada a fortemente"
+        if word == "assado" and re.search(r"\bassim\b", text[:m.start()], re.I):
+            continue                                            # v0.71: "uns são assim, outros são assado"
         unsure = lone and not re.match(r"\s*(?:[.;!?)]|$)|\s+(?:em|n[ao]s?|de|d[ao]s?|por|pel[ao]s?|com|como|para|ao?s?|às?|até|entre|sob|sobre)\s", after) or re.match(r"\s+(?:o|a|um|uma)\s+[a-zà-ú]*[^s\W]\b", after)      # "estão tentado ajudar" is "tentando"; "sejam alterada a lista" is "seja"
         add("participle_number", m, f"'{m[0]}': one word is plural and the other singular" + (", or what goes on is written with '-ndo'" if lone else ""), None if unsure else word + "s")
     for m in seen(_WAS_MANY, " foi ", " será ", " é "):

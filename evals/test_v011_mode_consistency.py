@@ -25,7 +25,7 @@ ABSTRACT = ("Este estudo teve como objetivo analisar a adesão ao tratamento em 
             "Conclui-se que o acompanhamento mensal pode estar associado a maior adesão.")
 # a sentence with a detector finding ("É importante destacar que" is a formula the planner cuts)
 WITH_FINDING = "É importante destacar que o prazo de entrega é sexta-feira. A equipe já foi avisada por e-mail."
-GRAMMAR_ERROR = "Os resultado da pesquisa saiu ontem. A equipe já analisou tudo."
+GRAMMAR_ERROR = "Houveram atrasos na pesquisa de ontem. A equipe já analisou tudo."
 MIXED = ("A função abaixo calcula o total do pedido.\n\n```python\ndef total(itens):\n    return sum(itens)\n```\n\n"
          "> Nada se cria, tudo se transforma.\n\nO resultado é usado no relatório mensal.")
 

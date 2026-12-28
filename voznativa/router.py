@@ -87,6 +87,12 @@ def infer_time_of_text(text: str) -> dict:
     nothing (modern editions of old texts exist), so it is never 'current'."""
     found = sorted({m.group(0).lower() for m in _HISTORIC.finditer(text)})
     if len(found) >= 2 and not _IN_SPANISH_OR_FRENCH.issuperset(found):
+        from .ptbr import foreign_passages
+        ours = text
+        for p in foreign_passages(text):                        # "anno", "quasi", "delle" in Italian
+            ours = ours[:p["start"]] + " " * (p["end"] - p["start"]) + ours[p["end"]:]
+        found = sorted({m.group(0).lower() for m in _HISTORIC.finditer(ours)})
+    if len(found) >= 2 and not _IN_SPANISH_OR_FRENCH.issuperset(found):
         return {"value": "pre_reform_orthography", "source": "inferred", "confidence": "medium",
                 "evidence": found[:10], "note": "spelling predates the 1911 (PT) / 1943 (BR) reforms; "
                                                 "current PT-PT markers in such text are not evidence of PT-PT"}

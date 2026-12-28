@@ -20,9 +20,9 @@
 | Autorizado | branch, PR, CI manual final, merge e push na `main`, tag e pre-release; apagar as branches e as worktrees desta rodada; abrir a rodada seguinte sem perguntar |
 | Não autorizado | PyPI, force push, reescrita de histórico, 1.0 estável sem revisão humana cega e holdout independente, API paga, outros repositórios, publicar qualquer dado dos documentos privados |
 
-## Onde parou (27/12/2026)
+## Onde parou (28/12/2026)
 
-A primeira conferência reprovou: 17% de avisos falsos ([resultado](PLAN.md#resultado-da-primeira-conferência-reprovou)). As causas estão corrigidas. **Próximo passo:** `v071_build_published_corpora.py <estrato> second`, `v071_published.py --second` com a v0.70 (`--root`) e a v0.71, ler os avisos.
+A segunda conferência reprovou por pouco: 8,4% de avisos falsos, com limite de 8% ([resultado](PLAN.md#resultado-da-segunda-conferência-reprovou-por-pouco)). O combinado foi cumprido: a versão sai sem a afirmação, e dois tipos viraram nota. **Próximo passo:** juntar a v0.70 quando ela sair, medir o tempo, rodar a suíte, publicar.
 
 ## Estados
 
@@ -63,3 +63,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 27/12/2026: rodada aberta, empilhada sobre a v0.70.
 - 28/12/2026: primeira conferência, 398 avisos lidos em 1.104 textos: 17% falsos, acima do limite de 8%; causas corrigidas, segunda conferência congelada.
+- 28/12/2026: segunda conferência, 418 avisos lidos em 1.298 textos: 8,4% falsos; `plural_agreement`, `number_clash` e `repeated_sentence` viram nota.

@@ -158,6 +158,7 @@ def _different_things(expansions: set[str], acronym: str) -> bool:
     """v0.71 (ten warnings on published texts, ten wrong): whether two expansions name different things. An accent, a plural or
     one more word does not: "Partido dos Trabalhadores" and "Partidos dos Trabalhadores", "Liga (Moçambicana) dos Direitos Humanos"."""
     from .text import fold
+    expansions = {re.sub(r"sec[cç]([aã]o|[oõ]es)", r"seç\1", e) for e in expansions}                  # "Secção" and "Seção"
     stems = [{fold(w)[:5] for w in e.split() if len(w) > 2} for e in expansions if _is_plain_definition(e, acronym)]
     return any(not a <= b and not b <= a for i, a in enumerate(stems) for b in stems[i + 1:])
 
@@ -265,14 +266,26 @@ def _of_no_dictionary(word: str) -> bool:
     return len(word) > 1 and not oldspelling.is_current(word.lower()) and word.lower() not in spelling._accented()
 
 
-def _beside_a_doubled_word(found: list[dict]) -> list[dict]:
+def _beside_a_doubled_word(found: list[dict], text: str = "") -> list[dict]:
     """v0.35: a doubled word waits for a person, so no other fix may touch it: "à à partir" came out as "à a partir"."""
-    found = [d for d in found if not (d["type"] == "repeated_word" and d["severity"] == "minor" and _of_no_dictionary(d["text"].split()[0])
+    def ahead(d: dict) -> str:                                  # v0.71: "a ideia do do it yourself"
+        return text[d["end"]:d["end"] + 5]
+    found = [d for d in found if not (d["type"] == "repeated_word" and d["severity"] == "minor" and (_of_no_dictionary(d["text"].split()[0]) or re.match(r"\s+it\b", ahead(d)))
                                       and not any(o is not d and o["start"] < d["end"] and d["start"] < o["end"] for o in found))]
     held = [(d["start"], d["end"]) for d in found if d["type"] == "repeated_word"]
     return [{**d, "class": "possible_contextual_error", "confidence": "medium", "action": "suggest",
              "message": d["message"] + " (on a doubled word: a person decides about both)"}
             if d["action"] == "auto_fix" and any(d["start"] < b and a < d["end"] for a, b in held) else d for d in found]
+
+
+# v0.71: on texts somebody had revised these were wrong in 10 of 24, 2 of 14 and 6 of 8 (docs/releases/v0.71/PLAN.md)
+_NOTES = frozenset({"plural_agreement", "number_clash", "repeated_sentence"})
+
+
+def _only_a_note(d: dict) -> dict:
+    """A place to look at, with no form offered and nothing changed by itself."""
+    return {**{k: v for k, v in d.items() if k != "fix"}, "class": "possible_contextual_error", "severity": "info", "confidence": "low", "action": "suggest",
+            "message": d["message"] + "; a note only: this check is often wrong on revised text"}
 
 
 def _artistic(context: dict | None, text: str) -> bool:
@@ -418,7 +431,7 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
         out += _grammar(text, informal, artistic, unknown_register)
         foreign = foreign_passages(text) if out else []
         out = [d for d in out if not any(p["start"] <= d["start"] < p["end"] for p in foreign)]
-    out = _kept_in_quotations(text, _beside_a_doubled_word(out))
+    out = [_only_a_note(d) if d["type"] in _NOTES and d["severity"] == "minor" and d["action"] != "preserve" else d for d in _kept_in_quotations(text, _beside_a_doubled_word(out, text))]
     out += _tense_mix(text, artistic)
     grounding = _grounding(text, facts, context)
     out += grounding["diagnostics"]
@@ -618,7 +631,7 @@ _OWED_CLAUSE = re.compile(r"\s+(?:[^\W\d_]+\s+){1,2}[^\W\d_]{2,}(?:aram|eram|ira
 _HOW_MANY = (r"(?:(?:cerca|mais|menos|pouco mais|aproximadamente)\s+(?:de\s+)?)?(?:\d+(?:[.,]\d+)?(?:\s+(?:mil|milhões\s+de|bilhões\s+de))?|uma?|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|doze|quinze|"
              r"vinte|trinta|quarenta|cinquenta|cem|muit[oa]s?|pouc[oa]s?|algu(?:ns|mas)|vári[oa]s|tant[oa]s)")
 _AGO = re.compile(rf"(?<![\w-])(?P<a>a)\s+{_HOW_MANY}\s+(?:anos?|m[eê]s(?:es)?|dias?|semanas?|décadas?|séculos?|milênios?|horas?|minutos?|tempo)\s+atrás\b", re.I)
-_LONG_AGO = re.compile(r"(?<![\w-])(?P<a>a)\s+(?:muito tempo|muitos anos)\b(?!\s+atrás)", re.I)
+_LONG_AGO = re.compile(r"(?<![\w-])(?P<a>a)\s+(?:muito tempo|muitos anos)\b(?!\s+(?:atrás|de\s+(?:pris|cade|recl|dist|dete|trabalho)))", re.I)
 # "em relação a duas semanas atrás", "de 25 a 30 mil anos atrás", "remonta a alguns anos atrás": here "a" is right
 _TO_THEN = re.compile(r"(?:\b(?:relação|comparad[oa]s?|comparação|comparando|compara-se|frente|igual|iguais|semelhantes?|similar(?:es)?|idêntic[oa]s?|equivalentes?|anterior(?:es)?|posterior(?:es)?|inferior(?:es)?|superior(?:es)?|"
                       r"remet\w+|remont\w+|cheg\w+|estimad[oa]s?|datad[oa]s?|volt\w+|retorn\w+|retroced\w+|regress\w+|viaj\w+|recu\w+|lev\w+|refer\w+|pertenc\w+|sobreviv\w+|resist\w+|devido|graças|condenad[oa]s?|daqui|daí|dali|até|e|ou|do que)|\d|%|\b(?:mil|milhões|bilhões|dois|três|quatro|"
@@ -884,6 +897,10 @@ def _not_a_slip(det: str, previous: str, word: str, ahead: str) -> bool:
     plural in -s, a cut word. ``previous`` is the word before the determiner and ``ahead`` the rest of the sentence."""
     if word in _NO_PLURAL_IN_S or re.match(r"['’]\w|\s['’]em\b", ahead):
         return True
+    if word in ("zero", "one") or ahead[:1] == "$" or previous in ("o", "a", "do", "da", "no", "na") and det[0] == "s":
+        return True                                                     # v0.71: "das zero horas"; "As one says"; "privilégio$"; "o Suas", the social service
+    if det in _SENTENCE_START_ONLY and (previous.endswith("mente") or re.search(r"[aei]ra$", word) and oldspelling.is_current(word[:-1])):
+        return True                                                     # v0.71: "embora certamente as nutra", "ao sumir, as interrompera"
     genders = _genders(det)
     if word == "média" and "masculine" in genders:
         return True                                                     # "os média", the European name of the press
@@ -1079,6 +1096,8 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
             if (tokens[k].group(0)[:1].isupper() and k and tokens[k - 1].group(0)[:1].isupper() and not s.text[tokens[k - 1].end():tokens[k].start()].strip()
                     or word.endswith("do") and _HAS_ASIDE.search(s.text[:tokens[k].start()])):
                 continue        # "Pritom Das comenta", a name; "teriam, provavelmente, os responsabilizado"
+            if low.startswith("divers") and _PARTICIPLE.search(word) and k and re.search(r"[ao]s$", tokens[k - 1].group(0)):
+                continue        # v0.71: "o setor de indústrias diversas usado no cálculo"
             if _not_a_slip(low, tokens[k - 1].group(0).lower() if k else "", word, s.text[tokens[k + 1].end():]):
                 continue
             start, end = s.start + tokens[k].start(), s.start + tokens[k + 1].end()

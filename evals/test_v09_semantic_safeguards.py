@@ -143,7 +143,7 @@ class Grammar(unittest.TestCase):
         # context-dependent suggestions (evals/test_v011_register_unknown.py). The crase is an error of the written
         # code and stays confirmed without a register.
         self.assertEqual(grammar("As vacina chegaram ao posto na terça-feira.", genre="corporate"),
-                         [("formal_error", "plural_agreement", None)])
+                         [("possible_contextual_error", "plural_agreement", None)])           # v0.71: a note, wrong too often on revised text
         self.assertEqual(grammar("Fazem cinco meses que a quadra está fechada.", genre="corporate"),
                          [("formal_error", "impersonal_fazer", "Faz")])
         self.assertEqual(grammar("Houveram três reuniões sobre a horta.", genre="corporate"),
@@ -173,10 +173,10 @@ class Grammar(unittest.TestCase):
         self.assertEqual([c for c, _, _ in found], ["possible_contextual_error"])
 
     def test_the_plan_acts_on_a_grammar_error(self):
-        text = "As vacina chegaram ao posto na terça-feira."
+        text = "Houveram três reuniões na terça-feira."
         result = plan(text, route(text, genre="corporate"))
         self.assertEqual(result["decision"], "edit")
-        self.assertEqual(result["sentences"][0]["reasons"][0]["id"], "grammar_plural_agreement")
+        self.assertEqual(result["sentences"][0]["reasons"][0]["id"], "grammar_existential_haver")
         self.assertEqual(plan("As vacinas chegaram ao posto na terça-feira.",
                               route("As vacinas chegaram ao posto na terça-feira.", genre="corporate"))["decision"],
                          "no_change")
