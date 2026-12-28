@@ -77,12 +77,16 @@ _HISTORIC = re.compile(
     r"assumpto|prompto|escripto|escriptor)\b", re.I)
 
 
+# v0.71: "ella", "ellas" in a Spanish quotation, "elle", "elles" in a French one, do not date the text around them
+_IN_SPANISH_OR_FRENCH = frozenset("elle elles ella ellas".split())
+
+
 def infer_time_of_text(text: str) -> dict:
     """When the text was written, from spelling only: pre-reform orthography
     (at least two distinct forms) or unknown. Absence of old spelling says
     nothing (modern editions of old texts exist), so it is never 'current'."""
     found = sorted({m.group(0).lower() for m in _HISTORIC.finditer(text)})
-    if len(found) >= 2:
+    if len(found) >= 2 and not _IN_SPANISH_OR_FRENCH.issuperset(found):
         return {"value": "pre_reform_orthography", "source": "inferred", "confidence": "medium",
                 "evidence": found[:10], "note": "spelling predates the 1911 (PT) / 1943 (BR) reforms; "
                                                 "current PT-PT markers in such text are not evidence of PT-PT"}

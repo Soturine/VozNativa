@@ -70,9 +70,9 @@ _SET = [(signs, re.compile(p, re.I), fix) for signs, p, fix in (
 )]
 # "Sócio-fundador" is a partner who founded; "socioeconômico" is one word
 _OF_SOCIETY = re.compile(r"(?:econ|polít|polit|cultur|hist|ambient|educa|psic|demogr|linguí|técnic|espaci|jur|biol|geogr|emocion|afetiv|profission|relig|comunit)")
-_NOT_AFTER_POS = frozenset("primeira segunda terceira todas todos três dois quatro conceito conceitos".split())
+_NOT_AFTER_POS = frozenset("primeiro segundo terceiro primeira segunda terceira todas todos três dois quatro conceito conceitos".split())
 # "Re-formada" is formed again, and "reformada" is another thing; the lottery is "Mega-Sena"
-_ANOTHER_THING = re.compile(r"re-(?:form|cri|conhe|lembr|produ|present|solv|cort|ver|cobr|mover|part)|mega-sena|co-(?:mandante|missão|incid)")
+_ANOTHER_THING = re.compile(r"re-(?:form|cri|conhe|lembr|produ|present|solv|cort|ver|cobr|mover|part)|mega-sena|co-(?:mandante|missão|incid|aç(?:ão|ões)$)")
 PREFIXES = frozenset((*_PREFIXES, "sócio", "aero", "agro", "eletro", "foto", "geo", "psico", "radio", "termo", "vídeo", "video", "bio", "moto"))
 _FOREIGN = re.compile(r"[kwy]|th|^s[bcdfgklmnpqtvx]|tions?$|sh$|ing$|ch$|dl|ier$|(?:tune|fair|contest|bots?|covers?|trust|runner|play)$")
 # The word list has not "inflamatório"
@@ -122,7 +122,9 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     if "-" in low and not PREFIXES.isdisjoint(have):
         for m in _BOUND.finditer(text):
             pre, word = m["pre"].lower().replace("sócio", "socio").replace("vídeo", "video"), m["word"].lower()
-            fix = joined(pre, word)
+            fix = joined(pre, "vírus" if word == "virus" else word)
+            if word == "meio" and re.match(r"\s+ambiente", text[m.end("at"):]):
+                continue                                        # "anti-meio ambiente": the prefix goes with both words
             if "-" in fix or _FOREIGN.search(word) or pre == "socio" and not _OF_SOCIETY.match(word) or _ANOTHER_THING.match(m["at"].lower()) or m["at"].lower().startswith("auto-falante") or not oldspelling.is_current(word) or word in ("se", "lhe", "nos", "las", "los", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez") or pre in ("video", "foto", "radio", "moto", "sobre", "contra", "re") and not oldspelling.is_current(fix):
                 continue
             add("old_hyphen", m, fix, ", with no hyphen since the agreement of 2009")
@@ -134,6 +136,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             right = m["a"].lower() + m["b"].lower() if fix == "+" else fix or "-".join(m[group].lower().split())
             if re.search(r"\w\s+:$", text[:m.start(group)]):
                 continue                                        # "a página :Curta metragem": the name of a page
+            if m[group][0].isupper() and re.search(r"[\w,;]\s+$", text[:m.start(group)]) and not re.search(r"feira|ministr", m[group]):
+                continue                                        # "no álbum Vira lata na Via Láctea"
             if (a := re.fullmatch(r"(\w+?)(s?)-(feira|metragem|metragens|prima|ministr[oa])(s?)", right)) and bool(a[2]) != bool(a[4] or a[3] == "metragens"):
                 right = f"{a[1]}s-{'metragens' if a[3].startswith('metrage') else a[3] + 's'}"      # "longas e curtas metragem"
             old = "-" in m[group]

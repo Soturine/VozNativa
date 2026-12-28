@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Every warning of ``diagnose`` on the published texts of ``scripts/v071_build_published_corpora.py``, for a person to read (v0.71).
 
-    python scripts/experiments/v071_published.py <out.json> [--root <another checkout>] [--workers 4]
+    python scripts/experiments/v071_published.py <out.json> [--root <another checkout>] [--workers 4] [--second]
 
 The output has excerpts of the texts: it stays outside the repository.
 """
@@ -35,9 +35,11 @@ def main() -> int:
     ap.add_argument("out", type=Path)
     ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--second", action="store_true", help="the texts of the second conference")
     args = ap.parse_args()
+    folder = TEXTS.with_name("published-v071-second") if args.second else TEXTS
     jobs, words = [], Counter()
-    for path in sorted(TEXTS.glob("*.jsonl")):
+    for path in sorted(folder.glob("*.jsonl")):
         for line in path.read_text(encoding="utf-8").splitlines():
             row = json.loads(line)
             jobs.append((str(args.root.resolve()), path.stem, row["id"], row["text"]))

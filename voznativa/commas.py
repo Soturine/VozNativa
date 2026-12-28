@@ -57,6 +57,9 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             and not re.search(rf"\s(?:{_FINITE}|que|esta|[a-zà-ú]+ndo)(?:\s|$)", m["who"], re.I) and not re.match(r"\s*,\s+(?:é|foi|era|será)\s+(?:de|possível|preciso|necessário|importante|provável|claro|evidente|que)\b", text[m.start("at"):], re.I):
         add(m, "no comma between the subject and its verb")
     for m in _COMMA_BEFORE_THAT.finditer(text) if ", que " in text else ():
+        row = re.match(r"\s*,?\s*que\s+(\w+)", text[m.start("at"):])
+        if row and re.search(rf",\s*que\s+{row[1]}\b[^,]*$", text[:m.start("at")], re.I):
+            continue                                        # "o que é bom, que é necessário, que é raro"
         if re.search(r"(?:[,—–(-]|\b(?:porque|se|quando|como|o\s+que))\s*$", text[:m.start()], re.I):
             continue                                        # "tem, eu acho, que esperar"; "não é porque você acha, que não é"
         add(m, "no comma between the verb and the 'que' it asks for")
