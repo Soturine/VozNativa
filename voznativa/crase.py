@@ -36,7 +36,7 @@ _FEMALE = frozenset("morte parte sorte noite gente mente fonte ponte corte rede 
                     "saúde virtude vez rapidez gravidez escassez lucidez nudez viuvez timidez honradez solidez ordem margem origem imagem nuvem vertente corrente enchente patente semente estante lente tese hipótese síntese crise análise "
                     "libido foto moto tribo ONU opção região religião legião união reunião opinião rebelião comunhão gestão questão sugestão digestão combustão exaustão paixão conexão reflexão crucificação mão expansão pele febre sebe plebe "
                     "estirpe hélice matriz raiz voz paz luz cruz foz avestruz sigla área ideia aldeia veia teia cadeia plateia assembleia estreia odisseia".split())
-_NOT_NOUNS = frozenset("cada toda uma nenhuma alguma essa esta aquela ela outra sua minha tua nossa vossa nada certa tanta quanta muita pouca cerca maioria coração artesão brasão faisão diapasão blusão são tesão bisão travessão açude alaúde talude grude "
+_NOT_NOUNS = frozenset("cada toda tamanha uma nenhuma alguma essa esta aquela ela outra sua minha tua nossa vossa nada certa tanta quanta muita pouca cerca maioria coração artesão brasão faisão diapasão blusão são tesão bisão travessão açude alaúde talude grude "
                        "personagem selvagem hora meia fora agora ainda contra para dentro nunca numa duma era seja fosse estava tinha havia teria seria poderia deveria faria iria queria vira dera fora passada "
                        "distância procura partir pagem conta base ponta altura beira partida mostra tona míngua revelia deriva espreita escolha mando cavalo leste esse este isse doze treze quinze catorze quatorze onze "
                        "quase tese-se classe-se disse fosse houvesse tivesse pudesse estivesse viesse fizesse".split()) - {"altura", "distância", "base", "partida", "escolha", "procura"}
@@ -46,7 +46,9 @@ _NAMED = re.compile(r"(?:rodovia|universidade|igreja|faculdade|câmara|prefeitur
                     r"academia|coreia|bahia|procuradoria|defensoria|comissão|comarca|região|coroa|revolução|batalha|convenção|declaração|organização|santa\s+sé)$", re.I)
 _WHOSE = re.compile(r"(?<![\w-])(?:às?\s+qua(?:l|is)|aos?\s+qua(?:l|is)|a\s+que(?:m)?|à\s+que|aqual|a\s+cuj[oa]s?)\b[^,;:]{0,60}$", re.I)
 # "Tinha pela frente a favorita da prova"; "uma ideia do quanto a área da pesquisa cresceu"
-_NOT_ASKING = re.compile(r"(?<![\w-])(?:(?:pela|na|à|a)\s+frente|(?:[dn]?o|ao|de|sab\w+|mostr\w+|ver|vej\w+|tão|mais|menos)\s+quanto)$", re.I)
+_NOT_ASKING = re.compile(r"(?<![\w-])(?:(?:pela|na|à|a)\s+frente|(?:[dn]?o|ao|de|sab\w+|mostr\w+|ver|vej\w+|tão|mais|menos)\s+quanto|"
+                         # "como no ano anterior a sede mudou"; "receberam de volta a indiferença do rei"; "vê como equivalentes a fala e a escrita"
+                         r"[dn]?[oa]\s+(?:ano|mês|dia|século|noite|semana|década|temporada)\s+anterior|(?:receb|coloc|pe[dç]|quer|quis|ped|pega|peg|dev|traz|trou|obt|ganh|compr)\w*\s+(?:\w+\s+)?de\s+volta|como\s+(?:equivalentes?|semelhantes?|iguais))$", re.I)
 _AS_MUCH = re.compile(r"(?<![\w-])(?:tão|tant[oa]s?)\b", re.I)
 
 # "Fomos a praia": the place has its article, except "casa" and the towns
@@ -66,7 +68,7 @@ _FROM_HERE = re.compile(r"\s*(?:\([^)]*\)\s*)?(?:d[ao]s?\s+(?!(?:que|tipo|estrad
 _NEITHER = re.compile(r"(?:,|(?<![\w-])(?:e|nem|ou|mas))\s+(?P<at>tão\s+pouco)\s+(?P<next>[^\W\d_]+)", re.I)
 _DENIED = re.compile(r"(?<![\w-])(?:não|nem|nunca|jamais|sem|ninguém|nada|nenhuma?)\b", re.I)
 _HOW_MUCH = re.compile(r"(?:d[oa]s?|nte|nça|vel)$", re.I)
-_LITTLE = frozenset("tempo dinheiro espaço que quanto como cuidado esforço interesse caso valor texto conteúdo trabalho sentido apreço a mais menos uso amor respeito número público material peso ar sol sono jeito importa importante frequente frequentes comum usual provável "
+_LITTLE = frozenset("sexy tempo dinheiro espaço que quanto como cuidado esforço interesse caso valor texto conteúdo trabalho sentido apreço a mais menos uso amor respeito número público material peso ar sol sono jeito importa importante frequente frequentes comum usual provável "
                     "comuns clara claro eficaz eficiente relevante relevantes atraente natural brilho gente pão café açúcar assunto movimento resultado resultados numerosos numerosas".split())
 
 # "O prêmio foi entregado": after "ser" these verbs have a short form, or the long one does not exist
