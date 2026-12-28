@@ -49,6 +49,23 @@ Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o 
 | `a_ver` | A chuva não tem nada haver com o atraso. | suggest | suggest | suggest | preserve |
 | `tras_traz` | O livro trás uma receita antiga. | suggest | suggest | suggest | preserve |
 | `fixed_expression` | A loja abriu mais cedo afim de vender mais. | suggest | suggest | suggest | preserve |
+| `future_subjunctive` | Se ele propor outra data, aceito. | suggest | suggest | suggest | preserve |
+| `short_participle` | O trem tinha chego cedo. | suggest | suggest | suggest | preserve |
+| `needed_agreement` | É necessário a presença do síndico. | suggest | suggest | suggest | preserve |
+| `impersonal_se` | Tratam-se de casos raros. | suggest | suggest | suggest | preserve |
+| `cujo_article` | Li o livro cujo o autor é padeiro. | suggest | suggest | suggest | preserve |
+| `entre_mim` | A briga entre eu e o vizinho acabou. | suggest | suggest | suggest | preserve |
+| `ago_twice` | Eles saíram há dois dias atrás. | suggest | suggest | suggest | preserve |
+| `word_division` | Não sei oque dizer. | suggest | suggest | suggest | preserve |
+| `word_form` | Os degrais da escada quebraram. | suggest | suggest | suggest | preserve |
+| `singular_accent` | A caixa contêm pregos. | suggest | suggest | suggest | preserve |
+| `hour_crase` | A loja abre das 8h as 18h. | suggest | suggest | suggest | preserve |
+| `male_crase` | Ele escreveu à respeito da ponte. | suggest | suggest | suggest | preserve |
+| `why_form` | Você saiu porque? | suggest | suggest | suggest | preserve |
+| `onde_aonde` | Não sei aonde está a chave. | suggest | suggest | suggest | preserve |
+| `verb_government` | Vamos assistir o jogo na praça. | suggest | suggest | suggest | preserve |
+| `look_alike` | O juiz assinou o mandato de prisão. | suggest | suggest | suggest | preserve |
+| `participle_number` | As caixas foram vendido ontem. | suggest | suggest | suggest | preserve |
 | `nos_agreement` | No fim, nós vai para casa. | suggest | suggest | suggest | preserve |
 | `a_gente_plural` | Hoje a gente vamos ao mercado. | suggest | suggest | suggest | preserve |
 | `para_mim_infinitive` | Ela trouxe o relatório para mim ler. | suggest | suggest | preserve | — |
@@ -89,6 +106,23 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | `tras_traz` | 25 de 25 | 42 de 53 | [v0.65](../releases/v0.65/AUDIT.md) |
 | `fixed_expression` | 79 de 80 | 140 de 150 | [v0.65](../releases/v0.65/AUDIT.md) |
 | `verb_agreement` | 42 de 45 | **26 de 150**: só com o sujeito junto do verbo | [v0.65](../releases/v0.65/AUDIT.md) |
+| `why_form` | 25 de 25 | 13 de 17 | [v0.66](../releases/v0.66/AUDIT.md) |
+| `word_division` | 40 de 40 | 142 de 150 | [v0.66](../releases/v0.66/AUDIT.md) |
+| `word_form` | 12 de 13 | não medido | [v0.66](../releases/v0.66/AUDIT.md) |
+| `singular_accent` | 40 de 40 | **35 de 150**: só com o sujeito junto do verbo | [v0.66](../releases/v0.66/AUDIT.md) |
+| `male_crase` | 40 de 40 | não medido | [v0.66](../releases/v0.66/AUDIT.md) |
+| `onde_aonde` | 38 de 38 | 78 de 87 | [v0.66](../releases/v0.66/AUDIT.md) |
+| `verb_government` | 40 de 40 | não medido | [v0.66](../releases/v0.66/AUDIT.md) |
+| `look_alike` | 32 de 32 | não medido | [v0.66](../releases/v0.66/AUDIT.md) |
+| `needed_agreement` | 32 de 34 | 20 de 38 | [v0.66](../releases/v0.66/AUDIT.md) |
+| `ago_twice` | 29 de 29 | 123 de 150 | [v0.66](../releases/v0.66/AUDIT.md) |
+| `impersonal_se` | 24 de 24 | 130 de 131 | [v0.66](../releases/v0.66/AUDIT.md) |
+| `cujo_article` | 22 de 22 | 148 de 150 | [v0.66](../releases/v0.66/AUDIT.md) |
+| `future_subjunctive` | 22 de 22 | 6 de 8 | [v0.66](../releases/v0.66/AUDIT.md) |
+| `participle_number` | 20 de 20 | 141 de 150 | [v0.66](../releases/v0.66/AUDIT.md) |
+| `hour_crase` | 14 de 14 | **32 de 147**: só quando a frase mostra que se fala de horas | [v0.66](../releases/v0.66/AUDIT.md) |
+| `entre_mim` | 7 de 7: medida pequena | não medido | [v0.66](../releases/v0.66/AUDIT.md) |
+| `short_participle` | 3 de 3: medida pequena | não medido | [v0.66](../releases/v0.66/AUDIT.md) |
 | `number_clash` | 76 de 80 | 137 de 150 | [v0.64](../releases/v0.64/AUDIT.md) |
 | `passive_agreement` | 29 de 31 | 24 de 27 | [v0.64](../releases/v0.64/AUDIT.md) |
 | `participle_gender` | 35 de 36 | 18 de 18 | [v0.64](../releases/v0.64/AUDIT.md) |
@@ -110,5 +144,5 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 
 1. **O risco de estragar texto está concentrado em `crase`, `existential_haver` e `impersonal_fazer`**, que já foram conferidas em texto novo. `menas` e `nonstandard_subjunctive` corrigem sozinhas e quase não têm medida: em quase 30 mil parágrafos, cada uma falou uma vez, e as duas eram menção à palavra. Entre aspas a trava já segura.
 2. **O que se perde fica calado.** `nos_agreement` deixa passar 4 em 10 erros. É escolha: uma lista de verbos não acusa em falso, mas não conjuga.
-3. **O `diagnose` não é corretor ortográfico nem analisador sintático.** Ortografia comum ("excessão"), vírgula entre sujeito e verbo, regência fora da crase e concordância à distância não têm regra. Para isso existem ferramentas próprias.
+3. **O `diagnose` não é corretor ortográfico nem analisador sintático.** Ortografia comum ("excessão") e vírgula entre sujeito e verbo não têm regra. Da regência e da concordância, só os casos da tabela acima. Para o resto existem ferramentas próprias.
 4. **`plural_agreement` usa uma regra que reprovou por um aviso** e foi adotada por [decisão do mantenedor](../releases/v0.38/AUDIT.md#decisão-que-cabe-ao-mantenedor) (v0.40): some com 149 de 170 avisos falsos e perde 7 de 221 certos.

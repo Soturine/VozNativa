@@ -72,7 +72,7 @@ def _backward_causal() -> list[tuple[str, ...]]:
 
 def causal_orientation(phrase: str) -> str:
     """'backward' when the cause follows the marker (X porque Y), else 'forward'."""
-    tokens = [fold(t) for t in _TOKEN_RE.findall(phrase)]
+    tokens = [("a+" if t.startswith("àqu") else "") + fold(t) for t in _TOKEN_RE.findall(phrase)]
     for candidate in _backward_causal():
         if len(candidate) == len(tokens) and _phrase_matches(candidate, tokens):
             return "backward"
@@ -99,6 +99,8 @@ def category_level() -> frozenset[str]:
 def markers(text: str) -> list[Marker]:
     tokens = [(fold(m.group(0)), m.start(), m.end()) for m in _TOKEN_RE.finditer(text)]
     folded = [t[0] for t in tokens]
+    if "àqu" in text:                                           # v0.66: "devido àquela obra" is "devido a" + "aquela"; "levou aquela" is not
+        folded = ["a+" + t[0] if text.startswith("àqu", t[1]) else t[0] for t in tokens]
     used = [False] * len(tokens)
     found: list[Marker] = []
 
@@ -208,7 +210,7 @@ def _phrase_matches(phrase: tuple[str, ...], window: list[str]) -> bool:
     # first slot they turned "na função de gerente" (in the role of) into "em
     # função de" (because of) and "pela conta de luz" into "por conta de".
     return phrase[0] == window[0] and all(
-        p == w or (p in _CONTRACTIONS and w in _CONTRACTIONS[p]) for p, w in zip(phrase[1:], window[1:]))
+        p == w or p == "a" and w.startswith("a+") or (p in _CONTRACTIONS and w in _CONTRACTIONS[p]) for p, w in zip(phrase[1:], window[1:]))
 
 
 _HEAD_NEGATORS = frozenset({"nao", "nn"})
@@ -254,6 +256,9 @@ def _sentence_initial(text: str, tokens: list, i: int) -> bool:
     return i == 0
 
 
+_ASKS_WHY = re.compile(r"[^.!?\n]*\?")
+
+
 def _other_reading(text: str, tokens: list, folded: list[str], i: int) -> bool:
     """True when a one-word marker is, here, a homograph that never carries its meaning (V011-GAP-31): the
     ordinal after a determiner, the adjective "preciso" outside the verb's contexts, the participle "salvo"
@@ -261,6 +266,10 @@ def _other_reading(text: str, tokens: list, folded: list[str], i: int) -> bool:
     Decided by the grammatical context only; see ``homographs`` in the marker data."""
     h = _homographs()
     word = folded[i]
+    if word == "porque" and "?" in text and _ASKS_WHY.match(text, tokens[i][2]):
+        # v0.66: "você saiu porque?" and "Porque a loja fechou?" ask for a cause; they do not state one
+        if _sentence_initial(text, tokens, i) or text[:tokens[i][1]].rstrip()[-1:] == ":" or text[tokens[i][2]:].lstrip()[:1] == "?":
+            return True
     prev = folded[i - 1] if i and not _sentence_initial(text, tokens, i) else None
     nxt = folded[i + 1] if i + 1 < len(folded) else None
     if word in h.get("noun_after_determiner", ()):

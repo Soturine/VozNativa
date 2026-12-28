@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import re
 
-from .slips import _OPENS, _START, _THEY, _WHEN, _cased, _is_plural
+from .slips import _OPENS, _START, _THEY, _WHEN, _cased, _flat, _is_plural
 from .spans import _SENTENCE_START_RE
 
 _W = r"[a-zà-ú-]+"
@@ -67,7 +67,7 @@ def _like_a_name(text: str, start: int, end: int) -> bool:
 
 def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     """(kind, start, end, message, right form) of each mix-up of a sentence."""
-    out, low = [], " " + " ".join(text.lower().split()) + " "
+    out, low = [], _flat(text)
 
     def seen(pattern: re.Pattern, *signs: str):
         return pattern.finditer(text) if any(sign in low for sign in signs) else ()
