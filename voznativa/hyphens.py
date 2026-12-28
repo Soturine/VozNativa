@@ -97,7 +97,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         if around.startswith("/") and (around.count("/") > 1 or "." in around[:-1]):
             return                                              # "má fé/spam/etc", "semi-presencial/b.learning": ``compare`` reads a path
         if "/" in (text[m.start(group) - 1:m.start(group)], text[m.end(group):m.end(group) + 1]) and re.search(r"/\S*/|(?:^|\s)[~.]*/", text[text.rfind(" ", 0, m.start(group)) + 1:].split(" ")[0]):
-            return                                              # "auto-estrada/autostrada/avtocesta", "/home/auto-escola": one name after the other, or a path
+            return                                              # "auto-estrada/autostrada/avtocesta", "~/auto-escola": one name after the other, or a path
         if m[group].lower() != fix.lower() and not re.search(r"[\s-][A-ZÀ-Ý]", m[group]):
             out.append((kind, *m.span(group), f"'{m[group]}' is written '{fix}'{why}", _cased(fix, m[group])))
 
