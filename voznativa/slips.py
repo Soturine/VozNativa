@@ -126,6 +126,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             continue                                            # "a obra por este enviada"
         if re.match(r"d(?:[ao]s$|aquel|ess|est)", m["noun"], re.I) or m["one"].lower() in ("desse", "deste") and re.search(r"\bque\s+(?:[^\W\d_]+\s+){1,4}$", text[:m.start("at")]):
             continue                                            # v0.71: "um aumento no daquelas que"; "para que a ministra desse evidências"
+        if m["noun"] in ("logos", "whats") or m["one"] == "no" and not oldspelling.is_current(m["noun"].lower()):
+            continue                                            # v0.76: "do logos", "grupos do whats app", "no threats"
         if _is_plural(m["noun"]) and m["noun"] != "libras":              # v0.71: "da libras", the sign language
             out.append(("number_clash", *m.span("at"), f"'{m['at']}': one word is singular and the other plural", None))
     for m in seen(_ITSELF, "-se "):
@@ -144,5 +146,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         if _foreign(text, m) or _NOT_TWICE.match(text[m.start():]) or m["of"] and re.search(r"\bmás\s+$", text[:m.start()], re.I):
             continue
         group = "at" if m["at"] else "in"
+        if m[group].isupper() != (m["of"] or m["on"]).isupper():
+            continue                                            # v0.76: "nos DE das disciplinas", the letters of something
         out.append(("double_preposition", m.start(group), m.end("of" if m["at"] else "on"), f"'{' '.join(m[0].split())}': the preposition is written twice", m["of"] or m["on"]))
     return out

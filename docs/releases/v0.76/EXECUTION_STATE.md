@@ -22,7 +22,7 @@
 
 ## Onde parou (28/12/2026)
 
-Causas dos textos conhecidos corrigidas; critérios congelados no [plano](PLAN.md). **Próximo passo:** baixar os quatro estratos (`scripts/v071_build_published_corpora.py <estrato> third`), rodar `scripts/experiments/v071_published.py --third` e ler os avisos (N43).
+A medida reprovou: 58 avisos falsos em 460 (12,6%), com limite de 8%. As causas foram corrigidas, e a suíte passa. **Próximo passo:** com os textos do sorteio `fourth` baixados, rodar `scripts/experiments/v071_published.py <saída> --fourth` e ler todos os avisos de `missing_accent`, `repeated_word` e `singular_crase` ([segunda leitura](PLAN.md#segunda-leitura)).
 
 ## Estados
 
