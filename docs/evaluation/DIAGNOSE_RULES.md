@@ -84,7 +84,7 @@ Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o 
 | `for_sale` | Vende-se ovos frescos. | suggest | suggest | suggest | preserve |
 | `self_agreement` | Ela mesmo fez o bolo. | suggest | suggest | suggest | preserve |
 | `more_better` | Este pão é mais melhor. | suggest | suggest | suggest | preserve |
-| `pleonasm` | Ele subiu para cima da mesa. | suggest | suggest | suggest | preserve |
+| `pleonasm` | Ele subiu para cima e dormiu. | suggest | suggest | suggest | preserve |
 | `subject_comma` | O dono da padaria, chegou cedo. | suggest | suggest | suggest | preserve |
 | `nos_agreement` | No fim, nós vai para casa. | suggest | suggest | suggest | preserve |
 | `a_gente_plural` | Hoje a gente vamos ao mercado. | suggest | suggest | suggest | preserve |

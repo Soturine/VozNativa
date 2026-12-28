@@ -60,6 +60,40 @@ Leio até **40** achados de cada tipo e fonte, um por página, e no máximo trê
 
 Um achado é errado quando a frase estava certa, em escrita formal, ou quando a forma oferecida não serve ali. Conta como errado o que está em outra língua ou é nome próprio, se estava certo. Palavra com hífen antigo dentro de citação conta como certa: o aviso continua verdadeiro, e nada muda sozinho.
 
+## Resultado da primeira tentativa: seis tipos passaram, cinco reprovaram
+
+31.309 parágrafos novos, dos quais 30.000 sorteados para a medida. Li os 309 achados.
+
+| Tipo | Errados | | Resultado |
+|---|---|---|---|
+| `pronoun_place` | 0 de 80 | 0% | passa |
+| `subject_comma` | 0 de 46 | 0% | passa; na v0.68 errava 11% |
+| `old_hyphen` | 1 de 80 | 1% | passa |
+| `written_apart` | 2 de 80 | 2,5% | passa |
+| `more_better` | 0 de 2 | — | passa pelo critério 2, com medida mínima |
+| `self_agreement` | 0 de 1 | — | passa pelo critério 2, com medida mínima |
+| `verb_form` | 3 de 6 | — | **reprova** |
+| `for_sale` | 5 de 5 | — | **reprova** |
+| `subject_verb` | 1 de 4 | — | **reprova** |
+| `group_verb` | 1 de 3 | — | **reprova** |
+| `pleonasm` | 1 de 2 | — | **reprova** |
+
+Nenhum achado anterior sumiu. Das formas aplicadas, 4.578 ao todo, o `compare` reprovou cinco fora de citação: "multi-milhões de dólares", em que ele via uma quantia que a forma nova não tinha, e quatro nomes ("Grupo Vende-se Sonhos"), em que o achado já era errado. **O critério 3 não passou.**
+
+### Segunda tentativa, congelada antes de colher os textos novos
+
+- **`for_sale`** tinha um defeito: acusava também a forma certa ("oferecem-se bolos") e sugeria "oferecam-se". Agora só vê o verbo no singular, e cala em nome próprio.
+- **`verb_form`**: "vamo" saiu da lista. Os três erros eram nomes de música e de time.
+- **`subject_verb`**: em "você editaram" não dá para saber se falta o plural de "vocês". O aviso fica, sem oferecer forma.
+- **`group_verb`** cala em "essa dupla são os ajudantes": o verbo "ser" pode concordar com o que vem depois.
+- **`pleonasm`** cala em "desceu para baixo de vinte" e "subiu para cima deles".
+- **`written_apart`** oferece "curtas-metragens" para "curtas metragem", e cala no nome de uma página. **`old_hyphen`** cala em "co-headliner".
+- O `compare` lê "multimilhões" como "multi-milhões".
+
+Li também os 105 achados desses tipos raros nos 269 mil parágrafos já lidos em outras rodadas.
+
+Os textos novos são os outros dois terços das páginas dos mesmos arquivos (`--split second` e `--split third`), fora as que alguma rodada já guardou. Leio até 40 achados por fonte e por terço dos sete tipos com menos de dez achados. Os quatro tipos grandes passaram, e as mudanças neles só calam ou trocam a forma; deles valem as formas aplicadas. **Os critérios não mudam.** As formas de todos os tipos, nas duas coletas, têm de dar zero reprovação fora de citação.
+
 ## O que isso não prova
 
 - Quem lê os achados é o agente que escreveu as regras; não há revisão de outra pessoa.

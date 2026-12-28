@@ -30,7 +30,10 @@ FOUND = {                                                                # sente
     "Ela mesmo fez o bolo.": [("self_agreement", "mesmo", "mesma")],
     "Este pão é mais melhor.": [("more_better", "mais melhor", "melhor")],
     "Este pão é mais bom do que o outro.": [("more_better", "mais bom", "melhor")],
-    "Ele subiu para cima da mesa.": [("pleonasm", "subiu para cima", None)],
+    "Você saíram cedo.": [("subject_verb", "saíram", None)],
+    "A loja vende longas e curtas metragem.": [("written_apart", "curtas metragem", "curtas-metragens")],
+    "Aluga-se quartos na serra.": [("for_sale", "Aluga-se", "Alugam-se")],
+    "Ele subiu para cima e dormiu.": [("pleonasm", "subiu para cima", None)],
     "O dono da padaria, chegou cedo.": [("subject_comma", ",", "")],
     "Eu acho, que o bolo queimou.": [("subject_comma", ",", "")],
 }
@@ -41,6 +44,8 @@ RIGHT = (
     "Encontrei-o na padaria.", "Falamo-nos ontem.", "Nesse caso criam-se dois problemas.", "É preciso não esquecer-se disso.", "Não, tornou-se tarde.", "Queria-se paz.", "Tu tocas-te na ferida.",
     "Soube-se que ele veio.", "O disco Vamo Bate Bola vendeu bem.", "Usuários como você podem ajudar.", "Os que são mais altos que ele foram chamados.", "Eles é que sabem.", "Fui eu que disse.",
     "A mãe e a turma saíram cedo.", "Vende-se pão fresco.", "Ela mesmo assim foi.", "Quanto mais melhor.", "Ele é mais bom do que mau.", "O preço subiu para cima de cem reais.",
+    "O total desceu para baixo dos vinte.", "O gato subiu para cima deles.", "Oferecem-se bolos na feira.", "Vendem-se casas na serra.", "Alugam-se quartos.", "O grupo Vende-se Barcos tocou ontem.", "Essa dupla são os padeiros da vila.",
+    "A banda teve um co-headliner na serra.", "A página :Curta metragem foi apagada.",
     "A página carece de fontes, é claramente parcial.", "O hino, foi eu que redigi.", "A mim, fica parecendo outra coisa.", "Esse sim, pode crescer.", "O dono, José, chegou cedo.", "Este forno entretanto, tem defeito.",
 )
 

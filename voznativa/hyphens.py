@@ -68,7 +68,7 @@ _NOT_AFTER_POS = frozenset("primeira segunda terceira todas todos três dois qua
 # "Re-formada" is formed again, and "reformada" is another thing; the lottery is "Mega-Sena"
 _ANOTHER_THING = re.compile(r"re-(?:form|cri|conhe|lembr|produ|present|solv|cort|ver|cobr|mover|part)|mega-sena|co-(?:mandante|missão)")
 PREFIXES = frozenset((*_PREFIXES, "sócio", "aero", "agro", "eletro", "foto", "geo", "psico", "radio", "termo", "vídeo", "video", "bio", "moto"))
-_FOREIGN = re.compile(r"[kwy]|th|^s[bcdfgklmnpqtvx]|tions?$|sh$|ing$|ch$|(?:tune|fair|contest|bots?|covers?|trust|runner|play)$")
+_FOREIGN = re.compile(r"[kwy]|th|^s[bcdfgklmnpqtvx]|tions?$|sh$|ing$|ch$|dl|ier$|(?:tune|fair|contest|bots?|covers?|trust|runner|play)$")
 # The word list has not "inflamatório"
 _OF_MEDICINE = re.compile(r"(?:matóri|alérgic|biótic|séptic|bacterian|virais|viral|térmic|ácid|coagulant|depressiv|oxidant)[oa]?s?$")
 _WORD = re.compile(r"[^\W\d_]+")
@@ -101,6 +101,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         pre, word = m["pre"].lower(), m["word"].lower()
         if m["pre"][0].isupper() and re.search(r"[\w,;)]\s+$", text[:m.start()]):
             continue                                            # "a cidade viu Neo alegando que": a name
+        if re.search(r"\w\s+:$", text[:m.start()]):
+            continue
         if pre in _ALWAYS:
             if word in _LATIN or word in _NOT_VICE or word in _NOT_AFTER_POS or not oldspelling.is_current(word) or pre == "vice" and not re.match(_VICE, word) or pre == "recém" and (re.fullmatch(r"(?:es[ts]|aquel)[ea]s?|tod[oa]s?", word) or not re.search(r"(?:[ai]d|t|s)[oa]s?$", word)) or pre == "pós" and re.search(r"\b(?:os|dos|nos|aos|em|vários|uns|de)\s+$", text[:m.start()], re.I):
                 continue
@@ -123,6 +125,10 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         for m in pattern.finditer(text):
             group = "at" if m["at"] else "too"
             right = fix or "-".join(m[group].lower().split())
+            if re.search(r"\w\s+:$", text[:m.start(group)]):
+                continue                                        # "a página :Curta metragem": the name of a page
+            if (a := re.fullmatch(r"(\w+?)(s?)-(feira|metragem|metragens|prima|ministr[oa])(s?)", right)) and bool(a[2]) != bool(a[4] or a[3] == "metragens"):
+                right = f"{a[1]}s-{'metragens' if a[3].startswith('metrage') else a[3] + 's'}"      # "longas e curtas metragem"
             old = "-" in m[group]
             add("old_hyphen" if old else "written_apart", m, m[group].lower().replace("-", " ") if fix == "-" else right, ", with no hyphen since the agreement of 2009" if old else "", group)
     return out
