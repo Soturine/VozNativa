@@ -20,9 +20,9 @@
 | Autorizado | branch, PR, CI manual final, merge e push na `main`, tag e pre-release; apagar as branches e as worktrees desta rodada; abrir a rodada seguinte sem perguntar |
 | Não autorizado | PyPI, force push, reescrita de histórico, 1.0 estável sem revisão humana cega e holdout independente, API paga, outros repositórios, publicar qualquer dado dos documentos privados |
 
-## Onde parou (27/12/2026)
+## Onde parou (28/12/2026)
 
-As regras estão escritas e o [PLAN.md](PLAN.md) está congelado. **Próximo passo:** `v070_hyphens.py collect --split conf`, medir com a v0.69 e a v0.70, sortear e ler.
+Oito tipos passaram e três saíram ([resultado](PLAN.md#resultado-da-segunda-tentativa-três-dos-cinco-ficam-de-fora)). **Próximo passo:** a qualificação final (E1).
 
 ## Estados
 
@@ -32,10 +32,10 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
-| N36 | P1 | "segunda feira", "recém nascido", "auto-estima", "dia-a-dia" | EM ANDAMENTO | [PLAN.md](PLAN.md) |
-| N37 | P1 | "não encontrei-o", "que tornou-se", "proporam", "eles quer", "a turma saíram", "vende-se ovos", "o dono da padaria, chegou" | EM ANDAMENTO | [PLAN.md](PLAN.md) |
-| N35 | P1 | "bom censo", "a medida que", "devem haver", "falta dois dias", "dois pão" | EM ANDAMENTO | [v0.68](../v0.68/PLAN.md) |
-| N34 | P1 | "a policia chegou", "voce", "votacao"; "excessão", "atravez" | passou na conferência; espera a qualificação | [v0.69](../v0.69/PLAN.md) |
+| N36 | P1 | "segunda feira", "recém nascido", "auto-estima", "dia-a-dia" | DONE, como sugestão | [PLAN.md](PLAN.md#resultado-da-segunda-tentativa-três-dos-cinco-ficam-de-fora) |
+| N37 | P1 | "não encontrei-o", "que tornou-se", "proporam", "eles quer", "a turma saíram", "vende-se ovos", "o dono da padaria, chegou" | DONE, como sugestão, menos "a turma saíram", "vende-se ovos" e "mais melhor", que falharam duas vezes e ficaram fora | [PLAN.md](PLAN.md#resultado-da-segunda-tentativa-três-dos-cinco-ficam-de-fora) |
+| N35 | P1 | "bom censo", "a medida que", "devem haver", "falta dois dias", "dois pão" | DONE, como sugestão | [v0.68](../v0.68/PLAN.md) |
+| N34 | P1 | "a policia chegou", "voce", "votacao"; "excessão", "atravez" | DONE, como sugestão, só em texto corrido | [v0.69](../v0.69/PLAN.md#resultado-os-dois-tipos-passaram) |
 | N18 | P1 | número do original no lugar de outro, placar inclusive, passa sem aviso | DONE | [v0.61](../v0.61/PLAN.md) |
 | N33 | P1 | "se ele propor", "tinha chego", "tratam-se de", "cujo o", "ela têm", "das 8h as 18h", "mandato de prisão" e outras formas de livro escolar | DONE, como sugestão | [v0.66](../v0.66/PLAN.md) |
 | N31 | P1 | "esta sendo", "mais ele não veio", "não e verdade", "tem haver com", "trás resultados", "os documentos está"; "tem" por "têm" com o sujeito longe | DONE, como sugestão | [v0.65](../v0.65/PLAN.md#resultado-da-segunda-tentativa-oito-tipos-passaram-um-saiu) |
@@ -61,3 +61,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 ## Log
 
 - 27/12/2026: rodada aberta, empilhada sobre a v0.69.
+- 27/12/2026: primeira conferência, 309 achados lidos: seis tipos passaram, cinco reprovaram.
+- 27/12/2026: segunda tentativa, 35 achados dos tipos raros: quatro ficam, três saem.
+- 28/12/2026: formas: cinco medidas com casos raros; o `diagnose` passa a conferir cada forma antes de oferecer, e a última medida deu zero em 29.191.
+- 28/12/2026: a trava levou o tempo a 19% a mais; barateada, com os mesmos avisos em 73.788 parágrafos, 3,3% a 3,7%.

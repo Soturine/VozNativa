@@ -167,6 +167,17 @@ Três medidas mostraram a mesma coisa: consertar caso por caso diminui o erro e 
 
 Meço agora o tempo por texto, com o pacote já carregado, e a carga à parte. Por texto: **3,3% a 3,7%** a mais, em três medidas. O primeiro aviso desses tipos num comando carrega o `compare`, e isso custa cerca de 80 milésimos de segundo, uma vez só. O jeito antigo de medir misturava as duas coisas.
 
+## Qualificação
+
+| critério | limite | resultado |
+|---|---|---|
+| 1. achados errados, por tipo | 10% | o pior dos que ficam tem 9%, em 11 achados; os quatro grandes, até 2,5% |
+| 2. tipo com menos de dez achados | todos certos | `pleonasm` (5), `self_agreement` (5) e `verb_form` (3); três tipos saíram |
+| 3. forma oferecida que faz o `compare` reprovar, fora de citação | zero | cinco, sete, 11, 10 e quatro, em cinco medidas; com a trava, **zero** em 29.191, em textos novos |
+| 4. achado da versão anterior que some | zero | zero |
+| 5. tempo do `diagnose` | +5% | 5,2% no começo e 19% com a trava; depois de baratear, 3,3% a 3,7% por texto |
+| 6. suíte inteira; nada corrigido sozinho | — | passa |
+
 ## O que isso não prova
 
 - Quem lê os achados é o agente que escreveu as regras; não há revisão de outra pessoa.
