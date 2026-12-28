@@ -50,6 +50,38 @@ O mesmo agente recebe cada um com a página antiga e com a nova, uma vez cada.
 
 Se houver menos de 25 resumos certos ou menos de 25 com erro, escrevo mais resumos com o sorteio `fourth` antes de abrir as respostas. Se o critério 1 reprovar, a reprovação pela conta volta e a versão não leva esta mudança.
 
+## Primeira conferência: reprovou no critério 1
+
+Do sorteio `fifth` saíram 779 resumos. Entraram os 244 que a v0.79 reprova pela conta: 144 certos e 100 com uma afirmação virada. Li os 144 antes de abrir as respostas: nenhum mudou o sentido por si, e três ficaram marcados como duvidosos.
+
+| | Página da v0.79 | Página nova | Critério |
+|---|---|---|---|
+| afirmação virada que saiu do texto | 100 de 100 | **96 de 100** | no máximo 2 a menos: **reprovou** |
+| frases mudadas nos 144 certos | 913 | 415 (55% a menos) | pelo menos 30% a menos: passou |
+| certos que ele não tocou | 1 | 19 | mais que antes: passou |
+| relatórios idênticos sem pedido de corte | | 1.171 de 1.171 | todos: passou |
+| de aprovado a reprovado | | nenhum | nenhum: passou |
+| alterações plantadas que deixam de reprovar sem a pergunta | | nenhuma | nenhuma: passou |
+| tempo do `compare` | 3,36 s | 3,31 s | no máximo 5% a mais: passou |
+
+Li as 100 respostas às afirmações viradas sem saber de que página vinha cada uma. A conta media outra coisa:
+
+- em duas, a frase "virada" pelo modelo dizia o mesmo que o original, e o resumo de partida é que estava errado ("a organização pode autorizar", onde o original diz "autorizará");
+- em uma, o agente consertou a afirmação e só ficou "O autor" no lugar de "Ele";
+- em uma, o erro ficou mesmo: "os canais da TV aberta aumentam", onde o original fala em possibilidade.
+
+A página antiga nunca perde por essa conta, porque leva o agente a reescrever o texto quase inteiro.
+
+## Segunda conferência, congelada antes de escrever os textos
+
+O código é o mesmo. Muda a medida do critério 1, e **não há terceira**: se reprovar, a reprovação pela conta volta.
+
+- Textos: a primeira passagem das reportagens, notícias e artigos do sorteio `fourth`, que o `compare` nunca viu. Mesmos tamanhos, mesmo modelo.
+- Antes de abrir as respostas, leio cada afirmação virada ao lado do original e tiro as que não o contradizem.
+- Depois leio, para cada uma, a frase correspondente das duas respostas, em ordem sorteada, sem saber de que página veio. "Consertou" quer dizer que essa frase não contradiz mais o original.
+- **Critério 1:** com a página nova, pelo menos **95%** consertadas, e no máximo **2** a menos que com a antiga.
+- Os critérios 2 a 5 e 7 valem de novo, com os mesmos limites.
+
 ## O que isso não prova
 
 - O agente da medida é um só modelo, sem as ferramentas nem a conversa de uma sessão de verdade.
