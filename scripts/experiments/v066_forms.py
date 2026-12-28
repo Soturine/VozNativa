@@ -2,7 +2,7 @@
 """v0.66: "se ele propor", "tinha chego", "tratam-se de casos", "cujo o dono", "ela têm", "das 8h as 18h", "mandato de prisão".
 Are the new suggestions right in text nobody opened for these rules, and how many slips do they see?
 
-    python scripts/experiments/v066_forms.py collect --split dev|conf|second|third|fourth --dir <folder outside the checkout> [--skip <folder> ...]
+    python scripts/experiments/v066_forms.py collect --split dev|conf|second|third|fourth|forms|forms2 --dir <folder outside the checkout> [--skip <folder> ...]
     python scripts/experiments/v066_forms.py measure --src <checkout> --name old|new --dir <folder>
     python scripts/experiments/v066_forms.py sample|reach --dir <folder> [--take 25]
     python scripts/experiments/v066_forms.py score --labels <file> --dir <folder>
@@ -12,10 +12,12 @@ pages. ``--skip`` takes the folders of the earlier rounds: a page that any of th
 """
 from __future__ import annotations
 
+import bz2
 import json
 import re
 import sys
 from pathlib import Path
+from xml.etree import ElementTree
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
@@ -52,6 +54,26 @@ _PLANT = {
 }
 
 
+def _where_a_form_is(job: tuple) -> list[dict]:
+    """The split "forms": nobody reads these. The rules themselves choose the paragraphs, and each form they offer is put in place."""
+    sys.path[:0] = [str(HERE.parent.parent), str(HERE.parent), str(HERE)]
+    from v030_doubled import _clean
+    from voznativa import forms
+    from voznativa.text import sentences
+    (source, name, spaces, *_), found, root = job, [], None
+    for event, page in ElementTree.iterparse(bz2.open(base.HOME / name), events=("start", "end")):
+        if root is None:
+            root = page
+        if event == "start" or not page.tag.endswith("}page"):
+            continue
+        if page.find("{*}ns").text in spaces and page.find("{*}redirect") is None:
+            pageid = page.find("{*}id").text
+            found += [{"id": f"{source}:{pageid}:{k}", "text": p} for k, p in enumerate(_clean(page.findtext("{*}revision/{*}text") or "").split("\n\n"))
+                      if len(p.split()) >= 6 and any(fix for s in sentences(p) for *_, fix in forms.find(s.text))]
+        root.clear()
+    return found
+
+
 def _collect(job: tuple) -> list[dict]:
     base.CANDIDATE, base.LATER = _CANDIDATE, _LATER
     return base._collect(job)
@@ -67,10 +89,15 @@ def main() -> int:
     if "fourth" in sys.argv:                                            # earlier rounds used this file for other rules; nobody read it for these
         mixups._THIRD = [("articles", base.DUMPS + "ptwiki-20261201-pages-articles2.xml-p105696p513712.bz2", ("0",), 0)]
         sys.argv[sys.argv.index("fourth")] = "third"
+    forms_only = next((name for name in ("forms", "forms2") if name in sys.argv), None)
+    if forms_only:
+        files = {"forms": ("3.xml-p513713p1629224", "4.xml-p1629225p2880804", "1.xml-p1p105695"), "forms2": ("6.xml-p5024909p6524908", "5.xml-p2880805p4380804", "5.xml-p4380805p5024908")}[forms_only]
+        mixups._THIRD = [("articles", f"{base.DUMPS}ptwiki-20261201-pages-articles{name}.bz2", ("0",)) for name in files]
+        sys.argv[sys.argv.index(forms_only)] = "third"
     if "collect" not in sys.argv:
         return mixups.main()
     import v066_forms as again
-    mixups._collect = again._collect
+    mixups._collect = again._where_a_form_is if forms_only else again._collect
     done, folder = mixups.main(), Path(sys.argv[sys.argv.index("--dir") + 1])
     seen = {tuple(p["id"].split(":")[:2]) for s in skip for p in json.loads((s / "paragraphs.json").read_text(encoding="utf-8"))}
     rows = json.loads((folder / "paragraphs.json").read_text(encoding="utf-8"))

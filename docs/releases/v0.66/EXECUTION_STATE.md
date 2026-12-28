@@ -22,7 +22,7 @@
 
 ## Onde parou (27/12/2026)
 
-Regras no programa e [plano](PLAN.md) congelado. **Próximo passo:** colher os textos da conferência com `v066_forms.py collect --split conf`, medir com a v0.65 e a v0.66, sortear e ler.
+A segunda tentativa passou em 17 dos vinte tipos, e a quarta medida fechou o critério 3 ([resultado](PLAN.md#resultado-da-segunda-tentativa-17-tipos-passaram-três-saíram)). **Próximo passo:** a qualificação final (E1).
 
 ## Estados
 
@@ -33,9 +33,9 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | N18 | P1 | número do original no lugar de outro, placar inclusive, passa sem aviso | DONE | [v0.61](../v0.61/PLAN.md) |
-| N33 | P1 | "se ele propor", "tinha chego", "tratam-se de", "cujo o", "ela têm", "das 8h as 18h", "mandato de prisão" e outras formas de livro escolar | EM ANDAMENTO | [PLAN.md](PLAN.md) |
+| N33 | P1 | "se ele propor", "tinha chego", "tratam-se de", "cujo o", "ela têm", "das 8h as 18h", "mandato de prisão" e outras formas de livro escolar | DONE, como sugestão; "a aquela", "meia cansada" e "segue anexo as" ficaram fora | [PLAN.md](PLAN.md#resultado-da-segunda-tentativa-17-tipos-passaram-três-saíram) |
 | N31 | P1 | "esta sendo", "mais ele não veio", "não e verdade", "tem haver com", "trás resultados", "os documentos está"; "tem" por "têm" com o sujeito longe | DONE, como sugestão | [v0.65](../v0.65/PLAN.md#resultado-da-segunda-tentativa-oito-tipos-passaram-um-saiu) |
-| N32 | P2 | "foram realizado", "foi feita duas reuniões": o particípio sem o plural | EM ANDAMENTO, segunda versão da regra | [PLAN.md](PLAN.md) |
+| N32 | P2 | "foram realizado", "foi feita duas reuniões": o particípio sem o plural | DONE, como sugestão | [PLAN.md](PLAN.md#resultado-da-segunda-tentativa-17-tipos-passaram-três-saíram) |
 | N30 | P1 | "ainda sim", "existe a séculos", "graças as", "os alunos tem", "pelo metais", "destaca-se as obras", "foi realizado a venda", "de das" | DONE, como sugestão | [PLAN.md](../v0.64/PLAN.md#resultado-da-segunda-tentativa-passou) |
 | N28 | P1 | texto reprovado por um valor que o original tem, escrito de outro jeito | DONE | [v0.63](../v0.63/PLAN.md#resultado-da-segunda-tentativa-passou) |
 | N29 | P2 | o mesmo com nome ou citação: "Moscou" para "Moscow", fala traduzida, "ONGs" para "organizações" | tentado e recusado: libera poucos textos, e metade dos órgãos trocados deixaria de reprovar | [PLAN.md](../v0.63/PLAN.md#o-que-foi-medido-e-recusado) |
@@ -52,8 +52,12 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.62/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
 | H3 | P2 | conversa, DF e vocabulário de 1932 a 1993 | BLOCKED (fonte) | [SOURCES](../v0.54/SOURCES.md) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #188 8/8; PR #66; merge `eca3637`; tag e pre-release `v0.66.0rc1` |
 
 ## Log
 
 - 27/12/2026: rodada aberta. De 152 frases inventadas com formas de livro escolar, a v0.65 apontava 15.
+- 27/12/2026: primeira conferência, 482 achados lidos: `why_form` e `entre_mim` reprovam.
+- 27/12/2026: segunda, 463 achados lidos: 17 tipos passam, três saem. A terceira medida, das formas, reprova duas de 3.186; corrigido, a quarta passa com zero de 2.951. O tempo do `diagnose` subiu 4,5%.
+- 27/12/2026: CI manual [#188](https://github.com/Soturine/VozNativa/actions/runs/52196613054) sobre `bc28add`: 8 de 8. Suíte local: 2.363 passaram, 4 puladas, nenhuma falha.
+- 27/12/2026: PR #66 integrado em `eca3637`; tag e pre-release `v0.66.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.67 continua em `evolution/v0.67`.

@@ -637,6 +637,8 @@ def _entities(text: str, occupied: _Occupied) -> list[Span]:
         if occupied.overlaps(start, end):
             continue
         token = m.group(0)
+        if token in ("AS", "OS") and re.match(r"\s+[a-zà-ú]", text[end:]) and _sentence_start(text, start):
+            continue                                            # "AS vezes ele falha": the article, not an acronym
         simple_capitalized = token[0].isupper() and token[1:].islower()
         if simple_capitalized:
             if _sentence_start(text, start) or fold(token) in _FOLDED_STOP:

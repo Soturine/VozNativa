@@ -313,6 +313,11 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.66.0 — release candidate `0.66.0rc1` (`docs/releases/v0.66/`): formas que os livros escolares corrigem ("se ele propor", "tinha chego", "cujo o autor", "das 8h as 18h") passam a ser apontadas
+- [x] formas que os livros escolares corrigem apontadas como sugestão ("se ele propor", "tinha chego", "cujo o", "das 8h as 18h")
+- [x] "foram vendido", "foi realizada duas reuniões"
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.65.0 — release candidate `0.65.0rc1` (`docs/releases/v0.65/`): palavras trocadas por outras parecidas ("esta" por "está", "mais" por "mas") passam a ser apontadas
 - [x] palavras trocadas por outras parecidas apontadas como sugestão ("esta", "mais", "haver", "trás", "derrepente")
 - [x] "os documentos está" e "os moradores da vila tem"

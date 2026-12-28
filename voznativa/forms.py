@@ -29,11 +29,6 @@ _HAD = r"(?:tinha|tinham|havia|haviam|tínhamos|ter|teria|teriam|tivesse|tivesse
 _SHORT = {"chego": "chegado", "trago": "trazido", "compro": "comprado", "perco": "perdido", "peço": "pedido", "faço": "feito"}
 _TINHA_CHEGO = re.compile(rf"\b{_HAD}\s+(?:(?:já|não|lhe|me|se|o|a|os|as)\s+)?(?P<at>chego|trago|compro|perco|peço|faço)\b", re.I)
 
-# "Está meia cansada"
-_HALF = re.compile(r"\b(?:está|estão|estava|estavam|estou|fica|ficam|ficou|ficaram|é|são|era|eram|foi|parece|parecem|parecia|achei|acho|anda|sou|sendo|estar|ficar|ser)\s+(?P<at>meias?)\s+"
-                   r"(?P<adj>[a-zà-ú]+(?:ad|id|os|iv|ic)as?|abertas?|tontas?|loucas?|estranhas?|confusas?|tristes?|bravas?|difíceis|difícil|antigas?|velhas?|fracas?|inútil|inúteis|mortas?|chatas?|feias?|lentas?|vagas?)\b", re.I)
-_HALF_THING = frozenset("entrada entradas vida partida partidas jornada jornadas década estrada camada tonelada cada temporada dúzia medida música volta corrida".split())
-
 # "É necessário a presença", "é proibido a entrada"
 _NEEDED = re.compile(r"(?<![\w-])(?P<be>é|era|foi|será|seria|torna-se|faz-se|fosse|seja)\s+(?:(?:muito|sempre|também|expressamente|terminantemente|estritamente|ainda|mais)\s+)?(?P<at>(?P<stem>proibid|necessári|permitid|obrigatóri|precis|vedad)o)\s+a\s+"
                      r"(?P<noun>[a-zà-ú]+(?:ção|são|dade|agem|ência|ância|ura|ise|ença|trada|eza)|ajuda|troca|venda|compra|leitura|retirada|data|fonte|posse|prova|entrega|escolha|busca|pesquisa|análise|mudança|cobrança)\b", re.I)
@@ -70,8 +65,6 @@ _MANY_IN_ONE = frozenset("maioria minoria parte metade grupo série conjunto cas
 
 _HOUR = r"\d{1,2}(?:\s*h(?:oras?)?\d{0,2}|:\d\d(?:\s*h)?|)"
 _TO_HOUR = re.compile(rf"\bdas\s+{_HOUR}\s*(?:horas\s*)?(?P<at>as)\s+(?=\d{{1,2}}\s*(?:h|:|hora|[.,;)]|$))|\b(?:cheg\w+|começ\w+|inici\w+|termin\w+|encerr\w+|abr\w+|fech\w+|sai\w*|saí\w*|marcad[oa]s?|previst[oa]s?|agendad[oa]s?|aconte\w+|ocorr\w+|acord\w+|acab\w+|é|foi|será|realizad[oa]s?)\s+(?P<late>as)\s+(?=(?:\d{{1,2}}\s*(?:h\b|h\d\d|:\d\d|horas)|(?:duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze)\s+horas)\b)", re.I)
-_TO_THAT = re.compile(r"(?<![\w-])(?P<at>a\s+(?P<that>aquel[ea]s?|aquilo))\b", re.I)
-_NO_PREPOSITION = re.compile(r"(?:^|[.;:!?(“\"]\s*|\b(?:tod[oa]s?|se|que|quando|porque|mas|como|enquanto|embora|é|são|era|foi|para|por|com|sobre|até|contra|entre|desde|durante)\s+)$", re.I)
 _MALE_A = re.compile(r"(?<![\w-])(?P<at>à)\s+(?=(?:domicílio|respeito|bordo|vapor|título|nível|cargo|princípio|critério|convite|pedido|rigor|granel|lápis|óleo|gás|álcool|laser|pouco|tempo)\b)", re.I)
 
 _WHY_END = re.compile(r"(?<![\w-])(?P<at>porque|por\s+que)\s*(?=\?)", re.I)
@@ -84,9 +77,6 @@ _SEE = re.compile(r"\bassist(?:i|ir|iu|imos|iram|indo|ia|iam|ido|e|em|a|am)\s+(?
 _OBEY = re.compile(r"\b(?:des)?obede(?:cer|ce|cem|ceu|ceram|cendo|cia|ciam|ça|çam|ço)\s+(?P<at>os?|as)\s+(?=[a-zà-ú]{3,})", re.I)
 _RATHER = re.compile(r"\bprefir[oa]m?\s+[^.,;:!?]{2,40}?\s+(?P<at>do\s+que)\b(?!\s+(?:tem|tinha|há|havia|é|era|foi)\b)|\bprefer(?:e|em|imos|iu|iram|ia|iam|ir)\s+[^.,;:!?]{2,40}?\s+(?P<than>do\s+que)\b(?!\s+(?:tem|tinha|há|havia|é|era|foi)\b)", re.I)
 _JOIN = {"o": "ao", "os": "aos", "a": "à", "as": "às", "um": "a um", "uma": "a uma"}
-
-# "Segue anexo as fotos"
-_ATTACHED = re.compile(r"(?<![\w-])(?P<at>(?P<verb>segue|vai)\s+(?:(?P<adj>anex[oa])|em\s+anexo))\s+(?P<many>[oa]s|algu(?:ns|mas)|dois|duas|três)\s+[a-zà-ú]+s\b|\bsegue\s+(?P<one>anexo)\s+(?:a|uma|sua|minha|nossa)\s+[a-zà-ú]|\bsegue\s+(?P<male>anexa)\s+(?:o|um|seu|meu|nosso)\s+[a-zà-ú]", re.I)
 
 # "Foram vendido", "foi realizada duas reuniões"
 _DONE_ONE = re.compile(r"\b(?i:(?P<be>foram|serão|eram|sejam|seriam|fossem|estão|estavam|são))\s+(?:(?:também|já|não|só|ainda|sempre|nunca|apenas|geralmente|normalmente)\s+)?(?P<at>[a-zà-ú]{3,}(?:[ai]d|íd|feit|escrit|post|vist)[oa])\b(?!-)")
@@ -142,6 +132,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             fix = None
         if fix and fix.lower() == m[group].lower():
             return                                              # "o porquê da demora" is right as it is
+        if m[group] not in (m[group].lower(), m[group].upper(), m[group].capitalize()):
+            fix = None                                          # "POrque": nobody can tell which capitals to keep
         out.append((kind, *m.span(group), message, fix and _cased(fix, m[group])))
 
     if ("se " in low or "quando " in low or "enquanto " in low or " que " in low) and _PRONOUN.search(low):
@@ -155,9 +147,6 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     for m in seen(_TINHA_CHEGO, " chego", " trago", " compro", " perco", " peço", " faço"):
         fix = _SHORT[m["at"].lower()]
         add("short_participle", m, f"'{' '.join(m[0].split())}': the participle is '{fix}'", fix)
-    for m in seen(_HALF, " meia"):
-        if m["adj"].lower() not in _HALF_THING:
-            add("meio_adverb", m, f"'{m['at']} {m['adj']}': 'a little' is 'meio', which does not change", "meio")
     for m in seen(_NEEDED, "o a "):
         add("needed_agreement", m, f"'{m[0]}': with the article before the noun, the word agrees with '{m['noun']}'; if the 'a' leads to who it is for, it is 'à'", m["stem"] + "a")
     for m in seen(_NOBODY, "m-se ", "se tratam"):
@@ -186,8 +175,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         if kind == "enquanto" and re.search(r"\b(?:base|baseado|baseada|interesse|pensar|pensando|depende|em)\s+$", text[:m.start()], re.I) or kind == "devagar" and (
                 re.search(r"\b(?:depois|antes|além|fim|liberdade|direito|cans\w+|acab\w+|deix\w+|par\w+|gost\w+|hábito|ato|vontade|capaz)\s+$", text[:m.start()], re.I) or re.match(r"\s+(?:um\s+pouco|à\s+vontade|livremente)", text[m.end():], re.I)):
             continue                                            # "com base em quanto ele pagou", "depois de vagar pela cidade"
-        if kind in ("acima", "abaixo") and re.search(r"\b(?:de|do|da)\s+(?:\w+\s+)?$", text[:m.start()], re.I):
-            continue                                            # "de cima a baixo", "do alto a baixo"
+        if kind in ("acima", "abaixo") and re.search(r"\b(?:de|do|da)\s+(?:\w+\s+)?$", text[:m.start()], re.I) or re.search(r"\blev\w+\s+$", text[:m.start()], re.I):
+            continue                                            # "de cima a baixo", "do alto a baixo"; "levou a baixo dos preços": "a baixa"
         fix = _UNSTUCK[m[kind].lower()] if kind == "stuck" else kind
         add("word_division", m, f"'{' '.join(m[kind].split())}' is written '{fix}'", fix, kind)
     for m in seen(_THE_PEOPLE, " agente "):
@@ -207,11 +196,6 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     for m in seen(_TO_HOUR, " as "):
         one = re.match(r"(?:1|01)\s*(?:h|:|$|[.,;)])|uma\s+hora", text[m.end():], re.I)
         add("hour_crase", m, "the hour takes 'à' or 'às'", "à" if one else "às", "at" if m["at"] else "late")
-    for m in seen(_TO_THAT, " a aquel", " a aquilo"):
-        if _NO_PREPOSITION.search(text[:m.start("at")]):
-            add("crase_aquele", m, f"'{' '.join(m['at'].split())}': the 'a' is left over", m["that"].lower())
-            continue                                            # "toda a aquela gente", "se a aquela hora fosse nossa"
-        add("crase_aquele", m, f"'{' '.join(m['at'].split())}' is written 'à{m['that'].lower()[1:]}'", "à" + m["that"].lower()[1:])
     for m in seen(_MALE_A, "à "):
         add("male_crase", m, f"'{m[0].strip()}' before a masculine word has no accent", "a")
     for m in seen(_WHY_END, "porque", "por que"):
@@ -237,15 +221,6 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         if re.match(r"\s*\d", text[m.end():]):
             continue                                            # "preferem águas mais quentes do que 20 °C"
         add("verb_government", m, "one prefers a thing 'a' another, not 'do que' another", None, "at" if m["at"] else "than")
-    for m in seen(_ATTACHED, " anex"):
-        if m["one"] or m["male"]:
-            fix = "anexa" if m["one"] else "anexo"
-            add("attached_agreement", m, f"'{fix}' agrees with what goes attached", fix, "one" if m["one"] else "male")
-        else:
-            many = m["many"].lower()
-            verb = "seguem" if m["verb"].lower() == "segue" else "vão"
-            fix = verb + (" em anexo" if not m["adj"] else " anexas" if many in ("as", "algumas", "duas") else " anexos" if many in ("os", "alguns", "dois") else " " + m["adj"].lower() + "s")
-            add("attached_agreement", m, f"'{' '.join(m['at'].split())}': what follows is plural", fix)
     for m in seen(_DONE_ONE, "foram ", "serão ", "eram ", "sejam ", "seriam ", "fossem ", "estão ", "estavam ", "são "):
         word, after, lone = m["at"], text[m.end():], m["be"].lower().startswith("est")
         if m["be"] == "Serão" and re.search(r"\w\s+$", text[:m.start()]) or word in _NOT_DONE or re.match(r"\s+(?:e|a|ou)\s+[a-zà-ú]+mente\b", after) or not _from_a_verb(word):

@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.66.0rc1 — release candidate (2026-12-27; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.66/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `diagnose` suggests the right form for slips that school books list: "se ele propor" (propuser), "tinha chego" (chegado), "é necessário a presença" (necessária), "tratam-se de" (trata-se), "cujo o" (cujo), "entre eu e você" (mim), "há dois anos atrás", "oque", "cidadões", "o artigo contêm", "das 8h as 18h", "à respeito", "saiu porque?", "aonde ele está", "assistir o jogo", "mandato de prisão" and "foram vendido". They are suggestions only; nothing changes by itself.
+- In an informal text, "assistir o jogo", "há dois anos atrás", "é necessário a" and "foram vendido" are not listed as errors in the review plan: they are common in speech.
+
+### Fixed
+- `compare` no longer takes for a stated cause the "porque" that opens or closes a question.
+- `compare` counts "devido àquela obra" as a cause, and reads the need in "oque preciso".
+- `compare` reads the plural of a marker like its singular ("garantido" and "garantidos", "estão ligado a" and "estão ligados a").
+
+### Measured
+- 441 findings read in new text: 438 are right, and the worst of the 17 kinds has 8% wrong. It is the second try; in the first one two kinds missed the limit of 10%. The suggested forms were also put in place, one at a time, in articles nobody read: `compare` failed two of 3,186 outside quotations, the cause was fixed, and then none of 2,951 in other articles.
+- Three kinds were taken out: "a aquela" had 14% wrong, and "está meia cansada" and "segue anexo as fotos" never turned up in the texts drawn.
+
+### Known limits
+- "O artigo contêm" is seen in 35 of 150 slips put in on purpose, and "das 8h as 18h" in 32 of 147.
+- "Entre eu e você" and "tinha chego" were read in only seven and three cases.
+
 ## 0.65.0rc1 — release candidate (2026-12-27; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.65/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

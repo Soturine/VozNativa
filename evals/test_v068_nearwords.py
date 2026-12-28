@@ -59,6 +59,17 @@ def found(text, context=None):
     return [(d["type"], d["text"], d.get("fix")) for d in diagnose(text, context)["diagnostics"] if d["type"] in {k for k, *_ in FOUND.values()}]
 
 
+class ReadLikeTheRightForm(unittest.TestCase):
+    def test_senao_for_se_nao_is_a_negation_of_its_own(self):
+        old = "Não sei por que ele não abriu a loja e que, senão me engano, fechou cedo."
+        self.assertEqual(compare(old, old.replace("senão", "se não"))["status"], "no_deterministic_issues")
+        self.assertEqual(compare(old, old.replace("senão me engano, ", "").replace("não abriu", "abriu"))["status"], "fail")
+
+    def test_a_shouted_article_is_not_an_acronym(self):
+        self.assertEqual(compare("AS vezes o dono sai cedo.", "Às vezes o dono sai cedo.")["status"], "no_deterministic_issues")
+        self.assertEqual(compare("O OS travou ontem.", "O carro travou ontem.")["status"], "fail")
+
+
 class OneWarningEach(unittest.TestCase):
     def test_defect_a_slip_that_an_older_rule_knows_is_said_once_with_its_form(self):
         for text, form in (("Há risco eminente de queda.", "iminente"), ("Li alguns trecho do livro.", "alguns trechos"), ("Comprei muitas coisa na feira.", "muitas coisas")):

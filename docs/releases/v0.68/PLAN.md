@@ -125,6 +125,17 @@ Depois da leitura, "chefe da seção de cinema", "quando isso não ocorreu as me
 
 **Quinta medida**, congelada antes de colher, para completar a quarta (`--split forms3`). Os artigos e as páginas de conversa acabaram. Os textos agora são as páginas de debate, de projeto e de usuário dos mesmos arquivos, que nenhuma rodada desta versão usou. As regras e o `compare` são os mesmos da quarta. Somadas, as duas precisam ter 1.700 formas, com **zero** reprovada fora de citação. Se houver uma, a soma recomeça.
 
+**Resultado da quinta medida: ainda não.** Em 14.388 parágrafos houve 3.593 formas, e o `compare` reprovou três fora de citação. Em duas, "senão" estava no lugar de "se não" numa frase que já tinha um "não", e ele contava as duas negações como uma. Na terceira, tomava o "AS" de "AS vezes o que parece" por uma sigla. As duas leituras estão corrigidas, e **a soma recomeça**.
+
+Procurar um defeito raro por medida não ia acabar. Antes da próxima, fiz duas coisas com textos já lidos:
+
+- pus 9.812 descuidos, um por vez, em textos certos, e apliquei a forma que a regra oferecia em 4.968 deles: nenhuma reprovada fora de citação;
+- reapliquei, com o programa corrigido, as 7.204 formas das cinco coletas: também nenhuma.
+
+O ramo recebeu também as últimas correções da v0.66.
+
+**Sexta medida**, congelada antes de colher (`--split forms4`): todas as páginas, também as de conversa e de projeto, dos projetos irmãos da Wikipédia em português (Wikilivros, Wikisource, Wikcionário, Wikiversidade, Wikiquote e Wikivoyage), na versão de 01/12/2026. Fica de fora todo parágrafo que alguma rodada guardou. O critério é o mesmo: 1.700 formas ou mais, **zero** reprovada fora de citação.
+
 ## O que isso não prova
 
 - Quem leu os achados foi o agente que escreveu as regras; não houve revisão de outra pessoa.
