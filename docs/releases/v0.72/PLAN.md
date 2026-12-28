@@ -82,6 +82,14 @@ Os erros de `time_where` são quase todos nomes: "a telenovela *Amar otra vez* o
 
 Em "prefere submeter-se aos bizantinos do que a Zengui", o programa oferecia "à", mas Zengui é um homem. O aviso de "preferir… do que" continua como era na v0.71, sem forma. Fica só o conserto que cala quando se comparam duas coisas.
 
+## Formas oferecidas: passou
+
+Nos parágrafos de `--split forms` havia só 516 formas, menos que as 1.000 do critério 3: quase todas as páginas já tinham sido usadas. Juntei as formas das duas conferências. O `compare` não mudou por causa delas até ali. Das **1.510** formas, ele reprovou 57, **todas dentro de citação**.
+
+Ele também pedia revisão em 50 trocas de "mal sucedida" por "malsucedida", como se uma palavra tivesse sumido. Agora lê as duas como a mesma.
+
+Ao testar isso apareceu um buraco antigo: "foi mal recebida" virava "foi bem recebida" sem aviso. É assunto da v0.73.
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Wikipédia não é redação de escola nem e-mail de trabalho.

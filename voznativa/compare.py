@@ -1035,12 +1035,13 @@ def _text_values(text: str) -> set:
     return values
 
 
+_BEFORE_A_WORD = hyphens.PREFIXES | {"mal"}                     # v0.72: "mal sucedida" is "malsucedida"
 _BEGINS_WITH_PREFIX = re.compile(r"\b(\w+)[- ](?=(\w{3,}))")
 
 
 def _put_together(text: str, other: str) -> set[tuple[str, str]]:
     """("semi", "semifinal") when this text writes "Semi-final" or "Semi final" and the other one "Semifinal"."""
-    return {(fold(m[1]), whole) for m in _BEGINS_WITH_PREFIX.finditer(text) if m[1].lower() in hyphens.PREFIXES
+    return {(fold(m[1]), whole) for m in _BEGINS_WITH_PREFIX.finditer(text) if m[1].lower() in _BEFORE_A_WORD
             and "-" not in (whole := fold(hyphens.joined(m[1], m[2]))) and contains_word(fold(other), whole)}
 
 
@@ -1055,7 +1056,7 @@ def _stems_put_together(text: str, other: str) -> frozenset[str]:
     if not compounds and not whole:
         return frozenset()
     return frozenset(stem(part) for m in _TWO_WORDS.finditer(text) for part in m.groups()
-                     if f"{m[1]}-{m[2]}".lower() in compounds or m[1].lower() in hyphens.PREFIXES and fold(hyphens.joined(m[1], m[2])) in whole)
+                     if f"{m[1]}-{m[2]}".lower() in compounds or m[1].lower() in _BEFORE_A_WORD and fold(hyphens.joined(m[1], m[2])) in whole)
 
 
 def _spelling_key(name: str) -> str:

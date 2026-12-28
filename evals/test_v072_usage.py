@@ -43,6 +43,10 @@ class Usage(unittest.TestCase):
         self.check("verb_government", {"Prefiro o chá do que o café.": ("do que o", None), "Ela prefere andar do que correr.": ("do que", None), "Prefiro viver no campo do que na cidade.": ("do que", None)},
                    ["Prefiro um livro mais curto do que este.", "Prefiro o chá ao café.", "Preferem águas mais quentes do que 20 °C."])
 
+    def test_the_same_sentence_written_as_it_should(self):
+        from voznativa.compare import compare
+        self.assertEqual(compare("A viagem foi colocada na lista em abril, sendo mal sucedida, por falta de barco.", "A viagem foi colocada na lista em abril, sendo malsucedida, por falta de barco.")["status"], "no_deterministic_issues")
+
     def test_only_suggestions_and_quiet_beside_verse(self):
         for text in ("Há casos onde a chuva atrasa.", "Não foi eu que abri.", "Escolha as canções que você gosta.", "A sala ficou meia escura."):
             with self.subTest(text=text):

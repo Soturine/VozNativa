@@ -32,6 +32,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
+| N40 | P1 | o `compare` não vê a troca pelo oposto: "a favor" por "contra", "culpado" por "inocente"; 41 de 84 trocas passam sem aviso | READY, v0.73 | — |
 | N39 | P1 | "casos onde", "foi eu que", "que você gosta", "meia escura", "mal educado", "prefiro… do que" | EM ANDAMENTO | [PLAN.md](PLAN.md) |
 | N38 | P1 | avisos falsos em texto que alguém já revisou | EM ANDAMENTO | [v0.71](../v0.71/PLAN.md) |
 | N36 | P1 | "segunda feira", "recém nascido", "auto-estima", "dia-a-dia" | EM ANDAMENTO | [v0.70](../v0.70/PLAN.md) |
