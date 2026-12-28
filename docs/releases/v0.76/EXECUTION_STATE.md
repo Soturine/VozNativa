@@ -68,3 +68,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 28/12/2026: rodada aberta, empilhada sobre a v0.75; critérios congelados antes de baixar os textos.
 - 28/12/2026: segunda leitura, em textos novos: `singular_crase` 0 de 14, `missing_accent` 9 de 60 e `repeated_word` 6 de 31; os dois últimos viraram nota.
+- 28/12/2026: CI manual [#198](https://github.com/Soturine/VozNativa/actions/runs/52293672267) sobre `cfa93d3`: 8 de 8. Suíte local: 2.458 passaram, 4 puladas, nenhuma falha.
