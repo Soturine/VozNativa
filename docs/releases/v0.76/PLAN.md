@@ -4,7 +4,7 @@ Aberta em 28/12/2026, por ordem permanente do mantenedor. Congelada neste commit
 
 ## O problema
 
-A v0.71 mediu os avisos falsos em textos inteiros que alguém já tinha revisado: 17% na primeira conferência e 8,4% na segunda, com limite de 8%. A versão saiu sem afirmar que os avisos falsos ficavam abaixo do limite. Depois dela entraram quatro grupos de regras (v0.72, v0.74 e v0.75 no `diagnose`), cada um medido sozinho, em parágrafos escolhidos por ter a forma procurada. Falta refazer a conta em textos inteiros.
+A v0.71 mediu os avisos falsos em textos inteiros que alguém já tinha revisado: 17% na primeira conferência e 8,4% na segunda, com limite de 8%. A versão saiu sem afirmar que os avisos falsos ficavam abaixo do limite. Depois dela entraram três grupos de regras (v0.72, v0.74 e v0.75), cada um medido sozinho, em parágrafos escolhidos por ter a forma procurada. Falta refazer a conta em textos inteiros.
 
 ## O que os textos conhecidos mostram
 

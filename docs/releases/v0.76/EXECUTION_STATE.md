@@ -14,7 +14,7 @@
 | Item | Valor |
 |---|---|
 | Pedido | ordem permanente do mantenedor, repetida em 27/12/2026: abrir as versões seguintes sem perguntar |
-| Alvo | avisos falsos do `diagnose` em textos inteiros já publicados, medidos de novo depois de quatro grupos de regras (N43) |
+| Alvo | avisos falsos do `diagnose` em textos inteiros já publicados, medidos de novo depois de três grupos de regras (N43) |
 | Base | branch da v0.75 em `2800407` |
 | Branch | `evolution/v0.76` |
 | Autorizado | branch, PR, CI manual final, merge e push na `main`, tag e pre-release; apagar as branches e as worktrees desta rodada; abrir a rodada seguinte sem perguntar |
