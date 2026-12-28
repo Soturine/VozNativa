@@ -25,7 +25,7 @@ class Inventory(unittest.TestCase):
     rows = ROW.findall(DOC.read_text(encoding="utf-8"))
 
     def test_the_table_says_what_the_code_does(self):
-        self.assertEqual(len(self.rows), 62)
+        self.assertEqual(len(self.rows), 61)
         for kind, example, *said in self.rows:
             with self.subTest(kind):
                 self.assertEqual([_action(kind, example.strip(), c) for c in CONTEXTS], said)

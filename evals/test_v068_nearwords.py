@@ -32,16 +32,13 @@ FOUND = {                                                                # sente
     "O bilhete veio para eu.": ("pronoun_case", "eu", "mim"),
     "Precisei de algumas ajuda na mudança.": ("number_noun", "algumas ajuda", None),
     "Senão me engano, a feira é hoje.": ("connective", "Senão", "Se não"),
-    "O forno da vila, foi aceso cedo.": ("subject_comma", ",", ""),
     "Já é duas horas da tarde.": ("hour_verb", "é", "são"),
     "São uma hora da tarde.": ("hour_verb", "São", "É"),
     "Se ele vim cedo, almoçamos juntos.": ("future_subjunctive", "vim", "vier"),
-    "O dono da padaria, chegou cedo.": ("subject_comma", ",", ""),
-    "Eu acho, que o bolo queimou.": ("subject_comma", ",", ""),
 }
 RIGHT = (
     "O censo de 2022 contou os moradores.", "Ele é um jurista eminente.", "O cheque especial venceu.", "O juiz infligiu uma pena leve.", "O concerto de piano foi lindo.",
-    "Respondi a um quiz sobre aves.", "Estou a três dias da prova.", "Está a duas horas de carro daqui.", "A seção de cinema da loja fechou.", "A sessão eleitoral terminou.",
+    "Respondi a um quiz sobre aves.", "Estou a três dias da prova.", "Está a duas horas de carro daqui.", "A seção de cinema da loja fechou.", "Ela chefiou a seção de cinema do jornal.", "Quando isso não ocorreu as duas saíram.", "Já basta as empresas vizinhas não ajudar.", "Cinco inicial: Ana, Bia, Caio, Davi e Eva.", "A sessão eleitoral terminou.",
     "A medida que exige registro foi vetada.", "A medida que entrou em vigor é dura.", "As vezes em que ela cantou foram poucas.", "Se quer sair, avise.", "As cegas e as surdas chegaram.",
     "Devem haver-se com o dono.", "Eles devem haver chegado.", "Vão ver as festas.", "Falta de dois parafusos atrasou a obra.", "Dois mil parafusos sumiram.",
     "Nove é três multiplicado por três.", "Foram dois ou três, quatro no máximo.", "Os três combinado com o dono saíram.", "Trinta e três vírgula cinco por cento.",
@@ -60,6 +57,14 @@ RIGHT = (
 
 def found(text, context=None):
     return [(d["type"], d["text"], d.get("fix")) for d in diagnose(text, context)["diagnostics"] if d["type"] in {k for k, *_ in FOUND.values()}]
+
+
+class LostPluralOfAUnit(unittest.TestCase):
+    def test_a_unit_that_lost_its_plural_is_the_same_amount(self):
+        for old, new in (("O sino toca duas vez por dia, e duas vilas, as duas, ouvem.", "O sino toca duas vezes por dia, e duas vilas, as duas, ouvem."),
+                         ("Ganhou com seis ponto de vantagem.", "Ganhou com seis pontos de vantagem."), ("Fez trinta grau à tarde.", "Fez trinta graus à tarde.")):
+            self.assertEqual(compare(old, new)["status"], "no_deterministic_issues", new)
+        self.assertEqual(compare("Ganhou com seis ponto de vantagem.", "Ganhou com sete pontos de vantagem.")["status"], "fail")
 
 
 class NearWords(unittest.TestCase):

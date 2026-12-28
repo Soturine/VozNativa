@@ -65,7 +65,7 @@ UNITS = {
     "polegada": "in", "polegadas": "in", "pes": "ft", "volt": "v", "volts": "v", "v": "v", "watt": "w", "watts": "w", "w": "w",
     "kw": "kw", "quilowatt": "kw", "quilowatts": "kw", "caloria": "cal", "calorias": "cal", "cal": "cal", "kcal": "kcal",
     "quilocaloria": "kcal", "quilocalorias": "kcal",
-    "x": "x", "vezes": "times", "pontos": "pt", "pp": "pp", "usuarios": "users",
+    "x": "x", "vezes": "times", "vez": "times", "pontos": "pt", "ponto": "pt", "pe": "ft", "grau": "graus", "pp": "pp", "usuarios": "users",
 }
 _UNIT_ALT = (r"requisi[cç](?:ões|oes|ão|ao) por segundo|milissegundos?|segundos?|minutos?|horas?|"
              r"(?:quil[oô]|cent[ií])?metros? (?:quadrados?|c[uú]bicos?)|hectares?|toneladas?|acres?|alqueires?|arrobas?|milhas?|"
@@ -497,6 +497,8 @@ class _Occupied:
 
 
 _CURRENCY_AFTER = re.compile(r"\s+(?:de\s+)?(reais|real|d[oó]lares|d[oó]lar|euros|euro)\b", re.I)
+# v0.68: "duas vez", "seis ponto": the unit is there and lost its plural. "Dois ponto cinco" is a number read aloud
+_UNIT_NO_PLURAL = re.compile(r"\s+(vez|ponto|grau|pé)(?!\w)(?!\s+(?:\d|zero|um|dois|três|quatro|cinco|seis|sete|oito|nove|noventa)\b)", re.I)
 _UNIT_AFTER = re.compile(rf"\s+({_UNIT_ALT}){_UNIT_ENDS}", re.I)
 # v0.11: "e meio" / "e meia" after a value adds half of its last unit ("2 milhões e meio", "2 horas e meia");
 # it used to be left out of the span, so cutting it read as the same value. "meio ambiente" is a noun.
@@ -547,7 +549,7 @@ def _numeral_spans(text: str, occupied: _Occupied) -> list[Span]:
                             _anchors(text, start, end)))
             continue
         currency = _CURRENCY_AFTER.match(rest)
-        unit = _UNIT_AFTER.match(rest)
+        unit = _UNIT_AFTER.match(rest) or value >= 2 and _UNIT_NO_PLURAL.match(rest)
         if currency:
             end += currency.end()
             code = "USD" if "lar" in fold(currency.group(1)) else "EUR" if "euro" in fold(currency.group(1)) else "BRL"

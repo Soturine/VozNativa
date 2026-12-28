@@ -92,6 +92,29 @@ Li também os outros 655 achados da primeira coleta, que passa a ser texto de de
 
 Os textos novos são as páginas ímpares dos mesmos arquivos (`--split second`), fora as que alguma rodada já guardou, a primeira coleta inclusive. Leio até 40 achados de cada tipo e fonte, de todos os tipos. **Os critérios não mudam**, e um tipo que passou na primeira e reprovar nesta também sai. Para o critério 3, contam as formas das duas metades, aplicadas com o programa corrigido: na segunda metade, que ninguém leu, tem de ser zero.
 
+## Resultado da segunda tentativa: seis tipos ficam, um sai
+
+13.006 parágrafos novos. Li os 340 achados sorteados.
+
+| Tipo | Errados | | Resultado |
+|---|---|---|---|
+| `connective` | 2 de 80 | 2,5% | passa |
+| `haver_modal` | 0 de 25 | 0% | passa |
+| `near_word` | 3 de 61 | 5% | passa |
+| `number_noun` | 3 de 77 | 4% | passa; na primeira errava 12,5% |
+| `verb_first` | 2 de 25 | 8% | passa; na primeira errava 14% |
+| `pronoun_case` | 0 de 1 | — | passa pelo critério 2, com medida mínima |
+| `hour_verb` | não apareceu | — | fica com um caso ao todo, da primeira coleta |
+| `subject_comma` | 8 de 71 | **11%** | **sai** |
+
+Em `subject_comma`, dois dos oito são duvidosos ("este tensor entretanto, tem" e "esse sim, pode"). Contei-os como erro: regra que só passa com leitura generosa não passa. Os outros seis são "a diferença da UCI, permite", em que falta a crase; "a mim, fica parecendo"; "estas bloqueado, precisa respeitar"; "nossa errei, não era"; "carece de fontes, é parcial"; e "o hino, foi eu que redigi". A regra pode voltar em outra versão, com outros textos.
+
+Nenhum achado anterior sumiu. Das formas aplicadas, o `compare` reprovou 17, duas delas fora de citação: "duas vez" → "duas vezes" e "seis ponto" → "seis pontos". Ele só lia a unidade no plural, e por isso via um número sumir e outro aparecer. Agora lê as duas. **O critério 3 ainda não passou.**
+
+Depois da leitura, "chefe da seção de cinema", "quando isso não ocorreu as mesmas saíram", "já basta as empresas não ajudar" e "cinco inicial:" deixaram de ser acusados.
+
+**Terceira medida, só das formas**, congelada antes de colher: os artigos 105696 a 1629224 e 2880805 a 5024908, fora as páginas de rodadas guardadas (`--split forms`). As próprias regras escolhem os parágrafos, e ninguém lê os achados. O `compare` não pode reprovar nenhuma forma fora de citação, em 1.700 ou mais. Os outros critérios já estão decididos e não mudam.
+
 ## O que isso não prova
 
 - Quem leu os achados foi o agente que escreveu as regras; não houve revisão de outra pessoa.

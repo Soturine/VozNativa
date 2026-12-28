@@ -76,7 +76,6 @@ Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o 
 | `number_noun` | Comprei dois pão na esquina. | suggest | suggest | suggest | preserve |
 | `pronoun_case` | O bilhete veio para eu. | suggest | suggest | suggest | preserve |
 | `hour_verb` | Já é duas horas da tarde. | suggest | suggest | suggest | preserve |
-| `subject_comma` | O dono da padaria, chegou cedo. | suggest | suggest | suggest | preserve |
 | `nos_agreement` | No fim, nós vai para casa. | suggest | suggest | suggest | preserve |
 | `a_gente_plural` | Hoje a gente vamos ao mercado. | suggest | suggest | suggest | preserve |
 | `para_mim_infinitive` | Ela trouxe o relatório para mim ler. | suggest | suggest | preserve | — |
