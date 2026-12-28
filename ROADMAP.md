@@ -313,6 +313,11 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.71.0 — release candidate `0.71.0rc1` (`docs/releases/v0.71/`): menos avisos falsos em texto já publicado; três regras que erravam muito viram nota; a taxa foi medida e ficou acima do limite
+- [x] contar os avisos falsos em textos inteiros já publicados: 8,4%, acima do limite de 8%
+- [x] três regras que erravam muito viram nota
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.70.0 — release candidate `0.70.0rc1` (`docs/releases/v0.70/`): hífen ("segunda feira", "auto-estima"), lugar do pronome ("não encontrei-o") e vírgula entre sujeito e verbo passam a ser apontados
 - [x] hífen que falta ("segunda feira", "recém nascido") e hífen que caiu em 2009 ("auto-estima")
 - [x] lugar do pronome na escrita formal ("não encontrei-o", "a rua que tornou-se")
