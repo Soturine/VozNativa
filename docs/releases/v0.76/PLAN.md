@@ -74,6 +74,20 @@ Relidos com as correções, esses mesmos textos ficam com 13 dos 58 avisos falso
 
 Como o plano mandava, o critério 1 **não** ganha segunda tentativa: nenhum documento dirá que os avisos falsos ficaram abaixo de 12,6%.
 
+### Resultado da segunda leitura: um tipo passou, dois viraram nota
+
+870 textos novos, 921.034 palavras: 300 reportagens, 480 notícias e 90 artigos.
+
+| Tipo | Falsos | | |
+|---|---|---|---|
+| `singular_crase` | 0 de 14 | 0% | passou |
+| `missing_accent` | 9 de 60 | **15%** | virou nota |
+| `repeated_word` | 6 de 31 | **19%** | virou nota |
+
+Os falsos de `missing_accent` são verbos que têm o mesmo desenho ("uma origem que a distancia da mãe", "ele instancia o tipo"), palavras de outra língua, uma fórmula e duas vezes a palavra "época" escrita com o acento solto, separado da letra. Os de `repeated_word` são quatro vezes a unidade "kg kg⁻¹", num artigo só, "tanto tanto mais" e "novos novos movimentos sociais".
+
+Como nota, o aviso continua a mostrar o lugar, e a mensagem ainda diz como a palavra se escreve. O que sai é a sugestão pronta para aplicar.
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Os textos são publicados, e por isso têm poucos descuidos: a conta não diz quantos avisos falsos saem num rascunho de estudante, nem quantos descuidos passam calados.

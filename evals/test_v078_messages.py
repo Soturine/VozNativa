@@ -1,11 +1,14 @@
 """v0.78: short messages: one sentence by itself, without accents, and how people write when they talk."""
+import re
 import unittest
 
 from voznativa.diagnose import diagnose
 
 
 def _said(text: str) -> list[tuple[str, str | None]]:
-    return [(d["text"], d.get("fix")) for d in diagnose(text, {"register": {"value": "professional-formal"}})["diagnostics"]]
+    """The word and its right form, which for a missing accent (a note since v0.76) is only in the message."""
+    named = re.compile(r"(?:is written|the place is) '(.+?)'")
+    return [(d["text"], d.get("fix") or (named.search(d["message"]) or [None, None])[1]) for d in diagnose(text, {"register": {"value": "professional-formal"}})["diagnostics"]]
 
 
 class Messages(unittest.TestCase):
