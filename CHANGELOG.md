@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.71.0rc1 — release candidate (2026-12-28; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.71/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Changed
+- Three checks of `diagnose` are now notes: a plural without agreement ("os livro"), a singular next to a plural ("pelo atrasos") and a repeated sentence. They point at the place, offer no form and ask for no edit. They were wrong in 10 of 24, 2 of 14 and 6 of 8 findings on whole published texts.
+
+### Fixed
+- `diagnose` is silent on right sentences it used to question: "bunga bunga", "Atta sexdens sexdens", "do cosmos", "as micro e pequenas empresas", "a ponte as distancia", and an acronym whose two expansions differ by one word.
+- It recognizes passages in Spanish, and English inside lists, and does not check Portuguese grammar there.
+
+### Measured
+- False warnings on whole published texts nobody had read for the project: 17% in the first reading (68 of 398), then 8.4% in new texts after the causes were fixed (35 of 418), or 0.30 per 10,000 words. **The limit was 8%, so this criterion failed**, and the project claims no rate.
+- No wrong automatic correction in either reading.
+
+### Known limits
+- About one warning in twelve was false on published text. Drafts by students were not measured.
+
 ## 0.70.0rc1 — release candidate (2026-12-28; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.70/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
