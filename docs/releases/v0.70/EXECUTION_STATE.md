@@ -66,3 +66,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 28/12/2026: formas: cinco medidas com casos raros; o `diagnose` passa a conferir cada forma antes de oferecer, e a última medida deu zero em 29.191.
 - 28/12/2026: a trava levou o tempo a 19% a mais; barateada, com os mesmos avisos em 73.788 parágrafos, 3,3% a 3,7%.
 - 28/12/2026: portão de privacidade: um achado, um caminho de pasta inventado num comentário desta rodada, já trocado; aceito com `--allow`. Não é dado de ninguém.
+- 28/12/2026: CI manual [#191](https://github.com/Soturine/VozNativa/actions/runs/52240609253) sobre `7c05272`: 8 de 8. Suíte local: 2.391 passaram, 4 puladas, nenhuma falha.
