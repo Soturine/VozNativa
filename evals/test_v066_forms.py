@@ -9,7 +9,6 @@ FOUND = {                                                                # sente
     "Quando você ver a ponte, vire.": ("future_subjunctive", "ver", "vir"),
     "Se vocês se oporem, eu paro.": ("future_subjunctive", "oporem", "opuserem"),
     "O trem tinha chego cedo.": ("short_participle", "chego", "chegado"),
-    "A porta está meia aberta.": ("meio_adverb", "meia", "meio"),
     "É necessário a presença do síndico.": ("needed_agreement", "necessário", "necessária"),
     "Tratam-se de casos raros.": ("impersonal_se", "Tratam-se", "Trata-se"),
     "Os pedidos tratam-se de rotina.": ("impersonal_se", "tratam-se", None),
@@ -23,16 +22,14 @@ FOUND = {                                                                # sente
     "Os degrais da escada quebraram.": ("word_form", "degrais", "degraus"),
     "A caixa contêm pregos.": ("singular_accent", "contêm", "contém"),
     "A loja abre das 8h as 18h.": ("hour_crase", "as", "às"),
-    "Volte a aquela rua.": ("crase_aquele", "a aquela", "àquela"),
-    "Guarde toda a aquela papelada.": ("crase_aquele", "a aquela", "aquela"),
     "Ele escreveu à respeito da ponte.": ("male_crase", "à", "a"),
     "Você saiu porque?": ("why_form", "porque", "por quê"),
     "Não entendi o porque da pressa.": ("why_form", "porque", "porquê"),
     "Porque você não ligou?": ("why_form", "Porque", "Por que"),
     "Não sei aonde está a chave.": ("onde_aonde", "aonde", "onde"),
     "Vamos assistir o jogo na praça.": ("verb_government", "o", "ao"),
+    "POrque a feira fechou?": ("why_form", "POrque", None),
     "Prefiro chá do que café.": ("verb_government", "do que", None),
-    "Segue anexo as fotos da obra.": ("attached_agreement", "Segue anexo", "Seguem anexas"),
     "O juiz assinou o mandato de prisão.": ("look_alike", "mandato", "mandado"),
     "O texto ficou mau escrito.": ("look_alike", "mau", "mal"),
     "As caixas foram vendido ontem.": ("participle_number", "vendido", "vendidos"),
@@ -119,7 +116,7 @@ RIGHT = (
     "Sentiu a necessidade de vagar pela praia.",
     "O tráfego de pessoas e cargas cresceu.",
     "As regras a que obedecem os sócios são antigas.",
-    "Porque eu sou artista, né?",
+    "Porque eu sou artista, né?", "A safra levou a baixo dos preços.",
     "Gostei dela porque a princípio têm pressa todos.",
 )
 TYPES = {kind for kind, _, _ in FOUND.values()}
@@ -163,6 +160,12 @@ class WhatCompareReads(unittest.TestCase):
         for before, after in (("Ele saiu porque chovia.", "Ele saiu. Chovia."), ("A feira fechou devido àquela obra.", "A feira fechou. Havia aquela obra.")):
             with self.subTest(before):
                 self.assertEqual("fail", compare(before, after)["status"])
+
+    def test_the_plural_of_a_marker_reads_like_its_singular(self):
+        for wrong, right in (("Os preços estão ligado à safra.", "Os preços estão ligados à safra."), ("Os lucros são garantido pelo dono.", "Os lucros são garantidos pelo dono."),
+                             ("As feiras foram malsucedida.", "As feiras foram malsucedidas.")):
+            with self.subTest(wrong):
+                self.assertNotEqual("fail", compare(wrong, right)["status"])
 
     def test_devido_aquela_with_the_accent_is_still_a_cause(self):
         self.assertEqual("no_deterministic_issues", compare("A feira parou devido a aquela obra.", "A feira parou devido àquela obra.")["status"])

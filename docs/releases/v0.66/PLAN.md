@@ -128,6 +128,47 @@ Os textos novos, que ninguém leu para estas regras:
 
 Leio os achados sorteados de todos os tipos, até 20 de cada tipo e fonte. `why_form`, `entre_mim`, `participle_number`, `meio_adverb` e `attached_agreement` ficam ou saem por eles, pelos critérios 1 e 2, que não mudam. Se outro tipo passar de 10% nestes textos, também sai.
 
+## Resultado da segunda tentativa: 17 tipos passaram, três saíram
+
+2.444 parágrafos novos de conversa e 190 achados de artigos. Li os 273 sorteados da conversa e os 190 dos artigos.
+
+| Tipo | Conversa | Artigos | Resultado |
+|---|---|---|---|
+| `why_form` | 0 de 20 | 0 de 5 | passa; na primeira errava 14% |
+| `entre_mim` | 0 de 7 | — | passa pelo critério 2, com medida pequena |
+| `participle_number` | — | 0 de 20 | passa |
+| `needed_agreement` | 0 de 18 | 2 de 16 | 6%: passa |
+| `word_form` | 1 de 13 | — | 8%: passa. O errado é um comentário que fala da própria palavra |
+| `short_participle` | 0 de 1 | — | fica, com três casos ao todo |
+| `ago_twice`, `cujo_article`, `future_subjunctive`, `hour_crase`, `impersonal_se`, `look_alike`, `male_crase`, `onde_aonde`, `singular_accent`, `verb_government`, `word_division` | 0 de 205 | 0 de 136 | passam |
+| `crase_aquele` | 2 de 9 | 1 de 13 | **14%: sai** |
+| `meio_adverb`, `attached_agreement` | nenhum | nenhum | **saem**: não apareceram em três coletas |
+
+`crase_aquele` tinha passado na primeira, mas a regra desta tentativa vale para todos. O erro dela é tomar por preposição um "a" que sobrou: "é a aquela que coloquei".
+
+Nenhum achado anterior sumiu. Das formas aplicadas, o `compare` reprovou uma fora de citação: "POrque", em que ele viu um nome sumir. Agora, com maiúscula solta no meio da palavra, o aviso sai sem forma.
+
+**Terceira medida, só das formas.** O critério 3 pede zero em textos novos, e a correção veio depois da leitura. Aplico então as formas em textos que esta versão não usou, sem leitura. Tem de ser zero, fora de citação, em 1.700 formas ou mais. Tentei antes com 29.505 parágrafos que a v0.69 colheu para outras regras: só nove formas, nenhuma reprovada. Por isso `--split forms` percorre os artigos 1 a 105695 e 513713 a 2880804, e são as próprias regras que escolhem os parágrafos.
+
+**Resultado da terceira medida: ainda não.** Em 3.150 parágrafos, o `compare` reprovou duas formas fora de citação. Em "estão ligado à influência", ele contava "estão ligados a" como relação e "estão ligado a" não; outros marcadores tinham o mesmo defeito no plural ("garantidos", "malsucedidas"), e foram corrigidos juntos. Em "levou a baixo dos preços" o achado é que era errado: a palavra é "baixa". A regra agora cala depois de "levar".
+
+**Quarta medida**, igual à terceira, em outros textos: os artigos 2880805 a 6524908 (`--split forms2`). O critério não muda.
+
+**Resultado da quarta medida: passou**
+
+Em 2.921 parágrafos, apliquei as 2.951 formas que as regras oferecem. O `compare` reprovou 92, todas dentro de citação, onde ele deve reprovar mesmo. Fora de citação, nenhuma.
+
+### Qualificação
+
+| critério | limite | resultado |
+|---|---|---|
+| 1. achados errados, por tipo | 10% | o pior dos 17 que ficam tem 8% |
+| 2. tipo com menos de dez achados | todos certos | `entre_mim` (7) e `short_participle` (3) |
+| 3. forma oferecida que faz o `compare` reprovar, fora de citação | zero | uma na segunda conferência e duas na terceira medida, corrigidas; **zero** na quarta, em textos novos |
+| 4. achado da versão anterior que some | zero | zero |
+| 5. tempo do `diagnose` | +5% | +4,5% (mediana de seis medidas) |
+| 6. suíte inteira; nada corrigido sozinho | — | passa |
+
 ## O que isso não prova
 
 - Quem leu os achados foi o agente que escreveu as regras; não houve revisão de outra pessoa.

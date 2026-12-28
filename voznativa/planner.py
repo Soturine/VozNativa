@@ -109,10 +109,10 @@ _GRAMMAR_TYPES = ("plural_agreement", "impersonal_fazer", "existential_haver", "
                   "ainda_assim", "lost_crase", "plural_accent", "number_clash", "passive_agreement", "participle_gender", "double_preposition",
                   "esta_estar", "mais_mas", "e_is", "a_ver", "tras_traz", "fixed_expression",
                   # v0.66
-                  "future_subjunctive", "short_participle", "meio_adverb", "needed_agreement", "impersonal_se", "cujo_article", "entre_mim", "ago_twice", "word_division", "word_form",
-                  "singular_accent", "hour_crase", "crase_aquele", "male_crase", "why_form", "onde_aonde", "verb_government", "attached_agreement", "look_alike", "participle_number",
+                  "future_subjunctive", "short_participle", "needed_agreement", "impersonal_se", "cujo_article", "entre_mim", "ago_twice", "word_division", "word_form",
+                  "singular_accent", "hour_crase", "male_crase", "why_form", "onde_aonde", "verb_government", "look_alike", "participle_number",
                   # v0.68
-                  "near_word", "connective", "haver_modal", "verb_first", "number_noun", "pronoun_case", "gram_gender", "hour_verb", "subject_comma",
+                  "near_word", "connective", "haver_modal", "verb_first", "number_noun", "pronoun_case", "hour_verb",
                   # v0.69
                   "missing_accent", "misspelling")
 

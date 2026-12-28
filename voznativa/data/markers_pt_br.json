@@ -118,6 +118,8 @@
         "garantidamente",
         "garantido",
         "garantida",
+        "garantidos",
+        "garantidas",
         "inquestionavelmente",
         "comprova",
         "comprovam",
@@ -390,6 +392,7 @@
         "correlacionado",
         "correlacionada",
         "correlacionados",
+        "correlacionadas",
         "relacionado a",
         "relacionada a",
         "relacionados a",
@@ -399,6 +402,7 @@
         "relacionados os",
         "relacionadas os",
         "está ligado a",
+        "estão ligado a",
         "estão ligados a",
         "coincide com",
         "coincidem com"
@@ -435,6 +439,7 @@
         "recomenda-se",
         "recomendável",
         "é recomendado",
+        "é recomendada",
         "sugere-se",
         "aconselha-se",
         "aconselhável",
@@ -704,14 +709,20 @@
         "sucesso",
         "sucessos",
         "bem-sucedido",
-        "bem-sucedida"
+        "bem-sucedida",
+        "bem-sucedidos",
+        "bem-sucedidas"
       ],
       "failure": [
         "fracass*",
         "malsucedido",
         "malsucedida",
+        "malsucedidos",
+        "malsucedidas",
         "mal-sucedido",
-        "mal-sucedida"
+        "mal-sucedida",
+        "mal-sucedidos",
+        "mal-sucedidas"
       ],
       "larger": [
         "maior",
