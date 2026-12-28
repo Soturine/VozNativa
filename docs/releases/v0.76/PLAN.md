@@ -88,6 +88,17 @@ Os falsos de `missing_accent` são verbos que têm o mesmo desenho ("uma origem 
 
 Como nota, o aviso continua a mostrar o lugar, e a mensagem ainda diz como a palavra se escreve. O que sai é a sugestão pronta para aplicar.
 
+## Qualificação
+
+| critério | limite | resultado |
+|---|---|---|
+| 1. avisos falsos em textos inteiros | 8%; 0,4 por 10 mil palavras | **reprovou**: 12,6% e 0,53 |
+| 2. correção automática errada | zero | zero, em 2 |
+| 3. tipo com dez avisos ou mais | 10% | **reprovou** na primeira leitura; na segunda, `singular_crase` 0 de 14, `missing_accent` 9 de 60 e `repeated_word` 6 de 31; os dois últimos viraram nota |
+| 4. avisos da v0.71 que somem | 10% podiam ter ficado | nenhum sumiu |
+| 5. tempo do `diagnose` | +5% | igual ao da v0.75, na mediana de seis medidas |
+| 6. suíte inteira; nada corrigido sozinho | — | passa |
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Os textos são publicados, e por isso têm poucos descuidos: a conta não diz quantos avisos falsos saem num rascunho de estudante, nem quantos descuidos passam calados.
