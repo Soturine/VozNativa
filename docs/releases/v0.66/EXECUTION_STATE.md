@@ -52,7 +52,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.62/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
 | H3 | P2 | conversa, DF e vocabulário de 1932 a 1993 | BLOCKED (fonte) | [SOURCES](../v0.54/SOURCES.md) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #188 8/8; PR #66; merge `eca3637`; tag e pre-release `v0.66.0rc1` |
 
 ## Log
 
@@ -60,3 +60,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 27/12/2026: primeira conferência, 482 achados lidos: `why_form` e `entre_mim` reprovam.
 - 27/12/2026: segunda, 463 achados lidos: 17 tipos passam, três saem. A terceira medida, das formas, reprova duas de 3.186; corrigido, a quarta passa com zero de 2.951. O tempo do `diagnose` subiu 4,5%.
 - 27/12/2026: CI manual [#188](https://github.com/Soturine/VozNativa/actions/runs/52196613054) sobre `bc28add`: 8 de 8. Suíte local: 2.363 passaram, 4 puladas, nenhuma falha.
+- 27/12/2026: PR #66 integrado em `eca3637`; tag e pre-release `v0.66.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.67 continua em `evolution/v0.67`.
