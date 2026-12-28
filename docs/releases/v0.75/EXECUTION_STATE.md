@@ -61,7 +61,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.62/HUMAN_REVIEW.md) |
 | H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
 | H3 | P2 | conversa, DF e vocabulário de 1932 a 1993 | BLOCKED (fonte) | [SOURCES](../v0.54/SOURCES.md) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #197 8/8; PR #74; merge `799833d`; tag e pre-release `v0.75.0rc1` |
 
 ## Log
 
@@ -69,3 +69,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 28/12/2026: primeira conferência, 275 achados lidos: `subjunctive` reprovou com 7 de 61; as causas foram corrigidas.
 - 28/12/2026: segunda conferência em páginas novas: `subjunctive` 3 errados de 63, `bastante_plural` 0 de 13, `ha_time` 1 de 8; 1.647 formas aplicadas, nenhuma reprovada fora de citação.
 - 28/12/2026: CI manual [#197](https://github.com/Soturine/VozNativa/actions/runs/52266421040) sobre `f49e8f2`: 8 de 8. Suíte local: 2.450 passaram, 4 puladas, nenhuma falha.
+- 28/12/2026: PR #74 integrado em `799833d`; tag e pre-release `v0.75.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.76 continua em `evolution/v0.76`.
