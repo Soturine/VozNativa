@@ -1,4 +1,5 @@
 """v0.78: short messages: one sentence by itself, without accents, and how people write when they talk."""
+import re
 import unittest
 
 from voznativa.diagnose import diagnose
