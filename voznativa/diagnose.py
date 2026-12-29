@@ -1479,7 +1479,7 @@ def _listed_slips(c: _Reading) -> None:
                 if fix and not c.artistic and not same[0].get("fix"):
                     same[0]["fix"] = fix
                 continue
-        if fix is not None and kind in _READ_BEFORE_OFFERING and not c.artistic and not _reads_the_same(s.text, start, end, fix):
+        if fix is not None and (kind in _READ_BEFORE_OFFERING or (kind, start, end, message, fix) in new) and not c.artistic and not _reads_the_same(s.text, start, end, fix):
             fix, message = None, message + "; no form is offered here, because the check of meaning would read another thing in it"
         c.hint(kind, start, end, message, fix)
 

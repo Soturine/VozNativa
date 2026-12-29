@@ -1,6 +1,6 @@
 """v0.87: everyday slips that passed unseen when they were planted in published sentences: "a cidade tornou se famosa", "existe outros casos",
-"ontem a noite", "as bases foram feita por ele", "em 1991 eles foi", "o vilarejo esta em festa", "o problema e que", "os três tem".
-Every one is a suggestion.
+"ontem a noite", "as bases foram feita por ele", "o vilarejo esta em festa", "os três tem". Every one is a suggestion.
+"Em 1991 eles foi", "o problema e que" and ", mais acabou" were wrong too often in new text, twice, and are not here.
 
 "Pode se perder", "deve se casar" and "perguntou se ela vinha" are right with no hyphen: only the verbs that leave no doubt are here.
 """
@@ -36,7 +36,8 @@ _AFTER_SE = {
 _AFTER_SE = {stem: re.compile(p, re.I) for stem, p in _AFTER_SE.items()}
 _STEMS = sorted(_AFTER_SE, key=len, reverse=True)
 _ENOUGH_INFINITIVE = re.compile(r"(?<![\w-])(?:pod\w+|dev\w+|vai|vão|ia|iam|foi|foram|quer\w*|consegu\w+|começ\w+|pass\w+|cheg\w+|a|sem|de|para|por|ao|iria|irá|irão|vieram|veio|tent\w+|precis\w+|procur\w+|decid\w+|resolv\w+|além\s+de|e|costum\w+|conseguiram)\s+$", re.I)
-_SE = frozenset(("se",))
+# Most sentences with "se" have no such verb before it, and that is cheaper to see than the patterns are to run
+_MAY_LACK = re.compile(rf"(?<![\w-])(?:{_SAID}|vê|viu|trat|{'|'.join(sorted({s[:4] for s in _AFTER_SE}))})[a-zà-ú]*$")
 
 # 2. "Existe outros casos", "não existe provas", "falta fontes"
 _THERE = re.compile(rf"(?:{_START}|(?<![\w-])(?:não|também|já|ainda|só|onde|mas|porque|pois|e|que|apenas|quando|se|nunca|hoje|sempre|aqui|ali|aí|nele|nela|lá|como|nos?|nas?)\s+)"
@@ -44,7 +45,7 @@ _THERE = re.compile(rf"(?:{_START}|(?<![\w-])(?:não|também|já|ainda|só|onde|
 _THEY_ARE = {"existe": "existem", "existia": "existiam", "existiu": "existiram", "existirá": "existirão", "falta": "faltam", "faltava": "faltavam", "faltou": "faltaram"}
 _NOT_WHAT_EXISTS = frozenset("mais menos vezes apenas depois antes anos dias meses semanas horas séculos décadas milênios através jamais demais atrás simples graças".split())
 _WE = re.compile(r"[aei]rmos$|^(?:termos|pormos)$")                                                             # "só falta termos o açúcar"
-_INSIDE = re.compile(r"(?:n|d)(?:est|ess|outr|aquel|el)[aeo]s$|(?:nos|nas|dos|das|aos|pelos|pelas|entre)$")                    # "existe noutras línguas"
+_INSIDE = re.compile(r"(?:n|d)(?:est|ess|outr|aquel|el)[aeo]s$|[àa]quel[ea]s$|(?:nos|nas|dos|das|aos|pelos|pelas|entre)$")                    # "existe noutras línguas"
 _LACK = re.compile(r"(?<![\w-])(?:a|à|da|na|pela|uma|de|por|sem|em|com|alguma|muita|sua|cuja|essa|esta|nenhuma|sente|sentiu|faz|fazem|fez|e|ou)\s+$", re.I)
 
 # 3. "Ontem a noite", "as vezes, ele chora", "estou a disposição", ", a medida que o tempo passa"
@@ -56,34 +57,19 @@ _WHILE = re.compile(r"(?:^|(?<=[.;,(–—]\s)|(?<=\()|(?<![\w-])(?:e|que)\s+)(?
 # 4. "As bases foram feita por ele": the list of participles had not "feito"
 _MADE = re.compile(r"(?<![\w-])(?P<be>foram|serão|sejam|são|eram|seriam|fossem)\s+(?:(?:também|já|todos|todas|ainda|só|apenas|muito|bem|depois|então)\s+)?(?P<at>feit[oa])\b(?!-)", re.I)
 
-# 5. "Em 1991 eles foi", "logo em seguida eles vai"
-_THEY_DO = {"foi": "foram", "é": "são", "está": "estão", "vai": "vão", "quer": "querem", "fez": "fizeram", "faz": "fazem", "era": "eram", "estava": "estavam", "pode": "podem", "deve": "devem", "tinha": "tinham", "teve": "tiveram", "disse": "disseram", "ficou": "ficaram", "será": "serão"}
-_THEY = re.compile(rf"(?P<before>[^\s]+)\s+[\"“'(]?(?P<who>eles|elas)\s+(?:(?:não|já|também|só|ainda|nunca|sempre)\s+)?(?P<at>{'|'.join(_THEY_DO)})\b(?!-|\s+(?:que|quem)\b|\s+(?:[^\W\d_]+\s+)?(?:tempo|anos?|dias?|meses)\b)", re.I)
-# "Para eles é fácil", "um deles e elas foi", "maior do que eles era o medo", "a nenhum de eles"
-_NOT_THE_SUBJECT = re.compile(r"(?:para|pra|com|por|entre|sobre|contra|sem|a|à|às|ante|até|como|que|de|em|sob|perante|após|desde|segundo|conforme|contra|e|ou|nem|menos|exceto|salvo|todos|todas|ambos|são|é|foi|foram|eram|era|ser|sendo|só|apenas|quem|nós|eu|você|ele|ela|[a-zà-ú]+(?:[aei]r|[aei]ndo))$", re.I)
-
-# 6. "O vilarejo esta em festa", "a produção esta em baixa": after the noun it can only be the verb
+# 5. "O vilarejo esta em festa", "a produção esta em baixa": after the noun it can only be the verb
 _NOUN_IS = re.compile(rf"(?<![\w-])(?P<art>o|a|este|esse|aquele|essa|aquela|meu|seu|nosso|minha|sua|nossa|um|uma|do|no|ao|da|na)\s+(?P<noun>{_W}{{3,}}|(?-i:[A-ZÀ-Ú])[a-zà-ú-]+)\s+(?:(?:não|já|também|ainda|só|sempre)\s+)?(?P<at>esta)\s+(?P<next>em|no|na|muito|bem|mal|{_W}{{2,}}[aei]ndo|{_W}{{3,}}[ai]do|aqui|lá|errado|errada|certo|certa|correto|correta|completo|completa|pronto|pronta|disponível|cheio|cheia|incompleto|incompleta|vazio|vazia)\b", re.I)
 _NOT_DOING = frozenset("quando segundo comando bando quanto mundo fundo lado estado sentido partido período marido pedido".split())
 
-# 7. "O problema e que", "isso e muito bom": the verb lost its accent
-_IS_THAT = re.compile(rf"(?:{_START}|(?<![\w-])(?:mas|porque|pois)\s+)(?:(?:o|a|meu|minha|nosso|nossa|único|única|grande)\s+){{1,2}}(?:problema|verdade|fato|facto|ideal|questão|pior|ponto|curioso|importante|interessante|engraçado|estranho|triste)\s+(?P<at>e)\s+(?=que\b)", re.I)
-_THIS_IS = re.compile(rf"(?:{_START}|(?<![\w-])(?:que|mas|porque|pois|quando|se)\s+)(?:isso|isto|aquilo|tudo\s+isso)\s+(?P<at>e)\s+(?=(?:um|uma|muito|verdade|importante|bom|ruim|só|apenas|óbvio|claro|normal|possível|impossível|necessário|errado|certo|fundamental|essencial|absurdo|ridículo|comum|fácil|difícil|inaceitável)\b)", re.I)
-
-# 8. "Os três tem", "os outros tem": a plural with no noun beside it
+# 6. "Os três tem", "os outros tem": a plural with no noun beside it
 _THE_THREE = re.compile(rf"(?:{_START}|(?<![\w-])(?:que|mas|porque|pois|quando|se|onde|como|e)\s+)(?P<who>(?:os|as)\s+(?:dois|duas|três|quatro|cinco|outros|outras|demais|primeiros|primeiras|últimos|últimas)|ambos|ambas)\s+(?:(?:não|já|também|ainda|só|sempre)\s+)?(?P<at>tem|vem|mantém|contém|obtém)\b(?!-)", re.I)
 _HAVE = {"tem": "têm", "vem": "vêm", "mantém": "mantêm", "contém": "contêm", "obtém": "obtêm"}
 
-# 9. ", mais presumo", ", mais após", ", mais a verdade é": what is opposed, not added
-_BUT = re.compile(r",\s+(?P<at>mais)\s+(?=(?:após|depois\s+que|quando|se\s+(?:eu|ele|ela|você|não|for|fosse|houver|quiser)|embora|apesar|talvez|sempre\s+(?:que|foi|é)|ainda\s+(?:não|assim|é|há|está|falta)|sinto|presumo|penso|sei\s+(?:que|se)|quero|queria|posso|podemos|pode|podem|deve|devem|estou|está|estão|estava|"
-                  r"foram|são|era|eram|acabou|acabaram|continua|continuou|permanec\w+|depende|preciso\s+(?:de|que|[a-zà-ú]+[aei]r)|prefiro|espero|nem\s+(?:sempre|todos|todas|tudo)|a\s+verdade|o\s+problema|o\s+resultado\s+(?:não|é|foi)|quase\s+nada|mesmo\s+assim|ao\s+mesmo\s+tempo|aí|aqui|no\s+entanto|sem\s+sucesso|sim\s+de|acredito|já|existe|existem|percebi|consegui|gosto|infelizmente)\b)", re.I)
-_HOW_MUCH = re.compile(r"\bquant[oa]s?\b|\bnão\s+só\b|\bmais\b[^.;]{0,60}$|\bmenos\b[^.;]{0,40}$|\d\s*$|(?<![\w-])e$", re.I)
-
-# 10. "Porque mudar o nome?", "Porque eu não posso entrar?"
+# 7. "Porque mudar o nome?", "Porque eu não posso entrar?"
 _WHY = re.compile(r"^[\s\"“'(—–-]*(?P<at>porque)\s+(?=(?:eu\s+(?:não\s+)?(?:posso|devo|tenho|preciso|deveria|teria|faria|iria|seria)|tant[oa]s?|mud[ao]r?|cri[ao]r?|us[ao]r?|faz(?:er|em)?|exist\w+|há|meu|minha|seu|sua|nosso|nossa|ninguém|alguém|quem|algu(?:ns|mas)|tem|têm|tenho|"
                   r"precis\w+|dev\w+|pod\w+|quer\w*|acontec\w+|escolh\w+|estud\w+|compr\w+|vot\w+|l[eê]r?|vocês|nós|foram|era|está|estão|ainda|nunca|já|todos|todas|tudo)\b[^.!]*\?\W*$)", re.I)
 
-# 11. Written as one word, or with a letter for another
+# 8. Written as one word, or with a letter for another
 _GLUED = {"envez": "em vez", "porenquanto": "por enquanto", "asvezes": "às vezes", "ásvezes": "às vezes", "àsvezes": "às vezes", "denovo": "de novo", "porisso": "por isso", "apartir": "a partir", "oque": "o que", "poriso": "por isso", "comtudo": "contudo", "encontra-sem": None}
 _GLUED = {k: v for k, v in _GLUED.items() if v}
 _LETTERS = {"proceço": "processo", "proceços": "processos", "recurço": "recurso", "recurços": "recursos", "interece": "interesse", "intereces": "interesses", "suscesso": "sucesso", "susesso": "sucesso", "nescessário": "necessário", "nescessária": "necessária", "nescessidade": "necessidade",
@@ -105,7 +91,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             return                                              # a name, or an abbreviation
         out.append((kind, *m.span("at"), message, fix and _cased(fix, m["at"])))
 
-    if not _SE.isdisjoint(have):
+    if "se" in have and any(_MAY_LACK.search(part[-14:]) for part in low.split(" se ")[:-1]):
         for pattern in (_THAT, _DEALS, _BECAME):
             for m in pattern.finditer(text):
                 verb = m["verb"].lower()
@@ -136,24 +122,13 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         if m["at"].lower() == "feito" and re.match(r"\s+(?:um|uma|o|a|gente|louc[oa]s?|cão|gato|crianças?|animais)\b", text[m.end():], re.I):
             continue                                            # "são feito gente": like people
         add("participle_number", m, f"'{m['be']} {m['at']}': the participle agrees with the subject, which is plural", m["at"].lower() + "s")
-    for m in seen(_THEY, " eles ", " elas ", "\"eles ", "“eles ", "(eles ", "\"elas ", "“elas ", "(elas "):
-        if not _NOT_THE_SUBJECT.search(m["before"]) and not re.search(r"\bd[eo]\s+que\s+$", text[:m.start("who")]):
-            add("verb_agreement", m, f"'{m['who']} {m['at']}': the subject is plural", _THEY_DO[m["at"].lower()])
     for m in seen(_NOUN_IS, " esta "):
         after, noun = m["next"].lower(), m["noun"].lower()
         if after in _NOT_DOING or noun in ("que", "com", "para", "por") or noun.endswith(("ndo", "ar", "er", "ir", "ou", "mente")) and noun not in ("lugar", "ar") or m["art"].lower() in ("a", "da", "na") and noun.endswith(("ou", "am")) or re.match(r"\s+(?:particular|especial)\b", text[m.end():]):
             continue
         add("esta_estar", m, f"'{m['noun']} esta {m['next']}': the verb is written with an accent ('está')", "está")
-    for m in seen(_IS_THAT, " e que "):
-        if not text.rstrip().endswith("?"):
-            add("e_is", m, "the verb is 'é'", "é")
-    for m in seen(_THIS_IS, "isso e ", "isto e ", "aquilo e "):
-        add("e_is", m, "the verb is 'é'", "é")
     for m in seen(_THE_THREE, " tem", " vem", "tém"):
         add("plural_accent", m, f"'{m['who']} {m['at']}': with a plural subject it is '{_HAVE[m['at'].lower()]}'", _HAVE[m["at"].lower()])
-    for m in seen(_BUT, ", mais "):
-        if not _HOW_MUCH.search(text[:m.start()]) and not re.match(r"[^.;!?]{0,60}\sdo\s+que\b", text[m.end():]):              # "mais eram contra do que a favor"
-            add("mais_mas", m, "'mais' is an amount; what opposes two ideas is 'mas'", "mas")
     for m in seen(_WHY, "porque "):
         if len(text.split()) <= 16 and not re.search(r"(?:\bné|\bcerto|\bnão\s+é|\bentendeu|\bok)\s*\?\W*$", text, re.I):
             add("why_form", m, "a question is asked with 'por que'", "por que")
