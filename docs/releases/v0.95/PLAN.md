@@ -52,3 +52,47 @@ Os sete dos artigos: "nichados", "infroestrutura" (trocadilho do autor), "eupist
 Passei também os parágrafos dos mesmos artigos **um a um**, como quem cola só um trecho. Aí a trava de texto longo não vale, e saem 94 avisos, dos quais cerca de 40 são termos certos: "otológicos", "carreando", "pactuações", "cesuras". Desligar a regra só em texto longo, como eu tinha previsto, deixaria esse caso errado.
 
 **O que separa os dois.** Testei a frequência da palavra sugerida, a sequência de letras e a presença de outro descuido no mesmo trecho. Nenhum separa "chancelamento", que existe, de "enfretamento", que não existe. Falta ao programa saber que a palavra existe.
+
+### O que mudou depois dela
+
+Baixei as entradas portuguesas do Wikcionário em inglês (402 mil formas, pelo Kaikki). Elas cobrem só 7 dos 42 termos certos que a regra acusava: "otológicos" está lá, "patência" e "lombotomia" não. Lista de palavras não resolve.
+
+A regra passou a falar **só quando a própria palavra tem sinal de erro**:
+
+| Sinal | Exemplo |
+|---|---|
+| o acento está em outra letra | "váriavel", "exposiçáo" |
+| duas letras trocaram de lugar | "arqiuvo", "desginações" |
+| três letras numa sequência que o português não tem | "tnecido", "desssas" |
+| a palavra a uma letra dali é das 1.470 mais comuns | "possiblidade", "utlizado" |
+| o artigo grudou no nome | "ocontrário" |
+
+A primeira letra tem de ser a mesma, e palavra repetida num texto longo continua contando como termo do autor.
+
+O preço é ver menos: dos 441 avisos do fórum, sobram 261 (59%). "Enfretamento" deixou de ser apontado, porque nada o separa de "chancelamento". Nos 61.875 parágrafos de artigos já usados, os avisos caíram de 334 para 138, e os errados que achei entraram na lista de palavras certas. **Isso não é medida.**
+
+## Segunda conferência
+
+Nenhum destes textos foi aberto até a data deste commit.
+
+1. **Artigos inteiros:** 180 artigos novos do sorteio `eleventh` (SciELO Brasil, CC BY). Leio todos os avisos `typo`.
+2. **Os mesmos artigos, parágrafo a parágrafo** (os de 15 palavras ou mais), como quem cola um trecho. Leio todos.
+3. **Texto sem revisão:** 40.000 parágrafos do fórum, 20.000 de `second` e 20.000 de `kept`, semente 97, sem os usados na v0.94 e na primeira conferência. Sorteio 150 avisos e leio.
+
+Conta como falso o mesmo que na primeira.
+
+### Critérios da segunda
+
+1. Artigos inteiros: no máximo **8%** de falsos, ou no máximo dois se houver menos de 25 avisos.
+2. Parágrafo a parágrafo: no máximo **8%**, com a mesma exceção.
+3. Fórum: no máximo **5%**.
+4. Nenhuma correção automática nova.
+5. Tempo: nos textos sem aviso novo, no máximo **10%** a mais que na v0.94.
+6. A suíte inteira passa.
+
+Não há terceira. Se 1, 2 ou 3 reprovar, fica só o acento em outra letra se ele, sozinho, passar nos três; senão a regra sai.
+
+## O que isso não prova
+
+- Quem lê os avisos é quem escreveu a regra.
+- O fórum é de programação, e parte das palavras certas saiu dele.

@@ -61,3 +61,10 @@ A causa é uma só. Em texto publicado quase não há erro de digitação, e a r
 **O que ainda passa.** Nos 60 parágrafos novos, 1.674 palavras, anotei 36 descuidos sem ver a saída do programa. A v0.93 aponta **18**, e a v0.94 aponta os mesmos **18**: nenhum dos 60 tinha acento de antes de 2009 nem artigo trocado. O que falta: palavra digitada errada (4), vírgula depois do sujeito (3), acento que depende da frase ("o ultimo caso", "sempre esta dando"), concordância com o sujeito depois do verbo ("será listado os pedidos") e palavra trocada ou faltando ("Eu não o que está dando").
 
 **Depois da medida**, e sem mudar esses números, corrigi quatro dos cinco falsos do fórum e dos artigos: "canoas que vêem da outra margem" é "vêm", e "Um lança o erro, e o outro devolve" tem pronome, não artigo, e "o seu daquela página" também.
+
+**Tempo.** O total sobe 7,9% em 500 parágrafos, contra a v0.93 (2,28 s para 2,46 s). O caso comum sobe 5% (2,90 ms para 3,05 ms).
+
+## O que isso não prova
+
+- Quem leu os avisos foi quem escreveu as regras.
+- Nos 60 parágrafos novos os dois tipos não apareceram, então ali não há ganho a mostrar. O fórum é de depois de 2014, e acento de antes de 2009 aparece ali em 90 de 40.000 parágrafos. Em artigos, foram 78 avisos em 180.
