@@ -33,7 +33,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | N47 | P1 | resumo reprovado só pela conta de "não", "pode" e "deve" | DONE: vira pergunta para quem lê; 103 de 104 afirmações viradas consertadas, como antes, e metade das mudanças em resumo certo | [PLAN.md](PLAN.md#segunda-conferência-passou) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #202 8/8; PR #79; merge `2e0c4d1`; tag e pre-release `v0.80.0rc1` |
 | N46 | P1 | avisos falsos em textos inteiros: baixar de 12,6% para 8% ou menos, medido em textos novos | reprovou duas vezes: 12,8% e 9,1%; causas corrigidas, sem promessa de taxa | [v0.79](../v0.79/PLAN.md#resultado-da-segunda-leitura-reprovou) |
 | N45 | P1 | uma frase sozinha sem acento; "as 8h", "por ai", "segue os arquivos" | DONE: o acento como nota, o resto como sugestão; "agente vai" e "esta tudo certo" falharam e ficaram fora | [v0.78](../v0.78/PLAN.md) |
 | N44 | P1 | "não sei porque", "a cidade que eu moro", "os mesmo critérios", "pode vim", "cuja foi premiada", "a muito tempo" | DONE, como sugestão | [v0.77](../v0.77/PLAN.md) |
@@ -74,3 +74,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 28/12/2026: primeira conferência, com o código de `8e5f35b`: 96 de 100 contra 100; reprovou no critério 1.
 - 29/12/2026: segunda conferência, com o mesmo código: 103 de 104 com as duas páginas, 381 frases mudadas contra 804; passou.
 - 29/12/2026: CI manual [#202](https://github.com/Soturine/VozNativa/actions/runs/52438168937) sobre `eb95bfd`: 8 de 8. Suíte local: 2.485 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #79 integrado em `2e0c4d1`; tag e pre-release `v0.80.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.81 continua em `evolution/v0.81`.
