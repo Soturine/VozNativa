@@ -33,7 +33,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | N74 | P1 | palavra digitada errada ("tranporte") | DONE: 1 falso em 51 em artigos, 4 em 150 no fórum | [PLAN.md](PLAN.md#resultado-da-segunda) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #217 8/8; PR #94; merge `8750d93`; tag e pre-release `v0.95.0rc1` |
 | N72 | P1 | "idéia", "vôo", "freqüência" | DONE: 2 falsos em 90 no fórum, 0 em 78 em artigos | [PLAN.md](../v0.94/PLAN.md#resultado) |
 | N73 | P1 | "um requisição", "no tabela" | DONE: 2 falsos em 61 no fórum | [PLAN.md](../v0.94/PLAN.md#resultado) |
 | N75 | P1 | o que a leitura às cegas mostrou que ainda passa | READY | [PLAN.md](../v0.94/PLAN.md#resultado) |
@@ -100,3 +100,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 29/12/2026: rodada aberta a partir de `main` em `5a74433`.
 - 29/12/2026: primeira conferência reprovada em artigos (7 falsos em 44); regra estreitada. Segunda: 1 em 51 em artigos, 4 em 150 no fórum.
 - 29/12/2026: CI manual [#217](https://github.com/Soturine/VozNativa/actions/runs/52535312881) sobre `ec90e1f`: 8 de 8. Suíte local: 2.620 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #94 integrado em `8750d93`; tag e pre-release `v0.95.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.96 continua em `evolution/v0.96`.
