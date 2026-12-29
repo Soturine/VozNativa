@@ -313,6 +313,10 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.110.0 — release candidate `0.110.0rc1` (`docs/releases/v0.110/`): a revisão cega é uma página do site: a pessoa lê, marca e envia com um clique
+- [x] a revisão cega e os pedidos novos são páginas do site, com envio em um clique
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.109.0 — release candidate `0.109.0rc1` (`docs/releases/v0.109/`): arquivo danificado, de outro formato ou aberto no Word tem uma resposta que diz o que fazer
 - [x] arquivo danificado, de outro formato ou aberto no Word tem uma resposta que diz o que fazer
 - [ ] para a estável: revisão humana cega, holdout independente
