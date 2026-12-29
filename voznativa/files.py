@@ -30,6 +30,8 @@ def told(path: str | Path) -> str | None:
     if not head:
         return f"{path.name}: o arquivo está vazio (0 bytes); peça outra cópia"
     found = next(((what, advice) for start, what, advice in _HEADS if head.startswith(start)), None)
+    if not found and path.suffix.lower() in (".docx", ".pdf") and re.match(rb"(?i)(?:\xef\xbb\xbf)?\s*<(?:!doctype html|html)", head):
+        found = ("é uma página da internet salva com nome de documento", "baixe o arquivo de novo; o site pode ter pedido login ou mostrado um erro")
     if not found and head.startswith(b"PK"):
         try:
             with zipfile.ZipFile(path) as z:

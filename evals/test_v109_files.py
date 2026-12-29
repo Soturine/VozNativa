@@ -63,7 +63,8 @@ class Files(unittest.TestCase):
                  "planilha": self.package("a.xlsx", xl__workbook_xml="<p/>"), "RTF": self.file("a.rtf", b"{\\rtf1 Barco.}"), "é um RTF": self.file("b.docx", b"{\\rtf1 Barco.}"),
                  "senha": self.file("a.doc", bytes.fromhex("D0CF11E0A1B11AE1") + b"\0" * 99), "tire a senha": self.file("c.docx", bytes.fromhex("D0CF11E0A1B11AE1") + b"\0" * 99),
                  "imagem": self.file("a.png", b"\x89PNG\r\n\x1a\n" + b"\0" * 9), "um PDF": self.file("a.txt", b"%PDF-1.7\n"), "vazio": self.file("d.docx", b""),
-                 "temporário": self.file("~$a.docx", b"\x05Barco" + b" " * 60), "documento do Word": self.package("a.docm", word__document_xml="<w/>")}
+                 "temporário": self.file("~$a.docx", b"\x05Barco" + b" " * 60), "página da internet": self.file("e.pdf", b"\r\n<!DOCTYPE html>\n<html><p>Entre com a senha</p></html>"), "baixe": self.file("e.docx", b"<html></html>"),
+                 "documento do Word": self.package("a.docm", word__document_xml="<w/>")}
         for expected, path in kinds.items():
             with self.subTest(expected):
                 self.assertIn(expected, self.refused("diagnose", path))
