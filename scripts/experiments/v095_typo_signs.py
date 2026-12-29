@@ -31,7 +31,7 @@ def main() -> int:
             in_words.update(around[i:i + 3] for i in range(len(around) - 2))
     common = sorted(w for w, n in pages.items() if n >= PAGES_OF_A_COMMON_ONE and len(w) >= 6 and oldspelling.is_current(w))
     sequences = sorted(s for s, n in in_words.items() if n >= IN_WORDS)
-    (ROOT / "voznativa" / "data" / "typo_signs_pt_br.json").write_text(json.dumps({
+    (ROOT / "voznativa" / "data" / "typo_signs_pt_br.json").write_text(json.dumps({"schema_version": "1", "evidence": {"level": "editorial", "limits": "Letters of an encyclopedia; words of other trades are missing."}, 
         "about": "What tells a slip of the fingers from a rare word: the sequences of three letters that Portuguese words have (^ and $ are the ends of the word), and the words that are the most common.",
         "basis": "Counted in the pages of the Portuguese Wikipedia (CC BY-SA) by scripts/experiments/v095_typo_signs.py. Only letters and word forms; no sentence of any page.",
         "sequences": " ".join(sequences), "common": " ".join(common)}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
