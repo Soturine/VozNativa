@@ -47,6 +47,8 @@ Em 221 arquivos inteiros, o texto e os avisos são os mesmos da v0.108, sem perd
 
 Os cinco critérios foram cumpridos.
 
+A primeira CI (#232) reprovou: com o pypdf 7.4.2, mais novo que o da medida, uma frase técnica em inglês do leitor aparecia antes da nossa mensagem. Foi corrigido. Com essa versão, comentar nos 125 PDFs danificados deu 69 cópias e 56 recusas, sem erro técnico.
+
 ## O que isso não prova
 
 - Que um PDF danificado é sempre percebido. O leitor de PDF conserta o que consegue e não conta o que perdeu.

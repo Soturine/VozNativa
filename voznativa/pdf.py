@@ -23,6 +23,7 @@ reliably, or recognise inline math inside a sentence.
 from __future__ import annotations
 
 import hashlib
+import logging
 import os
 import re
 import tempfile
@@ -61,6 +62,7 @@ def _pypdf():
     except ImportError as error:
         raise PdfUnavailable("PDF support needs the optional dependencies: python -m pip install pypdfium2 pypdf") \
             from error
+    logging.getLogger("pypdf").addHandler(logging.NullHandler())        # its remarks on a damaged file, in English, went to the screen before ours
     return pypdf
 
 
