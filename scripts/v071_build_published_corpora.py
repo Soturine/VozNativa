@@ -140,7 +140,7 @@ def build_science() -> dict:
         if d["skip"] or (d["doi"] or "").lower() in used:
             skipped[d["skip"] or "used"] = skipped.get(d["skip"] or "used", 0) + 1
             continue
-        rows.append({"id": f"p{'stuabeqijklm'[DRAW]}-{len(rows) + 1:04d}", "pid": code, "doi": d["doi"], "url": d["url"], "license": f"CC-BY-{d['version']}", "text": d["text"]})
+        rows.append({"id": f"p{'stuabeqijklmn'[DRAW]}-{len(rows) + 1:04d}", "pid": code, "doi": d["doi"], "url": d["url"], "license": f"CC-BY-{d['version']}", "text": d["text"]})
         print(len(rows), file=sys.stderr, flush=True)
         if len(rows) == (180 if DRAW > 6 else ARTICLES):
             break
