@@ -84,7 +84,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             for m in _UP_DOWN.finditer(text):
                 fix = "acima" if m["way"].lower() == "cima" else "abaixo"
                 add("word_division", m, f"'{m['at']}' is written '{fix}'", fix)
-    if " em baixo" in low and not re.search(r"\bem\s+baixo,?\s+(?:e|ou|a|médio|e\s+médio)\s+(?:em\s+)?(?:alto|médio|baixo|elevado)", text, re.I):
+    if " em baixo" in low and not re.search(r"\bem\s+baixo,?\s+(?:e|ou|a|médio|moderado|regular|e\s+médio)(?:\s+(?:e|ou))?\s+(?:em\s+)?(?:alto|médio|baixo|elevado)", text, re.I):
         for m in _BELOW.finditer(text):
             if m["at"][3:].strip()[0] == "b":
                 add("connective", m, "'em baixo', of a place, is written 'embaixo'", "embaixo")
