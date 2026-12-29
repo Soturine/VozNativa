@@ -87,10 +87,33 @@ def same_word(old: str, new: str) -> bool:
     return _bare(old) == _bare(new) and _folded(old) != _folded(new)
 
 
+# v0.33 T3: spelling older than the reforms. In such text "haver" is often to get or to have ("tudo o que houveram na viagem") and
+# nothing in the sentence settles it. Lower case only: names keep old spellings. One form near the verb is enough.
+_V, _L = "aeiouáéíóúâêôãõ", "[a-zà-ú]"
+_OLD_SPELLING = re.compile(
+    rf"(?<![^\W\d_])[^\W\d_]*[ſũẽĩ]|(?<![^\W_])(?:hum(?:as?|s)?|huns|hia|hiam|hir|he|ahi|alli|hontem|cousas?|dous|emfim|comtudo|egrejas?|"
+    rf"paes?|mãi|mui|foy|muyt[oa]s?|reys?|reyn[oa]s?|porêm|quasi|réos?|ceos?|tractad[oa]s?|sah[ie]{_L}*|cahi{_L}*|(?:puz|quiz)[eé][rs]{_L}*|"
+    rf"(?:for|er|tinh|havi|vinh|fizer|podi|dizi)ão|{_L}{{2,}}avão|{_L}{{2,}}aes|{_L}{{2,}}oens|"
+    rf"(?:{_L}*[{_V}](?!mm[eu]nt)(?:cc(?![eêiíãõ])|bb|dd|ff|gg|ll|mm|nn|pp|tt)[lr]?[{_V}]{_L}*?|{_L}*(?:th|ph)[lr]?[{_V}y]{_L}*?|"
+    rf"{_L}*mpt{_L}*?|(?:{_L}*[eio])?script{_L}*?|sc(?:ien|en){_L}*?)"
+    rf"(?:(?<=[{_V}])s?|[aeo]s?|[aei]r|[aeiou]m|ão|ões|al|aes|ou|[ei]u))(?![^\W_])")
+_NOT_OLD = frozenset("connosco commerce collage pizza villa ville cappella allegro opera staff office offline buffet all software hippie hobbies "
+                     "the then there these those other another others brother mother father they them that this with thesis theme three "
+                     "thriller through throne rappers rapper blogger grille belle nouvelle elle offshore account accounts "
+                     "smartphone smartphones iphone iphones phone phones reggae commodities".split())
+_OLD_NEAR = 1500                                                                # characters on each side of the verb
+
+
+def _old_spelling_near(text: str, at: int) -> str | None:
+    """A spelling older than the reforms close to ``at``, or None. Close, so that one old quotation does not mark a whole thesis."""
+    start, end = text.rfind(" ", 0, max(0, at - _OLD_NEAR)) + 1, text.find(" ", at + _OLD_NEAR)
+    return next((m.group(0) for m in _OLD_SPELLING.finditer(text[start:end if end > 0 else len(text)])
+                 if m.group(0) not in _NOT_OLD), None)
+
+
 def has_old_spelling(text: str) -> bool:
     """Whether a lower-case word of ``text`` is an old spelling by its form ("pharmacia", "hontem") and by the count. A text of today
     typed without accents ("voce tambem") is not old: accents alone say nothing."""
-    from .diagnose import _NOT_OLD, _OLD_SPELLING
     return any(w.group(0) not in _NOT_OLD and w.group(0) not in ("hum", "he") and _words().get(w.group(0), ("",))[0] == "period"
                for w in _OLD_SPELLING.finditer(text))
 

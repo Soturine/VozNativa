@@ -9,7 +9,7 @@ import re
 
 from . import oldspelling
 from .mixups import _like_a_name
-from .slips import _OPENS, _WHEN, _cased, _flat, _is_plural
+from .slips import _OPENS, _WHEN, _cased, _finder, _flat, _is_plural
 
 _NOT = r"(?:(?:não|também|já|só|ainda|me|te|se|nos|lhe|o|a)\s+){0,2}"
 
@@ -119,11 +119,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     """(kind, start, end, message, right form) of each such form in a sentence."""
     out, low = [], _flat(text)
 
-    def seen(pattern: re.Pattern, *signs: str):
-        for sign in signs:                                      # a plain loop: this runs some thirty times for each sentence
-            if sign in low:
-                return pattern.finditer(text)
-        return ()
+    seen = _finder(text, low)
 
     def add(kind: str, m: re.Match, message: str, fix: str | None, group: str = "at") -> None:
         if _like_a_name(text, *m.span(group)) or re.search(r"\s[A-ZÀ-Ý]", m[group]):

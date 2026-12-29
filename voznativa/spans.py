@@ -280,7 +280,7 @@ def across_paragraphs(text: str) -> list[tuple[int, int]]:
 PATTERNS: list[tuple[str, re.Pattern]] = [
     ("code_block", re.compile(r"(```|~~~)[^\n]*\n.*?\n\s*\1", re.S)),
     ("inline_code", re.compile(r"`[^`\n]+`")),
-    ("command", re.compile(r"(?m)^\s*[$>]\s+\S.*$")),
+    ("command", re.compile(r"(?m)^[^\S\n]*[$>]\s+\S.*$")),     # not "^\s*": over many blank lines it takes minutes
     ("url", re.compile(r"\bhttps?://[^\s<>\"'`]+[^\s<>\"'`.,;:!?)\]}]")),
     ("email", re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b")),
     # v0.10.5 (V105-GAP-07): a quote may cross one line break (hard-wrapped text, PDF copies); before, the

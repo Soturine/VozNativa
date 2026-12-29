@@ -7,7 +7,7 @@ from __future__ import annotations
 import re
 
 from . import oldspelling
-from .slips import _cased, _flat, _word_set
+from .slips import _cased, _finder, _flat, _word_set
 
 _PRO = r"(?:me|te|se|lhes?|nos|os?|as?)"
 _PULLS = r"(?:não|nunca|jamais|ninguém|que|quem|quando|embora|enquanto|porque|onde|cujos?|cujas?|conforme|caso)"
@@ -67,11 +67,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     """(kind, start, end, message, right form) of each in a sentence."""
     out, low, have = [], _flat(text), _word_set(text)
 
-    def seen(pattern: re.Pattern, *signs: str):
-        for sign in signs:
-            if sign in low:
-                return pattern.finditer(text)
-        return ()
+    seen = _finder(text, low)
 
     def add(kind: str, m: re.Match, message: str, fix: str | None, group: str = "at") -> None:
         out.append((kind, *m.span(group), message, fix and _cased(fix, m[group])))

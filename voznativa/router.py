@@ -227,7 +227,7 @@ def route(text: str, task: str = "rewrite", genre: str | None = None, channel: s
         "register_explicit": bool(register),
         "register_conflict": bool(register and default_register and register != default_register),
         "has_code": bool(re.search(r"```|`[^`\n]+`", text)),
-        "has_markdown": bool(re.search(r"(?m)^#{1,6} |^\s*[-*] |\*\*[^*]+\*\*", text)),
+        "has_markdown": bool(re.search(r"(?m)^#{1,6} |^[^\S\n]*[-*] |\*\*[^*]+\*\*", text)),
     }
     time_info = infer_time_of_text(text)
     structure_info = infer_structure(text)

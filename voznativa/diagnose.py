@@ -35,7 +35,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from .modes import MODES
-from .oldspelling import _is_known
+from .oldspelling import _is_known, _old_spelling_near
 from . import commas, concord, crase, forms, govern, hyphens, mixups, nearwords, oldspelling, placement, slips, spelling, usage
 
 SCHEMA_VERSION = 2   # v0.10 CP4: every diagnostic also has ``status`` and ``recommend_edit``
@@ -360,20 +360,9 @@ def _artistic(context: dict | None, text: str) -> bool:
     return literary_policy(text, genre, conservative=conservative)["policy"] != "default"
 
 
-def diagnose(text: str, context: dict | None = None, facts: list[str] | None = None) -> dict:
-    """Typed diagnostics of the source. Each says what action is allowed:
-    ``auto_fix`` (formal, high confidence; applied only by PROOFREAD and up),
-    ``suggest`` (a person decides) or ``preserve``."""
-    from . import ledger as ledger_mod
-    from .router import infer_time_of_text
+def _repeated_words(text: str, artistic: bool, informal: bool) -> list[dict]:
+    """"O o": a doubled word that is no name, symbol, chant or label."""
     out = []
-    artistic = _artistic(context, text)
-    genre = ((context or {}).get("genre") or {}).get("value")
-    register = ((context or {}).get("register") or {}).get("value")
-    register_info = register_state(text, context)
-    informal = register_info["value"] == "informal"
-    unknown_register = register_info["value"] == "unknown"
-
     for m in _REPEATED_WORD.finditer(text):
         word = m.group(1).lower()
         second = m.group(0).split()[-1]
@@ -431,14 +420,12 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
             out.append(_d("possible_contextual_error", "repeated_word", "minor", "medium", m.start(), m.end(), m.group(0),
                           f"'{m.group(1)}' repeated: usually a slip, but the sentence may need both ('o dobro da da Rússia')",
                           "form only", "suggest"))
+    return out
 
-    led = ledger_mod.build(text)
-    for w in ledger_mod.weekday_conflicts(led):
-        sentence = led.entries[w["sentence"]].sentence
-        out.append(_d("internal_contradiction", "weekday_date_mismatch", "major", "high", sentence.start,
-                      sentence.end, sentence.text, w.get("message", "weekday does not match the date"),
-                      "facts", "suggest"))
 
+def _redefined_acronyms(text: str) -> list[dict]:
+    """One acronym with two expansions."""
+    out = []
     defs: dict[str, set] = {}
     positions: dict[str, tuple] = {}
     for m in _ACRONYM_DEF.finditer(text):
@@ -459,11 +446,16 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
             out.append(_d("internal_contradiction", "acronym_redefined", "major", "medium", start, end, acronym,
                           f"{acronym} is introduced with different expansions: {sorted(expansions)}",
                           "terminology", "suggest"))
+    return out
 
+
+def _repeated_sentences(text: str, entries: list, artistic: bool) -> list[dict]:
+    """A sentence, or a passage, that appears twice."""
+    out = []
     seen: dict[str, int] = {}
-    keys = [" ".join(entry.sentence.text.lower().split()) for entry in led.entries]
+    keys = [" ".join(entry.sentence.text.lower().split()) for entry in entries]
     again = None                    # v0.71: where the passage now being repeated goes on, and its warning: ten sentences in a row are one repetition
-    for n, entry in enumerate(led.entries):
+    for n, entry in enumerate(entries):
         key = keys[n]
         if len(key.split()) >= 6 and key in seen and not _is_a_label(entry.sentence.text):
             if again and again[:2] == (n, seen[key]):
@@ -475,7 +467,7 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
             while at < len(keys) and before < n and keys[at] == keys[before] and words < _LONG_ENOUGH:
                 words, at, before = words + len(keys[at].split()), at + 1, before + 1
             near, apart = n - seen[key] < 5, n - seen[key] > 1
-            if (words < 10 if near else words < (18 if n - seen[key] < 7 else _LONG_ENOUGH) or text[:entry.sentence.start].rstrip(" ")[-1:] not in ("", "\n")) and apart and not artistic or keys[n - 2:n] == [key, key] or keys[n + 1:n + 3] == [key, key] or keys[n - 1:n] == keys[n + 1:n + 2] == [key] or not artistic and any(_inside_a_quotation(text, led.entries[k].sentence.start + 1) for k in (n, seen[key])):
+            if (words < 10 if near else words < (18 if n - seen[key] < 7 else _LONG_ENOUGH) or text[:entry.sentence.start].rstrip(" ")[-1:] not in ("", "\n")) and apart and not artistic or keys[n - 2:n] == [key, key] or keys[n + 1:n + 3] == [key, key] or keys[n - 1:n] == keys[n + 1:n + 2] == [key] or not artistic and any(_inside_a_quotation(text, entries[k].sentence.start + 1) for k in (n, seen[key])):
                 continue                # a passage and the place where it is quoted again
             if not artistic and _IS_QUOTED_NEXT.search(text[:entry.sentence.start]):
                 continue                # v0.79: "Cury destaca que:", or the post before it, says that the passage is a quotation
@@ -485,6 +477,29 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
                           "none" if artistic else "redundancy", "preserve" if artistic else "suggest"))
             again = (n + 1, seen[key] + 1, out[-1])
         seen.setdefault(key, n)
+    return out
+
+
+def diagnose(text: str, context: dict | None = None, facts: list[str] | None = None) -> dict:
+    """Typed diagnostics of the source. Each says what action is allowed:
+    ``auto_fix`` (formal, high confidence; applied only by PROOFREAD and up),
+    ``suggest`` (a person decides) or ``preserve``."""
+    from . import ledger as ledger_mod
+    from .router import infer_time_of_text
+    artistic = _artistic(context, text)
+    register_info = register_state(text, context)
+    informal = register_info["value"] == "informal"
+    unknown_register = register_info["value"] == "unknown"
+
+    out = _repeated_words(text, artistic, informal)
+    led = ledger_mod.build(text)
+    for w in ledger_mod.weekday_conflicts(led):
+        sentence = led.entries[w["sentence"]].sentence
+        out.append(_d("internal_contradiction", "weekday_date_mismatch", "major", "high", sentence.start,
+                      sentence.end, sentence.text, w.get("message", "weekday does not match the date"),
+                      "facts", "suggest"))
+    out += _redefined_acronyms(text)
+    out += _repeated_sentences(text, led.entries, artistic)
 
     time_info = infer_time_of_text(text)
     if time_info["value"] == "pre_reform_orthography":
@@ -646,21 +661,6 @@ _NO_NUMBER = frozenset("a à ao até bem cerca com como de desde do durante em e
                        "que sem sempre sim sob sobre só tanto tão também um uma ainda aqui ali então hoje ontem agora lá nunca "
                        "nenhum nenhuma muito muita pouco pouca bastante".split())
 _SINGULAR_GROUP = re.compile(r"\s+(?:a\s+(?!respeito\b|partir\b)|uma?\s+(?!s[ée]rie|por[çc][ãa]o|total|número|conjunto|punhado))[^\W\d_]+", re.I)
-# v0.33 T3: spelling older than the reforms. In such text "haver" is often to get or to have ("tudo o que houveram na viagem") and
-# nothing in the sentence settles it. Lower case only: names keep old spellings. One form near the verb is enough.
-_V, _L = "aeiouáéíóúâêôãõ", "[a-zà-ú]"
-_OLD_SPELLING = re.compile(
-    rf"(?<![^\W\d_])[^\W\d_]*[ſũẽĩ]|(?<![^\W_])(?:hum(?:as?|s)?|huns|hia|hiam|hir|he|ahi|alli|hontem|cousas?|dous|emfim|comtudo|egrejas?|"
-    rf"paes?|mãi|mui|foy|muyt[oa]s?|reys?|reyn[oa]s?|porêm|quasi|réos?|ceos?|tractad[oa]s?|sah[ie]{_L}*|cahi{_L}*|(?:puz|quiz)[eé][rs]{_L}*|"
-    rf"(?:for|er|tinh|havi|vinh|fizer|podi|dizi)ão|{_L}{{2,}}avão|{_L}{{2,}}aes|{_L}{{2,}}oens|"
-    rf"(?:{_L}*[{_V}](?!mm[eu]nt)(?:cc(?![eêiíãõ])|bb|dd|ff|gg|ll|mm|nn|pp|tt)[lr]?[{_V}]{_L}*?|{_L}*(?:th|ph)[lr]?[{_V}y]{_L}*?|"
-    rf"{_L}*mpt{_L}*?|(?:{_L}*[eio])?script{_L}*?|sc(?:ien|en){_L}*?)"
-    rf"(?:(?<=[{_V}])s?|[aeo]s?|[aei]r|[aeiou]m|ão|ões|al|aes|ou|[ei]u))(?![^\W_])")
-_NOT_OLD = frozenset("connosco commerce collage pizza villa ville cappella allegro opera staff office offline buffet all software hippie hobbies "
-                     "the then there these those other another others brother mother father they them that this with thesis theme three "
-                     "thriller through throne rappers rapper blogger grille belle nouvelle elle offshore account accounts "
-                     "smartphone smartphones iphone iphones phone phones reggae commodities".split())
-_OLD_NEAR = 1500                                                                # characters on each side of the verb
 
 
 # What is a slip today and was how one wrote before the reforms
@@ -687,13 +687,6 @@ def _reads_the_same(sentence: str, start: int, end: int, fix: str) -> bool:
         b = len(sentence) if b < 0 else b
     report = compare(sentence[a:b], sentence[a:start] + fix + sentence[end:b])
     return not any(i["severity"] == "critical" and i.get("type") != "quote" for i in report["issues"])
-
-
-def _old_spelling_near(text: str, at: int) -> str | None:
-    """A spelling older than the reforms close to ``at``, or None. Close, so that one old quotation does not mark a whole thesis."""
-    start, end = text.rfind(" ", 0, max(0, at - _OLD_NEAR)) + 1, text.find(" ", at + _OLD_NEAR)
-    return next((m.group(0) for m in _OLD_SPELLING.finditer(text[start:end if end > 0 else len(text)])
-                 if m.group(0) not in _NOT_OLD), None)
 
 
 _HAVER_FIX = {"houveram": "houve", "haviam": "havia", "haverão": "haverá", "haveriam": "haveria", "hajam": "haja"}
@@ -902,7 +895,7 @@ _A_GENTE_NOT_VERB = frozenset({"mesmos", "todos", "ramos", "anos", "mesmas"})
 # a false error. 'é/foi/era que' is the invariable cleft ("Nós é que pagamos"), and 'nós' after a
 # preposition is not a subject ("Para nós é difícil", "A nós cabe decidir").
 _NOS_SUBJECT = re.compile(
-    r"(?:(?P<before>[^\W\d_]+)\s+)?\b(?P<nos>n[óo]is|nós)\s+(?P<verb>vai|foi|é|era|está|tá|estava|tava|tem|tinha|"
+    r"(?:(?<![^\W\d_])(?P<before>[^\W\d_]+)\s+)?\b(?P<nos>n[óo]is|nós)\s+(?P<verb>vai|foi|é|era|está|tá|estava|tava|tem|tinha|"
     r"teve|fica|ficou|volta|voltou|chega|chegou|faz|fez|pode|podia|deve|quer|queria|sabe|sabia|precisa|precisou|"
     r"veio|gosta|mora|trabalha|fala|falou|diz|disse|viu|entrega|entregou|compra|comprou|pega|pegou|come|comeu|"
     r"anda|andou|sai|saiu|acha|achou|ganha|ganhou|perde|perdeu|joga|jogou|leva|levou|manda|mandou|passa|passou)\b"
@@ -1075,350 +1068,456 @@ def _looks_plural_verb(word: str) -> bool:
     return bool(_PLURAL_VERB.search(word)) and not word.endswith(("ão",))
 
 
-def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool = False) -> list[dict]:
-    from .text import fold, sentences
-    out = []
+class _Reading:
+    """One sentence under the grammar rules: the text, what was found so far, and what the register makes of a finding."""
+    __slots__ = ("text", "s", "out", "informal", "artistic", "unknown_register")
 
-    def add(kind, start, end, found, message, fix=None):
-        if artistic:
-            out.append(_d("literary_license", kind, "info", "medium", start, end, found,
+    def __init__(self, text, out, informal, artistic, unknown_register):
+        self.text, self.s, self.out = text, None, out
+        self.informal, self.artistic, self.unknown_register = informal, artistic, unknown_register
+
+    def add(self, kind, start, end, found, message, fix=None):
+        if self.artistic:
+            self.out.append(_d("literary_license", kind, "info", "medium", start, end, found,
                           message + " (literary text: may be the author's choice)", "none", "preserve"))
-        elif unknown_register and kind in VARIANT_IN_INFORMAL:
+        elif self.unknown_register and kind in VARIANT_IN_INFORMAL:
             # V011-GAP-13: a variant of informal registers is an error only in formal writing; the register is
             # not known, so it is a suggestion that says so, with the standard form when there is one.
-            out.append(_d("possible_contextual_error", kind, "minor", "medium", start, end, found,
+            self.out.append(_d("possible_contextual_error", kind, "minor", "medium", start, end, found,
                           message + " (register unknown: an error in formal writing, a legitimate variant in "
                           "informal speech; declare the register or read the request)", "form only", "suggest",
                           **({"fix": fix} if fix else {})))
-        elif informal:
-            out.append(_d("possible_contextual_error", kind, "info", "medium", start, end, found,
+        elif self.informal:
+            self.out.append(_d("possible_contextual_error", kind, "info", "medium", start, end, found,
                           message + " (informal register: a person decides)", "form only", "suggest"))
         else:
-            out.append(_d("formal_error", kind, "minor", "high", start, end, found, message, "form only",
+            self.out.append(_d("formal_error", kind, "minor", "high", start, end, found, message, "form only",
                           "auto_fix" if fix else "suggest", **({"fix": fix} if fix else {})))
 
-    for s in sentences(text):
-        if s.kind != "prose":
+    def hint(self, kind, start, end, message, fix):
+        self.out.append(_d("literary_license" if self.artistic else "possible_contextual_error", kind, "minor", "medium", self.s.start + start, self.s.start + end, self.s.text[start:end], message,
+                      "form only", "preserve" if self.artistic else "suggest", **({} if self.artistic or fix is None else {"fix": fix})))
+
+
+def _is_object_pronoun(sentence: str, tokens: list, k: int, clitic_at: set[int]) -> bool:
+    """True when the "os" or "as" at ``k`` is a pronoun ("eu as levei"), not an article."""
+    low = tokens[k].group(0).lower()
+    # "os"/"as" are also clitic pronouns: before a verb ("eu as levei", "a diretora as
+    # recebeu") or after a word that attracts the pronoun ("ele", "que", "não").
+    previous = tokens[k - 1].group(0).lower() if k else None
+    verb_next = _VERB_ENDING.search(tokens[k + 1].group(0).lower()) or \
+        _looks_plural_verb(tokens[k + 1].group(0).lower()) or _verb_in_em(tokens[k + 1].group(0).lower()) \
+        or _DERIVED_VERB.search(tokens[k + 1].group(0).lower())
+    nominal = _nominal(tokens[k + 1].group(0).lower())
+    verb_next = verb_next and not nominal       # "aparência" ends in -ia without being an imperfect
+    attracted = previous in _CLITIC_ATTRACTORS and not nominal
+    if k and previous not in _PREP_BEFORE_ARTICLE and (attracted or verb_next):
+        return True
+    if (previous in {"todos", "todas"} and previous[-2] != low[0] and not nominal
+            and not sentence[tokens[k - 1].end():tokens[k].start()].strip()):
+        return True        # v0.20 C1: "todos as observem": "todos os" is an article, "todos as" is not
+    if _INFINITIVE.search(tokens[k + 1].group(0).lower()):
+        return True        # the object pronoun before an infinitive ("para os apreciar", "as unir")
+    after = (tokens[k + 2].group(0).lower() if k + 2 < len(tokens)
+             and not sentence[tokens[k + 1].end():tokens[k + 2].start()].strip() else "")
+    if (previous in _COORDINATORS and clitic_at & {k - 3, k - 4} and not nominal
+            and _THIRD_SINGULAR_END.search(tokens[k + 1].group(0).lower())
+            and not _looks_plural_verb(after)):
+        return True        # v0.17 K3: the coordinated pronoun ("que os oprime e os explora")
+    if (previous in _P4_COORDINATORS and not nominal and after in _PLACE_PREPOSITION
+            and _THIRD_SINGULAR_END.search(tokens[k + 1].group(0).lower())
+            and not _NOUN_STEM_IN_OE.search(tokens[k + 1].group(0).lower())):
+        return True        # v0.22 P4: "e os coloca na condição", "e as transforma em agressoras"
+    if (k and tokens[k - 1].group(0) in _DIVINE_NAME and not nominal
+            and _THIRD_SINGULAR_END.search(tokens[k + 1].group(0).lower())
+            and not sentence[tokens[k - 1].end():tokens[k].start()].strip()):
+        return True        # v0.23 T5: the wish ("Deus os abençoe", "o Senhor as proteja")
+    return False
+
+
+def _no_noun_to_agree(sentence: str, tokens: list, k: int, low: str, fold) -> bool:
+    """True when the word after the determiner at ``k`` is not a singular noun or adjective out of agreement."""
+    noun = tokens[k + 1].group(0)
+    word = noun.lower()
+    if word in _FUNCTION_WORDS or fold(word) in _NOT_A_NOUN:
+        return True        # "todos lhe", "todas naquela", "seus cinqüenta", "os della"
+    if word in _PREPOSITION_NOT_NOUN or word in _LATIN_PLURAL or _FOREIGN_SPELLING.search(word):
+        return True        # v0.16 G3: "impactos diversos sobre", "os até então", "as fake news", "os loci"
+    if k + 2 < len(tokens) and (_FOREIGN_SPELLING.search(tokens[k + 2].group(0).lower())
+                                or _FOREIGN_PLURAL.search(tokens[k + 2].group(0).lower())) and \
+            not sentence[tokens[k + 1].end():tokens[k + 2].start()].strip():
+        return True        # v0.17 K3: the modifier of a foreign compound ("dos serial killers", "os smart watches")
+    if (word in _SEPARATE_PREFIX and k + 2 < len(tokens)
+            and tokens[k + 2].group(0).lower().endswith("s")
+            and not sentence[tokens[k + 1].end():tokens[k + 2].start()].strip()):
+        return True        # v0.20 C1: a separate prefix before a plural ("seus pseudo Irmãos", "os ex alunos")
+    if _ADVERB_IN_MENTE.match(word):
+        return True        # v0.18 K3: "dos aproximadamente", "as simplesmente"
+    if (low in _SENTENCE_START_ONLY or low in _PRONOUN_DETERMINERS) and (
+            _VERB_OR_ADVERB_END.search(word)
+            or (low in _PRONOUN_DETERMINERS and _VERB_ENDING.search(word) and not _nominal(word))):
+        return True        # a verb, a gerund or an adverb: "as trouxesse", "todos merecia", "outras simplesmente"
+    if low not in _SENTENCE_START_ONLY and (_looks_plural_verb(word) or word in _VERB_FORMS):
+        return True        # the determiner is a pronoun subject: "outros tenham", "esses foram"
+    if low in _PRONOUN_DETERMINERS and (word.endswith("ndo") or (
+            word.endswith("em") and not word.endswith("gem") and word not in _NOUN_IN_EM)):
+        return True        # "Muitos aprendem", "todos desliguem", "muitas sendo" (GSD dev, v0.10 CP7)
+    if re.match(r"\s*-", sentence[tokens[k + 1].end():]):
+        return True        # hyphenated compound split by spaces ("rubro - negros")
+    # v0.17 K3: a capital anywhere (not only the first letter) is a name, an acronym or a brand ("as eSF")
+    if (not noun.isalpha() or not noun.islower() or len(word) < 3 or word in _NOT_A_NOUN
+            or word.endswith(("s", "x", "z")) or _NUMBER_WORDS.search(word) or _ANGLICISM_END.search(word)
+            or sentence[tokens[k].end():tokens[k + 1].start()].strip()):
+        return True
+    if (tokens[k].group(0)[:1].isupper() and k and tokens[k - 1].group(0)[:1].isupper() and not sentence[tokens[k - 1].end():tokens[k].start()].strip()
+            or word.endswith("do") and _HAS_ASIDE.search(sentence[:tokens[k].start()])):
+        return True        # "Pritom Das comenta", a name; "teriam, provavelmente, os responsabilizado"
+    if low.startswith("divers") and _PARTICIPLE.search(word) and k and re.search(r"[ao]s$", tokens[k - 1].group(0)):
+        return True        # v0.71: "o setor de indústrias diversas usado no cálculo"
+    if low in ("outros", "outras") and word in ("melhor", "pior") or low in ("todos", "todas") and word in ("algum", "alguma", "algo") or re.match(r",\s+[a-zà-ú]+\s+e\s+[a-zà-ú]+mente\b", sentence[tokens[k + 1].end():]):
+        return True        # v0.76: "entenderiam uns aos outros melhor"; "somos todos alguma coisa"; "diversos cultural, política e socialmente"
+    if _not_a_slip(low, tokens[k - 1].group(0).lower() if k else "", word, sentence[tokens[k + 1].end():]):
+        return True
+    return False
+
+
+def _plural_group(c: _Reading) -> None:
+    """A plural determiner with a singular word ("os menino")."""
+    from .text import fold
+    s, text = c.s, c.text
+    tokens = list(re.finditer(r"[^\W\d_]+(?:-[^\W\d_]+)*|\d+", s.text))
+    clitic_at: set[int] = set()     # positions of "os"/"as" read as a pronoun in this sentence
+    for k in range(len(tokens) - 1):
+        det, noun = tokens[k].group(0), tokens[k + 1].group(0)
+        low = det.lower()
+        if len(det) > 1 and det.isupper() and not noun.isupper():
+            continue        # v0.18 K3: an acronym spelled like a determiner ("SUAS alterou")
+        if tokens[k].start() and s.text[tokens[k].start() - 1] == "/":
+            continue        # v0.19 L3: an inclusive ending glued by a slash ("estagiárias/os sob"), not an article
+        if low in _SENTENCE_START_ONLY:
+            if _is_object_pronoun(s.text, tokens, k, clitic_at):
+                clitic_at.add(k)
+                continue
+        elif low not in _PLURAL_DETERMINERS:
             continue
-        tokens = list(re.finditer(r"[^\W\d_]+(?:-[^\W\d_]+)*|\d+", s.text))
-        clitic_at = set()       # positions of "os"/"as" read as a pronoun in this sentence
-        for k in range(len(tokens) - 1):
-            det, noun = tokens[k].group(0), tokens[k + 1].group(0)
-            low = det.lower()
-            if len(det) > 1 and det.isupper() and not noun.isupper():
-                continue        # v0.18 K3: an acronym spelled like a determiner ("SUAS alterou")
-            if tokens[k].start() and s.text[tokens[k].start() - 1] == "/":
-                continue        # v0.19 L3: an inclusive ending glued by a slash ("estagiárias/os sob"), not an article
-            if low in _SENTENCE_START_ONLY:
-                # "os"/"as" are also clitic pronouns: before a verb ("eu as levei", "a diretora as
-                # recebeu") or after a word that attracts the pronoun ("ele", "que", "não").
-                previous = tokens[k - 1].group(0).lower() if k else None
-                verb_next = _VERB_ENDING.search(tokens[k + 1].group(0).lower()) or \
-                    _looks_plural_verb(tokens[k + 1].group(0).lower()) or _verb_in_em(tokens[k + 1].group(0).lower()) \
-                    or _DERIVED_VERB.search(tokens[k + 1].group(0).lower())
-                nominal = _nominal(tokens[k + 1].group(0).lower())
-                verb_next = verb_next and not nominal       # "aparência" ends in -ia without being an imperfect
-                attracted = previous in _CLITIC_ATTRACTORS and not nominal
-                if k and previous not in _PREP_BEFORE_ARTICLE and (attracted or verb_next):
-                    clitic_at.add(k)
-                    continue
-                if (previous in {"todos", "todas"} and previous[-2] != low[0] and not nominal
-                        and not s.text[tokens[k - 1].end():tokens[k].start()].strip()):
-                    clitic_at.add(k)
-                    continue        # v0.20 C1: "todos as observem": "todos os" is an article, "todos as" is not
-                if _INFINITIVE.search(tokens[k + 1].group(0).lower()):
-                    clitic_at.add(k)
-                    continue        # the object pronoun before an infinitive ("para os apreciar", "as unir")
-                after = (tokens[k + 2].group(0).lower() if k + 2 < len(tokens)
-                         and not s.text[tokens[k + 1].end():tokens[k + 2].start()].strip() else "")
-                if (previous in _COORDINATORS and clitic_at & {k - 3, k - 4} and not nominal
-                        and _THIRD_SINGULAR_END.search(tokens[k + 1].group(0).lower())
-                        and not _looks_plural_verb(after)):
-                    clitic_at.add(k)
-                    continue        # v0.17 K3: the coordinated pronoun ("que os oprime e os explora")
-                if (previous in _P4_COORDINATORS and not nominal and after in _PLACE_PREPOSITION
-                        and _THIRD_SINGULAR_END.search(tokens[k + 1].group(0).lower())
-                        and not _NOUN_STEM_IN_OE.search(tokens[k + 1].group(0).lower())):
-                    clitic_at.add(k)
-                    continue        # v0.22 P4: "e os coloca na condição", "e as transforma em agressoras"
-                if (k and tokens[k - 1].group(0) in _DIVINE_NAME and not nominal
-                        and _THIRD_SINGULAR_END.search(tokens[k + 1].group(0).lower())
-                        and not s.text[tokens[k - 1].end():tokens[k].start()].strip()):
-                    clitic_at.add(k)
-                    continue        # v0.23 T5: the wish ("Deus os abençoe", "o Senhor as proteja")
-            elif low not in _PLURAL_DETERMINERS:
+        elif (low in {"todos", "todas"} and k and tokens[k - 1].group(0).lower() in {"a", "para"}
+                and not s.text[tokens[k - 1].end():tokens[k].start()].strip()):
+            continue        # v0.19 L3: the object pronoun ("que tanto emocionaram a todos trouxe")
+        elif (low in _PRONOUN_DETERMINERS and k and tokens[k - 1].group(0).lower() in _TER_HAVER
+                and _MASCULINE_PARTICIPLE.search(noun.lower())
+                and not s.text[tokens[k - 1].end():tokens[k].start()].strip()):
+            continue        # v0.20 M3: the subject of a compound tense ("tendo alguns assinalado")
+        if _no_noun_to_agree(s.text, tokens, k, low, fold):
+            continue
+        start, end = s.start + tokens[k].start(), s.start + tokens[k + 1].end()
+        c.add("plural_agreement", start, end, text[start:end],
+            f"'{det} {noun}': plural determiner with a singular word (concordância nominal)")
+
+
+def _impersonal_fazer(c: _Reading) -> None:
+    """"Fazem dois anos": time that went by."""
+    s, text = c.s, c.text
+    for m in _FAZER_TIME.finditer(s.text):
+        verb = m.group(1)
+        before, after = text[max(0, s.start + m.start() - 60):s.start + m.start()], text[s.start + m.end():s.start + m.end() + 60]
+        went_by = _TIME_WENT_BY.match(after) and not _PRONOUN_BEFORE.search(before)
+        opens = bool(_CLAUSE_OPENS.search(s.text[:m.start()])) and verb.lower() in ("fazem", "faziam")
+        alone = opens and re.match(r"\s*(?:[.!?;]|$)", after)
+        one = m.group(2).split()[0].lower() in ("um", "uma", "1")       # a plural verb with a singular time has a subject
+        if not went_by and (one or not opens and (_TIME_DONE.match(after) or _SOMEBODY_BEFORE.search(before))):
+            continue
+        if not went_by and not alone and not c.artistic:
+            c.out.append(_d("possible_contextual_error", "impersonal_fazer", "minor", "medium", s.start + m.start(1),
+                          s.start + m.end(1), verb, f"'{verb} {m.group(2)}': if this is time that went by, 'fazer' stays in "
+                          "the singular; if somebody did it, the plural is right", "form only", "suggest"))
+            continue
+        fix = _FAZER_FIX[verb.lower()]
+        fix = fix.capitalize() if verb[:1].isupper() else fix
+        c.add("impersonal_fazer", s.start + m.start(1), s.start + m.end(1), verb,
+            f"'{verb} {m.group(2)}': 'fazer' indicating elapsed time is impersonal (singular)", fix)
+
+
+def _existential_haver(c: _Reading) -> None:
+    """"Haviam problemas": 'haver' meaning 'existir'."""
+    s, text = c.s, c.text
+    seen_haver = set()
+    for m in list(_HAVER_EXIST.finditer(s.text)) + [m for m in _HAVER_ALWAYS.finditer(s.text)
+                                                     if not _PARTICIPLE.search(m.group(2))]:
+        if m.start(1) in seen_haver:
+            continue
+        if re.search(r"\b[Ss]e\s+$", s.text[:m.start(1)]):
+            continue        # v0.20 C1: pronominal "haver-se" (behave): "com que se houveram os Ministros"
+        rest, following = s.text[m.end(1):], m.group(2).lower()
+        if _WISH_BEFORE.search(s.text[:m.start(1)]) or _HAVER_AUXILIARY.match(rest):
+            continue
+        if not _HAVER_EXIST.match(m.group(0)) and (
+                not following.endswith("s") and following not in _NO_NUMBER or _SINGULAR_GROUP.match(rest)):
+            continue
+        seen_haver.add(m.start(1))
+        verb = m.group(1)
+        fix = _HAVER_FIX[verb.lower()]
+        fix = fix.capitalize() if verb[:1].isupper() else fix
+        old = None if c.artistic else _old_spelling_near(text, s.start + m.start(1))
+        if old:
+            c.out.append(_d("possible_contextual_error", "existential_haver", "minor", "medium", s.start + m.start(1),
+                          s.start + m.end(1), verb, f"'{verb} {m.group(2)}' next to old spelling ('{old}'): 'haver' meaning "
+                          "'existir' stays in the singular; meaning to get or to have, the plural is right", "form only", "suggest"))
+            continue
+        c.add("existential_haver", s.start + m.start(1), s.start + m.end(1), verb,
+            f"'{verb} {m.group(2)}': 'haver' meaning 'existir' is impersonal (singular)", fix)
+
+
+def _daqui_ha(c: _Reading) -> None:
+    """"Daqui há dois dias"."""
+    s = c.s
+    for m in _DAQUI_HA.finditer(s.text):
+        start, end = s.start + m.start(), s.start + m.end()
+        fix = m.group(1) + " a"
+        if c.artistic:
+            c.out.append(_d("literary_license", "daqui_ha", "info", "medium", start, end, m.group(0),
+                          "'daqui há': future time takes 'a' (literary text: may be the author's choice)",
+                          "none", "preserve"))
+        else:
+            # spelling, not register: wrong in a chat message too
+            c.out.append(_d("formal_error", "daqui_ha", "minor", "high", start, end, m.group(0),
+                          "'daqui há': future time takes the preposition ('daqui a'); 'há' marks the past",
+                          "form only", "auto_fix", fix=fix))
+
+
+def _single_words(c: _Reading) -> None:
+    """"Seje", "esteje", "menas"."""
+    s = c.s
+    for m in _SUBJUNCTIVE.finditer(s.text):
+        word = m.group(1)
+        fix = _SUBJUNCTIVE_FIX[word.lower()]
+        c.add("nonstandard_subjunctive", s.start + m.start(1), s.start + m.end(1), word,
+            f"'{word}': the subjunctive of ser/estar is '{fix}'", fix.capitalize() if word[:1].isupper() else fix)
+    for m in _MENAS.finditer(s.text):
+        word = m.group(1)
+        c.add("menas", s.start + m.start(1), s.start + m.end(1), word, "'menas': 'menos' is invariable",
+            "Menos" if word[:1].isupper() else "menos")
+
+
+def _para_mim(c: _Reading) -> None:
+    """"Para mim fazer"."""
+    s = c.s
+    for m in _PARA_MIM.finditer(s.text):
+        start, end = s.start + m.start(), s.start + m.end()
+        if c.artistic or not _stands_for_para_eu(s.text[:m.start()], m.group(2)):
+            continue
+        cls = "legitimate_choice" if c.informal else "possible_contextual_error"
+        c.out.append(_d(cls, "para_mim_infinitive", "info", "medium", start, end, m.group(0),
+                      f"'{m.group(1)} {m.group(2)}': before an infinitive the standard uses 'eu' as its subject; "
+                      "'pra mim' is a widespread spoken form",
+                      "form only", "suggest" if not c.informal else "preserve"))
+
+
+def _existential_ter(c: _Reading) -> None:
+    """"Tem gente que", which formal writing tends to avoid."""
+    s, text = c.s, c.text
+    m = _TER_EXIST.match(s.text)
+    if m and not c.artistic and _TER_SHOWS.match(s.text) and not _inside_a_quotation(text, s.start + m.start(1)):     # v0.71: how a person spoke is not a preference to discuss
+        cls = "legitimate_choice" if c.informal else "style_preference"
+        c.out.append(_d(cls, "ter_existential", "info", "medium", s.start + m.start(1), s.start + m.end(1),
+                      m.group(1), "existential 'ter': common Brazilian Portuguese; formal writing tends to "
+                      "prefer 'haver' (an editorial preference, not an error)", "none",
+                      "preserve" if c.informal else "suggest"))
+
+
+def _we_agreement(c: _Reading) -> None:
+    """"A gente vamos", "nós vai"."""
+    s, text = c.s, c.text
+    for m in _A_GENTE.finditer(s.text):
+        if m.group(2).lower() in _A_GENTE_NOT_VERB:
+            continue
+        c.add("a_gente_plural", s.start + m.start(), s.start + m.end(), m.group(0),
+            f"'{m.group(0)}': 'a gente' takes the verb in the third person singular")
+    for m in _NOS_SUBJECT.finditer(s.text):
+        if (m.group("before") or "").lower() in _PREPOSITIONS or re.search(r"\b(?:para|pra|de|a|por|com|sem|sobre|entre|contra|ante|perante)\s+(?:todos|ambos)\s+$", s.text[:m.start("nos")], re.I) or _inside_a_quotation(text, s.start + m.start("nos")):
+            continue                # "para todos nós era um exemplo"; how a person spoke
+        start, end = s.start + m.start("nos"), s.start + m.end("verb")
+        found_text = text[start:end]
+        c.add("nos_agreement", start, end, found_text,
+            f"'{found_text}': with 'nós' as subject the standard uses the first person plural "
+            "(a representation of speech may keep it on purpose)")
+
+
+def _crase_before_verb(c: _Reading) -> set:
+    """"À partir": the places it speaks of, for the next rule not to repeat them."""
+    s = c.s
+    crase_said = set()
+    for m in _CRASE.finditer(s.text):
+        target = m.group(1).lower()
+        if target in _CRASE_NOMINAL or _CRASE_PREFIXED.search(target) or _FOREIGN_ER.search(target):
+            continue
+        if target != "partir" and m.group(1)[:1].isupper() and m.group(0)[0] == "à":
+            continue        # v0.22 P3: a name mid-sentence ("à Guiomar")
+        after = re.match(r"[ \t]+([^\W\d_]+)", s.text[m.end():])
+        next_word = after.group(1) if after else ""
+        # v0.22 P3: an adjective before a feminine noun ("à regular participação"). v0.24 T3: only -ar has adjectives,
+        # and "para"/"contra" are not nouns, so "à ser usada" and "à olhar para a janela" are errors again
+        noun_follows = (target.endswith("ar") and next_word.islower() and _FEMININE_NOUN_END.search(next_word)
+                        and next_word not in _FUNCTION_WORDS and next_word not in _FEMININE_DETERMINERS
+                        and next_word not in ("para", "contra"))
+        homograph = target in _CRASE_HOMOGRAPH or target in _CRASE_MOSTLY_VERB
+        if homograph and (noun_follows or (target in _CRASE_HOMOGRAPH
+                                           and next_word.lower() not in _OBJECT_START)):
+            continue
+        grave = m.group(0)[0]
+        start, plain = s.start + m.start(), "A" if grave == "À" else "a"
+        crase_said.add(start)
+        if (homograph or noun_follows) and not c.artistic:
+            c.out.append(_d("possible_contextual_error", "crase", "minor", "medium", start, start + 1, grave,
+                          f"'{grave} {m.group(1)}': no crase if '{m.group(1)}' is a verb; correct if it is an "
+                          "adjective or a noun", "form only", "suggest", fix=plain))
+            continue
+        c.add("crase", start, start + 1, grave,
+            f"'{grave} {m.group(1)}': no crase before a masculine word, a pronoun or a verb", plain)
+    return crase_said
+
+
+def _crase_without_article(c: _Reading, crase_said: set) -> None:
+    """"À cada", "à 200 metros"."""
+    s, text = c.s, c.text
+    why = "no crase before a number, a verb or a word that takes no article"
+    for m in _NO_ARTICLE.finditer(s.text):
+        grave, start, ahead, before = m.group("a"), s.start + m.start(), s.text[m.end():], s.text[:m.start()]
+        if start in crase_said:
+            continue                                                # "à qualquer": the rule above read the "-er" already
+        fix = "A" if grave[0] == "À" else "a"
+        if (m.group("det") or "").lower() == "cada" and re.match(r"\s+vez\s+(?:mais|menos|maior|menor|melhor|pior)", ahead):
+            continue                                                # "às cada vez mais claras diferenças"
+        certain = True
+        if (m.group("det") or "").lower() in ("um", "uma") and _TIME_AHEAD.match(ahead):
+            certain, why_not = False, "'há' for time gone by, 'a' for the rest; never 'à'"
+        if m.group("num"):
+            if m.group("num") in ("0", "1") or _FRENCH_YEARS.match(ahead) or oldspelling.in_another_language(
+                    re.findall(r"[^\W\d_]+", s.text[:m.start()])[-5:] + re.findall(r"[^\W\d_]+", ahead)[:4]):
                 continue
-            elif (low in {"todos", "todas"} and k and tokens[k - 1].group(0).lower() in {"a", "para"}
-                    and not s.text[tokens[k - 1].end():tokens[k].start()].strip()):
-                continue        # v0.19 L3: the object pronoun ("que tanto emocionaram a todos trouxe")
-            elif (low in _PRONOUN_DETERMINERS and k and tokens[k - 1].group(0).lower() in _TER_HAVER
-                    and _MASCULINE_PARTICIPLE.search(noun.lower())
-                    and not s.text[tokens[k - 1].end():tokens[k].start()].strip()):
-                continue        # v0.20 M3: the subject of a compound tense ("tendo alguns assinalado")
-            word = noun.lower()
-            if word in _FUNCTION_WORDS or fold(word) in _NOT_A_NOUN:
-                continue        # "todos lhe", "todas naquela", "seus cinqüenta", "os della"
-            if word in _PREPOSITION_NOT_NOUN or word in _LATIN_PLURAL or _FOREIGN_SPELLING.search(word):
-                continue        # v0.16 G3: "impactos diversos sobre", "os até então", "as fake news", "os loci"
-            if k + 2 < len(tokens) and (_FOREIGN_SPELLING.search(tokens[k + 2].group(0).lower())
-                                        or _FOREIGN_PLURAL.search(tokens[k + 2].group(0).lower())) and \
-                    not s.text[tokens[k + 1].end():tokens[k + 2].start()].strip():
-                continue        # v0.17 K3: the modifier of a foreign compound ("dos serial killers", "os smart watches")
-            if (word in _SEPARATE_PREFIX and k + 2 < len(tokens)
-                    and tokens[k + 2].group(0).lower().endswith("s")
-                    and not s.text[tokens[k + 1].end():tokens[k + 2].start()].strip()):
-                continue        # v0.20 C1: a separate prefix before a plural ("seus pseudo Irmãos", "os ex alunos")
-            if _ADVERB_IN_MENTE.match(word):
-                continue        # v0.18 K3: "dos aproximadamente", "as simplesmente"
-            if (low in _SENTENCE_START_ONLY or low in _PRONOUN_DETERMINERS) and (
-                    _VERB_OR_ADVERB_END.search(word)
-                    or (low in _PRONOUN_DETERMINERS and _VERB_ENDING.search(word) and not _nominal(word))):
-                continue        # a verb, a gerund or an adverb: "as trouxesse", "todos merecia", "outras simplesmente"
-            if low not in _SENTENCE_START_ONLY and (_looks_plural_verb(word) or word in _VERB_FORMS):
-                continue        # the determiner is a pronoun subject: "outros tenham", "esses foram"
-            if low in _PRONOUN_DETERMINERS and (word.endswith("ndo") or (
-                    word.endswith("em") and not word.endswith("gem") and word not in _NOUN_IN_EM)):
-                continue        # "Muitos aprendem", "todos desliguem", "muitas sendo" (GSD dev, v0.10 CP7)
-            if re.match(r"\s*-", s.text[tokens[k + 1].end():]):
-                continue        # hyphenated compound split by spaces ("rubro - negros")
-            # v0.17 K3: a capital anywhere (not only the first letter) is a name, an acronym or a brand ("as eSF")
-            if (not noun.isalpha() or not noun.islower() or len(word) < 3 or word in _NOT_A_NOUN
-                    or word.endswith(("s", "x", "z")) or _NUMBER_WORDS.search(word) or _ANGLICISM_END.search(word)
-                    or s.text[tokens[k].end():tokens[k + 1].start()].strip()):
-                continue
-            if (tokens[k].group(0)[:1].isupper() and k and tokens[k - 1].group(0)[:1].isupper() and not s.text[tokens[k - 1].end():tokens[k].start()].strip()
-                    or word.endswith("do") and _HAS_ASIDE.search(s.text[:tokens[k].start()])):
-                continue        # "Pritom Das comenta", a name; "teriam, provavelmente, os responsabilizado"
-            if low.startswith("divers") and _PARTICIPLE.search(word) and k and re.search(r"[ao]s$", tokens[k - 1].group(0)):
-                continue        # v0.71: "o setor de indústrias diversas usado no cálculo"
-            if low in ("outros", "outras") and word in ("melhor", "pior") or low in ("todos", "todas") and word in ("algum", "alguma", "algo") or re.match(r",\s+[a-zà-ú]+\s+e\s+[a-zà-ú]+mente\b", s.text[tokens[k + 1].end():]):
-                continue        # v0.76: "entenderiam uns aos outros melhor"; "somos todos alguma coisa"; "diversos cultural, política e socialmente"
-            if _not_a_slip(low, tokens[k - 1].group(0).lower() if k else "", word, s.text[tokens[k + 1].end():]):
-                continue
-            start, end = s.start + tokens[k].start(), s.start + tokens[k + 1].end()
-            add("plural_agreement", start, end, text[start:end],
-                f"'{det} {noun}': plural determiner with a singular word (concordância nominal)")
-        for m in _FAZER_TIME.finditer(s.text):
-            verb = m.group(1)
-            before, after = text[max(0, s.start + m.start() - 60):s.start + m.start()], text[s.start + m.end():s.start + m.end() + 60]
-            went_by = _TIME_WENT_BY.match(after) and not _PRONOUN_BEFORE.search(before)
-            opens = bool(_CLAUSE_OPENS.search(s.text[:m.start()])) and verb.lower() in ("fazem", "faziam")
-            alone = opens and re.match(r"\s*(?:[.!?;]|$)", after)
-            one = m.group(2).split()[0].lower() in ("um", "uma", "1")       # a plural verb with a singular time has a subject
-            if not went_by and (one or not opens and (_TIME_DONE.match(after) or _SOMEBODY_BEFORE.search(before))):
-                continue
-            if not went_by and not alone and not artistic:
-                out.append(_d("possible_contextual_error", "impersonal_fazer", "minor", "medium", s.start + m.start(1),
-                              s.start + m.end(1), verb, f"'{verb} {m.group(2)}': if this is time that went by, 'fazer' stays in "
-                              "the singular; if somebody did it, the plural is right", "form only", "suggest"))
-                continue
-            fix = _FAZER_FIX[verb.lower()]
-            fix = fix.capitalize() if verb[:1].isupper() else fix
-            add("impersonal_fazer", s.start + m.start(1), s.start + m.end(1), verb,
-                f"'{verb} {m.group(2)}': 'fazer' indicating elapsed time is impersonal (singular)", fix)
-        seen_haver = set()
-        for m in list(_HAVER_EXIST.finditer(s.text)) + [m for m in _HAVER_ALWAYS.finditer(s.text)
-                                                         if not _PARTICIPLE.search(m.group(2))]:
-            if m.start(1) in seen_haver:
-                continue
-            if re.search(r"\b[Ss]e\s+$", s.text[:m.start(1)]):
-                continue        # v0.20 C1: pronominal "haver-se" (behave): "com que se houveram os Ministros"
-            rest, following = s.text[m.end(1):], m.group(2).lower()
-            if _WISH_BEFORE.search(s.text[:m.start(1)]) or _HAVER_AUXILIARY.match(rest):
-                continue
-            if not _HAVER_EXIST.match(m.group(0)) and (
-                    not following.endswith("s") and following not in _NO_NUMBER or _SINGULAR_GROUP.match(rest)):
-                continue
-            seen_haver.add(m.start(1))
-            verb = m.group(1)
-            fix = _HAVER_FIX[verb.lower()]
-            fix = fix.capitalize() if verb[:1].isupper() else fix
-            old = None if artistic else _old_spelling_near(text, s.start + m.start(1))
-            if old:
-                out.append(_d("possible_contextual_error", "existential_haver", "minor", "medium", s.start + m.start(1),
-                              s.start + m.end(1), verb, f"'{verb} {m.group(2)}' next to old spelling ('{old}'): 'haver' meaning "
-                              "'existir' stays in the singular; meaning to get or to have, the plural is right", "form only", "suggest"))
-                continue
-            add("existential_haver", s.start + m.start(1), s.start + m.end(1), verb,
-                f"'{verb} {m.group(2)}': 'haver' meaning 'existir' is impersonal (singular)", fix)
-        for m in _DAQUI_HA.finditer(s.text):
-            start, end = s.start + m.start(), s.start + m.end()
-            fix = m.group(1) + " a"
-            if artistic:
-                out.append(_d("literary_license", "daqui_ha", "info", "medium", start, end, m.group(0),
-                              "'daqui há': future time takes 'a' (literary text: may be the author's choice)",
-                              "none", "preserve"))
-            else:
-                # spelling, not register: wrong in a chat message too
-                out.append(_d("formal_error", "daqui_ha", "minor", "high", start, end, m.group(0),
-                              "'daqui há': future time takes the preposition ('daqui a'); 'há' marks the past",
-                              "form only", "auto_fix", fix=fix))
-        for m in _SUBJUNCTIVE.finditer(s.text):
-            word = m.group(1)
-            fix = _SUBJUNCTIVE_FIX[word.lower()]
-            add("nonstandard_subjunctive", s.start + m.start(1), s.start + m.end(1), word,
-                f"'{word}': the subjunctive of ser/estar is '{fix}'", fix.capitalize() if word[:1].isupper() else fix)
-        for m in _MENAS.finditer(s.text):
-            word = m.group(1)
-            add("menas", s.start + m.start(1), s.start + m.end(1), word, "'menas': 'menos' is invariable",
-                "Menos" if word[:1].isupper() else "menos")
-        for m in _PARA_MIM.finditer(s.text):
-            start, end = s.start + m.start(), s.start + m.end()
-            if artistic or not _stands_for_para_eu(s.text[:m.start()], m.group(2)):
-                continue
-            cls = "legitimate_choice" if informal else "possible_contextual_error"
-            out.append(_d(cls, "para_mim_infinitive", "info", "medium", start, end, m.group(0),
-                          f"'{m.group(1)} {m.group(2)}': before an infinitive the standard uses 'eu' as its subject; "
-                          "'pra mim' is a widespread spoken form",
-                          "form only", "suggest" if not informal else "preserve"))
-        m = _TER_EXIST.match(s.text)
-        if m and not artistic and _TER_SHOWS.match(s.text) and not _inside_a_quotation(text, s.start + m.start(1)):     # v0.71: how a person spoke is not a preference to discuss
-            cls = "legitimate_choice" if informal else "style_preference"
-            out.append(_d(cls, "ter_existential", "info", "medium", s.start + m.start(1), s.start + m.end(1),
-                          m.group(1), "existential 'ter': common Brazilian Portuguese; formal writing tends to "
-                          "prefer 'haver' (an editorial preference, not an error)", "none",
-                          "preserve" if informal else "suggest"))
-        for m in _A_GENTE.finditer(s.text):
-            if m.group(2).lower() in _A_GENTE_NOT_VERB:
-                continue
-            add("a_gente_plural", s.start + m.start(), s.start + m.end(), m.group(0),
-                f"'{m.group(0)}': 'a gente' takes the verb in the third person singular")
-        for m in _NOS_SUBJECT.finditer(s.text):
-            if (m.group("before") or "").lower() in _PREPOSITIONS or re.search(r"\b(?:para|pra|de|a|por|com|sem|sobre|entre|contra|ante|perante)\s+(?:todos|ambos)\s+$", s.text[:m.start("nos")], re.I) or _inside_a_quotation(text, s.start + m.start("nos")):
-                continue                # "para todos nós era um exemplo"; how a person spoke
-            start, end = s.start + m.start("nos"), s.start + m.end("verb")
-            found_text = text[start:end]
-            add("nos_agreement", start, end, found_text,
-                f"'{found_text}': with 'nós' as subject the standard uses the first person plural "
-                "(a representation of speech may keep it on purpose)")
-        crase_said = set()
-        for m in _CRASE.finditer(s.text):
-            target = m.group(1).lower()
-            if target in _CRASE_NOMINAL or _CRASE_PREFIXED.search(target) or _FOREIGN_ER.search(target):
-                continue
-            if target != "partir" and m.group(1)[:1].isupper() and m.group(0)[0] == "à":
-                continue        # v0.22 P3: a name mid-sentence ("à Guiomar")
-            after = re.match(r"[ \t]+([^\W\d_]+)", s.text[m.end():])
-            next_word = after.group(1) if after else ""
-            # v0.22 P3: an adjective before a feminine noun ("à regular participação"). v0.24 T3: only -ar has adjectives,
-            # and "para"/"contra" are not nouns, so "à ser usada" and "à olhar para a janela" are errors again
-            noun_follows = (target.endswith("ar") and next_word.islower() and _FEMININE_NOUN_END.search(next_word)
-                            and next_word not in _FUNCTION_WORDS and next_word not in _FEMININE_DETERMINERS
-                            and next_word not in ("para", "contra"))
-            homograph = target in _CRASE_HOMOGRAPH or target in _CRASE_MOSTLY_VERB
-            if homograph and (noun_follows or (target in _CRASE_HOMOGRAPH
-                                               and next_word.lower() not in _OBJECT_START)):
-                continue
-            grave = m.group(0)[0]
-            start, plain = s.start + m.start(), "A" if grave == "À" else "a"
-            crase_said.add(start)
-            if (homograph or noun_follows) and not artistic:
-                out.append(_d("possible_contextual_error", "crase", "minor", "medium", start, start + 1, grave,
-                              f"'{grave} {m.group(1)}': no crase if '{m.group(1)}' is a verb; correct if it is an "
-                              "adjective or a noun", "form only", "suggest", fix=plain))
-                continue
-            add("crase", start, start + 1, grave,
-                f"'{grave} {m.group(1)}': no crase before a masculine word, a pronoun or a verb", plain)
-        why = "no crase before a number, a verb or a word that takes no article"
-        for m in _NO_ARTICLE.finditer(s.text):
-            grave, start, ahead, before = m.group("a"), s.start + m.start(), s.text[m.end():], s.text[:m.start()]
-            if start in crase_said:
-                continue                                                # "à qualquer": the rule above read the "-er" already
-            fix = "A" if grave[0] == "À" else "a"
-            if (m.group("det") or "").lower() == "cada" and re.match(r"\s+vez\s+(?:mais|menos|maior|menor|melhor|pior)", ahead):
-                continue                                                # "às cada vez mais claras diferenças"
-            certain = True
-            if (m.group("det") or "").lower() in ("um", "uma") and _TIME_AHEAD.match(ahead):
+            if _MONTH_AHEAD.match(ahead) and not _DATE_BEHIND.search(s.text[:m.start()]):
+                continue                                            # "foi à 25 de Março": a street; "de 7 à 14 de outubro" is a slip
+            if _FROM_THE.search(s.text[:m.start()]):
+                continue                                            # "da página 137 à 141": "à (página) 141"
+            ranged = _RANGE_BEHIND.search(before)
+            if _ORDINAL_AHEAD.match(ahead) or not ranged and len(m.group("num")) < 3 and _NUMBERED_NAME.match(text, s.start + m.end()):
+                continue                                            # "à 3. Liga", "à 15a. Região", "à 4a feira"
+            if _TIME_AHEAD.match(ahead):                            # "surgiram à 600 mil anos" asks for "há", "condenado à 2 anos" for "a"
                 certain, why_not = False, "'há' for time gone by, 'a' for the rest; never 'à'"
-            if m.group("num"):
-                if m.group("num") in ("0", "1") or _FRENCH_YEARS.match(ahead) or oldspelling.in_another_language(
-                        re.findall(r"[^\W\d_]+", s.text[:m.start()])[-5:] + re.findall(r"[^\W\d_]+", ahead)[:4]):
-                    continue
-                if _MONTH_AHEAD.match(ahead) and not _DATE_BEHIND.search(s.text[:m.start()]):
-                    continue                                            # "foi à 25 de Março": a street; "de 7 à 14 de outubro" is a slip
-                if _FROM_THE.search(s.text[:m.start()]):
-                    continue                                            # "da página 137 à 141": "à (página) 141"
-                ranged = _RANGE_BEHIND.search(before)
-                if _ORDINAL_AHEAD.match(ahead) or not ranged and len(m.group("num")) < 3 and _NUMBERED_NAME.match(text, s.start + m.end()):
-                    continue                                            # "à 3. Liga", "à 15a. Região", "à 4a feira"
-                if _TIME_AHEAD.match(ahead):                            # "surgiram à 600 mil anos" asks for "há", "condenado à 2 anos" for "a"
-                    certain, why_not = False, "'há' for time gone by, 'a' for the rest; never 'à'"
-                elif not (ranged or _COUNTED_AHEAD.match(ahead) or _LONE_YEAR.match(m.group("num"))):
-                    certain, why_not = False, "'a' before a number, unless a feminine noun is left unsaid ('a linha 7 e à 8')"
-            if not certain:
-                out.append(_d("literary_license" if artistic else "possible_contextual_error", "crase", "minor", "medium", start,
-                              start + len(grave), grave, f"'{m.group(0)}': {why_not}", "form only", "preserve" if artistic else "suggest"))
+            elif not (ranged or _COUNTED_AHEAD.match(ahead) or _LONE_YEAR.match(m.group("num"))):
+                certain, why_not = False, "'a' before a number, unless a feminine noun is left unsaid ('a linha 7 e à 8')"
+        if not certain:
+            c.hint("crase", m.start(), m.start() + len(grave), f"'{m.group(0)}': {why_not}", None)
+            continue
+        # suggested, not corrected: in two conferences 11 of 150 and 5 of 150 of these were wrong, and the limit was 2%
+        there_is = "; 'há' if it means 'there is'" if (m.group("det") or "").lower() in ("um", "uma") else ""
+        c.hint("crase", m.start(), m.start() + len(grave), f"'{m.group(0)}': {why}{there_is}", fix)
+
+
+def _crase_before_plural(c: _Reading) -> None:
+    """"À pessoas", "à anos"."""
+    s = c.s
+    for m in _CRASE_PLURAL.finditer(s.text):
+        if m.group("word") in _TIME_WORDS:
+            c.hint("crase", m.start(), m.start() + 1, f"'{m.group(0)}': 'há' for time gone by, 'às' or 'a' for the rest", None)
+        elif m.group("word") not in _NOT_A_PLURAL and not _NO_ARTICLE.match(s.text, m.start()):
+            c.hint("crase", m.start(), m.start() + 1,
+                   f"'{m.group(0)}': before a plural it is 'às' (with the article) or 'a' (without it)", None)
+
+
+def _devido(c: _Reading) -> None:
+    """"Devido o atraso"."""
+    s, text = c.s, c.text
+    for m in _DEVIDO.finditer(s.text):
+        if not _OWED.search(s.text[:m.start()]):
+            word = {"o": "ao", "os": "aos", "as": "às"}[m.group("a").lower()]
+            start, end, why = s.start + m.start("a"), s.start + m.end("a"), f"'devido {m.group('a')}': 'devido' asks for 'a' ('devido {word}')"
+            if not c.artistic and _old_spelling_near(text, start):
+                c.hint("devido_a", m.start("a"), m.end("a"), why + "; the text has old spelling, so a person decides", word)
+            elif _OWED_CLAUSE.match(s.text[m.end("a"):]):
+                c.hint("devido_a", m.start("a"), m.end("a"), why + "; with a verb of its own after it, 'porque' may be what is meant", word)
+            else:
+                c.add("devido_a", start, end, m.group("a"), why, word)
+
+
+def _time_gone_by(c: _Reading) -> None:
+    """"A muito tempo"."""
+    s = c.s
+    for m in [*_AGO.finditer(s.text), *_LONG_AGO.finditer(s.text)]:
+        if not _TO_THEN.search(s.text[:m.start()]):
+            c.hint("ha_time", m.start("a"), m.end("a"), f"'{m.group(0)}': time gone by is written with 'há'", "Há" if m.group("a") == "A" else "há")
+
+
+def _group_and_verb(c: _Reading) -> None:
+    """"As primeira casas", "existe problemas"."""
+    s = c.s
+    for m in _LOST_S.finditer(s.text):
+        word, at = m.group("adj"), s.start + m.start("adj")
+        c.out[:] = [d for d in c.out if not (d["type"] == "plural_agreement" and d["start"] <= at < d["end"])]      # "as primeira", said without the form
+        c.hint("plural_agreement", m.start("adj"), m.end("adj"), f"'{m.group(0)}': the plural goes through the whole group", "principais" if word == "principal" else word + "s")
+    for m in _ONE_VERB.finditer(s.text):
+        c.hint("verb_agreement", m.start("verb"), m.end("verb"), f"'{m.group(0)}': the verb agrees with what exists",
+             (lambda w: w.capitalize() if m.group("verb")[0].isupper() else w)(_THEY_EXIST[m.group("verb").lower()]))
+
+
+def _listed_slips(c: _Reading) -> None:
+    """The slips each lexicon module knows, one sentence at a time."""
+    s, text = c.s, c.text
+    for kind, start, end, message, fix in (*slips.find(s.text), *mixups.find(s.text), *forms.find(s.text), *nearwords.find(s.text), *hyphens.find(s.text), *placement.find(s.text), *commas.find(s.text), *usage.find(s.text), *crase.find(s.text), *concord.find(s.text), *govern.find(s.text)):
+        if kind in _OF_OLD_BOOKS and _old_spelling_near(text, s.start + start):
+            continue                                                    # "afim de ver", "olhou para traz": how old books wrote them
+        if kind == "pronoun_place" and "does not open" in message and _inside_a_quotation(text, s.start + start):
+            continue                                                    # "Me ajudou", somebody said
+        if kind in ("subject_verb", "verb_form") and any(d["start"] < s.start + end and s.start + start < d["end"] for d in c.out):
+            continue                                                    # an older rule already says it
+        if kind == "same_plural" and fix:                               # v0.77: the note without a form gives way to the form
+            c.out[:] = [d for d in c.out if not (d["type"] == "plural_agreement" and d["start"] < s.start + end and s.start + start < d["end"])]
+        if kind in ("near_word", "number_noun"):
+            same = [d for d in c.out if d["start"] == s.start + start and d["end"] == s.start + end]
+            if same:                                                    # "risco eminente", "alguns trecho": an older rule says it already
+                if fix and not c.artistic and not same[0].get("fix"):
+                    same[0]["fix"] = fix
                 continue
-            # suggested, not corrected: in two conferences 11 of 150 and 5 of 150 of these were wrong, and the limit was 2%
-            there_is = "; 'há' if it means 'there is'" if (m.group("det") or "").lower() in ("um", "uma") else ""
-            out.append(_d("literary_license" if artistic else "possible_contextual_error", "crase", "minor", "medium", start, start + len(grave), grave,
-                          f"'{m.group(0)}': {why}{there_is}", "form only", "preserve" if artistic else "suggest", **({} if artistic else {"fix": fix})))
-        for m in _CRASE_PLURAL.finditer(s.text):
-            if m.group("word") in _TIME_WORDS:
-                out.append(_d("literary_license" if artistic else "possible_contextual_error", "crase", "minor", "medium", s.start + m.start(),
-                              s.start + m.start() + 1, "à", f"'{m.group(0)}': 'há' for time gone by, 'às' or 'a' for the rest", "form only",
-                              "preserve" if artistic else "suggest"))
-            elif m.group("word") not in _NOT_A_PLURAL and not _NO_ARTICLE.match(s.text, m.start()):
-                out.append(_d("literary_license" if artistic else "possible_contextual_error", "crase", "minor", "medium", s.start + m.start(),
-                              s.start + m.start() + 1, "à", f"'{m.group(0)}': before a plural it is 'às' (with the article) or 'a' (without it)",
-                              "form only", "preserve" if artistic else "suggest"))
-        def hint(kind, start, end, message, fix):
-            out.append(_d("literary_license" if artistic else "possible_contextual_error", kind, "minor", "medium", s.start + start, s.start + end, s.text[start:end], message,
-                          "form only", "preserve" if artistic else "suggest", **({} if artistic or fix is None else {"fix": fix})))
-        for m in _DEVIDO.finditer(s.text):
-            if not _OWED.search(s.text[:m.start()]):
-                word = {"o": "ao", "os": "aos", "as": "às"}[m.group("a").lower()]
-                start, end, why = s.start + m.start("a"), s.start + m.end("a"), f"'devido {m.group('a')}': 'devido' asks for 'a' ('devido {word}')"
-                if not artistic and _old_spelling_near(text, start):
-                    hint("devido_a", m.start("a"), m.end("a"), why + "; the text has old spelling, so a person decides", word)
-                elif _OWED_CLAUSE.match(s.text[m.end("a"):]):
-                    hint("devido_a", m.start("a"), m.end("a"), why + "; with a verb of its own after it, 'porque' may be what is meant", word)
-                else:
-                    add("devido_a", start, end, m.group("a"), why, word)
-        for m in [*_AGO.finditer(s.text), *_LONG_AGO.finditer(s.text)]:
-            if not _TO_THEN.search(s.text[:m.start()]):
-                hint("ha_time", m.start("a"), m.end("a"), f"'{m.group(0)}': time gone by is written with 'há'", "Há" if m.group("a") == "A" else "há")
-        for m in _LOST_S.finditer(s.text):
-            word, at = m.group("adj"), s.start + m.start("adj")
-            out[:] = [d for d in out if not (d["type"] == "plural_agreement" and d["start"] <= at < d["end"])]      # "as primeira", said without the form
-            hint("plural_agreement", m.start("adj"), m.end("adj"), f"'{m.group(0)}': the plural goes through the whole group", "principais" if word == "principal" else word + "s")
-        for m in _ONE_VERB.finditer(s.text):
-            hint("verb_agreement", m.start("verb"), m.end("verb"), f"'{m.group(0)}': the verb agrees with what exists",
-                 (lambda w: w.capitalize() if m.group("verb")[0].isupper() else w)(_THEY_EXIST[m.group("verb").lower()]))
-        for kind, start, end, message, fix in (*slips.find(s.text), *mixups.find(s.text), *forms.find(s.text), *nearwords.find(s.text), *hyphens.find(s.text), *placement.find(s.text), *commas.find(s.text), *usage.find(s.text), *crase.find(s.text), *concord.find(s.text), *govern.find(s.text)):
-            if kind in _OF_OLD_BOOKS and _old_spelling_near(text, s.start + start):
-                continue                                                    # "afim de ver", "olhou para traz": how old books wrote them
-            if kind == "pronoun_place" and "does not open" in message and _inside_a_quotation(text, s.start + start):
-                continue                                                    # "Me ajudou", somebody said
-            if kind in ("subject_verb", "verb_form") and any(d["start"] < s.start + end and s.start + start < d["end"] for d in out):
-                continue                                                    # an older rule already says it
-            if kind == "same_plural" and fix:                               # v0.77: the note without a form gives way to the form
-                out[:] = [d for d in out if not (d["type"] == "plural_agreement" and d["start"] < s.start + end and s.start + start < d["end"])]
-            if kind in ("near_word", "number_noun"):
-                same = [d for d in out if d["start"] == s.start + start and d["end"] == s.start + end]
-                if same:                                                    # "risco eminente", "alguns trecho": an older rule says it already
-                    if fix and not artistic and not same[0].get("fix"):
-                        same[0]["fix"] = fix
-                    continue
-            if fix is not None and kind in _READ_BEFORE_OFFERING and not artistic and not _reads_the_same(s.text, start, end, fix):
-                fix, message = None, message + "; no form is offered here, because the check of meaning would read another thing in it"
-            hint(kind, start, end, message, fix)
-        for m in _LOST_ACCENT.finditer(s.text):
-            if _TU_BEFORE.search(s.text[:m.start()]):
-                continue
-            start, stem = s.start + m.start("stem"), m.group("stem")
-            fix = stem[:-1] + {"a": "á", "e": "ê", "A": "Á", "E": "Ê"}[m.group("vowel")]
-            if re.search(r"[^\W\d_]-$", s.text[:m.start()]) or re.search(r"[^\W\d_]- $", s.text[:m.start()]):
-                continue                                                # "ca-va-lo", a word cut in syllables
-            if m.group("vowel") in "eE" and not oldspelling.is_current(stem + "r"):
-                out.append(_d("literary_license" if artistic else "possible_contextual_error", "infinitive_accent", "minor", "medium", start,
-                              start + len(stem), stem, f"'{m.group(0)}': an order ('{stem}-o') or an infinitive that lost its accent", "form only",
-                              "preserve" if artistic else "suggest"))   # "por favor, reporte-los"
-                continue
-            certain = _infinitive_expected(s.text[:m.start()])
-            why = f"an infinitive before '-lo' keeps its accent ('{fix}')" if certain else f"'{fix}-lo' if it is the infinitive, '{stem}-o' if it is what someone does"
-            out.append(_d("literary_license" if artistic else "possible_contextual_error", "infinitive_accent", "minor", "medium", start, start + len(stem),
-                          stem, f"'{m.group(0)}': {why}", "form only", "preserve" if artistic else "suggest", **({"fix": fix} if certain and not artistic else {})))
+        if fix is not None and kind in _READ_BEFORE_OFFERING and not c.artistic and not _reads_the_same(s.text, start, end, fix):
+            fix, message = None, message + "; no form is offered here, because the check of meaning would read another thing in it"
+        c.hint(kind, start, end, message, fix)
+
+
+def _lost_accent(c: _Reading) -> None:
+    """"Reporta-lo"."""
+    s = c.s
+    for m in _LOST_ACCENT.finditer(s.text):
+        if _TU_BEFORE.search(s.text[:m.start()]):
+            continue
+        stem = m.group("stem")
+        fix = stem[:-1] + {"a": "á", "e": "ê", "A": "Á", "E": "Ê"}[m.group("vowel")]
+        if re.search(r"[^\W\d_]-$", s.text[:m.start()]) or re.search(r"[^\W\d_]- $", s.text[:m.start()]):
+            continue                                                # "ca-va-lo", a word cut in syllables
+        if m.group("vowel") in "eE" and not oldspelling.is_current(stem + "r"):
+            c.hint("infinitive_accent", m.start("stem"), m.end("stem"),
+                   f"'{m.group(0)}': an order ('{stem}-o') or an infinitive that lost its accent", None)   # "por favor, reporte-los"
+            continue
+        certain = _infinitive_expected(s.text[:m.start()])
+        why = f"an infinitive before '-lo' keeps its accent ('{fix}')" if certain else f"'{fix}-lo' if it is the infinitive, '{stem}-o' if it is what someone does"
+        c.hint("infinitive_accent", m.start("stem"), m.end("stem"), f"'{m.group(0)}': {why}", fix if certain else None)
+
+
+_RULES_BEFORE_CRASE = (_plural_group, _impersonal_fazer, _existential_haver, _daqui_ha, _single_words, _para_mim, _existential_ter, _we_agreement)
+_RULES_AFTER_CRASE = (_crase_before_plural, _devido, _time_gone_by, _group_and_verb, _listed_slips, _lost_accent)
+
+
+def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool = False) -> list[dict]:
+    from .text import sentences
+    out: list[dict] = []
+    c = _Reading(text, out, informal, artistic, unknown_register)
+    for sentence in sentences(text):
+        if sentence.kind != "prose":
+            continue
+        c.s = sentence
+        for rule in _RULES_BEFORE_CRASE:
+            rule(c)
+        _crase_without_article(c, _crase_before_verb(c))
+        for rule in _RULES_AFTER_CRASE:
+            rule(c)
     taken = [(d["start"], d["end"]) for d in out]
     for kind, start, end, message, fix in spelling.find(text):
         if _old_spelling_near(text, start) or any(a < end and start < b for a, b in taken) or oldspelling.was_written_so(text[start:end]) and oldspelling.has_old_spelling(text):

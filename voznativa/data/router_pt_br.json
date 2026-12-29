@@ -23,7 +23,7 @@
     "documentation": {
       "regex": [
         "(?m)^#{1,3} ",
-        "(?m)^\\s*\\d+\\.\\s",
+        "(?m)^[^\\S\\n]*\\d+\\.\\s",
         "\\b(?:instale|instala[cç][aã]o|execute|rode|configure|consulte|par[aâ]metro|exemplo de uso|pr[eé]-requisitos)\\b"
       ],
       "weight": 1.0
@@ -76,7 +76,7 @@
     "literary": {
       "regex": [
         "(?m)^—",
-        "(?m)^\\s*(?:--|–)\\s?[A-ZÀ-Ý]",
+        "(?m)^[^\\S\\n]*(?:--|–)\\s?[A-ZÀ-Ý]",
         "\\b(?:sil[eê]ncio|chuva|noite|olhos|mem[oó]ria|saudade|cora[cç][aã]o)\\b"
       ],
       "weight": 0.7
