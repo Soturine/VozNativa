@@ -106,3 +106,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 29/12/2026: rodada aberta a partir de `main` em `34388ae`.
 - 29/12/2026: a primeira medida reprovou em 1 de 29 arquivos (dois pedaços de mesmo formato juntados); corrigido e confirmado em 10 arquivos novos.
+- 29/12/2026: CI manual [#224](https://github.com/Soturine/VozNativa/actions/runs/52563088942) sobre `3dae776`: 8 de 8. Suíte local: 2.665 passaram, 4 puladas, nenhuma falha.
