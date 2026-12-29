@@ -33,7 +33,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | N54 | P1 | arquivo com 100 mil linhas em branco, ou uma palavra de 200 mil letras, trava o programa | DONE: o pior caso leva uns 20 segundos | [PLAN.md](PLAN.md#resultado-passou) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #207 8/8; PR #84; merge `303b03f`; tag e pre-release `v0.85.0rc1` |
 | N50 | P1 | Vunesp, UERJ, UFRGS, UFSC, UnB, UFMS, OAB e concursos | DONE: 30 de 30 respostas certas com a Skill, 14 sem ela e com web | [PLAN.md](../v0.84/PLAN.md#resultado-passou) |
 | N55 | P2 | Enem 1998 a 2012, 2014, 2015 e 2021; Unesp 2027; outras provas | READY | [guia](../../guide/STANDARDS.md) |
 | N53 | P2 | as regras registradas estão em inglês, e a página é em português | READY | [AUDIT.md](../v0.84/AUDIT.md#limites) |
@@ -81,3 +81,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 29/12/2026: rodada aberta sobre o ramo da v0.84; `main` entrou depois do merge dela.
 - 29/12/2026: nenhum relatório mudou em 18.152 textos e 3.332 relatórios; livro inteiro em 85 s; passou.
 - 29/12/2026: CI manual [#207](https://github.com/Soturine/VozNativa/actions/runs/52457217938) sobre `e7ef6f3`: 8 de 8. Suíte local: 2.552 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #84 integrado em `303b03f`; tag e pre-release `v0.85.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.86 continua em `evolution/v0.86`.
