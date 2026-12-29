@@ -57,6 +57,32 @@ De onde vieram os 50: 14 em fala de entrevistado ou comentário copiado entre as
 
 Tratei as causas pela estrutura do texto e escrevi um teste com cada uma, sempre ao lado de um descuido parecido que tem de continuar apontado. Nos mesmos artigos sobram 294 avisos. Esse número **não é medida**: as correções foram feitas olhando esses textos. Vale a segunda leitura, com os 180 artigos do sorteio `ninth`, que não foram abertos até este commit. Os critérios são os mesmos.
 
+### Segunda leitura: reprovada de novo
+
+180 artigos do sorteio `ninth`, 1.056.130 palavras, 238 avisos (249 na v0.92). Li todos.
+
+| Critério | Resultado | |
+|---|---|---|
+| 1. avisos falsos | **33 de 238, 13,9%** (limite 8%; intervalo de 95%: 10,0% a 18,8%) | reprovado |
+| 2. correção automática errada | nenhuma, em quatro | passou |
+| 3. nenhum tipo com 10 ou mais acima de 10% | crase antes de singular 5 de 19, acento 5 de 32 | reprovado |
+| 4. avisos que sumiram | 11; dez eram falsos, e um apontava descuido de verdade, copiado numa citação ("as necessidade presentes") | passou, no limite |
+| 5. tempo do `diagnose` | igual ao da v0.92 | passou |
+| 6. suíte inteira; nada corrigido sozinho | passa | passou |
+
+**Nos mesmos artigos, a v0.92 dava 43 falsos em 249 (17,3%).** Houve melhora, mas o limite não foi atingido, e a versão não promete taxa nenhuma. Somadas as duas leituras, são 83 falsos em 573 avisos (14,5%).
+
+De onde vieram os 33:
+
+| Causa | Casos | Exemplo |
+|---|---:|---|
+| fala de entrevistado que escapou da marca | 9 | "Tentar despoluir aonde nós sempre existimos" |
+| citação em grafia antiga ou em outra língua | 7 | "historia magistra vitae" |
+| palavra partida quando o texto saiu do PDF | 2 | "dos anúncio s" |
+| a própria regra | 15 | "não associada a doença isquêmica", "crescimento de pelos masculino", "até que esta coincida com o eixo" |
+
+As causas ficam para a próxima rodada, porque corrigir aqui mudaria o programa que foi medido.
+
 ## Segunda medida: texto sem revisão
 
 Os números de avisos falsos vêm todos de texto publicado, que alguém já revisou. Falta saber quanto o programa erra em **texto que ninguém revisou**, que é o que as pessoas de fato colam nele.
@@ -81,5 +107,7 @@ Ressalva: as regras de escrita apressada (v0.87 a v0.92) foram feitas olhando pa
 Os quatro falsos: "video" em inglês ("video display terminal"); "radio", o campo do HTML; "os pelos enquanto", em que "pelos" é cabelo; e "funções que esta na parte nativa", em que o certo é "estão", e não "está".
 
 **Por que é tão menor que em texto publicado:** porque há muito mais descuido verdadeiro para apontar, e não porque o programa erre menos. Contado por palavra, ele erra mais aqui: cerca de 1 aviso falso em 10 mil palavras, contra 0,3 em texto publicado. Mas para cada um há uns 75 certos, e em texto já revisado os poucos avisos que saem são quase todos dos casos difíceis.
+
+## O que isso não prova
 
 A leitura é de quem escreveu as regras, e o fórum é um só tipo de escrita.
