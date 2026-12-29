@@ -34,7 +34,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 |---|---|---|---|---|
 | N76 | P1 | "será listado os pedidos", "caso ele quiser", "o jornal trás" e outros cinco | DONE: 2 falsos em 80 no fórum | [PLAN.md](PLAN.md#resultado) |
 | N77 | P2 | "preciso de um pratos" | NOT_ADOPTED: 3 falsos em 3 em artigos | [PLAN.md](PLAN.md#resultado) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #218 8/8; PR #95; merge `83d0077`; tag e pre-release `v0.96.0rc1` |
 | N74 | P1 | palavra digitada errada ("tranporte") | DONE: 1 falso em 51 em artigos, 4 em 150 no fórum | [PLAN.md](../v0.95/PLAN.md#resultado-da-segunda) |
 | N72 | P1 | "idéia", "vôo", "freqüência" | DONE: 2 falsos em 90 no fórum, 0 em 78 em artigos | [PLAN.md](../v0.94/PLAN.md#resultado) |
 | N73 | P1 | "um requisição", "no tabela" | DONE: 2 falsos em 61 no fórum | [PLAN.md](../v0.94/PLAN.md#resultado) |
@@ -102,3 +102,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 29/12/2026: rodada aberta a partir de `main` em `f81f147`.
 - 29/12/2026: conferência: fórum, 3 falsos em 107; artigos, 4 em 4, três deles de uma regra que saiu. Ficaram 80 avisos no fórum, 2 falsos.
 - 29/12/2026: CI manual [#218](https://github.com/Soturine/VozNativa/actions/runs/52536721237) sobre `30ef5c0`: 8 de 8. Suíte local: 2.625 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #95 integrado em `83d0077`; tag e pre-release `v0.96.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.97 continua em `evolution/v0.97`.
