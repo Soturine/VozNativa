@@ -538,7 +538,7 @@ def _rewrite_docx(args):
                 report["kept_original"] = kept
             if not edits:
                 raise docx.DocxError("no new text fits around the formatting, fields and links of its paragraph")
-            written = docx.apply(source, edits, args.docx_out)
+            written = docx.apply(source, edits, args.docx_out, track=args.author if args.track else None)
             report.update(applied=True, output=written["output"], edited=written["edited"],
                           check=docx.check(source, args.docx_out, allowed=written["edited"]))
         except docx.DocxError as error:
@@ -557,6 +557,11 @@ def _rewrite_docx(args):
     else:
         _emit(result)
     return code
+
+
+def _track_flags(parser):
+    parser.add_argument("--track", action="store_true", help="Word: write the changes as tracked changes, to accept or refuse one by one")
+    parser.add_argument("--author", default="VozNativa", help="with --track: the name shown beside each change (default: VozNativa)")
 
 
 def cmd_docx(args):
@@ -584,7 +589,7 @@ def cmd_docx(args):
                                      "comments are not edited (suggest the change in the review report instead)")
             base = {e["id"]: e["text"] for e in fresh["elements"]}
             edits = {e["id"]: e["text"] for e in edits["elements"] if e["text"] != base.get(e["id"])} | notes
-        written = docx.apply(args.file, edits, args.out)
+        written = docx.apply(args.file, edits, args.out, track=args.author if args.track else None)
         written["check"] = docx.check(args.file, args.out, allowed=written["edited"])
         _emit(written)
         return 0 if written["check"]["status"] == "PASS" else 1
@@ -976,6 +981,7 @@ def build_parser() -> argparse.ArgumentParser:
     q.add_argument("file")
     q.add_argument("edits", help='JSON {"p3": "new text", ...} or an edited extract')
     q.add_argument("--out", required=True, help="new .docx (must not be the original nor exist)")
+    _track_flags(q)
     q = ds.add_parser("check", help="integrity of a copy: parts, bytes outside document.xml, protected paragraphs")
     q.add_argument("original")
     q.add_argument("candidate")
@@ -1363,6 +1369,7 @@ def build_parser() -> argparse.ArgumentParser:
             p.add_argument("--max-calls", type=int, help="provider call budget for a long document (default 800)")
             p.add_argument("--docx-out", help="with a .docx input: the new .docx to write (the original is never "
                                               "written; protected paragraphs never reach the model)")
+            _track_flags(p)
             p.add_argument("--dry-run", action="store_true",
                            help="show the plan, units, call budget and effective configuration; start no provider")
             p.add_argument("--mode", choices=[m for m in MODES if m != "CREATE"],
