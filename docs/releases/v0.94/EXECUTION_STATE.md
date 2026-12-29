@@ -99,3 +99,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 29/12/2026: rodada aberta a partir de `main` em `e4d6bfd`.
 - 29/12/2026: conferência: acento de antes de 2009, 2 falsos em 90; artigo, 2 em 61; palavra digitada errada reprovou em artigos (10 em 21) e saiu.
+- 29/12/2026: CI manual [#216](https://github.com/Soturine/VozNativa/actions/runs/52524481074) sobre `dce41bb`: 8 de 8. Suíte local: 2608 passaram, 4 puladas, nenhuma falha.
