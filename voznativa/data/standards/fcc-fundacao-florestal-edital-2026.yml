@@ -1,0 +1,155 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: fcc-fundacao-florestal-edital-2026
+authority: Fundação Florestal
+series: fundacao-florestal-discursiva
+category: edital
+title: Fundação Florestal (SP) | Edital nº 01/2026, retificado | banca Fundação Carlos Chagas
+urls:
+  official: https://www.concursosfcc.com.br/concursos/fuflo126/index.html
+  file: https://www.concursosfcc.com.br/concursos/fuflo126/edital_de_abertura_retificado_-_15-06-26.pdf
+edition: '2026'
+published: '2026-06-10'
+validity:
+  from: '2026-06-10'
+  until: null
+  note: date of the corrected notice; another FCC exam may use other weights
+applies_to:
+  document_types:
+  - prova-discursiva-fundacao-florestal
+  event: fundacao-florestal
+  event_year: 2026
+rights:
+  text: metadata_only
+  note: the document is not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: publication
+  checked_at: '2026-12-29'
+  evidence: 'official notice of the examining board read on 2026-12-29: criteria with their points, limits and reasons for a zero'
+  sha256: d33a65da90fb2bd2417255bc45ad00923474b03706bb5f858b886545611f37a1
+criteria:
+- id: recorte-tematico
+  kind: subjective
+  verification: VERIFIED
+  statement: a consistent cut of the theme and a clear plan of the text; a text made mostly of quotations from famous authors may lose
+    points
+  source: official document, paraphrased
+  weight: 2
+  weight_official: true
+- id: leitura-dos-textos-de-apoio
+  kind: subjective
+  verification: VERIFIED
+  statement: discusses the source texts instead of paraphrasing them
+  source: official document, paraphrased
+  weight: 2
+  weight_official: true
+- id: progressao-textual
+  kind: subjective
+  verification: VERIFIED
+  statement: introduction, development and conclusion tied to one another; the conclusion comes from the arguments, not from solutions
+    foreign to them
+  source: official document, paraphrased
+  weight: 3
+  weight_official: true
+- id: vocabulario
+  kind: subjective
+  verification: VERIFIED
+  statement: the right words for a clear and objective text
+  source: official document, paraphrased
+  weight: 0.8
+  weight_official: true
+- id: coesao
+  kind: subjective
+  verification: VERIFIED
+  statement: connectives and references that move the argument forward
+  source: official document, paraphrased
+  weight: 1.6
+  weight_official: true
+- id: morfossintaxe
+  kind: subjective
+  verification: VERIFIED
+  statement: spelling, accents, agreement, government, tenses and crase
+  source: official document, paraphrased
+  weight: 0.6
+  weight_official: true
+- id: linhas
+  kind: objective
+  verification: VERIFIED
+  statement: from 20 to 30 lines
+  source: official document, paraphrased
+  effect: points off
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'
+- id: trecho-com-rasura
+  kind: subjective
+  verification: VERIFIED
+  statement: stretches crossed out, unreadable or outside the space are not read
+  source: official document, paraphrased
+  effect: points off
+- id: sinal-de-paragrafo
+  kind: subjective
+  verification: VERIFIED
+  statement: no marks to show the start of a paragraph
+  source: official document, paraphrased
+  effect: points off
+- id: nota-minima
+  kind: subjective
+  verification: VERIFIED
+  statement: 6 points of 10 to pass
+  source: official document, paraphrased
+  effect: eliminated
+- id: zero-fuga-ao-tema
+  kind: subjective
+  verification: VERIFIED
+  statement: complete departure from the theme
+  source: official document, paraphrased
+  effect: zero
+- id: zero-outro-tipo-textual
+  kind: subjective
+  verification: VERIFIED
+  statement: complete departure from the type of text asked for
+  source: official document, paraphrased
+  effect: zero
+- id: zero-nao-articulado
+  kind: subjective
+  verification: VERIFIED
+  statement: only drawings, numbers or loose words, or a text in verse or in another language
+  source: official document, paraphrased
+  effect: zero
+- id: zero-anulacao-proposital
+  kind: subjective
+  verification: VERIFIED
+  statement: insults, jokes, or most of the text crossed out
+  source: official document, paraphrased
+  effect: zero
+- id: zero-identificacao
+  kind: subjective
+  verification: VERIFIED
+  statement: a signature outside its place or any sign that identifies the candidate
+  source: official document, paraphrased
+  effect: zero
+- id: zero-em-branco
+  kind: subjective
+  verification: VERIFIED
+  statement: the sheet is blank
+  source: official document, paraphrased
+  effect: zero
+- id: zero-ilegivel
+  kind: subjective
+  verification: VERIFIED
+  statement: most of the text cannot be read
+  source: official document, paraphrased
+  effect: zero
+- id: zero-poucas-linhas
+  kind: objective
+  verification: VERIFIED
+  statement: 7 lines or fewer
+  source: official document, paraphrased
+  effect: zero
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'
+- id: zero-modelo-pronto
+  kind: subjective
+  verification: VERIFIED
+  statement: the same as another candidate's, or with a copy, even in part, of a ready-made model open to the public
+  source: official document, paraphrased
+  effect: zero

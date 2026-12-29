@@ -12,7 +12,7 @@ edition: '2025'
 published: '2024-10-18'
 validity:
   from: '2024-10-18'
-  until: null
+  until: '2025-10-12'
   note: closing date of the official file; it governs the state entrance exam of 2025
 applies_to:
   document_types:

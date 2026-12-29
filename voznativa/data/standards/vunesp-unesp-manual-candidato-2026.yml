@@ -12,8 +12,9 @@ edition: '2026'
 published: '2025-08-15'
 validity:
   from: '2025-08-15'
-  until: null
-  note: closing date of the official file; it governs the Unesp entrance exam called 2026
+  until: '2026-07-07'
+  note: closing date of the official file; it governs the Unesp entrance exam called 2026; the rules of the 2027 exam came out on 2026-07-08,
+    and its manual is not registered
 applies_to:
   document_types:
   - redacao-unesp

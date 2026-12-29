@@ -1,0 +1,84 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: ufrgs-vestibular-redacao-2026
+authority: UFRGS
+series: ufrgs-vestibular-redacao
+category: edital
+title: Concurso Vestibular UFRGS 2026 | Edital Coperse nº 14/2025, com três retificações
+urls:
+  official: https://www.ufrgs.br/coperse/concurso-vestibular/
+  file: https://www.ufrgs.br/coperse/wp-content/uploads/2025/08/EDITAL-CV-2026.pdf
+edition: '2026'
+published: '2025-08-19'
+validity:
+  from: '2025-08-19'
+  until: '2026-08-19'
+  note: date of the first notice; the text read is the corrected one; it governs the entrance exam of 2026
+applies_to:
+  document_types:
+  - redacao-ufrgs
+  event: ufrgs
+  event_year: 2026
+rights:
+  text: metadata_only
+  note: the document is not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: publication
+  checked_at: '2026-12-29'
+  evidence: 'official file read on 2026-12-29: how the essay is graded, its limits and the mark that puts the candidate out'
+  sha256: 587e7d048ecf35c43085567e8462c74a9bbb64fc389d6ce592d1bff080092af4
+criteria:
+- id: duas-leituras
+  kind: subjective
+  verification: VERIFIED
+  statement: two examiners read the essay apart, each with marks from 0 to 10, one point by point and the other as a whole; a gap of
+    2.5 or more calls a third
+  source: official document, paraphrased
+- id: tema-e-ponto-de-vista
+  kind: subjective
+  verification: VERIFIED
+  statement: takes on the theme, with a point of view that is clear, consistent and the candidate's own
+  source: official document, paraphrased
+- id: estrutura-e-argumentos
+  kind: subjective
+  verification: VERIFIED
+  statement: orders the arguments so that they hold up the point of view and move the text forward
+  source: official document, paraphrased
+- id: expressao-linguistica
+  kind: subjective
+  verification: VERIFIED
+  statement: spelling, meaning of words, punctuation and syntax
+  source: official document, paraphrased
+- id: leitura-do-conjunto
+  kind: subjective
+  verification: VERIFIED
+  statement: 'the text read as one unit: whole, connected and cohesive'
+  source: official document, paraphrased
+- id: carater-dissertativo
+  kind: subjective
+  verification: VERIFIED
+  statement: a dissertative text
+  source: official document, paraphrased
+- id: limite-de-linhas
+  kind: objective
+  verification: VERIFIED
+  statement: no shorter than the number of lines set in the exam booklet and no longer than the sheet
+  source: official document, paraphrased
+  note: 'the notice does not give the numbers; lines of the handwritten answer sheet: they cannot be counted in a digital text'
+- id: caneta
+  kind: subjective
+  verification: VERIFIED
+  statement: blue or black ballpoint pen and readable handwriting, or the essay is not graded
+  source: official document, paraphrased
+- id: nota-minima
+  kind: subjective
+  verification: VERIFIED
+  statement: below 30% of the top mark the candidate is out
+  source: official document, paraphrased
+  effect: eliminated
+- id: zeros-nao-publicados
+  kind: subjective
+  verification: VERIFIED
+  statement: the notice gives no list of reasons for a zero
+  source: official document, paraphrased

@@ -1364,7 +1364,7 @@ options:
 ## `voznativa rubric`
 
 ```text
-usage: voznativa rubric [-h] [--document-profile DOCUMENT_PROFILE] [--document-type DOCUMENT_TYPE] [--authority AUTHORITY] [--submission-date SUBMISSION_DATE] [--event-year EVENT_YEAR] [--own DIR] text
+usage: voznativa rubric [-h] [--document-profile DOCUMENT_PROFILE] [--document-type DOCUMENT_TYPE] [--authority AUTHORITY] [--submission-date SUBMISSION_DATE] [--event-year EVENT_YEAR] [--own DIR] [--plain] text
 
 positional arguments:
   text
@@ -1385,6 +1385,7 @@ options:
                         newest booklet
   --own DIR             folder with your own standards (.yml), such as the manual of a course; it
                         is read, never copied
+  --plain               one page in Portuguese instead of the JSON
 ```
 
 ## `voznativa standards`
@@ -1421,10 +1422,11 @@ options:
 ### `voznativa standards list`
 
 ```text
-usage: voznativa standards list [-h]
+usage: voznativa standards list [-h] [--plain]
 
 options:
   -h, --help  show this help message and exit
+  --plain     a line for each kind of document, with its years, instead of the JSON
 ```
 
 ### `voznativa standards resolve`

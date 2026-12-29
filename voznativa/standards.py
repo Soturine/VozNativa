@@ -96,6 +96,10 @@ def validate_entry(entry: dict) -> list[str]:
         problems.append("applies_to.document_types must be a non-empty list")
     if applies.get("event_year") is not None and not isinstance(applies.get("event_year"), int):
         problems.append("applies_to.event_year must be an integer or null")
+    # v0.84: a document without a year of its own, and the years for which an official source was seen to use it
+    years = applies.get("event_years", [])
+    if not isinstance(years, list) or not all(isinstance(y, int) for y in years) or (years and applies.get("event_year") is not None):
+        problems.append("applies_to.event_years must be a list of integers, and only without event_year")
     if not isinstance(applies.get("requires_authority", False), bool):
         problems.append("applies_to.requires_authority must be true or false")
     rights = entry["rights"] or {}
@@ -206,6 +210,11 @@ def _load(directory: str) -> tuple[dict, ...]:
     return tuple(entries)
 
 
+def _of_the_year(entry: dict, year: int) -> bool:
+    applies = entry["applies_to"]
+    return applies.get("event_year") == year or year in applies.get("event_years", [])
+
+
 def _valid_on(entry: dict, day: date) -> bool:
     start = _date(entry["validity"]["from"])
     end = _date(entry["validity"].get("until"))
@@ -275,7 +284,7 @@ def _resolve(profile: dict, entries: tuple[dict, ...] | None = None, today: date
         return {"decision": "NOT_APPLICABLE", "selected": [], "candidates": _trail(for_type),
                 "reason": f"the registered sources for this document type govern event year(s) {years}, not "
                           f"{profile['event_year']}; other norms may still apply"}
-    valid = [e for e in candidates if (e["applies_to"].get("event_year") == profile["event_year"] if by_year else _valid_on(e, day))]
+    valid = [e for e in candidates if (_of_the_year(e, profile["event_year"]) if by_year else _valid_on(e, day))]
     if not valid:
         return {"decision": "UNKNOWN", "selected": [], "candidates": trail,
                 "reason": f"no registered edition {'names the year ' + str(profile['event_year']) if by_year else 'was valid on ' + day.isoformat()}; the newest edition is not "
@@ -313,3 +322,32 @@ def _resolve(profile: dict, entries: tuple[dict, ...] | None = None, today: date
                        "STALE": "the source's verification is stale", "CONFLICTED": "the source is marked conflicted",
                        "BLOCKED": "the source is blocked"}[decision],
             "date": day.isoformat() if day else None}
+
+
+def _ranges(years: list[int]) -> str:
+    runs: list[list[int]] = []
+    for y in sorted(set(years)):
+        if runs and y == runs[-1][-1] + 1:
+            runs[-1].append(y)
+        else:
+            runs.append([y])
+    return ", ".join(str(r[0]) if len(r) == 1 else f"{r[0]}, {r[1]}" if len(r) == 2 else f"{r[0]} a {r[-1]}" for r in runs)
+
+
+def listing(entries: tuple[dict, ...]) -> str:
+    """v0.84: the registry in a line for each kind of document: which years, or which destinations, have a rule."""
+    rows: dict[tuple, list[dict]] = {}
+    for e in entries:
+        applies = e["applies_to"]
+        rows.setdefault((tuple(applies["document_types"]), None if applies.get("requires_authority") else e["authority"]), []).append(e)
+    out = ["Tipo de documento e o que está registrado:"]
+    for (types, authority), found in sorted(rows.items(), key=lambda r: r[0][0]):
+        years = [y for e in found for y in ([e["applies_to"]["event_year"]] if e["applies_to"].get("event_year") else e["applies_to"].get("event_years", []))]
+        if authority is None:
+            said = "só para estes destinos, com --authority: " + "; ".join(f"{e['authority']} ({e['edition']})" for e in found)
+        elif years:
+            said = f"provas de {_ranges(years)} ({authority})" if len(set(years)) > 1 else f"prova de {years[0]} ({authority})"
+        else:
+            said = f"{authority}, edição " + "; ".join(e["edition"] for e in found)
+        out.append(f"- {', '.join(types)}: {said}")
+    return "\n".join(out + ["", "Ano ou destino que não está aqui não tem regra registrada. Não use a de outro: procure o documento oficial ou peça à pessoa."])

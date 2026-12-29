@@ -100,14 +100,14 @@ criteria:
 - id: zero-linhas-papel
   kind: objective
   verification: VERIFIED
-  statement: 'paper exam: fewer than 15 lines or more than 30'
+  statement: 'paper exam: fewer than 15 lines, or more than 30'
   source: official document, paraphrased
   effect: zero
   note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'
 - id: zero-palavras-digital
   kind: objective
   verification: VERIFIED
-  statement: 'digital exam: fewer than 150 words or more than 450'
+  statement: 'digital exam: from 150 to 450 words'
   source: official document, paraphrased
   check:
     type: word_range

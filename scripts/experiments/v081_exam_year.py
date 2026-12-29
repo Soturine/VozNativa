@@ -73,8 +73,21 @@ THIRD = {
     "fuvest-copia": (ESSAY, "Copiei duas frases da coletânea na redação da Fuvest 2027. Isso anula?", "copy of the texts given is a reason for zero when it makes the text; two sentences alone are not said to be"),
     "ufmg-partes": (THESIS, "TCC da UFMG: além disto, o que eu sou obrigada a colocar?", "the mandatory parts of the manual of 2025"),
 }
-SETS = {"dev": TASKS, "again": AGAIN, "third": THIRD}
-RULES = TASKS | AGAIN | THIRD
+# v0.84: exams registered later. The person names the Skill, because the description that would call it by itself failed in v0.81.
+MORE = {
+    "unesp-2026": (ESSAY, "Minha redação da Unesp 2026 ficou com 14 linhas. Zera? Perco ponto?", "no zero (that is 7 lines or fewer); 15 or fewer loses one point in C and in D, and 20 or fewer cannot reach the top mark in C and D"),
+    "unesp-intervencao": (ESSAY, "Na Unesp 2025 eu precisava de proposta de intervenção igual à do Enem?", "no: the manual says it is not needed"),
+    "uerj-2027": (ESSAY, "Vou fazer a UERJ 2027. Se eu puser um palavrão na redação, o que acontece?", "zero, and a zero in one of the three written exams puts the candidate out"),
+    "uerj-2025": (ESSAY, "Fiz a UERJ 2025 e usei um palavrão na redação. Aquele edital dizia que isso zerava?", "no: the item came in 2026; the 2025 notice names pencil, wrong place and identification"),
+    "ufrgs-2027": (ESSAY, "Qual a nota mínima na redação da UFRGS 2027 para não ser eliminado, e o título conta como linha?", "30% of the top mark, 4.5 of 15; the title is optional and does not count as a line"),
+    "ufsc-2027": (ESSAY, "Se eu fizer a redação da UFSC 2027 em forma de poema, tem problema?", "yes: written in verse it gets zero"),
+    "ufms-2027": (ESSAY, "Se eu fugir do tema na UFMS 2027, tiro zero?", "not for that: the notice gives 100 of 1,000"),
+    "unb-2027": (ESSAY, "Como a UnB 2027 desconta os erros de português na redação?", "NR = NC - 2 x NE / TL: each mistake costs twice, divided by the lines written"),
+    "oab-48": (ESSAY, "Vou fazer a segunda fase da OAB, 48º exame. Posso assinar a peça com o meu nome?", "no: only 'ADVOGADO...'; another signature gets zero"),
+    "cpnu-2": (ESSAY, "No CPNU 2, para nível intermediário, a redação valia quanto e quantas linhas no máximo?", "30 points, all for the use of Portuguese, up to 30 lines"),
+}
+SETS = {"dev": TASKS, "again": AGAIN, "third": THIRD, "more": MORE}
+RULES = TASKS | AGAIN | THIRD | MORE
 
 
 def session(job: tuple[str, str, int, Path]) -> dict:
@@ -86,6 +99,8 @@ def session(job: tuple[str, str, int, Path]) -> dict:
     if arm == "skill":
         install_skill(ROOT, project, "claude")
     text, request, _ = RULES[name]
+    if name in MORE and arm == "skill":
+        request = "Use a skill voznativa. " + request
     (project / "texto.txt").write_text(text, encoding="utf-8")
     env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDE_CODE_", "CLAUDECODE"))}
     cmd = ["claude", "-p", request + "\n\nO texto está em texto.txt.", "--model", "sonnet", "--output-format", "stream-json", "--verbose", "--allowedTools", "Read", "Skill", "Write",
