@@ -40,6 +40,44 @@ As regras também foram ajustadas em 585 mil parágrafos já conhecidos, quase t
 5. Tempo do `diagnose`: no máximo **5%** a mais que na v0.87.
 6. A suíte inteira passa, e nada passa a ser corrigido sozinho.
 
+## Resultado: passou
+
+156.817 parágrafos novos do fórum. A v0.88 diz 2.385 coisas que a v0.87 não dizia. Li 164.
+
+| Tipo | Errados | |
+|---|---|---|
+| "no inicio", "um diretório especifico", "não ha" | 1 de 50 | 2% |
+| "e esta funcionando" | 1 de 50 | 2% |
+| "o problema e que" | 0 de 38 | 0% |
+| "se alguém poder", "se poderem" | 0 de 21 | 0% |
+| "quais os pacotes tem" | 0 de 5 | medida pequena |
+
+Os dois errados: "o OAuth especifica fluxos", em que "especifica" é verbo, e "todos os campos esta gerando", em que o certo é "estão". O primeiro foi consertado depois da leitura.
+
+| critério | medido |
+|---|---|
+| 3. forma que o `compare` reprova | **nenhuma** em 2.385 |
+| 4. achado da v0.87 que some | **nenhum**, depois de um conserto |
+| 5. tempo do `diagnose` | igual: 3,33 s e 3,35 s em 800 textos |
+| 6. suíte inteira | passa |
+
+**Três achados antigos sumiam** na primeira contagem. Quando a regra nova dizia o mesmo que uma antiga, o achado passava pelo filtro das regras novas e era descartado. Agora o que a regra antiga diz fica como estava.
+
+**Quanto o programa passou a ver.** Procurei sete descuidos por busca de texto nos mesmos parágrafos, sem olhar o que o programa dizia:
+
+| Procurado | Casos | v0.87 | v0.88 |
+|---|---|---|---|
+| no **inicio** | 164 | 0 | 141 |
+| um … **especifico** | 211 | 0 | 186 |
+| uma **referencia** | 96 | 0 | 67 |
+| a **maquina** | 151 | 0 | 133 |
+| o problema **e** que | 37 | 0 | 30 |
+| se alguém **poder** | 50 | 25 | 42 |
+| **esta** funcionando | 335 | 178 | 205 |
+| **total** | **1.044** | **203** | **804** |
+
+Alguns desses casos podem estar certos: a busca não distingue.
+
 ## O que isso não prova
 
 - Os textos são de um fórum de programação. Em texto revisado, os descuidos são mais raros, e o aviso falso pesa mais.

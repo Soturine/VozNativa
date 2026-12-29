@@ -41,6 +41,7 @@ Hoje **nenhum** texto, léxico, modelo ou dataset de terceiros está incluído n
 | Fonte | Licença | Status | Consequência para o VozNativa |
 |---|---|---|---|
 | Corpus Carolina | 1.3 Ada (portal USP): cabeçalho CC BY-NC-SA 4.0. 2.0.1 Bea (card Hugging Face `carolina-c4ai/corpus-carolina`): `cc-by-4.0`, e os cabeçalhos dos arquivos dizem CC BY 4.0. A licença **por documento** varia: no recorte do piloto, 4.824 CC BY, 10 CC BY-SA, 2 CC BY-NC-SA, 1 GFDL (`evals/corpus/carolina-pilot.json`). | Verificado para a 2.0.1 (card e cabeçalhos); conflito com a 1.3 segue | Piloto só de metadados (nenhum texto guardado). Qualquer ingestão de texto teria de filtrar por licença de documento e atribuir; BY-SA e GFDL impõem a mesma licença a derivados. |
+| Stack Overflow em português, arquivo público de perguntas e respostas (archive.org) | CC BY-SA 3.0 ou 4.0, dita em cada mensagem | Verificado em 29/12/2026, no próprio arquivo | Só mensagens com a licença escrita. Serve para medir o `diagnose`; o texto fica fora do Git, e o repositório guarda contagens e o programa que colhe. |
 | C-ORAL-BRASIL I | CC BY-NC-SA 4.0 | Reportado (arXiv 2110.15731) | Uso não comercial; derivados sob a mesma licença. Centrado em Belo Horizonte/MG: não representa fala nacional. |
 | CORAA ASR v1.1 | CC BY-NC-ND 4.0 | Reportado (documentação CORAA) | Sem derivados redistribuíveis; só estatística interna. |
 | NURC-SP Corpus Mínimo | CC BY-NC-ND 4.0 | Reportado (2022, Portulan CLARIN) | Idem. Licença do NURC-SP Audio Corpus (2024) não verificada. |
