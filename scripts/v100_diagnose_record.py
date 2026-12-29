@@ -16,7 +16,8 @@ OUT = Path(__file__).resolve().parents[1] / "voznativa" / "data" / "diagnose_rec
 READINGS = {"v0.91": ("news, essays, laws and speeches", None, "v091-conf/labels.json"), "v0.91, second": ("news, essays, laws and speeches", None, "v091-conf/labels2.json"),
             "v0.93": ("180 scientific articles", "v093-conf/new.json", "v093-conf/labels-eighth.json"),
             "v0.93, second": ("180 scientific articles", "v093-conf/new2.json", "v093-conf/labels-ninth.json"),
-            "v0.98": ("180 scientific articles", "v098-conf/new.json", "v098-conf/labels.json")}
+            "v0.98": ("180 scientific articles", "v098-conf/new.json", "v098-conf/labels.json"),
+            "v0.100": ("180 scientific articles", "v100-conf/new.json", "v100-conf/labels.json")}
 
 
 def reading(home: Path, warnings: str | None, labels: str) -> list[tuple[str, bool]]:
