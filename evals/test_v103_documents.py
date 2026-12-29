@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "evals"))
+import test_v055_pdf  # noqa: E402
 from test_v101_docx_notes import FIRST, SAID, with_notes  # noqa: E402
 from voznativa import cli, docx, documents  # noqa: E402
 
@@ -65,6 +66,15 @@ class Word(unittest.TestCase):
             report = json.loads(command("diagnose", str(text))[1])
             self.assertNotIn("source", report)
             self.assertNotIn("place", report["diagnostics"][0])
+
+
+@unittest.skipIf(test_v055_pdf.pypdf is None or not test_v055_pdf.pdf_layout.available(), "optional dependencies pypdf and pypdfium2 not installed")
+class Pdf(unittest.TestCase):
+    def test_each_warning_says_its_page(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = test_v055_pdf.draw(Path(folder) / "feira.pdf", [[(72, 700, 10, "A feira abriu cedo e recebeu muita gente no domingo.")], [(72, 700, 10, "Fazem dez anos que a feira abriu na praça da vila.")]])
+            report = json.loads(command("diagnose", str(source))[1])
+            self.assertEqual([d["place"] for d in report["diagnostics"] if d["type"] == "impersonal_fazer"], [{"page": 2}])
 
 
 class Places(unittest.TestCase):
