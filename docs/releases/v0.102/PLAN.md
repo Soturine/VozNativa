@@ -37,3 +37,7 @@ Se 1, 2, 4 ou a primeira parte do 3 falhar, a mudança não sai.
 
 - Que o LibreOffice e o Google Docs mostram as marcas do mesmo jeito. O formato é o padrão do Word, mas só o Word foi testado.
 - Que a mudança marcada é boa. Quem decide é a pessoa, e agora ela pode decidir uma a uma.
+
+## Com o agente
+
+Duas sessões com a Skill nova, só para ver se o texto dela basta. O capítulo foi inventado, com 12 descuidos: 9 no corpo e 3 numa nota de rodapé com itálico. As duas corrigiram os 12 e não tocaram nas citações nem na bibliografia automática. Quem pediu "o arquivo Word corrigido" recebeu a cópia limpa; quem pediu "revisa pra mim" recebeu as mudanças marcadas. Duas sessões não medem taxa.
