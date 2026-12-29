@@ -77,3 +77,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 28/12/2026: rodada aberta sobre a branch da v0.82; a `main` com a v0.82 entrou em 29/12. Referência a partir de `main` em `5860357`.
 - 29/12/2026: conferência: 273 → 133 reprovações em 773 resumos certos; o agente deixa 1 erro em 153, contra 3; passou.
+- 29/12/2026: CI manual [#205](https://github.com/Soturine/VozNativa/actions/runs/52445973976) sobre `ca6fb61`: 8 de 8. Suíte local: 2.532 passaram, 4 puladas, nenhuma falha.
