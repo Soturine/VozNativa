@@ -160,7 +160,8 @@ def _different_things(expansions: set[str], acronym: str) -> bool:
     expansions = {re.sub(r"sec[cç]([aã]o|[oõ]es)", r"seç\1", e) for e in expansions}                  # "Secção" and "Seção"
     expansions = {e.replace("rendimento", "renda") for e in expansions}
     stems = [{fold(w)[:5] for w in e.split() if len(w) > 2} for e in expansions if _is_plain_definition(e, acronym) and not _in_another_language(e)]
-    return any(not a <= b and not b <= a for i, a in enumerate(stems) for b in stems[i + 1:])
+    # v0.93: "Diretório of Open Access Journals": one word of difference in four or more, and not in the last, is the same name
+    return any(not a <= b and not b <= a and not (min(len(a), len(b)) > 3 and len(a ^ b) <= 2 and any(x[:3] == y[:3] for x in a - b for y in b - a)) for i, a in enumerate(stems) for b in stems[i + 1:])
 
 
 def _prefix_spelling(acronym: str, parts: list[str]) -> bool:
@@ -302,7 +303,7 @@ def _second_reading_explains(kind: str, text: str, a: int, b: int) -> bool:
     before, said, after = text[max(0, a - 40):a], text[a:b], text[b:b + 30]
     if kind == "repeated_word":                                 # "o comprimento de onda de de Broglie", "um/a candidato/a a dirigente", "Z e e"
         return bool(re.fullmatch(r"de\s+de", said) and re.match(r"\s+(?:Broglie|Gaulle|Beauvoir|Saussure|Moivre|Man|Certeau|Gennes|Tocqueville|Sade|Vries|Sitter)\b", after) or before.endswith("/") or re.fullmatch(r"e\s+e", said) and re.search(r"(?<!\w)[A-Z]\W+$", before))
-    if kind == "missing_accent" and (said.lower() == "tamil" or said.lower() == "potencias" and re.match(r"\s+[a-zà-ú]{5,}s\b", after)):
+    if kind == "missing_accent" and (said.lower() in ("tamil", "praxis", "etre") or said.lower() == "so" and re.match(r"\s+(?:far|that|much|many|called)\b", after) or said.lower() == "potencias" and re.match(r"\s+[a-zà-ú]{5,}s\b", after)):
         return True                                             # v0.91: "o original tamil"; "potencias colaborações" lacks an "i"
     if kind == "missing_accent":                                # "enquanto eu digito", "que o republica com a permissão", "forte e fortissimo"
         return bool(re.search(r"(?<!\w)[Ee]u\s+$", before) and said[-1:] == "o" and said.lower() not in ("nao", "so", "proprio", "unico", "ultimo") or said.lower() == "republica" and re.search(r"(?<!\w)[oa]s?\s+$", before) and re.match(r"\s+(?:com|em|sem|aqui|hoje)\b", after) or said.lower() in ("fortissimo", "pianissimo"))
@@ -312,7 +313,8 @@ def _second_reading_explains(kind: str, text: str, a: int, b: int) -> bool:
 
 
 # v0.91: what somebody interviewed said, copied into an article or a report ("tinha fraqueza nas perna", "Tem poucos jovens aqui"): nobody corrects it
-_SPOKEN_KINDS = frozenset("plural_agreement ter_existential pronoun_place missing_de onde_aonde number_clash same_plural verb_agreement subject_verb repeated_word tense_switch double_preposition relative_preposition".split())
+_SPOKEN_KINDS = frozenset("plural_agreement ter_existential pronoun_place missing_de onde_aonde number_clash same_plural verb_agreement subject_verb repeated_word tense_switch double_preposition relative_preposition "
+                          "nos_agreement para_mim_infinitive vir_form ago_twice time_where participle_number participle_gender".split())      # the last seven: v0.93, two readings of scientific articles
 _SAYS_I = re.compile(r"(?<![\w-])(?:eu|me|mim|meu|minha|meus|minhas|a\s+gente|né|pra|pro|tava|tavam|tô|tá|você|vocês|comigo|acho|gosto|sei|fui|fiquei|estava|tinha)(?![\w-])", re.I)
 _A_WHOLE_TEXT = 3000                                            # letters; in a shorter text nothing tells the voices apart
 
@@ -320,8 +322,18 @@ _A_WHOLE_TEXT = 3000                                            # letters; in a 
 _A_VOICE = re.compile(r"""[“”"«»]|^\s*[-–—]|\[(?:\.\.\.|…)\]|\((?:\.\.\.|…)\)|\)\W*$|(?<![\w-])(?:né|pra|pro|tava|tavam|tô|tá|a\s+gente)(?![\w-])""", re.I)
 
 
+# v0.93: how an article says who was interviewed: "(E7)", "(Entrevistada 3)", "(Jandira, 54 anos)". A year in it is a book: "(Freire, 1975)"
+_WHO_SAID = re.compile(r"\((?:[A-Z]{1,3}\s?-?\d{1,3}|(?:Entrevistad|Participante|Informante|Professor|Alun|Estudante|Morador|Depoente)[^()\n]{0,40}|[A-ZÀ-Ý][a-zà-ÿ]{2,}(?:\s\d{1,2}|,\s*\d{1,2}\s+anos[^()\n]{0,40})?)\)(?=\W*(?:$|\n|[A-ZÀ-Ý]))", re.M)
+
+
 def _somebody_speaks(text: str, a: int, b: int, all_of_it: int) -> bool:
-    """Whether the words around speak as "I" in a text that as a whole does not."""
+    """Whether the words around speak as "I" in a text that as a whole does not, or are followed by the mark of who was interviewed."""
+    line_end = text.find("\n", b)
+    tag = _WHO_SAID.search(text, b, min(b + 700, line_end if line_end >= 0 else len(text)))
+    if tag:
+        said = text[max(text.rfind("\n", 0, a) + 1, b - 700):tag.start() + 1]
+        if len(_SAYS_I.findall(said)) > 1 or _inside_a_quotation(text, a):
+            return True
     near = len(_SAYS_I.findall(text[max(0, a - 220, text.rfind("\n", 0, a)):b])) + len(_SAYS_I.findall(text[b:min(b + 220, (text.find("\n", b) + 1 or len(text) + 1) - 1)]))
     if near < 2 or all_of_it * 400 >= len(text) + 400 * near:
         return False
@@ -329,6 +341,18 @@ def _somebody_speaks(text: str, a: int, b: int, all_of_it: int) -> bool:
     end = text.find("\n", b)
     said = text[line:end if end >= 0 else len(text)]
     return bool(_A_VOICE.search(said) or text[max(0, line - 200):line].rstrip().endswith(":"))      # without a mark it is who writes telling the own story
+
+
+_OLD_IN_QUOTES = re.compile(r"(?<![^\W\d_])[a-zà-ÿ]*(?:aõ|oens|[aeiou]ct[aeiou]|[aeiou]p[çt][aeiouã]|ph[aeiou]|th[aeiou]|mm[aeiou]|nn[aeiou]|ll[aeiou]|oy|uy)[a-zà-ÿ]*(?![^\W\d_])")
+
+
+def _old_quotation(text: str, at: int) -> bool:
+    """v0.93: in a quotation of an old book ("tão pouco satisfactoria a relação em que se acha o numero de escolares") the words are as they were printed."""
+    from .spans import quotations
+    for a, b in quotations(text):
+        if a <= at < b:
+            return any(not oldspelling.is_current(m[0]) and oldspelling.was_written_so(m[0]) for m in _OLD_IN_QUOTES.finditer(text[a:b]))
+    return False
 
 
 def _settled_by_the_text(found: list[dict], text: str) -> list[dict]:
@@ -363,6 +387,8 @@ def _settled_by_the_text(found: list[dict], text: str) -> list[dict]:
         if kind == "repeated_word" and _UNIT_AFTER.match(text, b) or kind == "repeated_word" and d["text"].lower().split()[0] == "tanto" or kind == "missing_accent" and re.match(r"\s*[~=^]|_", text[b:]):
             continue
         if _second_reading_explains(kind, text, a, b):
+            continue
+        if kind in ("accent_in_context", "missing_accent", "esta_estar") and _old_quotation(text, a):
             continue
         if kind == "ter_existential" or kind == "pronoun_place" and d["text"][:1].isupper():
             line = text[text.rfind("\n", 0, a) + 1:(text.find("\n", b) + 1 or len(text) + 1) - 1]
@@ -1170,6 +1196,10 @@ def _is_object_pronoun(sentence: str, tokens: list, k: int, clitic_at: set[int])
             and _THIRD_SINGULAR_END.search(tokens[k + 1].group(0).lower())
             and not sentence[tokens[k - 1].end():tokens[k].start()].strip()):
         return True        # v0.23 T5: the wish ("Deus os abençoe", "o Senhor as proteja")
+    verb = tokens[k + 1].group(0).lower()
+    if (previous in ("e", "enquanto", "quando", "se", "também", "já", "logo", "depois") and low in ("os", "as") and _THIRD_SINGULAR_END.search(verb) and oldspelling.is_current(verb + "r")
+            and (verb in ("dispersa", "expressa") and after in ("a", "ao", "em", "no", "na", "pelo", "pela", "por", "para") or not _has_plural(verb, "feminine" if low == "as" else "masculine"))):
+        return True        # v0.93: "enquanto as dificulta para o lobo", "junta as folhas e as dispersa a cada manhã"
     return False
 
 

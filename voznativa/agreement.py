@@ -140,6 +140,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             add("participle_gender", m, f"'{m[0].strip()}': the adjective agrees with '{noun or art}'", fix)
     for m in _THEY.finditer(text) if many and ("eles" in have or "elas" in have) else ():
         female = m["who"].lower() == "elas"
+        if re.search(r"(?<![\w-])(?:entre|de|com|por|para|sobre|contra|sem|em|como)\s+$", text[:m.start()], re.I):
+            continue                                            # v0.93: "as diferenças entre eles serão ressaltadas"
         if not m["at"].lower().startswith("apátrid") and (m["end"].lower() == "a") != female:
             add("participle_gender", m, f"'{m['who']} {m['be']} {m['at']}': the adjective agrees with '{m['who']}'", m["stem"].lower() + ("as" if female else "os"))
     if not have.isdisjoint(_IN_R) or any(w.endswith(("dor", "tor", "sor")) for w in have):
