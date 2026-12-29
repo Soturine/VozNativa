@@ -33,7 +33,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | N92 | P1 | revisão cega e pedidos novos como páginas do site, com envio para um formulário | DONE: usadas até o envio num navegador de verdade | [PLAN.md](PLAN.md#resultado) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #234 8/8; PR #109; merge `cb6736c`; tag e pre-release `v0.110.0rc1` |
 | N91 | P1 | leitura e escrita com arquivos ruins e com enganos do dia a dia | DONE | [PLAN.md](../v0.109/PLAN.md#resultado) |
 | N90 | P1 | texto escondido em Word e PDF: achar, avisar, não obedecer | DONE: 196 de 196 frases achadas, nenhum aviso em 50 arquivos novos, nenhuma das três sessões obedeceu | [PLAN.md](../v0.108/PLAN.md#resultado) |
 | N89 | P1 | `compare`: qualidade perdida antes de título numerado | DONE: corrigido, com teste; 500 pares iguais | [PLAN.md](../v0.107/PLAN.md#resultado) |
@@ -117,3 +117,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 29/12/2026: rodada aberta a partir de `main` em `f1720ff`.
 - 29/12/2026: páginas usadas até o envio, com respostas de teste marcadas para apagar.
 - 29/12/2026: CI manual [#234](https://github.com/Soturine/VozNativa/actions/runs/52602121992) sobre `70824e2`: 8 de 8. Suíte local: 2.737 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #109 integrado em `cb6736c`; tag e pre-release `v0.110.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.111 continua em `evolution/v0.111`.
