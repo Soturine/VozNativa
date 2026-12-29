@@ -535,9 +535,31 @@ def _new_paragraph(xml_p: str, info: dict, text: str) -> str:
     return f"{open_tag}{info['p_pr']}{run}</w:p>"
 
 
-def apply(source: str | Path, edits: dict[str, str], output: str | Path, overwrite: bool = False, track: str | None = None) -> dict:
+def _whole(pid: str, asked, text: str) -> str:
+    """v0.104: an edit is the whole new text of the paragraph, or a list of ``[old, new]``: a few words as they are, and what goes in their place."""
+    if not isinstance(asked, list):
+        return asked
+    spans = []
+    for pair in asked:
+        if not (isinstance(pair, list) and len(pair) == 2 and all(isinstance(x, str) for x in pair) and pair[0]):
+            raise DocxError(f"{pid}: each change is a pair, [\"as it is\", \"as it should be\"]")
+        old, new = pair
+        found = [i for i in range(len(text)) if text.startswith(old, i)]
+        if len(found) != 1:
+            raise DocxError(f"{pid}: '{old[:60]}' is there {len(found)} times" + (": give a few more words around it" if found else "; copy the words as they are in the text"))
+        spans.append((found[0], found[0] + len(old), new))
+    spans.sort()
+    for (_, end, _), (start, _, _) in zip(spans, spans[1:]):
+        if start < end:
+            raise DocxError(f"{pid}: two changes take the same words ('{text[start:end][:60]}'): make them one")
+    for start, end, new in reversed(spans):
+        text = text[:start] + new + text[end:]
+    return text
+
+
+def apply(source: str | Path, edits: dict, output: str | Path, overwrite: bool = False, track: str | None = None) -> dict:
     """Write ``output``: ``source`` with the text of the listed editable
-    paragraphs replaced. ``edits`` maps element id -> new text. Refuses to
+    paragraphs replaced. ``edits`` maps element id -> new text, or a list of ``[old, new]`` (v0.104). Refuses to
     write over the source, over an existing file (unless ``overwrite``), to
     edit a protected paragraph, or to put a line break inside a paragraph.
     ``track`` (v0.102) is the name of who makes the changes: they are written as tracked changes, to accept or refuse in Word."""
@@ -559,14 +581,16 @@ def apply(source: str | Path, edits: dict[str, str], output: str | Path, overwri
     stamp = _stamp(track, texts) if track else None
     replaced: list[tuple[str, int, int, str, str]] = []
     dropped: dict[str, list[str]] = {}
-    for pid, text in edits.items():
+    planned: dict[str, str] = {}
+    for pid, asked in edits.items():
         if pid not in by_id:
             raise DocxError(f"unknown element {pid}" + (": headers, footers and comments are read only" if ":" in str(pid) else ""))
-        if not isinstance(text, str) or not text.strip() or "\n" in text or "\r" in text:
-            raise DocxError(f"{pid}: the new text must be one non-empty line (a paragraph)")
         part, span = by_id[pid]
         xml_p = texts[part][span["start"]:span["end"]]
         info = _analyse(xml_p)
+        text = planned[pid] = _whole(pid, asked, info["text"])
+        if not isinstance(text, str) or not text.strip() or "\n" in text or "\r" in text:
+            raise DocxError(f"{pid}: the new text must be one non-empty line (a paragraph)")
         if info["reasons"] and _open_pieces(xml_p, info, span):
             if text != info["text"]:
                 try:
@@ -611,7 +635,7 @@ def apply(source: str | Path, edits: dict[str, str], output: str | Path, overwri
         verified = check(source, tmp, allowed=edited)
         fresh = extract(tmp, other_parts=len(texts) > 1)
         read_back = {e["id"]: e["text"] for e in (*fresh["elements"], *fresh.get("other_parts", []))}
-        mismatched = [pid for pid in edited if read_back.get(pid) != edits[pid]]
+        mismatched = [pid for pid in edited if read_back.get(pid) != planned[pid]]
         if verified["status"] != "PASS" or mismatched:
             raise DocxError("the written copy does not read back as planned "
                             f"({'; '.join(verified['problems'] + [f'{p} text differs' for p in mismatched])}); "
@@ -734,17 +758,18 @@ def _same_frame(pa: str, pb: str) -> bool:
     return [x for x in a if x[0] == "tag"] == [x for x in b if x[0] == "tag"] and {x[1] for x in b if x[0] == "text"} <= {x[1] for x in a if x[0] == "text"}
 
 
-def fitting(source: str | Path, edits: dict[str, str], track: bool = False) -> tuple[dict[str, str], list[dict]]:
+def fitting(source: str | Path, edits: dict, track: bool = False) -> tuple[dict[str, str], list[dict]]:
     """The edits that can be written, and those that cannot, with the reason (v0.99). ``apply`` refuses the whole set for one
     that does not fit; a rewrite of a whole document keeps those paragraphs as they were and says which."""
     texts, fit, kept = {DOCUMENT: _read_document(Path(source))[0]}, {}, []
     with _open_package(Path(source)) as z:
         texts.update(_notes(z))
     places = _places(texts)
-    for pid, text in edits.items():
+    for pid, asked in edits.items():
         part, span = places[pid]
         xml_p = texts[part][span["start"]:span["end"]]
         info = _analyse(xml_p)
+        text = _whole(pid, asked, info["text"])
         try:
             if track and text != info["text"]:
                 docx_inplace.track(xml_p, text, lambda: 'w:id="1"')

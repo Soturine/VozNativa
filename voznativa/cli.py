@@ -579,9 +579,12 @@ def _track_flags(parser):
 def cmd_docx(args):
     from . import docx
     if args.docx_command == "extract":
+        from . import documents
+        if args.list or args.warnings or args.start:
+            sys.stdout.write(documents.listing(args.file, args.start, args.warnings) + "\n")
+            return 0
         ir = docx.extract(args.file, other_parts=args.other_parts)
         if args.text:
-            from . import documents
             Path(args.text).write_text(documents.read(args.file)[0], encoding="utf-8")
         if args.out:
             Path(args.out).write_text(json.dumps(ir, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -995,12 +998,15 @@ def build_parser() -> argparse.ArgumentParser:
     q = ds.add_parser("extract", help="intermediate representation: paragraphs, types, editable, open to a correction in place, or protected (why)")
     q.add_argument("file")
     q.add_argument("--out", help="write the JSON here instead of printing it")
+    q.add_argument("--list", action="store_true", help="short form to read: a line per paragraph with its id, in pages of 24,000 letters, instead of the JSON")
+    q.add_argument("--warnings", action="store_true", help="with --list: what `diagnose` says, below each paragraph")
+    q.add_argument("--from", dest="start", metavar="ID", help="with --list: start at this paragraph")
     q.add_argument("--text", help="write the text here too, one paragraph per block, with the notes at the end")
     q.add_argument("--other-parts", action="store_true",
                    help="also give the text of footnotes and endnotes, open to correction, and of headers, footers and comments, read only")
     q = ds.add_parser("apply", help="write a NEW file with the edited paragraphs; a change to a protected piece is refused")
     q.add_argument("file")
-    q.add_argument("edits", help='JSON {"p3": "new text", ...} or an edited extract')
+    q.add_argument("edits", help='JSON {"p3": [["as it is", "as it should be"], ...], "p4": "whole new text"} or an edited extract')
     q.add_argument("--out", required=True, help="new .docx (must not be the original nor exist)")
     _track_flags(q)
     q = ds.add_parser("check", help="integrity of a copy: parts, bytes outside document.xml, protected paragraphs")

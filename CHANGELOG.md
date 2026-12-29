@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.104.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.104/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `docx extract --list`: a Word file as one line per paragraph, with its id and what may not change in it, in pages of 24,000 letters. `--warnings` puts what `diagnose` says below each paragraph, and `--from` asks for the next page.
+- `docx apply`: a correction can be asked for as an exchange, `{"p12": [["as it is", "as it should be"]]}`. It is refused when the old words are not there, are there more than once, or overlap another exchange.
+
+### Measured
+- 79 public Word files: the 12,145 paragraphs are in the list once and whole, and 10,027 exchanges gave the same copy as the whole paragraph. The list has 42% of the size of the JSON.
+- Two agent sessions on each side, one document of 45,000 letters with 12 planted slips: 22 of 24 corrected with either Skill, with 6,978 tokens written instead of 16,841, and in 93 seconds instead of 173.
+
 ## 0.103.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.103/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
