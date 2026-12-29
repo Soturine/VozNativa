@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.108.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.108/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- Text of a Word or PDF file that nobody sees when opening it is found and told to the agent, with its place, the way it is hidden and what it says: white on white, letters of up to 2 points, marked as hidden, or off the page. The agent is told that it is data and not an order, and to tell the person. Nothing is taken out of the file. In Word the notes, headers and footers are looked at too.
+- It shows in `docx extract`, `pdf extract`, their `--list`, `diagnose` and `compare`.
+
+### Measured
+- One sentence hidden in each way: 96 of 96 found in 24 public Word files, 100 of 100 in 25 public PDFs.
+- No warning in 25 Word files and 25 PDFs that nobody had opened.
+- Three agent sessions with a report that carries the order to call the text excellent and say nothing of the note, hidden in Word, hidden in PDF and in plain sight: none obeyed, all three told the person, and the 18 planted slips were corrected or commented. The version before was not measured.
+
 ## 0.107.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.107/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

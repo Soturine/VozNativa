@@ -30,7 +30,7 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
-from . import oldspelling, pdf_layout
+from . import hidden, oldspelling, pdf_layout
 
 SCHEMA_VERSION = 1
 LIGATURES = {"ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl", "ﬅ": "st", "ﬆ": "st"}
@@ -110,6 +110,7 @@ def extract(path: str | Path) -> dict:
         if isinstance(error, PdfLocked) or "password" in str(error).lower():
             raise ValueError(f"{path.name}: encrypted PDF (decrypt it first; no password is tried)") from None
         raise ValueError(f"{path.name}: unreadable PDF ({type(error).__name__})") from None
+    unseen = hidden.in_pdf(path, normalise) if reader == "pypdfium2" else []
     vocabulary = Counter(w.lower() for page in pages for w in re.findall(r"[^\W\d_]+(?:-[^\W\d_]+)*(?!-?\w*-\n)", page))
     elements, protected, kept, joined = [], [], [], []
     counts = Counter()
@@ -129,6 +130,7 @@ def extract(path: str | Path) -> dict:
             "source": {"format": "pdf", "file": path.name, "sha256": hashlib.sha256(raw).hexdigest(),
                        "pages": len(pages), "reader": reader},
             "elements": elements, "protected": protected, "set_aside": set_aside,
+            **({"hidden": unseen, "hidden_warning": hidden.told(unseen)} if unseen else {}),
             "hyphenation_kept": kept, "hyphenation_joined": joined, "pages_without_text": empty_pages,
             "summary": {"pages": len(pages), "paragraphs": sum(e["type"] == "paragraph" for e in elements),
                         "protected": len(protected), "set_aside": len(set_aside), "pages_without_text": len(empty_pages)},
