@@ -85,6 +85,8 @@ Each version fixes its plan and criteria before the change and is tested **once*
 
 | Measured on new text | Before | After | Version |
 |---|---|---|---|
+| questions about exams and theses the agent gets right, without and with the Skill (called in all of them) | 8 of 18 | 17 of 18 | [0.81](docs/releases/v0.81/AUDIT.md) |
+| sentences the agent changes without need in 136 summaries that were already right | 804 | 381 | [0.80](docs/releases/v0.80/AUDIT.md) |
 | right findings of "chego as 8h" and "por ai" | none before | 113 of 120 | [0.78](docs/releases/v0.78/AUDIT.md) |
 | right findings of "não sei porque", "a cidade que eu moro", "os mesmo critérios" and "cuja foi premiada" | none before | 228 of 238 | [0.77](docs/releases/v0.77/AUDIT.md) |
 | right findings of "sua mensagens", "bastante pessoas", "embora ele é" and "as milhares" | none before | 219 of 225 | [0.75](docs/releases/v0.75/AUDIT.md) |

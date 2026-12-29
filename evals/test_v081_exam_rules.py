@@ -36,6 +36,11 @@ class EachYearItsOwnRules(unittest.TestCase):
         for year in (2018, 2019, 2020, 2022, 2023, 2024, 2025, 2026):
             self.assertNotIn("zero-direitos-humanos", zeros(year), year)
 
+    def test_a_zero_says_that_it_is_of_the_whole_text(self):
+        for criterion in zeros(2019).values():
+            self.assertEqual("effect_scope" in criterion, criterion["effect"] == "zero", criterion["criterion"])
+        self.assertNotIn("effect_scope", zeros(2017)["zero-direitos-humanos"])
+
     def test_copied_lines_stop_being_a_reason_of_their_own_in_2024(self):
         self.assertIn("8 lines", zeros(2023)["zero-copia"]["statement"])
         self.assertNotIn("zero-copia", zeros(2024))

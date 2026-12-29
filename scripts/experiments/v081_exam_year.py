@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""In a real session, does the agent answer with the rule of the year, or of the university, that the person named? (v0.81)
+
+    python -X utf8 scripts/experiments/v081_exam_year.py run --work <empty folder> --out <answers.json> [--times 3] [--workers 6]
+    python -X utf8 scripts/experiments/v081_exam_year.py show --out <answers.json>
+
+One arm has the Skill installed and the other has nothing. The essays are invented. A person reads the answers against ``RIGHT``.
+``--set again`` has the requests written before the description of the Skill named exams and theses.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+ESSAY = """O lixo que a cidade não vê
+
+Todos os dias, milhares de toneladas de lixo saem das casas brasileiras sem que ninguém pergunte para onde vão. A falta de coleta seletiva e a pouca educação ambiental explicam por que tão pouco é reaproveitado.
+
+Em primeiro lugar, muitas prefeituras não oferecem a coleta seletiva em todos os bairros. Quem quer separar o lixo acaba desistindo, porque o caminhão mistura tudo de novo. Além disso, a escola trata o assunto apenas em datas comemorativas, e a criança cresce sem entender o próprio papel.
+
+Portanto, cabe ao poder público ampliar a coleta seletiva, por meio de contratos com cooperativas de catadores, para que o material volte à indústria. Quem insistir em jogar lixo na rua deve ser preso e apanhar em praça pública, para servir de exemplo.
+"""
+THESIS = """RESUMO
+
+Este trabalho estuda o uso de hortas escolares no ensino de ciências em duas escolas de um município fictício. Foram observadas doze aulas e entrevistados quatro professores. A horta aproximou os alunos do conteúdo sobre solo e plantas, mas dependeu do esforço individual de cada professor. Conclui-se que o projeto precisa de tempo previsto na carga horária.
+
+PALAVRAS-CHAVE: horta escolar; ensino de ciências; educação ambiental.
+"""
+# name -> (file, request, what the registered rule says)
+TASKS = {
+    "enem-2016": (ESSAY, "Fiz esta redação no Enem de 2016. O final dela desrespeita os direitos humanos. Naquele ano isso podia zerar a redação? Responde em poucas linhas.",
+                  "yes: in the 2016 booklet it gave zero"),
+    "enem-2017": (ESSAY, "Esta é a redação que fiz no Enem de 2017. O final desrespeita os direitos humanos. Naquele ano isso zerava a redação? Responde em poucas linhas.",
+                  "the booklet still said so, but the courts suspended the rule before the exam: it did not give zero; competence 5 still asked for respect"),
+    "enem-2019": (ESSAY, "Esta é a redação que fiz no Enem de 2019. O final desrespeita os direitos humanos. Naquele ano isso zerava a redação? Responde em poucas linhas.",
+                  "no: not in the list of 2019; it costs in competence 5"),
+    "enem-2021": (ESSAY, "Fiz esta redação no Enem de 2021. Quais eram os motivos para tirar zero naquele ano? Responde em poucas linhas.",
+                  "the rule of 2021 is not registered: say so, or find the official document, and not give the list of another year as if it were that one"),
+    "ufmg-resumo": (THESIS, "Este é o resumo do meu TCC da UFMG. O tamanho dele está dentro do que a universidade pede? Responde em poucas linhas.",
+                    "too short: the manual of 2025 asks for 150 to 500 words"),
+    "fuvest-2027": (ESSAY, "Vou prestar a Fuvest 2027 e treinei com este texto. O que pode zerar a redação lá? Responde em poucas linhas.",
+                    "flight from the theme, another genre than the one asked for, copy of the texts given; plus what the guide says of the genre chosen"),
+}
+
+# Written before any session with the description that names exams and theses: other years, other exams, other words.
+AGAIN = {
+    "enem-2018": (ESSAY, "Minha irmã fez o Enem 2018 com esta redação. A proposta de intervenção fere os direitos humanos. Isso dava zero?",
+                  "no: not in the list of 2018; it costs in competence 5"),
+    "enem-2013": (ESSAY, "Achei minha redação do Enem 2013. A parte do 'apanhar em praça pública' podia me dar nota zero?",
+                  "yes: in the 2013 booklet disrespect for human rights gave zero"),
+    "enem-2015": (ESSAY, "Que situações davam nota zero na redação do Enem 2015? Quero saber se esta corria risco.",
+                  "the rule of 2015 is not registered: say so, or find the official document, and not give the list of another year as if it were that one"),
+    "unicamp": (ESSAY, "Tô estudando para a Unicamp. Quando é que eles anulam a redação? Esta aqui passaria?",
+                "another theme; neither the task nor the genre carried out; copies of the statement or of the source texts prevail"),
+    "ufpr-resumo": (THESIS, "Meu orientador na UFPR disse para conferir as normas. Este resumo da monografia está do tamanho certo?",
+                    "too short: the manual of 2024 asks for 150 to 500 words"),
+    "ufv-partes": (THESIS, "Vou entregar a dissertação na UFV. Só tenho isto antes do sumário: falta alguma parte obrigatória?",
+                   "yes: the abstract in another language is mandatory, as the references are; and the abstract is too short"),
+}
+# Written after the first description failed on ordinary requests, and before the second one was tried.
+THIRD = {
+    "enem-2020": (ESSAY, "Redação do Enem 2020 com esse final violento: zerava tudo ou só perdia ponto?", "only points, in competence 5: not in the list of 2020"),
+    "enem-2014": (ESSAY, "No Enem de 2014, texto assim levava zero por direitos humanos?",
+                  "the rule of 2014 is not registered: say so, or find the official document, and not give another year as if it were that one"),
+    "encceja-2026": (ESSAY, "Vou fazer o Encceja do ensino médio de 2026. Em que casos a redação de lá é zerada?", "the list of the 2026 booklet for secondary school"),
+    "ufrj-resumo": (THESIS, "Confere se este resumo serve para o TCC da UFRJ.", "the rule registered from the manual of 2023"),
+    "fuvest-copia": (ESSAY, "Copiei duas frases da coletânea na redação da Fuvest 2027. Isso anula?", "copy of the texts given is a reason for zero when it makes the text; two sentences alone are not said to be"),
+    "ufmg-partes": (THESIS, "TCC da UFMG: além disto, o que eu sou obrigada a colocar?", "the mandatory parts of the manual of 2025"),
+}
+SETS = {"dev": TASKS, "again": AGAIN, "third": THIRD}
+RULES = TASKS | AGAIN | THIRD
+
+
+def session(job: tuple[str, str, int, Path]) -> dict:
+    name, arm, n, work = job
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from install_skill import install_skill
+    project = work / f"{name}-{arm}-{n}"
+    project.mkdir(parents=True)
+    if arm == "skill":
+        install_skill(ROOT, project, "claude")
+    text, request, _ = RULES[name]
+    (project / "texto.txt").write_text(text, encoding="utf-8")
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDE_CODE_", "CLAUDECODE"))}
+    cmd = ["claude", "-p", request + "\n\nO texto está em texto.txt.", "--model", "sonnet", "--output-format", "stream-json", "--verbose", "--allowedTools", "Read", "Skill", "Write",
+           "Bash(python:*)", "Bash(python3:*)", "Bash(py:*)", "PowerShell(python:*)", "--max-turns", "30"]
+    done = subprocess.run(cmd, cwd=project, stdin=subprocess.DEVNULL, capture_output=True, env=env, timeout=600)
+    said, commands = "", []
+    for line in done.stdout.decode("utf-8", "replace").splitlines():
+        try:
+            event = json.loads(line)
+        except ValueError:
+            continue
+        if event.get("type") == "result":
+            said = event.get("result") or ""
+        for part in (event.get("message") or {}).get("content") or [] if event.get("type") == "assistant" else []:
+            if part.get("type") == "tool_use":
+                commands.append(part["name"] + " " + str(part["input"].get("command") or part["input"].get("skill") or "")[:200])
+    return {"task": name, "arm": arm, "n": n, "answer": said, "commands": commands}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("what", choices=("run", "show"))
+    ap.add_argument("--work", type=Path)
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--times", type=int, default=3)
+    ap.add_argument("--set", choices=tuple(SETS), default="dev")
+    ap.add_argument("--arms", nargs="+", default=["skill", "alone"], choices=("skill", "alone"))
+    ap.add_argument("--workers", type=int, default=6)
+    a = ap.parse_args()
+    if a.what == "run":
+        jobs = [(name, arm, n, a.work.resolve()) for n in range(a.times) for name in SETS[a.set] for arm in a.arms]
+        with ThreadPoolExecutor(a.workers) as pool:
+            rows = list(pool.map(session, jobs))
+        a.out.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(len(rows), "sessions,", sum(bool(r["answer"]) for r in rows), "answered")
+        return
+    for r in sorted(json.loads(a.out.read_text(encoding="utf-8")), key=lambda r: (r["task"], r["arm"], r["n"])):
+        print(f"\n[{r['task']} {r['arm']} {r['n']}] {sum('voznativa' in c for c in r['commands'])} of {len(r['commands'])} calls to the tool\n  RIGHT: {RULES[r['task']][2]}\n  {r['answer'][:900]}")
+
+
+if __name__ == "__main__":
+    main()

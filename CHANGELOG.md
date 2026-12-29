@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.81.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.81/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- Official rules read from the source document, each with its address, the day it was read and the `sha256` of the file: eleven Enem essay editions (2013, 2016–2020, 2022–2026), Encceja 2026, Fuvest 2027, the Unicamp guidelines, and the thesis manuals of UFMG, UFPR, UFRJ and UFV.
+- `rubric --event-year 2019` and `standards resolve --event-year`: the year of the exam is enough. A year without a registered document stays without a rule.
+- `standards changes <edition> <edition>`: what came in, went out or changed.
+- `--own <folder>`: the manual of a course, read together with the registered ones; it takes the place of another only when the file says so.
+
+### Changed
+- A reason for zero says that it is of the whole essay.
+- Commands load only what they use: a short `compare` starts in 321 ms instead of 464, `standards list` in 230 instead of 384.
+
+### Measured
+- Six new questions about exams and theses, three sessions each: 17 of 18 right answers with the Skill, 8 of 18 without it. Those sessions used a description that mentions exams.
+- That description is **not** in this version: it failed the limit on hurried requests (83 of 96 against 87). The description of 0.80 stays, and with it a bare question about an exam reached the tool in 5 of 18 sessions.
+
+### Known limits
+- No grade is ever produced. Enem 1998–2012, 2014, 2015 and 2021, Vunesp, UERJ and civil service exams are not registered.
+
+## 0.80.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.80/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Changed
+- `compare --omission-allowed`: when only the count of "não", "pode" or "deve" does not close, the report **asks** instead of failing, with the sentence of each side (`rewording: "reader_decides"`, `counted`). A sentence equal to the one of the source but for the "não" still fails, and so does what another rule shows. Without a requested cut nothing changes.
+- Exit code: part of what was 1 (fail) under a requested cut is now 2 (review).
+
+### Measured
+- The same agent with the old page and the new one, on 240 drafts nobody had used: it puts right 103 of 104 turned claims with either page, and changes 381 sentences instead of 804 in the 136 drafts that were already right.
+- This was the second conference. The first one **failed**: 96 of 100 against 100, with a limit of 2 fewer.
+
+### Known limits
+- 273 of 773 right summaries still fail, for a name, a date or a number the source writes in another way.
+- One model, without the tools of a real session.
+
 ## 0.79.0rc1 — release candidate (2026-12-28; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.79/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

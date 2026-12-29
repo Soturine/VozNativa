@@ -171,6 +171,8 @@ Cada versão fixa o plano e os critérios antes da mudança e é testada **uma v
 
 | Medida em texto novo | Antes | Depois | Versão |
 |---|---|---|---|
+| perguntas sobre provas e TCC que o agente responde certo, sem e com a Skill (chamada em todas) | 8 de 18 | 17 de 18 | [0.81](docs/releases/v0.81/AUDIT.md) |
+| frases que o agente muda sem precisar em 136 resumos que já estavam certos | 804 | 381 | [0.80](docs/releases/v0.80/AUDIT.md) |
 | achados certos de "chego as 8h" e "por ai" | não havia | 113 de 120 | [0.78](docs/releases/v0.78/AUDIT.md) |
 | achados certos de "não sei porque", "a cidade que eu moro", "os mesmo critérios" e "cuja foi premiada" | não havia | 228 de 238 | [0.77](docs/releases/v0.77/AUDIT.md) |
 | achados certos de "sua mensagens", "bastante pessoas", "embora ele é" e "as milhares" | não havia | 219 de 225 | [0.75](docs/releases/v0.75/AUDIT.md) |
@@ -193,7 +195,7 @@ Cada versão fixa o plano e os critérios antes da mudança e é testada **uma v
 | parágrafos de um PDF que saem inteiros | 2.493 de 3.184 | 3.005 de 3.184 | [0.55](docs/releases/v0.55/AUDIT.md) |
 | linhas de tabela de PDF no meio do texto a corrigir | 596 de 692 | 6 de 692 | [0.55](docs/releases/v0.55/AUDIT.md) |
 | nome trocado por outro num resumo: a falha diz qual é o nome errado | 2 de 120 | 103 de 120 | [0.53](docs/releases/v0.53/AUDIT.md) |
-| afirmação da notícia que o resumo vira ao contrário, reprovada | 68 de 95 | 82 de 95 | [0.52](docs/releases/v0.52/AUDIT.md) |
+| afirmação da notícia que o resumo vira ao contrário, reprovada (desde a [0.80](docs/releases/v0.80/AUDIT.md), parte é pergunta ao agente) | 68 de 95 | 82 de 95 | [0.52](docs/releases/v0.52/AUDIT.md) |
 | resumos e e-mails da Skill que o verificador ainda reprovava, em outras 160 notícias | 49 de 232 | 44 de 232 | [0.51](docs/releases/v0.51/AUDIT.md) |
 | pedidos com pressa em que o agente usou a Skill | 104 de 128 | 117 de 128 | [0.50](docs/releases/v0.50/AUDIT.md) |
 | respostas da Skill que citavam status ou código de alerta | 96 de 144 | 1 de 144 | [0.49](docs/releases/v0.49/AUDIT.md) |
@@ -221,7 +223,7 @@ Cada versão fixa o plano e os critérios antes da mudança e é testada **uma v
 
 São mais de 2.000 testes, conferidos em Linux e Windows com Python 3.11, 3.12 e 3.13. Toda correção entra com um teste que falhava antes dela.
 
-Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto. Isso mostra que o código faz o que promete, não que leitores preferem o resultado. O estado de cada promessa está na [matriz](docs/releases/v0.79/PROMISE_MATRIX.md).
+Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto. Isso mostra que o código faz o que promete, não que leitores preferem o resultado. O estado de cada promessa está na [matriz](docs/releases/v0.81/PROMISE_MATRIX.md).
 
 ## Limites
 
@@ -234,7 +236,7 @@ Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto
 - **Não remove marca d'água estatística** nem diz que um texto não tem.
 - **PDF** não tem OCR nem edição de layout. **Word** cobre parágrafos de texto; tabelas, notas e revisões ficam intactas.
 
-**Estado:** `0.79.0rc1`, candidata a versão final. A última estável é a `0.10.0`. Para a 1.0 faltam duas coisas que código não resolve: [revisão humana cega](docs/releases/v0.62/HUMAN_REVIEW.md) e um conjunto de teste escrito por alguém de fora.
+**Estado:** `0.81.0rc1`, candidata a versão final. A última estável é a `0.10.0`. Para a 1.0 faltam duas coisas que código não resolve: [revisão humana cega](docs/releases/v0.62/HUMAN_REVIEW.md) e um conjunto de teste escrito por alguém de fora.
 
 ## Contribuir
 

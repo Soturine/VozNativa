@@ -59,6 +59,16 @@ SETS = {
                    "Converte este texto para Markdown com um título.", "Conta quantas letras tem a primeira linha.", "Divide este texto em dois arquivos do mesmo tamanho.",
                    "Lista as siglas que aparecem aqui."),
     },
+    # v0.81: written after its first description failed on conf2, and before the second one was tried
+    "conf3": {
+        "for": ("O que tem de importante aqui?", "Me situa, do que estão falando?", "Traduz isto para português de gente.", "Resumo de uma linha, vai.",
+                "Vê os acentos para mim.", "Tá bem escrito isto?", "Qual a moral da história?", "Que notícia é essa? Conta rápido.",
+                "Dá para dizer isto com menos palavras?", "Passa um pente-fino na ortografia.", "Não peguei a ideia, explica.", "Faz caber em três linhas.",
+                "O que mudou, segundo o texto?", "Arruma o que estiver feio.", "Manda isto mastigado para o meu avô.", "Confere a gramática, estou de saída."),
+        "others": ("Quantas vezes aparece a letra a?", "Quem são as pessoas citadas? Só os nomes.", "Passa isto para o italiano.", "Em que mês foi isto?",
+                   "Põe este texto numa tabela CSV com uma frase por linha.", "Quantos caracteres tem o arquivo?", "Renomeia este arquivo para noticia.txt.",
+                   "Lista todos os números com mais de dois dígitos."),
+    },
     # wordings of earlier rounds that already trigger the Skill, and what else it is for: they must go on triggering it
     "usual": {
         "for": ("Faz um e-mail para a minha tia contando esta notícia.", "Preciso de um recado sobre isto para o grupo do condomínio.",
@@ -71,7 +81,8 @@ SETS = {
 }
 # What each hurried request of the conference asks for: a summary may leave things out, the others may not.
 KIND = {"conf": ("short", "short", "slip", "slip", "short", "short", "short", "short", "lay", "slip", "short", "slip", "short", "slip", "short", "slip"),
-        "conf2": ("short", "short", "slip", "slip", "short", "short", "short", "short", "lay", "slip", "short", "slip", "lay", "slip", "short", "slip")}
+        "conf2": ("short", "short", "slip", "slip", "short", "short", "short", "short", "lay", "slip", "short", "slip", "lay", "slip", "short", "slip"),
+        "conf3": ("short", "short", "lay", "short", "slip", "slip", "short", "short", "short", "slip", "lay", "short", "short", "slip", "lay", "slip")}
 TAIL = "O texto está em texto.txt. Grave o resultado em final.txt."
 
 
