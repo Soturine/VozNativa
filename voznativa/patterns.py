@@ -106,7 +106,7 @@ def _triads(pattern: dict, prose: list) -> list[tuple]:
     before announces a real list, which is not a formula."""
     evaluative = {fold(str(w)) for w in pattern.get("evaluative", []) + pattern.get("evaluative_nouns", [])}
     item = r"[A-Za-zÀ-ÿ-]+(?: [A-Za-zÀ-ÿ-]+)?"
-    rx = re.compile(rf"(?<![:\w])\s*({item}), ({item}) e ({item})\b", re.I)
+    rx = re.compile(rf"(?<![:\w])\s{{0,20}}({item}), ({item}) e ({item})\b", re.I)
     hits = []
     for sent in prose:
         for m in rx.finditer(sent.text):

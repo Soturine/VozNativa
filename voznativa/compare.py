@@ -34,7 +34,7 @@ from . import stated as stated_mod
 from . import whichnumber
 from . import whose
 from .spans import HARD_TYPES, UNITS, across_paragraphs, quotations
-from .text import STOPWORDS, canonical, contains_word, content_stems, fold, normalize_surface, stem, words
+from .text import canonical, contains_word, content_stems, fold, _letters_key, _NO_KEY, normalize_surface, stem, STOPWORDS, words
 
 _STOP_FOLDED = frozenset(fold(w) for w in STOPWORDS)
 
@@ -1057,7 +1057,7 @@ def _roman_value(text: str) -> int | None:
 
 def _number_value(issue: dict) -> int | None:
     key = issue.get("key") or ""
-    if issue.get("type") == "number" and re.fullmatch(r"number:\d+", key):
+    if issue.get("type") == "number" and re.fullmatch(r"number:\d{1,18}", key):     # it is set against a Roman numeral, never a longer one
         return int(key.split(":")[1])
     if issue.get("type") == "entity":
         return _roman_value(issue.get("text") or "")
@@ -1082,8 +1082,10 @@ _BEGINS_WITH_PREFIX = re.compile(r"\b(\w+)[- ](?=(\w{3,}))")
 
 def _put_together(text: str, other: str) -> set[tuple[str, str]]:
     """("semi", "semifinal") when this text writes "Semi-final" or "Semi final" and the other one "Semifinal"."""
-    return {(fold(m[1]), whole) for m in _BEGINS_WITH_PREFIX.finditer(text) if m[1].lower() in _BEFORE_A_WORD
-            and "-" not in (whole := fold(hyphens.joined(m[1], m[2]))) and contains_word(fold(other), whole)}
+    pairs = {(fold(m[1]), whole) for m in _BEGINS_WITH_PREFIX.finditer(text) if m[1].lower() in _BEFORE_A_WORD
+             and "-" not in (whole := fold(hyphens.joined(m[1], m[2])))}
+    plain = fold(other) if pairs else ""
+    return {(prefix, whole) for prefix, whole in pairs if contains_word(plain, whole)}
 
 
 _TWO_WORDS = re.compile(r"\b([^\W\d_]+) (?=([^\W\d_]{3,}))")
@@ -1517,58 +1519,62 @@ def _mutual_swaps(a_src: dict, a_out: dict) -> list[tuple[str, str]]:
 
 
 _WORD_RUN = re.compile(r"\w+")
-# Characters whose IGNORECASE matching is not plain lower(): the non-ASCII members of
-# CPython's re._casefix._EXTRA_CASES (ſ, ı, µ, Greek and Cyrillic variants, ligatures...)
-# and İ, whose lower() is two characters. With any of them in the name or the text the
-# word index could miss a match, so the full scan is used. ASCII i and s are in that
-# table only through ı/İ and ſ, which are listed here.
-_SPECIAL_CASE = re.compile(
-    "[µİıſͅΐΰβεθικμπρς"
-    "σφϐϑϕϖϰϱϵвдостъѣ"
-    "ᲀᲁᲂᲃᲄᲅᲆᲇᲈṡẛιΐΰꙋ"
-    "ﬅﬆ]")
 
 
 def _whole_word_matches(text: str, name: str) -> list[tuple[int, int]]:
     """``(start, end)`` of every ``(?<!\\w)name(?!\\w)`` match, case-insensitive:
     the same list as ``re.finditer`` over the whole text (v0.8, V08-GAP-12).
     Candidates come from an index of the text's words (the name's first word
-    must be a whole word there) and each one is confirmed by the same pattern
-    at that position, so nothing is guessed; names or texts the index cannot
-    handle exactly fall back to the full scan."""
-    pattern = re.compile(r"(?<!\w)" + re.escape(name) + r"(?!\w)", re.IGNORECASE)
+    must be a whole word there) and each one is confirmed letter by letter, so
+    nothing is guessed; names or texts the index cannot handle exactly fall
+    back to the full scan."""
     first = _WORD_RUN.match(name)
-    index = _word_index(text)
-    if first is None or first.start() != 0 or _SPECIAL_CASE.search(name) or index is None:
-        return [m.span() for m in pattern.finditer(text)]
+    found = _word_index(text)
+    if first is None or found is None or _NO_KEY in name:
+        return [m.span() for m in re.finditer(r"(?<!\w)" + re.escape(name) + r"(?!\w)", text, re.IGNORECASE)]
+    key, index = found
+    wanted = _letters_key(name)
     out = []
-    for pos in index.get(first.group(0).lower(), ()):
-        m = pattern.match(text, pos)
-        if m:
-            out.append(m.span())
+    for pos in index.get(_letters_key(first.group(0)), ()):
+        end = pos + len(name)
+        if key.startswith(wanted, pos) and not (end < len(text) and name[-1:] and (text[end].isalnum() or text[end] == "_")):
+            out.append((pos, end))
     return out
 
 
-_INDEX_CACHE: dict[int, tuple[str, dict | None]] = {}
+_INDEX_CACHE: dict[int, tuple[str, tuple[str, dict] | None]] = {}
 
 
-def _word_index(text: str) -> dict[str, list[int]] | None:
-    """Start of every word run, by lowercased word (one entry per text, reused
-    while ``compare`` looks up many names in the same text). ``None`` when the
-    text has a character whose case-insensitive matching the index cannot
-    reproduce; callers then scan."""
+def _word_index(text: str) -> tuple[str, dict[str, list[int]]] | None:
+    """The key of the text and the start of every word run, by its key (one entry per text, reused while
+    ``compare`` looks up many names in the same text). ``None`` when the text has the one character whose
+    case-insensitive matching the index cannot reproduce; callers then scan."""
     cached = _INDEX_CACHE.get(id(text))
     if cached is not None and cached[0] is text:
         return cached[1]
-    index: dict[str, list[int]] | None = None
-    if not _SPECIAL_CASE.search(text):
-        index = {}
+    found = None
+    key = _letters_key(text)
+    if _NO_KEY not in text and len(key) == len(text):
+        index: dict[str, list[int]] = {}
         for m in _WORD_RUN.finditer(text):
-            index.setdefault(m.group(0).lower(), []).append(m.start())
+            index.setdefault(key[m.start():m.end()], []).append(m.start())
+        found = key, index
     if len(_INDEX_CACHE) > 8:
         _INDEX_CACHE.clear()
-    _INDEX_CACHE[id(text)] = (text, index)
-    return index
+    _INDEX_CACHE[id(text)] = (text, found)
+    return found
+
+
+@lru_cache(maxsize=4)
+def _exact_words(text: str) -> frozenset[str]:
+    return frozenset(_WORD_RUN.findall(text))
+
+
+def _has_word(text: str, word: str) -> bool:
+    """Whether ``word`` is there as a whole word, with these very capitals."""
+    if _WORD_RUN.fullmatch(word):
+        return word in _exact_words(text)
+    return re.search(r"(?<!\w)" + re.escape(word) + r"(?!\w)", text) is not None
 
 
 def _entity_anchors(led, entity_texts: dict[str, str]) -> dict[str, set]:
@@ -1636,9 +1642,7 @@ def _initial_names(src, out, known: dict[str, str]) -> dict[str, str]:
         if (len(word) < 3 or not (word[0].isupper() and word[1:].islower()) or folded in _STOP_FOLDED
                 or folded in known_folded or folded in found):
             continue
-        lower = re.compile(r"(?<!\w)" + re.escape(word.lower()) + r"(?!\w)")
-        exact = re.compile(r"(?<!\w)" + re.escape(word) + r"(?!\w)")
-        if lower.search(src.text) or lower.search(out.text) or not exact.search(out.text):
+        if _has_word(src.text, word.lower()) or _has_word(out.text, word.lower()) or not _has_word(out.text, word):
             continue
         found["initial:" + folded] = word
     return found
@@ -3038,6 +3042,8 @@ def _attributions(led, entity_texts: list[str]) -> dict[str, set]:
     'A Ana disse que X' (source before the verb), 'Segundo o IBGE, X' and
     'X, segundo o IBGE' (preposed/postposed source)."""
     table: dict[str, set] = {}
+    keys = [(name, _letters_key(name)) for name in entity_texts]
+    preposed = {fold(p) for p in PREPOSED_SOURCE}
     for entry in led.entries:
         text = entry.sentence.text
         bounds = [0] + [m.end() for m in re.finditer(r";", text)] + [len(text) + 1]
@@ -3049,11 +3055,13 @@ def _attributions(led, entity_texts: list[str]) -> dict[str, set]:
                 continue
             m = marks[0]
             m_start, m_end = m.start - lo, m.end - lo
-            found = []
-            for name in entity_texts:
+            found, letters = [], _letters_key(clause)
+            for name, key in keys:
+                if key not in letters and _NO_KEY not in clause + name:
+                    continue                    # a book has hundreds of names, and a clause one or two
                 for hit in re.finditer(r"(?<!\w)" + re.escape(name) + r"(?!\w)", clause, re.IGNORECASE):
                     found.append((hit.start(), hit.end(), name))
-            if fold(m.phrase) in {fold(p) for p in PREPOSED_SOURCE}:
+            if fold(m.phrase) in preposed:
                 after = [f for f in found if f[0] >= m_end]
                 if not after:
                     continue

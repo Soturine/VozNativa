@@ -93,13 +93,21 @@ def _word_set(text: str) -> frozenset[str]:
     return frozenset(_WORD.findall(_flat(text)))
 
 
+def _finder(text: str, low: str):
+    """``seen(pattern, *signs)``: the matches in ``text``, without the search when no sign is in ``low``, as in most sentences."""
+    def seen(pattern: re.Pattern, *signs: str):
+        for sign in signs:                                      # a plain loop: this runs some thirty times for each sentence
+            if sign in low:
+                return pattern.finditer(text)
+        return ()
+    return seen
+
+
 def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     """(kind, start, end, message, right form) of each slip of a sentence."""
     out, low = [], _flat(text)
 
-    def seen(pattern: re.Pattern, *signs: str):
-        """The matches, without the search when no sign of one is there: most sentences have none."""
-        return pattern.finditer(text) if any(sign in low for sign in signs) else ()
+    seen = _finder(text, low)
 
     for m in seen(_STILL, "ainda sim"):
         out.append(("ainda_assim", *m.span("at"), "'ainda sim': what gives the idea of 'even so' is 'ainda assim'", _cased("ainda assim", m["at"])))

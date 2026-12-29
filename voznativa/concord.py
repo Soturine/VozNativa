@@ -15,7 +15,6 @@ _NOT_THINGS = frozenset("pais teus meus seus nossos deles delas estes estas esse
 _VERB_END = re.compile(r"(?:[aei]mos|[aei]stes|[aeiou]is|[aei]sses?)$")
 
 _ENOUGH = re.compile(r"(?<![\w-])(?P<at>bastante)\s+(?P<noun>[a-zà-ú]{4,}s)\b(?!-)", re.I)
-_QUALITY_END = re.compile(r"(?:[ai]d[oa]s|os[oa]s|iv[oa]s|v[eé]is|ntes|ic[oa]s|íc[oa]s|ai?s|res|n[oa]s|t[oa]s|r[oa]s|z[oa]s|l[oa]s)$")
 _COUNTED = frozenset("pessoas coisas amigos amigas livros anos dias detalhes informações fontes erros problemas artigos jogos turistas elogios críticas semelhanças referências edições discussões horas ideias histórias músicas filmes "
                      "fotos imagens páginas textos trabalhos alunos alunas professores clientes perguntas respostas dúvidas mudanças diferenças mulheres homens crianças moradores empresas lojas casas carros exemplos palavras frases "
                      "gols pontos votos leitores editores usuários visitas vezes gastos ganhos dados casos países cidades".split())

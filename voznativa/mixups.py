@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import re
 
-from .slips import _OPENS, _START, _THEY, _WHEN, _cased, _flat, _is_plural
+from .slips import _OPENS, _START, _THEY, _WHEN, _cased, _finder, _flat, _is_plural
 from .spans import _SENTENCE_START_RE
 
 _W = r"[a-zà-ú-]+"
@@ -69,8 +69,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     """(kind, start, end, message, right form) of each mix-up of a sentence."""
     out, low = [], _flat(text)
 
-    def seen(pattern: re.Pattern, *signs: str):
-        return pattern.finditer(text) if any(sign in low for sign in signs) else ()
+    seen = _finder(text, low)
 
     def add(kind: str, m: re.Match, message: str, fix: str | None) -> None:
         fix = None if _like_a_name(text, *m.span("at")) else fix

@@ -73,7 +73,8 @@ class NameMatchesAreTheRegexMatches(unittest.TestCase):
         # so every text with a capital K fell back to the slow scan (correct but quadratic).
         from voznativa import compare as module
         self.assertIsNotNone(module._word_index("O KPI da Ana subiu."))
-        self.assertIsNone(module._word_index("O ſ antigo."))
+        self.assertIsNotNone(module._word_index("O ſ antigo, o µ e o β."))      # v0.85: these letters have a key too
+        self.assertIsNone(module._word_index("O \u0345 solto."))
 
 
 class GrowthOfCompare(unittest.TestCase):

@@ -313,6 +313,12 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.85.0 — release candidate `0.85.0rc1` (`docs/releases/v0.85/`): o mesmo resultado, mais rápido: comparar um livro leva pouco mais de um minuto, o `compare` parte 28% antes, e arquivo estranho não trava mais
+- [x] as regras de gramática numa função por família, sem mudar nenhum relatório
+- [x] comparar um livro em pouco mais de um minuto; uma letra grega não atrasa mais
+- [x] arquivo com milhares de linhas em branco não trava
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.84.0 — release candidate `0.84.0rc1` (`docs/releases/v0.84/`): a regra de mais provas: Unesp, UERJ, UFRGS, UFSC, UnB, UFMS, a 2ª fase da OAB e três concursos, cada edição com o seu ano, e uma página curta para ler
 - [x] a regra oficial de mais dez provas, por ano: Unesp, UERJ, UFRGS, UFSC, UnB, UFMS, OAB e três concursos
 - [x] `standards list --plain` e `rubric --plain`: uma página curta em vez do JSON

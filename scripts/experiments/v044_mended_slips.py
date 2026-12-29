@@ -22,7 +22,6 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 HERE = Path(__file__).resolve().parent
-QUOTE = re.compile(r'["“”«»]')
 # one change of meaning in the corrected text: (what is looked for, what it becomes)
 CHANGES = {
     "negation": (r"\bnão (?=\w)", ""), "certainty": (r"\bpode\b", "deve"), "certainty_plural": (r"\bpodem\b", "devem"),

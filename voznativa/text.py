@@ -60,6 +60,15 @@ def fold(text: str) -> str:
     """Lower-case and strip diacritics ("Não" -> "nao") for robust matching."""
     if text.isascii():
         return text.lower()
+    return _fold_word(text) if len(text) < 40 else _folded(text)
+
+
+@lru_cache(maxsize=1 << 15)
+def _fold_word(text: str) -> str:
+    return _folded(text)
+
+
+def _folded(text: str) -> str:
     decomposed = unicodedata.normalize("NFKD", text.lower())
     return "".join(ch for ch in decomposed if not unicodedata.combining(ch))
 
@@ -80,20 +89,35 @@ def normalize_surface(text: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
 
 
+# The letters that a search without case takes for another one, beyond capital and small: the pairs of CPython's
+# ``re._casefix._EXTRA_CASES``, each led to one of its class, and İ, whose ``lower()`` has two characters. Until v0.84 one of
+# them anywhere in the text ("µ", a Greek letter in a thesis) sent every name to a scan of the whole text: minutes in a book.
+_SAME_LETTER = str.maketrans("ıſµ\u1fd3\u1fe3ϐϵϑ\u1fbeϰϖϱςϕ\u1c80\u1c81\u1c82\u1c83\u1c84\u1c85\u1c86\u1c87\u1c88ẛ\ufb06",
+                             "isμ\u0390\u03b0βεθικπρσφвдосттъѣ\ua64bṡ\ufb05")
+_NO_KEY = "\u0345"                                  # matches "ι" without being a letter: the scan answers for it
+
+
+def _letters_key(text: str) -> str:
+    """``text`` with one form for each letter: two texts match without case exactly when their keys are equal."""
+    return text.replace("İ", "i").lower().translate(_SAME_LETTER)
+
+
 @lru_cache(maxsize=8)
-def _runs(text: str) -> frozenset[str] | None:
-    """The words of the text in lower case; None if it has one of the four letters that a search without case takes for s, k or i."""
-    return None if re.search("[\u017f\u212a\u0130\u0131]", text) else frozenset(w.lower() for w in re.findall(r"\w+", text))
+def _key_and_words(text: str) -> tuple[str, frozenset[str]]:
+    key = _letters_key(text)
+    return key, frozenset(re.findall(r"\w+", key))
 
 
 def contains_word(text: str, phrase: str) -> bool:
     """Whole-word, case-insensitive containment ("Ana" is not in "banana")."""
     if not phrase:
         return False
-    if phrase.isascii() and phrase.isidentifier():              # one word: a look at the words of the text, not a search for each name
-        found = _runs(text)
-        if found is not None:
-            return phrase.lower() in found
+    if _NO_KEY not in phrase and _NO_KEY not in text:           # a look at the words of the text, not a search for each name
+        wanted, (key, found) = _letters_key(phrase), _key_and_words(text)
+        if re.fullmatch(r"\w+", phrase):
+            return wanted in found
+        if wanted not in key:
+            return False                                        # most phrases looked for are not there at all
     return re.search(r"(?<!\w)" + re.escape(phrase) + r"(?!\w)", text, re.IGNORECASE) is not None
 
 

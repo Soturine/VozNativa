@@ -8,7 +8,7 @@ import re
 
 from . import oldspelling
 from .mixups import _like_a_name
-from .slips import _cased, _flat, _is_plural, _word_set
+from .slips import _cased, _finder, _flat, _is_plural, _word_set
 
 _CARGO = r"(?:cirurgião|cirurgiã|professora?|jurista|escritora?|político|política|advogad[oa]|cientista|médic[oa]|filósof[oa]|pesquisadora?|historiadora?|pensadora?|autoridade|figura|personalidade)"
 _FIXED = r"(?:carros?|telhados?|ruas?|estradas?|celular(?:es)?|relógios?|geladeiras?|máquinas?|motos?|motor(?:es)?|bicicletas?|televis(?:ão|ões)|TV|computador(?:es)?|sapatos?|roupas?|aparelhos?|equipamentos?|eletrodomésticos|veículos?|barcos?|navios?|redes?|telefones?|encanamentos?|portão|elevador(?:es)?|ventilador(?:es)?|cano|canos)"
@@ -167,11 +167,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     if not rules and not others and "," not in low:
         return out
 
-    def seen(pattern: re.Pattern, *signs: str):
-        for sign in signs:
-            if sign in low:
-                return pattern.finditer(text)
-        return ()
+    seen = _finder(text, low)
 
     def add(kind: str, m: re.Match, message: str, fix: str | None, group: str = "at") -> None:
         if _like_a_name(text, *m.span(group)) or re.search(r"\s[A-ZÀ-Ý]", m[group]):
