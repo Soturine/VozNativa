@@ -525,6 +525,10 @@ def _open_pieces(xml_p: str, info: dict, span: dict) -> list[dict] | None:
 
 
 def _new_paragraph(xml_p: str, info: dict, text: str) -> str:
+    try:                                   # v0.101: only the letters that changed, as in a paragraph with formatting; runs side by side stay as they were
+        return docx_inplace.edit(xml_p, text)
+    except docx_inplace.InPlaceError:
+        pass
     open_tag = _PARAGRAPH_OPEN.match(xml_p).group(0)
     attr = ' xml:space="preserve"' if text != text.strip() or "  " in text else ""
     run = f"<w:r>{info['first_rpr']}<w:t{attr}>{escape(text)}</w:t></w:r>"

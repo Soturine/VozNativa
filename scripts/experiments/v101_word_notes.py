@@ -2,7 +2,7 @@
 """v0.101 conference: one letter changed in each note of public Word files, and ten words in a row traded in each formatted paragraph (docs/releases/v0.101/PLAN.md).
 Prints counts only.
 
-    python scripts/experiments/v101_word_notes.py [--root <checkout of another version>] [--only sentences] [--out report.json]
+    python scripts/experiments/v101_word_notes.py [--root <checkout of another version>] [--only sentences] [--second] [--out report.json]
 """
 from __future__ import annotations
 
@@ -18,6 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 FILES = Path("~/.voznativa/docx-v101").expanduser()
+MANIFEST = "WORD_NOTES_MANIFEST.json"
 TEXT = re.compile(r"(<w:t(?:\s[^>]*)?>)[^<]*(</w:t>)")
 NEW = "o grupo voltou à margem depois que a água baixou e contou tudo"
 
@@ -85,14 +86,16 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--root", default=str(ROOT))
     ap.add_argument("--only", choices=["notes", "sentences"])
+    ap.add_argument("--second", action="store_true", help="the ten files of the confirmation")
     ap.add_argument("--out")
     args = ap.parse_args()
+    files, manifest = (FILES.with_name("docx-v101-second"), "WORD_NOTES_SECOND_MANIFEST.json") if args.second else (FILES, MANIFEST)
     sys.path.insert(0, str(Path(args.root).resolve()))
     from voznativa import docx
     rnds = {"notes": random.Random(101), "sentences": random.Random(101)}
     total, words, errors = {k: Counter() for k in rnds if args.only in (None, k)}, Counter(), {}
-    for item in json.loads((ROOT / "evals" / "v101" / "WORD_NOTES_MANIFEST.json").read_text(encoding="utf-8"))["items"]:
-        path = FILES / f"{item['record']}.docx"
+    for item in json.loads((ROOT / "evals" / "v101" / manifest).read_text(encoding="utf-8"))["items"]:
+        path = files / f"{item['record']}.docx"
         try:
             ir = docx.extract(path, other_parts=True)
             notes = [e for e in ir["other_parts"] if e["kind"] in ("footnote", "endnote")]
