@@ -88,3 +88,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 29/12/2026: rodada aberta a partir de `main` em `bbcfd50`.
 - 29/12/2026: conferência no fórum e em artigos: 116 achados lidos, três errados; cinco achados antigos sumiam e voltaram.
+- 29/12/2026: CI manual [#211](https://github.com/Soturine/VozNativa/actions/runs/52487329894) sobre `fee05c6`: 8 de 8. Suíte local: 2.565 passaram, 4 puladas, nenhuma falha.
