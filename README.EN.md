@@ -90,6 +90,7 @@ Each version fixes its plan and criteria before the change and is tested **once*
 | words without their accent that the program points at in forum text, of 10,981 | 9,194 | 10,105 | [0.89](docs/releases/v0.89/AUDIT.md) |
 | slips of writing as one speaks that the program points at, of 1,036 | 372 | 761 | [0.90](docs/releases/v0.90/AUDIT.md) |
 | false warnings on published texts, among those read | 27 of 351 | 21 of 344 | [0.91](docs/releases/v0.91/AUDIT.md) |
+| agreement slips put into right sentences that the program points at, of 2,000 | 555 | 1,583 | [0.92](docs/releases/v0.92/AUDIT.md) |
 | right summaries that the program fails, of 773 | 273 | 133 | [0.83](docs/releases/v0.83/AUDIT.md) |
 | accusations the agent leaves told as facts, in 154 summaries | 12 | 4 | [0.82](docs/releases/v0.82/AUDIT.md) |
 | questions about registered exams the agent gets right: with web search only, and with the Skill called | 14 of 30 | 30 of 30 | [0.84](docs/releases/v0.84/AUDIT.md) |

@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.92.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.92/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `diagnose` points at agreement that gets lost after the noun: "as casas bonita", "ficaram feliz", "a reunião foi adiado", "ela ficou cansado", "os professor", "as duas chave", "isso e importante". All of them are suggestions.
+- "Eu ja usei" gets the note about the missing accent next to a foreign word.
+
+### Fixed
+- Right warnings that 0.91 had silenced are back ("uma pasta especifica que guarda", "de 1 à 250").
+
+### Measured
+- Slips planted in new sentences: 1,583 of 2,000 pointed at, 555 before.
+- New text from a forum: 145 of the 150 findings that were read are right.
+- 4% slower.
+
+### Known limits
+- An adjective after a noun is found in 102 of 400 cases: when it may belong to another noun, nothing is said.
+
 ## 0.91.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.91/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
