@@ -1,5 +1,47 @@
 # Changelog
 
+## 0.82.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.82/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `accusation_settled`: somebody the source gives as accused becomes "culpado", "condenado" or "bandido". It fails when the source convicts nobody and asks when it convicts somebody.
+- `open_claims`, and a list on the `--plain` page of a requested cut: up to six sentences of the source that are a suspicion, an accusation or somebody's version, for the agent to check that the summary does not tell them as facts. It does not change the status.
+
+### Fixed
+- Six tests that went through a list of cases would have passed with the list empty (found by Assertiva).
+- The `--plain` page put double quotation marks around a word traded for its opposite.
+
+### Measured
+- The same agent with and without the list, on 154 summaries with an accusation told as a fact: 4 left as facts instead of 12. In 60 right summaries it changes 229 sentences instead of 245.
+- "acusado" → "culpado" or "condenado": seen in 82 of 92; no alert in 240 right summaries.
+- The first conference **failed**: a rule on the words alone found 29 of 197, and is not in this version.
+
+### Known limits
+- The errors were written by a model on request.
+- The program does not know who is guilty; it only sees that the text says more than the source.
+
+## 0.81.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.81/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- Official rules read from the source document, each with its address, the day it was read and the `sha256` of the file: eleven Enem essay editions (2013, 2016–2020, 2022–2026), Encceja 2026, Fuvest 2027, the Unicamp guidelines, and the thesis manuals of UFMG, UFPR, UFRJ and UFV.
+- `rubric --event-year 2019` and `standards resolve --event-year`: the year of the exam is enough. A year without a registered document stays without a rule.
+- `standards changes <edition> <edition>`: what came in, went out or changed.
+- `--own <folder>`: the manual of a course, read together with the registered ones; it takes the place of another only when the file says so.
+
+### Changed
+- A reason for zero says that it is of the whole essay.
+- Commands load only what they use: a short `compare` starts in 321 ms instead of 464, `standards list` in 230 instead of 384.
+
+### Measured
+- Six new questions about exams and theses, three sessions each: 17 of 18 right answers with the Skill, 8 of 18 without it. Those sessions used a description that mentions exams.
+- That description is **not** in this version: it failed the limit on hurried requests (83 of 96 against 87). The description of 0.80 stays, and with it a bare question about an exam reached the tool in 5 of 18 sessions.
+
+### Known limits
+- No grade is ever produced. Enem 1998–2012, 2014, 2015 and 2021, Vunesp, UERJ and civil service exams are not registered.
+
 ## 0.80.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.80/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

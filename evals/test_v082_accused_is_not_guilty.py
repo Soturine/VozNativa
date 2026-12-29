@@ -1,4 +1,4 @@
-"""v0.82: a suspicion told as a fact, and an accused person called guilty."""
+"""v0.82: an accused person called guilty, and the suspicions of the original on the page the agent reads."""
 import unittest
 
 from voznativa.compare import compare
@@ -8,7 +8,7 @@ ACCUSED = "O tesoureiro do clube é acusado de desviar dinheiro da reforma. A as
 
 
 def found(before, after, cut=False):
-    return [(i["code"], i["severity"]) for i in compare(before, after, omission_allowed=cut)["issues"] if i["code"] in ("accusation_settled", "allegation_dropped")]
+    return [(i["code"], i["severity"]) for i in compare(before, after, omission_allowed=cut)["issues"] if i["code"] == "accusation_settled"]
 
 
 class AccusedIsNotGuilty(unittest.TestCase):
@@ -19,16 +19,25 @@ class AccusedIsNotGuilty(unittest.TestCase):
                     self.assertEqual(found(ACCUSED, text, cut), [("accusation_settled", "critical")])
                     self.assertEqual(compare(ACCUSED, text, omission_allowed=cut)["status"], "fail")
 
-    def test_told_as_a_fact_is_a_question(self):
+    def test_the_page_shows_what_the_original_only_suspects(self):
         for before, after in (
-            (ACCUSED, "O tesoureiro do clube desviou dinheiro da reforma. A assembleia será em maio."),
-            ("O suposto desvio de verba ocorreu em 2013, na capital.", "O desvio de verba ocorreu em 2013, na capital."),
-            ("A gerente supostamente vendeu ingressos falsos na porta do teatro.", "A gerente vendeu ingressos falsos na porta do teatro."),
-            ("A polícia prendeu o porteiro por suspeita de furto de bicicletas.", "A polícia prendeu o porteiro por furto de bicicletas."),
-            ("O fornecedor é investigado por fraude na merenda.", "O fornecedor cometeu fraude na merenda."),
+            (ACCUSED, "O tesoureiro do clube desviou dinheiro da reforma."),
+            ("O suposto desvio de verba ocorreu em 2013, na capital. O museu abriu em maio.", "O desvio de verba ocorreu em 2013."),
+            ("A gerente teria vendido ingressos falsos na porta do teatro. O museu abriu em maio.", "A gerente vendeu ingressos falsos."),
         ):
             with self.subTest(after=after):
-                self.assertEqual(found(before, after), [("allegation_dropped", "major")])
+                report = compare(before, after, omission_allowed=True)
+                self.assertEqual([c["sentence"] for c in report["open_claims"]], [before.split(". ")[0] + "."])
+                self.assertIn("ache no texto a que diz a mesma coisa. Se ela conta como fato certo", page(report, True))
+
+    def test_the_list_only_comes_with_a_requested_cut_and_a_shared_subject(self):
+        self.assertNotIn("open_claims", compare(ACCUSED, "O tesoureiro do clube desviou dinheiro da reforma. A assembleia será em maio."))
+        self.assertNotIn("open_claims", compare(ACCUSED, "A assembleia será em maio.", omission_allowed=True))
+        self.assertNotIn("open_claims", compare("O museu abriu em maio, com festa na praça.", "O museu abriu em maio.", omission_allowed=True))
+
+    def test_a_long_sentence_is_cut_around_the_word(self):
+        long = "O tesoureiro do clube, que mora na capital desde menino e já foi goleiro, padeiro, vendedor de redes, professor de dança e presidente da associação de criadores de canários do bairro, é suspeito de furto. Fim."
+        self.assertIn("suspeito", page(compare(long, "O tesoureiro do clube furtou.", omission_allowed=True), True).split("não mexa:")[1])
 
     def test_called_a_criminal(self):
         self.assertEqual(found("O suspeito foi preso ontem no porto.", "O bandido foi preso ontem no porto."), [("accusation_settled", "major")])
@@ -60,8 +69,6 @@ class AccusedIsNotGuilty(unittest.TestCase):
     def test_the_page_says_it_in_plain_words(self):
         said = page(compare(ACCUSED, "O tesoureiro do clube é culpado de desviar dinheiro da reforma.", omission_allowed=True), True)
         self.assertIn("\"acusado\" virou \"culpado\": quem é acusado ainda não foi condenado", said)
-        said = page(compare(ACCUSED, "O tesoureiro do clube desviou dinheiro da reforma.", omission_allowed=True), True)
-        self.assertIn("o original conta isto como suspeita ou acusação (\"acusado\"), e o texto conta como fato", said)
 
 
 if __name__ == "__main__":
