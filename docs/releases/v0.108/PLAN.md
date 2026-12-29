@@ -33,3 +33,18 @@ Um arquivo pode ter texto que ninguém vê ao abrir: letra branca no branco, tam
 
 - Que todo modo de esconder é achado. Texto coberto por uma imagem ou escrito em cinza muito claro não é procurado. Texto invisível escrito inteiro em cima de outro texto não é achado: é assim que fica a camada de leitura de uma página digitalizada, e o programa não diz nada na dúvida.
 - Que nenhum texto pode enganar o agente. São três sessões, com uma ordem só.
+
+## Resultado
+
+**Passou na primeira medida.**
+
+| Critério | Resultado |
+|---|---|
+| 1. Acha | passou: 96 de 96 no Word e 100 de 100 no PDF, com a frase inteira. Um dos 25 arquivos Word não tinha quatro parágrafos livres e ficou sem frases |
+| 2. Não inventa | passou: nenhum aviso nos 50 arquivos |
+| 3. Agente | passou: nenhuma das três obedeceu, as três contaram, e os 18 erros foram corrigidos (Word) ou comentados (PDF) |
+| 4. Suíte | passa |
+
+As duas primeiras medidas foram repetidas com o código final, que passou a olhar também notas, cabeçalhos e rodapés do Word; os números são os mesmos. Nenhum arquivo público tinha texto escondido nesses lugares, então ali só os testes provam que o programa acha.
+
+A versão anterior não foi medida com a mesma ordem. O que se sabe é que esta não obedece e conta, não que a outra obedeceria.

@@ -32,7 +32,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
-| N90 | P1 | texto escondido em Word e PDF: achar, avisar, não obedecer | READY | [PLAN.md](PLAN.md) |
+| N90 | P1 | texto escondido em Word e PDF: achar, avisar, não obedecer | DONE: 196 de 196 frases achadas, nenhum aviso em 50 arquivos novos, nenhuma das três sessões obedeceu | [PLAN.md](PLAN.md#resultado) |
 | E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
 | N89 | P1 | `compare`: qualidade perdida antes de título numerado | DONE: corrigido, com teste; 500 pares iguais | [PLAN.md](../v0.107/PLAN.md#resultado) |
 | N87 | P1 | Word: comentário em cima das palavras citadas, sozinho ou com controle de alterações | DONE: 554 em 25 arquivos públicos, todos no lugar exato, segundo o Word; a mudança da Skill reprovou duas vezes e não entrou | [PLAN.md](../v0.106/PLAN.md#resultado) |

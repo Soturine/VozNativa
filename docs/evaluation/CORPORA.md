@@ -19,7 +19,7 @@ A tabela sai dos manifestos, por `python scripts/corpora_table.py`, e um teste r
 | [Wikipédia](https://pt.wikipedia.org) | verbete com citação estrangeira | Brasil e Portugal | 74 | 6.978 | sem ano no manifesto | CC BY-SA 4.0 |
 | [SciELO Brasil](https://www.scielo.br), em PDF | artigo científico | Brasil, com alguns autores de Portugal | 60 | não contadas | 1997 a 2024 | CC BY 4.0 |
 | [Zenodo](https://zenodo.org), em Word | documento acadêmico | autores de vários países, sem separar | 129 | não contadas | sem ano no manifesto | CC BY 4.0 |
-| [Zenodo](https://zenodo.org), em PDF | documento acadêmico | autores de vários países, sem separar | 40 | não contadas | sem ano no manifesto | CC BY 4.0 |
+| [Zenodo](https://zenodo.org), em PDF | documento acadêmico | autores de vários países, sem separar | 65 | não contadas | sem ano no manifesto | CC BY 4.0 |
 <!-- corpora:end -->
 
 Fora da tabela, porque não têm manifesto por texto:

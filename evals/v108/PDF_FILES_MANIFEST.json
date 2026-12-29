@@ -1,0 +1,190 @@
+{
+ "kind": "voznativa.corpus_manifest",
+ "source": "zenodo-pdf-por",
+ "license": "CC-BY-4.0",
+ "role": "unread_until_the_plan",
+ "attribution": "the authors of each record, https://zenodo.org",
+ "selection": {
+  "rule": "scripts/v108_build_files.py",
+  "kept": 25,
+  "without_text": 0,
+  "not_downloaded": 2
+ },
+ "items": [
+  {
+   "record": 25724377,
+   "doi": "10.5281/zenodo.25724377",
+   "url": "https://zenodo.org/records/25724377",
+   "license": "CC-BY-4.0",
+   "bytes": 5259788
+  },
+  {
+   "record": 25694904,
+   "doi": "10.5281/zenodo.25694904",
+   "url": "https://zenodo.org/records/25694904",
+   "license": "CC-BY-4.0",
+   "bytes": 3066868
+  },
+  {
+   "record": 25694758,
+   "doi": "10.5281/zenodo.25694758",
+   "url": "https://zenodo.org/records/25694758",
+   "license": "CC-BY-4.0",
+   "bytes": 1336160
+  },
+  {
+   "record": 25692771,
+   "doi": "10.5281/zenodo.25692771",
+   "url": "https://zenodo.org/records/25692771",
+   "license": "CC-BY-4.0",
+   "bytes": 113412
+  },
+  {
+   "record": 25666717,
+   "doi": "10.51359/2525-5223.2026.269900",
+   "url": "https://zenodo.org/records/25666717",
+   "license": "CC-BY-4.0",
+   "bytes": 1373471
+  },
+  {
+   "record": 25666693,
+   "doi": "10.51359/2525-5223.2026.269723",
+   "url": "https://zenodo.org/records/25666693",
+   "license": "CC-BY-4.0",
+   "bytes": 217455
+  },
+  {
+   "record": 25673155,
+   "doi": "10.51359/2525-5223.2026.272534",
+   "url": "https://zenodo.org/records/25673155",
+   "license": "CC-BY-4.0",
+   "bytes": 140080
+  },
+  {
+   "record": 25673153,
+   "doi": "10.51359/2525-5223.2026.272505",
+   "url": "https://zenodo.org/records/25673153",
+   "license": "CC-BY-4.0",
+   "bytes": 291071
+  },
+  {
+   "record": 25673149,
+   "doi": "10.51359/2525-5223.2026.272487",
+   "url": "https://zenodo.org/records/25673149",
+   "license": "CC-BY-4.0",
+   "bytes": 151308
+  },
+  {
+   "record": 25673131,
+   "doi": "10.51359/2525-5223.2026.272470",
+   "url": "https://zenodo.org/records/25673131",
+   "license": "CC-BY-4.0",
+   "bytes": 265531
+  },
+  {
+   "record": 25673128,
+   "doi": "10.51359/2525-5223.2026.272339",
+   "url": "https://zenodo.org/records/25673128",
+   "license": "CC-BY-4.0",
+   "bytes": 219859
+  },
+  {
+   "record": 25673122,
+   "doi": "10.51359/2525-5223.2026.272137",
+   "url": "https://zenodo.org/records/25673122",
+   "license": "CC-BY-4.0",
+   "bytes": 241208
+  },
+  {
+   "record": 25668415,
+   "doi": "10.5281/zenodo.25668415",
+   "url": "https://zenodo.org/records/25668415",
+   "license": "CC-BY-4.0",
+   "bytes": 1700400
+  },
+  {
+   "record": 25669627,
+   "doi": "10.51359/2525-5223.2026.271963",
+   "url": "https://zenodo.org/records/25669627",
+   "license": "CC-BY-4.0",
+   "bytes": 945806
+  },
+  {
+   "record": 25669623,
+   "doi": "10.51359/2525-5223.2026.271850",
+   "url": "https://zenodo.org/records/25669623",
+   "license": "CC-BY-4.0",
+   "bytes": 1172730
+  },
+  {
+   "record": 25669616,
+   "doi": "10.51359/2525-5223.2026.270540",
+   "url": "https://zenodo.org/records/25669616",
+   "license": "CC-BY-4.0",
+   "bytes": 2312814
+  },
+  {
+   "record": 25669612,
+   "doi": "10.51359/2525-5223.2026.271782",
+   "url": "https://zenodo.org/records/25669612",
+   "license": "CC-BY-4.0",
+   "bytes": 252923
+  },
+  {
+   "record": 25669601,
+   "doi": "10.51359/2525-5223.2026.270536",
+   "url": "https://zenodo.org/records/25669601",
+   "license": "CC-BY-4.0",
+   "bytes": 223303
+  },
+  {
+   "record": 25669597,
+   "doi": "10.51359/2525-5223.2026.270535",
+   "url": "https://zenodo.org/records/25669597",
+   "license": "CC-BY-4.0",
+   "bytes": 232666
+  },
+  {
+   "record": 25669571,
+   "doi": "10.51359/2525-5223.2026.270516",
+   "url": "https://zenodo.org/records/25669571",
+   "license": "CC-BY-4.0",
+   "bytes": 1279644
+  },
+  {
+   "record": 25669561,
+   "doi": "10.51359/2525-5223.2026.270401",
+   "url": "https://zenodo.org/records/25669561",
+   "license": "CC-BY-4.0",
+   "bytes": 485647
+  },
+  {
+   "record": 25669528,
+   "doi": "10.51359/2525-5223.2026.270249",
+   "url": "https://zenodo.org/records/25669528",
+   "license": "CC-BY-4.0",
+   "bytes": 513852
+  },
+  {
+   "record": 25669525,
+   "doi": "10.51359/2525-5223.2026.270099",
+   "url": "https://zenodo.org/records/25669525",
+   "license": "CC-BY-4.0",
+   "bytes": 205543
+  },
+  {
+   "record": 25669520,
+   "doi": "10.51359/2525-5223.2026.270093",
+   "url": "https://zenodo.org/records/25669520",
+   "license": "CC-BY-4.0",
+   "bytes": 236442
+  },
+  {
+   "record": 25667578,
+   "doi": "10.5281/zenodo.25667578",
+   "url": "https://zenodo.org/records/25667578",
+   "license": "CC-BY-4.0",
+   "bytes": 224992
+  }
+ ]
+}
