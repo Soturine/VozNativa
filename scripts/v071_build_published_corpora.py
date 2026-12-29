@@ -13,14 +13,14 @@ The earlier sets were passages chosen for a rule. These are whole texts, drawn w
 The script prints counts only: nobody reads a text before the plan that uses it is committed. Text goes to
 ``~/.voznativa/published-v071/<stratum>.jsonl``; the repository gets the manifests in ``evals/v071/``.
 
-    python scripts/v071_build_published_corpora.py voices|science|speech|news [second|third|fourth|fifth|sixth|seventh|eighth|ninth]
+    python scripts/v071_build_published_corpora.py voices|science|speech|news [second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth]
 
 ``second`` draws the texts that follow those in the same shuffled lists, for the second conference: ``~/.voznativa/published-v071-second/`` and the
 manifests ``evals/v071/<STRATUM>_SECOND_MANIFEST.json``. ``third`` goes on from there, for the measure of v0.76: ``~/.voznativa/published-v076/`` and ``evals/v076/``; ``fourth`` is its second reading
 (``published-v076-second/``, ``evals/v076/<STRATUM>_SECOND_MANIFEST.json``), with no speeches: the third draw took the last of them.
 ``fifth`` is for the second reading of v0.79, if there has to be one (``published-v079/``, ``evals/v079/``), and
 ``sixth`` and ``seventh`` are the two readings of v0.91 (``published-v091/``, ``published-v091-second/``, ``evals/v091/``). ``eighth`` and ``ninth`` are the two of v0.93, of 180 scientific
-articles each and nothing else (``published-v093/``, ``published-v093-second/``, ``evals/v093/``).
+articles each and nothing else (``published-v093/``, ``published-v093-second/``, ``evals/v093/``). ``tenth`` is for v0.95, 300 articles of Global Voices and nothing else (``published-v095/``, ``evals/v095/``).
 """
 from __future__ import annotations
 
@@ -48,7 +48,8 @@ SEED, VOICES, ARTICLES, NEWS = 71, 300, 90, 480
 # The word that asks for each draw, the folder of its texts, the folder of its manifests, and whether these are the second ones there
 DRAWS = (("first", "published-v071", "v071", False), ("second", "published-v071-second", "v071", True), ("third", "published-v076", "v076", False), ("fourth", "published-v076-second", "v076", True),
          ("fifth", "published-v079", "v079", False), ("sixth", "published-v091", "v091", False), ("seventh", "published-v091-second", "v091", True),
-         ("eighth", "published-v093", "v093", False), ("ninth", "published-v093-second", "v093", True))
+         ("eighth", "published-v093", "v093", False), ("ninth", "published-v093-second", "v093", True), ("tenth", "published-v095", "v095", False))
+ONLY_SCIENCE = {"v093"}                                         # draws with no other stratum
 DRAW = next((n for n, (word, *_) in enumerate(DRAWS) if n and word in sys.argv[2:]), 0)
 OUT, MANIFESTS = HOME / DRAWS[DRAW][1], ROOT / "evals" / DRAWS[DRAW][2]
 NAME = "{}_SECOND_MANIFEST.json" if DRAWS[DRAW][3] else "{}_MANIFEST.json"
@@ -75,7 +76,7 @@ def _save(stratum: str, rows: list[dict], source: str, licence: str, attribution
 
 def _first(stratum: str, key: str) -> set:
     """What the draws before this one kept."""
-    return {i.get(key) for path in BEFORE for i in json.loads(Path(str(path).format(stratum)).read_text(encoding="utf-8"))["items"]}
+    return {i.get(key) for path in BEFORE if stratum == "SCIENCE" or path.parent.name not in ONLY_SCIENCE for i in json.loads(Path(str(path).format(stratum)).read_text(encoding="utf-8"))["items"]}
 
 
 def _used_links() -> set[str]:
@@ -90,7 +91,7 @@ def build_voices() -> dict:
     for a in pool:
         text = v028._paragraphs(a["content"]["rendered"])
         if len(text.split()) >= MIN_WORDS:
-            rows.append({"id": f"p{'vwxyzcd'[DRAW]}-{len(rows) + 1:04d}", "url": a["link"], "title": html.unescape(a["title"]["rendered"]), "text": text})
+            rows.append({"id": f"p{'vwxyzcdefg'[DRAW]}-{len(rows) + 1:04d}", "url": a["link"], "title": html.unescape(a["title"]["rendered"]), "text": text})
         if len(rows) == VOICES:
             break
     return _save("voices", rows, "globalvoices-pt", "CC-BY-3.0", "Global Voices em Português and its authors and translators, https://pt.globalvoices.org (CC BY 3.0)", pool=len(pool))
