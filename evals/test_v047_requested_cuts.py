@@ -103,12 +103,12 @@ class TheSameNameInAnotherForm(unittest.TestCase):
     def test_a_name_with_no_trace_in_the_source_fails(self):  # up to v0.52, the failures were the cuts
         for short, name in (("O governador (RJ) recebeu 40 atletas.", "RJ"), ("A PM acompanhou a visita de 40 atletas.", "PM"),
                             ("O presidente do Peru recebeu 40 atletas.", "Peru"), ("O governador recebeu 40 atletas [Cargo], disse o Cargo.", "Cargo"),
-                            ("O técnico Carlos Ancelin acompanhou a visita de 40 atletas.", None)):
+                            ("O técnico Carlos Ancelin acompanhou a visita de 40 atletas.", "Ancelin")):
             with self.subTest(short):
                 report, cuts = self.cuts(short)
                 failed = [(i["code"], i["text"]) for i in report["issues"] if i["severity"] == "critical"]
                 self.assertEqual(report["status"], "fail")
-                self.assertTrue(cuts if name is None else ("span_added", name) in failed, failed)
+                self.assertIn(("span_added", name), failed)
 
 
 class WhatAValueIs(unittest.TestCase):

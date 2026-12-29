@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.83.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.83/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Changed
+- **More "review", fewer "fail".** When a sentence was reworded and a "não", a "talvez" or a "por isso" changed in it, `compare` shows both sentences and asks, instead of failing (`rewording: reader_decides`). If your pipeline stops only on exit code 1, make it stop on 2 as well.
+- Still fails: the same sentence with a "não" more or less; a cause that became "apesar de"; a number, a date or a name that the source does not have.
+
+### Fixed
+- Dates of a news item: the full date in the summary when the source has it in the dateline and says only "na terça-feira"; "ontem (18)" in a piece of the 19th.
+- "hoje" for "atualmente"; "uma centena", "uma década" for the amount.
+- The same name in another form ("LDO" and "LDOs", one letter apart) is a question, not a failure.
+- A label in bold at the start of an item ("**Prazo:**") was read as a new name; "o caso" as a condition; "a prova" as certainty.
+
+### Measured
+- Right summaries that fail: 133 of 773, instead of 273 in 0.80.
+- The same agent, on 153 summaries with one error: 1 left instead of 3. In 60 right summaries it changes 178 sentences instead of 418.
+- None of the 7,828 planted errors that 0.80 reports went silent.
+
+### Known limits
+- 17% of right summaries still fail: 115 of those 133 only for a number, a name or a quotation that is missing or written another way.
+- Summaries and errors were written by a model, from news and science.
+
 ## 0.82.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.82/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

@@ -47,9 +47,9 @@ class TheMarkerReadingStays(unittest.TestCase):
         self.assertEqual(profile("não dá para afirmar que uma causa a outra.")["causality.causal"], 1)
         self.assertEqual(profile("não dá para afirmar que foi ela a causa.")["causality.causal"], 1)
         self.assertEqual(profile("A prova de que o réu mentiu está no laudo.")["modality.certainty"], 1)
-        # the known gap, pinned so that a change to it is seen: the exam sense still fails
-        self.assertEqual(alerts("A prova do concurso será aplicada na sexta.",
-                                "O exame do concurso será aplicado na sexta.")[0], "fail")
+        # v0.83: the exam sense, a known gap up to v0.82
+        self.assertNotEqual(alerts("A prova do concurso será aplicada na sexta.",
+                                   "O exame do concurso será aplicado na sexta.")[0], "fail")
 
     def test_control_verbs_keep_their_critical_alert(self):
         for a, b, code in (("O laudo prova que houve falha.", "O laudo mostra que houve falha.", "modality_changed"),

@@ -596,9 +596,10 @@ def _date_key(raw: str) -> str:
     return low
 
 
-_SENTENCE_START_RE = re.compile(r"(?:^|[.!?…:]\s+|(?:^|\n)\s*(?:[-+]\s+|[*•]\s*|\d+\.\s+|\d+\)\s*|:+\s*|#+\s+)?)$")
+# v0.83: a label in bold starts its sentence too ("**Assunto:** …", "- **Quem pode**: …")
+_SENTENCE_START_RE = re.compile(r"(?:^|[.!?…:](?:\*\*|__)?\s+|(?:^|\n)\s*(?:[-+]\s+|[*•]\s*|\d+\.\s+|\d+\)\s*|:+\s*|#+\s+)?)(?:\*\*|__)?$")
 # Every character a match of _SENTENCE_START_RE can contain.
-_SENTENCE_START_CHAR = re.compile(r"[\s\d.!?…:\-*+•#)]")
+_SENTENCE_START_CHAR = re.compile(r"[\s\d.!?…:\-*_+•#)]")
 
 
 def _sentence_start(text: str, start: int) -> bool:

@@ -22,7 +22,10 @@ class ClaimsTurnedIntoTheirContrary(unittest.TestCase):
                       "O atraso das entregas não tem relação com a falta de argila na região."):
             with self.subTest(short):
                 report = compare(NEWS, short, omission_allowed=True)
-                self.assertEqual((found(short), report["status"]), (["claim_denied"], "fail"))
+                # v0.83: the sentence that is the same but for the "não" fails; said in other words, the reader decides, with the two side by side
+                same = "negou que" not in short and "não tem relação" not in short
+                self.assertEqual((found(short), report["status"]), (["claim_denied"], "fail" if same else "review_required"))
+                self.assertIn("Decida primeiro" if not same else "nega o que o original afirma", page(report, True))
 
     def test_a_denial_that_is_gone(self):
         for short in ("A cooperativa abriu um segundo forno, e as peças grandes podem ir ao forno antigo.",
