@@ -33,7 +33,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | N79 | P1 | avisos falsos em artigos: 15,2% sem os tipos novos, limite de 8% | DONE: reprovou, 39 em 256 | [PLAN.md](PLAN.md#resultado) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #220 8/8; PR #97; merge `51226e6`; tag e pre-release `v0.98.0rc1` |
 | N78 | P1 | "mas, não moro lá", "os livros do qual falei", "não da choque", "o indice" | DONE: 9 falsos em 200 no fórum, 2 em 19 em artigos | [PLAN.md](../v0.97/PLAN.md#resultado) |
 | N76 | P1 | "será listado os pedidos", "caso ele quiser", "o jornal trás" e outros cinco | DONE: 2 falsos em 80 no fórum | [PLAN.md](../v0.96/PLAN.md#resultado) |
 | N77 | P2 | "preciso de um pratos" | NOT_ADOPTED: 3 falsos em 3 em artigos | [PLAN.md](../v0.96/PLAN.md#resultado) |
@@ -104,3 +104,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 29/12/2026: rodada aberta a partir de `main` em `15cbc60`.
 - 29/12/2026: conferência: 43 falsos em 412 avisos de 180 artigos; 39 em 256 sem os tipos novos. O limite de 8% reprovou.
 - 29/12/2026: CI manual [#220](https://github.com/Soturine/VozNativa/actions/runs/52548655571) sobre `dde9af8`: 8 de 8. Suíte local: 2.637 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #97 integrado em `51226e6`; tag e pre-release `v0.98.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.99 continua em `evolution/v0.99`.
