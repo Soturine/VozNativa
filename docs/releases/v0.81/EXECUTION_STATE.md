@@ -76,3 +76,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 28/12/2026: rodada aberta sobre a branch da v0.80; a `main` em `eb5db76` entrou em 29/12.
 - 28/12/2026: primeira descrição nova: 73 de 96 pedidos apressados contra 86; reprovou.
 - 29/12/2026: segunda descrição: 83 de 96 contra 87; reprovou. Fica a da v0.80. As respostas sobre provas: 17 de 18 certas com a Skill, 8 de 18 sem ela.
+- 29/12/2026: CI manual [#203](https://github.com/Soturine/VozNativa/actions/runs/52441755661) sobre `c03feb6`: 8 de 8. Suíte local: 2.500 passaram, 4 puladas, nenhuma falha.
