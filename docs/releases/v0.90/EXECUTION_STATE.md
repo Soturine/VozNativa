@@ -90,3 +90,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 29/12/2026: rodada aberta a partir de `main` em `c4023d5`.
 - 29/12/2026: primeira conferência: "em baixo" reprovou por textos de Portugal; os outros tipos passaram.
 - 29/12/2026: segunda conferência: "em baixo" passou, 38 de 38.
+- 29/12/2026: CI manual [#212](https://github.com/Soturine/VozNativa/actions/runs/52491481264) sobre `0b8d7a2`: 8 de 8. Suíte local: 2.567 passaram, 4 puladas, nenhuma falha.
