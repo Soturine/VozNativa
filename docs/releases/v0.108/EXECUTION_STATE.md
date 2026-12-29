@@ -114,3 +114,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 29/12/2026: rodada aberta a partir de `main` em `0dba55c`.
 - 29/12/2026: conferência completa; todos os critérios passaram na primeira medida.
+- 29/12/2026: CI manual [#231](https://github.com/Soturine/VozNativa/actions/runs/52585703131) sobre `5892ba2`: 8 de 8. Suíte local: 2.716 passaram, 4 puladas, nenhuma falha.
