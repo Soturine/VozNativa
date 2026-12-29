@@ -142,7 +142,8 @@ class Apply(Fixture):
         docx.apply(self.src, {target["id"]: "Em março, a colheita rendeu 320 quilos de feijão."}, out)
         with zipfile.ZipFile(out) as z:
             xml = z.read("word/document.xml").decode("utf-8")
-        self.assertIn('<w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t>Em março, a colheita', xml)
+        self.assertIn('<w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">Em março, a colheita </w:t></w:r>', xml)
+        self.assertIn('<w:t>rendeu 320 quilos de feijão.</w:t></w:r><w:proofErr w:type="spellStart"/>', xml, "v0.101: the run that did not change stays as it was")
 
     def test_refusals(self):
         protected = next(x for x in self.ir["elements"] if x["protected_reasons"] == ["hyperlink"])

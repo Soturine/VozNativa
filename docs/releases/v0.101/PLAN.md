@@ -44,3 +44,23 @@ Se houver cópia estragada em 1, 2, 3 ou 5, a mudança não sai. Se falhar só o
 
 - Que a frase nova fica melhor sem o itálico. O programa só avisa que ele saiu; quem decide é a pessoa.
 - Outros programas que gravam `.docx` de outro jeito.
+
+## Resultado da primeira medida
+
+30 arquivos novos, com 2.003 palavras em notas.
+
+| Critério | Resultado |
+|---|---|
+| 1. Sorteio | nenhum caso errado |
+| 2. Word | abriu sem reparo, com o parágrafo e a nota corrigidos |
+| 3. Notas | 63 correções tentadas, 63 entregues, nenhum erro do programa; **reprovou em 1 arquivo** |
+| 4. Notas abertas | 1.985 de 2.003 palavras (99%) |
+| 5. Frases | nenhuma cópia errada; 100 recusas em 558, contra 153 na v0.99 |
+
+**O arquivo reprovado.** O texto e o formato da nota saíram certos, mas o XML sem o texto mudou, e o plano pedia que não mudasse. A nota tinha dois pedaços vizinhos com o mesmo formato, e o programa os juntou num só. Quem abre o arquivo no Word não vê diferença.
+
+**A causa** é anterior a esta versão: um parágrafo sem formatação interna era escrito de novo por inteiro, no corpo também. Agora ele segue a mesma regra dos outros, e só as letras corrigidas mudam.
+
+## Confirmação
+
+Refazer a conta nos mesmos arquivos não prova nada, porque a correção nasceu deles. Os próximos **10** arquivos da mesma busca, com nota de cinco palavras ou mais, que ninguém abriu até este commit (`scripts/v101_build_word_notes.py second`). Mesmos critérios 3, 4 e 5 e a mesma semente. Se houver uma cópia errada, a mudança não sai.

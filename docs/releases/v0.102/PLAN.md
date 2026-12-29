@@ -38,6 +38,20 @@ Se 1, 2, 4 ou a primeira parte do 3 falhar, a mudança não sai.
 - Que o LibreOffice e o Google Docs mostram as marcas do mesmo jeito. O formato é o padrão do Word, mas só o Word foi testado.
 - Que a mudança marcada é boa. Quem decide é a pessoa, e agora ela pode decidir uma a uma.
 
+## Resultado
+
+**Passou.**
+
+| Critério | Resultado |
+|---|---|
+| 1. Sorteio | 5.000 parágrafos, nenhum caso errado |
+| 2. Word | o Word 16 contou as 6 marcas esperadas; aceitar deu o texto corrigido, recusar deu o original |
+| 3. Arquivos públicos | 30 arquivos, 5.167 mudanças marcadas; nenhuma cópia errada, nenhuma mudança recusada por causa das marcas, nenhum erro |
+| 4. Sem `--track` | igual à v0.101 nos 30 arquivos |
+| 5. Suíte | passa |
+
+**Um erro meu na medida.** Na primeira conta, 1 dos 30 arquivos apareceu como errado. Ele já trazia alterações controladas do próprio autor, e o leitor da conferência as aceitava junto com as do programa. O arquivo entregue estava certo: as marcas antigas continuavam lá. O leitor passou a olhar só as marcas novas, e a conta foi refeita. O programa não mudou.
+
 ## Com o agente
 
 Duas sessões com a Skill nova, só para ver se o texto dela basta. O capítulo foi inventado, com 12 descuidos: 9 no corpo e 3 numa nota de rodapé com itálico. As duas corrigiram os 12 e não tocaram nas citações nem na bibliografia automática. Quem pediu "o arquivo Word corrigido" recebeu a cópia limpa; quem pediu "revisa pra mim" recebeu as mudanças marcadas. Duas sessões não medem taxa.
