@@ -77,7 +77,7 @@ The central decision is not to trust a model to judge its own work. An inventory
 
 You choose how much it may touch: `PRESERVE` and `REVIEW` change nothing, `PROOFREAD` fixes only formal errors without a model, `POLISH` works on style, `ADAPT` takes the text to another channel or length, and `CREATE` writes only from the sources you hand over.
 
-It also keeps old spelling in old texts, uses a regional word only when a dated source records it there, rewrites Word files in a copy, with tracked changes if you want to accept or refuse each one, puts comments over the words in Word files, reads PDFs, puts comments over the words they are about in a copy, and finds hidden characters.
+It also keeps old spelling in old texts, uses a regional word only when a dated source records it there, rewrites Word files in a copy, with tracked changes if you want to accept or refuse each one, puts comments over the words in Word files and PDFs, knows the rules of each edition of Enem and other Brazilian entrance exams, and finds what is hidden: odd characters, and sentences in white letters or off the page, which the agent is told not to obey.
 
 ## Results
 
@@ -85,51 +85,22 @@ Each version fixes its plan and criteria before the change and is tested **once*
 
 | Measured on new text | Before | After | Version |
 |---|---|---|---|
+| sentences hidden in public Word and PDF files, to give orders to whoever reviews with an AI, that the program finds | none before | 196 of 196 | [0.108](docs/releases/v0.108/AUDIT.md) |
+| doubts the agent tells in its answer and also puts in a comment of the Word file | 2 of 6 | 14 of 16 | [0.107](docs/releases/v0.107/AUDIT.md) |
 | words in footnotes open to correction, in 39 public Word files | 0 of 2,509 | 2,491 of 2,509 | [0.101](docs/releases/v0.101/AUDIT.md) |
-| false warnings in articles: all the warnings, and only those marked `firm` | 14 of 322 | 3 of 194 | [0.100](docs/releases/v0.100/AUDIT.md) |
 | words open to correction in 40 public Word files | 74% | 97% | [0.99](docs/releases/v0.99/AUDIT.md) |
-| common slips put into published sentences that the program points at, of 1,379 | 754 | 861 | [0.87](docs/releases/v0.87/AUDIT.md) |
-| slips of hurried writing that the program points at, of 1,044 | 203 | 804 | [0.88](docs/releases/v0.88/AUDIT.md) |
-| words without their accent that the program points at in forum text, of 10,981 | 9,194 | 10,105 | [0.89](docs/releases/v0.89/AUDIT.md) |
-| slips of writing as one speaks that the program points at, of 1,036 | 372 | 761 | [0.90](docs/releases/v0.90/AUDIT.md) |
-| false warnings on published texts, among those read | 27 of 351 | 21 of 344 | [0.91](docs/releases/v0.91/AUDIT.md) |
-| agreement slips put into right sentences that the program points at, of 2,000 | 555 | 1,583 | [0.92](docs/releases/v0.92/AUDIT.md) |
 | false warnings in scientific articles (no better) | 33 of 238 | 39 of 256 | [0.98](docs/releases/v0.98/AUDIT.md) |
+| false warnings on published texts, among those read | 27 of 351 | 21 of 344 | [0.91](docs/releases/v0.91/AUDIT.md) |
+| slips of hurried writing that the program points at, of 1,044 | 203 | 804 | [0.88](docs/releases/v0.88/AUDIT.md) |
+| questions about registered exams the agent gets right: with web search only, and with the Skill called | 14 of 30 | 30 of 30 | [0.84](docs/releases/v0.84/AUDIT.md) |
 | right summaries that the program fails, of 773 | 273 | 133 | [0.83](docs/releases/v0.83/AUDIT.md) |
 | accusations the agent leaves told as facts, in 154 summaries | 12 | 4 | [0.82](docs/releases/v0.82/AUDIT.md) |
-| questions about registered exams the agent gets right: with web search only, and with the Skill called | 14 of 30 | 30 of 30 | [0.84](docs/releases/v0.84/AUDIT.md) |
 | sentences the agent changes without need in 136 summaries that were already right | 804 | 381 | [0.80](docs/releases/v0.80/AUDIT.md) |
-| right findings of "chego as 8h" and "por ai" | none before | 113 of 120 | [0.78](docs/releases/v0.78/AUDIT.md) |
-| right findings of "não sei porque", "a cidade que eu moro", "os mesmo critérios" and "cuja foi premiada" | none before | 228 of 238 | [0.77](docs/releases/v0.77/AUDIT.md) |
-| right findings of "sua mensagens", "bastante pessoas", "embora ele é" and "as milhares" | none before | 219 of 225 | [0.75](docs/releases/v0.75/AUDIT.md) |
-| right findings of "quanto a história do bairro", "há 20 km", "tão pouco" and "foi entregado" | none before | 170 of 177 | [0.74](docs/releases/v0.74/AUDIT.md) |
 | a word traded for its opposite in a rewrite, and pointed at | 493 of 1,609 | 1,434 of 1,609 | [0.73](docs/releases/v0.73/AUDIT.md) |
-| right findings of "casos onde", "foi eu que", "que você gosta" and "mal educada" | none before | 148 of 155 | [0.72](docs/releases/v0.72/AUDIT.md) |
-| right findings of hyphens, the place of the pronoun and the comma between subject and verb | none before | 283 of 286 | [0.70](docs/releases/v0.70/AUDIT.md) |
-| right findings of missing accents and misspellings ("voce", "excessão") | none before | 323 of 333 | [0.69](docs/releases/v0.69/AUDIT.md) |
-| right findings of "bom censo", "a medida que", "devem haver", "dois pão" and the like | 39 warnings, 36 without the right form | 259 of 269 | [0.68](docs/releases/v0.68/AUDIT.md) |
-| right findings of "se ele propor", "tinha chego", "cujo o", "das 8h as 18h" and thirteen other slips | none before | 438 of 441 | [0.66](docs/releases/v0.66/AUDIT.md) |
-| right findings of "esta sendo", "mais ele não", "nada haver", "derrepente" and four other slips | none before | 368 of 379 | [0.65](docs/releases/v0.65/AUDIT.md) |
-| right findings of "ainda sim", "graças as doações", "os alunos tem" and five other slips | none before | 464 of 481 | [0.64](docs/releases/v0.64/AUDIT.md) |
-| summaries and messages that fail the check, with invented values still caught | 50 of 366 | 41 of 366 | [0.63](docs/releases/v0.63/AUDIT.md) |
-| two people traded one for the other in a summary, and pointed at | 38 of 155 | 95 of 155 | [0.62](docs/releases/v0.62/AUDIT.md) |
-| numbers put in the place of another of the source, and pointed at | 348 of 510 | 409 of 510 | [0.61](docs/releases/v0.61/AUDIT.md) |
-| points to check in a requested summary, median text | 6 | 4 | [0.59](docs/releases/v0.59/AUDIT.md) |
-| summaries asked about words that traded sides | 191 of 514 | 22 of 514 | [0.58](docs/releases/v0.58/AUDIT.md) |
-| right findings of four common slips of student writing | none | 388 of 392 | [0.57](docs/releases/v0.57/AUDIT.md) |
-| replies that deny the comparison the session ran | 26 of 268 | 0 of 274 | [0.56](docs/releases/v0.56/AUDIT.md) |
 | paragraphs of a PDF that come out whole | 2,493 of 3,184 | 3,005 of 3,184 | [0.55](docs/releases/v0.55/AUDIT.md) |
-| a name swapped for another in a summary: the failure says which name is wrong | 2 of 120 | 103 of 120 | [0.53](docs/releases/v0.53/AUDIT.md) |
-| a claim of the news the summary turns around, rejected | 68 of 95 | 82 of 95 | [0.52](docs/releases/v0.52/AUDIT.md) |
-| hurried requests in which the agent used the Skill | 104 of 128 | 117 of 128 | [0.50](docs/releases/v0.50/AUDIT.md) |
-| answers of the Skill that quoted a status or an alert code to the person | 96 of 144 | 1 of 144 | [0.49](docs/releases/v0.49/AUDIT.md) |
 | e-mails, summaries and plain-language explanations with a factual error, written by an agent with the Skill | 14 of 72 | 2 of 72 | [0.42](docs/releases/v0.42/AUDIT.md) |
-| old texts in which the Skill looks up the spelling of the period before correcting | 2 of 20 | 20 of 20 | [0.41](docs/releases/v0.41/AUDIT.md) |
-| a word deleted from a quotation that crosses paragraphs, noticed | 0 of 153 | 153 of 153 | [0.39](docs/releases/v0.39/AUDIT.md) |
-| a month swapped for another, noticed | 9 of 60 | 58 of 60 | [0.39](docs/releases/v0.39/PLAN_VALUES.md) |
-| quotations changed by the automatic correction | 25 of 124 | 0 of 124 | [0.25](docs/releases/v0.25/AUDIT.md) |
 
-The full table is in the [Portuguese README](README.md#resultados). There are more than 2,000 tests, run on Linux and Windows with Python 3.11, 3.12 and 3.13.
+[All the measurements](docs/evaluation/RESULTS.md) are in the documentation, in Portuguese. There are more than 2,000 tests, run on Linux and Windows with Python 3.11, 3.12 and 3.13.
 
 The texts are new, but the project itself chose how to collect them, and most of them are news. This shows that the code does what it promises. It does not show that readers prefer the result.
 

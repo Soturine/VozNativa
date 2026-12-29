@@ -63,8 +63,9 @@ Em nenhum deles ela muda sozinha um fato, uma causa, uma intenção ou um compro
 - **Respeita grafia antiga.** "Pharmacia" num texto de 1920 não é erro. Antes de corrigir, a Skill consulta como se escrevia na época. Se a reescrita atualizar a grafia, você recebe a lista do que mudou.
 - **Divide documentos longos** em partes. Código e tabelas nunca vão para o modelo, e o documento inteiro é conferido no fim.
 - **Lê e reescreve Word** numa cópia, sem gravar no original, com controle de alterações se você quiser aceitar ou recusar cada mudança, e comentários em cima das palavras.
-- **Lê PDF como quem o escreveu**: junta o parágrafo que a página cortou e deixa de fora cabeçalho, número de linha e tabela. Também comenta uma cópia, com o destaque em cima das palavras.
-- **Acha caracteres escondidos**: espaço invisível, letra de outro alfabeto, marca de direção.
+- **Lê PDF como quem o escreveu**: junta o parágrafo que a página cortou e deixa de fora cabeçalho, número de linha e tabela. Também comenta uma cópia, com o destaque em cima das palavras ([guia de Word e PDF](docs/guide/DOCUMENTS.md)).
+- **Acha o que está escondido**: frase em letra branca ou fora da página, espaço invisível, letra de outro alfabeto. Se for uma ordem para a IA, o agente é avisado para não obedecer e contar a você.
+- **Conhece as regras da prova**: redação do Enem de 1998 a 2026, Fuvest, Unicamp, Unesp, Encceja e manuais de universidades, cada edição com a fonte oficial. Não inventa nota.
 - **Explica o que fez** num relatório local com o antes, o depois e o motivo de cada mudança.
 
 ## Instalar
@@ -171,67 +172,22 @@ Cada versão fixa o plano e os critérios antes da mudança e é testada **uma v
 
 | Medida em texto novo | Antes | Depois | Versão |
 |---|---|---|---|
+| frases escondidas em arquivos Word e PDF públicos, para dar ordens a quem revisa com IA, que o programa acha | não havia | 196 de 196 | [0.108](docs/releases/v0.108/AUDIT.md) |
+| dúvidas que o agente conta na resposta e põe também num comentário do Word | 2 de 6 | 14 de 16 | [0.107](docs/releases/v0.107/AUDIT.md) |
 | palavras de notas de rodapé que podem ser corrigidas, em 39 arquivos Word públicos | 0 de 2.509 | 2.491 de 2.509 | [0.101](docs/releases/v0.101/AUDIT.md) |
-| avisos falsos em artigos: todos os avisos, e só os que o programa marca como `firm` | 14 de 322 | 3 de 194 | [0.100](docs/releases/v0.100/AUDIT.md) |
 | palavras que podem ser corrigidas em 40 arquivos Word públicos | 74% | 97% | [0.99](docs/releases/v0.99/AUDIT.md) |
 | avisos falsos em artigos científicos (não melhorou) | 33 de 238 | 39 de 256 | [0.98](docs/releases/v0.98/AUDIT.md) |
-| descuidos de concordância postos em frases certas que o programa aponta, de 2.000 | 555 | 1.583 | [0.92](docs/releases/v0.92/AUDIT.md) |
 | avisos falsos em textos publicados, nos que foram lidos | 27 de 351 | 21 de 344 | [0.91](docs/releases/v0.91/AUDIT.md) |
-| descuidos de quem escreve como fala que o programa aponta, de 1.036 | 372 | 761 | [0.90](docs/releases/v0.90/AUDIT.md) |
-| palavras sem acento que o programa aponta em texto de fórum, de 10.981 | 9.194 | 10.105 | [0.89](docs/releases/v0.89/AUDIT.md) |
 | descuidos de quem escreve com pressa que o programa aponta, de 1.044 | 203 | 804 | [0.88](docs/releases/v0.88/AUDIT.md) |
-| descuidos comuns postos em frases publicadas que o programa aponta, de 1.379 | 754 | 861 | [0.87](docs/releases/v0.87/AUDIT.md) |
 | resumos certos que o programa reprova, em 773 | 273 | 133 | [0.83](docs/releases/v0.83/AUDIT.md) |
 | acusações que o agente deixa contadas como fato, em 154 resumos | 12 | 4 | [0.82](docs/releases/v0.82/AUDIT.md) |
 | perguntas sobre provas registradas que o agente responde certo: só com busca na web, e com a Skill chamada | 14 de 30 | 30 de 30 | [0.84](docs/releases/v0.84/AUDIT.md) |
 | frases que o agente muda sem precisar em 136 resumos que já estavam certos | 804 | 381 | [0.80](docs/releases/v0.80/AUDIT.md) |
-| achados certos de "chego as 8h" e "por ai" | não havia | 113 de 120 | [0.78](docs/releases/v0.78/AUDIT.md) |
-| achados certos de "não sei porque", "a cidade que eu moro", "os mesmo critérios" e "cuja foi premiada" | não havia | 228 de 238 | [0.77](docs/releases/v0.77/AUDIT.md) |
-| achados certos de "sua mensagens", "bastante pessoas", "embora ele é" e "as milhares" | não havia | 219 de 225 | [0.75](docs/releases/v0.75/AUDIT.md) |
-| achados certos de "quanto a história do bairro", "há 20 km", "tão pouco" e "foi entregado" | não havia | 170 de 177 | [0.74](docs/releases/v0.74/AUDIT.md) |
 | palavra trocada pela oposta numa reescrita, e apontada | 493 de 1.609 | 1.434 de 1.609 | [0.73](docs/releases/v0.73/AUDIT.md) |
-| achados certos de "casos onde", "foi eu que", "que você gosta" e "mal educada" | não havia | 148 de 155 | [0.72](docs/releases/v0.72/AUDIT.md) |
-| achados certos de hífen, lugar do pronome e vírgula entre sujeito e verbo | não havia | 283 de 286 | [0.70](docs/releases/v0.70/AUDIT.md) |
-| achados certos de falta de acento e de erro de grafia ("voce", "excessão") | não havia | 323 de 333 | [0.69](docs/releases/v0.69/AUDIT.md) |
-| achados certos de "bom censo", "a medida que", "devem haver", "dois pão" e parecidos | 39 avisos, 36 deles sem a forma certa | 259 de 269 | [0.68](docs/releases/v0.68/AUDIT.md) |
-| achados certos de "se ele propor", "tinha chego", "cujo o", "das 8h as 18h" e outros treze descuidos | não havia | 438 de 441 | [0.66](docs/releases/v0.66/AUDIT.md) |
-| achados certos de "esta sendo", "mais ele não", "nada haver", "derrepente" e outros quatro descuidos | não havia | 368 de 379 | [0.65](docs/releases/v0.65/AUDIT.md) |
-| achados certos de "ainda sim", "graças as doações", "os alunos tem" e outros cinco descuidos | não havia | 464 de 481 | [0.64](docs/releases/v0.64/AUDIT.md) |
-| resumos e mensagens que reprovam na conferência, sem deixar passar valor inventado | 50 de 366 | 41 de 366 | [0.63](docs/releases/v0.63/AUDIT.md) |
-| duas pessoas trocadas entre si no resumo, e apontadas | 38 de 155 | 95 de 155 | [0.62](docs/releases/v0.62/AUDIT.md) |
-| números postos no lugar de outro do original, e apontados | 348 de 510 | 409 de 510 | [0.61](docs/releases/v0.61/AUDIT.md) |
-| pontos a conferir num resumo pedido, na metade dos textos | 6 | 4 | [0.59](docs/releases/v0.59/AUDIT.md) |
-| resumos em que ele pergunta se palavras trocaram de lado | 191 de 514 | 22 de 514 | [0.58](docs/releases/v0.58/AUDIT.md) |
-| achados certos de "devido as", "a dois anos atrás", "os mesmo artigos" e "existe muitos" | não havia | 388 de 392 | [0.57](docs/releases/v0.57/AUDIT.md) |
-| respostas que negam a comparação que a sessão fez | 26 de 268 | 0 de 274 | [0.56](docs/releases/v0.56/AUDIT.md) |
-| parágrafos de um PDF que saem inteiros | 2.493 de 3.184 | 3.005 de 3.184 | [0.55](docs/releases/v0.55/AUDIT.md) |
-| linhas de tabela de PDF no meio do texto a corrigir | 596 de 692 | 6 de 692 | [0.55](docs/releases/v0.55/AUDIT.md) |
-| nome trocado por outro num resumo: a falha diz qual é o nome errado | 2 de 120 | 103 de 120 | [0.53](docs/releases/v0.53/AUDIT.md) |
-| afirmação da notícia que o resumo vira ao contrário, reprovada (desde a [0.80](docs/releases/v0.80/AUDIT.md), parte é pergunta ao agente) | 68 de 95 | 82 de 95 | [0.52](docs/releases/v0.52/AUDIT.md) |
-| resumos e e-mails da Skill que o verificador ainda reprovava, em outras 160 notícias | 49 de 232 | 44 de 232 | [0.51](docs/releases/v0.51/AUDIT.md) |
-| pedidos com pressa em que o agente usou a Skill | 104 de 128 | 117 de 128 | [0.50](docs/releases/v0.50/AUDIT.md) |
-| respostas da Skill que citavam status ou código de alerta | 96 de 144 | 1 de 144 | [0.49](docs/releases/v0.49/AUDIT.md) |
-| resumos e e-mails curtos da Skill que o verificador reprovava | 61 de 159 | 42 de 159 | [0.47](docs/releases/v0.47/AUDIT.md) |
-| textos em que só enganos plantados foram corrigidos e que recebiam alerta falso | 47 de 760 | 8 de 760 | [0.45](docs/releases/v0.45/AUDIT.md) |
-| sessões da Skill com um comando barrado pelo host | 30 de 64 | 0 de 64 | [0.43](docs/releases/v0.43/AUDIT.md) |
-| palavras, em média, num recado ou e-mail pedido como curto | 134 | 85 | [0.43](docs/releases/v0.43/AUDIT.md) |
 | e-mails, resumos e explicações para leigo com erro de fato, feitos por um agente com a Skill | 14 de 72 | 2 de 72 | [0.42](docs/releases/v0.42/AUDIT.md) |
-| textos antigos em que a Skill consulta a grafia da época antes de corrigir | 2 de 20 | 20 de 20 | [0.41](docs/releases/v0.41/AUDIT.md) |
-| textos antigos com só a grafia atualizada que recebiam alerta falso | 54 de 97 | 6 de 97 | [0.40](docs/releases/v0.40/AUDIT.md) |
-| avisos de plural ("os livro") que estavam errados, nos que foram lidos | 170 de 391 | 13 de 140 | [0.40](docs/releases/v0.40/AUDIT.md) |
-| palavra apagada numa citação que atravessa parágrafos, percebida | 0 de 153 | 153 de 153 | [0.39](docs/releases/v0.39/AUDIT.md) |
-| mês trocado por outro, percebido | 9 de 60 | 58 de 60 | [0.39](docs/releases/v0.39/PLAN_VALUES.md) |
-| "deve-se" no lugar de "pode-se", percebido | 0 de 53 | 53 de 53 | [0.39](docs/releases/v0.39/PLAN_VALUES.md) |
-| avisos de mudança de tempo verbal que estavam errados, nos que foram lidos | 296 de 300 | 9 de 60 | [0.37](docs/releases/v0.37/AUDIT.md) |
-| avisos de "para mim" antes de verbo que estavam errados, nos que foram lidos | 176 de 242 | 3 de 55 | [0.36](docs/releases/v0.36/AUDIT.md) |
-| palavra repetida apagada sem perguntar | 2.082 | 0 | [0.35](docs/releases/v0.35/AUDIT.md) |
-| avisos de "Tem" no lugar de "Há" que estavam errados, nos que foram lidos | 166 de 203 | 8 de 38 | [0.35](docs/releases/v0.35/AUDIT.md) |
-| correções de "fazer" e "haver" que estragavam um plural certo, com registro formal | 79 de 354 | 1 de 236 | [0.33](docs/releases/v0.33/AUDIT.md) |
-| citações que atravessam parágrafos alteradas pela correção automática | 138 de 178 | 0 de 178 | [0.29](docs/releases/v0.29/AUDIT.md) |
-| citações com aspas misturadas (“assim") alteradas pela correção automática | 65 de 87 | 0 de 87 | [0.27](docs/releases/v0.27/AUDIT.md) |
-| palavra apagada dentro de citação longa, percebida | 6 de 83 | 83 de 83 | [0.26](docs/releases/v0.26/AUDIT.md) |
-| citações alteradas pela correção automática | 25 de 124 | 0 de 124 | [0.25](docs/releases/v0.25/AUDIT.md) |
-| erros de crase injetados, percebidos | 186 de 206 | 203 de 206 | [0.24](docs/releases/v0.24/PROMISE_MATRIX.md) |
+| parágrafos de um PDF que saem inteiros | 2.493 de 3.184 | 3.005 de 3.184 | [0.55](docs/releases/v0.55/AUDIT.md) |
+
+Estas resumem o programa. [Todas as medidas](docs/evaluation/RESULTS.md) estão na documentação.
 
 São mais de 2.000 testes, conferidos em Linux e Windows com Python 3.11, 3.12 e 3.13. Toda correção entra com um teste que falhava antes dela.
 
@@ -259,7 +215,7 @@ python scripts/qualify.py
 
 As regras do projeto estão no [perfil de engenharia](docs/engineering/ENGINEERING_PROFILE.md). O que vem a seguir está no [roadmap](ROADMAP.md), e o que mudou, no [changelog](CHANGELOG.md). Se fala uma variedade regional ou escreve profissionalmente em português, a revisão humana é a ajuda que mais faz falta.
 
-[Documentação](docs/README.md) | [Primeiros passos](docs/guide/QUICKSTART.md) | [Problemas comuns](docs/guide/TROUBLESHOOTING.md)
+[Documentação](docs/README.md) | [Primeiros passos](docs/guide/QUICKSTART.md) | [Word e PDF](docs/guide/DOCUMENTS.md) | [Problemas comuns](docs/guide/TROUBLESHOOTING.md)
 
 ## Licença
 

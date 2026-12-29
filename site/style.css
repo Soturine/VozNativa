@@ -159,10 +159,13 @@ h3{font-size:1.35rem;line-height:1.2;font-stretch:88%;font-weight:750;color:var(
 
 .resultados{grid-column:1/-1;margin-top:1rem}
 .resultados h3{font-size:1.6rem;margin-bottom:.75rem}
-.resultados li{display:grid;grid-template-columns:minmax(0,1fr) 7.5rem 7.5rem 6.5rem;gap:.25rem 1.5rem;align-items:baseline;padding:.8rem 0;border-top:1px solid var(--caneta)}
+/* a lista cresce a cada versão: rola dentro da caixa, e a página não estica */
+.resultados ul{max-height:min(32rem,70vh);overflow-y:auto;padding-right:1rem;border-bottom:1px solid var(--caneta);scrollbar-color:var(--caneta) rgb(27 45 190/.15)}
+.resultados li{display:grid;grid-template-columns:minmax(0,1fr) 9rem 9rem 7rem;gap:.25rem 1.5rem;align-items:baseline;padding:.8rem 0;border-top:1px solid var(--caneta)}
 .resultados del{color:var(--vermelho);text-decoration-thickness:.09em}
 .resultados ins{color:var(--caneta);font-weight:800;text-decoration:none}
-.resultados del,.resultados ins{font-variant-numeric:tabular-nums;white-space:nowrap}
+.resultados del,.resultados ins{font-variant-numeric:tabular-nums}
+.palco .branco{border:2px solid var(--linha);padding:.6rem .8rem}.palco .branco .t{opacity:.28}
 
 /* limites */
 .limites{display:grid;gap:2rem}
