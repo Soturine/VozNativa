@@ -104,3 +104,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 29/12/2026: rodada aberta a partir de `main` em `67df5b7`.
 - 29/12/2026: conferência: 40 arquivos públicos, 1.198 de 1.208 correções entregues, nenhuma errada; o Word abriu a cópia sem reparo.
+- 29/12/2026: CI manual [#222](https://github.com/Soturine/VozNativa/actions/runs/52550651376) sobre `4ba3051`: 8 de 8. Suíte local: 2.647 passaram, 4 puladas, nenhuma falha.
