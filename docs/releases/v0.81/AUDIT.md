@@ -29,6 +29,7 @@ Na prática: quem chama a Skill pelo nome, ou já está nela, recebe a regra do 
 
 ## Limites
 
+- **Nota de 29/12/2026:** nas sessões sem a Skill, a busca na web estava bloqueada. A comparação justa, com a web liberada, foi feita na [v0.84](../v0.84/AUDIT.md#resultado).
 - Li e resumi cada documento sozinho. Ninguém de fora conferiu.
 - Faltam o Enem de 1998 a 2012, 2014, 2015 e 2021, a Vunesp, a UERJ e os concursos. O programa diz que não tem a regra e não usa a de outro ano.
 - Não há nota, nem estimativa dela.

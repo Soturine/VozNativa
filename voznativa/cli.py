@@ -1030,12 +1030,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--submission-date", help="ISO date the document is for (default: today, or the year of the exam when given)")
     p.add_argument("--event-year", type=int, help="year of the exam: the essay follows the rules of that year, not of the newest booklet")
     p.add_argument("--own", metavar="DIR", help="folder with your own standards (.yml), such as the manual of a course; it is read, never copied")
+    p.add_argument("--plain", action="store_true", help="one page in Portuguese instead of the JSON")
     p.set_defaults(func=cmd_rubric)
 
     p = sub.add_parser("standards", help="Standards Registry: registered editais, manuals, norms and rubrics, and which edition applies to a document (never the latest by default)")
     p.add_argument("--own", metavar="DIR", help="folder with your own standards (.yml), read together with the registered ones")
     ss = p.add_subparsers(dest="standards_command", required=True)
     q = ss.add_parser("list", help="registered sources with edition, validity and verification")
+    q.add_argument("--plain", action="store_true", help="a line for each kind of document, with its years, instead of the JSON")
     q.set_defaults(func=cmd_standards)
     q = ss.add_parser("show", help="one registered source with its criteria and how each is checked")
     q.add_argument("id")
@@ -1418,8 +1420,13 @@ def cmd_rubric(args):
     else:
         raise ValueError("rubric needs --document-profile or --document-type (see standards list)")
     from .standards import with_own
-    report = evaluate(_read(args.text), profile, with_own(args.own))
-    _emit(report)
+    entries = with_own(args.own)
+    report = evaluate(_read(args.text), profile, entries)
+    if args.plain:
+        from .rubric import page
+        print(page(report, entries))
+    else:
+        _emit(report)
     return 1 if report["counts"]["NOT_MET"] else 0
 
 
@@ -1483,6 +1490,9 @@ def cmd_standards(args):
         if missing := [i for i in (args.old, args.new) if i not in by_id]:
             raise ValueError(f"no registered source {missing} (see standards list)")
         _emit(dict(standards.changes(by_id[args.old], by_id[args.new]), kind="voznativa.standards_changes"))
+        return 0
+    if args.standards_command == "list" and args.plain:
+        print(standards.listing(entries))
         return 0
     if args.standards_command == "list":
         _emit({"kind": "voznativa.standards_list", "sources": [

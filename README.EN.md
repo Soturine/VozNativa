@@ -87,7 +87,7 @@ Each version fixes its plan and criteria before the change and is tested **once*
 |---|---|---|---|
 | right summaries that the program fails, of 773 | 273 | 133 | [0.83](docs/releases/v0.83/AUDIT.md) |
 | accusations the agent leaves told as facts, in 154 summaries | 12 | 4 | [0.82](docs/releases/v0.82/AUDIT.md) |
-| questions about exams and theses the agent gets right, without and with the Skill (called in all of them) | 8 of 18 | 17 of 18 | [0.81](docs/releases/v0.81/AUDIT.md) |
+| questions about registered exams the agent gets right: with web search only, and with the Skill called | 14 of 30 | 30 of 30 | [0.84](docs/releases/v0.84/AUDIT.md) |
 | sentences the agent changes without need in 136 summaries that were already right | 804 | 381 | [0.80](docs/releases/v0.80/AUDIT.md) |
 | right findings of "chego as 8h" and "por ai" | none before | 113 of 120 | [0.78](docs/releases/v0.78/AUDIT.md) |
 | right findings of "não sei porque", "a cidade que eu moro", "os mesmo critérios" and "cuja foi premiada" | none before | 228 of 238 | [0.77](docs/releases/v0.77/AUDIT.md) |

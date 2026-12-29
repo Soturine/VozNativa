@@ -1,0 +1,104 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: cpnu-2-edital-2025
+authority: Enap
+series: cpnu-prova-discursiva
+category: edital
+title: Concurso Público Nacional Unificado 2 | Edital Enap nº 114/2025, com oito retificações
+urls:
+  official: https://conhecimento.fgv.br/cpnu2
+  file: https://conhecimento.fgv.br/sites/default/files/concursos/edital_concurso-publico-nacional-unificado-2_8aret_21.11.25.pdf
+edition: '2025'
+published: '2025-06-30'
+validity:
+  from: '2025-06-30'
+  until: null
+  note: date of the first notice; the text read is the one updated by the eighth correction, of 2025-11-21
+applies_to:
+  document_types:
+  - prova-discursiva-cpnu
+  event: cpnu
+  event_year: 2025
+rights:
+  text: metadata_only
+  note: the document is not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: publication
+  checked_at: '2026-12-29'
+  evidence: 'official file of the examining board read on 2026-12-29: worth, criteria and reasons for a zero of the written exam'
+  sha256: 48a3a4cceae3e96d27292e1ee51a2bf5d12e695da23dacf0b407a0db6d8ec511
+criteria:
+- id: nivel-superior
+  kind: subjective
+  verification: VERIFIED
+  statement: 'posts that ask for a degree: two questions of 22.5 points, half for knowledge of the field and half for the use of Portuguese'
+  source: official document, paraphrased
+- id: nivel-intermediario
+  kind: subjective
+  verification: VERIFIED
+  statement: 'posts of intermediate level: one dissertative-argumentative essay of 30 points, all for the use of Portuguese'
+  source: official document, paraphrased
+- id: conhecimentos-especificos
+  kind: subjective
+  verification: VERIFIED
+  statement: understands and develops the theme, with the concepts of the field, and answers every topic asked
+  source: official document, paraphrased
+- id: uso-da-lingua
+  kind: subjective
+  verification: VERIFIED
+  statement: introduction, development and conclusion, coherence, cohesion, spelling and grammar
+  source: official document, paraphrased
+- id: maximo-de-linhas
+  kind: objective
+  verification: VERIFIED
+  statement: at most 30 lines for each question or for the essay
+  source: official document, paraphrased
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'
+- id: fora-do-local
+  kind: subjective
+  verification: VERIFIED
+  statement: what is written outside the space meant for it is not read
+  source: official document, paraphrased
+- id: zero-em-conhecimentos
+  kind: subjective
+  verification: VERIFIED
+  statement: 'a zero in knowledge of the field: the Portuguese is not graded and the candidate is out'
+  source: official document, paraphrased
+  effect: eliminated
+- id: zero-fuga-ao-tema
+  kind: subjective
+  verification: VERIFIED
+  statement: departure from the theme
+  source: official document, paraphrased
+  effect: zero
+- id: zero-em-branco
+  kind: subjective
+  verification: VERIFIED
+  statement: the answer is blank
+  source: official document, paraphrased
+  effect: zero
+- id: zero-ilegivel
+  kind: subjective
+  verification: VERIFIED
+  statement: the handwriting cannot be read
+  source: official document, paraphrased
+  effect: zero
+- id: zero-caneta
+  kind: subjective
+  verification: VERIFIED
+  statement: not written by hand with a blue or black ballpoint pen on the final sheet
+  source: official document, paraphrased
+  effect: zero
+- id: zero-local-indevido
+  kind: subjective
+  verification: VERIFIED
+  statement: answered in the wrong place
+  source: official document, paraphrased
+  effect: zero
+- id: identificacao-elimina
+  kind: subjective
+  verification: VERIFIED
+  statement: a signature, initials or any mark that identifies the candidate
+  source: official document, paraphrased
+  effect: eliminated

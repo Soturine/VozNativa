@@ -20,6 +20,8 @@ applies_to:
   - redacao-unicamp
   event: vestibular-unicamp
   event_year: null
+  event_years:
+  - 2027
 rights:
   text: metadata_only
   note: the document is not copied into this repository; criteria are paraphrased

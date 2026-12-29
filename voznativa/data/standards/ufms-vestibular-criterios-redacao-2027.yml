@@ -1,0 +1,165 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: ufms-vestibular-criterios-redacao-2027
+authority: UFMS
+series: ufms-vestibular-redacao
+category: edital
+title: Critérios de Avaliação da Redação | Vestibular 2027 | Edital Prograd nº 344
+urls:
+  official: https://ingresso.ufms.br/
+  file: https://ingresso.ufms.br/files/2026/08/criterios_avaliacao_redacao_edital_prograd_344.pdf
+edition: '2027'
+published: '2026-08-24'
+validity:
+  from: '2026-08-24'
+  until: null
+  note: day the official address says the file was put there; it governs the entrance exam of 2027
+applies_to:
+  document_types:
+  - redacao-ufms
+  event: ufms
+  event_year: 2027
+rights:
+  text: metadata_only
+  note: the document is not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: file
+  checked_at: '2026-12-29'
+  evidence: 'official file read on 2026-12-29: five topics, reasons for a zero and limits of the paper and of the digital exam'
+  sha256: 8bf6e4e2f32cf2b30c6db384c8bb9ffa9ab04f11ab6c098792a51300384703d8
+criteria:
+- id: topico-1-tema
+  kind: subjective
+  verification: VERIFIED
+  statement: '1: keeps to the theme of the exam'
+  source: official document, paraphrased
+  weight: 200
+  weight_official: true
+- id: topico-2-organizacao
+  kind: subjective
+  verification: VERIFIED
+  statement: '2: orders its parts and moves on from what is known to what it adds'
+  source: official document, paraphrased
+  weight: 200
+  weight_official: true
+- id: topico-3-dissertativo-argumentativo
+  kind: subjective
+  verification: VERIFIED
+  statement: '3: a dissertative-argumentative text, with a thesis and arguments; generic formulas that only fill a mould count against
+    it'
+  source: official document, paraphrased
+  weight: 200
+  weight_official: true
+- id: topico-4-coesao-coerencia
+  kind: subjective
+  verification: VERIFIED
+  statement: '4: cohesion and coherence between the parts'
+  source: official document, paraphrased
+  weight: 200
+  weight_official: true
+- id: topico-5-norma-padrao
+  kind: subjective
+  verification: VERIFIED
+  statement: '5: keeps to the written standard, with the right words'
+  source: official document, paraphrased
+  weight: 200
+  weight_official: true
+- id: fuga-ao-tema-nota-100
+  kind: subjective
+  verification: VERIFIED
+  statement: 'the theme is not addressed: the other topics are not read'
+  source: official document, paraphrased
+  effect: the whole essay gets 100 of 1,000, not zero
+- id: outro-tipo-nota-100
+  kind: subjective
+  verification: VERIFIED
+  statement: 'the text is not dissertative-argumentative: the other topics are not read'
+  source: official document, paraphrased
+  effect: the whole essay gets 100 of 1,000, not zero
+  note: the same document also lists not writing the genre asked for among the reasons for a zero; the notice does not say where one
+    ends and the other begins
+- id: zero-outro-genero
+  kind: subjective
+  verification: VERIFIED
+  statement: the genre asked for is not the one written
+  source: official document, paraphrased
+  effect: zero
+- id: zero-preconceito
+  kind: subjective
+  verification: VERIFIED
+  statement: the text defends prejudice or discrimination against others
+  source: official document, paraphrased
+  effect: zero
+- id: zero-identificacao
+  kind: subjective
+  verification: VERIFIED
+  statement: any mark, drawing or element that identifies the candidate
+  source: official document, paraphrased
+  effect: zero
+- id: zero-linhas-papel
+  kind: objective
+  verification: VERIFIED
+  statement: 'paper exam: fewer than 15 lines, or more than 30'
+  source: official document, paraphrased
+  effect: zero
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'
+- id: zero-palavras-digital
+  kind: objective
+  verification: VERIFIED
+  statement: 'digital exam: from 150 to 450 words'
+  source: official document, paraphrased
+  check:
+    type: word_range
+    min: 150
+    max: 450
+  effect: zero
+  note: for the exam taken on a computer; the paper exam counts lines
+- id: zero-em-branco
+  kind: subjective
+  verification: VERIFIED
+  statement: the answer sheet is blank or the text is not on it
+  source: official document, paraphrased
+  effect: zero
+- id: zero-ilegivel
+  kind: subjective
+  verification: VERIFIED
+  statement: the handwriting cannot be read
+  source: official document, paraphrased
+  effect: zero
+- id: zero-espacamento
+  kind: subjective
+  verification: VERIFIED
+  statement: too much space between letters, words, lines, paragraphs or margins
+  source: official document, paraphrased
+  effect: zero
+- id: zero-nao-articulado
+  kind: subjective
+  verification: VERIFIED
+  statement: loose words, only numbers, or codes foreign to written Portuguese
+  source: official document, paraphrased
+  effect: zero
+- id: zero-a-lapis
+  kind: subjective
+  verification: VERIFIED
+  statement: written in pencil, or in ink that is neither blue nor black
+  source: official document, paraphrased
+  effect: zero
+- id: zero-anulacao-proposital
+  kind: subjective
+  verification: VERIFIED
+  statement: insults, jokes or an open refusal to write on the theme
+  source: official document, paraphrased
+  effect: zero
+- id: zero-copia
+  kind: subjective
+  verification: VERIFIED
+  statement: mostly copied from the exam, or from models published by others
+  source: official document, paraphrased
+  effect: zero
+- id: zero-igual-a-outra
+  kind: subjective
+  verification: VERIFIED
+  statement: the same as, or very much like, another essay of this or of another exam
+  source: official document, paraphrased
+  effect: zero

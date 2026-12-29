@@ -95,7 +95,7 @@ def evaluate(text: str, profile: dict, entries: tuple[dict, ...] | None = None) 
                 "source_verification": source["verification"]["status"]}
         for c in source["criteria"]:
             base = dict(cite, criterion=c["id"], kind=c["kind"], statement=c.get("statement"),
-                        criterion_verification=c["verification"], **{k: c[k] for k in ("effect", "note") if c.get(k)})
+                        criterion_verification=c["verification"], **{k: c[k] for k in ("effect", "note", "weight") if c.get(k)})
             if c.get("effect") == "zero":                       # an agent could not tell which of the two it was
                 base["effect_scope"] = "the whole text gets zero, not one criterion"
             # Evidence first, for every kind: an unverified criterion is not presented as applicable.
@@ -118,3 +118,47 @@ def evaluate(text: str, profile: dict, entries: tuple[dict, ...] | None = None) 
             "criteria": results, "counts": counts,
             "note": "objective checks only where source and criterion are verified enough; subjective criteria are "
                     "listed, never scored; no total or official grade is produced"}
+
+
+_NO_RULE = {
+    "NOT_FOUND": "Não há regra registrada para este tipo de documento. Isso não quer dizer que nenhuma vale: procure o documento oficial ou peça à pessoa.",
+    "NOT_APPLICABLE": "Não há regra registrada para esse ano.",
+    "UNKNOWN": "Não há edição registrada para essa data ou esse ano.",
+    "CONFLICTED": "Mais de uma edição vale nessa data. Pergunte à pessoa qual é a dela.",
+}
+
+
+def page(report: dict, entries: tuple[dict, ...]) -> str:
+    """v0.84: the report in one page for whoever reads the text; the JSON repeats the source in every criterion."""
+    found = report["resolution"]
+    by_id = {e["id"]: e for e in entries}
+    if not found.get("selected"):
+        out = [_NO_RULE.get(found["decision"], "A regra registrada não pode ser aplicada.") + " Não use a regra de outro ano nem responda de memória como se fosse a oficial."]
+        if found.get("destinations"):
+            out.append("Registradas só para estes destinos (--authority): " + "; ".join(found["destinations"]) + ".")
+        years = sorted({c["event_year"] for c in found.get("candidates", []) if c.get("event_year")})
+        if years:
+            out.append(f"Anos registrados: {standards._ranges(years)} (--event-year).")
+        return "\n".join(out)
+    out = []
+    for i in found["selected"]:
+        e = by_id[i]
+        out += [f"Vale: {e['title']} ({e['authority']}, edição {e['edition']}).", f"Documento oficial: {e['urls'].get('file') or e['urls']['official']}",
+                f"Sobre a edição: {e['validity'].get('note') or e['validity']['from']}"]
+    groups: dict[str, list[str]] = {}
+    for c in report["criteria"]:
+        effect = c.get("effect")
+        line = f"- {c['statement']}" + (f" (peso oficial: {c['weight']})" if c.get("weight") else "") + (f" [{effect}]" if effect and (effect != "zero" or c["status"] in ("MET", "NOT_MET")) else "") + (f" (nota: {c['note']})" if c.get("note") else "")
+        if c["status"] in ("MET", "NOT_MET"):
+            counted = "; ".join(f"{k}: {v}" for k, v in c["evidence"].items() if v not in (None, []))
+            groups.setdefault("Contado no texto, NÃO cumpre:" if c["status"] == "NOT_MET" else "Contado no texto, cumpre:", []).append(f"{line} ({counted})" if counted else line)
+        elif effect == "zero":
+            groups.setdefault("Dá zero na redação inteira, e só lendo se sabe:", []).append(line)
+        elif c["status"] == "NEEDS_JUDGMENT":
+            groups.setdefault("Outra consequência que o documento dá:" if effect else "O que se avalia lendo:", []).append(line)
+        else:
+            groups.setdefault("O programa não confere:", []).append(line)
+    for title in ("Contado no texto, NÃO cumpre:", "Dá zero na redação inteira, e só lendo se sabe:", "Outra consequência que o documento dá:", "O que se avalia lendo:", "O programa não confere:", "Contado no texto, cumpre:"):
+        if groups.get(title):
+            out += ["", title] + groups[title]
+    return "\n".join(out + ["", "Não dê nota nem estimativa de nota. O que não está nesta página o documento registrado não diz: não complete de memória."])

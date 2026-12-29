@@ -9,13 +9,25 @@ O VozNativa guarda as regras de algumas provas e universidades, cada uma lida no
 | Redação do Enem | `redacao-enem` | 2013, 2016 a 2020, 2022 a 2026 |
 | Redação do Encceja | `redacao-encceja-medio`, `redacao-encceja-fundamental` | 2026 |
 | Redação da Fuvest | `redacao-fuvest` | 2027 |
-| Redação da Unicamp (Comvest) | `redacao-unicamp` | diretrizes de 2025, ainda em uso na prova de 2027 |
+| Redação da Unicamp (Comvest) | `redacao-unicamp` | diretrizes de 2025, em uso na prova de 2027 |
+| Redação da Unesp (Vunesp) | `redacao-unesp` | 2024 a 2026 |
+| Redação da UERJ | `redacao-uerj` | 2025 a 2027 |
+| Redação da UFRGS | `redacao-ufrgs` | 2025 a 2027 |
+| Redação da UFSC | `redacao-ufsc` | 2026 e 2027 |
+| Redação da UnB (Cebraspe) | `redacao-unb` | 2027 |
+| Redação da UFMS | `redacao-ufms` | 2027 |
+| 2ª fase da OAB (FGV) | `prova-pratico-profissional-oab` | 46º a 48º Exame |
+| Prova discursiva do CPNU 2 (FGV) | `prova-discursiva-cpnu` | 2025 |
+| Prova discursiva da Polícia Legislativa da Câmara (Cebraspe) | `prova-discursiva-policia-legislativa` | 2026 |
+| Prova discursiva da Fundação Florestal (FCC) | `prova-discursiva-fundacao-florestal` | 2026 |
 | TCC, monografia, dissertação e tese | `tcc`, `monografia`, `dissertacao`, `tese` | UFMG 2025, UFPR 2024, UFRJ 2023, UFV 2026 |
 | Artigo para a revista Alfa (UNESP) | `artigo-cientifico` | página lida em 21/12/2026 |
 
-`voznativa standards list` mostra a lista completa, e `voznativa standards show <id>`, os critérios, o endereço oficial e o dia da leitura.
+`voznativa standards list --plain` mostra essa lista no terminal, e `voznativa standards show <id>`, os critérios, o endereço oficial e o dia da leitura.
 
-**O que falta:** as cartilhas do Enem de 2012, 2014, 2015 e 2021 não foram achadas no site do Inep, e de 1998 a 2011 não procurei documento próprio da redação. Para esses anos o programa responde que não tem a regra. Ele não usa a de outro ano.
+**O que falta:** as cartilhas do Enem de 2012, 2014, 2015 e 2021 não foram achadas no site do Inep, e de 1998 a 2011 não procurei documento próprio da redação. Para esses anos o programa responde que não tem a regra. Ele não usa a de outro ano. O manual da Unesp 2027 também falta: o servidor da Vunesp não aceita leitura automática, e o programa não contorna isso.
+
+**Concurso:** a regra é do edital de cada um. O Cebraspe e a FCC mudam a fórmula, os pesos e o número de linhas de um concurso para outro. As linhas da tabela valem só para o concurso citado.
 
 ## Cada ano com a sua regra
 
@@ -24,8 +36,12 @@ As regras mudam. Desrespeitar os direitos humanos zerava a redação em 2013 e e
 Por isso, diga o ano da prova:
 
 ```bash
-voznativa rubric redacao.txt --document-type redacao-enem --event-year 2019
+voznativa rubric redacao.txt --document-type redacao-enem --event-year 2019 --plain
 ```
+
+A página separa o que dá zero, o que tem outra consequência, o que se avalia lendo e o que o programa não consegue conferir. Sem `--plain`, sai o JSON completo.
+
+Nem toda prova zera pelo mesmo motivo. Fugir ao tema dá zero no Enem, na Unesp, na UnB e na UFSC. Na UFMS dá nota 100, de 1.000. A UFRGS não publica no edital uma lista de motivos para zero, e a UERJ não publica como corrige a redação.
 
 Para ver o que mudou de uma edição para outra:
 

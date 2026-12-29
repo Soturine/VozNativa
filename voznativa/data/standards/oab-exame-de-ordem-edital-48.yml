@@ -1,0 +1,107 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: oab-exame-de-ordem-edital-48
+authority: OAB
+series: oab-exame-de-ordem-segunda-fase
+category: edital
+title: 48º Exame de Ordem Unificado | Edital de Abertura
+urls:
+  official: https://oab.fgv.br/
+  file: https://oab.fgv.br/arq/651/579325_48%20eou.%20edital%20de%20abertura.%2021.09.2026.%20atualizado..pdf
+edition: 46 a 48
+published: '2026-09-21'
+validity:
+  from: '2026-01-26'
+  until: null
+  note: closing date of the file of the 48th exam, the one hashed; the notices of the 46th (2026-01-26) and of the 47th (2026-05-25)
+    were read too and say the same in these items
+applies_to:
+  document_types:
+  - prova-pratico-profissional-oab
+  event: oab
+  event_year: null
+  event_years:
+  - 2026
+  - 2027
+rights:
+  text: metadata_only
+  note: the document is not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: file
+  checked_at: '2026-12-29'
+  evidence: 'official files of three exams read and compared on 2026-12-29: worth, how to sign, order of the answers and reasons for
+    a zero'
+  sha256: f33b2e81ec447f86778348d6a9ded698bf0587f067f01056cd0d3234ee10b919
+criteria:
+- id: peca-profissional
+  kind: subjective
+  verification: VERIFIED
+  statement: the legal piece asked for by the case, with its right name and complete legal ground
+  source: official document, paraphrased
+  weight: 5
+  weight_official: true
+- id: quatro-questoes
+  kind: subjective
+  verification: VERIFIED
+  statement: four questions of 1.25 points each
+  source: official document, paraphrased
+- id: raciocinio-juridico
+  kind: subjective
+  verification: VERIFIED
+  statement: 'fits the problem, reasons in law, gives consistent grounds and shows professional technique: copying the articles of the
+    law without developing the reasoning earns nothing'
+  source: official document, paraphrased
+- id: dados-sem-inventar
+  kind: subjective
+  verification: VERIFIED
+  statement: every piece of data the law requires, written as the name followed by dots or XXX ('Data...', 'Município XXX'), and nothing
+    that the case does not give; missing data lose points
+  source: official document, paraphrased
+- id: nota-minima
+  kind: subjective
+  verification: VERIFIED
+  statement: 6 points of 10 to pass
+  source: official document, paraphrased
+- id: maximo-de-linhas
+  kind: objective
+  verification: VERIFIED
+  statement: at most 30 lines for each question; the piece, up to the length on the cover of the booklet; what goes beyond is not read
+  source: official document, paraphrased
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'
+- id: zero-peca-inadequada
+  kind: subjective
+  verification: VERIFIED
+  statement: a piece that does not fit the case, of the kind a judge would refuse at once, or an answer that does not match the situation
+  source: official document, paraphrased
+  effect: zero of the piece or of the question
+- id: zero-assinatura
+  kind: subjective
+  verification: VERIFIED
+  statement: a signature other than the word 'ADVOGADO...'
+  source: official document, paraphrased
+  effect: zero of that text
+- id: zero-sem-indicar-item
+  kind: subjective
+  verification: VERIFIED
+  statement: an answer that does not say which item (A, B, C) each part answers
+  source: official document, paraphrased
+  effect: zero of the question
+- id: zero-fora-de-ordem
+  kind: subjective
+  verification: VERIFIED
+  statement: 'the piece first and then the four questions in order, within the pages of each: out of order gets a zero'
+  source: official document, paraphrased
+  effect: zero
+- id: zero-em-branco-ou-ilegivel
+  kind: subjective
+  verification: VERIFIED
+  statement: no text, unreadable handwriting, or not in blue or black ballpoint pen
+  source: official document, paraphrased
+  effect: zero of the question
+- id: identificacao-anula
+  kind: subjective
+  verification: VERIFIED
+  statement: any mark that identifies the candidate outside the cover of the booklet
+  source: official document, paraphrased
+  effect: the exam is annulled and the candidate is out

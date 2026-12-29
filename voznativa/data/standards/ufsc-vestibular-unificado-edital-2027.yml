@@ -1,0 +1,101 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: ufsc-vestibular-unificado-edital-2027
+authority: UFSC
+series: ufsc-vestibular-redacao
+category: edital
+title: Vestibular Unificado UFSC/IFC 2027 | Edital nº 10/2026/Coperve, retificado
+urls:
+  official: https://vestibularunificado2027.ufsc.br/
+  file: https://vestibularunificado2027.ufsc.br/files/2026/09/Edital-Vestibular-2027-retificado.pdf
+edition: '2027'
+published: '2026-08-12'
+validity:
+  from: '2026-08-12'
+  until: null
+  note: date of the notice; the text read is the one corrected on 2026-09-16; it governs the exam of 2027, also for the federal institutes
+    named in the title
+applies_to:
+  document_types:
+  - redacao-ufsc
+  event: ufsc
+  event_year: 2027
+rights:
+  text: metadata_only
+  note: the document is not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: publication
+  checked_at: '2026-12-29'
+  evidence: 'official file read on 2026-12-29: four criteria, limit of the sheet and reasons for a zero'
+  sha256: 11172bb77301823503d38de35518be0e722f1ceb615620a563ced03fc7d7416b
+criteria:
+- id: tema-e-genero
+  kind: subjective
+  verification: VERIFIED
+  statement: keeps to the theme and to the genre chosen among those offered
+  source: official document, paraphrased
+  weight: 2.5
+  weight_official: true
+- id: variedade-padrao
+  kind: subjective
+  verification: VERIFIED
+  statement: written standard of the language
+  source: official document, paraphrased
+  weight: 2.5
+  weight_official: true
+- id: coerencia-e-coesao
+  kind: subjective
+  verification: VERIFIED
+  statement: coherence and cohesion
+  source: official document, paraphrased
+  weight: 2.5
+  weight_official: true
+- id: informacao-e-argumentos
+  kind: subjective
+  verification: VERIFIED
+  statement: information, and argument or narration according to what is asked
+  source: official document, paraphrased
+  weight: 2.5
+  weight_official: true
+- id: trinta-linhas
+  kind: objective
+  verification: VERIFIED
+  statement: only what is inside the 30 lines of the official sheet is read
+  source: official document, paraphrased
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'
+- id: caneta-e-legivel
+  kind: subjective
+  verification: VERIFIED
+  statement: 'in Portuguese, readable, with a pen: pencil and the draft sheet are not graded'
+  source: official document, paraphrased
+- id: zero-fuga-ao-tema
+  kind: subjective
+  verification: VERIFIED
+  statement: complete departure from the theme
+  source: official document, paraphrased
+  effect: zero
+- id: zero-plagio
+  kind: subjective
+  verification: VERIFIED
+  statement: the text is plagiarised
+  source: official document, paraphrased
+  effect: zero
+- id: zero-em-versos
+  kind: subjective
+  verification: VERIFIED
+  statement: the text is written in verse
+  source: official document, paraphrased
+  effect: zero
+- id: zero-identificacao
+  kind: subjective
+  verification: VERIFIED
+  statement: anything that identifies the candidate
+  source: official document, paraphrased
+  effect: zero
+- id: zero-simbolos-desenhos
+  kind: subjective
+  verification: VERIFIED
+  statement: symbols and drawings
+  source: official document, paraphrased
+  effect: zero

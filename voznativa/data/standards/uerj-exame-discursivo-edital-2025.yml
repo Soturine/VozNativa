@@ -1,0 +1,70 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: uerj-exame-discursivo-edital-2025
+authority: UERJ
+series: uerj-vestibular-redacao
+category: edital
+title: Vestibular Estadual 2025 | Exame Discursivo | Edital
+urls:
+  official: https://www.vestibular.uerj.br/?page_id=14830
+  file: https://www.vestibular.uerj.br/anexos/253/Manual_2fase_2025_Edital.pdf
+edition: '2025'
+published: '2024-10-18'
+validity:
+  from: '2024-10-18'
+  until: '2025-10-12'
+  note: closing date of the official file; it governs the state entrance exam of 2025
+applies_to:
+  document_types:
+  - redacao-uerj
+  event: uerj
+  event_year: 2025
+rights:
+  text: metadata_only
+  note: the document is not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: file
+  checked_at: '2026-12-29'
+  evidence: 'official file read on 2026-12-29: worth of the essay and reasons for a zero'
+  sha256: 590676d43ec7542a1d9590c75a366a28dd7de20037e04604946a16eb09a79a60
+criteria:
+- id: vale-vinte-pontos
+  kind: subjective
+  verification: VERIFIED
+  statement: one of the three written exams, worth 20 points, for every course
+  source: official document, paraphrased
+- id: sem-consulta-aos-livros
+  kind: subjective
+  verification: VERIFIED
+  statement: the books of literature set for the essay cannot be consulted during the exam
+  source: official document, paraphrased
+- id: zero-a-lapis
+  kind: subjective
+  verification: VERIFIED
+  statement: written in pencil
+  source: official document, paraphrased
+  effect: zero
+- id: zero-local-inadequado
+  kind: subjective
+  verification: VERIFIED
+  statement: written outside the space meant for it
+  source: official document, paraphrased
+  effect: zero
+- id: zero-identificacao
+  kind: subjective
+  verification: VERIFIED
+  statement: anything the candidate writes that identifies them
+  source: official document, paraphrased
+  effect: zero
+- id: zero-elimina
+  kind: subjective
+  verification: VERIFIED
+  statement: a zero in any of the three written exams puts the candidate out
+  source: official document, paraphrased
+  effect: eliminated
+- id: criterios-de-correcao-nao-publicados
+  kind: subjective
+  verification: VERIFIED
+  statement: the notice does not say how the essay is graded nor how many lines it must have
+  source: official document, paraphrased
