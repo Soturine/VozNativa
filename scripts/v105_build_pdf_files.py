@@ -5,9 +5,9 @@ records already used for Word; the first ``.pdf`` of each record, up to 40 files
 """
 from __future__ import annotations
 
+import http.client
 import json
 import sys
-import urllib.error
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,7 +44,7 @@ def main() -> int:
             if not path.exists():
                 try:
                     path.write_bytes(_get(file["links"]["self"]))
-                except urllib.error.HTTPError:
+                except (OSError, http.client.HTTPException):          # refused, or cut in the middle
                     late += 1
                     continue
             try:

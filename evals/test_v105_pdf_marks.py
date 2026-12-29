@@ -71,6 +71,26 @@ class Marks(unittest.TestCase):
         self.assertEqual((code, json.loads(said)["pages_annotated"], json.loads(said)["highlights"]), (0, [1, 3], 1))
         self.assertEqual(self.marks(3)[0]["/T"], "Banca")
 
+    def test_the_lock_of_the_owner_is_not_taken_off(self):
+        writer = pypdf.PdfWriter(clone_from=str(self.source))
+        writer.encrypt("", "dono", algorithm="RC4-128", permissions_flag=pypdf.constants.UserAccessPermissions(4))
+        locked = self.folder / "protegido.pdf"
+        writer.write(str(locked))
+        for note in ({"page": 1, "text": "x"}, {"page": 3, "quote": "Os barco", "text": "x"}):
+            with self.assertRaisesRegex(ValueError, "protected by its owner"):
+                pdf.annotate(locked, [note], self.copy)
+        self.assertFalse(self.copy.exists())
+        self.assertIn("pg3-p0", documents.listing(locked))
+
+    def test_a_signed_file_is_said(self):
+        from pypdf.generic import DictionaryObject, NameObject, NumberObject
+        self.assertNotIn("signature", pdf.annotate(self.source, [{"page": 1, "text": "x"}], self.copy))
+        writer = pypdf.PdfWriter(clone_from=str(self.source))
+        writer._root_object[NameObject("/AcroForm")] = DictionaryObject({NameObject("/SigFlags"): NumberObject(3)})
+        signed = self.folder / "assinado.pdf"
+        writer.write(str(signed))
+        self.assertIn("no longer valid", pdf.annotate(signed, [{"page": 1, "text": "x"}], self.folder / "outro.pdf")["signature"])
+
     def test_the_short_list(self):
         page = documents.listing(self.source, warnings=True)
         self.assertIn("O número depois de pg é a página.", page)

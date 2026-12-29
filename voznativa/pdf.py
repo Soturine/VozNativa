@@ -246,6 +246,9 @@ def annotate(source: str | Path, notes: list[dict], output: str | Path, overwrit
         raise ValueError(f"{output.name} already exists")
     source_sha = hashlib.sha256(source.read_bytes()).hexdigest()
     reader = pypdf.PdfReader(str(source))
+    if reader.is_encrypted:                                     # v0.105: the copy would come out without what the owner locked
+        raise ValueError(f"{source.name} is protected by its owner (password or restrictions), and a copy would lose the protection: nothing was written. "
+                         "Give the comments in a report, or ask the owner for a file without protection")
     writer = pypdf.PdfWriter(clone_from=reader)
     by_page: dict[int, list[str]] = {}
     quoted = [note for note in notes if note.get("quote")]
@@ -279,7 +282,12 @@ def annotate(source: str | Path, notes: list[dict], output: str | Path, overwrit
         tmp.unlink(missing_ok=True)
         raise
     return {"output": output.name, "pages_annotated": sorted({*by_page, *(m[0] for m in marks)}), "notes": len(notes), "highlights": len(marks),
-            "source_sha256": source_sha}
+            "source_sha256": source_sha} | ({"signature": "the original is signed; in the copy with comments the signature is no longer valid"} if _signed(reader) else {})
+
+
+def _signed(reader) -> bool:
+    form = reader.trailer["/Root"].get("/AcroForm")
+    return bool(form is not None and int(form.get_object().get("/SigFlags", 0)) & 1)
 
 
 def _marks(source: Path, notes: list[dict], count: int) -> list[tuple[int, list[tuple], str]]:
