@@ -41,3 +41,27 @@ Se o critério 1, 2 ou 3 falhar com cópia estragada, a mudança não sai.
 
 - Trocar uma letra é a correção mais simples. Reescrever a frase toda em volta de uma citação vai ser recusado mais vezes.
 - O texto do Zenodo mostra arquivos de muitos programas, mas não todos.
+
+## Resultado
+
+**Passou nos quatro critérios.**
+
+| Critério | Resultado |
+|---|---|
+| 1. Sorteio | 3.000 parágrafos, nenhum caso errado |
+| 2. Word | o Word 16 abriu a cópia sem reparo, com as duas palavras corrigidas e o resto igual |
+| 3. Arquivos públicos | 40 arquivos; 1.198 de 1.208 mudanças entregues, nenhuma com algo além da palavra trocada; 10 recusas (0,8%); nenhum erro |
+| 4. Suíte | passa |
+
+**As 10 recusas** eram todas de uma letra dentro do endereço de um link, que não deve mudar mesmo.
+
+**Conferido por fora.** O número de erros vinha da própria ferramenta. Um segundo programa, que não usa a conferência dela, comparou os arquivos com outro sorteio: nos 31 que têm parágrafo com formatação, 1.198 edições mudaram 1.198 letras, o XML sem o texto ficou igual e nenhuma outra parte do arquivo mudou.
+
+**Quanto do texto pode ser corrigido**, em palavras de parágrafos com 8 ou mais:
+
+| | Antes | Agora |
+|---|---:|---:|
+| 40 arquivos do Zenodo | 159.441 de 216.475 (74%) | 210.150 (97%) |
+| dois trabalhos acadêmicos com muitas notas e citações | 20% | 97% |
+
+O ganho depende do documento. Em texto quase sem formatação ele é pequeno.

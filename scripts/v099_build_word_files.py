@@ -38,7 +38,7 @@ def _get(url: str) -> bytes:
 
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
-    kept, seen, refused, page = [], 0, 0, 1
+    kept, seen, refused, late, page = [], 0, 0, 0, 1
     while len(kept) < WANTED and page < 30:
         for record in json.loads(_get(f"{SEARCH}&page={page}"))["hits"]["hits"]:
             if len(kept) == WANTED:
@@ -53,7 +53,7 @@ def main() -> int:
                 try:
                     path.write_bytes(_get(file["links"]["self"]))
                 except urllib.error.HTTPError:
-                    refused += 1
+                    late += 1
                     continue
             try:
                 docx.extract(path)
@@ -65,9 +65,9 @@ def main() -> int:
     out = ROOT / "evals" / "v099" / "WORD_FILES_MANIFEST.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"kind": "voznativa.corpus_manifest", "source": "zenodo-docx-por", "license": "CC-BY-4.0", "role": "unread_until_the_plan",
-                               "attribution": "the authors of each record, https://zenodo.org", "selection": {"rule": "scripts/v099_build_word_files.py", "kept": len(kept), "not_opened": refused}, "items": kept},
+                               "attribution": "the authors of each record, https://zenodo.org", "selection": {"rule": "scripts/v099_build_word_files.py", "kept": len(kept), "not_opened": refused, "not_downloaded": late}, "items": kept},
                               ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(json.dumps({"with_the_licence": seen, "kept": len(kept), "not_opened": refused, "pages": page - 1}))
+    print(json.dumps({"with_the_licence": seen, "kept": len(kept), "not_opened": refused, "not_downloaded": late, "pages": page - 1}))
     return 0
 
 
