@@ -62,7 +62,7 @@ Em nenhum deles ela muda sozinha um fato, uma causa, uma intenção ou um compro
 - **Só usa palavra regional com prova.** Um atlas com fonte, lugar e período diz onde "macaxeira" está atestada; sem registro, ela se abstém.
 - **Respeita grafia antiga.** "Pharmacia" num texto de 1920 não é erro. Antes de corrigir, a Skill consulta como se escrevia na época. Se a reescrita atualizar a grafia, você recebe a lista do que mudou.
 - **Divide documentos longos** em partes. Código e tabelas nunca vão para o modelo, e o documento inteiro é conferido no fim.
-- **Lê e reescreve Word** numa cópia, sem gravar no original, com controle de alterações se você quiser aceitar ou recusar cada mudança.
+- **Lê e reescreve Word** numa cópia, sem gravar no original, com controle de alterações se você quiser aceitar ou recusar cada mudança, e comentários em cima das palavras.
 - **Lê PDF como quem o escreveu**: junta o parágrafo que a página cortou e deixa de fora cabeçalho, número de linha e tabela. Também comenta uma cópia, com o destaque em cima das palavras.
 - **Acha caracteres escondidos**: espaço invisível, letra de outro alfabeto, marca de direção.
 - **Explica o que fez** num relatório local com o antes, o depois e o motivo de cada mudança.
@@ -126,7 +126,7 @@ Servidor local, juiz independente e configuração: [guia de provedores](docs/gu
 | `diagnose` | erros, contradições e escolhas legítimas do original |
 | `profile` | perfil de voz a partir de amostras |
 | `atlas` | variação regional e histórica com fonte |
-| `docx` | Word: extrair, reescrever numa cópia, conferir |
+| `docx` | Word: extrair, corrigir ou comentar uma cópia, conferir |
 | `pdf` | PDF: extrair o texto por página, lista curta com os avisos, comentários em cima das palavras numa cópia |
 | `integrity` | caracteres invisíveis e trocados |
 
@@ -235,7 +235,7 @@ Cada versão fixa o plano e os critérios antes da mudança e é testada **uma v
 
 São mais de 2.000 testes, conferidos em Linux e Windows com Python 3.11, 3.12 e 3.13. Toda correção entra com um teste que falhava antes dela.
 
-Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto. Isso mostra que o código faz o que promete, não que leitores preferem o resultado. O estado de cada promessa está na [matriz](docs/releases/v0.105/PROMISE_MATRIX.md).
+Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto. Isso mostra que o código faz o que promete, não que leitores preferem o resultado. O estado de cada promessa está na [matriz](docs/releases/v0.106/PROMISE_MATRIX.md).
 
 ## Limites
 
@@ -248,7 +248,7 @@ Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto
 - **Não remove marca d'água estatística** nem diz que um texto não tem.
 - **PDF** não tem OCR nem edição de layout. **Word** cobre o texto do corpo, também em volta de itálico, notas e citações, e as notas de rodapé; a citação, a chamada da nota e as revisões ficam intactas. Parágrafo com tabulação, imagem ou equação não muda.
 
-**Estado:** `0.105.0rc1`, candidata a versão final. A última estável é a `0.10.0`. Para a 1.0 faltam duas coisas que código não resolve: [revisão humana cega](docs/releases/v0.62/HUMAN_REVIEW.md) e um conjunto de teste escrito por alguém de fora.
+**Estado:** `0.106.0rc1`, candidata a versão final. A última estável é a `0.10.0`. Para a 1.0 faltam duas coisas que código não resolve: [revisão humana cega](docs/releases/v0.62/HUMAN_REVIEW.md) e um conjunto de teste escrito por alguém de fora.
 
 ## Contribuir
 

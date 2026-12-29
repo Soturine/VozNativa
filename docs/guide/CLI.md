@@ -566,14 +566,16 @@ options:
 ## `voznativa docx`
 
 ```text
-usage: voznativa docx [-h] {extract,apply,check} ...
+usage: voznativa docx [-h] {extract,apply,comment,check} ...
 
 positional arguments:
-  {extract,apply,check}
+  {extract,apply,comment,check}
     extract             intermediate representation: paragraphs, types, editable, open to a
                         correction in place, or protected (why)
     apply               write a NEW file with the edited paragraphs; a change to a protected piece
                         is refused
+    comment             write a NEW file with comments over the quoted words; the text stays as it
+                        is
     check               integrity of a copy: parts, bytes outside document.xml, protected
                         paragraphs
 
@@ -584,7 +586,7 @@ options:
 ### `voznativa docx apply`
 
 ```text
-usage: voznativa docx apply [-h] --out OUT [--track] [--author AUTHOR] file edits
+usage: voznativa docx apply [-h] --out OUT [--track] [--author AUTHOR] [--comments FILE] file edits
 
 positional arguments:
   file
@@ -595,7 +597,9 @@ options:
   -h, --help       show this help message and exit
   --out OUT        new .docx (must not be the original nor exist)
   --track          Word: write the changes as tracked changes, to accept or refuse one by one
-  --author AUTHOR  with --track: the name shown beside each change (default: VozNativa)
+  --author AUTHOR  the name shown beside each tracked change and comment (default: VozNativa)
+  --comments FILE  also put comments over words of the corrected text: JSON {"p3": [["words as
+                   they are", "the comment"]]}
 ```
 
 ### `voznativa docx check`
@@ -609,6 +613,22 @@ positional arguments:
 
 options:
   -h, --help  show this help message and exit
+```
+
+### `voznativa docx comment`
+
+```text
+usage: voznativa docx comment [-h] --out OUT [--author AUTHOR] file notes
+
+positional arguments:
+  file
+  notes            JSON {"p3": [["words as they are", "the comment"], ...], "p4": "a comment on
+                   the whole paragraph"}
+
+options:
+  -h, --help       show this help message and exit
+  --out OUT        new .docx (must not be the original nor exist)
+  --author AUTHOR  the name shown in each comment (default: VozNativa)
 ```
 
 ### `voznativa docx extract`
@@ -1272,7 +1292,7 @@ options:
   --docx-out DOCX_OUT   with a .docx input: the new .docx to write (the original is never written;
                         protected paragraphs never reach the model)
   --track               Word: write the changes as tracked changes, to accept or refuse one by one
-  --author AUTHOR       with --track: the name shown beside each change (default: VozNativa)
+  --author AUTHOR       the name shown beside each tracked change and comment (default: VozNativa)
   --dry-run             show the plan, units, call budget and effective configuration; start no
                         provider
   --mode {PRESERVE,REVIEW,PROOFREAD,POLISH,ADAPT}
