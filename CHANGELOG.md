@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.88.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.88/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `diagnose` offers the accent that is missing in a word that also exists without it, when the word before settles it: "no inicio", "um diretório especifico", "não ha" (new type `accent_in_context`).
+- New suggestions for "e esta funcionando", "o problema e que" (new type `e_is`), "todos os campos tem" and "se alguém poder" (new type `future_subjunctive`).
+
+### Measured
+- New text, from a Portuguese programming forum: 162 of the 164 findings that were read are right.
+- Slips of seven kinds searched for in that text: 804 of 1,044 pointed at, 203 before. Same speed.
+- No form fails `compare`, in 2,385.
+
+### Changed
+- "O problema e que" failed twice in 0.87. It is back only at the start of a clause, after a short list of nouns.
+
+### Known limits
+- Revised text was only read in pages the project already knew.
+- A foreign name with a doubled letter, such as "puppeteer", still counts as old spelling and silences the new suggestions near it.
+
 ## 0.87.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.87/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

@@ -313,6 +313,11 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.88.0 — release candidate `0.88.0rc1` (`docs/releases/v0.88/`): o que se escreve com pressa: "no inicio", "e esta funcionando", "o problema e que", "se alguém poder"
+- [x] sugestão para "no inicio", "não ha", "e esta funcionando", "o problema e que" e "se alguém poder"
+- [x] descuidos de quem escreve com pressa que o programa aponta: de 203 para 804 em 1.044
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.87.0 — release candidate `0.87.0rc1` (`docs/releases/v0.87/`): descuidos comuns que passavam sem aviso: "tornou se", "não existe provas", "ontem a tarde", "as bases foram feita"
 - [x] sugestão para "tornou se", "não existe provas", "ontem a tarde", "foram feita", "envez" e "proceço"
 - [x] descuidos plantados que o programa aponta: de 754 para 861 em 1.379

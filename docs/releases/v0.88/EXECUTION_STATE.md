@@ -1,0 +1,89 @@
+# v0.88: fila de execução
+
+> **Documento de retomada (HANDOFF).** Este é o único estado durável da rodada. Para continuar:
+>
+> 1. `git fetch origin`;
+> 2. `git switch evolution/v0.88`;
+> 3. confirmar que o `git status` está limpo;
+> 4. ler "Onde parou" e a "Fila", e retomar o primeiro item em andamento ou `READY`, sem repetir nenhum item `DONE`.
+>
+> A rodada parte da [v0.87](../v0.87/EXECUTION_STATE.md). A evidência bruta fica fora do Git, como manda a [política de evidência](../v0.14/EVIDENCE_POLICY.md).
+
+## Identidade da rodada
+
+| Item | Valor |
+|---|---|
+| Pedido | mandato do mantenedor de 28/12/2026: seguir versão a versão, sem perguntar, com mudanças medidas |
+| Alvo | o que se escreve com pressa: "no inicio", "e esta funcionando", "o problema e que", "se alguém poder" |
+| Base | `main` em `b0d6708` |
+| Branch | `evolution/v0.88` |
+| Autorizado | branch, PR, CI manual final, merge e push na `main`, tag e pre-release; apagar as branches e as worktrees desta rodada; abrir a rodada seguinte sem perguntar |
+| Não autorizado | PyPI, force push, reescrita de histórico, 1.0 estável sem revisão humana cega e holdout independente, API paga, outros repositórios, publicar qualquer dado dos documentos privados |
+
+## Onde parou (29/12/2026)
+
+Os critérios passaram na primeira conferência ([resultado](PLAN.md#resultado-passou)). **Próximo passo:** a qualificação final (E1).
+
+## Estados
+
+Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
+
+## Fila
+
+| ID | Pri. | Item | Estado | Evidência / retomada |
+|---|---|---|---|---|
+| N60 | P1 | descuidos de quem escreve com pressa | DONE: 804 de 1.044 casos apontados em texto novo, contra 203; 162 de 164 achados lidos certos | [AUDIT.md](AUDIT.md) |
+| N61 | P1 | "e" por "é" fora de "o problema e que", "as casas bonita", seção por sessão, "eles foram declaradas" | READY, com os textos do fórum | [AUDIT.md](AUDIT.md#limites) |
+| N62 | P2 | nome estrangeiro com letra dobrada ("puppeteer") conta como grafia antiga e cala sugestões | READY | [AUDIT.md](AUDIT.md#limites) |
+| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| N57 | P1 | descuidos comuns que o `diagnose` não apontava | DONE: 861 de 1.379 plantados, contra 754; 207 de 211 achados certos em texto novo | [AUDIT.md](../v0.87/AUDIT.md) |
+| N58 | P2 | "em 1991 eles foi" e ", mais acabou": reprovaram duas vezes ("o problema e que" voltou na v0.88) | READY, com ideia nova | [PLAN.md](../v0.87/PLAN.md) |
+| N53 | P2 | a página de regras em português | DONE | [AUDIT.md](../v0.86/AUDIT.md) |
+| N55 | P2 | Enem 1998 a 2012, 2014, 2015 e 2021 | DONE: 18 edições; no Enem antigo, 16 de 16 respostas certas com a Skill, 12 sem ela | [PLAN.md](../v0.86/PLAN.md#resultado-passou) |
+| N56 | P2 | Unesp 2027, edital regular do Enem 2010 e cartilha de 2021 | BLOCKED (fonte) | [AUDIT.md](../v0.86/AUDIT.md#limites) |
+| N54 | P1 | arquivo com 100 mil linhas em branco, ou uma palavra de 200 mil letras, trava o programa | DONE: o pior caso leva uns 20 segundos | [PLAN.md](../v0.85/PLAN.md#resultado-passou) |
+| N50 | P1 | Vunesp, UERJ, UFRGS, UFSC, UnB, UFMS, OAB e concursos | DONE: 30 de 30 respostas certas com a Skill, 14 sem ela e com web | [PLAN.md](../v0.84/PLAN.md#resultado-passou) |
+| N52 | P1 | resumo certo reprovado: 38% de 779, por leitura errada de datas, nomes, negrito e frases reescritas | DONE: 273 para 133 de 773 em textos novos; o agente deixa 1 erro em 153, contra 3 | [PLAN.md](../v0.83/PLAN.md#resultado-passou) |
+| N12 | P2 | explicação em tópicos sempre reprova | DONE: hoje 63 de 505 textos em tópicos reprovam (12%), menos que os outros | [PLAN.md](../v0.83/PLAN.md) |
+| N51 | P1 | "acusado" que vira "culpado"; no resumo, a suspeita contada como fato | DONE: a troca reprova, e o agente recebe a lista das suspeitas; 4 deixadas como fato em 154, contra 12 | [PLAN.md](../v0.82/PLAN.md#resultado-da-segunda-conferência) |
+| N48 | P1 | regras de prova por ano (Enem desde 2013, Encceja, Fuvest, Unicamp) e manuais de universidade | DONE: registradas; 17 de 18 respostas certas com a Skill, 8 sem ela | [AUDIT.md](../v0.81/AUDIT.md) |
+| N49 | P2 | a Skill chamada por quem só pergunta sobre a prova | duas descrições reprovaram nos pedidos apressados | [PLAN.md](../v0.81/PLAN.md#resultado-a-segunda-descrição-também-reprovou) |
+| N47 | P1 | resumo reprovado só pela conta de "não", "pode" e "deve" | DONE: vira pergunta para quem lê; 103 de 104 afirmações viradas consertadas, como antes, e metade das mudanças em resumo certo | [PLAN.md](../v0.80/PLAN.md#segunda-conferência-passou) |
+| N46 | P1 | avisos falsos em textos inteiros: baixar de 12,6% para 8% ou menos, medido em textos novos | reprovou duas vezes: 12,8% e 9,1%; causas corrigidas, sem promessa de taxa | [v0.79](../v0.79/PLAN.md#resultado-da-segunda-leitura-reprovou) |
+| N45 | P1 | uma frase sozinha sem acento; "as 8h", "por ai", "segue os arquivos" | DONE: o acento como nota, o resto como sugestão; "agente vai" e "esta tudo certo" falharam e ficaram fora | [v0.78](../v0.78/PLAN.md) |
+| N44 | P1 | "não sei porque", "a cidade que eu moro", "os mesmo critérios", "pode vim", "cuja foi premiada", "a muito tempo" | DONE, como sugestão | [v0.77](../v0.77/PLAN.md) |
+| N43 | P1 | avisos falsos em textos inteiros publicados, medidos de novo | DONE: 12,6%, acima do limite de 8%; medido de novo na v0.79 (N46) | [v0.76](../v0.76/PLAN.md) |
+| N42 | P1 | "sua mensagens", "embora ele é", "bastante pessoas", "as milhares", "estou aqui a quatro anos", "juíz" | DONE, como sugestão | [v0.75](../v0.75/PLAN.md) |
+| N41 | P1 | a crase que falta antes de nome no singular, "há 20 km", "tão pouco" por "tampouco", "foi entregado" | DONE, como sugestão | [v0.74](../v0.74/PLAN.md) |
+| N40 | P1 | o `compare` não vê a troca pelo oposto: "a favor" por "contra", "culpado" por "inocente"; 41 de 84 trocas passavam sem aviso | DONE para os pares da lista (89% das trocas plantadas) | [v0.73](../v0.73/PLAN.md#a-conferência) |
+| N39 | P1 | "casos onde", "foi eu que", "que você gosta", "meia escura", "mal educado", "prefiro… do que" | DONE, como sugestão; a forma de "preferir" falhou duas vezes e ficou fora | [v0.72](../v0.72/PLAN.md) |
+| N38 | P1 | avisos falsos em texto que alguém já revisou | DONE: medidos e reduzidos, de 17% para 8,4%; o limite de 8% não foi alcançado | [v0.71](../v0.71/PLAN.md#resultado-da-segunda-conferência-reprovou-por-pouco) |
+| N36 | P1 | "segunda feira", "recém nascido", "auto-estima", "dia-a-dia" | DONE, como sugestão | [v0.70](../v0.70/PLAN.md) |
+| N37 | P1 | "não encontrei-o", "que tornou-se", "proporam", "eles quer", "a turma saíram", "vende-se ovos", "o dono da padaria, chegou" | DONE, como sugestão, menos "a turma saíram", "vende-se ovos" e "mais melhor", que falharam duas vezes e ficaram fora | [v0.70](../v0.70/PLAN.md) |
+| N35 | P1 | "bom censo", "a medida que", "devem haver", "falta dois dias", "dois pão" | DONE, como sugestão | [v0.68](../v0.68/PLAN.md) |
+| N34 | P1 | "a policia chegou", "voce", "votacao"; "excessão", "atravez" | DONE, como sugestão | [v0.69](../v0.69/PLAN.md) |
+| N18 | P1 | número do original no lugar de outro, placar inclusive, passa sem aviso | DONE | [v0.61](../v0.61/PLAN.md) |
+| N33 | P1 | "se ele propor", "tinha chego", "tratam-se de", "cujo o", "ela têm", "das 8h as 18h", "mandato de prisão" e outras formas de livro escolar | DONE, como sugestão | [v0.66](../v0.66/PLAN.md) |
+| N31 | P1 | "esta sendo", "mais ele não veio", "não e verdade", "tem haver com", "trás resultados", "os documentos está"; "tem" por "têm" com o sujeito longe | DONE, como sugestão | [v0.65](../v0.65/PLAN.md#resultado-da-segunda-tentativa-oito-tipos-passaram-um-saiu) |
+| N32 | P2 | "foram realizado", "foi feita duas reuniões": o particípio sem o plural | DONE, como sugestão | [v0.66](../v0.66/PLAN.md) |
+| N30 | P1 | "ainda sim", "existe a séculos", "graças as", "os alunos tem", "pelo metais", "destaca-se as obras", "foi realizado a venda", "de das" | DONE, como sugestão | [v0.64](../v0.64/PLAN.md#resultado-da-segunda-tentativa-passou) |
+| N28 | P1 | texto reprovado por um valor que o original tem, escrito de outro jeito | DONE | [v0.63](../v0.63/PLAN.md#resultado-da-segunda-tentativa-passou) |
+| N29 | P2 | o mesmo com nome ou citação: "Moscou" para "Moscow", fala traduzida, "ONGs" para "organizações" | tentado e recusado: libera poucos textos, e metade dos órgãos trocados deixaria de reprovar | [PLAN.md](../v0.63/PLAN.md#o-que-foi-medido-e-recusado) |
+| N20 | P1 | troca entre pessoas do próprio original passa sem pergunta | DONE para pessoas (61% apontadas) | [v0.62](../v0.62/PLAN.md) |
+| N27 | P1 | num resumo pedido, a página pergunta pelo que saiu com a frase cortada | DONE | [v0.59](../v0.59/PLAN.md) |
+| N24 | P1 | "E. coli", "D. João", "et al. (2016)": a frase seguia e o programa a cortava | DONE | [v0.58](../v0.58/PLAN.md) |
+| N4 | P1 | `role_or_order_swapped` acusa troca de lado sem troca | DONE | [v0.58](../v0.58/PLAN.md) |
+| N26 | P2 | "uma vez definida as rotas": o particípio que não concorda | falhou duas vezes; fora do programa | [v0.57](../v0.57/PLAN.md) |
+| H1b | P1 | pacote da revisão cega com 30 pares ou mais | DONE: 36 pares | [HUMAN_REVIEW.md](../v0.62/HUMAN_REVIEW.md) |
+| N16 | P1 | causa inventada pelo resumo só vira pergunta | tentado e recusado como falha; continua pergunta | [v0.54](../v0.54/PLAN.md#o-que-foi-medido-e-recusado) |
+| N15 | P2 | com corte pedido, alegação que vira fato | fechado pelo N51 | [PLAN.md](../v0.82/PLAN.md) |
+| D2 | — | `compare` de `deadd4c` | não adotado | recomendação da v0.39 mantida |
+| H1 | — | revisão humana cega | BLOCKED (pessoas) | [HUMAN_REVIEW.md](../v0.62/HUMAN_REVIEW.md) |
+| H2 | — | holdout independente | BLOCKED (pessoas) | herdado |
+| H3 | P2 | conversa, DF e vocabulário de 1932 a 1993 | BLOCKED (fonte) | [SOURCES](../v0.54/SOURCES.md) |
+
+## Log
+
+- 29/12/2026: rodada aberta a partir de `main` em `b0d6708`.
+- 29/12/2026: conferência em texto de fórum: 164 achados lidos, dois errados; três achados antigos sumiam e voltaram.
+- 29/12/2026: CI manual [#210](https://github.com/Soturine/VozNativa/actions/runs/52481322435) sobre `775e249`: 8 de 8. Suíte local: 2.563 passaram, 4 puladas, nenhuma falha.
