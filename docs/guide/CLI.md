@@ -618,7 +618,8 @@ positional arguments:
 options:
   -h, --help     show this help message and exit
   --out OUT      write the JSON here instead of printing it
-  --other-parts  also read (never edit) the text of headers, footers, notes and comments
+  --other-parts  also give the text of footnotes and endnotes, open to correction, and of headers,
+                 footers and comments, read only
 ```
 
 ## `voznativa drift`

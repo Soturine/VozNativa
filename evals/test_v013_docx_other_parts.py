@@ -6,7 +6,7 @@ carry the exception a sentence depends on, a header the institution's name. ``ex
 with its part and kind, never the comment's author. Coverage then marks those parts as read (read-only), so
 ``text_complete`` stops being false because of them. Without the option the output is the v0.12 one (D6).
 The parts stay byte-identical in any copy: an id of ``other_parts`` cannot be edited, and an edited extract
-that changes their text is refused instead of silently dropped. Fixtures are synthetic (test_v012_documents).
+that changes their text is refused instead of silently dropped. v0.101: footnotes and endnotes are the exception. Fixtures are synthetic (test_v012_documents).
 """
 import contextlib
 import hashlib
@@ -44,7 +44,7 @@ class ReadOnlyParts(Fixture):
         by_kind = {}
         for e in ir["other_parts"]:
             by_kind.setdefault(e["kind"], []).append(e["text"])
-            self.assertFalse(e["editable"])
+            self.assertEqual(bool(e["editable"] or e.get("in_place")), e["kind"] == "footnote", "v0.101: the text of a note may be corrected")
             self.assertTrue(e["id"].startswith(e["part"].removeprefix("word/").removesuffix(".xml") + ":"))
         self.assertEqual(by_kind, {"comment": ["Conferir com a tesouraria."], "footer": ["Rodapé da cooperativa"],
                                    "footnote": ["Nota sobre a doação de sementes."],
@@ -54,7 +54,7 @@ class ReadOnlyParts(Fixture):
     def test_coverage_marks_the_parts_read_only(self):
         cov = docx.extract(self.rich(), other_parts=True)["coverage"]
         others = [p for p in cov["parts"] if p["part"] != "word/document.xml"]
-        self.assertTrue(others and all(p["read"] and p["read_only"] for p in others))
+        self.assertTrue(others and all(p["read"] and p["read_only"] == (p["kind"] != "footnote") for p in others))
         self.assertFalse(any("word/" in n for n in cov["not_read"]))
         # the tracked deletion is still out of reach, so the text is still not complete
         self.assertFalse(cov["text_complete"])

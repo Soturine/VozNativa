@@ -575,13 +575,15 @@ def cmd_docx(args):
             fresh = docx.extract(args.file, other_parts="other_parts" in edits)
             # integral round (CP3): headers, footers, notes and comments are read only; a change there is
             # refused, never dropped in silence
-            was = {e["id"]: e["text"] for e in fresh.get("other_parts", [])}
-            changed = sorted(e["id"] for e in edits.get("other_parts") or [] if was.get(e.get("id")) != e.get("text"))
+            was = {e["id"]: e for e in fresh.get("other_parts", [])}
+            asked = {e.get("id"): e.get("text") for e in edits.get("other_parts") or [] if was.get(e.get("id"), {}).get("text") != e.get("text")}
+            notes = {pid: text for pid, text in asked.items() if pid in was and (was[pid]["editable"] or was[pid].get("in_place"))}       # v0.101
+            changed = sorted(str(pid) for pid in asked if pid not in notes)
             if changed:
-                raise docx.DocxError(f"read-only part(s) changed: {', '.join(changed)}; headers, footers, notes and "
+                raise docx.DocxError(f"read-only part(s) changed: {', '.join(changed)}; headers, footers and "
                                      "comments are not edited (suggest the change in the review report instead)")
             base = {e["id"]: e["text"] for e in fresh["elements"]}
-            edits = {e["id"]: e["text"] for e in edits["elements"] if e["text"] != base.get(e["id"])}
+            edits = {e["id"]: e["text"] for e in edits["elements"] if e["text"] != base.get(e["id"])} | notes
         written = docx.apply(args.file, edits, args.out)
         written["check"] = docx.check(args.file, args.out, allowed=written["edited"])
         _emit(written)
@@ -969,7 +971,7 @@ def build_parser() -> argparse.ArgumentParser:
     q.add_argument("file")
     q.add_argument("--out", help="write the JSON here instead of printing it")
     q.add_argument("--other-parts", action="store_true",
-                   help="also read (never edit) the text of headers, footers, notes and comments")
+                   help="also give the text of footnotes and endnotes, open to correction, and of headers, footers and comments, read only")
     q = ds.add_parser("apply", help="write a NEW file with the edited paragraphs; a change to a protected piece is refused")
     q.add_argument("file")
     q.add_argument("edits", help='JSON {"p3": "new text", ...} or an edited extract')

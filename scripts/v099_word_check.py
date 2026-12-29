@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Real Word check of a correction made inside a formatted paragraph (v0.99). Qualification instrument, never part of the product: it needs Windows with
+"""Real Word check of a correction made inside a formatted paragraph (v0.99) and inside its footnote (v0.101). Qualification instrument, never part of the product: it needs Windows with
 Microsoft Word.
 
-Word writes a paragraph with a word in italics, a note, a link and a field; ``docx.apply`` corrects two words of it in a copy; Word opens both files read-only,
+Word writes a paragraph with a word in italics, a note, a link and a field; ``docx.apply`` corrects two words of it, and one of the note, in a copy; Word opens both files read-only,
 without repair, and says what it finds. PASS when the text is the one planned and the italics, the note, the link and the field are as they were. Word not
 available -> NOT_RUN, never PASS. Only synthetic text.
 
@@ -29,7 +29,7 @@ CREATE = PS_HEAD + r"""
   $s.TypeText(', como mostra o ')
   [void]$d.Hyperlinks.Add($s.Range, 'https://example.org/', $m, $m, 'mapa'); [void]$s.EndKey(6)
   $s.TypeText(' da baía.')
-  [void]$d.Footnotes.Add($d.Paragraphs.Item(1).Range.Words.Item(4), $m, 'Nota sobre o termo.')
+  [void]$d.Footnotes.Add($d.Paragraphs.Item(1).Range.Words.Item(4), $m, 'Nota sobre os termo.')
   $d.SaveAs2($env:VN_ORIGINAL, 16)
   $d.Close([ref]0)
   $out.created = $true
@@ -46,6 +46,7 @@ INSPECT = PS_HEAD + r"""
   }
 """ + PS_TAIL
 CORRECTIONS = {"tranporte": "transporte", "peixe ": "peixes "}
+NOTE = ("os termo", "os termos")
 
 
 def main() -> int:
@@ -71,14 +72,15 @@ def main() -> int:
         for wrong, right in CORRECTIONS.items():
             new = new.replace(wrong, right)
         report.update(word_version=made.get("word_version"), protected_reasons=element["protected_reasons"], in_place=element.get("in_place"), fixed=element.get("fixed"))
-        written = docx.apply(original, {element["id"]: new}, copy)
+        note = next(e for e in docx.extract(original, other_parts=True)["other_parts"] if e["kind"] == "footnote")
+        written = docx.apply(original, {element["id"]: new, note["id"]: note["text"].replace(*NOTE)}, copy)
         seen = powershell(INSPECT, env)
         a, b = seen.get("original"), seen.get("copy")
         planned = a and a["text"]
         for wrong, right in CORRECTIONS.items():
             planned = planned and planned.replace(wrong, right)
-        same = bool(a and b) and all(a[k] == b[k] for k in ("italics", "notes", "note", "fields", "links", "paragraphs"))
-        ok = same and b["text"] == planned and b["text"] != a["text"] and a["italics"].strip() == "habitat" and (a["notes"], a["fields"], a["links"]) == (1, 2, 1)
+        same = bool(a and b) and all(a[k] == b[k] for k in ("italics", "notes", "fields", "links", "paragraphs"))
+        ok = same and b["note"] == a["note"].replace(*NOTE) != a["note"] and b["text"] == planned and b["text"] != a["text"] and a["italics"].strip() == "habitat" and (a["notes"], a["fields"], a["links"]) == (1, 2, 1)
         report.update(verified=written["verified"]["status"], word=seen, status="PASS" if ok and written["verified"]["status"] == "PASS" else "FAIL")
     text = json.dumps(report, ensure_ascii=False, indent=1)
     if args.out:
