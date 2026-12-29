@@ -33,7 +33,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | N46 | P1 | avisos falsos em textos inteiros: 8% ou menos, medido em textos novos | DONE: 6,1% (21 de 344); antes, 12,6%, 12,8% e 9,1% | [PLAN.md](PLAN.md#resultado-da-segunda-leitura-passou) |
-| N66 | P2 | avisos certos que as correções da v0.91 calaram ("numa pasta especifica que") | READY, consertado na v0.92 | [AUDIT.md](AUDIT.md#limites) |
+| N66 | P2 | avisos certos que as correções da v0.91 calaram ("uma pasta especifica que") | READY, consertado na v0.92 | [AUDIT.md](AUDIT.md#limites) |
 | E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #213 8/8; PR #90; merge `745c29e`; tag e pre-release `v0.91.0rc1` |
 | N65 | P1 | descuidos de quem escreve como fala | DONE: 761 de 1.036 casos apontados em texto novo, contra 372; 298 de 301 achados lidos certos | [AUDIT.md](../v0.90/AUDIT.md) |
 | N63 | P1 | "nao", "voce" e "codigo" passavam sem aviso perto de palavra estrangeira | DONE: 10.105 de 10.981 vistos no fórum, contra 9.194 | [AUDIT.md](../v0.89/AUDIT.md) |

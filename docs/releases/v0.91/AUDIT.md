@@ -33,5 +33,5 @@ O limite é 8%, e é a primeira vez que o programa fica abaixo dele: nas três m
 - O intervalo de 95% vai de 4,0% a 9,2%: a taxa real pode estar um pouco acima do limite.
 - Em artigos científicos, 10 de 97 avisos estavam errados (10,3%).
 - Entraram só reportagens e artigos: notícia inédita com licença aberta acabou.
-- Nos textos de fórum, uns 30 avisos certos em 25 mil deixaram de aparecer, como em "salvar numa pasta especifica que guarda". A v0.92 os traz de volta.
+- Nos textos de fórum, uns 30 avisos certos em 25 mil deixaram de aparecer, como em "salvar em uma pasta especifica que guarda". A v0.92 os traz de volta.
 - Fui só eu que li.

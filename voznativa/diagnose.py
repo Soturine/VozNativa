@@ -36,7 +36,7 @@ from pathlib import Path
 
 from .modes import MODES
 from .oldspelling import _is_known, _old_spelling_near
-from . import commas, concord, crase, everyday, forms, govern, hurried, hyphens, mixups, nearwords, oldspelling, placement, slips, spelling, spoken, usage
+from . import agreement, commas, concord, crase, everyday, forms, govern, hurried, hyphens, mixups, nearwords, oldspelling, placement, slips, spelling, spoken, usage
 
 SCHEMA_VERSION = 2   # v0.10 CP4: every diagnostic also has ``status`` and ``recommend_edit``
 CLASSES = ("formal_error", "possible_contextual_error", "internal_contradiction", "source_mismatch",
@@ -358,7 +358,7 @@ def _settled_by_the_text(found: list[dict], text: str) -> list[dict]:
             continue
         if kind in _BESIDE_ANOTHER_LANGUAGE:
             near = [w for w in _beside(text, a, b) if w.islower()]
-            if any(w in _FOREIGN_BESIDE or _FOREIGN_SHAPE.match(w) for w in near) and not (kind == "missing_accent" and spelling.surely_portuguese(text, a, b)):
+            if any(w in _FOREIGN_BESIDE or _FOREIGN_SHAPE.match(w) for w in near) and not (kind == "crase" and text[a - 2:a - 1].isdigit() or kind == "missing_accent" and spelling.surely_portuguese(text, a, b)):
                 continue
         if kind == "repeated_word" and _UNIT_AFTER.match(text, b) or kind == "repeated_word" and d["text"].lower().split()[0] == "tanto" or kind == "missing_accent" and re.match(r"\s*[~=^]|_", text[b:]):
             continue
@@ -987,7 +987,7 @@ _BARE_CONSTRUCTS = frozenset("caça limpa porta guarda salva para quebra conta l
 # after a determiner that can stand alone, a verb or an adverb that is spelled like a noun
 _NOT_AFTER_PRONOUN = frozenset("ele ela tudo nada algo logo sim vale merece porém inclusive conforme segundo contudo todavia portanto "
                                "sobretudo acerca convosco conosco vai vou está estava são porque enquanto devido exceto excepto adentro num numa "
-                               "parte".split())
+                               "parte corre rumo independente consta".split())
 _NO_PLURAL_IN_S = frozenset("online offline premium top media maria sumo homo roma daqui dali acerca art ref".split())
 # a word the counts do not have is still taken for a noun when its ending is one of a noun of that gender
 _NOUN_SHAPE = {"masculine": re.compile(r"(?:(?<!çã)o|vel|dor)$"), "feminine": re.compile(r"(?:ção|são|[çs]õe|dade|tude|ase|ose|ite|pole)$")}
@@ -1045,8 +1045,6 @@ def _not_a_slip(det: str, previous: str, word: str, ahead: str) -> bool:
         return True                                                     # "congela os bens e os proíbe de entrar"; v0.91: "não separa os grupos e os agride"
     if det in _SENTENCE_START_ONLY and previous in ("mesmo", "mesma", "eu") and word.endswith("o") and _plain(word) in _plurals()["verbs"]:
         return True                                                     # v0.91: "eu mesma os preparo"
-    if det in ("todos", "todas") and previous in ("de", "por", "para", "com", "entre", "a", "em", "sobre"):
-        return True                                                     # v0.91: "pela boca de todos corre", "o esforço de todos rumo à mudança"
     if (after := re.match(r"\s+(?:micro\s+)?([a-zà-ú]{3,}s)(?![\w-])", ahead)) and not _is_known(after[1]) and (re.search(r"(?:[^aeiou]ers|ings|[^aeiou]ys|[kpt]s)$", after[1]) or not any(_has_plural(word, g) for g in ("masculine", "feminine"))):
         return True                                                     # v0.91: "as due dates"
     if previous == "e" and det in _SENTENCE_START_ONLY and re.search(r"[ae]$", word) and re.match(r"\s+a\s+[^\W\d_]+[aei]r\b", ahead):
@@ -1503,7 +1501,7 @@ def _listed_slips(c: _Reading) -> None:
     """The slips each lexicon module knows, one sentence at a time."""
     s, text = c.s, c.text
     older = (*slips.find(s.text), *mixups.find(s.text), *forms.find(s.text), *nearwords.find(s.text), *hyphens.find(s.text), *placement.find(s.text), *commas.find(s.text), *usage.find(s.text), *crase.find(s.text), *concord.find(s.text), *govern.find(s.text))
-    new = [found for found in (*everyday.find(s.text), *hurried.find(s.text), *spoken.find(s.text)) if found not in older]
+    new = [found for found in (*everyday.find(s.text), *hurried.find(s.text), *spoken.find(s.text), *agreement.find(s.text)) if found not in older]
     for kind, start, end, message, fix in (*older, *new):
         if kind in _OF_OLD_BOOKS and _old_spelling_near(text, s.start + start) or (kind, start, end, message, fix) in new and oldspelling.old_book_near(text, s.start + start):
             continue                                                    # "afim de ver", "olhou para traz": how old books wrote them

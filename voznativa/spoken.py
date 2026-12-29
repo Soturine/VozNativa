@@ -34,7 +34,7 @@ _UP_DOWN = re.compile(rf"(?:(?<![\w-])(?P<before>{_HERE_BELOW})\s+|{_START})(?P<
 # "Um projeto aonde uso": nobody goes anywhere. With a verb that goes, "aonde" is right ("aonde ele vai", "aonde quero chegar")
 _WHERE = re.compile(r"(?<![\w-])(?P<at>aonde)\s+(?P<rest>[^.;!?]{3,60})", re.I)
 # "O dinheiro chega aonde as pessoas estão": the verb before goes too
-_ARRIVES = re.compile(r"(?<![\w-])(?:cheg|lev|volt|mand|envi|dirig|retorn|encaminh|vou|vai|vão|ir|foi|foram|fui|ia|iam|indo|v[aá])\w*\s+(?:(?!onde)[^\W\d_]+\s+){0,2}$", re.I)
+_ARRIVES = re.compile(r"(?<![\w-])(?:(?:cheg|lev|volt|mand|envi|dirig|retorn|encaminh)\w*|vou|vai|vão|ir|foi|foram|fui|ia|iam|indo|v[aá])\s+(?:(?!onde)[^\W\d_]+\s+){0,2}$", re.I)
 _GOES = re.compile(r"(?<![\w-])(?:ir|vá|vás|vão|irei|irá|irão|iria|vou|vai|vamos|vão|foi|fui|foram|fomos|for|forem|ia|iam|indo|cheg\w*|lev[aeo]\w*|volt[aeo]\w*|mand\w+|envi\w+|dirig\w+|retorn\w+|redirecion\w+|direcion\w+|aponta\w*|sub[aei]\w*|desc[ei]\w*|mov\w+|jog[aou]\w*|encaminh\w+|quis\w*|quiser\w*|queira\w*|vem|veio|vier\w*|pass[aeo]\w*|entr[aeo]\w*|coloc\w+|aport\w+|atrac\w+|desembarc\w+|migr\w+|emigr\w+|mud\w+|segu\w+|corr\w+|cai\w*|part\w+|caminh\w+|viaj\w+|fug\w+|conduz\w*)(?![\w-])", re.I)
 
 # "Haviam erros", "se houverem registros"; "haviam chegado" and "haviam os alunos saído" have a subject

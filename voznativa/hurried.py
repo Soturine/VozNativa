@@ -34,10 +34,11 @@ _HOW = re.compile(r"(?<![\w-])(?:mais|muito|bem|algo|menos|tão|em|nada|bastante
 _NOT_THAT_NOUN = re.compile(r"(?:que|não|nao|se|já|também|só|quando|onde|mesmo|qual|eu|você|sempre|mais|menos|ano|dia|mês|tempo|[a-zà-ú]+mente)$", re.I)
 
 # "Essa variável especifica a causa", "a segunda evidencia o caráter": before an article these are verbs
-_VERB_AFTER = re.compile(r"(?:,\s+[a-zà-ú]+,)?\s+(?:o|a|os|as|um|uma|uns|umas|que|se|seus?|suas?|quais|qual|como)(?![\w-])", re.I)
+_VERB_AFTER = re.compile(r"(?:,\s+[a-zà-ú]+,)?\s+(?:o|a|os|as|um|uma|uns|umas|que|se|seus?|suas?|quais|qual)(?![\w-])", re.I)
+_ONE_OF = re.compile(r"(?<![\w-])(?:n?uma|outra|alguma)\s+[^\W\d_]+\s+$", re.I)                             # "uma pasta especifica que guarda"
 _ORDER = re.compile(r"(?:primeir|segund|terceir|quart|quint|últim|outr|mesm)[oa]\s+$", re.I)
 # "Ai, amor", "ai que saudade": a sigh
-_SIGH = re.compile(r"\s+que\s+(?!est|entra|vem|eu\b|você|fica|começa|mora|tá|o\b|a\b)[a-zà-ú]+", re.I)
+_SIGH = re.compile(r"\s+que\s+(?:saudades?|dor|medo|raiva|vontade|pregui|fome|sono|sede|del[ií]cia|lind|vergonha|ódio|calor|frio|susto|horror|tristeza|alegria|bom|boa|ótimo|coisa|gracinha|fof|inveja|nojo|pena)|,\s+(?:meu\s+|minha\s+)?[a-zà-ú]+[,!.]", re.I)
 
 # "So que", "eu so preciso": in English it is another word
 _ONLY = re.compile(r"(?:(?<![\w-])(?:eu|ele|ela|isso|você|voce|vc|mas|e|que|não|nao|é|e|aí|ai|porém|porem|agora|se|ou|está|esta|é|tem|como|aparece|funciona|pega|por|nem)\s+|^\W*|(?<=[.,;:!?(]\s))(?P<at>so)\s+(?=(?:que|um|uma|os?|as?|não|nao|preciso|consigo|consegui|funciona|quero|queria|para|pra|tem|tenho|com|"
@@ -93,7 +94,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             if fix and not _PRONOUN.match(m["before"].strip()):
                 accent(m, fix)
         for m in _AFTER_NOUN.finditer(text):
-            if not _NOT_THAT_NOUN.match(m["noun"]) and not (m["at"][-1:] in "aA" and _VERB_AFTER.match(text, m.end("at"))) and m["noun"][1:].islower():     # "o OAuth especifica" is a verb
+            if not _NOT_THAT_NOUN.match(m["noun"]) and not (m["at"][-1:] in "aA" and _VERB_AFTER.match(text, m.end("at")) and not _ONE_OF.search(text[:m.start("at")])) and m["noun"][1:].islower():     # "o OAuth especifica" is a verb
                 accent(m, _QUALITY[m["at"].lower()])
         for m in _HOW.finditer(text):
             accent(m, _QUALITY[m["at"].lower()])
@@ -104,7 +105,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     for m in _THERE_IS.finditer(text) if "ha" in have else ():
         accent(m, "há", "at" if m["at"] else "too")
     for m in _SO_THEN.finditer(text) if ("ai" in have or "dai" in have) and "=" not in text else ():
-        if not (m["at"].lower() == "ai" and (_SIGH.match(text, m.end("at")) or text[m.end("at"):m.end("at") + 1] == "," and not text[:m.start("at")].rstrip(" \t").strip("([\"“ "))):
+        if not (m["at"].lower() == "ai" and _SIGH.match(text, m.end("at"))):
             accent(m, "daí" if m["at"].lower() == "dai" else "aí")
     for m in _DOING.finditer(text) if "esta" in have else ():
         if not _ONE_THAT.search(m["next"]):
