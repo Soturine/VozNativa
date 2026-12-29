@@ -91,3 +91,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 29/12/2026: rodada aberta a partir de `main` em `9b372fc`.
 - 29/12/2026: conferência: 1.583 de 2.000 plantados e 145 de 150 achados certos; todos os critérios passaram.
+- 29/12/2026: CI manual [#214](https://github.com/Soturine/VozNativa/actions/runs/52507005261) sobre `668d468`: 8 de 8. Suíte local: 2583 passaram, 4 puladas, nenhuma falha.
