@@ -29,3 +29,17 @@ O que não foi lido, como imagem, comentário ou página sem texto, aparece em `
 - A suíte inteira passa.
 
 Se o 4 falhar só na redigitação, os comandos saem e o texto da Skill é dito como não provado.
+
+## Resultado
+
+**Passou.**
+
+| Critério | Resultado |
+|---|---|
+| 1. Mesmos avisos | 69 arquivos, 112 avisos, nenhuma diferença |
+| 2. Lugar certo | os 112 levam à palavra apontada |
+| 3. Comparação | 68 cópias com um "não" a mais: a resposta é a mesma nos dois formatos, e o "não" foi visto nas 68 |
+| 4. Agente | nenhuma das duas sessões redigitou o capítulo; 12 de 12 correções nas duas |
+| 5. Suíte | passa |
+
+As duas sessões escreveram 5.473 tokens, contra 7.879 na v0.102, com os mesmos pedidos. São só duas sessões de cada lado, e isso não mede taxa.
