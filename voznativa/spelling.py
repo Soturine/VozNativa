@@ -143,7 +143,7 @@ _THEIRS_TOO = frozenset("no na nos nas do em ser qual ou mais ate das tem num".s
 _NO_OTHER_LANGUAGE = frozenset("nao voce voces tambem alguem ninguem porem entao estao atraves funcao funcoes botao usuario usuarios codigo codigos variavel variaveis pagina paginas possivel necessario conteudo conteudos duvida duvidas".split())
 
 
-_BESIDE_ENGLISH = (_ENGLISH | _NOT_HERE | frozenset("on and far under over the of mes ses tes des les et il lo gli".split())) - {"do", "a"}
+_BESIDE_ENGLISH = (_ENGLISH | _NOT_HERE | frozenset("on and far under over the of ses tes des les et il lo gli".split())) - {"do", "a"}
 _FOREIGN_END = re.compile(r"[a-zéèêô]{4,}(?:tions?|eurs?|eaux|ness)$")
 
 
@@ -160,6 +160,8 @@ def surely_portuguese(text: str, start: int, end: int) -> bool:
     if text[start:end].lower() in _NO_OTHER_LANGUAGE:
         return True
     near = before[-1] if before and re.search(r"[\w'’-]\s+$", text[:start]) else after[0] if after and re.match(r"\s+\w", text[end:]) else ""
+    if before and near is before[-1] and len(before) == 1 and (len(near) == 1 or near[1:].islower()):
+        near = near.lower()                                     # v0.92: "Eu ja usei o z-index": the first word of the sentence
     return near.islower() and (near in _ONLY_HERE or oldspelling.is_current(near))
 
 

@@ -31,7 +31,7 @@ SLIP = ("Os menino correram na praça.", "Ele leu dois de seus livro na viagem."
 
 
 def _named(text, context=None):
-    return [d for d in diagnose(text, context)["diagnostics"] if d["type"] == "plural_agreement"]
+    return [d for d in diagnose(text, context)["diagnostics"] if d["type"] in ("plural_agreement", "same_plural")]          # v0.92: with the form, the slip is a "same_plural"
 
 
 class PluralAgreement(unittest.TestCase):
