@@ -20,9 +20,9 @@
 | Autorizado | branch, PR, CI manual final, merge e push na `main`, tag e pre-release; apagar as branches e as worktrees desta rodada; abrir a rodada seguinte sem perguntar |
 | Não autorizado | PyPI, force push, reescrita de histórico, 1.0 estável sem revisão humana cega e holdout independente, API paga, outros repositórios, publicar qualquer dado dos documentos privados |
 
-## Onde parou
+## Onde parou (29/12/2026)
 
-x
+A conferência terminou ([resultado](PLAN.md#resultado)). **Próximo passo:** a qualificação final (E1).
 
 ## Estados
 
@@ -111,3 +111,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 ## Log
 
 - 29/12/2026: rodada aberta a partir de `main` em `d427cd2`.
+- 29/12/2026: conferência em 25 arquivos Word públicos, com o Word como juiz, e em quatro sessões do agente; a mudança da Skill reprovou.

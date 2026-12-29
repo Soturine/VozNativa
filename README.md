@@ -126,7 +126,7 @@ Servidor local, juiz independente e configuração: [guia de provedores](docs/gu
 | `diagnose` | erros, contradições e escolhas legítimas do original |
 | `profile` | perfil de voz a partir de amostras |
 | `atlas` | variação regional e histórica com fonte |
-| `docx` | Word: extrair, reescrever numa cópia, conferir |
+| `docx` | Word: extrair, corrigir ou comentar uma cópia, conferir |
 | `pdf` | PDF: extrair o texto por página, lista curta com os avisos, comentários em cima das palavras numa cópia |
 | `integrity` | caracteres invisíveis e trocados |
 
@@ -235,7 +235,7 @@ Cada versão fixa o plano e os critérios antes da mudança e é testada **uma v
 
 São mais de 2.000 testes, conferidos em Linux e Windows com Python 3.11, 3.12 e 3.13. Toda correção entra com um teste que falhava antes dela.
 
-Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto. Isso mostra que o código faz o que promete, não que leitores preferem o resultado. O estado de cada promessa está na [matriz](docs/releases/v0.105/PROMISE_MATRIX.md).
+Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto. Isso mostra que o código faz o que promete, não que leitores preferem o resultado. O estado de cada promessa está na [matriz](docs/releases/v0.106/PROMISE_MATRIX.md).
 
 ## Limites
 
@@ -248,7 +248,7 @@ Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto
 - **Não remove marca d'água estatística** nem diz que um texto não tem.
 - **PDF** não tem OCR nem edição de layout. **Word** cobre o texto do corpo, também em volta de itálico, notas e citações, e as notas de rodapé; a citação, a chamada da nota e as revisões ficam intactas. Parágrafo com tabulação, imagem ou equação não muda.
 
-**Estado:** `0.105.0rc1`, candidata a versão final. A última estável é a `0.10.0`. Para a 1.0 faltam duas coisas que código não resolve: [revisão humana cega](docs/releases/v0.62/HUMAN_REVIEW.md) e um conjunto de teste escrito por alguém de fora.
+**Estado:** `0.106.0rc1`, candidata a versão final. A última estável é a `0.10.0`. Para a 1.0 faltam duas coisas que código não resolve: [revisão humana cega](docs/releases/v0.62/HUMAN_REVIEW.md) e um conjunto de teste escrito por alguém de fora.
 
 ## Contribuir
 
