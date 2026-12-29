@@ -70,6 +70,22 @@ Parte da descrição da v0.80, diz no fim que a Skill confere a regra de prova, 
 
 Os limites são os mesmos, em pedidos escritos antes de ela ser testada: `conf3` da v0.50 (16 pedidos apressados e 8 que não são para ela), `usual`, e `--set third` (seis perguntas sobre provas e TCC). Seis sessões por pedido comum e três por pergunta. **Reprovando, fica a descrição antiga.**
 
+### Resultado: a segunda descrição também reprovou
+
+| | descrição da v0.80 | segunda descrição | limite |
+|---|---|---|---|
+| 8. a ferramenta é chamada nas perguntas novas sobre provas e TCC | não medido nestas (5 de 18 nas do desenvolvimento) | **18 de 18** | 80%: passou |
+| 9. respostas certas nessas perguntas | 8 de 18, sem a Skill | **17 de 18** | 80%, e mais que sem a Skill: passou |
+| 10. pedidos apressados que chamam a Skill (`conf3`) | 87 de 96 (91%) | **83 de 96** (86%) | no máximo 2 pontos a menos: **reprovou** |
+| 10. pedidos comuns (`usual`) | 72 de 72 | 72 de 72 | passou |
+| 10. pedidos que não são para ela | 0 de 48 | 0 de 48 | passou |
+
+**Fica a descrição da v0.80.** A diferença são quatro sessões, três delas no pedido "Resumo de uma linha, vai." (5 de 6 contra 2 de 6), e pode ser acaso. Mas a regra foi escrita antes de medir.
+
+A resposta errada com a Skill disse que na Fuvest "não existe uma quantidade tolerada" de cópia. O guia fala em cópia "total ou parcial" e não diz quanto. Sem a Skill, os erros foram dar 7 linhas como mínimo do Encceja (são 5), dar a regra atual dos direitos humanos para 2014 e dizer que copiar a coletânea não anula na Fuvest.
+
+O que isso quer dizer na prática: quem chama a Skill pelo nome, ou já está nela, tem as regras de prova por ano. Quem só pergunta "o que zera no Enem?" ainda pode receber resposta de memória.
+
 ## O que isso não prova
 
 - Os critérios foram lidos e resumidos por mim, em cada arquivo. Ninguém de fora conferiu.
