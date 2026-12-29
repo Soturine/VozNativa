@@ -95,3 +95,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 29/12/2026: rodada aberta a partir de `main` em `48366af`.
 - 29/12/2026: primeira leitura, 50 falsos de 335; corrigidas as causas. Segunda leitura, 33 falsos de 238: reprovou de novo. Texto sem revisão: 4 falsos em 300.
+- 29/12/2026: CI manual [#215](https://github.com/Soturine/VozNativa/actions/runs/52523039680) sobre `988047c`: 8 de 8. Suíte local: 2600 passaram, 4 puladas, nenhuma falha.
