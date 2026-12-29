@@ -33,7 +33,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | N84 | P1 | `diagnose` e `compare` leem Word e PDF, com o lugar de cada aviso | DONE: 112 avisos iguais e no lugar certo em 69 arquivos públicos | [PLAN.md](PLAN.md#resultado) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #226 8/8; PR #102; merge `84b30fe`; tag e pre-release `v0.103.0rc1` |
 | N83 | P1 | Word: correções como controle de alterações | DONE: 4.948 em 29 arquivos públicos, nenhuma errada | [PLAN.md](../v0.102/PLAN.md#resultado) |
 | N82 | P1 | Word: nota de rodapé, parágrafo com Tab e frase com palavra em itálico | DONE: 84 de 84 notas em 39 arquivos públicos; reprovou em 1 na primeira medida, corrigido e confirmado | [PLAN.md](../v0.101/PLAN.md#resultado-da-confirmação) |
 | N81 | P1 | avisos com `trust` e `record` | DONE: em artigos novos, 3 falsos em 194 `firm` e 11 em 128 dos outros | [PLAN.md](../v0.100/PLAN.md#resultado-da-conferência) |
@@ -110,3 +110,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 29/12/2026: conferência em 69 arquivos Word públicos e em duas sessões do agente: passou.
 - 29/12/2026: CI manual [#226](https://github.com/Soturine/VozNativa/actions/runs/52566703030) sobre `a4dc28f`: 8 de 8. Suíte local: 2.680 passaram, 4 puladas, nenhuma falha.
 - 29/12/2026: CI manual [#226](https://github.com/Soturine/VozNativa/actions/runs/52566703030) sobre `a4dc28f`: 8 de 8. Suíte local: 2.680 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #102 integrado em `84b30fe`; tag e pre-release `v0.103.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.104 continua em `evolution/v0.104`.
