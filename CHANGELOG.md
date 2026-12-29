@@ -14,7 +14,7 @@ Release candidate, not stable: blind human review and an independent holdout rem
 
 ### Known limits
 - The 95% interval goes from 4.0% to 9.2%. In scientific articles 10 of 97 warnings were wrong.
-- About 30 right warnings in 25,000 no longer appear in forum texts ("numa pasta especifica que guarda"). They come back in 0.92.
+- About 30 right warnings in 25,000 no longer appear in forum texts ("uma pasta especifica que guarda"). They come back in 0.92.
 
 ## 0.90.0rc1 — release candidate (2026-12-29; not on PyPI)
 
