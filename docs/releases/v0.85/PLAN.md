@@ -5,7 +5,7 @@ Aberta em 29/12/2026. As versões anteriores mudaram o que o programa diz. Esta 
 ## O problema
 
 - A função que aplica as regras de gramática tinha 286 caminhos. Mexer numa regra exigia ler todas.
-- Um arquivo com 20 mil linhas em branco, ou uma "palavra" de 60 mil letras, travava o `diagnose` e o `plan`.
+- Com 100 mil linhas em branco, ou uma "palavra" de 200 mil letras, o `diagnose` e o `plan` passavam de 100 segundos sem responder.
 - Comparar um livro levava minutos, e uma única letra grega no texto piorava tudo.
 - O `compare` carregava treze módulos de gramática para usar uma lista de palavras.
 
@@ -28,6 +28,20 @@ Aberta em 29/12/2026. As versões anteriores mudaram o que o programa diz. Esta 
 3. A suíte inteira passa.
 
 Não houve amostra sorteada nem leitura às cegas: "igual, byte a byte" não depende de quem lê.
+
+## Resultado: passou
+
+| critério | medido |
+|---|---|
+| 1. `diagnose` igual | 18.152 textos (737 mil palavras), nenhum diferente; entre eles, as 5.992 frases escritas nos testes, que acionam cada regra |
+| 1. `compare`, `plan` e `route` iguais | 3.332 relatórios de 1.388 pares, nenhum diferente; mais 27 trechos de 24 mil caracteres, com 565 problemas, nenhum diferente |
+| 1. busca de nomes igual à busca simples | 200 mil casos sorteados com as letras difíceis, nenhum diferente |
+| 2. `diagnose` por parágrafo | mediana de 2,67 para 2,63 ms; 95% até 13,1 ms, como antes |
+| 2. partida do `compare` | mediana de 590 para 422 ms |
+| 2. um livro de 98 mil palavras, três trocadas | 85 segundos; a v0.83 foi interrompida aos 12 minutos, sem terminar |
+| 3. suíte | passa |
+
+**O que a primeira comparação não viu.** Dividi a função e comparei 21 mil textos publicados: nenhum diferente. Mesmo assim havia um nome perdido na regra de "eles quer", porque texto publicado não tem esse erro e a linha nunca rodou. Por isso as frases dos testes entraram na comparação, e um teste novo procura nome sem definição no pacote inteiro.
 
 ## O que isso não prova
 
