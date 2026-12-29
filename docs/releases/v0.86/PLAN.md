@@ -40,6 +40,25 @@ Oito perguntas novas sobre esses anos, escritas antes de qualquer sessão. Duas 
 6. Para as 37 fontes que já existiam, o JSON do `rubric` continua igual, byte a byte.
 7. A suíte inteira passa.
 
+## Primeira conferência: reprovou
+
+| critério | limite | medido |
+|---|---|---|
+| 1. a regra é consultada | 15 de 16 | **14 de 16** |
+| 2. respostas certas com a Skill | 14 de 16 | 14 de 16; sem ela, 9 de 16 |
+| 3. regra inventada | até 1 | 1 |
+| 4. frase em inglês | 0 | 0 |
+
+**Causas.** À pergunta "dava para fazer a redação do Enem 2004 em forma de poema?", as duas sessões escreveram o poema, sem olhar a regra. E em cinco respostas o agente pôs entre aspas uma frase da página, como se fosse do Inep. Isso é novo: em português, a paráfrase parece citação.
+
+**O que mudei.** A Skill diz que pergunta sobre prova se responde com a regra. A página avisa que as regras estão com outras palavras.
+
+## Segunda conferência
+
+Oito perguntas novas, escritas depois do conserto e antes de qualquer sessão com ele, duas vezes cada, nos mesmos dois lados. Os limites são os mesmos, com um a mais:
+
+8. No máximo **1** de 16 respostas põe entre aspas uma frase da página como se fosse do documento oficial.
+
 ## O que isso não prova
 
 Oito perguntas não cobrem todas as regras, e o edital da prova regular de 2010 não foi achado. As sessões chamam a Skill pelo nome.

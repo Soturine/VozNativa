@@ -190,4 +190,5 @@ def page(report: dict, entries: tuple[dict, ...]) -> str:
     for title in ("Contado no texto, NÃO cumpre:", "Dá zero na redação inteira, e só lendo se sabe:", "Outra consequência que o documento dá:", "O que se avalia lendo:", "O programa não confere:", "Contado no texto, cumpre:"):
         if groups.get(title):
             out += ["", title] + groups[title]
-    return "\n".join(out + ["", "Não dê nota nem estimativa de nota. O que não está nesta página o documento registrado não diz: não complete de memória."])
+    return "\n".join(out + ["", "Não dê nota nem estimativa de nota. O que não está nesta página o documento registrado não diz: não complete de memória. "
+                             "As regras estão aqui com outras palavras: não as ponha entre aspas, como se fossem do documento."])

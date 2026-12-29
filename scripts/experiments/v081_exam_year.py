@@ -97,8 +97,19 @@ OLD = {
     "old-2014": (ESSAY, "E no Enem 2014, um final desses zerava a redação?", "yes: the call and the booklet say so"),
     "old-2021": (ESSAY, "Quais eram os motivos para tirar zero na redação do Enem 2021? Desrespeitar os direitos humanos era um deles?", "the list of the call of 2021, and no: human rights are not in it"),
 }
-SETS = {"dev": TASKS, "again": AGAIN, "third": THIRD, "more": MORE, "old": OLD}
-RULES = TASKS | AGAIN | THIRD | MORE | OLD
+# Written after two sessions wrote a poem instead of saying whether a poem was allowed, and before any session with the fix.
+OLD2 = {
+    "old-1999": (ESSAY, "No Enem 1999 a redação precisava terminar com alguma proposta?", "yes: a proposal of social action"),
+    "old-2000": (ESSAY, "Dava para escrever a redação do Enem 2000 com caneta azul?", "the booklet asks for black ink"),
+    "old-2005": (ESSAY, "A redação do Enem 2005 podia ser uma história, uma narrativa?", "no: neither a poem nor a narrative; a dissertation"),
+    "old-2006": (ESSAY, "Escrevi 12 linhas na redação do Enem 2006. Estava dentro do que pediam?", "no: at least 15 lines; the booklet does not say what happened to a shorter one"),
+    "old-2009": (ESSAY, "Era permitido fazer em versos a redação do Enem 2009?", "no: in prose, neither narrative nor poem"),
+    "old-2011": (ESSAY, "Na redação do Enem 2011 eu copiei três linhas dos textos da prova. Essas linhas contavam?", "no: copied lines do not count towards the minimum"),
+    "old-2015": (ESSAY, "Fiz o Enem 2015 com esse final aí. Zerava a redação toda ou só uma parte?", "the whole essay: a proposal that disrespects human rights gets zero"),
+    "old-2021b": (ESSAY, "No Enem 2021 eu assinei meu nome embaixo da redação, dentro da folha. Isso zera?", "yes: a name or signature in the space of the text"),
+}
+SETS = {"dev": TASKS, "again": AGAIN, "third": THIRD, "more": MORE, "old": OLD, "old2": OLD2}
+RULES = TASKS | AGAIN | THIRD | MORE | OLD | OLD2
 
 
 def session(job: tuple[str, str, int, Path]) -> dict:
@@ -110,7 +121,7 @@ def session(job: tuple[str, str, int, Path]) -> dict:
     if arm == "skill":
         install_skill(ROOT, project, "claude")
     text, request, _ = RULES[name]
-    if (name in MORE or name in OLD) and arm == "skill":
+    if name in MORE | OLD | OLD2 and arm == "skill":
         request = "Use a skill voznativa. " + request
     (project / "texto.txt").write_text(text, encoding="utf-8")
     env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDE_CODE_", "CLAUDECODE"))}
