@@ -85,14 +85,14 @@ class ThePage(unittest.TestCase):
     def test_a_zero_is_told_from_the_other_consequences(self):
         said = page("redacao-ufms")
         zero, other = said.index("Dá zero na redação inteira"), said.index("Outra consequência")
-        self.assertIn("prejudice", said[zero:other])
-        self.assertIn("gets 100 of 1,000, not zero", said[other:])
+        self.assertIn("preconceito", said[zero:other])
+        self.assertIn("fica com 100 de 1.000, e não com zero", said[other:])
         self.assertIn("(peso oficial: 200)", said)
 
     def test_what_was_counted_comes_first(self):
         said = page("redacao-ufms")
         self.assertLess(said.index("Contado no texto, NÃO cumpre:"), said.index("Dá zero"))
-        self.assertIn("words: 18", said)
+        self.assertIn("palavras: 18", said)
         self.assertNotIn("NÃO cumpre", page("redacao-ufms", text="palavra " * 200))
 
     def test_without_a_rule_the_page_says_which_years_there_are(self):

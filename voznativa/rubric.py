@@ -24,8 +24,13 @@ lines), ``required_sections`` [heading texts, case-insensitive]; v0.14: ``labell
 from __future__ import annotations
 
 import re
+from functools import lru_cache
+from pathlib import Path
+
+import yaml
 
 from . import standards
+from .text import YAML_LOADER
 
 ENFORCEABLE_SOURCE = ("APPLICABLE", "APPLICABLE_UNVERIFIED")
 ENFORCEABLE_CRITERION = ("SOURCE_CITED", "VERIFIED")
@@ -128,6 +133,30 @@ _NO_RULE = {
 }
 
 
+_COUNTED = {"words": "palavras", "lines": "linhas", "items": "itens", "min": "mínimo", "max": "máximo", "missing": "falta", "label": "parte"}
+
+
+@lru_cache(maxsize=1)
+def _portuguese() -> dict[str, str]:
+    table = yaml.load((Path(__file__).parent / "data" / "standards_pt.yml").read_text(encoding="utf-8"), Loader=YAML_LOADER)
+    return {english: said for group in table.values() for english, said in group.items()}
+
+
+def _said(sentence: str) -> str:
+    """The rule in Portuguese; one of the person's own files (``--own``) is shown as it was written."""
+    return _portuguese().get(sentence, sentence)
+
+
+def _counted(evidence: dict) -> str:
+    if evidence.get("found") is False:
+        return f"{evidence['label']}: não encontrado no texto"
+    found = evidence.get("found")
+    if found:
+        return "encontrado: " + ", ".join(found)
+    return "; ".join(f"{_COUNTED.get(k, k)}: {', '.join(v) if isinstance(v, list) else v}" for k, v in evidence.items()
+                     if v not in (None, []) and k != "present_at")
+
+
 def page(report: dict, entries: tuple[dict, ...]) -> str:
     """v0.84: the report in one page for whoever reads the text; the JSON repeats the source in every criterion."""
     found = report["resolution"]
@@ -144,13 +173,13 @@ def page(report: dict, entries: tuple[dict, ...]) -> str:
     for i in found["selected"]:
         e = by_id[i]
         out += [f"Vale: {e['title']} ({e['authority']}, edição {e['edition']}).", f"Documento oficial: {e['urls'].get('file') or e['urls']['official']}",
-                f"Sobre a edição: {e['validity'].get('note') or e['validity']['from']}"]
+                f"Sobre a edição: {_said(e['validity'].get('note') or e['validity']['from'])}"]
     groups: dict[str, list[str]] = {}
     for c in report["criteria"]:
         effect = c.get("effect")
-        line = f"- {c['statement']}" + (f" (peso oficial: {c['weight']})" if c.get("weight") else "") + (f" [{effect}]" if effect and (effect != "zero" or c["status"] in ("MET", "NOT_MET")) else "") + (f" (nota: {c['note']})" if c.get("note") else "")
+        line = f"- {_said(c['statement'])}" + (f" (peso oficial: {c['weight']})" if c.get("weight") else "") + (f" [{_said(effect)}]" if effect and (effect != "zero" or c["status"] in ("MET", "NOT_MET")) else "") + (f" (nota: {_said(c['note'])})" if c.get("note") else "")
         if c["status"] in ("MET", "NOT_MET"):
-            counted = "; ".join(f"{k}: {v}" for k, v in c["evidence"].items() if v not in (None, []))
+            counted = _counted(c["evidence"])
             groups.setdefault("Contado no texto, NÃO cumpre:" if c["status"] == "NOT_MET" else "Contado no texto, cumpre:", []).append(f"{line} ({counted})" if counted else line)
         elif effect == "zero":
             groups.setdefault("Dá zero na redação inteira, e só lendo se sabe:", []).append(line)
