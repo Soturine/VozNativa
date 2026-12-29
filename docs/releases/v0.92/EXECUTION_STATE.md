@@ -36,7 +36,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | N64 | P2 | "Eu ja usei o z-index": o acento depois da primeira palavra da frase | DONE | [AUDIT.md](AUDIT.md) |
 | N66 | P2 | avisos certos que as correções da v0.91 calaram ("uma pasta especifica que") | DONE | [PLAN.md](PLAN.md#resultado-passou) |
 | N67 | P2 | adjetivo depois de "das", "nos", "pelas": 102 de 400 plantados | READY | [AUDIT.md](AUDIT.md#limites) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #214 8/8; PR #91; merge `8d80519`; tag e pre-release `v0.92.0rc1` |
 | N46 | P1 | avisos falsos em textos inteiros: 8% ou menos, medido em textos novos | DONE: 6,1% (21 de 344); antes, 12,6%, 12,8% e 9,1% | [PLAN.md](../v0.91/PLAN.md#resultado-da-segunda-leitura-passou) |
 | N65 | P1 | descuidos de quem escreve como fala | DONE: 761 de 1.036 casos apontados em texto novo, contra 372; 298 de 301 achados lidos certos | [AUDIT.md](../v0.90/AUDIT.md) |
 | N63 | P1 | "nao", "voce" e "codigo" passavam sem aviso perto de palavra estrangeira | DONE: 10.105 de 10.981 vistos no fórum, contra 9.194 | [AUDIT.md](../v0.89/AUDIT.md) |
@@ -92,3 +92,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 29/12/2026: rodada aberta a partir de `main` em `9b372fc`.
 - 29/12/2026: conferência: 1.583 de 2.000 plantados e 145 de 150 achados certos; todos os critérios passaram.
 - 29/12/2026: CI manual [#214](https://github.com/Soturine/VozNativa/actions/runs/52507005261) sobre `668d468`: 8 de 8. Suíte local: 2583 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #91 integrado em `8d80519`; tag e pre-release `v0.92.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.93 continua em `evolution/v0.93`.
