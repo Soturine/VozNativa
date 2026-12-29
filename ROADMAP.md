@@ -313,6 +313,11 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.89.0 — release candidate `0.89.0rc1` (`docs/releases/v0.89/`): o acento que falta perto de uma palavra estrangeira: "um refresh na pagina", "tenho varias divs", "eu nao posso"
+- [x] acento que falta apontado mesmo com palavra estrangeira por perto: de 9.194 para 10.105 em 10.981
+- [x] fim do aviso errado em "quando digito o valor"
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.88.0 — release candidate `0.88.0rc1` (`docs/releases/v0.88/`): o que se escreve com pressa: "no inicio", "e esta funcionando", "o problema e que", "se alguém poder"
 - [x] sugestão para "no inicio", "não ha", "e esta funcionando", "o problema e que" e "se alguém poder"
 - [x] descuidos de quem escreve com pressa que o programa aponta: de 203 para 804 em 1.044

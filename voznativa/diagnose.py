@@ -301,7 +301,7 @@ def _second_reading_explains(kind: str, text: str, a: int, b: int) -> bool:
     if kind == "repeated_word":                                 # "o comprimento de onda de de Broglie", "um/a candidato/a a dirigente", "Z e e"
         return bool(re.fullmatch(r"de\s+de", said) and re.match(r"\s+(?:Broglie|Gaulle|Beauvoir|Saussure|Moivre|Man|Certeau|Gennes|Tocqueville|Sade|Vries|Sitter)\b", after) or before.endswith("/") or re.fullmatch(r"e\s+e", said) and re.search(r"(?<!\w)[A-Z]\W+$", before))
     if kind == "missing_accent":                                # "enquanto eu digito", "que o republica com a permissão", "forte e fortissimo"
-        return bool(re.search(r"(?<!\w)eu\s+$", before) or said.lower() == "republica" and re.search(r"(?<!\w)[oa]s?\s+$", before) and re.match(r"\s+(?:com|em|sem|aqui|hoje)\b", after) or said.lower() in ("fortissimo", "pianissimo"))
+        return bool(re.search(r"(?<!\w)[Ee]u\s+$", before) and said[-1:] == "o" and said.lower() not in ("nao", "so", "proprio", "unico", "ultimo") or said.lower() == "republica" and re.search(r"(?<!\w)[oa]s?\s+$", before) and re.match(r"\s+(?:com|em|sem|aqui|hoje)\b", after) or said.lower() in ("fortissimo", "pianissimo"))
     if kind == "plural_agreement":                              # "somos todos meio ruins", "eu os estudo e então os rasgo", "dos iorubá": peoples are often left without the plural
         return bool(re.fullmatch(r"tod[oa]s\s+meio", said) or re.fullmatch(r"os\s+[^\W\d_]+o", said) and re.match(r"\s+(?:um a um|uma a uma)\b", after) or re.search(r"\sioruba?á?$|\sbanto$|\snagô$", said))
     return False
@@ -328,9 +328,9 @@ def _settled_by_the_text(found: list[dict], text: str) -> list[dict]:
             continue
         if kind in _BESIDE_ANOTHER_LANGUAGE:
             near = [w for w in _beside(text, a, b) if w.islower()]
-            if any(w in _FOREIGN_BESIDE or _FOREIGN_SHAPE.match(w) for w in near):
+            if any(w in _FOREIGN_BESIDE or _FOREIGN_SHAPE.match(w) for w in near) and not (kind == "missing_accent" and spelling.surely_portuguese(text, a, b)):
                 continue
-        if kind == "repeated_word" and _UNIT_AFTER.match(text, b) or kind == "repeated_word" and d["text"].lower().split()[0] == "tanto" or kind == "missing_accent" and re.match(r"\s*[~=^_]", text[b:]):
+        if kind == "repeated_word" and _UNIT_AFTER.match(text, b) or kind == "repeated_word" and d["text"].lower().split()[0] == "tanto" or kind == "missing_accent" and re.match(r"\s*[~=^]|_", text[b:]):
             continue
         if _second_reading_explains(kind, text, a, b):
             continue
@@ -1465,7 +1465,7 @@ def _listed_slips(c: _Reading) -> None:
     older = (*slips.find(s.text), *mixups.find(s.text), *forms.find(s.text), *nearwords.find(s.text), *hyphens.find(s.text), *placement.find(s.text), *commas.find(s.text), *usage.find(s.text), *crase.find(s.text), *concord.find(s.text), *govern.find(s.text))
     new = [found for found in (*everyday.find(s.text), *hurried.find(s.text)) if found not in older]
     for kind, start, end, message, fix in (*older, *new):
-        if (kind in _OF_OLD_BOOKS or (kind, start, end, message, fix) in new) and _old_spelling_near(text, s.start + start):
+        if kind in _OF_OLD_BOOKS and _old_spelling_near(text, s.start + start) or (kind, start, end, message, fix) in new and oldspelling.old_book_near(text, s.start + start):
             continue                                                    # "afim de ver", "olhou para traz": how old books wrote them
         if kind == "pronoun_place" and "does not open" in message and _inside_a_quotation(text, s.start + start):
             continue                                                    # "Me ajudou", somebody said
@@ -1526,7 +1526,7 @@ def _grammar(text: str, informal: bool, artistic: bool, unknown_register: bool =
             rule(c)
     taken = [(d["start"], d["end"]) for d in out]
     for kind, start, end, message, fix in spelling.find(text):
-        if _old_spelling_near(text, start) or any(a < end and start < b for a, b in taken) or oldspelling.was_written_so(text[start:end]) and oldspelling.has_old_spelling(text):
+        if oldspelling.old_book_near(text, start) or any(a < end and start < b for a, b in taken) or oldspelling.was_written_so(text[start:end]) and oldspelling.has_old_spelling(text):
             continue                                            # "a historia do theatro": how it was written then
         out.append(_d("literary_license" if artistic else "possible_contextual_error", kind, "minor", "medium", start, end, text[start:end], message,
                       "form only", "preserve" if artistic else "suggest", **({} if artistic or fix is None else {"fix": fix})))

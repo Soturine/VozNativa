@@ -111,6 +111,12 @@ def _old_spelling_near(text: str, at: int) -> str | None:
                  if m.group(0) not in _NOT_OLD), None)
 
 
+def old_book_near(text: str, at: int) -> bool:
+    """v0.89: the same, by the words the old books really have: "jsfiddle", "delphi" and "middleware" only look like them."""
+    start, end = text.rfind(" ", 0, max(0, at - _OLD_NEAR)) + 1, text.find(" ", at + _OLD_NEAR)
+    return any(m.group(0) not in _NOT_OLD and _words().get(m.group(0), ("",))[0] == "period" for m in _OLD_SPELLING.finditer(text[start:end if end > 0 else len(text)]))
+
+
 def has_old_spelling(text: str) -> bool:
     """Whether a lower-case word of ``text`` is an old spelling by its form ("pharmacia", "hontem") and by the count. A text of today
     typed without accents ("voce tambem") is not old: accents alone say nothing."""

@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.89.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.89/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Fixed
+- `diagnose` points at a missing accent beside a foreign word: "tenho varias divs", "um exemplo no jsfiddle, porem ele não abriu". A foreign neighbour used to silence it.
+- "Eu nao posso", "eu ja fiz" and "eu tambem quero" are pointed at.
+- A name that only looks like old spelling, such as "jsfiddle" or "delphi", no longer silences suggestions near it.
+
+### Removed
+- Wrong warnings on "Eu digito o endereço", "quando digito o valor" and "o meu so" (the operating system).
+
+### Measured
+- Forum text: 10,105 of 10,981 words without their accent are pointed at, 9,194 before. Same speed.
+- New findings read, in forum text and in Wikipedia articles: 113 right of 116. The three wrong ones were fixed.
+- Wikipedia articles: 22 more warnings in 68,623 paragraphs.
+
+### Known limits
+- 876 of the 10,981 still pass unseen, half of them in sentences with too few words that only Portuguese has, others beside quotation marks or code, or after a capitalised word ("Eu ja usei o z-index").
+
 ## 0.88.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.88/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

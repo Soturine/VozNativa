@@ -134,6 +134,31 @@ def _whole_message(text: str, left: int, start: int, end: int, right: re.Match |
 _SPANISH_TOO = frozenset("para no nos se como mas ser esta este por a o e que as os da un una".split())
 
 
+# v0.89: words that neither Spanish, Italian, Latin nor English has. Three of them make the sentence Portuguese, whatever "divs", "android" or "refresh" stands in it
+_ONLY_HERE = frozenset("não nao você voce vocês voces é são uma com do dos das em ao aos pelo pela pelos pelas à às num numa no na nos nas meu minha meus minhas seu isso isto esse essa esses essas foi tem têm mas eu ele ela eles elas também tambem "
+                       "já ja quando quais então entao estou está estão estava fazer faço preciso quero consigo posso pode tenho muito mais ou até ate alguém alguem algum alguma nenhum nenhuma ser sem qual onde porque pois apenas só ainda gostaria obrigado".split())
+_THEIRS_TOO = frozenset("no na nos nas do em ser qual ou mais ate das tem num".split())      # each of these another language has: they do not count alone
+
+# With the accent they are Portuguese, and without it nothing else has them
+_NO_OTHER_LANGUAGE = frozenset("nao voce voces tambem alguem ninguem porem entao estao atraves funcao funcoes botao usuario usuarios codigo codigos variavel variaveis pagina paginas possivel necessario conteudo conteudos duvida duvidas".split())
+
+
+def surely_portuguese(text: str, start: int, end: int) -> bool:
+    """Whether the sentence is Portuguese beyond doubt, and so is the word just before (or just after, when nothing comes before)."""
+    left = max((m.end() for m in _SENTENCE_ENDS.finditer(text, max(0, start - 300), start)), default=max(0, start - 300))
+    right = _SENTENCE_ENDS.search(text, end, end + 300)
+    before, after = _WHOLE.findall(text[left:start]), _WHOLE.findall(text[end:right.start() if right else end + 300])
+    here = {w.lower() for w in before + after} & _ONLY_HERE
+    if len(here) < 3 or len(here - _THEIRS_TOO) < 2:
+        return False
+    if not (_ENGLISH | _NOT_HERE | {"on", "and"}).isdisjoint(w.lower() for w in before[-1:] + after[:1] if w.lower() not in ("do", "a")):
+        return False                                            # "and so on"
+    if text[start:end].lower() in _NO_OTHER_LANGUAGE:
+        return True
+    near = before[-1] if before and re.search(r"[\w'’-]\s+$", text[:start]) else after[0] if after and re.match(r"\s+\w", text[end:]) else ""
+    return near.islower() and (near in _ONLY_HERE or oldspelling.is_current(near))
+
+
 def _in_prose(text: str, start: int, end: int) -> bool:
     """Whether the word stands in a sentence of today's Portuguese: not in a list, a heading, a card, a quotation or a title, nor beside words nobody knows."""
     if _NOT_PROSE.match(text, text.rfind("\n", 0, start) + 1):
@@ -150,7 +175,7 @@ def _in_prose(text: str, start: int, end: int) -> bool:
     if len(_SMALL & others) < 2 and sum(len(w) > 2 and (w in _SMALL or w in _all_forms() or oldspelling.is_current(w) or _MADE_IN_PORTUGUESE.search(w) is not None) for w in others) < 2:
         return False
     if text[start:end].lower() not in _NEVER_A_WORD and any(len(w) > 2 and w.islower() and w not in _all_forms() and not oldspelling._is_known(w) and not _MADE_IN_PORTUGUESE.search(w)
-                                                            for w in words[0][-2:] + words[1][:2]):
+                                                            for w in words[0][-2:] + words[1][:2]) and not surely_portuguese(text, start, end):
         return False
     return not (len(words[0]) > 1 and words[0][-1][:1].isupper() and text[start - 1].isspace() and re.search(r"[^\W\d_]\s+$", text[:start]))      # "Vinlad insula"
 
@@ -195,6 +220,11 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             continue                                            # v0.76: "[ja]", in Japanese; "[cinco] ordens de tejolo"; "leitores frances" lacks more than the accent
         if word == "distancia" and re.search(r"\b(?:que|não)\s+[oa]\s+$", text[:m.start()]) or word.endswith("ncias") and re.search(r"\b(?:[od]os|n?os|aos|[snv]e?[uo]s|nossos|esses|estes)\s+$", text[:m.start()], re.I) or m[0][:1].isupper() and re.match(r"\s+[A-ZÀ-Ý][a-zà-ÿ]+s\b", text[m.end():]):
             continue                                            # v0.79: "uma origem que a distancia da mãe"; "seus referencias" (referenciais); "Voces Bolivianas"
+        if word == "digito" and not re.match(r"\s+a\s+d[ií]gito", text[m.end():]) and (re.search(r"\b(?:eu|quando|se|vez que|sempre que|não|nao|também|navegador)\s+$", text[max(0, m.start() - 12):m.start()], re.I) or re.match(
+                r"\s+(?:[\"“'‘]|(?:os?|as?|um|uma|esses?|essas?|isso|algo|algum|alguma|qualquer)\s)", text[m.end():]) and not re.search(r"(?:\b(?:o|um|do|no|cada|último|ultimo|primeiro|segundo|ser|seja|dígito|digito a)|[ºª°])\s+$", text[max(0, m.start() - 12):m.start()], re.I)):
+            continue                                            # v0.89: "quando digito o valor", of "digitar"
+        if word == "so" and re.search(r"\b(?:o|do|no|ao|meu|seu|teu|outro|este|esse|cada|qual|sistema)\s+$", text[max(0, m.start() - 10):m.start()], re.I):
+            continue                                            # v0.89: "o meu so", the operating system
         if word == "camara" and re.search(r"[A-ZÀ-Ú][a-zà-ú]+ $", text[:m.start()]):
             continue                                            # a surname: "Luís camara"
         if around is None:
@@ -202,9 +232,9 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         at = next((i for i, (_, start) in enumerate(around) if start == m.start()), None)
         wide = [] if at is None else [w for w, _ in around[max(0, at - 10):at + 11]]
         beside = [] if at is None else [w for w, _ in around[max(0, at - 5):at] + around[at + 1:at + 6]]
-        if at is not None and not right and word not in _NEVER_A_WORD and any(w.islower() and len(w) > 3 and w not in _all_forms() and not oldspelling._is_known(w) for w, _ in around[max(0, at - 1):at + 2]):
+        if at is not None and not right and word not in _NEVER_A_WORD and any(w.islower() and len(w) > 3 and w not in _all_forms() and not oldspelling._is_known(w) for w, _ in around[max(0, at - 1):at + 2]) and not surely_portuguese(text, *m.span()):
             continue                                            # "kanku dai", "lo so spiegare"
-        if at is None or oldspelling.in_another_language(beside) or not _NOT_HERE.isdisjoint(beside) or not _SURELY_SPANISH.isdisjoint(wide) or len(_SPANISH.intersection(beside)) > 1:
+        if at is None or (oldspelling.in_another_language(beside) or not _NOT_HERE.isdisjoint(beside)) and not surely_portuguese(text, *m.span()) or not _SURELY_SPANISH.isdisjoint(wide) or len(_SPANISH.intersection(beside)) > 1:
             continue
         if not _in_prose(text, *m.span()):
             continue
@@ -212,6 +242,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             add("misspelling", m, right)
         elif word == "socias" and re.search(r"(?:[eo]s|\bmídias|\bmidias|ências|íticas)\s+$", text[max(0, m.start() - 8):m.start()]):
             add("misspelling", m, "sociais")                    # v0.76: "os meios socias"
+        elif word == "empresarias" and re.search(r"(?:des|ões|ias|ças|as)\s+$", text[max(0, m.start() - 6):m.start()]) and not _BEFORE_A_NOUN.search(text[max(0, m.start() - 16):m.start()]):
+            add("misspelling", m, "empresariais")               # v0.89: "atividades empresarias"
         elif word == "presidencias" and not _BEFORE_A_NOUN.search(text[max(0, m.start() - 16):m.start()]):
             add("misspelling", m, "presidenciais")              # "eleições presidencias"
         else:
