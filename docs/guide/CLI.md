@@ -588,7 +588,8 @@ usage: voznativa docx apply [-h] --out OUT [--track] [--author AUTHOR] file edit
 
 positional arguments:
   file
-  edits            JSON {"p3": "new text", ...} or an edited extract
+  edits            JSON {"p3": [["as it is", "as it should be"], ...], "p4": "whole new text"} or
+                   an edited extract
 
 options:
   -h, --help       show this help message and exit
@@ -613,7 +614,7 @@ options:
 ### `voznativa docx extract`
 
 ```text
-usage: voznativa docx extract [-h] [--out OUT] [--text TEXT] [--other-parts] file
+usage: voznativa docx extract [-h] [--out OUT] [--list] [--warnings] [--from ID] [--text TEXT] [--other-parts] file
 
 positional arguments:
   file
@@ -621,6 +622,10 @@ positional arguments:
 options:
   -h, --help     show this help message and exit
   --out OUT      write the JSON here instead of printing it
+  --list         short form to read: a line per paragraph with its id, in pages of 24,000 letters,
+                 instead of the JSON
+  --warnings     with --list: what `diagnose` says, below each paragraph
+  --from ID      with --list: start at this paragraph
   --text TEXT    write the text here too, one paragraph per block, with the notes at the end
   --other-parts  also give the text of footnotes and endnotes, open to correction, and of headers,
                  footers and comments, read only
