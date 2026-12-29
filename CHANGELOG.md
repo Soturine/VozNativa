@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.99.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.99/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- Word: a paragraph with italics, a link, a note or a citation from a reference manager can be corrected. Each word keeps its format; the link, the citation and the note stay as they were, and a change that touches them is refused with the reason.
+- `docx extract` gives `in_place` and `fixed` for those paragraphs. `rewrite` lists in `kept_original` the paragraphs it left as they were.
+
+### Fixed
+- Word: a paragraph in the middle of a table of contents or of a reference list made by Zotero is closed now. Word writes that text again, and a correction there was lost without a warning.
+
+### Measured
+- 40 public Word files: 1,198 of 1,208 corrections delivered, none wrong. The 10 refusals were inside a link address.
+- Words open to correction in those files: 74% before, 97% now.
+
+### Known limits
+- The main test changed one letter per paragraph. Larger changes came out right too, but 28% of those that trade ten words in a row are refused, for going over two formats.
+- Only 2 of the 40 public files hold a citation field.
+- A paragraph with a tab, a line break, an image, an equation, a text box or a tracked change stays closed.
+
 ## 0.98.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.98/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

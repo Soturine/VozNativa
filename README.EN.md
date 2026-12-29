@@ -85,6 +85,7 @@ Each version fixes its plan and criteria before the change and is tested **once*
 
 | Measured on new text | Before | After | Version |
 |---|---|---|---|
+| words open to correction in 40 public Word files | 74% | 97% | [0.99](docs/releases/v0.99/AUDIT.md) |
 | common slips put into published sentences that the program points at, of 1,379 | 754 | 861 | [0.87](docs/releases/v0.87/AUDIT.md) |
 | slips of hurried writing that the program points at, of 1,044 | 203 | 804 | [0.88](docs/releases/v0.88/AUDIT.md) |
 | words without their accent that the program points at in forum text, of 10,981 | 9,194 | 10,105 | [0.89](docs/releases/v0.89/AUDIT.md) |
