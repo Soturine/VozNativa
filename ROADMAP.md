@@ -313,6 +313,12 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.83.0 — release candidate `0.83.0rc1` (`docs/releases/v0.83/`): resumo certo reprova menos: em 773 resumos corretos, as reprovações caíram de 273 para 133, e o agente conserta mais erros mudando menos frases
+- [x] resumo certo reprova menos: 273 → 133 de 773
+- [x] "não", "talvez" e "por isso" em frase reescrita: as duas frases lado a lado, e quem lê decide
+- [x] datas do cabeçalho da notícia, "hoje" por "atualmente", "uma década", o mesmo nome em outra forma
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.82.0 — release candidate `0.82.0rc1` (`docs/releases/v0.82/`): acusado não é culpado: a troca reprova, e num resumo o agente recebe a lista do que o original só conta como suspeita
 - [x] "acusado" que vira "culpado" ou "condenado" reprova
 - [x] num resumo pedido, a lista do que o original conta como suspeita: 4 acusações deixadas como fato em 154, contra 12

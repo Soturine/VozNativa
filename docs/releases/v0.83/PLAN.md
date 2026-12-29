@@ -40,6 +40,22 @@ Erros feitos por modelo: as afirmações viradas que já existem nesse conjunto 
 
 Se o critério 3 reprovar, "por isso" e "não" em frase reescrita voltam a reprovar o resumo, e só as causas de leitura errada (negrito, "hoje", datas, nomes) entram na versão.
 
+## Resultado: passou
+
+| critério | limite | medido |
+|---|---|---|
+| 1. resumos certos reprovados | 25% a menos | **273 → 133 de 773** (51% a menos) |
+| 2. erros plantados que deixam de ter aviso | nenhum | nenhum, em 7.828 que a v0.80 aponta |
+| 3. erros que o agente entrega, em 153 resumos com um erro | no máximo 1 a mais que com a página antiga; 90% consertados | **1**, contra 3 com a página antiga; 99% consertados |
+| 4. frases que o agente muda em 60 resumos certos | menos que com a página antiga | **178**, contra 418 |
+| 5. relatórios sem pedido de corte | iguais, salvo o pretendido | 88 de 520 diferentes; li todos, e são os casos da tabela acima |
+| 6. tempo do `compare` | até 5% a mais | 1,3% a mais, com e sem corte |
+| 7. suíte inteira | passa | passa |
+
+Dos 161 resumos com erro que a v0.80 reprovava e esta versão transforma em pergunta, tirei 8 antes de abrir as respostas, porque o "erro" não era erro. As respostas foram lidas sem saber de que página vinham. O erro que ficou com a página nova: "pode ficar preso por um mês" virou "ficará".
+
+As sessões usaram a página desta versão sem a lista de suspeitas da v0.82, que entrou depois, na junção com a `main`, e foi medida à parte.
+
 ## O que isso não prova
 
 São textos de imprensa e ciência, em português do Brasil, com resumos feitos por um modelo. Não mede resumo escrito por gente, nem outro agente além do que respondeu. As causas foram lidas por mim, e não por avaliadores independentes.
