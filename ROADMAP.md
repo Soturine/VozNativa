@@ -313,6 +313,12 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.80.0 — release candidate `0.80.0rc1` (`docs/releases/v0.80/`): num resumo pedido, a conta de "não", "pode" e "deve" que não fecha vira pergunta para quem lê, em vez de reprovação
+- [x] a conta de "não", "pode" e "deve" que não fecha vira pergunta num resumo pedido
+- [x] medir com um agente, em textos novos: 103 de 104 afirmações viradas consertadas e metade das mudanças em resumo certo
+- [ ] os outros 273 de 773 resumos certos que ainda reprovam
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.79.0 — release candidate `0.79.0rc1` (`docs/releases/v0.79/`): os avisos falsos em textos publicados foram contados mais duas vezes: 12,8% e 9,1%, acima do limite; as causas foram corrigidas, sem promessa de taxa
 - [x] contar os avisos falsos em textos inteiros mais duas vezes: 12,8% e 9,1%, acima do limite de 8%
 - [x] corrigir as causas, entre elas uma correção automática errada em citação em francês
