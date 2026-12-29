@@ -57,6 +57,23 @@ class TheSentence(unittest.TestCase):
             with self.subTest(text):
                 self.assertIn(kind, types(text))
 
+    def test_what_its_own_reading_showed(self):
+        for text in ("O modelo especifica exatamente como as redes diferem.", "O preço que não se pode nem se quer mais controlar subiu.", "A cooperativa não suplica grandes favores.",
+                     "O direito depende da ideologia que a legitima.", "Caso é, que a maré mostra a vida do porto.", "Compararam as medidas pré versus pós-operatórias.",
+                     "A diferença entre as respostas pré e pós esteve no fôlego.", "As falas não foram material de análise neste texto.", "Elas não são resultados de acordos entre os barcos.",
+                     "Além do que, as crianças exigiam cuidados.", "Os sistemas vivos ou não apresentam-se complexos.", "Mais importante que as instalações foi a equipe do porto.",
+                     "O projeto somado às minhas experiência e formação ajudou."):
+            with self.subTest(text):
+                self.assertEqual(types(text), [])
+        for text, kind in {"Falta uma rede especifica para o camarão.": "accent_in_context", "O mestre nem se quer respondeu.": "connective", "Disse que a ultima viagem durou um mês.": "missing_accent",
+                           "Os sistemas que apresentam-se complexos falham.": "pronoun_place", "O projeto fala das minhas experiência no porto.": "plural_agreement"}.items():
+            with self.subTest(text):
+                self.assertIn(kind, types(text))
+
+    def test_the_form_of_brazil(self):
+        from voznativa import typos
+        self.assertEqual([typos.meant(w) for w in ("autonôma", "economíco", "cerámica")], ["autônoma", "econômico", "cerâmica"])
+
 
 if __name__ == "__main__":
     unittest.main()

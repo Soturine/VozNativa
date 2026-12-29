@@ -25,7 +25,7 @@ _GLUED = re.compile(r"[aeiáêé]l[oa]s?$|[aeo]rse$|[aei]ndo(?:me|se|lhe)$")
 _FOREIGN = re.compile(r"(?:ci[oó]n|mient[oa]s?|iend[oa]|aciones|[aeiou]ble[s]?|tions?|ings?|ity|ness|ment|ould|ght|eux|ique|ette|zione|[bcdfgjkpqtvwxyh])$|[wk]|[^s]sh|th|ph|y|ñ|oo|ee|ck|uo|ue[bcdlnrstv]|ie[nrst][toa]")
 _VOWELS = "aeiou"
 # Not words, and the word meant is two letters away: the nearest one would be another ("implentar": "implementar", not "implantar")
-_UNSURE = frozenset("minahs freiado freiada implentar implentado implentada implentados implentadas implentando simplicada simplicado desabiltada desabiltado reposicoes contectar contectado deserealização parametos paramentos caractér reuniã contúdo contúdos".split())
+_UNSURE = frozenset("crístico crística crísticos crísticas minahs freiado freiada implentar implentado implentada implentados implentadas implentando simplicada simplicado desabiltada desabiltado reposicoes contectar contectado deserealização parametos paramentos caractér reuniã contúdo contúdos".split())
 _OF_THE_NOUN = re.compile(r"[áéíóúâêô][a-z]{1,2}ic[ao]s?$|[áéíóúâêô]g?ic[ao]s?$")    # "dicotômica" is of "dicotomia"
 _PORTUGAL_CC = re.compile("c(?=[çt]|ci)")                                                # "direccionar", "sintáctica": Portugal before 2009
 _ACCENTED = re.compile("[áàâãéêíóôõú]")
@@ -122,6 +122,12 @@ def _plain_twins(word: str) -> list[str]:
     return [w for w, _ in _by_plain().get(word.translate(oldspelling._PLAIN), ())]
 
 
+def _of_brazil(right: str) -> str:
+    """"Autonôma" is "autônoma" here; the lists have "autónoma", of Portugal, too."""
+    other = right.replace("ó", "ô").replace("é", "ê") if re.search("[óé][mn]", right) else right
+    return other if other in _plain_twins(right) else right
+
+
 def _misplaced(word: str) -> str | None:
     """"Dinámico", "algorítmo", "fácilmente": the letters are right, and the accent is on another one, or is one too many."""
     bare = oldspelling._folded(word).replace("ç", "c")
@@ -131,6 +137,7 @@ def _misplaced(word: str) -> str | None:
     if not twins or _RIGHT_SO.search(word) or _put_together(word) or word.endswith(("rá", "rás", "rão")) and oldspelling.is_current(re.sub("(?:á|ás|ão)$", "", word)) or oldspelling.is_current(word) or word in spelling._MISSPELT or word in _real() or word in _UNSURE:
         return None
     right, level = max(twins, key=lambda t: (t[1], bool(re.search("[êô]", t[0]))))
+    right = _of_brazil(right)
     same = _BRAZIL_OR_PORTUGAL.sub("e", word) == _BRAZIL_OR_PORTUGAL.sub("e", right)
     if re.search("[êô]", word) and not word.endswith("ôr") and not _ACCENTED.search(right):
         return None                                             # "espôsa", "contrôle": right before 1971, and quoted so
@@ -171,7 +178,7 @@ def meant(word: str) -> str | None:
         return None                                             # "mutabilidade", "provisionamento": without the prefix it is a word too
     if not _shows_it(bare, oldspelling._folded(right).replace("ç", "c"), how) and not _glued(word):
         return None                                             # "patência", "chancelamento", "otológicos": it may well be a word
-    return spelling._accented().get(right) or right                      # "distibuido": "distribuído"
+    return _of_brazil(spelling._accented().get(right) or right)          # "distibuido": "distribuído"
 
 
 def _glued(word: str) -> str | None:
