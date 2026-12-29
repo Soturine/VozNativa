@@ -78,6 +78,31 @@ Com isso, dos 25 falsos ficam 9, e nenhum dos 337 certos some. **Isso não é me
 
 Congelada neste commit, antes de coletar os textos do sorteio `seventh`: 300 reportagens, 90 artigos e as notícias que ainda houver. Leio todos os avisos, com os mesmos seis critérios.
 
+## Resultado da segunda leitura: passou
+
+390 textos novos, 788.364 palavras: 300 reportagens e 90 artigos científicos. Notícia inédita não há mais. O programa deu 344 avisos, e li todos.
+
+| Critério | Limite | Resultado | |
+|---|---|---|---|
+| 1. avisos falsos | 8%; 0,4 por 10 mil palavras | **6,1%** (21 de 344, intervalo de 95% de 4,0% a 9,2%); 0,27 por 10 mil | passou |
+| 2. correção automática errada | zero | zero, em 6 | passou |
+| 3. tipo com dez avisos ou mais | 10% de falsos | o pior é `missing_accent`, 6 de 70; `repeated_word` 1 de 12; seis tipos sem nenhum | passou |
+| 4. avisos da v0.90 que somem | no máximo um podia ter ficado | 7 somem, e um podia ter ficado ("com essa mídias") | passou |
+| 5. tempo do `diagnose` | +5% | igual | passou |
+| 6. suíte inteira; nada corrigido sozinho | — | passa | passou |
+
+Por grupo: reportagens, 11 falsos em 247 (4,5%); artigos científicos, 10 em 97 (10,3%).
+
+Nos mesmos textos a v0.90 dá 351 avisos, 27 deles falsos (7,7%). Desta vez parte da melhora vem das correções: 6 falsos saem, e nenhum entra.
+
+**Uma regra de leitura ficou mais dura no caminho.** Nesta leitura contei como falso todo descuido que está na fala transcrita de alguém ("a única renda que nós tinha"). Na primeira, quatro casos assim tinham contado como certos. Com a mesma regra, a primeira leitura daria 29 em 362, ou 8,0%, em vez de 6,9%.
+
+`plural_agreement` errou 3 de 9. Com menos de dez avisos, o critério 3 não se aplica, e o tipo continua como nota, sem forma oferecida.
+
+### O que sobrou
+
+Os 21 falsos têm causas variadas: fala transcrita (5), palavra de outra língua (4), forma errada para um descuido verdadeiro (3) e nove causas que aparecem uma vez cada. Nenhum foi corrigido depois da leitura.
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Textos publicados têm poucos descuidos: a conta não diz quantos avisos falsos saem num rascunho.
