@@ -1475,7 +1475,7 @@ def _listed_slips(c: _Reading) -> None:
             c.out[:] = [d for d in c.out if not (d["type"] == "plural_agreement" and d["start"] < s.start + end and s.start + start < d["end"])]
         if (kind, start, end, message, fix) in new and any(d["start"] < s.start + end and s.start + start < d["end"] and d["type"] != "repeated_word" for d in c.out):
             continue                                                    # v0.87: another rule already says it
-        if fix and fix.lower() == "embaixo" and spoken.OF_PORTUGAL.search(text):
+        if fix and fix.lower() == "embaixo" and (spoken.OF_PORTUGAL.search(text) or (kind, start, end, message, fix) in new and not spoken.OF_BRAZIL.search(text)):
             continue                                                    # v0.90: "lá em baixo", as it is written in Portugal
         if kind == "accent_in_context" and any(a < end and start < b for _, a, b, *_ in spelling.find(s.text)):
             continue                                                    # the spelling rule says it further on

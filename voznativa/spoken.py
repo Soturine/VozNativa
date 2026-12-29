@@ -13,15 +13,18 @@ from .slips import _START, _cased, _flat, _is_plural, _word_set
 _ONE_OF_MANY = (r"tabela|página|pagina|linha|coluna|classe|função|funcao|variável|variavel|imagem|pasta|tela|lista|opção|opcao|tarefa|questão|pergunta|resposta|planilha|máquina|maquina|conta|entrada|saída|"
                 r"quantidade|soma|posição|chave|palavra|letra|frase|figura|versão|sessão|query|consulta|string|url|aplicação|janela|câmera|foto|loja|empresa|turma|escola|data|hora|última|primeira|segunda|mesma|seguinte|outra\s+parte")
 _ASKS = (r"referentes?|(?:em|com)\s+relação|acesso|igua(?:l|is)|relacionad[oa]s?|associad[oa]s?|vinculad[oa]s?|correspondentes?|pertencentes?|semelhantes?|equivalentes?|refere-se|referem-se|se\s+referem?|devido|graças|respeito")
+_SUBJECT_AFTER = re.compile(r"(?<![\w-])(?:a|à|ao|às|aos)\s+(?:que|qual|quais|quem)(?:\s+se)?\s*$", re.I)                                  # "a questão a que se refere a nota"
 _CRASE = re.compile(rf"(?<![\w-])(?:{_ASKS})\s+(?P<at>a)\s+(?P<noun>{_ONE_OF_MANY})(?![\w-])(?!\s+(?:e|ou)\s+(?:o|os|as)\b)", re.I)
 _HAS_ACCESS = re.compile(r"(?<![\w-])(?:ter|terá|terão|tenha|tenho|tem|têm|teria|tinha|tive|teve|tendo|dar|dá|dou|dando|o|um|de|do|sem|seu|meu|com|ao|no|qualquer|algum|nenhum|todo|livre|total|permitir|permite|obter|ganhar|negar|bloquear|liberar|consigo|conseguir|conseguem|consegue)\s+$", re.I)      # "eu acesso a tela" is the verb
 _WHY = re.compile(r"(?<![\w-])devido\s+(?P<at>a)\s+(?P<noun>falta|quantidade|existência|ausência|forma|complexidade|necessidade|presença|natureza|diferença|mudança|baixa|alta|grande)(?![\w-])", re.I)
 _CONCLUDES = re.compile(r"(?<![\w-])cheg(?:o|a|am|uei|ou|amos|aram|ar|ando|aria|ado)\s+(?P<at>a)\s+(?:(?:seguinte|mesma)\s+conclusão|conclusão)(?![\w-])", re.I)
 _SEARCHES = re.compile(r"(?<![\w-])(?:estou|está|estava|estamos|estão|estive|ando|vou|vai|vamos|saí|saiu|continuo)\s+(?P<at>a)\s+procura\s+d(?:e|o|a|os|as|esse|essa|isso)(?![\w-])", re.I)
 
-# In Portugal "em baixo" is written apart, and right
+# In Portugal "em baixo" is written apart, and right: the new rule speaks only where something shows Brazil
 OF_PORTUGAL = re.compile(r"(?<![\w-])(?:factos?|contact(?:o|os|ar|e)|utilizador(?:es)?|ficheiros?|ecrãs?|equipas?|telemóve(?:l|is)|autocarros?|registos?|planeamento|connosco|comboios?|rapariga|casa\s+de\s+banho|"
-                          r"[a-zà-ú]*[óé](?:ni|mi)[cmt][a-zà-ú]*|António|bebés?|est(?:ou|á|ão|amos|ava|avam|ás)\s+a\s+[a-zà-ú]+r|aí\s+em\s+baixo\s+tens)(?![\w-])")
+                          r"[a-zà-ú]*[óé](?:ni|mi)[cmt][a-zà-ú]*|António|bebés?|est(?:ou|á|ão|amos|ava|avam|ás)\s+a\s+[a-zà-ú]+r|podes|tens|queres|fazes|aceder|consoante|gostava\s+de|telemovel|até\s+(?:à|ao)s?)(?![\w-])")
+OF_BRAZIL = re.compile(r"(?<![\w-])(?:voc[eê]s?|vcs?|pra|pro|usu[aá]rios?|arquivos?|telas?|registros?|equipes?|planilhas?|celular(?:es)?|ônibus|galera|a\s+gente|cadastr\w+|"
+                       r"(?:est|t)(?:á|a|ão|ou|ô|o|ava|avam)\s+(?!quando|segundo)[a-zà-ú]+ndo|[a-zà-ú]*[êô](?:ni|mi)[cmt][a-zà-ú]*)(?![\w-])", re.I)
 # "O código em baixo" is a place; "em baixo nível", "em baixo relevo" say how
 _BELOW = re.compile(r"(?<![\w-])(?P<at>em\s+baixo)(?=\s*(?:[.,;:!?)]|$)|\s+(?:d[aeo]s?|do\s+outro|segue|está|esta|é|o|a|os|um|uma|para|pra|e|que|não|eu|tem|temos|você|mostra|aparece|como|no|na|com|ou|foi)(?![\w-]))", re.I)
 _HERE_BELOW = r"exemplos?|códigos?|codigos?|imagem|imagens|classe|função|funções|erros?|comandos?|scripts?|linhas?|links?|tabelas?|métodos?|metodos?|arquivos?|campos?|trechos?|query|consulta|figura|resposta|respostas|perguntas?|solução|forma|site|mostrad[oa]s?|citad[oa]s?|descrit[oa]s?|informad[oa]s?|logo|conforme|segue|seguem|como|mais"
@@ -29,7 +32,7 @@ _UP_DOWN = re.compile(rf"(?:(?<![\w-])(?P<before>{_HERE_BELOW})\s+|{_START})(?P<
 
 # "Um projeto aonde uso": nobody goes anywhere. With a verb that goes, "aonde" is right ("aonde ele vai", "aonde quero chegar")
 _WHERE = re.compile(r"(?<![\w-])(?P<at>aonde)\s+(?P<rest>[^.;!?]{3,60})", re.I)
-_GOES = re.compile(r"(?<![\w-])(?:ir|irei|irá|irão|iria|vou|vai|vamos|vão|foi|fui|foram|fomos|for|forem|ia|iam|indo|cheg\w*|lev[aeo]\w*|volt[aeo]\w*|mand\w+|envi\w+|dirig\w+|retorn\w+|redirecion\w+|direcion\w+|aponta\w*|sub[aei]\w*|desc[ei]\w*|mov\w+|jog[aou]\w*|encaminh\w+|quis\w*|quiser\w*|queira\w*|vem|veio|vier\w*|pass[aeo]\w*|entr[aeo]\w*|coloc\w+|aport\w+|atrac\w+|desembarc\w+|migr\w+|emigr\w+|mud\w+|segu\w+|corr\w+|cai\w*|part\w+|caminh\w+|viaj\w+|fug\w+|conduz\w*)(?![\w-])", re.I)
+_GOES = re.compile(r"(?<![\w-])(?:ir|vá|vás|vão|irei|irá|irão|iria|vou|vai|vamos|vão|foi|fui|foram|fomos|for|forem|ia|iam|indo|cheg\w*|lev[aeo]\w*|volt[aeo]\w*|mand\w+|envi\w+|dirig\w+|retorn\w+|redirecion\w+|direcion\w+|aponta\w*|sub[aei]\w*|desc[ei]\w*|mov\w+|jog[aou]\w*|encaminh\w+|quis\w*|quiser\w*|queira\w*|vem|veio|vier\w*|pass[aeo]\w*|entr[aeo]\w*|coloc\w+|aport\w+|atrac\w+|desembarc\w+|migr\w+|emigr\w+|mud\w+|segu\w+|corr\w+|cai\w*|part\w+|caminh\w+|viaj\w+|fug\w+|conduz\w*)(?![\w-])", re.I)
 
 # "Haviam erros", "se houverem registros"; "haviam chegado" and "haviam os alunos saído" have a subject
 _THERE_WERE = re.compile(r"(?<![\w-])(?P<at>haviam|houverem|houvessem|haveriam)\s+(?P<many>(?:mais|muitos|muitas|outros|outras|esses|essas|grandes|diferentes|novos|novas)\s+)?(?P<noun>[a-zà-ú]{3,}s)(?![\w-])(?P<next>\s+[^\W\d_]+)?", re.I)
@@ -65,7 +68,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
 
     if "a" in have:
         for m in (*_CRASE.finditer(text), *_WHY.finditer(text)):
-            if m["at"] == "a" and not text[m.start():m.end()].isupper() and (
+            if m["at"] == "a" and not _SUBJECT_AFTER.search(text[:m.start()]) and not (m[0].lower().startswith("devido") and re.match(r"\s+(?:não\s+)?[a-zà-ú]*[aeio]r(?![\w-])", text[m.end():])) and not text[m.start():m.end()].isupper() and (
                     not m[0].lower().startswith("acesso") or _HAS_ACCESS.search(text[:m.start()])):
                 add("singular_crase", m, f"'{' '.join(m[0].split())}': the word before it asks for 'a', which joins the article ('à')", "à")
         if " conclusão" in low:

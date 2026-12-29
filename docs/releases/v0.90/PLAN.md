@@ -48,3 +48,25 @@ Leio até **40** achados novos de cada tipo e texto, um por página ou conversa.
 - Eu leio sozinho, sabendo qual regra apontou.
 - "Aonde" no lugar de "onde" é comum na fala, e nem todo gramático condena. O aviso segue a norma dos manuais.
 - As marcas de Portugal são uma lista curta: um texto de lá sem nenhuma delas ainda recebe o aviso.
+
+## Resultado da primeira conferência: "em baixo" reprovou, os outros passaram
+
+| Tipo | Errados | |
+|---|---|---|
+| "referente a linha", "devido a falta" | 2 de 66 | 3% |
+| "aonde" | 1 de 68 | 1% |
+| "a cima", "a baixo" | 0 de 40 | 0% |
+| "as vezes", "a procura de" | 0 de 36 | 0% |
+| "ao invez" | 0 de 25 | 0% |
+| "haviam erros" | 0 de 17 | 0% |
+| "existe outras" | 0 de 10 | 0% |
+| "isso e possível" | 0 de 1 | medida pequena |
+| **"em baixo"** | **pelo menos 9 de 53** | **17%** |
+
+**Causa.** Os nove textos são de Portugal, sem nenhuma marca da minha lista: "a fazer este percurso", "gostava de fazer", "aceder à máquina".
+
+**O que mudei.** A regra nova de "em baixo" só avisa quando o texto mostra que é do Brasil, com "você", "usuário", "arquivo", "tela" ou "está usando". Os três outros erros também foram consertados: "aonde quer que eu **vá**", "a questão a que se refere **a** nota" e "devido **a** variável ser nula".
+
+## Segunda conferência
+
+Só para "em baixo", com os mesmos limites, na parte `conf` do fórum. Ela foi aberta na v0.88 para outros tipos, mas ninguém procurou "em baixo" nela.

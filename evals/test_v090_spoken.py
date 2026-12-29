@@ -10,7 +10,7 @@ FOUND = {
     "Cheguei a conclusão de que o erro é meu.": ("singular_crase", "a", "à"),
     "Estou a procura de uma solução.": ("lost_crase", "a", "à"),
     "O programa as vezes demora a abrir.": ("lost_crase", "as vezes", "às vezes"),
-    "O código em baixo não funciona.": ("connective", "em baixo", "embaixo"),
+    "Você viu que o código em baixo não funciona?": ("connective", "em baixo", "embaixo"),
     "O exemplo a cima não abre.": ("word_division", "a cima", "acima"),
     "Tenho um projeto aonde uso esse programa.": ("onde_aonde", "aonde", "onde"),
     "Vi no registro que haviam erros de leitura.": ("existential_haver", "haviam", "havia"),
@@ -23,6 +23,7 @@ FOUND = {
 RIGHT = (
     "Quando eu acesso a página, ela abre.", "O preço é referente a cada linha.", "Ele estava a procurar uma solução.", "Aonde você vai agora?", "Não sei aonde ele quer chegar.",
     "Os alunos haviam chegado cedo.", "Eles haviam muitas vezes pedido ajuda.", "Se isso existe, muitos não sabem.", "Existe muitas vezes um erro aqui.", "Um relevo em baixo contraste.", "O sinal vem em baixo nível.",
+    "Ele está comigo aonde quer que eu vá.", "A questão a que se refere a primeira nota é outra.", "O código em baixo não funciona.",
     "O utilizador vê o ficheiro lá em baixo.", "Contei todas as vezes que ele caiu.", "Repetiu as vezes necessárias.", "Fui de cima a baixo.", "Falou sobre isso e muito mais.", "Isso e muito mais você vê aqui.",
 )
 
