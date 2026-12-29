@@ -234,9 +234,9 @@ def to_text(ir: dict) -> str:
     return "\n\n".join(e["text"] for e in ir["elements"]) + "\n"
 
 
-def annotate(source: str | Path, notes: list[dict], output: str | Path, overwrite: bool = False) -> dict:
+def annotate(source: str | Path, notes: list[dict], output: str | Path, overwrite: bool = False, author: str = "VozNativa") -> dict:
     """A new PDF with one sticky note per page listed in ``notes``
-    (``[{"page": 3, "text": "..."}]``, pages from 1)."""
+    (``[{"page": 3, "text": "..."}]``, pages from 1). v0.105: a note with ``quote``, a few words of the page, is a highlight over them, with the text in it."""
     pypdf = _pypdf()
     from pypdf.annotations import Text
     source, output = Path(source).resolve(), Path(output).resolve()
@@ -246,9 +246,16 @@ def annotate(source: str | Path, notes: list[dict], output: str | Path, overwrit
         raise ValueError(f"{output.name} already exists")
     source_sha = hashlib.sha256(source.read_bytes()).hexdigest()
     reader = pypdf.PdfReader(str(source))
+    if reader.is_encrypted:                                     # v0.105: the copy would come out without what the owner locked
+        raise ValueError(f"{source.name} is protected by its owner (password or restrictions), and a copy would lose the protection: nothing was written. "
+                         "Give the comments in a report, or ask the owner for a file without protection")
     writer = pypdf.PdfWriter(clone_from=reader)
     by_page: dict[int, list[str]] = {}
+    quoted = [note for note in notes if note.get("quote")]
+    marks = _marks(source, quoted, len(reader.pages)) if quoted else []
     for note in notes:
+        if note.get("quote"):
+            continue
         page = int(note["page"])
         if not 1 <= page <= len(reader.pages):
             raise ValueError(f"page {page} does not exist (1-{len(reader.pages)})")
@@ -257,6 +264,8 @@ def annotate(source: str | Path, notes: list[dict], output: str | Path, overwrit
         box = reader.pages[page - 1].mediabox
         rect = (float(box.left) + 10, float(box.top) - 40, float(box.left) + 30, float(box.top) - 20)
         writer.add_annotation(page - 1, Text(rect=rect, text="\n\n".join(texts), open=False))
+    for page, boxes, text in marks:
+        writer.add_annotation(page - 1, _highlight(pypdf, boxes, text, author))
     # v0.12 (D1/D3): partial file next to the output, atomic rename, removed on any failure.
     fd, tmp_name = tempfile.mkstemp(prefix=f".{output.stem}-", suffix=".partial", dir=output.parent)
     os.close(fd)
@@ -264,11 +273,53 @@ def annotate(source: str | Path, notes: list[dict], output: str | Path, overwrit
     try:
         with open(tmp, "wb") as fh:
             writer.write(fh)
+        if marks and _said(tmp) != _said(source):
+            raise ValueError("the text of the copy is not that of the original; nothing was delivered")
         if hashlib.sha256(source.read_bytes()).hexdigest() != source_sha:
             raise ValueError(f"{source.name} changed while the copy was written; nothing was delivered")
         os.replace(tmp, output)
     except BaseException:
         tmp.unlink(missing_ok=True)
         raise
-    return {"output": output.name, "pages_annotated": sorted(by_page), "notes": len(notes),
-            "source_sha256": source_sha}
+    return {"output": output.name, "pages_annotated": sorted({*by_page, *(m[0] for m in marks)}), "notes": len(notes), "highlights": len(quoted),
+            "source_sha256": source_sha} | ({"signature": "the original is signed; in the copy with comments the signature is no longer valid"} if _signed(reader) else {})
+
+
+def _signed(reader) -> bool:
+    form = reader.trailer["/Root"].get("/AcroForm")
+    return bool(form is not None and int(form.get_object().get("/SigFlags", 0)) & 1)
+
+
+def _marks(source: Path, notes: list[dict], count: int) -> list[tuple[int, list[tuple], str]]:
+    """Where each quotation is. All that cannot be marked are said at once, so that they can be put right in one go."""
+    if not pdf_layout.available():
+        raise PdfUnavailable("marking words in a PDF needs the optional dependency: python -m pip install pypdfium2")
+    from . import pdf_marks
+    found, out, wrong = pdf_marks.read(source, normalise, _line_kind), [], []
+    for note in notes:
+        page = int(note["page"]) if note.get("page") else None
+        try:
+            if page is not None and not 1 <= page <= count:
+                raise ValueError(f"page {page} does not exist (1-{count})")
+            out += [(n, boxes, str(note["text"])) for n, boxes in pdf_marks.locate(found, str(note["quote"]), page, normalise)]
+        except ValueError as error:
+            wrong.append(str(error))
+    if wrong:
+        raise ValueError(f"{len(wrong)} of {len(notes)} notes cannot be placed, and nothing was written: " + "; ".join(wrong))
+    return out
+
+
+def _highlight(pypdf, boxes: list[tuple], text: str, author: str):
+    from pypdf.annotations import Highlight
+    from pypdf.generic import ArrayObject, FloatObject, NameObject, TextStringObject
+    quads = ArrayObject(FloatObject(v) for x0, y0, x1, y1 in boxes for v in (x0, y1, x1, y1, x0, y0, x1, y0))
+    rect = (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
+    mark = Highlight(rect=rect, quad_points=quads, highlight_color="ffe066", printing=True)
+    mark[NameObject("/Contents")] = TextStringObject(text)
+    mark[NameObject("/T")] = TextStringObject(author)
+    return mark
+
+
+def _said(path: Path) -> list[str]:
+    from . import pdf_marks
+    return [page.text for page in pdf_marks.pages(path, normalise)]

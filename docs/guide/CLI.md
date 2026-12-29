@@ -956,7 +956,9 @@ usage: voznativa pdf [-h] {extract,annotate} ...
 positional arguments:
   {extract,annotate}
     extract           paragraphs per page; equation and code lines become protected placeholders
-    annotate          a NEW PDF with one note per page: JSON [{"page": 3, "text": "..."}]
+    annotate          a NEW PDF with comments: JSON [{"page": 3, "quote": "a few words of the
+                      page", "text": "the comment"}, ...]; the quoted words are highlighted, and
+                      without "quote" the comment is a note on the page
 
 options:
   -h, --help          show this help message and exit
@@ -965,21 +967,22 @@ options:
 ### `voznativa pdf annotate`
 
 ```text
-usage: voznativa pdf annotate [-h] --out OUT file notes
+usage: voznativa pdf annotate [-h] --out OUT [--author AUTHOR] file notes
 
 positional arguments:
   file
   notes
 
 options:
-  -h, --help  show this help message and exit
+  -h, --help       show this help message and exit
   --out OUT
+  --author AUTHOR  the name shown in each highlight (default: VozNativa)
 ```
 
 ### `voznativa pdf extract`
 
 ```text
-usage: voznativa pdf extract [-h] [--out OUT] [--text TEXT] file
+usage: voznativa pdf extract [-h] [--out OUT] [--text TEXT] [--list] [--warnings] [--from ID] file
 
 positional arguments:
   file
@@ -988,6 +991,10 @@ options:
   -h, --help   show this help message and exit
   --out OUT    write the JSON here
   --text TEXT  also write the plain text (blocks) here, for rewrite/compare
+  --list       short form to read: a line per paragraph with its page, in pages of 24,000 letters,
+               instead of the JSON
+  --warnings   the list, with what diagnose says below each paragraph
+  --from ID    the list from this paragraph on
 ```
 
 ## `voznativa plan`

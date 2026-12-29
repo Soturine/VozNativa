@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.105.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.105/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `pdf annotate`: a comment can go over the words it is about, `[{"page": 3, "quote": "a few words", "text": "the comment"}]`. The words are highlighted in the copy, and `--author` gives the name shown. They have to be on the page once; if not, nothing is written and the error names every quotation to put right.
+- `pdf extract --list`, `--warnings` and `--from`: a PDF as one line per paragraph, with its page and what `diagnose` says below it, as Word files already had.
+
+### Fixed
+- A PDF protected by its owner was copied without the protection when it was annotated. It is refused now, with what to do instead.
+- The report of a signed PDF says that the signature is no longer valid in the copy with comments.
+
+### Measured
+- 40 public PDFs nobody had opened: 1,098 quotations marked, all in the right place, 71 refused because they are on the page more than once, none not found. None of the 596 marked pages changed outside the marks.
+- Agent sessions, two documents with 12 planted slips each, two sessions a side: 46 of 48 commented with the new Skill and 47 of 48 with the one before, in 177 seconds instead of 297. The new Skill failed the rule on the first document by one slip, was changed, and passed on the second.
+
 ## 0.104.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.104/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

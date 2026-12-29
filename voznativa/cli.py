@@ -674,6 +674,10 @@ def cmd_pdf(args):
     from . import pdf
     try:
         if args.pdf_command == "extract":
+            if args.list or args.warnings or args.start:
+                from . import documents
+                sys.stdout.write(documents.listing(args.file, args.start, args.warnings) + "\n")
+                return 0
             ir = pdf.extract(args.file)
             if args.text:
                 Path(args.text).write_text(pdf.to_text(ir), encoding="utf-8")
@@ -683,7 +687,7 @@ def cmd_pdf(args):
             else:
                 _emit(ir)
             return 0
-        _emit(pdf.annotate(args.file, json.loads(_read(args.notes)), args.out))
+        _emit(pdf.annotate(args.file, json.loads(_read(args.notes)), args.out, author=args.author))
         return 0
     except pdf.PdfUnavailable as error:
         sys.stderr.write(f"voznativa: {error}\n")
@@ -1049,10 +1053,15 @@ def build_parser() -> argparse.ArgumentParser:
     q.add_argument("file")
     q.add_argument("--out", help="write the JSON here")
     q.add_argument("--text", help="also write the plain text (blocks) here, for rewrite/compare")
-    q = ps.add_parser("annotate", help='a NEW PDF with one note per page: JSON [{"page": 3, "text": "..."}]')
+    q.add_argument("--list", action="store_true", help="short form to read: a line per paragraph with its page, in pages of 24,000 letters, instead of the JSON")
+    q.add_argument("--warnings", action="store_true", help="the list, with what diagnose says below each paragraph")
+    q.add_argument("--from", dest="start", metavar="ID", help="the list from this paragraph on")
+    q = ps.add_parser("annotate", help='a NEW PDF with comments: JSON [{"page": 3, "quote": "a few words of the page", "text": "the comment"}, ...]; '
+                                             'the quoted words are highlighted, and without "quote" the comment is a note on the page')
     q.add_argument("file")
     q.add_argument("notes")
     q.add_argument("--out", required=True)
+    q.add_argument("--author", default="VozNativa", help="the name shown in each highlight (default: VozNativa)")
     p.set_defaults(func=cmd_pdf)
     p = sub.add_parser("config", help="effective rewrite configuration: value and source of each option "
                                       "(flag > project .voznativa.toml > user file > default); writes nothing")

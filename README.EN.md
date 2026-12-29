@@ -77,7 +77,7 @@ The central decision is not to trust a model to judge its own work. An inventory
 
 You choose how much it may touch: `PRESERVE` and `REVIEW` change nothing, `PROOFREAD` fixes only formal errors without a model, `POLISH` works on style, `ADAPT` takes the text to another channel or length, and `CREATE` writes only from the sources you hand over.
 
-It also keeps old spelling in old texts, uses a regional word only when a dated source records it there, rewrites Word files in a copy, with tracked changes if you want to accept or refuse each one, reads PDF text and finds hidden characters.
+It also keeps old spelling in old texts, uses a regional word only when a dated source records it there, rewrites Word files in a copy, with tracked changes if you want to accept or refuse each one, reads PDFs, puts comments over the words they are about in a copy, and finds hidden characters.
 
 ## Results
 
