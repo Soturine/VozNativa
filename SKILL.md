@@ -111,7 +111,7 @@ Leia o **original** com as ferramentas do host quando puder (abrir o arquivo, ve
 
 - **Documento longo:** `$VN rewrite doc.md --long-form on --cmd ...` reescreve por unidades. Código, tabelas, citações e verso (sem pedido) nunca vão ao modelo; o documento inteiro é validado no fim e unidades que o quebram são revertidas. Sem `--cmd` disponível, siga o plano de `$VN plan` por seção e rode `$VN compare` no documento inteiro.
 - **Erros do original:** `$VN diagnose texto.txt` separa erro formal, contradição interna, escolha legítima (grafia antiga), licença literária e ambiguidade. Cada aviso diz em `trust` como o seu tipo foi em texto já revisado: `firm` errou em até 8% das leituras; em `check` e `unmeasured`, leia a frase e deixe de fora, sem listar, o que não for erro. Num rascunho com muitos descuidos, quase todos estão certos. Não corrija fato, enredo, causalidade ou compromisso sem pedido; apresente como sugestão. `--mode PROOFREAD` aplica só correções formais de alta confiança; um erro confirmado sem correção determinística vai ao modelo configurado (sem modelo, sai em `pending_formal_errors` para você corrigir); `PRESERVE` e `REVIEW` não alteram nada.
-- **Integridade:** `$VN integrity texto.txt` aponta caracteres invisíveis, controles bidi, caracteres de tag e homóglifos. Não é detector de marca d'água nem de IA; não prometa que um texto "não tem marca d'água".
+- **Integridade:** `$VN integrity texto.txt` aponta caracteres invisíveis, controles bidi, caracteres de tag e homóglifos. Não é detector de marca d'água nem de IA; não prometa isso.
 - **Proveniência:** o `rewrite` devolve um bloco `provenance`. Não o omita nem o descreva como prova de autoria humana.
 
 ## Repositório como contexto
