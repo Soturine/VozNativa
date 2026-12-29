@@ -288,7 +288,7 @@ def _beside_a_doubled_word(found: list[dict], text: str = "") -> list[dict]:
 
 # v0.79: what the first reading of its plan found wrong (docs/releases/v0.79/PLAN.md)
 _BESIDE_ANOTHER_LANGUAGE = frozenset("plural_agreement missing_accent crase number_clash repeated_word".split())
-_FOREIGN_BESIDE = frozenset("button buttons business usual such factors we you he she it's je tu nous vous mes ses ces aux devais usage muestras las los el una y del".split()) | oldspelling._NOT_PORTUGUESE
+_FOREIGN_BESIDE = frozenset("button buttons business usual such factors we you he she it's je tu nous vous mes ses ces aux devais usage muestras las los el una y del magistra vitae urna".split()) | oldspelling._NOT_PORTUGUESE
 _FOREIGN_SHAPE = re.compile(r"[a-zàâéèêîôû]{3,}(?:tions?|eurs?|eaux|ness)$")
 _SAID_OR_QUOTED = re.compile(r"\[(?:\.\.\.|…)\]|\((?:[A-ZÀ-Ý][\w.]{0,14}\s*\d{0,3}|[^()\n]{2,60},\s*(?:19|20)\d\d[^()\n]*)\)\W*\Z|\ba gente\b|\bné\b")
 _UNIT_AFTER = re.compile(r"\s*[-−–⁻]\s?[\d¹²³]")
@@ -371,7 +371,8 @@ def _second_reading_explains(kind: str, text: str, a: int, b: int) -> bool:
 
 # v0.91: what somebody interviewed said, copied into an article or a report ("tinha fraqueza nas perna", "Tem poucos jovens aqui"): nobody corrects it
 _SPOKEN_KINDS = frozenset("plural_agreement ter_existential pronoun_place missing_de onde_aonde number_clash same_plural verb_agreement subject_verb repeated_word tense_switch double_preposition relative_preposition "
-                          "nos_agreement para_mim_infinitive vir_form ago_twice time_where participle_number participle_gender mais_mas number_noun pleonasm subject_comma why_form".split())      # from "nos_agreement" on: v0.93, readings of scientific articles
+                          "nos_agreement para_mim_infinitive vir_form ago_twice time_where participle_number participle_gender mais_mas number_noun pleonasm subject_comma why_form "
+                          "connective accent_in_context plural_accent esta_estar lost_r verb_first which_number article_gender subjunctive future_subjunctive e_is".split())      # from "nos_agreement" on: v0.93, readings of scientific articles
 _SAYS_I = re.compile(r"(?<![\w-])(?:eu|me|mim|meu|minha|meus|minhas|a\s+gente|né|pra|pro|tava|tavam|tô|tá|você|vocês|comigo|acho|gosto|sei|fui|fiquei|estava|tinha)(?![\w-])", re.I)
 _A_WHOLE_TEXT = 3000                                            # letters; in a shorter text nothing tells the voices apart
 
@@ -388,8 +389,10 @@ def _somebody_speaks(text: str, a: int, b: int, all_of_it: int) -> bool:
     line_end = text.find("\n", b)
     tag = _WHO_SAID.search(text, b, min(b + 1500, line_end if line_end >= 0 else len(text)))
     if tag:
+        if _WHO_SAID.search(text[max(0, a - 30):a].rstrip() + "\n"):
+            return True                                         # v0.98: one answer after the other, "… (E4). Precisamos … (E5)."
         said = text[max(text.rfind("\n", 0, a) + 1, b - 700):tag.start() + 1]
-        if len(_SAYS_I.findall(said)) > 1 or _inside_a_quotation(text, a):
+        if len(_SAYS_I.findall(said)) > 1 or _inside_a_quotation(text, a) or _WHO_SAID.search(said[:max(0, a - max(text.rfind("\n", 0, a) + 1, b - 700))]):
             return True
     near = len(_SAYS_I.findall(text[max(0, a - 220, text.rfind("\n", 0, a)):b])) + len(_SAYS_I.findall(text[b:min(b + 220, (text.find("\n", b) + 1 or len(text) + 1) - 1)]))
     if near < 2 or all_of_it * 400 >= len(text) + 400 * near:
@@ -400,12 +403,42 @@ def _somebody_speaks(text: str, a: int, b: int, all_of_it: int) -> bool:
     return bool(_A_VOICE.search(said) or text[max(0, line - 200):line].rstrip().endswith(":"))      # without a mark it is who writes telling the own story
 
 
+_SOMEBODY_SAID = re.compile(r"(?<![\w-])(?:segundo|conforme|para|diz|disse|conta|contou|relata|relatou|afirma|afirmou|explica|explicou|reforça|comenta|comentou|destaca)(?![\w-])[^.:\n]{0,90}:\s", re.I)
+
+
+def _an_article_quotes(kind: str, text: str, a: int, b: int) -> bool:
+    """v0.98: what was left of the wrong warnings in 360 scientific articles."""
+    before, said, after = text[max(0, a - 160):a], text[a:b], text[b:b + 60]
+    if kind == "repeated_sentence":
+        return bool(re.match(r"\s*\([A-ZÀ-Ý][\wÀ-ÿ]+[^()\n]{0,40},\s*(?:19|20)\d\d", after))      # the passage of a book, and its page
+    if kind == "plural_agreement":
+        return bool(re.match(r"\s[sm](?![^\W\d_])", after))     # "dos anúncio s": the PDF broke the word
+    if kind == "repeated_word":
+        return bool(re.search(r"\((?:como|ex\.:?|p\. ex\.:?)\s+$", before))                       # "(como apenas apenas)": the example of a linguist
+    if kind == "connective":
+        return said.lower() == "em baixo" and bool(re.match(r",?\s+(?:e|ou|a|médio|moderado|regular)\s", after))
+    if kind == "devido_a":                                      # "devido as variáveis serem qualitativas": "porque as variáveis são"
+        return bool(re.match(r"\s+(?:[^\W\d_]+\s+){1,5}(?:serem|terem|estarem|haverem|ficarem)(?![\w-])", text[b:b + 120]))
+    if kind == "number_noun":
+        return bool(re.search(r"(?<![\w-])(?:nota|escala|zero)(?![\w-])", before, re.I))            # "zero significou nenhum incômodo e dez incômodo severo"
+    if kind == "missing_accent" and said.lower() == "historia":
+        return after.lower().lstrip().startswith("magistra")
+    return False
+
+
 _OLD_IN_QUOTES = re.compile(r"(?<![^\W\d_])[a-zà-ÿ]*(?:aõ|oens|[aeiou]ct[aeiou]|[aeiou]p[çt][aeiouã]|ph[aeiou]|th[aeiou]|mm[aeiou]|nn[aeiou]|ll[aeiou]|oy|uy)[a-zà-ÿ]*(?![^\W\d_])")
+
+_OF_THE_TIME = re.compile(r"(?<![^\W\d_])(?:[a-zà-ÿ]{2,}(?:aes|oens|eaes|[aei]l-[oa]s?)|peor|h[ei]r[a-z]*mpt[a-z]*|elle|ella|elles|ellas|delle|della|aquelle|aquella|assucar|cousa|cousas)(?![^\W\d_])")
 
 
 def _old_quotation(text: str, at: int) -> bool:
-    """v0.93: in a quotation of an old book ("tão pouco satisfactoria a relação em que se acha o numero de escolares") the words are as they were printed."""
+    """v0.93: in a quotation of an old book ("tão pouco satisfactoria a relação em que se acha o numero de escolares") the words are as they were printed.
+    v0.98: with no quotation marks, when two or more words around are of the time ("catedraes", "convertel-os", "peor")."""
     from .spans import quotations
+    if len(text) >= _A_WHOLE_TEXT:
+        near = text[max(0, at - 400):at + 400]
+        if len({m[0] for m in _OF_THE_TIME.finditer(near) if not oldspelling.is_current(m[0])}) > 1:
+            return True
     for a, b in quotations(text):
         if a <= at < b:
             return any(not oldspelling.is_current(m[0]) and oldspelling.was_written_so(m[0]) for m in _OLD_IN_QUOTES.finditer(text[a:b]))
@@ -453,6 +486,10 @@ def _settled_by_the_text(found: list[dict], text: str) -> list[dict]:
             line = text[text.rfind("\n", 0, a) + 1:(text.find("\n", b) + 1 or len(text) + 1) - 1]
             if _SAID_OR_QUOTED.search(line) or re.search(r"\([A-ZÀ-Ý][\w.]{0,14}\s*\d{0,3}\)\s*$", text[max(0, a - 24):a]):
                 continue
+            if kind == "ter_existential" and _SOMEBODY_SAID.search(line[:a - text.rfind("\n", 0, a) - 1]):
+                continue                                        # v0.98: "Segundo a professora: Nós temos a disciplina. Tem aqueles que não gostam."
+        if len(text) >= _A_WHOLE_TEXT and _an_article_quotes(kind, text, a, b):
+            continue
         out.append(d)
     return out
 
