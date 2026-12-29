@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.87.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.87/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `diagnose` points at everyday slips that passed unseen: "tornou se" (new type `clitic_hyphen`), "não existe provas", "falta fontes", "ontem a tarde", "estou a disposição", "as bases foram feita", "o vilarejo esta em festa", "os outros tem", "Porque eu não posso entrar?", "envez", "proceço", "não esqueça-se". All of them are suggestions.
+
+### Changed
+- `compare` reads every form of the new rules before it is offered. When it would see another meaning, the warning comes without a form.
+
+### Measured
+- New text: 207 of the 211 findings that were read are right, in the types that stayed.
+- Slips planted in published sentences: 861 of 1,379 pointed at, 754 before. Same speed.
+- No form fails `compare` outside a quotation, in 3,259.
+
+### Not adopted
+- "Em 1991 eles foi", "o problema e que" and ", mais acabou cedo" failed the conference twice and are not here.
+
+### Known limits
+- 518 of the 1,379 planted slips still pass unseen. The worst: "e" for "é", the plural lost in the adjective, "seção" for "sessão".
+- "Porque" in a question did not appear in the new text. It was read only in text the project already knew.
+
 ## 0.86.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.86/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

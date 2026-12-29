@@ -313,6 +313,11 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.87.0 — release candidate `0.87.0rc1` (`docs/releases/v0.87/`): descuidos comuns que passavam sem aviso: "tornou se", "não existe provas", "ontem a tarde", "as bases foram feita"
+- [x] sugestão para "tornou se", "não existe provas", "ontem a tarde", "foram feita", "envez" e "proceço"
+- [x] descuidos plantados que o programa aponta: de 754 para 861 em 1.379
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.86.0 — release candidate `0.86.0rc1` (`docs/releases/v0.86/`): a regra da redação do Enem de todos os anos, de 1998 a 2026, com a página em português; regra de prova acaba com o ano da prova
 - [x] a regra oficial da redação do Enem de todos os anos, de 1998 a 2026
 - [x] `rubric --plain` em português até a última linha, com o aviso de que é um resumo

@@ -72,6 +72,31 @@ Leio até **30** achados de cada tipo e fonte, um por página, e só o que a v0.
 
 Mesmo método, em outro terço das páginas (`--split second`), para os quatro tipos que falharam. Os limites são os mesmos. O tipo que falhar de novo sai desta versão.
 
+## Resultado da segunda conferência: um tipo passou, três saíram
+
+482 parágrafos novos. Li os 86 achados dos quatro tipos.
+
+| Tipo | Errados | |
+|---|---|---|
+| "não existe provas" | 0 de 60 | **passa** |
+| "o problema e que", "isso e muito" | 1 de 6 | sai: tipo pequeno precisa de todos certos |
+| ", mais acabou cedo" | 2 de 16 | sai: 12% |
+| "em 1991 eles foi" | 3 de 4 | sai: "ELAS" era uma sigla, e "Eu, Tu, Eles" é um filme |
+
+## Os outros critérios
+
+| critério | medido |
+|---|---|
+| 3. forma que o `compare` reprova, fora de citação | **nenhuma** em 3.259 |
+| 4. achado da v0.86 que some | nenhum |
+| 5. tempo do `diagnose` | igual: 1,75 s e 1,74 s em 400 textos |
+| 6. descuidos plantados, semente nova | de 754 para **861** de 1.379; nenhum tipo caiu |
+| 7. suíte inteira | passa |
+
+**Quatro formas reprovavam** antes de um conserto: dois "PORQUE" em maiúsculas e dois trechos que o `compare` lê como comando. Agora o `compare` lê toda forma nova antes de ela ser oferecida, e nesses casos o aviso sai sem forma. As 20 reprovações que restam estão dentro de citação, que ninguém deve corrigir.
+
+**"Porque eu não posso entrar?"** não apareceu nas conferências. Li 30 achados em textos que o projeto já conhecia: 30 certos. É uma medida mais fraca que a dos outros.
+
 ## O que isso não prova
 
 - Os textos são da Wikipédia. Redação de aluno pode ter outros descuidos.
