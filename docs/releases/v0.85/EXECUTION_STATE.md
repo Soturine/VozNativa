@@ -80,3 +80,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 29/12/2026: rodada aberta sobre o ramo da v0.84; `main` entrou depois do merge dela.
 - 29/12/2026: nenhum relatório mudou em 18.152 textos e 3.332 relatórios; livro inteiro em 85 s; passou.
+- 29/12/2026: CI manual [#207](https://github.com/Soturine/VozNativa/actions/runs/52457217938) sobre `e7ef6f3`: 8 de 8. Suíte local: 2.552 passaram, 4 puladas, nenhuma falha.
