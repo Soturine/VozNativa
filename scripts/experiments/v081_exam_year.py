@@ -104,7 +104,7 @@ def session(job: tuple[str, str, int, Path]) -> dict:
     (project / "texto.txt").write_text(text, encoding="utf-8")
     env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDE_CODE_", "CLAUDECODE"))}
     cmd = ["claude", "-p", request + "\n\nO texto está em texto.txt.", "--model", "sonnet", "--output-format", "stream-json", "--verbose", "--allowedTools", "Read", "Skill", "Write",
-           "Bash(python:*)", "Bash(python3:*)", "Bash(py:*)", "PowerShell(python:*)", "--max-turns", "30"]
+           "Bash(python:*)", "Bash(python3:*)", "Bash(py:*)", "PowerShell(python:*)", *(["WebSearch", "WebFetch"] if arm == "web" else []), "--max-turns", "30"]
     done = subprocess.run(cmd, cwd=project, stdin=subprocess.DEVNULL, capture_output=True, env=env, timeout=600)
     said, commands = "", []
     for line in done.stdout.decode("utf-8", "replace").splitlines():
@@ -127,7 +127,8 @@ def main() -> None:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--times", type=int, default=3)
     ap.add_argument("--set", choices=tuple(SETS), default="dev")
-    ap.add_argument("--arms", nargs="+", default=["skill", "alone"], choices=("skill", "alone"))
+    ap.add_argument("--arms", nargs="+", default=["skill", "alone"], choices=("skill", "alone", "web"),
+                    help="alone cannot search the web; web can, and has no Skill")
     ap.add_argument("--workers", type=int, default=6)
     a = ap.parse_args()
     if a.what == "run":

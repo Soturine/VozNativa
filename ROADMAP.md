@@ -313,6 +313,12 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.84.0 — release candidate `0.84.0rc1` (`docs/releases/v0.84/`): a regra de mais provas: Unesp, UERJ, UFRGS, UFSC, UnB, UFMS, a 2ª fase da OAB e três concursos, cada edição com o seu ano, e uma página curta para ler
+- [x] a regra oficial de mais dez provas, por ano: Unesp, UERJ, UFRGS, UFSC, UnB, UFMS, OAB e três concursos
+- [x] `standards list --plain` e `rubric --plain`: uma página curta em vez do JSON
+- [x] Unicamp 2027 responde pelo ano da prova
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.83.0 — release candidate `0.83.0rc1` (`docs/releases/v0.83/`): resumo certo reprova menos: em 773 resumos corretos, as reprovações caíram de 273 para 133, e o agente conserta mais erros mudando menos frases
 - [x] resumo certo reprova menos: 273 → 133 de 773
 - [x] "não", "talvez" e "por isso" em frase reescrita: as duas frases lado a lado, e quem lê decide
