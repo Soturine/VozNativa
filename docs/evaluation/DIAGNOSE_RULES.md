@@ -183,8 +183,8 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | `article_gender` | 1 de 2, em 180 artigos | 59 de 61, em texto de fórum | [v0.94](../releases/v0.94/PLAN.md) |
 | `typo` | não medido | não medido | — |
 | `lost_r` | não medido | não medido | — |
-| `comma_after_joint` | não medido | não medido | — |
-| `which_number` | não medido | não medido | — |
+| `comma_after_joint` | 15 de 17, em 180 artigos | 32 de 34, em texto de fórum | [v0.97](../releases/v0.97/PLAN.md) |
+| `which_number` | não apareceu em 180 artigos | 4 de 5, em texto de fórum | [v0.97](../releases/v0.97/PLAN.md) |
 | `accent_in_context` | 162 de 164, com os outros tipos da v0.88 | não medido à parte | [v0.88](../releases/v0.88/AUDIT.md) |
 | `clitic_hyphen` | 207 de 211, com os outros tipos da v0.87 | não medido à parte | [v0.87](../releases/v0.87/AUDIT.md) |
 | `written_apart` | 78 de 80 | não medido | [v0.70](../releases/v0.70/PLAN.md) |

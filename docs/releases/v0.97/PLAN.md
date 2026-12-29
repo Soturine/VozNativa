@@ -14,8 +14,8 @@ Três leituras às cegas de 60 parágrafos de fórum, feitas nas versões 0.94 a
 | "O chuveiro não da choque" | dá | `accent_in_context` |
 | "Veja o indice", "o bilhete é valido", "a caixa contem um relógio" | índice, válido, contém | `accent_in_context` |
 | "Alguém pode me da uma ajuda?", "não sei como faze isso" | dar, fazer | `lost_r` |
-| "Segue algumas fotos", "ainda falta algumas cadeiras" | Seguem, faltam | `verb_first` |
-| "Os clientes também pode reclamar" | podem | `subject_verb` |
+| "Segue algumas fotos" | Seguem | `verb_first` |
+| "Os botões abre em duas partes" | abrem | `subject_verb` |
 | "Abrimos um nova loja" | uma | `article_gender` |
 | "Embora eu não acho bom" | ache | `subjunctive` |
 

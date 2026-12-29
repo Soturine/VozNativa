@@ -25,7 +25,7 @@ SLIPS = {
     "Os livros do qual falei sumiram.": ("which_number", "dos quais"),
     "As casas na qual morei foram vendidas.": ("which_number", "nas quais"),
     "Segue algumas fotos da festa.": ("verb_first", "Seguem"),
-    "Ainda falta algumas cadeiras.": ("verb_first", "faltam"),
+    "Acontece esses problemas todo dia.": ("verb_first", "Acontecem"),
     "Os botões abre em duas partes.": ("subject_verb", "abrem"),
     "Abrimos um nova loja.": ("article_gender", "uma"),
     "Veja o indice do livro.": ("accent_in_context", "índice"),
