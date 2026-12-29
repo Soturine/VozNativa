@@ -1,4 +1,4 @@
-"""v0.94: what a reading of 120 real paragraphs showed that diagnose let through: accents of before 2009, slips of the fingers, "um requisição"."""
+"""v0.94: what a reading of 120 real paragraphs showed that diagnose let through: accents of before 2009 and "um requisição"."""
 import sys
 import unittest
 from pathlib import Path
@@ -45,32 +45,15 @@ class ArticleGender(unittest.TestCase):
                 self.assertEqual(found(text, "article_gender"), [])
 
 
-class SlipsOfTheFingers(unittest.TestCase):
-    def test_one_letter_out_of_place(self):
-        for text, pairs in {"O tranporte atrasou e o arqiuvo sumiu.": [("tranporte", "transporte"), ("arqiuvo", "arquivo")],
-                            "Falta o material distibuido ontem.": [("distibuido", "distribuído")],
-                            "O menbro da diretoria não veio, infelizmete.": [("infelizmete", "infelizmente")],
-                            "Isso não funcinou, diretamete parou.": [("funcinou", "funcionou"), ("diretamete", "diretamente")]}.items():
-            with self.subTest(text):
-                self.assertEqual([p for p in found(text, "typo") if p[0] != "menbro"], pairs)
+class WhatTheReadingFound(unittest.TestCase):
+    def test_they_come_and_they_see(self):
+        self.assertEqual(found("As canoas que vêem da outra margem e as que vêem sendo pintadas.", "old_accent"), [("vêem", "vêm"), ("vêem", "vêm")])
+        self.assertEqual(found("Os barqueiros vêem a cheia de longe.", "old_accent"), [("vêem", "veem")])
 
-    def test_real_words_that_look_like_another(self):
-        for text in ("A cromite e o carbeno estão na lista.", "O programa imprime o que foi printado no console.", "Vamos reaplicar a regra e recarregar a página.",
-                     "A muriçoca picou a gurizada na várzea.", "O autor cita a poiética e a enunciante.", "La compañía necesita caminar con esperanza y buscar el camino."):
-            with self.subTest(text):
-                self.assertEqual(found(text, "typo"), [])
-
-    def test_between_two_likely_words_no_form_is_guessed(self):
-        self.assertEqual(found("Olhe o ciculo no quadro.", "typo"), [])             # "ciclo" or "círculo"
-
-    def test_a_run_of_letters_ends_at_once(self):
-        self.assertEqual(found("O campo tem " + "ab" * 2500 + " dentro.", "typo"), [])
-
-    def test_a_name_and_a_path_are_left_alone(self):
-        self.assertEqual(found("Abra src/arqiuvo.txt e chame o Tranporte.", "typo"), [])
-
-    def test_nothing_is_changed_alone(self):
-        self.assertTrue(all(d["action"] == "suggest" for d in diagnose("O tranporte atrasou.", {"register": {"value": "professional-formal"}})["diagnostics"]))
+    def test_a_pronoun_and_no_noun_after_it(self):
+        self.assertEqual(found("Um lança a rede, e o outro puxa a corda.", "article_gender"), [])
+        self.assertEqual(found("O leme desta canoa é novo, e o seu daquela margem quebrou.", "article_gender"), [])
+        self.assertEqual(found("Falta um requisição, e a outra já veio.", "article_gender"), [("um", "uma")])
 
 
 if __name__ == "__main__":

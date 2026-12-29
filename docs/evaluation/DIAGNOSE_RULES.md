@@ -81,7 +81,6 @@ Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o 
 | `old_hyphen` | A auto-estima dele melhorou. | suggest | suggest | suggest | preserve |
 | `old_accent` | A idéia era boa. | suggest | suggest | suggest | preserve |
 | `article_gender` | Falta um resposta dele. | suggest | suggest | suggest | preserve |
-| `typo` | O tranporte atrasou. | suggest | suggest | suggest | preserve |
 | `accent_in_context` | No inicio foi difícil. | suggest | suggest | suggest | preserve |
 | `clitic_hyphen` | Trata se de um erro comum. | suggest | suggest | suggest | preserve |
 | `pronoun_place` | Não encontrei-o na padaria. | suggest | suggest | suggest | preserve |
@@ -176,9 +175,8 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | `pronoun_place` | 80 de 80 | 115 de 150 | [v0.70](../releases/v0.70/PLAN.md), [AUDIT](../releases/v0.70/AUDIT.md) |
 | `subject_comma` | 46 de 46 | 94 de 150 | [v0.70](../releases/v0.70/PLAN.md), [AUDIT](../releases/v0.70/AUDIT.md) |
 | `old_hyphen` | 79 de 80 | não medido | [v0.70](../releases/v0.70/PLAN.md) |
-| `old_accent` | não medido | não medido | — |
-| `article_gender` | não medido | não medido | — |
-| `typo` | não medido | não medido | — |
+| `old_accent` | 78 de 78, em 180 artigos | 88 de 90, em texto de fórum | [v0.94](../releases/v0.94/PLAN.md) |
+| `article_gender` | 1 de 2, em 180 artigos | 59 de 61, em texto de fórum | [v0.94](../releases/v0.94/PLAN.md) |
 | `accent_in_context` | 162 de 164, com os outros tipos da v0.88 | não medido à parte | [v0.88](../releases/v0.88/AUDIT.md) |
 | `clitic_hyphen` | 207 de 211, com os outros tipos da v0.87 | não medido à parte | [v0.87](../releases/v0.87/AUDIT.md) |
 | `written_apart` | 78 de 80 | não medido | [v0.70](../releases/v0.70/PLAN.md) |

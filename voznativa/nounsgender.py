@@ -59,6 +59,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         word, noun = m["at"].lower(), m["noun"].lower()
         if not m["noun"].islower():
             continue
+        if re.match(r"(?:d|n)?(?:aquel|ess|est)[ea]s?$", noun) or word == "um" and re.search(r"\be\s+(?:o\s+)?(?:outro|segundo)\b", text[m.end():]) and _verb_too(noun):
+            continue                                            # "o seu daquela página"; "um lança o erro, e o outro devolve um número"
         hers = _gender(noun)
         if hers is None or hers == (word in _HIS) or word == "à":
             continue                                            # "à respeito" is of another rule

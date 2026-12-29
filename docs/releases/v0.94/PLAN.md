@@ -35,3 +35,29 @@ O desenvolvimento usou só as partes `dev` e `conf` do fórum. A conferência us
 5. A suíte inteira passa.
 
 O tipo que reprovar no critério 1 ou 2 **sai da versão**; os outros ficam. Não há segunda leitura para o mesmo tipo nesta rodada.
+
+## Resultado
+
+**Texto sem revisão.** 40.000 parágrafos do fórum. Li 271 avisos dos três tipos.
+
+| Tipo | Avisos | Lidos | Falsos | |
+|---|---:|---:|---:|---|
+| `typo` | 310 | 120 | 1 (0,8%) | passou |
+| `old_accent` | 90 | 90 | 2 (2,2%) | passou |
+| `article_gender` | 61 | 61 | 2 (3,3%) | passou |
+
+**Artigos.** 180 artigos do sorteio `eighth`, 101 avisos dos três tipos, todos lidos: **11 falsos, 10,9%**. O limite era 8%: **reprovou**.
+
+| Tipo | Avisos | Falsos |
+|---|---:|---:|
+| `typo` | 21 | **10** |
+| `old_accent` | 78 | 0 |
+| `article_gender` | 2 | 1 |
+
+A causa é uma só. Em texto publicado quase não há erro de digitação, e a regra acusa o que é raro e certo: termo de medicina ("patência", "mentual"), palavra feita do nome de um autor ("meadiana"), palavra criada ("amefricana"), palavra estrangeira solta, e palavra partida ao meio pela extração do PDF ("fonoaud iológico").
+
+**Decisão, pela regra escrita antes:** `typo` **sai da v0.94**. Sem ela, os outros dois tipos têm 1 falso em 80 avisos nos artigos. A regra volta na v0.95, com essas causas tratadas e textos que ninguém abriu.
+
+**O que ainda passa.** Nos 60 parágrafos novos, 1.674 palavras, anotei 36 descuidos sem ver a saída do programa. A v0.93 aponta **18**, e a v0.94 aponta os mesmos **18**: nenhum dos 60 tinha acento de antes de 2009 nem artigo trocado. O que falta: palavra digitada errada (4), vírgula depois do sujeito (3), acento que depende da frase ("o ultimo caso", "sempre esta dando"), concordância com o sujeito depois do verbo ("será listado os pedidos") e palavra trocada ou faltando ("Eu não o que está dando").
+
+**Depois da medida**, e sem mudar esses números, corrigi quatro dos cinco falsos do fórum e dos artigos: "canoas que vêem da outra margem" é "vêm", e "Um lança o erro, e o outro devolve" tem pronome, não artigo, e "o seu daquela página" também.

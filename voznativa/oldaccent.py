@@ -39,6 +39,9 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             continue
         fix = _today(word)
         around = [w for w in oldspelling._TOKEN.findall(text[max(0, m.start() - 40):m.start()])[-3:] + oldspelling._TOKEN.findall(text[m.end():m.end() + 40])[:3]]
+        if word.lower() == "vêem" and re.match(r"\s+(?:d[aeo]s?|dess[ea]s?|dest[ea]s?|sendo|[a-zà-ü]+[aei]ndo)(?![\w-])", text[m.end():]):
+            out.append(("old_accent", *m.span("at"), f"'{word}' is of 'ver'; who comes from a place, or has been doing something, 'vêm'", _cased("vêm", word)))
+            continue
         if fix and not oldspelling.in_another_language(around):
             out.append(("old_accent", *m.span("at"), f"'{word}' was right until the agreement of 2009; today it is '{fix}'", _cased(fix, word)))
     return out
