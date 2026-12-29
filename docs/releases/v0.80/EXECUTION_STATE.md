@@ -20,9 +20,9 @@
 | Autorizado | branch, PR, CI manual final, merge e push na `main`, tag e pre-release; apagar as branches e as worktrees desta rodada; abrir a rodada seguinte sem perguntar |
 | Não autorizado | PyPI, force push, reescrita de histórico, 1.0 estável sem revisão humana cega e holdout independente, API paga, outros repositórios, publicar qualquer dado dos documentos privados |
 
-## Onde parou (28/12/2026)
+## Onde parou (29/12/2026)
 
-Plano congelado; a conferência está em andamento. **Próximo passo:** ler as respostas das duas páginas e decidir pelos [critérios](PLAN.md#critérios).
+A primeira conferência reprovou no critério 1; a segunda, com medida melhor e textos novos, passou ([resultado](PLAN.md#segunda-conferência-passou)). **Próximo passo:** a qualificação final (E1).
 
 ## Estados
 
@@ -32,7 +32,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
-| N47 | P1 | resumo reprovado só pela conta de "não", "pode" e "deve", 136 de 3.023 textos | IN_PROGRESS | [PLAN.md](PLAN.md) |
+| N47 | P1 | resumo reprovado só pela conta de "não", "pode" e "deve" | DONE: vira pergunta para quem lê; 103 de 104 afirmações viradas consertadas, como antes, e metade das mudanças em resumo certo | [PLAN.md](PLAN.md#segunda-conferência-passou) |
 | E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
 | N46 | P1 | avisos falsos em textos inteiros: baixar de 12,6% para 8% ou menos, medido em textos novos | reprovou duas vezes: 12,8% e 9,1%; causas corrigidas, sem promessa de taxa | [v0.79](../v0.79/PLAN.md#resultado-da-segunda-leitura-reprovou) |
 | N45 | P1 | uma frase sozinha sem acento; "as 8h", "por ai", "segue os arquivos" | DONE: o acento como nota, o resto como sugestão; "agente vai" e "esta tudo certo" falharam e ficaram fora | [v0.78](../v0.78/PLAN.md) |
@@ -71,3 +71,5 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 ## Log
 
 - 28/12/2026: rodada aberta a partir de `main` em `cbf3a84`.
+- 28/12/2026: primeira conferência, com o código de `8e5f35b`: 96 de 100 contra 100; reprovou no critério 1.
+- 29/12/2026: segunda conferência, com o mesmo código: 103 de 104 com as duas páginas, 381 frases mudadas contra 804; passou.

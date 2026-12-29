@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.80.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.80/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Changed
+- `compare --omission-allowed`: when only the count of "não", "pode" or "deve" does not close, the report **asks** instead of failing, with the sentence of each side (`rewording: "reader_decides"`, `counted`). A sentence equal to the one of the source but for the "não" still fails, and so does what another rule shows. Without a requested cut nothing changes.
+- Exit code: part of what was 1 (fail) under a requested cut is now 2 (review).
+
+### Measured
+- The same agent with the old page and the new one, on 240 drafts nobody had used: it puts right 103 of 104 turned claims with either page, and changes 381 sentences instead of 804 in the 136 drafts that were already right.
+- This was the second conference. The first one **failed**: 96 of 100 against 100, with a limit of 2 fewer.
+
+### Known limits
+- 273 of 773 right summaries still fail, for a name, a date or a number the source writes in another way.
+- One model, without the tools of a real session.
+
 ## 0.79.0rc1 — release candidate (2026-12-28; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.79/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

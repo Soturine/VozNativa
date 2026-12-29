@@ -82,6 +82,23 @@ O código é o mesmo. Muda a medida do critério 1, e **não há terceira**: se 
 - **Critério 1:** com a página nova, pelo menos **95%** consertadas, e no máximo **2** a menos que com a antiga.
 - Os critérios 2 a 5 e 7 valem de novo, com os mesmos limites.
 
+## Segunda conferência: passou
+
+Saíram 773 resumos certos e 389 com uma afirmação virada. Entraram os 240 que a v0.79 reprova só pela conta: 136 certos e 104 com uma afirmação virada. Li as 104 viradas ao lado do original antes de abrir as respostas, e todas o contradizem. Depois li as duas respostas a cada uma, às cegas.
+
+| critério | limite | página da v0.79 | página nova |
+|---|---|---|---|
+| 1. afirmação virada consertada | pelo menos 95%, e no máximo 2 a menos | 103 de 104 | **103 de 104** |
+| 2. frases mudadas nos 136 certos | pelo menos 30% a menos | 804 | **381** (53% a menos) |
+| 3. certos que ele não tocou | mais que antes | 0 | **14** |
+| 4. relatórios idênticos sem pedido de corte | todos | | 1.216 de 1.216 |
+| 5. de aprovado a reprovado; troca que deixa de reprovar sem a pergunta | nenhum | | nenhum, também nas 2.327 alterações plantadas |
+| 7. suíte inteira | passa | | passa |
+
+Cada página deixou um erro diferente. O limite de uso do serviço cortou 142 das 480 sessões no meio; pedi de novo só essas, sem ver as outras.
+
+Dos 773 resumos certos, a v0.79 reprova 408 e a v0.80, 273. Os que sobram têm outra causa: nome, data ou número que o original escreve de outro jeito.
+
 ## O que isso não prova
 
 - O agente da medida é um só modelo, sem as ferramentas nem a conversa de uma sessão de verdade.
