@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.85.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.85/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Changed
+- `compare` starts faster: 422 ms instead of 590 for a short text, because it no longer loads the grammar rules.
+- Long texts: a book of 98,000 words is compared in 85 seconds (0.83 was stopped after 12 minutes, unfinished). A Greek letter, a "µ" or a "ı" in the text no longer slows the search for names.
+- The grammar rules of `diagnose` are now one function for each family, instead of a single one with 286 paths.
+
+### Fixed
+- Files with 100,000 blank lines, or a "word" of 200,000 letters, used to keep several commands busy for more than 100 seconds.
+- A number of more than 4,300 figures stopped `compare` with an error.
+
+### Measured
+- No report changed: 18,152 texts in `diagnose`, and 3,332 reports of `compare`, `plan` and `route`, byte by byte against 0.83.
+
 ## 0.84.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.84/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
