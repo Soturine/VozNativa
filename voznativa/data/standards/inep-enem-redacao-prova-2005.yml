@@ -1,0 +1,70 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: inep-enem-redacao-prova-2005
+authority: Inep
+series: enem-redacao-prova
+category: prova
+title: Caderno de prova Enem 2005 | proposta de redação
+urls:
+  official: https://riep.inep.gov.br/server/api/core/bitstreams/f58f733a-9990-49cf-960f-32c184306f86/content
+  file: https://riep.inep.gov.br/server/api/core/bitstreams/f58f733a-9990-49cf-960f-32c184306f86/content
+edition: '2005'
+published: '2005-01-01'
+validity:
+  from: '2005-01-01'
+  until: '2005-12-31'
+  note: 'only the year is known: exam booklet of 2005, yellow version, in the official repository; it holds the instructions
+    printed for the candidate and does not say what leads to a zero'
+applies_to:
+  document_types:
+  - redacao-enem
+  event: enem
+  event_year: 2005
+rights:
+  text: metadata_only
+  note: the official documents, the source texts and the essay theme are not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: year
+  checked_at: '2026-12-29'
+  evidence: 'official file read on 2026-12-29: the essay task and the instructions printed for the candidate in the booklet
+    of 2005'
+  sha256: e23b96b00a7dfbcc341a6b378784d244aa35ad8a8f5982c42ad256fe3d887a47
+criteria:
+- id: tipo-textual
+  kind: subjective
+  verification: VERIFIED
+  statement: a dissertation
+  source: official exam booklet, essay page, paraphrased
+- id: ponto-de-vista
+  kind: subjective
+  verification: VERIFIED
+  statement: selects, organises and relates arguments, facts and opinions in defence of a point of view, with what was learned
+    in and out of school
+  source: official exam booklet, essay page, paraphrased
+- id: propostas
+  kind: subjective
+  verification: VERIFIED
+  statement: defends the writer's own proposals too, without going against human rights
+  source: official exam booklet, essay page, paraphrased
+- id: norma-culta
+  kind: subjective
+  verification: VERIFIED
+  statement: in the cultivated standard of written Portuguese
+  source: official exam booklet, essay page, paraphrased
+- id: genero-proibido
+  kind: subjective
+  verification: VERIFIED
+  statement: neither a poem (verses) nor a narrative
+  source: official exam booklet, essay page, paraphrased
+- id: minimo-15-linhas
+  kind: objective
+  verification: VERIFIED
+  statement: at least 15 lines written
+  source: official exam booklet, essay page, paraphrased
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'
+- id: tinta-folha-propria
+  kind: subjective
+  verification: VERIFIED
+  statement: in ink, on the sheet meant for the essay
+  source: official exam booklet, essay page, paraphrased

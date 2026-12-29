@@ -50,12 +50,20 @@ class EachYearItsOwnRules(unittest.TestCase):
         self.assertEqual((found["decision"], found["selected"]), ("APPLICABLE", ["inep-enem-redacao-cartilha-2019"]))
 
     def test_a_year_without_an_official_file_stays_without_rules(self):
-        for year in (1998, 2014, 2015, 2021):
+        for year in (1997, 2027, 2028):
             report = rubric.evaluate(ESSAY, {"document_type": "redacao-enem", "event_year": year})
             self.assertEqual((report["resolution"]["decision"], report["criteria"]), ("NOT_APPLICABLE", []))
 
+    def test_every_exam_has_the_rules_of_its_own_year(self):
+        for year in range(1998, 2027):
+            found = standards.resolve({"document_type": "redacao-enem", "event_year": year})
+            self.assertEqual((found["decision"], len(found["selected"])), ("APPLICABLE", 1), year)
+            self.assertTrue(found["selected"][0].endswith(f"-{year}"), found["selected"])
+
     def test_the_booklet_of_2013_does_not_govern_2014(self):
-        self.assertEqual(standards.resolve({"document_type": "redacao-enem", "submission_date": "2014-11-09"})["decision"], "UNKNOWN")
+        found = standards.resolve({"document_type": "redacao-enem", "submission_date": "2014-11-09"})
+        self.assertEqual(found["selected"], ["inep-enem-redacao-edital-2014"])
+        self.assertEqual(standards.resolve({"document_type": "redacao-enem", "submission_date": "2027-11-08"})["decision"], "UNKNOWN")
 
     def test_no_grade_is_ever_given(self):
         report = rubric.evaluate(ESSAY, {"document_type": "redacao-enem", "event_year": 2026})

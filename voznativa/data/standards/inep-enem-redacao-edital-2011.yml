@@ -1,0 +1,106 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: inep-enem-redacao-edital-2011
+authority: Inep
+series: enem-redacao-prova
+category: edital
+title: Edital Inep nº 7, de 18 de maio de 2011 | Enem 2011
+urls:
+  official: https://riep.inep.gov.br/server/api/core/bitstreams/a6354396-7d7e-43b6-aa6f-c522cea4c4a2/content
+  file: https://riep.inep.gov.br/server/api/core/bitstreams/a6354396-7d7e-43b6-aa6f-c522cea4c4a2/content
+edition: '2011'
+published: '2011-05-18'
+validity:
+  from: '2011-05-18'
+  until: '2011-12-31'
+  note: date of the call; the exam booklet of the same year was read too; it governs the exam of its own year, never another
+applies_to:
+  document_types:
+  - redacao-enem
+  event: enem
+  event_year: 2011
+rights:
+  text: metadata_only
+  note: the official documents, the source texts and the essay theme are not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: publication
+  checked_at: '2026-12-29'
+  evidence: 'official files read on 2026-12-29: the essay items of the call and the essay page of the exam booklet (https://download.inep.gov.br/educacao_basica/enem/provas/2011/dia2_caderno5_amarelo.pdf,
+    sha256 e233f7f3f49def9e69ad29c40f9645732f350a952c5d22165cc8f2ba6c9d8d5b)'
+  sha256: aa839a8aa1840e4912234960cfd794a92d13c43c16cb56c642c3a7452dad7fc3
+criteria:
+- id: competencia-1
+  kind: subjective
+  verification: VERIFIED
+  statement: masters the standard norm of the written language
+  source: official call for the exam, paraphrased
+- id: competencia-2
+  kind: subjective
+  verification: VERIFIED
+  statement: understands the task and develops the theme with concepts from several fields of knowledge, inside the structure
+    of a dissertative-argumentative prose text
+  source: official call for the exam, paraphrased
+- id: competencia-3
+  kind: subjective
+  verification: VERIFIED
+  statement: selects, relates, organises and interprets information, facts, opinions and arguments in defence of a point of
+    view
+  source: official call for the exam, paraphrased
+- id: competencia-4
+  kind: subjective
+  verification: VERIFIED
+  statement: knows and uses the linguistic means (cohesion) an argument needs
+  source: official call for the exam, paraphrased
+- id: competencia-5
+  kind: subjective
+  verification: VERIFIED
+  statement: proposes a solution for the problem discussed, respecting human values and considering sociocultural diversity
+  source: official call for the exam, paraphrased
+- id: proposta-conscientizacao
+  kind: subjective
+  verification: VERIFIED
+  statement: makes a proposal of public awareness that respects human rights
+  source: official exam booklet, essay page, paraphrased
+- id: zero-fuga-ao-tema
+  kind: subjective
+  verification: VERIFIED
+  statement: complete departure from the theme
+  source: official call and exam booklet, paraphrased
+  effect: zero
+- id: zero-outro-tipo-textual
+  kind: subjective
+  verification: VERIFIED
+  statement: the text is not dissertative-argumentative
+  source: official call and exam booklet, paraphrased
+  effect: zero
+- id: zero-em-branco
+  kind: subjective
+  verification: VERIFIED
+  statement: the answer sheet is blank
+  source: official call for the exam, paraphrased
+  effect: zero
+- id: zero-poucas-linhas
+  kind: objective
+  verification: VERIFIED
+  statement: at most 7 lines written
+  source: official call and exam booklet, paraphrased
+  effect: zero
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'
+- id: zero-anulacao-proposital
+  kind: subjective
+  verification: VERIFIED
+  statement: insults, drawings or another deliberate way of annulling the essay
+  source: official call for the exam, paraphrased
+  effect: zero
+- id: linhas-copiadas
+  kind: subjective
+  verification: VERIFIED
+  statement: lines copied from the exam do not count towards the minimum
+  source: official call and exam booklet, paraphrased
+- id: maximo-30-linhas
+  kind: objective
+  verification: VERIFIED
+  statement: at most 30 lines
+  source: official exam booklet, essay page, paraphrased
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'

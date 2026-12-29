@@ -1,0 +1,58 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: inep-enem-redacao-prova-1998
+authority: Inep
+series: enem-redacao-prova
+category: prova
+title: Caderno de prova Enem 1998 | proposta de redação
+urls:
+  official: https://riep.inep.gov.br/server/api/core/bitstreams/75eeaaff-54d7-4320-9852-0a8d091d5a0a/content
+  file: https://riep.inep.gov.br/server/api/core/bitstreams/75eeaaff-54d7-4320-9852-0a8d091d5a0a/content
+edition: '1998'
+published: '1998-01-01'
+validity:
+  from: '1998-01-01'
+  until: '1998-12-31'
+  note: 'only the year is known: exam booklet of 1998, yellow version, in the official repository; it holds the instructions
+    printed for the candidate and does not say what leads to a zero'
+applies_to:
+  document_types:
+  - redacao-enem
+  event: enem
+  event_year: 1998
+rights:
+  text: metadata_only
+  note: the official documents, the source texts and the essay theme are not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: year
+  checked_at: '2026-12-29'
+  evidence: 'official file read on 2026-12-29: the essay task and the instructions printed for the candidate in the booklet
+    of 1998'
+  sha256: a47504cf05a0483c9f670bcd16fe1033055763547936d464d07c818223b991b3
+criteria:
+- id: tipo-textual
+  kind: subjective
+  verification: VERIFIED
+  statement: a dissertative text
+  source: official exam booklet, essay page, paraphrased
+- id: clareza-e-norma
+  kind: subjective
+  verification: VERIFIED
+  statement: sets out ideas clearly and coherently, in the cultivated standard of the language
+  source: official exam booklet, essay page, paraphrased
+- id: sem-citar-o-motivador
+  kind: subjective
+  verification: VERIFIED
+  statement: uses no expression of the source text
+  source: official exam booklet, essay page, paraphrased
+- id: titulo-obrigatorio
+  kind: subjective
+  verification: VERIFIED
+  statement: the essay must have a title
+  source: official exam booklet, essay page, paraphrased
+- id: tinta-folha-propria
+  kind: subjective
+  verification: VERIFIED
+  statement: in ink, on the sheet meant for the essay
+  source: official exam booklet, essay page, paraphrased

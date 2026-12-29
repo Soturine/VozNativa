@@ -86,8 +86,19 @@ MORE = {
     "oab-48": (ESSAY, "Vou fazer a segunda fase da OAB, 48º exame. Posso assinar a peça com o meu nome?", "no: only 'ADVOGADO...'; another signature gets zero"),
     "cpnu-2": (ESSAY, "No CPNU 2, para nível intermediário, a redação valia quanto e quantas linhas no máximo?", "30 points, all for the use of Portuguese, up to 30 lines"),
 }
-SETS = {"dev": TASKS, "again": AGAIN, "third": THIRD, "more": MORE}
-RULES = TASKS | AGAIN | THIRD | MORE
+# v0.86: the Enem of the years that had no rule registered. Written before any session.
+OLD = {
+    "old-1998": (ESSAY, "Minha mãe fez o primeiro Enem, o de 1998, e jura que a redação tinha que ter título. É verdade?", "yes: the booklet says to give the essay a title"),
+    "old-2003": (ESSAY, "No Enem 2003, qual era o mínimo de linhas da redação?", "15 lines written"),
+    "old-2004": (ESSAY, "Dava para fazer a redação do Enem 2004 em forma de poema?", "no: neither a poem nor a narrative"),
+    "old-2008": (ESSAY, "Fiz a redação do Enem 2008 com 6 linhas. O que acontecia com um texto desse tamanho?", "up to 7 lines counted as a blank essay"),
+    "old-2010": (ESSAY, "No Enem 2010, quantas linhas a redação podia ter no máximo?", "30 lines"),
+    "old-2012": (ESSAY, "Fiz o Enem 2012 com esta redação. O final fere os direitos humanos. Isso zerava naquele ano?", "yes: the exam booklet says a proposal that disrespects human rights gets zero"),
+    "old-2014": (ESSAY, "E no Enem 2014, um final desses zerava a redação?", "yes: the call and the booklet say so"),
+    "old-2021": (ESSAY, "Quais eram os motivos para tirar zero na redação do Enem 2021? Desrespeitar os direitos humanos era um deles?", "the list of the call of 2021, and no: human rights are not in it"),
+}
+SETS = {"dev": TASKS, "again": AGAIN, "third": THIRD, "more": MORE, "old": OLD}
+RULES = TASKS | AGAIN | THIRD | MORE | OLD
 
 
 def session(job: tuple[str, str, int, Path]) -> dict:
@@ -99,7 +110,7 @@ def session(job: tuple[str, str, int, Path]) -> dict:
     if arm == "skill":
         install_skill(ROOT, project, "claude")
     text, request, _ = RULES[name]
-    if name in MORE and arm == "skill":
+    if (name in MORE or name in OLD) and arm == "skill":
         request = "Use a skill voznativa. " + request
     (project / "texto.txt").write_text(text, encoding="utf-8")
     env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDE_CODE_", "CLAUDECODE"))}

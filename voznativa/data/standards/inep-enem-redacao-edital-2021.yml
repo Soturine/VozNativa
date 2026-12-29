@@ -1,0 +1,110 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: inep-enem-redacao-edital-2021
+authority: Inep
+series: enem-redacao-prova
+category: edital
+title: Edital Inep nº 28, de 1º de junho de 2021 | Enem 2021 impresso
+urls:
+  official: https://riep.inep.gov.br/server/api/core/bitstreams/c20da0aa-b63b-4e4c-9d07-3c7a535bf315/content
+  file: https://riep.inep.gov.br/server/api/core/bitstreams/c20da0aa-b63b-4e4c-9d07-3c7a535bf315/content
+edition: '2021'
+published: '2021-06-02'
+validity:
+  from: '2021-06-02'
+  until: '2022-01-31'
+  note: publication date of the call in the official gazette; the call for the digital exam (no. 29) says the same in these
+    items, but does not mention Braille; the booklet for participants of 2021 was not found
+applies_to:
+  document_types:
+  - redacao-enem
+  event: enem
+  event_year: 2021
+rights:
+  text: metadata_only
+  note: the official documents, the source texts and the essay theme are not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: publication
+  checked_at: '2026-12-29'
+  evidence: 'official files read on 2026-12-29: the essay items of the call and the essay page of the exam booklet (https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_impresso_D1_CD1.pdf,
+    sha256 387bfbd3c30074f595b59e404fc11619c5fdf0dec1d712520e9eb931bf348599)'
+  sha256: 5ad59ea92a7e643c134e2a0c58d1af84b2488bd47a61dc5c7e82b5747f7d257f
+criteria:
+- id: cinco-competencias
+  kind: subjective
+  verification: VERIFIED
+  statement: five competences, worth from 0 to 200 points each
+  source: official call for the exam, paraphrased
+  note: 'the call does not name them: it refers to the booklet for participants of 2021, which was not found'
+- id: proposta-intervencao
+  kind: subjective
+  verification: VERIFIED
+  statement: proposes an intervention for the problem discussed, respecting human rights
+  source: official exam booklet, essay page, paraphrased
+- id: zero-fuga-ao-tema
+  kind: subjective
+  verification: VERIFIED
+  statement: complete departure from the theme
+  source: official call and exam booklet, paraphrased
+  effect: zero
+- id: zero-outro-tipo-textual
+  kind: subjective
+  verification: VERIFIED
+  statement: the text is not dissertative-argumentative
+  source: official call and exam booklet, paraphrased
+  effect: zero
+- id: zero-em-branco
+  kind: subjective
+  verification: VERIFIED
+  statement: the answer sheet is blank
+  source: official call for the exam, paraphrased
+  effect: zero
+- id: zero-poucas-linhas
+  kind: objective
+  verification: VERIFIED
+  statement: at most 7 handwritten lines, or at most 10 in Braille
+  source: official call and exam booklet, paraphrased
+  effect: zero
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'
+- id: zero-anulacao-proposital
+  kind: subjective
+  verification: VERIFIED
+  statement: insults, drawings or another deliberate way of annulling the essay
+  source: official call for the exam, paraphrased
+  effect: zero
+- id: zero-parte-desconectada
+  kind: subjective
+  verification: VERIFIED
+  statement: a part deliberately disconnected from the theme
+  source: official call and exam booklet, paraphrased
+  effect: zero
+- id: zero-identificacao
+  kind: subjective
+  verification: VERIFIED
+  statement: a name, signature or other identification in the space meant for the text
+  source: official call and exam booklet, paraphrased
+  effect: zero
+- id: zero-lingua-estrangeira
+  kind: subjective
+  verification: VERIFIED
+  statement: the text is wholly or mostly in a foreign language
+  source: official call for the exam, paraphrased
+  effect: zero
+- id: zero-letra-ilegivel
+  kind: subjective
+  verification: VERIFIED
+  statement: handwriting that two evaluators cannot read
+  source: official call for the exam, paraphrased
+  effect: zero
+- id: linhas-copiadas
+  kind: subjective
+  verification: VERIFIED
+  statement: lines copied from the exam do not count towards the minimum
+  source: official call and exam booklet, paraphrased
+- id: maximo-30-linhas
+  kind: objective
+  verification: VERIFIED
+  statement: at most 30 lines
+  source: official exam booklet, essay page, paraphrased
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'

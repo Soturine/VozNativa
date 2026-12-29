@@ -37,7 +37,7 @@ from .text import YAML_LOADER
 KIND = "voznativa.standard_source"
 SCHEMA_VERSION = 1
 REGISTRY_DIR = Path(__file__).resolve().parent / "data" / "standards"
-CATEGORIES = ("edital", "manual", "norma", "rubrica", "template", "cartilha", "diretriz")
+CATEGORIES = ("edital", "manual", "norma", "rubrica", "template", "cartilha", "diretriz", "prova")
 VERIFICATION = ("CATALOGUED", "SOURCE_CITED", "VERIFIED", "STALE", "CONFLICTED", "BLOCKED")
 APPLICABLE_FROM = ("SOURCE_CITED", "VERIFIED")
 TEXT_RIGHTS = ("metadata_only", "paraphrase_only", "open_licence", "unknown")
@@ -50,7 +50,7 @@ ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,80}$")
 # v0.14 (B5): an official page with no date of its own (journal guidelines) is dated by the day it was read
 # ("access"): valid from then on, never before, and the resolver says the criteria must be rechecked.
 # v0.81: "file" is the day the official file was closed and "address" the month in its official address, when no page says the day it came out
-DATED_BY = ("publication", "access", "file", "address")
+DATED_BY = ("publication", "access", "file", "address", "year")
 # v0.14 (B5): the same decision in the vocabulary of template discovery
 DISCOVERY = {"APPLICABLE": "CONFIRMED", "APPLICABLE_UNVERIFIED": "FOUND", "UNKNOWN": "PROBABLE",
              "NOT_FOUND": "NOT_FOUND", "CONFLICTED": "CONFLICTED", "STALE": "UNKNOWN", "BLOCKED": "UNKNOWN",
@@ -218,6 +218,10 @@ def _of_the_year(entry: dict, year: int) -> bool:
 def _valid_on(entry: dict, day: date) -> bool:
     start = _date(entry["validity"]["from"])
     end = _date(entry["validity"].get("until"))
+    applies = entry["applies_to"]
+    years = [applies["event_year"]] if applies.get("event_year") else applies.get("event_years", [])
+    if end is None and years:  # the rules of one exam never reach the exam of another year
+        end = date(max(years), 12, 31)
     return start <= day and (end is None or day <= end)
 
 
