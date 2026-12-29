@@ -30,6 +30,8 @@ _FREE = {"auto": "estima|escola|escolas|retrato|retratos|ajuda|suficiente|sufici
 _LATIN = frozenset("machina officio libris vivo situ nihilo ante post cathedra tunc nunc lege jure facto aequo opere iure professo more abrupto parte voto votos works factory dono".split())
 _NOT_VICE = frozenset("em no na de do da e o a que foi é era são ou não se com por para ao já como mais das dos versa".split())
 # v0.71: "no pré quanto no pós-operatório", "pós tal intervenção"
+# v0.93: with these the prefix lost its accent and its hyphen: "predeterminado", "preconcebido"
+_ONE_WORD = re.compile(r"^pré-(determin|conceb|estabelec|dispo|exist)", re.I)
 _SMALL_WORDS = frozenset("tal tais quanto quando como cada este esta estes estas esse essa esses essas aquele aquela seu sua seus suas uma uns umas nos nas dos aos entre sobre até sem nem mas pois muito muita muitos muitas".split())
 _VICE = r"presid|campe|govern|prefeit|diret|reit|almirant|líder|lider|cônsul|consul|rei|rainha|chancel|minist|capit|secret|decan|artilh|campeonat|coorden|chef|president|primeir|treinad"
 
@@ -129,7 +131,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
                 continue
         elif not re.fullmatch(_FREE[pre], word) or pre == "contra" and re.search(r"\w\s+$", text[:m.start()]) and not re.search(r"\b(?:o|um|em|no|de|do|seu|os|dos|uns|a|na)\s+$", text[:m.start()], re.I):
             continue
-        add("written_apart", m, joined(pre, word), "")
+        add("written_apart", m, _ONE_WORD.sub(r"pre\1", joined(pre, word)), "")
     if "-" in low and not PREFIXES.isdisjoint(have):
         for m in _BOUND.finditer(text):
             pre, word = m["pre"].lower().replace("sócio", "socio").replace("vídeo", "video"), m["word"].lower()
@@ -140,7 +142,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
                 continue                                        # "anti-meio ambiente": the prefix goes with both words
             if text.count("`", 0, m.start()) % 2 or text[m.start("at") - 1:m.start("at")] in ("@", "/") or text[m.end("at"):m.end("at") + 1] == "@":
                 continue                                        # code, an address
-            if "-" in fix or _FOREIGN.search(word) or pre == "socio" and not _OF_SOCIETY.match(word) or _ANOTHER_THING.match(m["at"].lower()) or m["at"].lower().startswith("auto-falante") or not oldspelling.is_current(word) or word in ("se", "lhe", "nos", "las", "los", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez") or pre in ("video", "foto", "radio", "moto", "sobre", "contra", "re") and not oldspelling.is_current(fix):
+            if word in _PREFIXES or word == "meso" or "-" in fix or _FOREIGN.search(word) or pre == "socio" and not _OF_SOCIETY.match(word) or _ANOTHER_THING.match(m["at"].lower()) or m["at"].lower().startswith("auto-falante") or not oldspelling.is_current(word) or word in ("se", "lhe", "nos", "las", "los", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez") or pre in ("video", "foto", "radio", "moto", "sobre", "contra", "re") and not oldspelling.is_current(fix):
                 continue
             add("old_hyphen", m, fix, ", with no hyphen since the agreement of 2009")
     for signs, pattern, fix in _SET:
