@@ -3,7 +3,7 @@ name: voznativa
 description: Revisa, corrige, resume, explica, reescreve, adapta, audita e cria textos em português brasileiro sem mudar fatos, negação, condições, exceções, prazos ou compromissos, respeitando o gênero, o público e a voz do autor. Use sempre que o usuário entregar um texto e pedir para resumir (em uma frase, em tópicos), dizer do que trata ou o que aconteceu, ajudar a entender, explicar, encurtar, corrigir ou apontar erros (mesmo de um só tipo), trocar palavras ou contar a alguém por mensagem ou e-mail. Não resolva direto por parecer simples ou urgente, pois a skill também cuida do pedido rápido. Use também para melhorar, deixar mais claro, transcrever texto antigo, atualizar a ortografia, adaptar a um canal ou público (acadêmico, jurídico), humanizar texto de IA, escrever a partir de notas ou de um repositório, verificar se uma reescrita mudou o significado, ou conferir normas (revista, edital, ABNT). Não serve para achar um dado, traduzir ou converter arquivo. Também decide quando a resposta certa é não mudar.
 license: MIT
 metadata:
-  version: "0.99.0rc1"
+  version: "0.100.0rc1"
   language: pt-BR
 ---
 
@@ -108,7 +108,7 @@ Leia o **original** com as ferramentas do host quando puder (abrir o arquivo, ve
 ## Documentos longos, diagnóstico e integridade (v0.7)
 
 - **Documento longo:** `$VN rewrite doc.md --long-form on --cmd ...` reescreve por unidades. Código, tabelas, citações e verso (sem pedido) nunca vão ao modelo; nomes e siglas já introduzidos são passados a cada unidade; o documento inteiro é validado no fim e unidades que o quebram são revertidas. Sem `--cmd` disponível, siga o plano de `$VN plan` por seção e rode `$VN compare` no documento inteiro.
-- **Erros do original:** `$VN diagnose texto.txt` separa erro formal, contradição interna, escolha legítima (grafia antiga), licença literária e ambiguidade. Não corrija fato, enredo, causalidade ou compromisso sem pedido; apresente como sugestão. `--mode PROOFREAD` aplica só correções formais de alta confiança; um erro confirmado sem correção determinística vai ao modelo configurado (sem modelo, sai em `pending_formal_errors` para você corrigir); `PRESERVE` e `REVIEW` não alteram nada.
+- **Erros do original:** `$VN diagnose texto.txt` separa erro formal, contradição interna, escolha legítima (grafia antiga), licença literária e ambiguidade. Cada aviso diz em `trust` como o seu tipo foi em texto já revisado: `firm` errou em até 8% das leituras; em `check` e `unmeasured`, leia a frase e deixe de fora, sem listar, o que não for erro. Num rascunho com muitos descuidos, quase todos estão certos. Não corrija fato, enredo, causalidade ou compromisso sem pedido; apresente como sugestão. `--mode PROOFREAD` aplica só correções formais de alta confiança; um erro confirmado sem correção determinística vai ao modelo configurado (sem modelo, sai em `pending_formal_errors` para você corrigir); `PRESERVE` e `REVIEW` não alteram nada.
 - **Integridade:** `$VN integrity texto.txt` aponta caracteres invisíveis, controles bidi, caracteres de tag e homóglifos (exit 2 quando há algo suspeito). Não é detector de marca d'água nem de IA; não prometa que um texto "não tem marca d'água".
 - **Proveniência:** o `rewrite` devolve um bloco `provenance` (hashes, provider, `ai_assisted`). Não o omita nem o descreva como prova de autoria humana.
 
