@@ -35,7 +35,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | N48 | P1 | regras de prova por ano (Enem desde 2013, Encceja, Fuvest, Unicamp) e manuais de universidade | DONE: registradas; 17 de 18 respostas certas com a Skill, 8 sem ela | [AUDIT.md](AUDIT.md) |
 | N49 | P2 | a Skill chamada por quem só pergunta sobre a prova | duas descrições reprovaram nos pedidos apressados | [PLAN.md](PLAN.md#resultado-a-segunda-descrição-também-reprovou) |
 | N50 | P2 | Vunesp, UERJ, concursos, Enem 1998 a 2012, 2014, 2015 e 2021 | READY | [guia](../../guide/STANDARDS.md) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #203 8/8; PR #80; merge `f99ea87`; tag e pre-release `v0.81.0rc1` |
 | N47 | P1 | resumo reprovado só pela conta de "não", "pode" e "deve" | DONE: vira pergunta para quem lê; 103 de 104 afirmações viradas consertadas, como antes, e metade das mudanças em resumo certo | [PLAN.md](../v0.80/PLAN.md#segunda-conferência-passou) |
 | N46 | P1 | avisos falsos em textos inteiros: baixar de 12,6% para 8% ou menos, medido em textos novos | reprovou duas vezes: 12,8% e 9,1%; causas corrigidas, sem promessa de taxa | [v0.79](../v0.79/PLAN.md#resultado-da-segunda-leitura-reprovou) |
 | N45 | P1 | uma frase sozinha sem acento; "as 8h", "por ai", "segue os arquivos" | DONE: o acento como nota, o resto como sugestão; "agente vai" e "esta tudo certo" falharam e ficaram fora | [v0.78](../v0.78/PLAN.md) |
@@ -77,3 +77,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 28/12/2026: primeira descrição nova: 73 de 96 pedidos apressados contra 86; reprovou.
 - 29/12/2026: segunda descrição: 83 de 96 contra 87; reprovou. Fica a da v0.80. As respostas sobre provas: 17 de 18 certas com a Skill, 8 de 18 sem ela.
 - 29/12/2026: CI manual [#203](https://github.com/Soturine/VozNativa/actions/runs/52441755661) sobre `c03feb6`: 8 de 8. Suíte local: 2.500 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #80 integrado em `f99ea87`; tag e pre-release `v0.81.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.82 continua em `evolution/v0.82`.
