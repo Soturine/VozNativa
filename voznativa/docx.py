@@ -432,6 +432,20 @@ def _other_parts(path: Path) -> tuple[list[dict], dict[str, str]]:
     return elements, refused
 
 
+def _hidden_elsewhere(z: zipfile.ZipFile, styles: str) -> list[dict]:
+    """v0.108: the hidden text of notes, headers and footers. White letters in a header that also has a drawing may be over it, and are not said."""
+    out, notes, types = [], _notes(z), _content_types(z)
+    for part, xml in notes.items():
+        out += hidden.in_word(xml, _note_spans(part, xml), styles)
+    for part in sorted(n for n in z.namelist() if n.endswith(".xml") and _text_kind(n, types) in ("header", "footer") and z.getinfo(n).file_size <= MAX_DOCUMENT_BYTES):
+        xml = _decode(z.read(part)) or ""
+        if not re.search(r"<!DOCTYPE|<!ENTITY", xml, re.I):
+            with_text = [s for s in _paragraph_spans(xml) if "<w:t" in xml[s["start"]:s["end"]]]
+            drawn = re.search(r"<w:(?:drawing|pict)\b", xml)
+            out += [h for h in hidden.in_word(xml, {f"{_stem(part)}:p{n}": s for n, s in enumerate(with_text)}, styles) if not (drawn and h["why"] == "branca")]
+    return out
+
+
 def _read_other_parts(coverage: dict, refused: dict[str, str]) -> dict:
     """Coverage after ``_other_parts``: the parts it read are read (read only); a refused part stays unread,
     with its reason. The other limits (tracked deletions, text boxes, visual content) are unchanged."""
@@ -453,7 +467,8 @@ def extract(path: str | Path, other_parts: bool = False) -> dict:
     elements, spans = [], _paragraph_spans(xml)
     with _open_package(path) as z:
         styles = _decode(z.read("word/styles.xml")) or "" if "word/styles.xml" in names and z.getinfo("word/styles.xml").file_size <= MAX_DOCUMENT_BYTES else ""
-    unseen = hidden.in_word(xml, spans, styles)
+        unseen = hidden.in_word(xml, {f"p{n}": s for n, s in enumerate(spans)}, styles)
+        unseen += _hidden_elsewhere(z, styles) if other_parts else []
     for n, span in enumerate(spans):
         xml_p = xml[span["start"]:span["end"]]
         info = _analyse(xml_p)

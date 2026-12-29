@@ -65,14 +65,14 @@ def _why(look: str, dark: bool) -> str | None:
     return "branca" if colour and _white(colour[1]) and not dark else None
 
 
-def in_word(xml: str, spans: list[dict], styles_xml: str) -> list[dict]:
-    """``[{"paragraph", "why", "text"}]`` for the body of a Word document."""
+def in_word(xml: str, spans: dict[str, dict], styles_xml: str) -> list[dict]:
+    """``[{"paragraph", "why", "text"}]`` for the body of a Word document, its notes or a header; ``spans`` has the paragraphs by name."""
     if not re.search(r"<w:vanish\b|<w:color\b|<w:sz w:val=\"[1-4]\"", xml + styles_xml):
         return []
     styles, out = _Styles(styles_xml), []
     page = re.search(r'<w:background\b[^>]*w:color="([^"]*)"', xml)
     painted = bool(page and not _white(page[1]) and page[1].lower() != "auto")
-    for n, span in enumerate(spans):
+    for name, span in spans.items():
         xml_p = xml[span["start"]:span["end"]]
         if span["nested"] or "<w:t" not in xml_p:                # a text box has a colour of its own
             continue
@@ -93,7 +93,7 @@ def in_word(xml: str, spans: list[dict], styles_xml: str) -> list[dict]:
                 found[-1][1] += text
             else:
                 found.append([why, text])
-        out += [{"paragraph": f"p{n}", "why": why, "text": text.strip()} for why, text in found if why and _words(text) >= LEAST_WORDS and not _FORM.fullmatch(text.strip())]
+        out += [{"paragraph": name, "why": why, "text": text.strip()} for why, text in found if why and _words(text) >= LEAST_WORDS and not _FORM.fullmatch(text.strip())]
     return out
 
 

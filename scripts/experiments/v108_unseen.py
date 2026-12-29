@@ -12,6 +12,6 @@ sys.path.insert(0, str(ROOT))
 from voznativa import docx, pdf  # noqa: E402
 
 files = sorted(p for p in Path(sys.argv[1]).expanduser().rglob("*") if p.suffix in (".docx", ".pdf"))
-found = {p.name: (docx if p.suffix == ".docx" else pdf).extract(p).get("hidden", []) for p in files}
+found = {p.name: (docx if p.suffix == ".docx" else pdf).extract(p, **({"other_parts": True} if p.suffix == ".docx" else {})).get("hidden", []) for p in files}
 Path(sys.argv[2]).write_text(json.dumps({k: v for k, v in found.items() if v}, ensure_ascii=False, indent=1), encoding="utf-8")
 print(json.dumps({kind: {"files": sum(n.endswith(kind) for n in found), "warned": sum(n.endswith(kind) and bool(v) for n, v in found.items())} for kind in ("docx", "pdf")}))

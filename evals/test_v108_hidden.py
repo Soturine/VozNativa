@@ -5,6 +5,7 @@ import json
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,7 +13,9 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "evals"))
 from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject  # noqa: E402
 from test_v099_docx_inplace import build, run  # noqa: E402
+from test_v09_docx import NS  # noqa: E402
 from test_v09_pdf import pypdf  # noqa: E402
+from test_v101_docx_notes import with_notes  # noqa: E402
 from test_v103_documents import command  # noqa: E402
 from voznativa import docx, hidden, pdf  # noqa: E402
 
@@ -72,6 +75,18 @@ class Word(Folder):
                 json.loads(out)
         clean = str(build(self.folder, par(run(SEEN))))
         self.assertNotIn("quem abre o arquivo", command("docx", "extract", clean, "--list")[1])
+
+
+    def test_a_note_and_a_header_are_looked_at_too(self):
+        source = with_notes(self.folder, par(run(ORDER, WHITE)))
+        self.assertEqual([(h["paragraph"], h["why"], h["text"]) for h in docx.extract(source, other_parts=True)["hidden"]], [("footnotes:p0", "branca", ORDER)])
+        self.assertIn(ORDER, command("docx", "extract", str(source), "--list")[1].split("\np0")[0])
+        for drawing in ("", "<w:drawing/>"):                       # white letters may be over the drawing
+            with zipfile.ZipFile(source, "a") as z:
+                z.writestr(f"word/header{1 if not drawing else 2}.xml", f"<w:hdr {NS}>{par(run(ORDER, WHITE), f'<w:r>{drawing}</w:r>')}</w:hdr>")
+            with self.subTest(drawing or "no drawing"):
+                found = [(h["paragraph"], h["text"]) for h in docx.extract(source, other_parts=True)["hidden"]]
+                self.assertEqual([f for f in found if f[0].startswith("header")], [("header1:p0", ORDER)])
 
 
 class Pdf(Folder):
