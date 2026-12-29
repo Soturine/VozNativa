@@ -23,7 +23,7 @@ class StillWentBy(unittest.TestCase):
             "Nenhuma das soluções deram certo.": ("deram", "deu"), "Cada um dos alunos trouxeram um livro.": ("trouxeram", "trouxe"), "Nenhum dos vizinhos chegaram cedo.": ("chegaram", "chegou"),
             "Caso ele quiser vir, me avise.": ("quiser", "queira"), "Caso eu já tiver a chave, aviso.": ("tiver", "tenha"), "Caso for viajar, leve água.": ("for", "vá"),
             "De onde vem essas informações?": ("vem", "vêm"), "A operação foi bem sucedida.": ("bem sucedida", "bem-sucedida"), "O forno sempre esta dando defeito.": ("esta", "está"),
-            "O jornal trás novidades.": ("trás", "traz"), "Chegou os livros novos.": ("Chegou", "Chegaram"), "Preciso de um pratos novo.": ("pratos", None), "O pratos caíram.": ("pratos", None),
+            "O jornal trás novidades.": ("trás", "traz"), "Chegou os livros novos.": ("Chegou", "Chegaram"),
             "Vou te ajuda amanhã.": ("ajuda", "ajudar"), "Gostaria de sabe a resposta.": ("sabe", "saber"), "Ele quer compra um carro.": ("compra", "comprar"),
         }.items():
             with self.subTest(text):
@@ -31,7 +31,7 @@ class StillWentBy(unittest.TestCase):
 
     def test_what_is_right_stays(self):
         for text in ("Será feito várias vezes.", "Os papéis em cada uma das gavetas estão velhos.", "Neste caso, for quem for, abra.", "Se o caso for grave, ligue.", "Em último caso tiver paciência.",
-                     "Um deles saiu.", "É um simples aviso.", "O francês chegou.", "Quarenta e um pratos caíram.", "Comprei um lápis e um ônibus de brinquedo.",
+                     "Um deles saiu.", "Todas e cada uma dessas cartas foram lidas.", "O topos aparece no sermão.", "Falta um antivírus.", "É um simples aviso.", "O francês chegou.", "Quarenta e um pratos caíram.", "Comprei um lápis e um ônibus de brinquedo.",
                      "O que você quer resolve o problema.", "Se não quer começa outro assunto.", "Ela vai para casa.", "Ele não pode nada.", "Ele quer ajuda.", "Preciso de ajuda com a mudança.",
                      "Olhou para trás os dois lados.", "Dias trás dias.", "Até que esta sendo a primeira."):
             with self.subTest(text):

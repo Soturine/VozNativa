@@ -40,9 +40,6 @@ _LOST_R = re.compile(rf"(?<![\w-]){_WILL}\s+(?:(?P<who>me|te|lhe|nos|se)\s+)?(?P
 # "Chegou os livros": who arrives is what comes after
 _CAME = re.compile(r"(?:^|(?<=[.!?;:]\s)|(?<=\bmas\s)|(?<=\be\s)|(?<=\bquando\s)|(?<=\bainda\s)|(?<=\bjá\s)|(?<=\bsó\s))(?P<at>chegou|sobrou|faltou|falta|aconteceu|ocorreu|surgiu|apareceu|nasceu|morreu|sumiu)\s+(?:os|as)\s+(?:(?:meus|minhas|seus|suas|noss[oa]s|primeir[oa]s|nov[oa]s|outr[oa]s)\s+)?(?P<noun>[a-zà-ú]{3,}s)(?![\w-])", re.I)
 _CAME_MANY = {"chegou": "chegaram", "sobrou": "sobraram", "faltou": "faltaram", "falta": "faltam", "aconteceu": "aconteceram", "ocorreu": "ocorreram", "surgiu": "surgiram", "apareceu": "apareceram", "nasceu": "nasceram", "morreu": "morreram", "sumiu": "sumiram"}
-# "Preciso de um gráficos", "O valores não batem"
-_ONE_OF_MANY = re.compile(r"(?<![\w-])(?P<det>um|uma|(?-i:O))\s+(?P<at>[a-zà-ú]{4,}s)(?![\w-])", re.I)
-_LOOKS_MANY = frozenset("campus campos bônus bónus virus mecenas cosmos pathos páthos ethos temos pelos somos fomos vamos podemos pandas rails vocês reticências séries series deles delas desses dessas destes destas daqueles daquelas nesses nessas nestes nestas eles elas simples status aspas reles outros outras demais ademais depois antes através atrás apenas ambos ambas quantos quantas todos todas poucos poucas tantos tantas óculos parabéns pêsames férias costas dias vezes campos pires tênis lápis ônibus vírus menos mais atlas".split())
 # "O que você quer resolve assim", "se não quer começa a procurar outro": two verbs, each of its own clause
 _OPENS = re.compile(r"(?<![\w-])(?:que|quem|se|quando|onde|como)\s+(?:(?:eu|você|vc|ele|ela|a\s+gente|se|me|não|nao|só|também)\s+){0,3}$", re.I)
 _NOT_CLIPPED = frozenset("pode deve para pela cada nada fora sobre entre ante mesma mesmo certa toda outra essa nessa dessa alguma nenhuma uma numa hoje agora sempre onde quase bastante sobe".split())
@@ -51,11 +48,6 @@ _NOT_CLIPPED = frozenset("pode deve para pela cada nada fora sobre entre ante me
 def _noun(word: str) -> bool:
     from .agreement import _has_plural
     return _has_plural(word, "masculine") or _has_plural(word, "feminine")
-
-
-def _has(word: str, gender: str) -> bool:
-    from .agreement import _has_plural
-    return _has_plural(word, gender)
 
 
 def _one(word: str) -> str | None:
@@ -83,7 +75,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         for m in _NOT_ONE.finditer(text):
             word = m["at"].lower()
             fix = _one(word)
-            if fix and fix != word and not re.search(r"(?<![\w-])(?:de|em|para|com|por|a|sobre|entre|sob|do|no)\s+$", text[:m.start()], re.I):          # "os arquivos em cada um deles serão"
+            if fix and fix != word and not re.search(r"(?<![\w-])(?:de|em|para|com|por|a|sobre|entre|sob|do|no|e|ou)\s+$", text[:m.start()], re.I):          # "os arquivos em cada um deles serão"
                 add("verb_agreement", m, f"'{m['who']} … {m['at']}': the verb goes with '{m['who']}', which is one", fix)
     for m in _IN_CASE.finditer(text) if "caso" in have else ():
         if not re.search(r"(?<![\w-])(?:o|no|do|ao|um|este|esse|neste|nesse|deste|desse|pelo|qualquer|todo|outro|cada|se|seu|meu|teu|nosso|[uú]ltimo|primeiro|segundo|melhor|pior)\s+$", text[:m.start()], re.I):
@@ -103,10 +95,6 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     for m in _CAME.finditer(text) if not have.isdisjoint(_CAME_MANY) else ():
         if _noun(m["noun"].lower()[:-1]) or _noun(m["noun"].lower()[:-2]):
             add("verb_first", m, f"'{m['at']} … {m['noun']}': who does it is plural", _CAME_MANY[m["at"].lower()])
-    for m in _ONE_OF_MANY.finditer(text) if not have.isdisjoint(("um", "uma", "o")) else ():
-        det, word = m["det"].lower(), m["at"].lower()
-        if word not in _LOOKS_MANY and oldspelling.is_current(word) and not word.endswith("ês") and m["at"][0].islower() and not re.match(r"\.\w|[(\[_/]", text[m.end():]) and not re.search(r"(?:mil|cento|cem|vinte|[a-z]+[ei]nta)\s+e\s+$", text[:m.start()], re.I) and _has(word[:-1], "feminine" if det == "uma" else "masculine"):
-            add("number_clash", m, f"'{m[0]}': one word is singular and the other plural", None)
     for m in _LOST_R.finditer(text) if not have.isdisjoint(_WILL_WORDS) else ():
         word = m["at"].lower()
         if word in _NOT_CLIPPED or m[0].lower().startswith(word) or not oldspelling.is_current(word) or not oldspelling.is_current(word + "r") or not oldspelling.is_current(word[:-1] + ("ando" if word[-1] == "a" else "endo")) or _OPENS.search(text[:m.start()]) and not m[0].lower().startswith(("vou", "vai", "vamos", "vão")) \
