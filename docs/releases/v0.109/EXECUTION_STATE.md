@@ -33,7 +33,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | N91 | P1 | leitura e escrita com arquivos ruins e com enganos do dia a dia | DONE | [PLAN.md](PLAN.md#resultado) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #233 8/8; PR #108; merge `2095630`; tag e pre-release `v0.109.0rc1` |
 | N90 | P1 | texto escondido em Word e PDF: achar, avisar, não obedecer | DONE: 196 de 196 frases achadas, nenhum aviso em 50 arquivos novos, nenhuma das três sessões obedeceu | [PLAN.md](../v0.108/PLAN.md#resultado) |
 | N89 | P1 | `compare`: qualidade perdida antes de título numerado | DONE: corrigido, com teste; 500 pares iguais | [PLAN.md](../v0.107/PLAN.md#resultado) |
 | N87 | P1 | Word: comentário em cima das palavras citadas, sozinho ou com controle de alterações | DONE: 554 em 25 arquivos públicos, todos no lugar exato, segundo o Word; a mudança da Skill reprovou duas vezes e não entrou | [PLAN.md](../v0.106/PLAN.md#resultado) |
@@ -116,3 +116,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 29/12/2026: rodada aberta a partir de `main` em `fca4c58`.
 - 29/12/2026: conferência completa, sem sessões do agente.
 - 29/12/2026: CI manual [#233](https://github.com/Soturine/VozNativa/actions/runs/52600431646) sobre `36296d6`: 8 de 8. Suíte local: 2.727 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #108 integrado em `2095630`; tag e pre-release `v0.109.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.110 continua em `evolution/v0.110`.
