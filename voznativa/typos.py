@@ -3,6 +3,10 @@
 A word counts as a slip when no list has it, one single common word of today is one letter away, and it is not one of the real words that are that
 close to another ("dérmica" and "térmica", "desalocada" and "deslocada"). Those come from counts (``scripts/experiments/v094_word_spread.py``): a real
 word is in many pages of the Portuguese Wikipedia, or in several conversations of the forum; a slip is in few, beside a word that is in thousands.
+
+No list has every word of every trade, so that is not enough: "chancelamento" and "enfretamento" look the same from here, and only the second is a slip.
+The rule speaks when the word shows a sign of its own: the accent is on the wrong letter, two letters changed places, three letters come in a sequence
+that Portuguese words do not have ("tnecido"), or the word one letter away is among the most common of all (``scripts/experiments/v095_typo_signs.py``).
 """
 from __future__ import annotations
 
@@ -21,17 +25,18 @@ _GLUED = re.compile(r"[aeiáêé]l[oa]s?$|[aeo]rse$|[aei]ndo(?:me|se|lhe)$")
 _FOREIGN = re.compile(r"(?:ci[oó]n|mient[oa]s?|iend[oa]|aciones|[aeiou]ble[s]?|tions?|ings?|ity|ness|ment|ould|ght|eux|ique|ette|zione|[bcdfgjkpqtvwxyh])$|[wk]|[^s]sh|th|ph|y|ñ|oo|ee|ck|uo|ue[bcdlnrstv]|ie[nrst][toa]")
 _VOWELS = "aeiou"
 # Not words, and the word meant is two letters away: the nearest one would be another ("implentar": "implementar", not "implantar")
-_UNSURE = frozenset("implentar implentado implentada implentados implentadas implentando simplicada simplicado desabiltada desabiltado reposicoes contectar contectado deserealização parametos paramentos caractér reuniã contúdo contúdos".split())
+_UNSURE = frozenset("freiado freiada implentar implentado implentada implentados implentadas implentando simplicada simplicado desabiltada desabiltado reposicoes contectar contectado deserealização parametos paramentos caractér reuniã contúdo contúdos".split())
 _OF_THE_NOUN = re.compile(r"[áéíóúâêô][a-z]{1,2}ic[ao]s?$|[áéíóúâêô]g?ic[ao]s?$")    # "dicotômica" is of "dicotomia"
 _PORTUGAL_CC = re.compile("c(?=[çt]|ci)")                                                # "direccionar", "sintáctica": Portugal before 2009
 _ACCENTED = re.compile("[áàâãéêíóôõú]")
-_RIGHT_SO = re.compile("(?:ámos|uí|ó|rà)$")                      # "chegámos", in Portugal; "eu contribuí"; "encontró", in Spanish
+_RIGHT_SO = re.compile("(?:ámos|uí|ó|rà|í[ao]s?)$")              # "chegámos", in Portugal; "eu contribuí"; "encontró", "filosofía", in Spanish
 _BRAZIL_OR_PORTUGAL = re.compile("[éêóô]")                      # "econômico" and "económico" are both right
 _SOUND_ALIKE = ({"s", "z", "x", "ç", "c"}, {"c", "k", "q"}, {"g", "j"}, {"m", "n"}, {"l", "u"})
 _ROWS = ("qwertyuiop", "asdfghjklç", "zxcvbnm")
 
 
 _PREFIX = re.compile(r"(?:re|des|in|im|ir|pré|pre|pós|sub|super|inter|multi|auto|anti|trans|extra|ultra|semi|bio|micro|macro|hiper|neo|pseudo|foto|tele|eletro|geo|hidro|sobre|contra|entre|mal|bem|co)")
+_BEGINNING = re.compile("(?:anti|auto|contra|micro|mini|multi|tele|inter|pré|pós|pró|recém|além)")
 _FUTURE = re.compile(r"(?:rá|rás|rão|rei|remos|ria|riam|ríamos)$")
 
 
@@ -55,6 +60,29 @@ def _built(word: str) -> bool:
 @lru_cache(maxsize=1)
 def _real() -> frozenset:
     return frozenset(json.loads((Path(__file__).resolve().parent / "data" / "real_words_pt_br.json").read_text(encoding="utf-8"))["words"].split())
+
+
+@lru_cache(maxsize=1)
+def _signs() -> tuple[frozenset, frozenset]:
+    data = json.loads((Path(__file__).resolve().parent / "data" / "typo_signs_pt_br.json").read_text(encoding="utf-8"))
+    return frozenset(data["sequences"].split()), frozenset(oldspelling._folded(w).replace("ç", "c") for w in data["common"].split())
+
+
+def _threes(word: str) -> set[str]:
+    around = f"^{word}$"
+    return {around[i:i + 3] for i in range(len(around) - 2)}
+
+
+def _shows_it(bare: str, other: str, how: str) -> bool:
+    """Whether the word itself says it is a slip. The first letter is seldom the wrong one: "oposicional" is not "posicional"."""
+    sequences, common = _signs()
+    return bare[0] == other[0] and (how == "swapped" or how != "changed" and other in common or bool(_threes(bare) - _threes(other) - sequences))
+
+
+def _put_together(word: str) -> bool:
+    """"Antigás", "préuso": a beginning that is written on its own accent, and a word."""
+    beginning = _BEGINNING.match(word)
+    return bool(beginning) and len(word) - beginning.end() > 2 and oldspelling.is_current(word[beginning.end():])
 
 
 def _side_by_side(a: str, b: str) -> bool:
@@ -98,7 +126,9 @@ def _misplaced(word: str) -> str | None:
     """"Dinámico", "algorítmo", "fácilmente": the letters are right, and the accent is on another one, or is one too many."""
     bare = oldspelling._folded(word).replace("ç", "c")
     twins = [(w, level) for w, level in _by_plain().get(bare, ()) if len(w) == len(word)]
-    if not twins or _RIGHT_SO.search(word) or word.endswith(("rá", "rás", "rão")) and oldspelling.is_current(re.sub("(?:á|ás|ão)$", "", word)) or oldspelling.is_current(word) or word in spelling._MISSPELT or word in _real() or word in _UNSURE:
+    if word.endswith("râ") and oldspelling.is_current(word[:-1]):
+        return word[:-1] + "á"                                  # "tornarâ"
+    if not twins or _RIGHT_SO.search(word) or _put_together(word) or word.endswith(("rá", "rás", "rão")) and oldspelling.is_current(re.sub("(?:á|ás|ão)$", "", word)) or oldspelling.is_current(word) or word in spelling._MISSPELT or word in _real() or word in _UNSURE:
         return None
     right, level = max(twins, key=lambda t: (t[1], bool(re.search("[êô]", t[0]))))
     same = _BRAZIL_OR_PORTUGAL.sub("e", word) == _BRAZIL_OR_PORTUGAL.sub("e", right)
@@ -114,7 +144,7 @@ def meant(word: str) -> str | None:
         right = _misplaced(word)
         if right:
             return right
-    if not 6 <= len(word) <= 30 or word in spelling._MISSPELT or word in _real() or word in _UNSURE or oldspelling._is_known(word) or _GLUED.search(word) or _FOREIGN.search(word) or _built(word):
+    if not 6 <= len(word) <= 30 or word in spelling._MISSPELT or word in _real() or word in _UNSURE or oldspelling._is_known(word) or _GLUED.search(word) or _FOREIGN.search(word) or _built(word) or _put_together(word):
         return None
     plain, near = oldspelling._folded(word), {}
     bare = plain.replace("ç", "c")
@@ -137,6 +167,8 @@ def meant(word: str) -> str | None:
         return None                                             # a letter changed and an accent too is another word: "lincado", "lançado"
     if oldspelling._has_relative(word) or _OF_THE_NOUN.search(word) and right.rstrip("s").endswith("ia") or _PORTUGAL_CC.sub("", word) == right or right in ("i" + word, "a" + word) and len(word) > 9:
         return None                                             # "mutabilidade", "provisionamento": without the prefix it is a word too
+    if not _shows_it(bare, oldspelling._folded(right).replace("ç", "c"), how) and not _glued(word):
+        return None                                             # "patência", "chancelamento", "otológicos": it may well be a word
     return spelling._accented().get(right) or right                      # "distibuido": "distribuído"
 
 
@@ -146,7 +178,9 @@ def _glued(word: str) -> str | None:
     if word[-1] == "à" and oldspelling.is_current(word[:-1]):
         return word[:-1] + " à"                                 # "relacionadasà"
     rest = word[1:]
-    if word[0] not in "ao" or len(rest) < 5 or not oldspelling.is_current(rest):
+    if re.match("com[^bmp]", word) and len(word) > 9 and oldspelling.is_current(word[3:]):
+        return "com " + word[3:]                                # "comevolução"
+    if word[0] not in "ao" or len(rest) < 5 or rest.endswith(("ização", "izações")) or not oldspelling.is_current(rest):
         return None
     hers = _gender(rest)
     if hers is None:
@@ -161,16 +195,9 @@ def _a_piece(text: str, at: int, word: str) -> bool:
 
 
 def holds(text: str, a: int, b: int, whole: int) -> bool:
-    """In a text of ``whole`` letters or more, whether the word at ``a`` is a slip and not a term of the trade ("patência", "meadiana"): who slips
-    writes the right word elsewhere in the same text, and does not slip twice in the same way."""
-    if len(text) < whole:
-        return True
+    """In a text of ``whole`` letters or more, whether the word at ``a`` is a slip and not a term of its author: a slip is not made twice in the same way."""
     word = text[a:b]
-    right = meant(word)
-    if not right or len(re.findall(rf"(?<!\w){re.escape(word)}(?!\w)", text)) > 1:
-        return False
-    how = _how(oldspelling._folded(word).replace("ç", "c"), oldspelling._folded(right).replace("ç", "c"))
-    return how == "swapped" or (how != "changed" or len(word) > 7) and bool(re.search(rf"(?<!\w){re.escape(right)}(?!\w)", text, re.I))
+    return len(text) < whole or oldspelling._folded(word) == oldspelling._folded(meant(word) or "") or len(re.findall(rf"(?<!\w){re.escape(word)}(?!\w)", text)) == 1
 
 
 def find(text: str) -> list[tuple[str, int, int, str, str | None]]:

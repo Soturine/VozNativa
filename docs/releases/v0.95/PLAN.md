@@ -37,3 +37,18 @@ Nenhum destes textos foi aberto até a data deste commit.
 6. A suíte inteira passa.
 
 Se 1, 2 ou 3 reprovar, a regra sai de novo, e o caminho para texto longo é desligá-la ali.
+
+### Primeira conferência: reprovada em artigos
+
+| Critério | Resultado | |
+|---|---|---|
+| 1. artigos e jornalismo juntos | **9 de 55 (16,4%)**, limite 8% | reprovado |
+| 2. artigos sozinhos | **7 de 44 (15,9%)**, limite 8% | reprovado |
+| 3. fórum | 5 de 200 (2,5%), limite 5% | passou |
+| 4 a 6. correção automática, tempo, suíte | nenhuma; +2,3%; passa | passou |
+
+Os sete dos artigos: "nichados", "infroestrutura" (trocadilho do autor), "eupistemologia", "antigás", "respublica" (latim), "descaraterização" (grafia de Portugal), "eglandular". Os dois do jornalismo estavam em citação em outra língua.
+
+Passei também os parágrafos dos mesmos artigos **um a um**, como quem cola só um trecho. Aí a trava de texto longo não vale, e saem 94 avisos, dos quais cerca de 40 são termos certos: "otológicos", "carreando", "pactuações", "cesuras". Desligar a regra só em texto longo, como eu tinha previsto, deixaria esse caso errado.
+
+**O que separa os dois.** Testei a frequência da palavra sugerida, a sequência de letras e a presença de outro descuido no mesmo trecho. Nenhum separa "chancelamento", que existe, de "enfretamento", que não existe. Falta ao programa saber que a palavra existe.

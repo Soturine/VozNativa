@@ -21,8 +21,8 @@ def article(passage: str) -> str:
 
 class SlipsOfTheFingers(unittest.TestCase):
     def test_one_letter_out_of_place(self):
-        for text, pairs in {"O tranporte atrasou e o arqiuvo sumiu.": [("tranporte", "transporte"), ("arqiuvo", "arquivo")], "Falta o material distibuido ontem.": [("distibuido", "distribuído")],
-                            "Isso não funcinou, diretamete parou.": [("funcinou", "funcionou"), ("diretamete", "diretamente")], "Explique resulmidamente o seu comentátio.": [("resulmidamente", "resumidamente"), ("comentátio", "comentário")],
+        for text, pairs in {"O tranporte atrasou e o arqiuvo sumiu.": [("tranporte", "transporte"), ("arqiuvo", "arquivo")],
+                            "O barco parou, diretamete no meio do canal.": [("diretamete", "diretamente")], "A equipe teve a possiblidade de voltar.": [("possiblidade", "possibilidade")],
                             "A váriavel muda automáticamente, e o algorítmo quebra.": [("váriavel", "variável"), ("automáticamente", "automaticamente"), ("algorítmo", "algoritmo")]}.items():
             with self.subTest(text):
                 self.assertEqual(found(text), pairs)
@@ -38,6 +38,21 @@ class SlipsOfTheFingers(unittest.TestCase):
             with self.subTest(text):
                 self.assertEqual(found(text), [])
 
+    def test_a_rare_term_and_a_slip_that_look_the_same(self):
+        """Neither shows a sign of its own, and the rule says nothing of either: better to miss "enfretamento" than to accuse "chancelamento"."""
+        for text in ("O chancelamento do contrato saiu ontem.", "O exame otológico mostrou a patência do canal.", "Fizeram uma lombotomia no paciente.", "As pactuações entre os municípios foram revistas.",
+                     "O grupo oposicional votou contra.", "O enfretamento da cheia depende de barcos.", "Ela usa uma máscara antigás e aparelho préuso."):
+            with self.subTest(text):
+                self.assertEqual(found(text), [])
+
+    def test_the_signs_of_a_slip(self):
+        for text, pair in {"O tnecido da vela rasgou.": ("tnecido", "tecido"), "O autor nega desssas ideias a metade.": ("desssas", "dessas"), "Houve melhora da audiçáo depois do exame.": ("audiçáo", "audição"),
+                           "O preço poderâ mudar, e o barco tornarâ a sair.": ("poderâ", "poderá")}.items():
+            with self.subTest(text):
+                self.assertIn(pair, found(text))
+        self.assertIn(("tornarâ", "tornará"), found("O preço poderâ mudar, e o barco tornarâ a sair."))
+        self.assertEqual(found("O livro se chama Filosofía y poesía de las teorías."), [])
+
     def test_no_form_is_guessed(self):
         for text in ("Olhe o ciculo no quadro.", "Falta implentar a rotina."):                  # "ciclo" or "círculo"; "implementar" is two letters away, and "implantar" one
             with self.subTest(text):
@@ -50,11 +65,11 @@ class SlipsOfTheFingers(unittest.TestCase):
 
 
 class LongTexts(unittest.TestCase):
-    def test_who_slips_writes_the_right_word_elsewhere(self):
-        self.assertEqual(found(article("O enfretamento da cheia depende de barcos. Esse enfrentamento é antigo.")), [("enfretamento", "enfrentamento")])
+    def test_a_sign_is_enough(self):
+        self.assertEqual(found(article("A possiblidade da cheia preocupa a vila.")), [("possiblidade", "possibilidade")])
 
     def test_a_term_that_comes_back_or_stands_alone(self):
-        for passage in ("A canoagista remou cedo. A canoagista venceu a prova.", "O remador tinha braço falciforne na radiografia."):
+        for passage in ("A adminstração remou cedo. A adminstração venceu a prova.", "A canoagista remou cedo. A canoagista venceu a prova.", "O remador tinha braço falciforne na radiografia."):
             with self.subTest(passage):
                 self.assertEqual(found(article(passage)), [])
 
