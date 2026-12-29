@@ -453,6 +453,69 @@ window.DEMO = {
    "after": "203 de 206",
    "version": "0.24",
    "audit": "docs/releases/v0.24/PROMISE_MATRIX.md"
+  },
+  {
+   "what": "trocas em número escrito com \"x\" (\"1x0\", \"10x15 cm\") que o programa percebe",
+   "before": "4 de 13",
+   "after": "13 de 13",
+   "version": "0.23",
+   "audit": "docs/releases/v0.23/AUDIT.md"
+  },
+  {
+   "what": "avisos falsos de gramática em notícias e artigos publicados",
+   "before": "3 de 10",
+   "after": "1 de 8",
+   "version": "0.19",
+   "audit": "docs/releases/v0.19/AUDIT.md"
+  },
+  {
+   "what": "sugestões de mudança sem motivo, ou que mudariam o sentido, em artigos de 2020",
+   "before": "25 de 87",
+   "after": "17 de 76",
+   "version": "0.18",
+   "audit": "docs/releases/v0.18/AUDIT.md"
+  },
+  {
+   "what": "sugestões de mudança sem motivo, ou que mudariam o sentido, em artigos de 2021",
+   "before": "42 de 122",
+   "after": "23 de 99",
+   "version": "0.17",
+   "audit": "docs/releases/v0.17/AUDIT.md"
+  },
+  {
+   "what": "sugestões de mudança sem motivo, ou que mudariam o sentido, em artigos de 2022",
+   "before": "46 de 127",
+   "after": "35 de 104",
+   "version": "0.16",
+   "audit": "docs/releases/v0.16/AUDIT.md"
+  },
+  {
+   "what": "cautela reescrita com o mesmo sentido (\"sugerem\" por \"apontam\"), acusada como erro",
+   "before": "15 de 18",
+   "after": "0 de 18",
+   "version": "0.15",
+   "audit": "docs/releases/v0.15/AUDIT.md"
+  },
+  {
+   "what": "avisos de gramática em notícias e livros publicados",
+   "before": "17",
+   "after": "7",
+   "version": "0.13",
+   "audit": "docs/releases/v0.13/AUDIT.md"
+  },
+  {
+   "what": "avisos falsos em frases de teste que diziam a mesma coisa",
+   "before": "5 de 10",
+   "after": "0 de 10",
+   "version": "0.10",
+   "audit": "docs/releases/v0.10/EVALUATION.md"
+  },
+  {
+   "what": "mudanças de sentido que o programa percebe em frases de teste",
+   "before": "4 de 18",
+   "after": "18 de 18",
+   "version": "0.9",
+   "audit": "docs/releases/v0.9/EVALUATION.md"
   }
  ],
  "measures_en": [

@@ -1,6 +1,6 @@
 # Todas as medidas
 
-Cada linha é uma medida em texto que o projeto não tinha lido, com o valor da versão anterior, o da nova e a auditoria que diz como foi feita. As linhas não se somam: cada versão usou textos e critérios próprios. As que melhor resumem o programa estão no [README](../../README.md#resultados).
+Cada linha é uma medida em texto que o projeto não tinha lido, com o valor da versão anterior, o da nova e a auditoria que diz como foi feita. As linhas não se somam: cada versão usou textos e critérios próprios. As da 0.9 e da 0.10 usam frases escritas para o teste, e não textos publicados. Versão que não aparece não melhorou nenhuma medida deste tipo ou só foi medida em texto que o projeto já conhecia. As que melhor resumem o programa estão no [README](../../README.md#resultados).
 
 | Medida em texto novo | Antes | Depois | Versão |
 |---|---|---|---|
@@ -68,3 +68,12 @@ Cada linha é uma medida em texto que o projeto não tinha lido, com o valor da 
 | palavra apagada dentro de citação longa, percebida | 6 de 83 | 83 de 83 | [0.26](../releases/v0.26/AUDIT.md) |
 | citações alteradas pela correção automática | 25 de 124 | 0 de 124 | [0.25](../releases/v0.25/AUDIT.md) |
 | erros de crase injetados, percebidos | 186 de 206 | 203 de 206 | [0.24](../releases/v0.24/PROMISE_MATRIX.md) |
+| trocas em número escrito com "x" ("1x0", "10x15 cm") que o programa percebe | 4 de 13 | 13 de 13 | [0.23](../releases/v0.23/AUDIT.md) |
+| avisos falsos de gramática em notícias e artigos publicados | 3 de 10 | 1 de 8 | [0.19](../releases/v0.19/AUDIT.md) |
+| sugestões de mudança sem motivo, ou que mudariam o sentido, em artigos de 2020 | 25 de 87 | 17 de 76 | [0.18](../releases/v0.18/AUDIT.md) |
+| sugestões de mudança sem motivo, ou que mudariam o sentido, em artigos de 2021 | 42 de 122 | 23 de 99 | [0.17](../releases/v0.17/AUDIT.md) |
+| sugestões de mudança sem motivo, ou que mudariam o sentido, em artigos de 2022 | 46 de 127 | 35 de 104 | [0.16](../releases/v0.16/AUDIT.md) |
+| cautela reescrita com o mesmo sentido ("sugerem" por "apontam"), acusada como erro | 15 de 18 | 0 de 18 | [0.15](../releases/v0.15/AUDIT.md) |
+| avisos de gramática em notícias e livros publicados | 17 | 7 | [0.13](../releases/v0.13/AUDIT.md) |
+| avisos falsos em frases de teste que diziam a mesma coisa | 5 de 10 | 0 de 10 | [0.10](../releases/v0.10/EVALUATION.md) |
+| mudanças de sentido que o programa percebe em frases de teste | 4 de 18 | 18 de 18 | [0.9](../releases/v0.9/EVALUATION.md) |
