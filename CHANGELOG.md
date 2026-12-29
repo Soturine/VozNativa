@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.94.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.94/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- Accents of before the 2009 spelling reform get a suggestion: "idéia", "vôo", "freqüência", "heróico", "crêem". Old books are left alone.
+- An article of the other gender gets a suggestion: "um requisição", "no tabela", "uma problema".
+
+### Measured
+- Forum text nobody revised: 2 false of 90, and 2 of 61. Scientific articles: 1 false of 80.
+- A suggestion for slips of the fingers ("tranporte") failed in articles, 10 false of 21, and was left out.
+- 7.9% slower.
+
+### Known limits
+- Half of the slips still go unseen: 18 of the 36 found by reading 60 new paragraphs.
+
 ## 0.93.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.93/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

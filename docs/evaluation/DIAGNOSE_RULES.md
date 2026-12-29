@@ -79,6 +79,10 @@ Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o 
 | `misspelling` | Foi uma excessão à regra. | suggest | suggest | suggest | preserve |
 | `written_apart` | A feira abre na segunda feira. | suggest | suggest | suggest | preserve |
 | `old_hyphen` | A auto-estima dele melhorou. | suggest | suggest | suggest | preserve |
+| `old_accent` | A idéia era boa. | suggest | suggest | suggest | preserve |
+| `article_gender` | Falta um resposta dele. | suggest | suggest | suggest | preserve |
+| `accent_in_context` | No inicio foi difícil. | suggest | suggest | suggest | preserve |
+| `clitic_hyphen` | Trata se de um erro comum. | suggest | suggest | suggest | preserve |
 | `pronoun_place` | Não encontrei-o na padaria. | suggest | suggest | suggest | preserve |
 | `verb_form` | Os vizinhos proporam outra data. | suggest | suggest | suggest | preserve |
 | `subject_verb` | Eles quer sair cedo. | suggest | suggest | suggest | preserve |
@@ -171,6 +175,10 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | `pronoun_place` | 80 de 80 | 115 de 150 | [v0.70](../releases/v0.70/PLAN.md), [AUDIT](../releases/v0.70/AUDIT.md) |
 | `subject_comma` | 46 de 46 | 94 de 150 | [v0.70](../releases/v0.70/PLAN.md), [AUDIT](../releases/v0.70/AUDIT.md) |
 | `old_hyphen` | 79 de 80 | não medido | [v0.70](../releases/v0.70/PLAN.md) |
+| `old_accent` | 78 de 78, em 180 artigos | 88 de 90, em texto de fórum | [v0.94](../releases/v0.94/PLAN.md) |
+| `article_gender` | 1 de 2, em 180 artigos | 59 de 61, em texto de fórum | [v0.94](../releases/v0.94/PLAN.md) |
+| `accent_in_context` | 162 de 164, com os outros tipos da v0.88 | não medido à parte | [v0.88](../releases/v0.88/AUDIT.md) |
+| `clitic_hyphen` | 207 de 211, com os outros tipos da v0.87 | não medido à parte | [v0.87](../releases/v0.87/AUDIT.md) |
 | `written_apart` | 78 de 80 | não medido | [v0.70](../releases/v0.70/PLAN.md) |
 | `subject_verb` | 10 de 11 | não medido | [v0.70](../releases/v0.70/PLAN.md) |
 | `pleonasm` | 5 de 5: medida pequena | não medido | [v0.70](../releases/v0.70/PLAN.md) |
@@ -219,4 +227,4 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 2. **O que se perde fica calado.** `nos_agreement` deixa passar 4 em 10 erros. É escolha: uma lista de verbos não acusa em falso, mas não conjuga.
 3. **O `diagnose` não é corretor ortográfico nem analisador sintático.** Da ortografia ele só vê as palavras das suas listas ("voce", "excessão"), em texto corrido. Da vírgula, só a que separa o sujeito do verbo, e nem sempre. `pleonasm`, `self_agreement` e `verb_form` foram medidos em poucos casos (três a cinco). Da regência e da concordância, só os casos da tabela acima. Para o resto existem ferramentas próprias.
 4. **`plural_agreement` errou 10 de 24 avisos em textos inteiros** que ninguém tinha lido (v0.71). A regra tinha sido adotada por [decisão do mantenedor](../releases/v0.38/AUDIT.md#decisão-que-cabe-ao-mantenedor) (v0.40), depois de reprovar por um aviso. Ela continua no programa, como nota.
-5. **Em texto publicado, de 9% a 13% dos avisos foram falsos.** Foram três leituras de textos inteiros que ninguém tinha lido: 58 de 460 (12,6%, v0.76), 56 de 437 (12,8%, v0.79) e 32 de 350 (9,1%, v0.79). A última dá 0,35 por 10 mil palavras. A medida anterior, de 8,4%, era otimista. O limite do projeto é 8%, e por isso ele não promete uma taxa. As causas são corrigidas depois de cada leitura, mas quase não se repetem na seguinte: a diferença entre 12,8% e 9,1% veio dos textos, não das correções ([v0.79](../releases/v0.79/PLAN.md#resultado-da-segunda-leitura-reprovou)). Artigos científicos erram mais (18 de 97) que notícias (1 de 74).
+5. **Em texto publicado, de 9% a 13% dos avisos foram falsos.** Foram três leituras de textos inteiros que ninguém tinha lido: 58 de 460 (12,6%, v0.76), 56 de 437 (12,8%, v0.79) e 32 de 350 (9,1%, v0.79). A última dá 0,35 por 10 mil palavras. A medida anterior, de 8,4%, era otimista. O limite do projeto é 8%, e por isso ele não promete uma taxa. As causas são corrigidas depois de cada leitura, mas quase não se repetem na seguinte: a diferença entre 12,8% e 9,1% veio dos textos, não das correções ([v0.79](../releases/v0.79/PLAN.md#resultado-da-segunda-leitura-reprovou)). Artigos científicos erram mais que notícias: 18 de 97 contra 1 de 74 naquela leitura, e 83 de 573 nas duas da [v0.93](../releases/v0.93/PLAN.md#segunda-leitura-reprovada-de-novo). Em texto que ninguém revisou, foram 4 em 300.

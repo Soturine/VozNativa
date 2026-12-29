@@ -36,7 +36,7 @@ from pathlib import Path
 
 from .modes import MODES
 from .oldspelling import _is_known, _old_spelling_near
-from . import agreement, commas, concord, crase, everyday, forms, govern, hurried, hyphens, mixups, nearwords, oldspelling, placement, slips, spelling, spoken, usage
+from . import agreement, commas, concord, crase, everyday, forms, govern, hurried, hyphens, mixups, nearwords, nounsgender, oldaccent, oldspelling, placement, slips, spelling, spoken, usage
 
 SCHEMA_VERSION = 2   # v0.10 CP4: every diagnostic also has ``status`` and ``recommend_edit``
 CLASSES = ("formal_error", "possible_contextual_error", "internal_contradiction", "source_mismatch",
@@ -756,12 +756,12 @@ _SINGULAR_GROUP = re.compile(r"\s+(?:a\s+(?!respeito\b|partir\b)|uma?\s+(?!s[ée
 # What is a slip today and was how one wrote before the reforms
 _OF_OLD_BOOKS = frozenset({"fixed_expression", "tras_traz", "word_division", "word_form", "male_crase", "why_form", "onde_aonde", "look_alike", "singular_accent",
                            "near_word", "connective", "haver_modal", "verb_first", "number_noun",
-                           "written_apart", "old_hyphen", "pronoun_place", "self_agreement", "subject_comma", "half_adverb", "time_where", "singular_crase", "tampouco", "long_participle", "thousand_gender", "subjunctive", "relative_preposition", "whose_alone", "same_plural", "clitic_hyphen"})
+                           "written_apart", "old_hyphen", "old_accent", "article_gender", "pronoun_place", "self_agreement", "subject_comma", "half_adverb", "time_where", "singular_crase", "tampouco", "long_participle", "thousand_gender", "subjunctive", "relative_preposition", "whose_alone", "same_plural", "clitic_hyphen"})
 
 
 # v0.70: the forms of these kinds are read by ``compare`` before anybody sees them. Mending the reading case by case left one form in
 # 7,400 that ``compare`` took for another number, another name or a path ("semi-duplicados", "pré-/pós processador")
-_READ_BEFORE_OFFERING = frozenset({"written_apart", "old_hyphen", "pronoun_place", "verb_form", "subject_verb", "self_agreement", "pleonasm", "subject_comma",
+_READ_BEFORE_OFFERING = frozenset({"written_apart", "old_hyphen", "old_accent", "article_gender", "pronoun_place", "verb_form", "subject_verb", "self_agreement", "pleonasm", "subject_comma",
                                   "singular_crase", "distance_a", "tampouco", "long_participle",
                                   "owner_number", "bastante_plural", "thousand_gender", "subjunctive",
                                   "relative_preposition", "vir_form", "same_plural", "whose_alone", "sent_plural", "clitic_hyphen"})
@@ -1565,7 +1565,7 @@ def _listed_slips(c: _Reading) -> None:
     """The slips each lexicon module knows, one sentence at a time."""
     s, text = c.s, c.text
     older = (*slips.find(s.text), *mixups.find(s.text), *forms.find(s.text), *nearwords.find(s.text), *hyphens.find(s.text), *placement.find(s.text), *commas.find(s.text), *usage.find(s.text), *crase.find(s.text), *concord.find(s.text), *govern.find(s.text))
-    new = [found for found in (*everyday.find(s.text), *hurried.find(s.text), *spoken.find(s.text), *agreement.find(s.text)) if found not in older]
+    new = [found for found in (*everyday.find(s.text), *hurried.find(s.text), *spoken.find(s.text), *agreement.find(s.text), *oldaccent.find(s.text), *nounsgender.find(s.text)) if found not in older]
     for kind, start, end, message, fix in (*older, *new):
         if kind in _OF_OLD_BOOKS and _old_spelling_near(text, s.start + start) or (kind, start, end, message, fix) in new and oldspelling.old_book_near(text, s.start + start):
             continue                                                    # "afim de ver", "olhou para traz": how old books wrote them
