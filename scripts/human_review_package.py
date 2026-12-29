@@ -2,24 +2,31 @@
 """The human review of the 1.0 gates as two pages a person opens in a browser, with nothing to install (v0.24 F8).
 
 ``voznativa blind-review`` needs Python, a terminal and a signing key: right for a contributor, a wall for a reader
-invited to judge texts. This makes two self-contained HTML files, with no network access:
+invited to judge texts. This makes two self-contained HTML files:
 
-* ``revisao-cega.html`` (H1): the pairs of a ``blind-tasks`` file, with opaque numbers and no arm name;
+* ``revisao-cega.html`` (H1): the pairs of a ``blind-tasks`` file, with opaque numbers and no arm name. With ``--form`` the
+  answers go to a Google form of the maintainer when the person clicks to send (v0.110); without it, nothing leaves the page;
 * ``pedidos-novos.html`` (H2): a form in which someone outside the project writes requests for the holdout.
 
-Each page saves a JSON file that the person sends back. The answers are not signed: the summary says so, and counts each
-person by the file they sent. The task file (which names the arms) stays with the maintainer.
+Each page can save a JSON file that the person sends back. The answers are not signed: the summary says so, and counts each
+person once. The task file (which names the arms) stays with the maintainer, never in the repository or in the page.
 
     python scripts/human_review_package.py build --tasks tasks.json --out <folder>
-    python scripts/human_review_package.py summary --tasks tasks.json resposta-1.json resposta-2.json
+    python scripts/human_review_package.py summary --tasks tasks.json respostas.csv resposta-2.json
     python scripts/human_review_package.py holdout pedidos-1.json --out live_tasks.json
 """
 from __future__ import annotations
 
 import argparse
+import base64
+import csv
+import hashlib
+import io
 import json
 import math
+import re
 import sys
+import zipfile
 from collections import Counter
 from pathlib import Path
 
@@ -46,33 +53,10 @@ input[type=text],textarea{width:100%;background:var(--card);border:1px solid var
 nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
 </style>"""
 
-REVIEW = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Revisão cega de textos</title>%(style)s</head><body><main>
-<h1>Revisão cega de textos</h1>
-<p>Você vai ver um texto original e duas versões, A e B. Para cada par, responda às três perguntas. Não há resposta certa: vale a sua leitura. Se nenhuma diferença importar, escolha empate.</p>
-<p class="soft">São <span id="n"></span> pares. As respostas ficam só neste navegador até você salvar o arquivo no fim e enviá-lo a quem convidou você. Nada é mandado pela internet.</p>
-<p><label for="who">Seu nome ou um apelido (opcional)</label><input type="text" id="who" autocomplete="off"></p>
-<section aria-live="polite"><h2 id="pos"></h2><h2>Original</h2><div class="text" id="o"></div>
-<div class="pair"><div><h2>Texto A</h2><div class="text" id="a"></div></div><div><h2>Texto B</h2><div class="text" id="b"></div></div></div>
-<div id="q"></div><p><label for="note">Comentário (opcional)</label><textarea id="note" rows="2"></textarea></p></section>
-<nav><button id="prev">Anterior</button><button id="next">Próximo</button><button id="save">Salvar arquivo de respostas</button><span id="left" class="soft"></span></nav>
-</main><script id="data" type="application/json">%(data)s</script><script>
-"use strict";const D=JSON.parse(document.getElementById("data").textContent),$=i=>document.getElementById(i),K="vn-review-"+D.package;
-let S={who:"",answers:{},at:0};try{S=JSON.parse(localStorage.getItem(K))||S}catch(e){}
-const keep=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}},done=p=>D.questions.every(q=>(S.answers[p]||{})[q.id]);
-function show(){const p=D.pairs[S.at],r=S.answers[p.id]||{};$("pos").textContent="Par "+(S.at+1)+" de "+D.pairs.length;
-$("o").textContent=p.original;$("a").textContent=p.a;$("b").textContent=p.b;$("note").value=r.note||"";$("q").textContent="";
-for(const q of D.questions){const f=document.createElement("fieldset"),l=document.createElement("legend");l.textContent=q.text;f.append(l);
-for(const [v,t] of [["A","Texto A"],["B","Texto B"],["equal","Empate"],["neither","Nenhum dos dois"]]){const b=document.createElement("label"),i=document.createElement("input");
-i.type="radio";i.name=q.id;i.value=v;i.checked=r[q.id]===v;i.onchange=()=>{(S.answers[p.id]=S.answers[p.id]||{})[q.id]=v;keep();count()};b.append(i," "+t);f.append(b)}$("q").append(f)}
-$("prev").disabled=S.at===0;$("next").disabled=S.at===D.pairs.length-1;count()}
-function count(){const m=D.pairs.filter(p=>!done(p.id)).length;$("left").textContent=m?"Faltam "+m+" pares. Você pode salvar assim mesmo.":"Tudo respondido."}
-$("n").textContent=D.pairs.length;$("who").value=S.who;$("who").oninput=e=>{S.who=e.target.value;keep()};
-$("note").oninput=e=>{const p=D.pairs[S.at].id;(S.answers[p]=S.answers[p]||{}).note=e.target.value;keep()};
-const go=d=>{S.at=Math.max(0,Math.min(D.pairs.length-1,S.at+d));keep();show();window.scrollTo(0,0)};$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
-$("save").onclick=()=>{const o={kind:"voznativa.blind_form_answers",package:D.package,reviewer:S.who.trim(),answers:S.answers},u=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:"application/json"})),x=document.createElement("a");
-x.href=u;x.download="respostas-revisao.json";x.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};show();
-</script></body></html>"""
+BLOCK = 6               # pairs read in one sitting: about 500 words each, some 20 minutes
+CODE = {"A": "A", "B": "B", "E": "equal", "N": "neither"}
+PLAIN = {"meaning": "Qual diz melhor o que o original diz, sem errar nem inventar?",   # the protocol's questions, for a lay reader
+         "natural": "Qual parece mais natural, escrito por gente?", "send": "Se o pedido fosse seu, qual você usaria?"}
 
 HOLDOUT = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pedidos novos de revisão de texto</title>%(style)s</head><body><main>
@@ -102,12 +86,52 @@ def form_pairs(tasks: dict) -> tuple[str, list[dict]]:
     return content_hash(json.dumps(pairs, ensure_ascii=False, sort_keys=True))[:16], pairs
 
 
-def build(tasks: dict) -> dict[str, str]:
+def build(tasks: dict, form: dict | None = None, credits: dict | None = None) -> dict[str, str]:
+    """``form``: where the answers go (``action`` and the field names ``who``, ``answers``, ``notes`` of a Google form); without
+    it the person saves a file. ``credits``: case -> address, title and people of the original text."""
     package, pairs = form_pairs(tasks)
-    data = {"package": package, "pairs": pairs, "questions": [{"id": i, "text": t} for i, t in QUESTIONS]}
+    data = {"package": package, "block": BLOCK, "pairs": pairs, "questions": [{"id": i, "text": PLAIN[i]} for i, _ in QUESTIONS]}
+    if form:
+        data["form"] = form
+    if credits:
+        data["credits"] = {p["id"]: credits[t["case"]] for p, t in zip(pairs, tasks["tasks"])}
+    here = Path(__file__).resolve().parent
+    script = (here / "human_review_page.js").read_text(encoding="utf-8")
+    digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
+    csp = (f"default-src 'none'; script-src 'sha256-{digest}'; style-src 'unsafe-inline'; base-uri 'none'; "
+           f"form-action {'https://docs.google.com' if form else chr(39) + 'none' + chr(39)}")
+    page = (here / "human_review_page.html").read_text(encoding="utf-8").replace("@CSP@", csp).replace("@BLOCK@", str(BLOCK))
+    page = page.replace("@SCRIPT@", script)
     embedded = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")     # no tag can close the data block
-    return {"revisao-cega.html": REVIEW % {"style": STYLE, "data": embedded},
-            "pedidos-novos.html": HOLDOUT % {"style": STYLE}}
+    return {"revisao-cega.html": page.replace("@DATA@", embedded), "pedidos-novos.html": HOLDOUT % {"style": STYLE}}
+
+
+def form_answers(path: Path, tasks: dict) -> tuple[list[dict], int]:
+    """The answers of the form, from the .csv (or the .zip with it) that Google saves: the last sending of each person, and
+    how many rows are not an answer of the page."""
+    raw = path.read_bytes()
+    if raw[:2] == b"PK":
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            raw = z.read(next(n for n in z.namelist() if n.lower().endswith(".csv")))
+    _, pairs = form_pairs(tasks)
+    last, other = {}, 0
+    for row in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
+        got = re.fullmatch(r"v1 (\w+) (\w+) ([\w-]+) ([ABEN-]+)", (row.get("Respostas") or "").strip())
+        if not got or len(got[4]) != len(pairs) * len(QUESTIONS):
+            other += 1
+            continue
+        answers: dict[str, dict] = {}
+        for n, mark in enumerate(got[4]):
+            if mark != "-":
+                answers.setdefault(pairs[n // len(QUESTIONS)]["id"], {})[QUESTIONS[n % len(QUESTIONS)][0]] = CODE[mark]
+        for line in (row.get("Comentários") or "").splitlines():
+            pid, _, note = line.partition(": ")
+            if note and pid in {p["id"] for p in pairs}:
+                answers.setdefault(pid, {})["note"] = note
+        last.pop(got[2], None)
+        last[got[2]] = {"kind": "voznativa.blind_form_answers", "package": got[1], "id": got[2], "answers": answers,
+                        "invite": "" if got[3] == "-" else got[3], "reviewer": (row.get("Apelido") or "").strip()}
+    return list(last.values()), other
 
 
 def _interval(wins: int, n: int) -> list[float]:
@@ -121,16 +145,18 @@ def summary(tasks: dict, files: list[dict]) -> dict:
     """Per pair of arms and question. One vote per pair: the reviewers' majority, a tie of votes counted as a tie."""
     package, pairs = form_pairs(tasks)
     arms = {p["id"]: (t["a"]["arm"], t["b"]["arm"]) for p, t in zip(pairs, tasks["tasks"])}
-    rejected, seen, votes = [], set(), {}
+    rejected, seen, votes, ids = [], set(), {}, set()
     for n, f in enumerate(files):
         digest = content_hash(json.dumps(f.get("answers"), ensure_ascii=False, sort_keys=True))
         reason = ("not an answer file" if f.get("kind") != "voznativa.blind_form_answers" else
                   "answers to another package" if f.get("package") != package else
-                  "the same answers were already counted" if digest in seen else None)
+                  "the same answers were already counted" if digest in seen else
+                  "the same person was already counted" if f.get("id") and f["id"] in ids else None)
         if reason:
             rejected.append({"file": n, "reason": reason})
             continue
         seen.add(digest)
+        ids.add(f.get("id"))
         for pid, answer in f["answers"].items():
             for qid, _ in QUESTIONS:
                 if pid in arms and answer.get(qid) in ANSWERS.values():
@@ -188,9 +214,13 @@ def main(argv=None) -> int:
     b = sub.add_parser("build")
     b.add_argument("--tasks", required=True)
     b.add_argument("--out", required=True)
+    b.add_argument("--form", help="JSON with the address and the field names of the Google form that receives the answers")
+    b.add_argument("--credits", help="JSON with address, title and people of each original text")
+    b.add_argument("--site", action="store_true", help="write only the review, as index.html")
     s = sub.add_parser("summary")
     s.add_argument("--tasks", required=True)
-    s.add_argument("answers", nargs="+")
+    s.add_argument("answers", nargs="+", help="files of the page (.json) or the answers saved from the form (.csv or .zip)")
+    s.add_argument("--invites", help="count only these invitations, separated by commas (the ?c= of the link)")
     h = sub.add_parser("holdout")
     h.add_argument("requests", nargs="+")
     h.add_argument("--out", required=True)
@@ -199,11 +229,22 @@ def main(argv=None) -> int:
     if args.command == "build":
         out = Path(args.out)
         out.mkdir(parents=True, exist_ok=True)
-        for name, html in build(read(args.tasks)).items():
+        pages = build(read(args.tasks), *(read(p) if p else None for p in (args.form, args.credits)))
+        for name, html in ({"index.html": pages["revisao-cega.html"]} if args.site else pages).items():
             (out / name).write_text(html, encoding="utf-8", newline="\n")
             print(out / name)
     elif args.command == "summary":
-        print(json.dumps(summary(read(args.tasks), [read(p) for p in args.answers]), ensure_ascii=False, indent=1))
+        tasks, files, other = read(args.tasks), [], 0
+        for p in map(Path, args.answers):
+            if p.suffix.lower() == ".json":
+                files.append(read(p))
+            else:
+                got, strange = form_answers(p, tasks)
+                files, other = files + got, other + strange
+        if args.invites:
+            wanted = set(args.invites.split(","))
+            other, files = other + sum(f.get("invite") not in wanted for f in files), [f for f in files if f.get("invite") in wanted]
+        print(json.dumps(summary(tasks, files) | {"left_out_rows": other}, ensure_ascii=False, indent=1))
     else:
         data = holdout([read(p) for p in args.requests])
         Path(args.out).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
