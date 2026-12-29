@@ -33,7 +33,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | N78 | P1 | "mas, não moro lá", "os livros do qual falei", "não da choque", "o indice" | DONE: 9 falsos em 200 no fórum, 2 em 19 em artigos | [PLAN.md](PLAN.md#resultado) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #219 8/8; PR #96; merge `c1e5d84`; tag e pre-release `v0.97.0rc1` |
 | N76 | P1 | "será listado os pedidos", "caso ele quiser", "o jornal trás" e outros cinco | DONE: 2 falsos em 80 no fórum | [PLAN.md](../v0.96/PLAN.md#resultado) |
 | N77 | P2 | "preciso de um pratos" | NOT_ADOPTED: 3 falsos em 3 em artigos | [PLAN.md](../v0.96/PLAN.md#resultado) |
 | N74 | P1 | palavra digitada errada ("tranporte") | DONE: 1 falso em 51 em artigos, 4 em 150 no fórum | [PLAN.md](../v0.95/PLAN.md#resultado-da-segunda) |
@@ -102,3 +102,5 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 29/12/2026: rodada aberta a partir de `main` em `6eea328`.
 - 29/12/2026: conferência: fórum, 9 falsos em 200; artigos, 2 em 19; leitura às cegas, 9 de 21, igual à v0.96.
+- 29/12/2026: CI manual [#219](https://github.com/Soturine/VozNativa/actions/runs/52539212854) sobre `8c68ae7`: 8 de 8. Suíte local: 2.628 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #96 integrado em `c1e5d84`; tag e pre-release `v0.97.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.98 continua em `evolution/v0.98`.
