@@ -252,7 +252,7 @@ def _new_names(issues: list[dict], src, out) -> tuple[set[str], set[str]]:
 
     def framed(name: str) -> bool:
         there = re.compile(rf"\b{re.escape(name)}\b")
-        titled = name.isupper() and out.text.lstrip().startswith(name)      # "AVISO: ..."
+        titled = name.isupper() and out.text.lstrip("*_# \n\t").startswith(name)      # "AVISO: ...", "**AVISO**"
         return sum(len(there.findall(line)) for line in dict.fromkeys(frame)) + titled >= len(there.findall(out.text))
     explained = {n for n in new if sum(c.isupper() for c in n) > 1 and _abbreviates(n, src.text) or framed(n) or otherlanguage.names(src.text, n)}
     joined = {fold(a + b) for a, b in zip(words, words[1:])}     # "YouTube" for "You Tube"
@@ -1265,6 +1265,32 @@ def _took_the_place(item: dict, starts: list[int], here, there, issues: list[dic
     return any(near & there.beside(s.start, s.end) for s in src.spans if s.key in lost for near in around)
 
 
+_NOW = re.compile(r"\b(?:ac?tualmente|agora|n(?:o|este) momento|nos dias (?:de hoje|ac?tuais))\b", re.I)
+_OF_NOW = re.compile(r"\b(?:ac?tua(?:l|is)|ac?tualidade|contemporane\w+)\b", re.I)
+_STILL_NOW = re.compile(r"\b(?:ac?tualmente|nos dias ac?tuais)\b", re.I)
+_PIECES = re.compile(r"(?<=[.!?;:])\s+|\n+")
+
+
+def _now_said_otherwise(src, out, gone: bool, lost: set) -> str | None:
+    """Whether every sentence with "hoje" says "atualmente" on the other side: "info" for the adverb, "major" for "o atual". The sentence it is
+    read against is the one with most words in common, and it may not name a day the new text lost: "a reunião é na sexta" is not "hoje"."""
+    one, other = (src.text, out.text) if gone else (out.text, src.text)
+    there = [(set(content_stems(p)), p) for p in _PIECES.split(other) if p.strip()]
+    found = set()
+    for piece in _PIECES.split(one):
+        if not re.search(r"\bhoje\b", piece, re.I):
+            continue
+        stems = set(content_stems(piece))
+        near = max(there, key=lambda t: len(stems & t[0]), default=None)
+        if near is None or len(stems & near[0]) < 2 or not gone and any(s.type in _MOMENTS and s.key in lost for s in spans_mod.extract(near[1], include_entities=False)):
+            return None
+        if gone:
+            found.add("info" if _STILL_NOW.search(near[1]) else None)
+        else:
+            found.add("info" if _NOW.search(near[1]) else "major" if _OF_NOW.search(fold(near[1])) else None)
+    return None if None in found or not found else "major" if "major" in found else "info"
+
+
 def _span_forms(issues: list[dict], src, out) -> list[dict]:
     """Demote span alerts whose content is kept in another form:
 
@@ -1394,6 +1420,12 @@ def _span_forms(issues: list[dict], src, out) -> list[dict]:
             elif how == "counted" and not gone or how == "apart" and not gone and not _took_the_place(item, starts, here, there, result, missing, src):
                 demote(k, "major", "value_put_together", message=f"{item['type']} '{item['text']}' is not written like this in the source, which has its parts; "
                        "check that they go together")
+
+    for k in missing + added:                                   # v0.83: "hoje" for "atualmente" gives no day
+        item = result[k]
+        if item.get("key") == "relative_time:today" and not item.get("rewording") and not item.get("actual_count" if item["code"] == "span_missing" else "rewording"):
+            if how := _now_said_otherwise(src, out, item["code"] == "span_missing", {result[i].get("key") for i in missing}):
+                demote(k, how, "now_said_otherwise")
 
     # v0.70: "Semi-final" -> "Semifinal", "Anti Vandalismo" -> "Antivandalismo": the same word, with or without its hyphen
     names = [k for k in missing + added if result[k].get("type") == "entity" and not result[k].get("rewording")]
@@ -3361,6 +3393,7 @@ _REWORDING_QUESTIONS = {
     "antonym_with_negation": "o antônimo negado diz o mesmo que o termo do original?",
     "spelling_variant": "é o mesmo nome com outra grafia, ou outra pessoa/lugar?",
     "value_put_together": "as partes do valor estão na fonte; juntas, dizem o que ela diz?",
+    "now_said_otherwise": "o original diz \"atualmente\" ou \"atual\". O \"hoje\" do texto quer dizer o mesmo, sem marcar um dia?",
     "value_from_a_quotation": "o valor diz aqui o mesmo que na citação da fonte?",
     "name_in_another_form": "o nome designa a mesma pessoa, o mesmo lugar ou o mesmo órgão que a fonte cita?",
     "acronym": "a sigla designa a mesma entidade e o leitor a entende sem a forma por extenso?",

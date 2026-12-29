@@ -201,6 +201,7 @@ def _rank(issue: dict) -> int:
 
 # v0.56: these values are in the source, and the page said they were not
 _SAID_INSIDE = {"value_put_together": "o original não traz este valor escrito assim, só as partes dele ou um número próximo; veja se está certo",
+                "now_said_otherwise": "o original diz “atual” ou parecido, e não “hoje”; veja se o texto não marca um dia",
                 "value_from_a_quotation": "o original diz isto dentro de uma citação; veja se aqui quer dizer o mesmo",
                 "told_in_another_language": "o original diz isto em outra língua; veja se a tradução está certa"}
 

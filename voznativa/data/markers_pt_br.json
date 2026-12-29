@@ -528,6 +528,11 @@
       "fixed": [
         "é só",
         "foi só",
+        "sem fins lucrativos",
+        "sem-terra",
+        "sem terra",
+        "sem-teto",
+        "sem teto",
         "basta",
         "só que",
         "não só",
@@ -879,6 +884,7 @@
   "homographs": {
     "_doc": "v0.11 (V011-GAP-31, audit of the marker data): single-word markers whose other reading never carries the marker's meaning: an ordinal, an adjective, a participle. The other reading is recognised by its grammatical context, never by the topic: the ordinal follows a determiner (o segundo, no segundo semestre); the adjective 'preciso' is the verb 'precisar' only at sentence start, after a subject or adverb that heads the verb (eu, não, também...) or before its complement (infinitive, de/disso..., que); the participle 'salvo' follows a copula or auxiliary (foi salvo, está salvo, a salvo). Phrases are matched first, so 'é preciso', 'salvo se' keep their reading. Not here, because a determiner does not separate their readings: 'caso' ('no caso de chuva' is a condition), 'prova' and 'causa' (the noun carries the marker's meaning in one sense, 'a prova de que', 'foi ela a causa', and after 'uma' the word can be the verb, 'uma causa a outra'; first version of this rule, refuted on the suite corpus).",
     "noun_after_determiner": ["segundo"],
+    "before_the_noun": ["de", "primeiro", "primeira", "terceiro", "ultimo", "ultima", "novo", "nova", "outro", "outra", "unico", "unica", "proprio", "mesmo", "mesma", "tal", "grande", "maior", "pior", "melhor", "famoso"],
     "determiners": ["a", "o", "as", "os", "um", "uma", "uns", "umas", "ao", "aos", "da", "do", "das", "dos", "na", "no", "nas", "nos", "pela", "pelo", "pelas", "pelos", "numa", "num", "duma", "dum", "esta", "este", "estas", "estes", "essa", "esse", "essas", "esses", "aquela", "aquele", "aquelas", "aqueles", "desta", "deste", "dessa", "desse", "daquela", "daquele", "nesta", "neste", "nessa", "nesse", "naquela", "naquele", "minha", "meu", "minhas", "meus", "sua", "seu", "suas", "seus", "nossa", "nosso", "nossas", "nossos", "tua", "teu", "cada", "toda", "todo", "qualquer", "nenhuma", "nenhum", "alguma", "algum"],
     "verb_unless_adjective": ["preciso"],
     "verb_heads": ["eu", "oque", "nao", "nn", "tambem", "so", "ainda", "realmente", "mesmo", "agora", "hoje", "ja", "nem", "apenas", "somente", "sempre", "nunca", "jamais", "que", "se"],
@@ -887,7 +893,7 @@
     "copulas": ["a", "foi", "foram", "e", "sao", "era", "eram", "sera", "serao", "seria", "seja", "sejam", "fosse", "ser", "sendo", "sido", "esta", "estao", "estava", "estavam", "estar", "estiver", "esteja", "fica", "ficam", "ficou", "ficaram", "ficar", "ficara", "tinha", "tem", "tenha", "havia"]
   },
   "known_gaps": [
-    "homographs outside the 'homographs' list keep their marker reading in every context: the verb 'nada' counts as negation, the noun 'caso' as condition, the nouns 'prova' (exam) and 'causa' (a movement, a lawsuit) as certainty and causality, so 'a prova do concurso' -> 'o exame do concurso' still fails; the judge decides",
+    "homographs outside the 'homographs' list keep their marker reading in every context: the verb 'nada' counts as negation, the noun 'causa' (a movement, a lawsuit) as causality, 'Caso Linha Amarela' and 'caso relatado por' as condition; the judge decides",
     "morphological negation is covered only for the listed compounds; desabilitar, inválido, ilegal etc. are not counted",
     "lexical antonyms (aumentou/diminuiu, aprovado/reprovado) are invisible to marker counts",
     "deve is ambiguous between necessity and epistemic probability; it is always counted as necessity",
