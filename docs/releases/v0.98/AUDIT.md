@@ -5,7 +5,7 @@
 O `diagnose` deixa de comentar, em texto longo:
 
 - a resposta de um entrevistado que vem logo depois de outra, "(E4). … (E5).";
-- livro antigo copiado sem aspas ("os canaes eram peor caminho"), latim e grego;
+- latim e grego ("a ultima ratio do sistema"), e livro antigo copiado sem aspas, que é raro: um aviso em 720 artigos;
 - frases certas que pareciam descuido: "uma parte dos pescadores as pratica", "o que não se quer mais controlar", "além do que, as crianças…".
 
 Para "autonôma", a sugestão agora é "autônoma", e não a forma de Portugal.
