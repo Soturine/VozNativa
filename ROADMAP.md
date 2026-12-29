@@ -313,6 +313,13 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.81.0 — release candidate `0.81.0rc1` (`docs/releases/v0.81/`): as regras oficiais de provas e manuais por ano, e o manual do próprio curso
+- [x] regras oficiais de onze edições do Enem, Encceja, Fuvest, Unicamp e quatro universidades, com o ano da prova
+- [x] manual do próprio curso, lido junto com os registrados
+- [ ] a Skill chamada por quem só pergunta sobre a prova: duas descrições reprovaram
+- [ ] Vunesp, UERJ, concursos e as edições do Enem que faltam
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.80.0 — release candidate `0.80.0rc1` (`docs/releases/v0.80/`): num resumo pedido, a conta de "não", "pode" e "deve" que não fecha vira pergunta para quem lê, em vez de reprovação
 - [x] a conta de "não", "pode" e "deve" que não fecha vira pergunta num resumo pedido
 - [x] medir com um agente, em textos novos: 103 de 104 afirmações viradas consertadas e metade das mudanças em resumo certo
