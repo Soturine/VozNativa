@@ -83,6 +83,8 @@ Sete regras corrigem sozinhas em registro formal; cinco delas, também quando o 
 | `article_gender` | Falta um resposta dele. | suggest | suggest | suggest | preserve |
 | `typo` | O tranporte atrasou. | suggest | suggest | suggest | preserve |
 | `lost_r` | Vou te ajuda amanhã. | suggest | suggest | suggest | preserve |
+| `comma_after_joint` | Gosto do bairro mas, não moro lá. | suggest | suggest | suggest | preserve |
+| `which_number` | Os livros do qual falei sumiram. | suggest | suggest | suggest | preserve |
 | `accent_in_context` | No inicio foi difícil. | suggest | suggest | suggest | preserve |
 | `clitic_hyphen` | Trata se de um erro comum. | suggest | suggest | suggest | preserve |
 | `pronoun_place` | Não encontrei-o na padaria. | suggest | suggest | suggest | preserve |
@@ -181,6 +183,8 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | `article_gender` | 1 de 2, em 180 artigos | 59 de 61, em texto de fórum | [v0.94](../releases/v0.94/PLAN.md) |
 | `typo` | não medido | não medido | — |
 | `lost_r` | não medido | não medido | — |
+| `comma_after_joint` | não medido | não medido | — |
+| `which_number` | não medido | não medido | — |
 | `accent_in_context` | 162 de 164, com os outros tipos da v0.88 | não medido à parte | [v0.88](../releases/v0.88/AUDIT.md) |
 | `clitic_hyphen` | 207 de 211, com os outros tipos da v0.87 | não medido à parte | [v0.87](../releases/v0.87/AUDIT.md) |
 | `written_apart` | 78 de 80 | não medido | [v0.70](../releases/v0.70/PLAN.md) |

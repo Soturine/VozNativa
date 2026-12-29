@@ -34,9 +34,11 @@ _THE_WORK = re.compile(r"(?<![\w-])(?:o|seu|meu|um|do|no|ao|de|este|esse|cada|li
 # After these the verb goes to the subjunctive
 _MOOD = {"é": "seja", "está": "esteja", "tem": "tenha", "vai": "vá", "faz": "faça", "pode": "possa", "quer": "queira", "sabe": "saiba", "vem": "venha", "dá": "dê", "há": "haja", "são": "sejam", "estão": "estejam", "têm": "tenham",
          "fazem": "façam", "podem": "possam", "querem": "queiram", "sabem": "saibam", "vêm": "venham", "deve": "deva", "devem": "devam", "existe": "exista", "existem": "existam", "fica": "fique", "ficam": "fiquem", "precisa": "precise",
-         "precisam": "precisem", "somos": "sejamos", "estamos": "estejamos", "temos": "tenhamos", "podemos": "possamos"}
+         "precisam": "precisem", "somos": "sejamos", "estamos": "estejamos", "temos": "tenhamos", "podemos": "possamos",
+         "acho": "ache", "tenho": "tenha", "posso": "possa", "sei": "saiba", "quero": "queira", "preciso": "precise", "estou": "esteja", "faço": "faça", "vou": "vá", "conheço": "conheça", "uso": "use", "entendo": "entenda", "funciona": "funcione",
+         "acontece": "aconteça", "aparece": "apareça", "parece": "pareça", "consigo": "consiga", "consegue": "consiga", "conseguem": "consigam", "gosto": "goste", "gosta": "goste"}
 _OF_ONE = frozenset("é está tem vai faz pode quer sabe vem dá deve existe fica precisa".split())                    # "eles pode": two slips in one, no form is offered
-_WHO = r"(?:(?P<who>ele|ela|eles|elas|você|vocês|isso|isto|a\s+gente|(?:o|a|os|as|esse|essa|este|esta|esses|essas|estes|estas|seu|sua|seus|suas)\s+(?!que\b|contrário\b)[a-zà-ú]{3,})\s+)?(?:(?:não|já|também|ainda|só|sempre|nunca)\s+)?"
+_WHO = r"(?:(?P<who>eu|ele|ela|eles|elas|você|vocês|isso|isto|a\s+gente|(?:o|a|os|as|esse|essa|este|esta|esses|essas|estes|estas|seu|sua|seus|suas)\s+(?!que\b|contrário\b)[a-zà-ú]{3,})\s+)?(?:(?:não|já|também|ainda|só|sempre|nunca)\s+)?"
 _OPENED = re.compile(r"(?:(?<![\w-])(?P<though>embora)|(?<![\w-])(?P<maybe>talvez)|(?:^|(?<=[.;:!?(,]\s)|(?<=[(])|(?<=\be\s)|(?<=\bmas\s))(?P<case>caso)|(?<![\w-])(?P<so>para\s+que|a\s+fim\s+de\s+que|sem\s+que|antes\s+que|contanto\s+que|a\s+menos\s+que|a\s+não\s+ser\s+que)|"
                      r"(?<![\w-])(?P<needs>(?:é|era|seria)\s+(?:muito\s+|mais\s+)?(?:importante|necessário|preciso|essencial|fundamental|recomendável|desejável|provável|possível|impossível)\s+que)|"
                      r"(?<![\w-])(?P<wish>(?:quero|queremos|querem|prefiro|preferimos|peço|pedimos|exijo|exige|exigem|proponho|recomendo|desejo|desejamos|tomara|duvido)\s+que))\s+"
@@ -106,6 +108,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
                 continue                                        # "embora está rejeite a proposta", of "esta"
             if verb == "está" and (nxt := re.match(r"\s+([^\W\d_]+)", after)) and crase._is_female(nxt[1]) and not nxt[1].endswith("da"):
                 continue                                        # "embora está opinião", of "esta"
+            if verb == "preciso" and re.search(r"(?<![\w-])(?:é|foi|era|seja|será)\s+$", text[:m.start()], re.I):
+                continue                                        # "é talvez preciso": needed
             right = _MOOD[verb]
             word = next(m[g] for g in ("though", "maybe", "case", "so", "needs", "wish") if m[g])
             out.append(("subjunctive", *m.span("at"), f"after '{' '.join(word.split())}' the verb goes to the subjunctive ('{right}')", None if _MANY_WHO.search(who) and verb in _OF_ONE else _cased(right, m["at"])))
