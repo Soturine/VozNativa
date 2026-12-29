@@ -108,3 +108,5 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 29/12/2026: rodada aberta a partir de `main` em `a3ebe56`.
 - 29/12/2026: conferência em 69 arquivos Word públicos e em duas sessões do agente: passou.
+- 29/12/2026: CI manual [#226](https://github.com/Soturine/VozNativa/actions/runs/52566703030) sobre `a4dc28f`: 8 de 8. Suíte local: 2.680 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: CI manual [#226](https://github.com/Soturine/VozNativa/actions/runs/52566703030) sobre `a4dc28f`: 8 de 8. Suíte local: 2.680 passaram, 4 puladas, nenhuma falha.
