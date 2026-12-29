@@ -611,9 +611,12 @@ def cmd_docx(args):
                                      "comments are not edited (suggest the change in the review report instead)")
             base = {e["id"]: e["text"] for e in fresh["elements"]}
             edits = {e["id"]: e["text"] for e in edits["elements"] if e["text"] != base.get(e["id"])} | notes
-        written = docx.apply(args.file, edits, args.out, track=args.author if args.track else None, author=args.author,
+        written = docx.apply(args.file, edits, args.out, track=args.author if args.track else None, author=args.author, overwrite=args.overwrite,
                              comments=json.loads(_read(args.comments)) if args.comments else None)
         written["check"] = docx.check(args.file, args.out, allowed=written["edited"])
+        if not args.comments:                                   # v0.107: said here because this is what is read just before the answer is written
+            written["before_you_answer"] = ("Vai contar à pessoa uma dúvida ou sugestão sobre um trecho? Ponha também num comentário da cópia: repita o comando com --overwrite e "
+                                            '--comments notas.json, {"p12": [["palavras do texto corrigido", "Dúvida: ..."]]}. Se não há dúvida, a cópia está pronta.')
         _emit(written)
         return 0 if written["check"]["status"] == "PASS" else 1
     report = docx.check(args.original, args.candidate)
@@ -1019,6 +1022,7 @@ def build_parser() -> argparse.ArgumentParser:
     q.add_argument("--out", required=True, help="new .docx (must not be the original nor exist)")
     _track_flags(q)
     q.add_argument("--comments", metavar="FILE", help='also put comments over words of the corrected text: JSON {"p3": [["words as they are", "the comment"]]}')
+    q.add_argument("--overwrite", action="store_true", help="replace a copy made before (never the original)")
     q = ds.add_parser("comment", help="write a NEW file with comments over the quoted words; the text stays as it is")
     q.add_argument("file")
     q.add_argument("notes", help='JSON {"p3": [["words as they are", "the comment"], ...], "p4": "a comment on the whole paragraph"}')
