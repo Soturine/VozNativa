@@ -313,6 +313,10 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.101.0 — release candidate `0.101.0rc1` (`docs/releases/v0.101/`): o Word corrige também a nota de rodapé
+- [x] Word: corrigir a nota de rodapé e o parágrafo recuado com Tab
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.100.0 — release candidate `0.100.0rc1` (`docs/releases/v0.100/`): cada aviso do diagnóstico diz quanto confiar nele
 - [x] Cada aviso do `diagnose` diz quanto o seu tipo já errou
 - [ ] para a estável: revisão humana cega, holdout independente

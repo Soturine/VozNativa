@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.101.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.101/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- Word: footnotes and endnotes can be corrected in the copy, by the ids `docx extract --other-parts` gives (`footnotes:p0`).
+- Word: a paragraph set in with the Tab key can be corrected.
+- Word: a sentence can be written again even when it held a word in italics. The words that lost their format are listed in `format_dropped`.
+
+### Changed
+- Word: in a paragraph without formatting, only the letters that changed are written. Before, the whole paragraph was.
+
+### Measured
+- Public Word files nobody had opened: 62 of 62 notes corrected in 29 files, one of them with two runs of the same format joined into one. That was fixed and confirmed on 10 new files: 22 of 22, none wrong.
+
+### Known limits
+- A change of ten words in a row is still refused in 19% of the paragraphs with formatting (26% before).
+- Headers, footers and comments stay read only.
+
 ## 0.100.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.100/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
