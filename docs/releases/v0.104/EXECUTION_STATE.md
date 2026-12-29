@@ -33,7 +33,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | N85 | P1 | Word longo: lista em páginas com os avisos, e correção por troca | DONE: nenhum parágrafo perdido em 79 arquivos; o agente escreveu 59% menos, com os mesmos achados | [PLAN.md](PLAN.md#resultado) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #227 8/8; PR #103; merge `4b37a79`; tag e pre-release `v0.104.0rc1` |
 | N84 | P1 | `diagnose` e `compare` leem Word e PDF, com o lugar de cada aviso | DONE: 112 avisos iguais e no lugar certo em 69 arquivos públicos | [PLAN.md](../v0.103/PLAN.md#resultado) |
 | N83 | P1 | Word: correções como controle de alterações | DONE: 4.948 em 29 arquivos públicos, nenhuma errada | [PLAN.md](../v0.102/PLAN.md#resultado) |
 | N82 | P1 | Word: nota de rodapé, parágrafo com Tab e frase com palavra em itálico | DONE: 84 de 84 notas em 39 arquivos públicos; reprovou em 1 na primeira medida, corrigido e confirmado | [PLAN.md](../v0.101/PLAN.md#resultado-da-confirmação) |
@@ -110,3 +110,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 29/12/2026: rodada aberta a partir de `main` em `ae1d4cc`.
 - 29/12/2026: conferência em 79 arquivos Word públicos e em quatro sessões do agente.
 - 29/12/2026: CI manual [#227](https://github.com/Soturine/VozNativa/actions/runs/52568213123) sobre `f894f83`: 8 de 8. Suíte local: 2.686 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #103 integrado em `4b37a79`; tag e pre-release `v0.104.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.105 continua em `evolution/v0.105`.
