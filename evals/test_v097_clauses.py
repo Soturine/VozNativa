@@ -12,11 +12,15 @@ from voznativa.diagnose import diagnose  # noqa: E402
 FORMAL = {"register": {"value": "professional-formal"}}
 SLIPS = {
     "Gosto do bairro mas, não moro lá.": ("comma_after_joint", "mas"),
+    "Mas, o portão não abriu.": ("comma_after_joint", "Mas"),
     "Fiquei em casa porque, estava chovendo.": ("comma_after_joint", "porque"),
     "Não sei onde esta o casaco.": ("esta_estar", "está"),
     "O chuveiro não da choque.": ("accent_in_context", "dá"),
     "Esse fogão da problema.": ("accent_in_context", "dá"),
     "Alguém pode me da uma ajuda?": ("lost_r", "dar"),
+    "Se alguém puder me da uma ajuda, agradeço.": ("lost_r", "dar"),
+    "Troquei o fio para não da choque.": ("lost_r", "dar"),
+    "Assim o motor vai da problema.": ("lost_r", "dar"),
     "Não sei como faze isso.": ("lost_r", "fazer"),
     "Os livros do qual falei sumiram.": ("which_number", "dos quais"),
     "As casas na qual morei foram vendidas.": ("which_number", "nas quais"),
@@ -32,7 +36,7 @@ SLIPS = {
     "Embora eu não acho bom, vou.": ("subjunctive", "ache"),
 }
 RIGHT = (
-    "Mas, como eu disse, não moro lá.", "Não sei porque, mas o bolo murchou.", "Mas, ao chegar à porta, ele parou.", "Pois, senhores, é isso.",
+    "Mas, como eu disse, não moro lá.", "Não sei porque, mas o bolo murchou.", "Mas, ao chegar à porta, ele parou.", "Mas, voltando ao assunto: a festa foi boa.", "A frase tem o conectivo causal porque, a mais comum das ligações.", "Falta dizer o onde, o quê e o quando.", "Pois, senhores, é isso.",
     "Esta caixa contém um relógio.", "A caixa que está na mesa é esta aqui.", "O diretor da escola saiu.", "A luz da sala queimou.",
     "Os livros dos quais falei sumiram.", "Um dos livros do qual falei sumiu.", "Falta alguma cadeira.", "O filho dos vizinhos pode reclamar.",
     "Ele valida o bilhete na porta.", "O fiscal analise o caso amanhã.", "A mídia media o conflito.", "Conte as moedas que contem.",

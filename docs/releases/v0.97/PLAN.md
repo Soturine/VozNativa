@@ -41,6 +41,23 @@ O desenvolvimento usou as partes `dev` e `conf` do fórum e os textos publicados
 
 O tipo que passar de 10% sai da versão. Se o total passar de 5%, ficam só os tipos com 15 ou mais lidos e até 5% de falsos.
 
+## Resultado
+
+| Critério | Resultado | |
+|---|---|---|
+| 1. fórum | 356 avisos novos, 200 lidos: 9 falsos (4,5%), limite 5% | passou |
+| 1. por tipo, com 15 ou mais lidos | acento 5 em 124; vírgula depois de "mas" 2 em 34; "esta" por "está" 0 em 25; limite 10% | passou |
+| 2. artigos | entram 19, 2 falsos; não some nenhum; limite 2 | passou |
+| 3. correção automática nova | nenhuma | passou |
+| 4. tempo | 3% a mais, limite 5% | passou |
+| 5. suíte | passa | passou |
+
+Cinco dos nove falsos do fórum acham o descuido e oferecem a forma errada: "se alguém puder me da uma luz" recebia "dá" e agora recebe "dar". Também eram falsos "Mas, voltando aos Frameworks: …" e, nos artigos, "o onde, o quê e o quando" e "o conectivo causal porque , …". Cada caso ganhou teste depois da medida.
+
+**Um erro meu.** A exceção que protege "pois, ó senhores" também calava "Mas, o portão não abriu". Corrigi depois da medida e li os oito avisos que isso trouxe de volta nos mesmos 40.000 parágrafos: todos certos.
+
+**O que ainda passa.** Em 60 parágrafos novos anotei 21 descuidos sem olhar a saída. A v0.94, a v0.96 e a v0.97 apontam 9. **Nesta amostra, a versão não viu nada a mais.** O volume existe (356 avisos em 40.000 parágrafos), mas é menos de 1 em cada 100 parágrafos. O que faltou: palavra repetida às pressas ("tenho criei"), "estou tento", "precisam ser avaliado", "são motor de busca", "se alguém poder".
+
 ## O que isso não prova
 
 - Quem lê os avisos é quem escreveu a regra.

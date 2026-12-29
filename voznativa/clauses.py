@@ -13,13 +13,13 @@ _COMMA_AFTER = re.compile(r"(?<![\w-])(?P<at>(?P<word>mas|pois|porque|que|e|se|o
 # "E, para concluir": there the slip, if any, is the comma that did not close what is said aside
 _OPENS_A_CLAUSE = re.compile(r"(?:o|a|os|as|um|uma|eu|ele|ela|eles|elas|você|vocês|isso|esse|essa|este|esta|não|meu|minha|seu|sua|também|só)\s(?!cada\b)", re.I)
 _ASKED_WHY = re.compile(r"(?:sei|sabe|saber|sabia|entendi|entendo|entender|perguntem|pergunte|perguntei|explica|explicar|descobri|descobrir|imagino)(?:\s+(?:o|bem|ainda|direito))?\s*$", re.I)
-_CAN = re.compile(r"(?:consegu\w+|p[oô]de\w*|poderi\w+|poss\w+|v[ao][iu]|vão|vamos|quer\w*|tent\w+|dev\w+)\s*$", re.I)
+_CAN = re.compile(r"(?:consegu\w+|p[oô]de\w*|poderi\w+|poss\w+|v[ao][iu]|vão|vamos|pud\w+|soub\w+|quer\w*|quis\w*|tent\w+|dev\w+|para|pra|sem)\s*$", re.I)
 _COMMA_IS_FINE = re.compile(r"\s*(?:sim|não(?!\s+[a-zà-ú])|claro|enfim|bom|bem|tipo|etc|(?:ao|pelo|muito\s+pelo)\s+contrário)\b", re.I)
 
 # "Não da erro": from "dar"
 _GIVES = re.compile(r"(?<![\w-])(?P<who>não|nao|me|te|lhe|nos|sempre|só|também|já|ainda|isso|isto|ele|ela|que|(?P<thing>código|programa|sistema|navegador|compilador|botão|página|função|query|consulta|(?<=o\s)[a-zà-ú]{3,}|(?<=[ae]\s)[a-zà-ú]{3,}))\s+(?P<at>da)\s+"
                     r"(?:erros?|errado|certo|certinho|problemas?|choques?|defeitos?|prejuízo|lucro|sono|azar|gosto|pra|para|nada|medo|tempo|resultado|trabalho|sorte|conta\s+d[eo]|jeito|certeza|a\s+(?:mensagem|impressão|entender)|o\s+(?:erro|resultado|mesmo)|um|uma|esse\s+erro|este\s+erro|mais\s+(?:erro|certo)|muito|aula|dica|como\s+(?:erro|inválido)|pau)(?![\w-])", re.I)
-_WILL_GIVE = re.compile(r"(?<![\w-])(?:vou|vai|vamos|vão|pode|podem|posso|poderia|poderiam|consegue|deve|quero|queria|sem|para|gostaria\s+de)\s+(?:(?:me|te|lhe|nos|se)\s+)?(?P<at>da|dá)\s+(?:um|uma|uns|umas|erro|certo|problema|para|pra|nada)(?![\w-])", re.I)
+_WILL_GIVE = re.compile(r"(?<![\w-])(?:vou|vai|vamos|vão|pode|podem|posso|poderia|poderiam|puder|puderem|consegue|deve|quero|queria|sem|para|pra|gostaria\s+de)\s+(?:(?:não|nao|me|te|lhe|nos|se)\s+)?(?P<at>da|dá)\s+(?:um|uma|uns|umas|erros?|certo|problemas?|choque|defeito|medo|para|pra|nada)(?![\w-])", re.I)
 
 # "Onde esta o erro?": before an article "esta" can only be the verb
 _WHERE_IS = re.compile(r"(?<![\w-])(?:onde|como|aí|ai|aqui|assim|porque|qual|quanto|quem|é\s+que|o\s+que)\s+(?P<at>esta)\s+(?:o|os|as|um|uma|meu|minha|seu|sua|tudo|errad[oa]|cert[oa]|isso)(?![\w-])", re.I)
@@ -110,11 +110,13 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
 
     for m in _COMMA_AFTER.finditer(text) if "," in text else ():
         word, before = m["word"].lower(), text[:m.start()].rstrip()
+        if re.match(r"[a-zà-ú]+ndo\s", m["rest"], re.I):
+            continue                                            # "mas, voltando ao assunto: …"
         if word == "porque" and (_ASKED_WHY.search(before) or re.match(r"(?:mas|pois|e|ou)\s", m["rest"], re.I)):
             continue                                            # "não sei porque, mas funciona"
         if "," in m["rest"] or not m["rest"].strip() or _COMMA_IS_FINE.match(m["rest"]) or re.match(r"[\"“'‘(]", m["rest"]) or before.endswith(",") and word in ("pois", "que", "se") or len(m["rest"].split()) < 2 \
-                or word in ("e", "que", "se", "onde") and not _OPENS_A_CLAUSE.match(m["rest"]) or re.match(r"(?:como|quando|se|embora|segundo|conforme|ao|aos|após|depois|para|e|oh?|ó|senhor\w*|car[oa]s?)\s", m["rest"], re.I) \
-                or re.search(r"(?<![\w-])(?:por|com|de|conjunção)$", before, re.I) and word == "mas" or word == "que" and re.search(r"(?<![\w-])(?:pergunt|sab|sei|entend)\w*\s+(?:para|por|o)$", before, re.I):
+                or word in ("e", "que", "se", "onde") and not _OPENS_A_CLAUSE.match(m["rest"]) or re.match(r"(?:como|quando|se|embora|segundo|conforme|ao|aos|após|depois|para|e|oh|ó|senhor\w*|car[oa]s?)\s", m["rest"], re.I) \
+                or re.search(r"(?<![\w-])(?:por|com|de|conjunção|causal|conectivo|conector|palavra)$", before, re.I) and word in ("mas", "porque") or word == "onde" and re.search(r"(?<![\w-])o$", before, re.I) or word == "que" and re.search(r"(?<![\w-])(?:pergunt|sab|sei|entend)\w*\s+(?:para|por|o)$", before, re.I):
             continue
         add("comma_after_joint", m, f"'{m['word']},': the comma goes before '{word}', unless something is said aside between two commas", m["word"])
     if not have.isdisjoint(_BARE_SIGNS) and not _NOT_OURS.search(text):
@@ -127,7 +129,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         for m in _GIVES.finditer(text):
             if m["thing"] and not re.match(r"\s+(?:erros?|errado|certo|problemas?|choques?|defeitos?|prejuízo|lucro|sono|azar|medo|pra|para|[oe](?:sse)?\s+(?:erro|mesmo\s+erro))(?![\w-])", text[m.end("at"):], re.I):
                 continue                                        # "o código da aula"
-            if m["who"].lower() in ("me", "te", "lhe", "nos") and _CAN.search(text[:m.start()]):
+            if m["who"].lower() in ("me", "te", "lhe", "nos", "não", "nao") and _CAN.search(text[:m.start()]):
                 continue                                        # "consegue me da um exemplo": "dar"
             add("accent_in_context", m, "from 'dar' it is 'dá'", "dá")
         for m in _WILL_GIVE.finditer(text):
