@@ -23,6 +23,7 @@ from v101_word_notes import FILES, letter, sentence  # noqa: E402
 from voznativa import docx  # noqa: E402
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+AUTHOR = "VozNativa"
 HINTS = {W + "proofErr", W + "lastRenderedPageBreak"}         # Word writes these two again by itself: where its speller stopped, and where a page ended
 PLAIN = "import json,sys; sys.path.insert(0,sys.argv[1]); from voznativa import docx; docx.apply(sys.argv[2],json.load(open(sys.argv[3],encoding='utf-8')),sys.argv[4])"
 
@@ -40,9 +41,10 @@ def view(path: Path, side: str = "") -> dict:
             def walk(node, look):
                 for child in node:
                     tag = child.tag
-                    if tag in HINTS or (side == "accept" and tag == W + "del") or (side == "refuse" and tag == W + "ins"):
+                    new = child.get(W + "author") == AUTHOR              # the marks the author of the file had put there are not touched
+                    if tag in HINTS or (new and ((side == "accept" and tag == W + "del") or (side == "refuse" and tag == W + "ins"))):
                         continue
-                    if side and tag in (W + "ins", W + "del"):
+                    if side and new and tag in (W + "ins", W + "del"):
                         walk(child, look)
                     elif tag == W + "r":
                         own = child.find(W + "rPr")
@@ -76,16 +78,16 @@ def main() -> int:
                     marked, plain, old, edits = (Path(folder) / n for n in ("marked.docx", "plain.docx", "old.docx", "edits.json"))
                     refused = 0
                     try:
-                        docx.apply(path, fit, marked, track="VozNativa")
+                        docx.apply(path, fit, marked, track=AUTHOR)
                     except docx.DocxError:                      # one that does not fit stops the file: find which
                         good = {}
                         for pid, text in fit.items():
                             try:
-                                docx.apply(path, {pid: text}, marked, overwrite=True, track="VozNativa")
+                                docx.apply(path, {pid: text}, marked, overwrite=True, track=AUTHOR)
                                 good[pid] = text
                             except docx.DocxError:
                                 refused += 1
-                        docx.apply(path, good, marked, overwrite=True, track="VozNativa")
+                        docx.apply(path, good, marked, overwrite=True, track=AUTHOR)
                         total[kind].update(tried=len(fit), refused=refused)
                         fit = good
                     else:
