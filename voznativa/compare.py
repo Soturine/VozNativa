@@ -254,7 +254,7 @@ def _new_names(issues: list[dict], src, out) -> tuple[set[str], set[str]]:
 
     def framed(name: str) -> bool:
         there = re.compile(rf"\b{re.escape(name)}\b")
-        titled = name.isupper() and out.text.lstrip().startswith(name)      # "AVISO: ..."
+        titled = name.isupper() and out.text.lstrip("*_# \n\t").startswith(name)      # "AVISO: ...", "**AVISO**"
         return sum(len(there.findall(line)) for line in dict.fromkeys(frame)) + titled >= len(there.findall(out.text))
     explained = {n for n in new if sum(c.isupper() for c in n) > 1 and _abbreviates(n, src.text) or framed(n) or otherlanguage.names(src.text, n)}
     joined = {fold(a + b) for a, b in zip(words, words[1:])}     # "YouTube" for "You Tube"
@@ -321,12 +321,16 @@ def _omission_under_request(issues: list[dict], src, out) -> list[dict]:
     news = bool(changed) or any(i.get("rewording") in ("value_from_a_quotation", "told_in_another_language", "name_in_another_form", "blank_to_fill") for i in issues)
     if news:
         changed |= {kind(i) for i in issues if i["code"] == "span_repeated" or i.get("rewording") == "repeated_source_value"} - {None}
+    def on_top(issue) -> bool:
+        """v0.83: the date over a news item, not repeated in it, is left out like the title. One put in its place is a failure by itself."""
+        top = stated_mod.dateline(src.text)
+        return bool(top) and next((s.start for s in src.spans if s.key == issue.get("key")), 1200) < 200 and stated_mod.dateline(issue["text"]) == top
     replaced: set[str] = set()
     if any(i["code"] == "span_missing" and i["severity"] == "critical" for i in issues):
         strange, replaced = _new_names(issues, src, out)
         issues = [dict(i, severity="critical") if i["code"] == "span_added" and i.get("type") == "entity" and i["text"] in strange else i for i in issues]
     return [dict(i, severity="major", rewording="omission_under_request")
-            if i["code"] == "span_missing" and i["severity"] == "critical" and kind(i) not in changed and not (i.get("type") == "entity" and i["text"] in replaced)
+            if i["code"] == "span_missing" and i["severity"] == "critical" and (kind(i) not in changed or i.get("type") == "date" and i.get("expected_count") == 1 and on_top(i)) and not (i.get("type") == "entity" and i["text"] in replaced)
             and not (news and _value_took_its_place(i, src, out)) else i for i in issues]
 
 
@@ -502,7 +506,7 @@ def _words_followed_their_clause(issues: list[dict], src, out) -> list[dict]:
                 held[key] = follows(*key)
             if held[key]:
                 issue = dict(issue, severity="major", rewording="word_followed_its_clause")
-            elif key[0] in ("negation", "modality") and placed[key] and not any(
+            elif placed[key] and not (key[0] == "causality" and conceded) and not any(   # v0.83: a cause too, but not one that became an "apesar de"
                     _same_but_for(c["word"], c["sentence"], src.text if c["side"] == "candidate" else out.text) for c in placed[key]):
                 issue = dict(issue, severity="major", rewording="reader_decides", counted=placed[key])
         result.append(issue)
@@ -657,10 +661,17 @@ def _said_and_denied(says: str, denies: str) -> list[tuple[str, str]]:
 
 def _inverted_claims(original: str, candidate: str) -> list[dict]:
     """v0.52: under a requested cut, a claim of the source that the text turns into its contrary. The markers are counted, and the "não" that
-    left with the clauses cut hides the one that came: "será necessário" -> "não será necessário" passed without an alert."""
-    issues = [_issue("claim_denied", "critical", "the text denies what the source states", source_sentence=stated, candidate_sentence=denial)
+    left with the clauses cut hides the one that came: "será necessário" -> "não será necessário" passed without an alert.
+
+    v0.83: a denial can also be said without "não" ("longe de ser", "carece de", "a única saída era"), and most of these alerts were on
+    right summaries. Only the sentence that is the same but for the "não" fails by itself; the others go to whoever reads, side by side."""
+    def told(denial: str, stated: str) -> dict:
+        if any(_same_but_for(m.group(), denial, stated) for m in _DENIES.finditer(denial)):
+            return {"severity": "critical"}
+        return {"severity": "major", "rewording": "reader_decides", "counted": []}
+    issues = [_issue("claim_denied", message="the text denies what the source states", source_sentence=stated, candidate_sentence=denial, **told(denial, stated))
               for denial, stated in _said_and_denied(original, candidate) if not otherlanguage.passages(stated)]
-    return issues + [_issue("denial_dropped", "critical", "the text states what the source denies", source_sentence=denial, candidate_sentence=stated)
+    return issues + [_issue("denial_dropped", message="the text states what the source denies", source_sentence=denial, candidate_sentence=stated, **told(denial, stated))
                      for denial, stated in _said_and_denied(candidate, original)]
 
 
@@ -1221,6 +1232,13 @@ _STATES = dict(p.split(":") for p in (
 _OF_A_PLACE = r"(?:an[oa]|en[oa]|in[oa]|ens[e]|[eê]s|es[ae]|eir[oa])s?"
 
 
+def _one_letter_apart(a: str, b: str) -> bool:
+    if a == b or abs(len(a) - len(b)) > 1:
+        return False
+    n = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+    return a[n + 1:] == b[n + 1:] if len(a) == len(b) else a[n + 1:] == b[n:] if len(a) > len(b) else a[n:] == b[n + 1:]
+
+
 def _name_said_otherwise(name: str, source: str) -> str | None:
     """What the source has in the place of a name it does not have: the full form of an acronym ("SP": "São Paulo", "PF":
     "Polícia Federal"), another spelling ("Ancelotti": "Ancelloti") or the word for who comes from there ("Chile": "chileno")."""
@@ -1229,8 +1247,15 @@ def _name_said_otherwise(name: str, source: str) -> str | None:
             return _STATES[name] if contains_word(source, _STATES[name]) else None
         return next((run for run in (m.group(0) for m in _NAME_RUN.finditer(source))
                      if fold("".join(w[0] for w in run.split() if w[0].isupper())) == fold(name)), None)
-    if same := next((w for w in re.findall(r"(?<!\w)[A-ZÀ-Ý][^\W\d_]+", source) if len(w) > 4 and _spelling_key(w) == _spelling_key(name)), None):
+    words = re.findall(r"(?<!\w)[A-ZÀ-Ý][^\W\d_]+", source)
+    if same := next((w for w in words if len(w) > 4 and _spelling_key(w) == _spelling_key(name)), None):
         return same
+    if re.fullmatch(r"[A-Z]{2,}s", name):                       # v0.83: "LDOs" for "LDO"
+        return name[:-1] if name[:-1] in words else None
+    if len(name) > 3 and (handle := next((h for h in re.findall(r"(?<!\w)[@#]\w+", source) if fold(name) in fold(h)), None)):
+        return handle                                           # v0.83: "Oltra" for "@monicaoltra"
+    if len(name) > 5 and (near := next((w for w in words if _one_letter_apart(fold(w), fold(name))), None)):
+        return near                                             # v0.83: "Deutsche" for "Deutche": the right spelling, or another person
     root = fold(name).rstrip("aeo")
     if len(root) < 4 or " " in name:
         return None
@@ -1265,6 +1290,42 @@ def _took_the_place(item: dict, starts: list[int], here, there, issues: list[dic
     lost = {issues[k]["key"] for k in missing if issues[k].get("type") in _AMOUNTS and not issues[k]["actual_count"] and issues[k].get("rewording") != "value_in_another_form"
             and not any(n.worth[0] in mine for n in stated_mod.Values(issues[k]["text"]).numbers)}
     return any(near & there.beside(s.start, s.end) for s in src.spans if s.key in lost for near in around)
+
+
+_NOW = re.compile(r"\b(?:ac?tualmente|agora|n(?:o|este) momento|nos dias (?:de hoje|ac?tuais))\b", re.I)
+_OF_NOW = re.compile(r"\b(?:ac?tua(?:l|is)|ac?tualidade|contemporane\w+)\b", re.I)
+_STILL_NOW = re.compile(r"\b(?:ac?tualmente|nos dias ac?tuais)\b", re.I)
+_PIECES = re.compile(r"(?<=[.!?;:])\s+|\n+")
+
+
+# v0.83: "hoje está ratificada por 67 países", "Hoje, mais de 15% têm 60 anos": the present state, no day. Not "a reunião é hoje"
+_STATE_NOW = re.compile(r"\bhoje\b(?!\s*(?:[àa]s\b|cedo\b|de manh|[àa] (?:tarde|noite)|\())[^.;:!?]{0,60}\b(?:é|são|está|estão|tem|têm|há|existem?|continuam?|integram?|depende|vive|vivem)\b(?!\s+(?:previst|marcad|agendad|programad))"
+                        r"|\b(?:está|estão|tem|têm|há|existem?|vive|vivem)\b[^.;:!?]{0,40}\bhoje\b(?!\s*(?:[àa]s\b|cedo\b|de manh|[àa] (?:tarde|noite)|\())", re.I)
+_HAPPENED = re.compile(r"\b(?:foi|foram|fez|disse|será|serão|vai|vão|\w{3,}(?:ou|aram|eram|iram|eu|iu))\b", re.I)
+
+
+def _now_said_otherwise(src, out, gone: bool, lost: set) -> str | None:
+    """Whether every sentence with "hoje" says "atualmente" on the other side: "info" for the adverb, "major" for "o atual". The sentence it is
+    read against is the one with most words in common, and it may not name a day the new text lost: "a reunião é na sexta" is not "hoje"."""
+    one, other = (src.text, out.text) if gone else (out.text, src.text)
+    there = [(set(content_stems(p)), p) for p in _PIECES.split(other) if p.strip()]
+    found = set()
+    for piece in _PIECES.split(one):
+        if not re.search(r"\bhoje\b", piece, re.I):
+            continue
+        stems = set(content_stems(piece))
+        near = max(there, key=lambda t: len(stems & t[0]), default=None)
+        state = not gone and (m := _STATE_NOW.search(piece)) and not _HAPPENED.search(m[0])
+        if state and (near is None or not _NOW.search(near[1])):
+            found.add("major")
+            continue
+        if near is None or len(stems & near[0]) < 2 or not gone and any(s.type in _MOMENTS and s.key in lost for s in spans_mod.extract(near[1], include_entities=False)):
+            return None
+        if gone:
+            found.add("info" if _STILL_NOW.search(near[1]) else None)
+        else:
+            found.add("info" if _NOW.search(near[1]) else "major" if _OF_NOW.search(fold(near[1])) else None)
+    return None if None in found or not found else "major" if "major" in found else "info"
 
 
 def _span_forms(issues: list[dict], src, out) -> list[dict]:
@@ -1396,6 +1457,12 @@ def _span_forms(issues: list[dict], src, out) -> list[dict]:
             elif how == "counted" and not gone or how == "apart" and not gone and not _took_the_place(item, starts, here, there, result, missing, src):
                 demote(k, "major", "value_put_together", message=f"{item['type']} '{item['text']}' is not written like this in the source, which has its parts; "
                        "check that they go together")
+
+    for k in missing + added:                                   # v0.83: "hoje" for "atualmente" gives no day
+        item = result[k]
+        if item.get("key") == "relative_time:today" and not item.get("rewording") and not item.get("actual_count" if item["code"] == "span_missing" else "rewording"):
+            if how := _now_said_otherwise(src, out, item["code"] == "span_missing", {result[i].get("key") for i in missing}):
+                demote(k, how, "now_said_otherwise")
 
     # v0.70: "Semi-final" -> "Semifinal", "Anti Vandalismo" -> "Antivandalismo": the same word, with or without its hyphen
     names = [k for k in missing + added if result[k].get("type") == "entity" and not result[k].get("rewording")]
@@ -3364,6 +3431,7 @@ _REWORDING_QUESTIONS = {
     "antonym_with_negation": "o antônimo negado diz o mesmo que o termo do original?",
     "spelling_variant": "é o mesmo nome com outra grafia, ou outra pessoa/lugar?",
     "value_put_together": "as partes do valor estão na fonte; juntas, dizem o que ela diz?",
+    "now_said_otherwise": "o original diz \"atualmente\" ou \"atual\". O \"hoje\" do texto quer dizer o mesmo, sem marcar um dia?",
     "value_from_a_quotation": "o valor diz aqui o mesmo que na citação da fonte?",
     "name_in_another_form": "o nome designa a mesma pessoa, o mesmo lugar ou o mesmo órgão que a fonte cita?",
     "acronym": "a sigla designa a mesma entidade e o leitor a entende sem a forma por extenso?",

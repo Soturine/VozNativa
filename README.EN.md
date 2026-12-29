@@ -85,6 +85,7 @@ Each version fixes its plan and criteria before the change and is tested **once*
 
 | Measured on new text | Before | After | Version |
 |---|---|---|---|
+| right summaries that the program fails, of 773 | 273 | 133 | [0.83](docs/releases/v0.83/AUDIT.md) |
 | accusations the agent leaves told as facts, in 154 summaries | 12 | 4 | [0.82](docs/releases/v0.82/AUDIT.md) |
 | questions about exams and theses the agent gets right, without and with the Skill (called in all of them) | 8 of 18 | 17 of 18 | [0.81](docs/releases/v0.81/AUDIT.md) |
 | sentences the agent changes without need in 136 summaries that were already right | 804 | 381 | [0.80](docs/releases/v0.80/AUDIT.md) |

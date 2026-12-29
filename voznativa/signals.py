@@ -323,6 +323,13 @@ def _other_reading(text: str, tokens: list, folded: list[str], i: int) -> bool:
         return True                                             # "um ex associado", "um ex-associado": who left the club
     if word in ("deve", "devem", "devera", "deverao", "devia", "deviam", "deveria", "deveriam", "deva", "devam") and prev == "se" and nxt in ("a", "ao", "aos", "as"):
         return True                                             # "se deve à fome" tells a cause, like "deve-se à fome"
+    if word in ("caso", "prova"):
+        # v0.83: "o caso ocorreu", "estudo de caso", "a prova do concurso". "No caso de chuva" is still a condition; "no caso de Ana" is not
+        if word == "caso" and prev == "no" and nxt == "de" and i + 2 < len(tokens) and text[tokens[i + 2][1]].islower():
+            return False
+        if word == "prova" and nxt == "de" and i + 2 < len(tokens) and folded[i + 2] == "que":
+            return False                                        # "a prova de que o réu mentiu"
+        return prev in h.get("determiners", ()) or prev in h.get("before_the_noun", ())
     if word in h.get("noun_after_determiner", ()):
         return prev in h.get("determiners", ())
     if word in h.get("participle_after_copula", ()):

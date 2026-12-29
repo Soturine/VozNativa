@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import re
 from bisect import bisect_right
+from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation
 
 from . import numerals
@@ -49,6 +50,12 @@ _A_SECOND = re.compile(r"^\s+(?!(?:antes|depois|apos|de|do|da|e|ou|por|para|em|n
 _IN_A_WEEK = re.compile(r"(?:feira|s[áa]bado|domingo|segunda|ter[çc]a|quarta|quinta|sexta|ontem|hoje|amanh[ãa])\s\($", re.I)
 _ONE_TO = re.compile(r"(?<!\w)(uma?)(?=\s+(?:a|ou)\s+(?:\d|dois|duas|tres|quatro|cinco|seis)\b)")
 _THE_DAY = {"antes": r"\b(?:dia anterior|vespera)\b", "depois": r"\bdia seguinte\b"}
+# v0.83: "mais de uma centena" is "mais de cem", and "na última década", "nos últimos dez anos"
+_SETS = {"centena": (100, ""), "dezena": (10, ""), "duzia": (12, ""), "milhar": (1000, ""), "decada": (10, "ano"), "seculo": (100, "ano"), "bimestre": (2, "mes"),
+         "trimestre": (3, "mes"), "semestre": (6, "mes"), "quinzena": (15, "dia"), "bienio": (2, "ano"), "trienio": (3, "ano"), "quinquenio": (5, "ano")}
+_SET = re.compile(rf"(?<!\w)({'|'.join(_SETS)})(s|es)?(?!\w)")
+# v0.83: the date at the top of a news item gives the month of "no dia 10 passado" and of "nesta quarta-feira (16)"
+_DATELINE = re.compile(r"(?:[^\n\d]{1,40}[•|–—-]\s*)?(\d{1,2})[oº°]?\s+de\s+([^\W\d_]+)\s+de\s+(\d{4})\.?")
 KINDS = frozenset({"number", "quantity", "money", "percent", "ordinal", "date", "time", "weekday", "relative_time", "identifier", "path"})
 
 
@@ -75,6 +82,12 @@ class _Value:
         self.figure, self.worth, self.unit, self.start, self.end = figure, worth, unit, start, end
 
 
+def dateline(text: str) -> tuple[int, int, int] | None:
+    """Day, month and year of the line with only a place and a date among the first four of the text."""
+    top = (line.strip(" *_#") for line in [line for line in text[:1200].split("\n") if line.strip()][:4])
+    return next(((int(m[1]), _MONTHS[fold(m[2])], int(m[3])) for line in top if (m := _DATELINE.fullmatch(line)) and fold(m[2]) in _MONTHS), None)
+
+
 class Values:
     """Every number and month of a text, read loosely: glued to a letter, split by a space, in figures or in words."""
 
@@ -91,6 +104,14 @@ class Values:
         self.numbers += [self._read(flat, m.start(), m.end(), [Decimal(_FOREIGN[m[0].lower()])]) for m in re.finditer(r"(?<!\w)[a-z]{3,6}(?!\w)", text, re.I) if m[0].lower() in _FOREIGN]
         self.numbers += [_Value(Decimal(1), [Decimal(1)], "", m.start(), m.end()) for m in _ONE_TO.finditer(fold(text)) if len(fold(text)) == len(text)]
         self.months = [(_MONTHS[fold(m[0])], m.start(), m.end()) for m in re.finditer(r"(?<![^\W\d_])[^\W\d_]{3,10}(?![^\W\d_])", text) if fold(m[0]) in _MONTHS]
+        self.sets = []
+        flat = fold(text)
+        for m in _SET.finditer(flat) if len(flat) == len(text) else ():
+            how_many = next((v.worth[0] for v in self.numbers if 0 <= m.start() - v.end <= 1), None if m[2] else 1)
+            if how_many:
+                size, unit = _SETS[m[1]]
+                self.sets.append(_Value(how_many * size, [Decimal(how_many * size).normalize()], unit, m.start(), m.end()))
+        self.dateline = dateline(text)
         self.breaks = [0, *(m.end() for m in re.finditer(r"[.!?](?=\s+[A-ZÀ-Ý“\"(—-])|\n", text))]
 
     @staticmethod
@@ -152,6 +173,50 @@ def _calendar(raw: str) -> tuple[int | None, int | None, int | None] | None:
     return None
 
 
+def _of_the_dateline(source: Values, day: int, month: int, year: int | None) -> bool:
+    """"10 de fevereiro", for "no dia 10 passado" in a piece of 16 de fevereiro; "31 de agosto", for "quarta-feira (31)" in one of 1 de setembro."""
+    on, its_month, its_year = source.dateline
+    if day > on:                                                # the month before, or a day still to come
+        before = (12, its_year - 1) if its_month == 1 else (its_month - 1, its_year)
+        if (month, year or before[1]) not in (before, (its_month, its_year)):
+            return False
+    elif (month, year or its_year) != (its_month, its_year):
+        return False
+    return bool(re.search(rf"\(\s*(?:dia )?0?{day}\s*\)|\bdia 0?{day}(?![\d/,.]\d|\d| de [a-z])", source.plain)) or day == on - 1 and "ontem" in source.plain
+
+
+_WEEK = ("segunda", "terca", "quarta", "quinta", "sexta", "sabado", "domingo")
+_FROM_TODAY = {"anteontem": -2, "ontem": -1, "hoje": 0, "amanha": 1}
+
+
+def _weekday_of_the_dateline(source: Values, low: str) -> bool:
+    """v0.83: "quinta-feira (18)", for "ontem (18)" in a piece of 19 de agosto de 2005; "hoje", for "nesta quarta-feira (15/09)" in one of that day."""
+    try:
+        top = date(source.dateline[2], source.dateline[1], source.dateline[0])
+    except ValueError:
+        return False
+    told = {top + timedelta(days=n) for word, n in _FROM_TODAY.items() if re.search(rf"\b{word}\b", source.plain)}
+    for m in re.finditer(r"\(\s*(?:dia )?(\d{1,2})\s*\)|\bdia (\d{1,2})(?![\d/,.]\d|\d| de [a-z])", source.plain):
+        near = [d for n in range(-31, 8) if (d := top + timedelta(days=n)).day == int(m[1] or m[2])]
+        told |= {min(near, key=lambda d: abs((d - top).days))} if near else set()
+    name = low.split("-")[0].split()[0]
+    if name in _WEEK:
+        return any(_WEEK[d.weekday()] == name for d in told)
+    day = _FROM_TODAY.get(name)
+    return day is not None and bool(re.search(rf"\b{_WEEK[(top + timedelta(days=day)).weekday()]}\b", source.plain))
+
+
+def _the_day_itself(told: Values, there: Values, low: str) -> bool:
+    """"6 de dezembro de 2024" says the "hoje" of a piece of that day, and "1º de setembro" its "nesta quinta-feira"."""
+    try:
+        top = date(there.dateline[2], there.dateline[1], there.dateline[0])
+    except ValueError:
+        return False
+    name = low.split("-")[0].split()[0]
+    days = [_FROM_TODAY[name]] if name in _FROM_TODAY else [n for n in range(-6, 1) if _WEEK[(top + timedelta(days=n)).weekday()] == name] if name in _WEEK else []
+    return any((how := _date(told, (top + timedelta(days=n)).strftime("%d/%m/%Y"))) and how[0] == "same" for n in days)
+
+
 def _date(source: Values, raw: str, *_) -> tuple[str, int] | None:
     parts = _calendar(raw)
     if not parts:
@@ -162,6 +227,8 @@ def _date(source: Values, raw: str, *_) -> tuple[str, int] | None:
     years = whole(year, 4) if year else None
     months = [(a, b) for m, a, b in source.months if m == month] + [
         (m.start(1), m.end(1)) for m in re.finditer(r"(?<!\d)\d{1,2}[ºo°]?[/.-](\d{1,2})[/.-](?:\d{4}|\d{2})(?!\d)", source.text) if int(m[1]) == month]
+    if source.dateline and day and _of_the_dateline(source, day, month, year):
+        return "apart", 0
     if not months or days == [] or years == []:
         return None
     near = [(a, b) for a, b in months if days is None or any(0 <= a - y <= 6 or 0 <= x - b <= 3 for x, y in days)]
@@ -203,7 +270,7 @@ def _amount(source: Values, raw: str, candidate: Values, at: int) -> tuple[str, 
     one = asked[0]
     worth, measured = one.worth[0], one.unit[:1] not in ("", "?")      # the text is Portuguese: "50,995" is no fifty thousand
     apart, other = None, False
-    for there in source.numbers:
+    for there in source.numbers + source.sets:
         if worth not in there.worth:
             continue
         its_measured = there.unit[:1] not in ("", "?")
@@ -235,6 +302,10 @@ def stated(source: Values, candidate: Values, kind: str, raw: str, starts: list[
     if kind in ("weekday", "relative_time", "path", "identifier"):
         if literal:
             return "same"
+        if kind in ("weekday", "relative_time") and source.dateline and _weekday_of_the_dateline(source, low):
+            return "apart"
+        if kind in ("weekday", "relative_time") and candidate.dateline and not source.dateline and _the_day_itself(source, candidate, low):
+            return "same"
         if kind != "identifier" or not (m := re.fullmatch(r"(?:pl|pec|plp|mp|pls|plc)\s?(\d[\d./-]*)", low)):
             return "same" if kind == "path" and (when := _date(source, raw)) and when[0] == "same" else None
         return "same" if re.search(rf"(?<![\w./]){re.escape(m[1])}(?![\w/])", source.plain) else None      # "PL 370/21" for "o Projeto de Lei 370/21"
@@ -244,7 +315,7 @@ def stated(source: Values, candidate: Values, kind: str, raw: str, starts: list[
     how, _ = answer
     if how == "same" and kind not in ("date", "time") and starts:      # the same number may count another thing
         worth = [v for v in candidate.numbers if starts[0] <= v.start < starts[0] + len(raw)][:1] or Values(raw).numbers
-        places = [v for v in source.numbers if worth[0].worth[0] in v.worth]
+        places = [v for v in source.numbers + source.sets if worth[0].worth[0] in v.worth]
         for at in starts:
             here = candidate.beside(at, at + len(raw))
             if any(here & source.beside(v.start, v.end) for v in places):
