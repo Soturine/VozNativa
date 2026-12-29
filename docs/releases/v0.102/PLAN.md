@@ -46,11 +46,11 @@ Se 1, 2, 4 ou a primeira parte do 3 falhar, a mudança não sai.
 |---|---|
 | 1. Sorteio | 5.000 parágrafos, nenhum caso errado |
 | 2. Word | o Word 16 contou as 6 marcas esperadas; aceitar deu o texto corrigido, recusar deu o original |
-| 3. Arquivos públicos | 30 arquivos, 5.167 mudanças marcadas; nenhuma cópia errada, nenhuma mudança recusada por causa das marcas, nenhum erro |
-| 4. Sem `--track` | igual à v0.101 nos 30 arquivos |
+| 3. Arquivos públicos | 29 arquivos, 4.948 mudanças marcadas; nenhuma cópia errada, nenhuma mudança recusada por causa das marcas, nenhum erro |
+| 4. Sem `--track` | igual à v0.101 nos 29 arquivos |
 | 5. Suíte | passa |
 
-**Um erro meu na medida.** Na primeira conta, 1 dos 30 arquivos apareceu como errado. Ele já trazia alterações controladas do próprio autor, e o leitor da conferência as aceitava junto com as do programa. O arquivo entregue estava certo: as marcas antigas continuavam lá. O leitor passou a olhar só as marcas novas, e a conta foi refeita. O programa não mudou.
+**Um erro meu na medida.** Na primeira conta, 1 dos 29 arquivos apareceu como errado. Ele já trazia alterações controladas do próprio autor, e o leitor da conferência as aceitava junto com as do programa. O arquivo entregue estava certo: as marcas antigas continuavam lá. O leitor passou a olhar só as marcas novas, e a conta foi refeita. O programa não mudou.
 
 ## Com o agente
 
