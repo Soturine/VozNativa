@@ -26,10 +26,15 @@ class WordsThatWentWithTheirClause(unittest.TestCase):
             with self.subTest(short):
                 self.assertEqual(about(compare(NEWS, short, omission_allowed=True), "negation", "modality", "causality"), [])
 
+    def test_a_word_gone_from_what_stayed_and_reworded_is_for_whoever_reads(self):  # v0.80: up to v0.79, a failure
+        for short in ("A biblioteca fechou na terça-feira. O acervo de mapas antigos sofre danos com a umidade.",
+                      "A biblioteca fechou na terça-feira. O acervo de mapas antigos deve sofrer danos com a umidade."):
+            with self.subTest(short):
+                asked = [i for i in compare(NEWS, short, omission_allowed=True)["issues"] if i.get("rewording") == "reader_decides"]
+                self.assertTrue(asked and all(i["severity"] == "major" and i["counted"] for i in asked))
+
     def test_a_word_gone_from_what_stayed_is_still_a_failure(self):
         for short in ("A biblioteca do bairro Pedreira fechou na terça-feira, e os leitores podem renovar empréstimos pelo balcão.",
-                      "A biblioteca fechou na terça-feira. O acervo de mapas antigos sofre danos com a umidade.",
-                      "A biblioteca fechou na terça-feira. O acervo de mapas antigos deve sofrer danos com a umidade.",
                       "A biblioteca do bairro Pedreira fechou na terça-feira apesar de um vazamento no telhado."):
             with self.subTest(short):
                 self.assertNotEqual(about(compare(NEWS, short, omission_allowed=True), "negation", "modality", "causality"), [])

@@ -28,6 +28,9 @@ _FIRST_LINE = {
 _FIX = "Conserte: o texto volta a dizer o que o original diz, a não ser que a própria pessoa tenha pedido esta mudança:"
 _READ = ("Releia cada ponto ao lado do original. Trocar palavras ou cortar o que o pedido manda pode ficar; "
          "conserte se mudou quem fez ou disse, quanto, quando, ou se é certo ou só possível:")
+# v0.80: the count of "não", "pode" and "deve" does not close, and only reading tells whether the sense changed
+_DECIDE = ("Decida primeiro, lendo: a conta destas palavras não fecha, e a conta não sabe dizer se o sentido mudou. Para cada frase, ache no outro texto a que diz a mesma coisa. "
+           "Se uma afirma e a outra nega, ou se uma dá como certo o que a outra dá como possível, conserte. Se dizem o mesmo com outras palavras, não mexa:")
 _SAY = {
     "identical": "O texto ficou igual ao original.",
     "fail": "Comparei com o original e falta conferir este trecho: \"…\".",
@@ -234,6 +237,8 @@ def page(report: dict, left_out_on_request: bool = False) -> str:
     """The whole answer of ``compare --plain``."""
     status, issues = report["status"], report["issues"]
     first = [i for i in issues if i["severity"] == "critical"]
+    decide = [i for i in issues if i["severity"] == "major" and i.get("rewording") == "reader_decides"]
+    issues = [i for i in issues if i not in decide]
     asked = [i for i in issues if i["severity"] == "major" and i.get("rewording") == "omission_under_request"]
     rest = [i for i in issues if i["severity"] == "major" and i.get("rewording") != "omission_under_request"]
     gone = [i for i in rest if left_out_on_request and i["code"] in _LEFT_OUT]
@@ -241,6 +246,8 @@ def page(report: dict, left_out_on_request: bool = False) -> str:
     out = [_FIRST_LINE.get(status, _FIRST_LINE["review_required"])]
     if first:
         out += ["", _FIX] + _points(first)
+    if decide:
+        out += ["", _DECIDE] + list(dict.fromkeys(f"- {'no texto' if c['side'] == 'candidate' else 'no original'}, “{c['word'].lower()}”: {_quoted(c['sentence'], c['word'])}" for i in decide for c in i["counted"][:4]))
     if rest:
         out += ["", _READ] + _points(sorted(rest, key=_rank))
     if asked and left_out_on_request:
