@@ -35,7 +35,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | N57 | P1 | descuidos comuns que o `diagnose` não apontava | DONE: 861 de 1.379 plantados, contra 754; 207 de 211 achados certos em texto novo | [AUDIT.md](AUDIT.md) |
 | N58 | P2 | "em 1991 eles foi", "o problema e que" e ", mais acabou": reprovaram duas vezes | READY, com ideia nova | [PLAN.md](PLAN.md) |
 | N59 | P1 | descuidos que ainda passam: "e" por "é", "as casas bonita", seção por sessão | READY | [AUDIT.md](AUDIT.md#limites) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #209 8/8; PR #86; merge `ec8b9c2`; tag e pre-release `v0.87.0rc1` |
 | N53 | P2 | a página de regras em português | DONE | [AUDIT.md](../v0.86/AUDIT.md) |
 | N55 | P2 | Enem 1998 a 2012, 2014, 2015 e 2021 | DONE: 18 edições; no Enem antigo, 16 de 16 respostas certas com a Skill, 12 sem ela | [PLAN.md](../v0.86/PLAN.md#resultado-passou) |
 | N56 | P2 | Unesp 2027, edital regular do Enem 2010 e cartilha de 2021 | BLOCKED (fonte) | [AUDIT.md](../v0.86/AUDIT.md#limites) |
@@ -86,3 +86,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 29/12/2026: primeira conferência: 237 achados lidos, quatro tipos reprovaram.
 - 29/12/2026: segunda conferência: "não existe provas" passou (60 de 60); as outras três regras saíram.
 - 29/12/2026: CI manual [#209](https://github.com/Soturine/VozNativa/actions/runs/52471366638) sobre `e4a5ca1`: 8 de 8. Suíte local: 2.560 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #86 integrado em `ec8b9c2`; tag e pre-release `v0.87.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.88 continua em `evolution/v0.88`.
