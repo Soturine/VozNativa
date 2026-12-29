@@ -313,6 +313,10 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.95.0 — release candidate `0.95.0rc1` (`docs/releases/v0.95/`): palavra digitada errada ("tranporte") e acento em outra letra ("váriavel") recebem sugestão
+- [x] palavra digitada errada ("tranporte") e acento em outra letra ("váriavel"): só sugestão
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.94.0 — release candidate `0.94.0rc1` (`docs/releases/v0.94/`): acento de antes de 2009 ("idéia") e artigo do outro gênero ("um requisição") recebem sugestão
 - [x] sugestão para "idéia", "vôo", "freqüência" e para "um requisição", "no tabela"
 - [ ] palavra digitada errada ("tranporte"): reprovou em artigos científicos
