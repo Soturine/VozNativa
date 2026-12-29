@@ -265,6 +265,8 @@ def page(report: dict, left_out_on_request: bool = False) -> str:
         out += ["", f"Frases e trechos do original que ficaram de fora ({len(gone)}). Veja se algum faz falta a quem vai ler: " + "; ".join(said[:LISTED]) + (f"; e mais {len(gone) - LISTED}" if len(gone) > LISTED else "")]
     if report.get("other_language"):
         out += ["", "O original tem trechos em outra língua, e deles esta comparação só lê datas, valores, nomes e negações: confira você o resto da tradução. O primeiro: " + _quoted(report["other_language"][0])]
+    if any(s["not_read"] for s in report.get("sources", [])):    # v0.103: a Word or PDF file
+        out += ["", "Parte do arquivo não foi lida, como imagem, comentário ou página sem texto. A lista está em `sources`, na saída sem `--plain`: conte a quem pediu."]
     out += ["", _FILL[status]] if status in _FILL else [""]
     out += ["Frase para copiar no fim da resposta a quem pediu o texto, que não viu esta página: " + _SAY.get(status, _SAY["other"])]
     return "\n".join(out)

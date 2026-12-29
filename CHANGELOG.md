@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.103.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.103/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `diagnose` and `compare` read `.docx` and `.pdf` files. In Word, each warning says its paragraph and the position in it (`place`), with the same id `docx apply` takes; in a PDF, the page.
+- What was not read, such as an image, a comment or a page without text, is listed in `source.not_read`, and `compare --plain` says so.
+- `docx extract --text` writes the text of the document for the other commands.
+
+### Measured
+- 69 public Word files: the 112 warnings are those of the extracted text, and each one points to its word. In 68 copies with a "não" put in, `compare` saw it and gave the same answer as on the texts.
+
+### Known limits
+- PDF was only tested, not measured: the reading is that of `pdf extract`, without OCR.
+
 ## 0.102.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.102/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

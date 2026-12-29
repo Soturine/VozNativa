@@ -48,7 +48,16 @@ def _read(path: str) -> str:
         # Console code pages (cp1252/cp850 on Windows) would corrupt "não".
         data = sys.stdin.buffer.read() if hasattr(sys.stdin, "buffer") else sys.stdin.read()
         return data.decode("utf-8-sig") if isinstance(data, bytes) else data
+    if str(path).lower().endswith((".docx", ".pdf")):
+        raise ValueError(f"este comando lê só texto; `diagnose` e `compare` leem {Path(path).suffix.lower()} direto. Para os outros, tire o texto antes: "
+                         f"{Path(path).suffix.lower()[1:]} extract ARQUIVO --text texto.txt")
     return Path(path).read_text(encoding="utf-8-sig")
+
+
+def _read_any(path: str) -> tuple[str, dict | None]:
+    """v0.103: a text file, or the text of a ``.docx`` or ``.pdf`` with where each paragraph is."""
+    from . import documents
+    return documents.read(path) if documents.is_document(path) else (_read(path), None)
 
 
 def _emit(data, as_text: str | None = None) -> None:
@@ -134,15 +143,18 @@ def _shorten_request(args) -> dict | None:
 
 
 def cmd_compare(args):
+    from . import documents
     from .compare import apply_judgment, compare
     from .judge import validate
-    original, candidate = _read(args.original), _read(args.candidate)
+    (original, first), (candidate, second) = _read_any(args.original), _read_any(args.candidate)
     _within_compare_limit(original, candidate)
     request = _shorten_request(args)
     report = compare(original, candidate, _protected(args), omission_allowed=bool(request))
     if request:
         report["requested_omission"] = {"request": request["pedido"], "left_out": [
             i["text"] for i in report["issues"] if i.get("rewording") == "omission_under_request" and i.get("text")]}
+    if first or second:
+        report["sources"] = [documents.summary(about) for about in (first, second) if about]
     for path in args.judgment or []:
         report = apply_judgment(report, validate(_declared_judgment(_read(path)), original, candidate, request))
     _write_editorial_html(args, original, candidate, report, kept_original=args.kept_original)
@@ -568,6 +580,9 @@ def cmd_docx(args):
     from . import docx
     if args.docx_command == "extract":
         ir = docx.extract(args.file, other_parts=args.other_parts)
+        if args.text:
+            from . import documents
+            Path(args.text).write_text(documents.read(args.file)[0], encoding="utf-8")
         if args.out:
             Path(args.out).write_text(json.dumps(ir, ensure_ascii=False, indent=2), encoding="utf-8")
             _emit({k: ir[k] for k in ("kind", "source", "summary")})
@@ -828,9 +843,14 @@ def cmd_integrity(args):
 
 
 def cmd_diagnose(args):
+    from . import documents
     from .diagnose import diagnose, mode_policy
-    text = _read(args.text)
-    report = diagnose(text, _route(args, text), [_read(f) for f in args.fact or []])
+    text, about = _read_any(args.text)
+    report = diagnose(text, _route(args, text), [_read_any(f)[0] for f in args.fact or []])
+    if about:
+        report["source"] = documents.summary(about)
+        for d in report["diagnostics"]:
+            d["place"] = documents.place(about, d["start"])
     report["mode"] = mode_policy(args.mode)
     _emit(report)
 
@@ -975,6 +995,7 @@ def build_parser() -> argparse.ArgumentParser:
     q = ds.add_parser("extract", help="intermediate representation: paragraphs, types, editable, open to a correction in place, or protected (why)")
     q.add_argument("file")
     q.add_argument("--out", help="write the JSON here instead of printing it")
+    q.add_argument("--text", help="write the text here too, one paragraph per block, with the notes at the end")
     q.add_argument("--other-parts", action="store_true",
                    help="also give the text of footnotes and endnotes, open to correction, and of headers, footers and comments, read only")
     q = ds.add_parser("apply", help="write a NEW file with the edited paragraphs; a change to a protected piece is refused")
@@ -1125,8 +1146,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_ledger)
 
     p = sub.add_parser("compare", help="compare a candidate against its source (gate)")
-    p.add_argument("original")
-    p.add_argument("candidate")
+    p.add_argument("original", help="text, .docx or .pdf")
+    p.add_argument("candidate", help="text, .docx or .pdf")
     p.add_argument("--judgment", action="append", help="judgment JSON from an LLM or human (repeatable)")
     _protect_args(p)
     _html_args(p, editorial=True)
@@ -1195,7 +1216,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("diagnose", help="typed diagnostics of the source: errors, contradictions, legitimate "
                                         "choices, ambiguities (no model call, nothing changed)")
-    p.add_argument("text")
+    p.add_argument("text", help="text, .docx or .pdf; from a document, each warning says its paragraph or page")
     from .modes import MODES
     p.add_argument("--mode", choices=list(MODES),
                    help="report what this editorial mode would authorise")

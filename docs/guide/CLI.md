@@ -252,8 +252,8 @@ options:
 usage: voznativa compare [-h] [--judgment JUDGMENT] [--protect PROTECT] [--protect-file PROTECT_FILE] [--html-out HTML_OUT] [--editorial-notes EDITORIAL_NOTES] [--delivery-reason DELIVERY_REASON] [--plain] [--kept-original] [--shorten-request PEDIDO] original candidate
 
 positional arguments:
-  original
-  candidate
+  original              text, .docx or .pdf
+  candidate             text, .docx or .pdf
 
 options:
   -h, --help            show this help message and exit
@@ -511,7 +511,8 @@ options:
 usage: voznativa diagnose [-h] [--mode {PRESERVE,REVIEW,PROOFREAD,POLISH,ADAPT,CREATE}] [--task {rewrite,audit,create,profile,compare}] [--genre GENRE] [--channel CHANNEL] [--register REGISTER] [--audience AUDIENCE] [--region REGION] [--region-strength REGION_STRENGTH] [--community COMMUNITY] [--slang-strength SLANG_STRENGTH] [--epoch EPOCH] [--fact FACT] [--voice-sample VOICE_SAMPLE] [--voice-channel VOICE_CHANNEL] [--repo REPO] [--document-profile DOCUMENT_PROFILE] [--attr NAME=VALUE] [--attrs-file ATTRS_FILE] [--request-file REQUEST_FILE] [--context-proposal CONTEXT_PROPOSAL] text
 
 positional arguments:
-  text
+  text                  text, .docx or .pdf; from a document, each warning says its paragraph or
+                        page
 
 options:
   -h, --help            show this help message and exit
@@ -612,7 +613,7 @@ options:
 ### `voznativa docx extract`
 
 ```text
-usage: voznativa docx extract [-h] [--out OUT] [--other-parts] file
+usage: voznativa docx extract [-h] [--out OUT] [--text TEXT] [--other-parts] file
 
 positional arguments:
   file
@@ -620,6 +621,7 @@ positional arguments:
 options:
   -h, --help     show this help message and exit
   --out OUT      write the JSON here instead of printing it
+  --text TEXT    write the text here too, one paragraph per block, with the notes at the end
   --other-parts  also give the text of footnotes and endnotes, open to correction, and of headers,
                  footers and comments, read only
 ```
