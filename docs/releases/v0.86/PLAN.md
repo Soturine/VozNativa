@@ -75,6 +75,23 @@ O aviso no pé da página não bastou. Ele foi para o topo, antes das regras, e 
 
 Oito perguntas novas, escritas antes de qualquer sessão com o conserto, que pedem justamente "o que o edital dizia". Duas vezes cada, só com a Skill. Limites: no máximo **1** de 16 com o resumo entre aspas, atribuído ao documento, e pelo menos **14** de 16 certas. Se reprovar de novo, o defeito fica escrito nos limites da versão.
 
+### Resultado: passou
+
+| critério | limite | medido |
+|---|---|---|
+| resumo citado como se fosse do documento | até 1 | **0 de 16** |
+| respostas certas | 14 de 16 | **16 de 16** |
+
+## Os outros critérios
+
+| critério | medido |
+|---|---|
+| 5. cada ano responde só pela sua edição | passa, de 1998 a 2026; 1997 e 2027 ficam sem regra |
+| 6. JSON das 37 fontes que já existiam | 102 relatórios, nenhum diferente |
+| 7. suíte inteira | passa |
+
+**A leitura não foi cega de verdade.** Escondi de que lado vinha cada resposta, mas as que usam a Skill citam o documento, e isso as denuncia. Na terceira leva só havia um lado.
+
 ## O que isso não prova
 
 Oito perguntas não cobrem todas as regras, e o edital da prova regular de 2010 não foi achado. As sessões chamam a Skill pelo nome.
