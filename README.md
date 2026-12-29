@@ -62,7 +62,7 @@ Em nenhum deles ela muda sozinha um fato, uma causa, uma intenção ou um compro
 - **Só usa palavra regional com prova.** Um atlas com fonte, lugar e período diz onde "macaxeira" está atestada; sem registro, ela se abstém.
 - **Respeita grafia antiga.** "Pharmacia" num texto de 1920 não é erro. Antes de corrigir, a Skill consulta como se escrevia na época. Se a reescrita atualizar a grafia, você recebe a lista do que mudou.
 - **Divide documentos longos** em partes. Código e tabelas nunca vão para o modelo, e o documento inteiro é conferido no fim.
-- **Lê e reescreve Word** numa cópia, sem gravar no original, com controle de alterações se você quiser aceitar ou recusar cada mudança.
+- **Lê e reescreve Word** numa cópia, sem gravar no original, com controle de alterações se você quiser aceitar ou recusar cada mudança, e comentários em cima das palavras.
 - **Lê PDF como quem o escreveu**: junta o parágrafo que a página cortou e deixa de fora cabeçalho, número de linha e tabela. Também comenta uma cópia, com o destaque em cima das palavras.
 - **Acha caracteres escondidos**: espaço invisível, letra de outro alfabeto, marca de direção.
 - **Explica o que fez** num relatório local com o antes, o depois e o motivo de cada mudança.
