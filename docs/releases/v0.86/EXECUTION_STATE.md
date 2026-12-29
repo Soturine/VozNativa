@@ -36,7 +36,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | N55 | P2 | Enem 1998 a 2012, 2014, 2015 e 2021 | DONE: 18 edições; no Enem antigo, 16 de 16 respostas certas com a Skill, 12 sem ela | [PLAN.md](PLAN.md#resultado-passou) |
 | N56 | P2 | Unesp 2027, edital regular do Enem 2010 e cartilha de 2021 | BLOCKED (fonte) | [AUDIT.md](AUDIT.md#limites) |
 | N57 | P1 | descuidos comuns que o `diagnose` não aponta: "foram feita", "tornou se", "existe regiões", "as vezes," | READY, para a v0.87 | medida com erros plantados |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #208 8/8; PR #85; merge `44d1baa`; tag e pre-release `v0.86.0rc1` |
 | N54 | P1 | arquivo com 100 mil linhas em branco, ou uma palavra de 200 mil letras, trava o programa | DONE: o pior caso leva uns 20 segundos | [PLAN.md](../v0.85/PLAN.md#resultado-passou) |
 | N50 | P1 | Vunesp, UERJ, UFRGS, UFSC, UnB, UFMS, OAB e concursos | DONE: 30 de 30 respostas certas com a Skill, 14 sem ela e com web | [PLAN.md](../v0.84/PLAN.md#resultado-passou) |
 | N52 | P1 | resumo certo reprovado: 38% de 779, por leitura errada de datas, nomes, negrito e frases reescritas | DONE: 273 para 133 de 773 em textos novos; o agente deixa 1 erro em 153, contra 3 | [PLAN.md](../v0.83/PLAN.md#resultado-passou) |
@@ -84,3 +84,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 29/12/2026: 18 edições do Enem lidas nos arquivos do Inep.
 - 29/12/2026: primeira conferência reprovou (regra consultada em 14 de 16), segunda reprovou nas aspas (5 de 16), terceira passou (0 de 16, com 16 respostas certas).
 - 29/12/2026: CI manual [#208](https://github.com/Soturine/VozNativa/actions/runs/52459601917) sobre `c696479`: 8 de 8. Suíte local: 2.557 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #85 integrado em `44d1baa`; tag e pre-release `v0.86.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.87 continua em `evolution/v0.87`.
