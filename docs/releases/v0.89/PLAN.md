@@ -42,6 +42,36 @@ Leio até **50** achados novos de cada tipo e texto, um por página ou conversa.
 6. Tempo do `diagnose`: no máximo **5%** a mais que na v0.88.
 7. A suíte inteira passa, e nada passa a ser corrigido sozinho.
 
+## Resultado: passou, depois de um conserto
+
+| Texto | Tipo | Errados | |
+|---|---|---|---|
+| Fórum, 157.527 parágrafos | `missing_accent` | 2 de 50 | 4% |
+| | grafias como "atravez" | 0 de 24 | 0% |
+| | `accent_in_context` | 0 de 19 | 0% |
+| | os outros dois | 0 de 2 | medida pequena |
+| Artigos da Wikipédia, 68.623 parágrafos | todos | 1 de 21 | 5% |
+
+Os três errados: "quando **digito**", que é verbo; "o seu **so**", o sistema operacional; e "atividades **empresarias**", em que faltava o "i" de "empresariais" e não o acento. Os três foram consertados depois da leitura.
+
+| critério | medido |
+|---|---|
+| 4. achado da v0.88 que some | falhou na primeira contagem, com cinco; ver abaixo |
+| 5. forma que o `compare` reprova | **nenhuma** em 4.020 no fórum e 81 nos artigos |
+| 6. tempo do `diagnose` | igual: 6,88 s e 6,73 s em 800 textos |
+| 7. suíte inteira | passa |
+
+**O critério 4 falhou primeiro.** "Eu **so** quero" e "Eu **proprio**" deixaram de receber o aviso, porque a exceção de "eu digito" ficou larga demais. Consertada, contei de novo no mesmo texto: somem 63 avisos. Li todos: são avisos errados da v0.88, quase todos "quando digito o valor".
+
+**Quanto o programa passou a ver.** Procurei 29 palavras comuns escritas sem o acento, como "nao", "voce", "codigo" e "pagina". Aparecem 10.981 vezes no fórum:
+
+| | v0.88 | v0.89 |
+|---|---|---|
+| apontadas | 9.194 | **10.105** |
+| sem aviso | 1.787 | **876** |
+
+**Em texto revisado quase nada muda:** de 1.881 para 1.903 avisos em 68.623 parágrafos.
+
 ## O que isso não prova
 
 - Eu leio sozinho, sabendo qual regra apontou.
