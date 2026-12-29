@@ -144,6 +144,8 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = (), omis
     unread = [p for p in otherlanguage.passages(original) if len(p.split()) > 5] if omission_allowed else []
     if sum(len(p.split()) for p in unread) >= 20:                # v0.56: only the dates, amounts and denials of these were read
         report["other_language"] = unread
+    if omission_allowed and (told := allegations.open_claims([e.sentence.text for e in src.entries], candidate)):
+        report["open_claims"] = told                            # v0.82: suspicions and accusations a summary may tell as facts; whoever reads decides
     return report
 
 
@@ -2930,7 +2932,7 @@ def _opposite_issues(src, out, alignment, issues) -> list[dict]:
 
 
 def _allegation_issues(src, out, alignment) -> list[dict]:
-    """v0.82: a suspicion of the original told as a fact, and an accused person called guilty."""
+    """v0.82: a person the original only accuses is called guilty, condemned or a criminal."""
     texts = [e.sentence.text for e in src.entries]
     source = allegations.Source(texts)
     if not source.open:
@@ -2946,9 +2948,10 @@ def _allegation_issues(src, out, alignment) -> list[dict]:
             continue
         mine = set(content_stems(text))
         near = paired.get(j, set()) | {i for i, those in enumerate(stems) if len(mine & those) >= 2}
-        for code, severity, i, before, after in source.told_as_fact(text, near):
-            message = f"'{before}' of the original became '{after}'" if code == "accusation_settled" else f"what the original gives as '{before}' is told as a fact"
-            found.append(_issue(code, severity, message, before=before, after=after, location={"source_sentence": texts[i], "candidate_sentence": text}))
+        if said := source.called_guilty(text, near):
+            severity, i, before, after = said
+            found.append(_issue("accusation_settled", severity, f"'{before}' of the original became '{after}'", before=before, after=after,
+                                location={"source_sentence": texts[i], "candidate_sentence": text}))
     return found
 
 

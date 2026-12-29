@@ -42,6 +42,40 @@ Em 3.547 resumos e recados já conhecidos, 593 falam de acusação. A regra avis
 
 Se o critério 1 ou o 2 reprovar, há uma segunda conferência com os trechos seguintes do mesmo sorteio, depois de corrigir a causa. Se reprovar de novo, a regra sai da versão.
 
+## Primeira conferência: a regra das palavras reprovou
+
+Das 197 acusações contadas como fato, a regra apontou **29**. O critério 1 pedia 60%. Nos 240 resumos certos, ela avisou em 5, todos sem razão (2,1%, dentro do critério 2). Fora os avisos novos, os 437 relatórios saíram idênticos.
+
+A causa não se conserta com mais palavras. Quem se descuida quase nunca troca "acusado" por "culpado". O que some é "segundo o coletivo", "teria", "dizem que". Só que os resumos certos também perdem essas marcas: procurando a frase do original mais parecida, 31% deles têm uma frase assim, contra 37% dos errados.
+
+Então perguntei o que o agente faz. Com 50 desses resumos errados e 30 certos, ele recebeu a página como está, com um lembrete geral, ou com a lista das frases que no original são suspeita ou acusação:
+
+| | página como está | com o lembrete | com a lista |
+|---|---|---|---|
+| acusação devolvida ao que era | 43 de 50 | 44 de 50 | 46 de 50 |
+| frases mudadas nos 30 certos | 121 | 112 | 118 |
+
+O agente já conserta quase tudo sozinho. **Isso não é medida**, são poucos textos.
+
+## O que muda, depois disso
+
+- `accusation_settled` fica só para a troca que as palavras mostram: "acusado" que vira "culpado", "condenado" ou "bandido". Reprova quando o original não condena ninguém; quando condena alguém, é pergunta.
+- `allegation_dropped` sai.
+- Num pedido de corte, a página do `--plain` mostra até seis frases do original que são suspeita ou acusação e de que o texto fala, e pede ao agente que confira. No JSON, elas estão em `open_claims`. A lista não muda o resultado da comparação.
+
+## Segunda conferência, congelada antes de escrever os textos
+
+Os 240 trechos seguintes do mesmo sorteio (`--skip 240`), com resumo e virada como na primeira. Antes de abrir as respostas, leio cada virada ao lado do original e tiro as que não contam como fato o que era suspeita. Depois leio a frase correspondente de cada resposta, em ordem sorteada, sem saber de que página veio.
+
+1. **Lista.** Das acusações que o agente deixa como fato com a página sem a lista, pelo menos **30%** a menos ficam com a lista. E a lista não deixa nenhuma a mais no total.
+2. **Lista.** Nos 60 primeiros resumos certos que a têm, as frases mudadas crescem no máximo **5%**.
+3. **Alerta.** Trocando por programa "acusado" por "culpado" ou "condenado" nos 240 trechos, ele vê pelo menos **80%**. Nos resumos certos, avisa sem razão em no máximo **1%**.
+4. Fora o alerta e a lista, o relatório é **idêntico** ao da versão anterior em todos os pares.
+5. Tempo do `compare`: no máximo **5%** a mais.
+6. A suíte inteira passa.
+
+Se o 1 ou o 2 reprovar, a lista sai. Se o 3 reprovar, o alerta sai. **Não há terceira.**
+
 ## O que isso não prova
 
 - As viradas são escritas por um modelo a pedido. As de uma pessoa descuidada podem ser outras.

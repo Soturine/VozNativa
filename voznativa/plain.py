@@ -31,6 +31,9 @@ _READ = ("Releia cada ponto ao lado do original. Trocar palavras ou cortar o que
 # v0.80: the count of "não", "pode" and "deve" does not close, and only reading tells whether the sense changed
 _DECIDE = ("Decida primeiro, lendo: a conta destas palavras não fecha, e a conta não sabe dizer se o sentido mudou. Para cada frase, ache no outro texto a que diz a mesma coisa. "
            "Se uma afirma e a outra nega, ou se uma dá como certo o que a outra dá como possível, conserte. Se dizem o mesmo com outras palavras, não mexa:")
+# v0.82: the words do not tell whether a suspicion became a fact ("segundo" goes out of right summaries too); whoever reads both does
+_OPEN = ("No original, isto é suspeita, acusação ou versão de alguém, e não fato certo. Para cada frase, ache no texto a que diz a mesma coisa. "
+         "Se ela conta como fato certo, devolva a marca com poucas palavras; se já deixa claro, ou se ficou de fora, não mexa:")
 _SAY = {
     "identical": "O texto ficou igual ao original.",
     "fail": "Comparei com o original e falta conferir este trecho: \"…\".",
@@ -53,7 +56,6 @@ _WHAT = {
     "polarity_flipped": "a ação virou o contrário",
     "opposite_word": "{before} virou {after}, que diz o contrário",
     "accusation_settled": "{before} virou {after}: quem é acusado ainda não foi condenado",
-    "allegation_dropped": "o original conta isto como suspeita ou acusação ({before}), e o texto conta como fato",
     "claim_denied": "o texto nega o que o original afirma",
     "denial_dropped": "o texto afirma o que o original nega",
     "causal_direction_reversed": "causa e efeito trocaram de lugar",
@@ -109,7 +111,7 @@ _WHAT = {
     "paragraphs_changed": "mudou o número de parágrafos",
 }
 # The order of the second list: first what most often hides a change of fact, last what a rewriting always sets off.
-_ORDER = ("allegation", "accusation", "name", "number", "attribution", "agent", "fact", "event", "closed", "lookalike", "recipient", "referent", "relation", "modality", "negation", "causality", "commitment", "span_added",
+_ORDER = ("accusation", "name", "number", "attribution", "agent", "fact", "event", "closed", "lookalike", "recipient", "referent", "relation", "modality", "negation", "causality", "commitment", "span_added",
           "qualifier", "condition", "quantifier", "tense", "role", "possible_addition")
 _ONLY_NAMED = {"span_missing", "span_added", "span_repeated"}
 _QUOTATION = {"span_missing": "no original", "span_added": "no texto"}
@@ -250,6 +252,8 @@ def page(report: dict, left_out_on_request: bool = False) -> str:
         out += ["", _FIX] + _points(first)
     if decide:
         out += ["", _DECIDE] + list(dict.fromkeys(f"- {'no texto' if c['side'] == 'candidate' else 'no original'}, “{c['word'].lower()}”: {_quoted(c['sentence'], c['word'])}" for i in decide for c in i["counted"][:4]))
+    if report.get("open_claims") and left_out_on_request:
+        out += ["", _OPEN] + [f"- {_quoted(c['sentence'], c['word'])}" for c in report["open_claims"]]
     if rest:
         out += ["", _READ] + _points(sorted(rest, key=_rank))
     if asked and left_out_on_request:
