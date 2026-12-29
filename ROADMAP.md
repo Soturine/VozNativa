@@ -313,6 +313,11 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.94.0 — release candidate `0.94.0rc1` (`docs/releases/v0.94/`): acento de antes de 2009 ("idéia") e artigo do outro gênero ("um requisição") recebem sugestão
+- [x] sugestão para "idéia", "vôo", "freqüência" e para "um requisição", "no tabela"
+- [ ] palavra digitada errada ("tranporte"): reprovou em artigos científicos
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.93.0 — release candidate `0.93.0rc1` (`docs/releases/v0.93/`): menos avisos falsos em artigo científico, e a primeira medida em texto que ninguém revisou
 - [x] menos avisos falsos em artigos científicos (17,3% → 13,9%); o limite de 8% **não** foi atingido
 - [x] avisos falsos em texto que ninguém revisou: 4 em 300
