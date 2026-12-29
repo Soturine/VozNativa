@@ -80,3 +80,29 @@ A conferência dos 180 artigos usa o código de antes dessas correções, o comm
 ### Com o agente
 
 Quatro sessões, duas com a Skill da v0.99 e duas com a nova, no mesmo trecho inventado: 6 descuidos e 3 frases certas em que o programa ainda erra. As quatro acharam os 6 e não corrigiram nenhuma das 3. **Em trecho curto, `trust` não fez diferença**: três das quatro nem rodaram o `diagnose`. A utilidade em texto longo não foi medida com agente.
+
+## Resultado da conferência
+
+180 artigos novos, 992.676 palavras, 322 avisos, todos lidos em ordem sorteada, sem ver o tipo nem o `trust`. **14 falsos (4,3%).**
+
+| | Falsos | Taxa |
+|---|---:|---:|
+| `firm` | 3 de 194 | **1,5%** |
+| `check` | 5 de 88 | 5,7% |
+| `unmeasured` | 6 de 40 | 15,0% |
+| os dois últimos juntos | 11 de 128 | 8,6% |
+
+| Critério | Resultado |
+|---|---|
+| 1. `firm` com no máximo 8% de falsos | passou: 1,5% |
+| 2. o mesmo sem os três tipos mais comuns | **não julgado**: sobraram 28 avisos, e o plano pedia 30. Nenhum dos 28 era falso |
+| 3. `firm` em pelo menos 40% dos avisos | passou: 60% |
+| 4. taxa dos `firm` no máximo metade da dos outros | passou: 1,5% contra 8,6% |
+| 5. mesmos avisos da v0.99 | passou |
+| 6. tempo e suíte | passou: cerca de 1% a mais |
+
+**Poucos artigos têm muitos avisos.** Um artigo com "freqüência" vinte vezes conta vinte acertos. Sem os cinco artigos com mais avisos, são 3 falsos em 113 `firm` e 11 em 123 dos outros. Contando cada tipo uma vez por artigo, 3 de 71 e 10 de 109. A diferença continua acima do dobro nos dois casos.
+
+**A taxa geral caiu, mas isso não estava em prova.** Sem `old_accent` e `typo`, são 11 de 194 (5,7%), contra 15,2% na v0.98. Parte vem das correções daquela versão. Outra parte pode ser só o sorteio, porque estes artigos têm mais grafia antiga e mais erro de leitura óptica. O limite de 8% continua como o alvo que reprovou três vezes, até uma leitura que o ponha em prova.
+
+**Depois da medida**, a leitura entrou na contagem: são agora 2.013 avisos lidos e 186 falsos. Com isso, `pronoun_place` e `impersonal_se` passam a `firm`, e quatro tipos saem de `unmeasured` para `check`.
