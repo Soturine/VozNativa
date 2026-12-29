@@ -30,6 +30,20 @@ Guia: [Regras de provas e manuais](../../guide/STANDARDS.md).
 6. Nenhum trecho dos documentos oficiais nem de redação é copiado para o repositório.
 7. A suíte inteira passa.
 
+## A regra registrada precisa chegar à resposta
+
+Fiz seis perguntas ao agente (Sonnet), três vezes cada, com a Skill instalada: cinco sobre provas e uma sobre um resumo de TCC. Nas 15 sessões de prova, **só 2 chamaram a ferramenta**. Nas outras o agente respondeu de memória, e quase sempre errado: trocou a regra de 2017 pela de 2019, disse que em 2016 os direitos humanos só tiravam pontos da competência 5, inventou motivo de zero para a Fuvest. Quando chamou a ferramenta, acertou ou disse que aquele ano não está registrado.
+
+A descrição da Skill, que é o que o agente lê para decidir se a usa, passa a dizer que ela serve para isso.
+
+### Critérios da descrição, congelados antes das sessões
+
+8. Com a descrição nova, a ferramenta é chamada em pelo menos **80%** das sessões das seis perguntas, e em pelo menos **80%** das de seis perguntas novas (`--set again`: outros anos, outras provas, outras palavras).
+9. Leio as respostas das perguntas novas ao lado da regra registrada: pelo menos **80%** certas, e mais que sem a Skill.
+10. Os pedidos comuns continuam a chamar a Skill: nos conjuntos `usual` e `conf2` da v0.50, no máximo **2 pontos percentuais** a menos que com a descrição da v0.80. Pedidos que não são para ela (`others`) não a chamam mais que antes, com a mesma folga.
+
+Se o 8 ou o 10 reprovar, uma segunda descrição, medida em pedidos novos. Reprovando de novo, fica a descrição antiga.
+
 ## O que isso não prova
 
 - Os critérios foram lidos e resumidos por mim, em cada arquivo. Ninguém de fora conferiu.
