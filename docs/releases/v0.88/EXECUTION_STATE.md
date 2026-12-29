@@ -35,7 +35,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | N60 | P1 | descuidos de quem escreve com pressa | DONE: 804 de 1.044 casos apontados em texto novo, contra 203; 162 de 164 achados lidos certos | [AUDIT.md](AUDIT.md) |
 | N61 | P1 | "e" por "é" fora de "o problema e que", "as casas bonita", seção por sessão, "eles foram declaradas" | READY, com os textos do fórum | [AUDIT.md](AUDIT.md#limites) |
 | N62 | P2 | nome estrangeiro com letra dobrada ("puppeteer") conta como grafia antiga e cala sugestões | READY | [AUDIT.md](AUDIT.md#limites) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #210 8/8; PR #87; merge `1091051`; tag e pre-release `v0.88.0rc1` |
 | N57 | P1 | descuidos comuns que o `diagnose` não apontava | DONE: 861 de 1.379 plantados, contra 754; 207 de 211 achados certos em texto novo | [AUDIT.md](../v0.87/AUDIT.md) |
 | N58 | P2 | "em 1991 eles foi" e ", mais acabou": reprovaram duas vezes ("o problema e que" voltou na v0.88) | READY, com ideia nova | [PLAN.md](../v0.87/PLAN.md) |
 | N53 | P2 | a página de regras em português | DONE | [AUDIT.md](../v0.86/AUDIT.md) |
@@ -87,3 +87,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 29/12/2026: rodada aberta a partir de `main` em `b0d6708`.
 - 29/12/2026: conferência em texto de fórum: 164 achados lidos, dois errados; três achados antigos sumiam e voltaram.
 - 29/12/2026: CI manual [#210](https://github.com/Soturine/VozNativa/actions/runs/52481322435) sobre `775e249`: 8 de 8. Suíte local: 2.563 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #87 integrado em `1091051`; tag e pre-release `v0.88.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.89 continua em `evolution/v0.89`.
