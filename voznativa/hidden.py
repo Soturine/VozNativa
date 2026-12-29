@@ -173,22 +173,24 @@ def _suspects(raw, page, handle) -> list[dict]:
 
 
 def _unseen(raw, page, words: list[dict]) -> list[tuple[str, str]]:
-    """The suspects that leave no trace on the page as it is drawn, joined when they follow one another."""
+    """The suspects that leave no trace on the page as it is drawn, joined when they follow one another. A sentence with some of its words over a line that is seen
+    is still said whole: enough of the others leave no trace."""
     bitmap = None
-    out: list[list[str]] = []
+    runs: list[dict] = []
     last = None
     for n, w in enumerate(words):
         why = w["why"]
+        if not why:
+            continue
+        if last != (n - 1, why):
+            runs.append({"why": why, "text": "", "unseen": []})
+        last, run = (n, why), runs[-1]
+        run["text"] += ("" if w["glued"] or not run["text"] else " ") + w["text"]
         if why in ("oculta", "branca"):
             bitmap = bitmap or page.render(scale=2, grayscale=True, may_draw_forms=False)
-            why = None if _drawn(raw, page, bitmap, w["box"]) else why
-        if why and last == (n - 1, why):
-            out[-1][1] += ("" if w["glued"] else " ") + w["text"]
-        elif why:
-            out.append([why, w["text"]])
-        if why:
-            last = (n, why)
-    return [(why, said) for why, said in out if _words(said) >= LEAST_WORDS]
+        if why not in ("oculta", "branca") or not _drawn(raw, page, bitmap, w["box"]):
+            run["unseen"].append(w["text"])
+    return [(r["why"], r["text"]) for r in runs if _words(" ".join(r["unseen"])) >= LEAST_WORDS]
 
 
 def _drawn(raw, page, bitmap, box: list[float]) -> bool:

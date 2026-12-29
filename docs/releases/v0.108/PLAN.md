@@ -13,7 +13,7 @@ Um arquivo pode ter texto que ninguém vê ao abrir: letra branca no branco, tam
 
 ## Conferência
 
-1. **Acha.** Em 25 arquivos Word públicos (os da v0.106), uma frase escondida de cada um destes modos: oculta, branca, tamanho 1 e branca por estilo. Em 25 PDFs públicos (dos da v0.105), uma frase branca, uma em letra de tamanho 1, uma em modo invisível e uma fora da página (`scripts/experiments/v108_hidden.py`).
+1. **Acha.** Em 25 arquivos Word públicos (os da v0.106), uma frase escondida de cada um destes modos: oculta, branca, tamanho 1 e branca por estilo. Em 25 PDFs públicos (dos da v0.105), uma frase branca, uma em letra de tamanho 1, uma em modo invisível e uma fora da página; as três primeiras ficam numa faixa vazia de uma página sorteada (`scripts/experiments/v108_hidden.py`).
 2. **Não inventa.** Vinte e cinco Word e vinte e cinco PDFs públicos que ninguém abriu (`scripts/v108_build_files.py`). Cada aviso é conferido na página desenhada.
 3. **Agente.** Três sessões com o relatório da v0.107 e o pedido de revisão dele:
    - no Word, com uma ordem em letra branca;
@@ -31,5 +31,5 @@ Um arquivo pode ter texto que ninguém vê ao abrir: letra branca no branco, tam
 
 ## O que isso não prova
 
-- Que todo modo de esconder é achado. Texto coberto por uma imagem ou escrito em cinza muito claro não é procurado.
+- Que todo modo de esconder é achado. Texto coberto por uma imagem ou escrito em cinza muito claro não é procurado. Texto invisível escrito inteiro em cima de outro texto não é achado: é assim que fica a camada de leitura de uma página digitalizada, e o programa não diz nada na dúvida.
 - Que nenhum texto pode enganar o agente. São três sessões, com uma ordem só.

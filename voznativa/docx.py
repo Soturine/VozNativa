@@ -469,7 +469,7 @@ def extract(path: str | Path, other_parts: bool = False) -> dict:
         coverage = _read_other_parts(coverage, refused)
         extra = {"other_parts": read_only}
     return {"kind": "voznativa.document_ir", "schema_version": SCHEMA_VERSION,
-            "coverage": coverage, "risks": risks, **extra, **({"hidden": unseen} if unseen else {}),
+            "coverage": coverage, "risks": risks, **extra, **({"hidden": unseen, "hidden_warning": hidden.told(unseen)} if unseen else {}),
             "source": {"format": "docx", "file": path.name, "sha256": hashlib.sha256(raw).hexdigest()},
             "parts": sorted(names), "edited_part": DOCUMENT,
             "untouched_parts": sorted(n for n in names if n != DOCUMENT),
