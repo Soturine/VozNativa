@@ -16,6 +16,7 @@ import json
 import sys
 import zlib
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -80,6 +81,7 @@ def main() -> int:
         return base.main()
     import v087_everyday as again
     base._collect = again._collect
+    base.ProcessPoolExecutor = lambda _: ProcessPoolExecutor(8)              # eight files, one process each
     done, folder = base.main(), Path(sys.argv[sys.argv.index("--dir") + 1])
     seen = set().union(*map(pages, skip))
     rows = json.loads((folder / "paragraphs.json").read_text(encoding="utf-8"))

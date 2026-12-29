@@ -44,6 +44,34 @@ Leio até **30** achados de cada tipo e fonte, um por página, e só o que a v0.
 6. Descuidos plantados com outra semente (870): o total apontado sobe, e nenhum tipo cai mais de 3 casos.
 7. A suíte inteira passa, e nada passa a ser corrigido sozinho.
 
+## Resultado da primeira conferência: oito tipos passaram, quatro falharam
+
+475 parágrafos novos: quase todas as páginas em que as regras acham algo já tinham dado trecho a uma rodada anterior. Li 237 achados.
+
+| Tipo | Errados | |
+|---|---|---|
+| "tornou se" | 2 de 42 | 5% |
+| "ontem a tarde", "a disposição" | 1 de 60 | 2% |
+| "o vilarejo esta em festa" | 0 de 14 | 0% |
+| palavras como "proceço" | 0 de 14 | 0% |
+| "as bases foram feita" | 1 de 10 | 10% |
+| "os outros tem" | 0 de 10 | 0% |
+| "envez", "porenquanto" | 0 de 1 | medida pequena |
+| **"não existe provas"** | **7 de 60** | **12%** |
+| **"o problema e que"** | **7 de 8** | |
+| **", mais acabou cedo"** | **6 de 15** | **40%** |
+| **"em 1991 eles foi"** | **1 de 3** | |
+
+"Porque eu não posso entrar?" não apareceu nenhuma vez: não foi medido aqui.
+
+**Causas.** Depois de "existe" vinha nome próprio ("já existe Acadêmicos de Niterói") ou verbo ("só falta termos o açúcar"). "Negou o fato e que…" soma duas ideias, não afirma nada. Em ", mais preciso", "mais" é quantidade mesmo. Em "mesmo você citando elas não é possível", "elas" não é o sujeito.
+
+**O que mudei.** O nome próprio e o verbo ficam de fora. "O problema e que" só vale no começo da oração. De ", mais" saíram as palavras que também completam uma comparação. O pronome depois de gerúndio não conta como sujeito.
+
+## Segunda conferência
+
+Mesmo método, em outro terço das páginas (`--split second`), para os quatro tipos que falharam. Os limites são os mesmos. O tipo que falhar de novo sai desta versão.
+
 ## O que isso não prova
 
 - Os textos são da Wikipédia. Redação de aluno pode ter outros descuidos.
