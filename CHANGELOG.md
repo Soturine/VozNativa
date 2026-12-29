@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.107.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.107/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- The Skill puts its doubts and suggestions as comments in the copy of the Word file, not only in the answer, and it answers to requests for comments alone, in Word or PDF.
+- `docx apply` ends with a reminder for the agent when it has no comments, `before_you_answer`, and `--overwrite` makes the copy again. The original is never written.
+
+### Fixed
+- `compare` said that "duas vezes por semana" had been taken out and put back when the next sentence began with a number, as the heading "3 As feiras" does.
+
+### Measured
+- Seven agent sessions with an invented report of six plain slips and six points that ask for a question. Three reviews: 18 of 18 slips corrected, and 14 of the 16 doubts told in the answers were also in the copy (2 of 6 in v0.106). Three requests for comments: 12, 13 and 13 comments, with the text untouched. One more, before the description of the Skill was changed, failed because the Skill was not used.
+
 ## 0.106.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.106/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

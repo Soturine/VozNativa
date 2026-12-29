@@ -2779,8 +2779,10 @@ def _class_issues(src, out, alignment) -> list[dict]:
         o_near = " ".join(out.entries[k].sentence.text for k in (j - 1, j, j + 1) if 0 <= k < len(out.entries))
         common = {"source_sentence": s_text, "candidate_sentence": o_text}
 
-        q_src, q_out, q_out_near, q_src_near = _qualifiers(s_text), _qualifiers(o_text), _qualifiers(o_near), \
-            _qualifiers(s_near)
+        # v0.107: sentence by sentence; joined, "por semana. 3 As feiras" was no longer "por semana"
+        q_src, q_out = _qualifiers(s_text), _qualifiers(o_text)
+        q_out_near, q_src_near = (set().union(*(_qualifiers(entries[k].sentence.text) for k in (at - 1, at, at + 1) if 0 <= k < len(entries)))
+                                  for entries, at in ((out.entries, j), (src.entries, i)))
         sets_out_near = {name for name, _ in q_out_near}
         for name, group in sorted(q_src):
             if (name, group) in q_out_near:
