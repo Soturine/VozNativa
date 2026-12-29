@@ -83,3 +83,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 29/12/2026: rodada aberta sobre o ramo da v0.85; `main` entrou depois do merge dela.
 - 29/12/2026: 18 edições do Enem lidas nos arquivos do Inep.
 - 29/12/2026: primeira conferência reprovou (regra consultada em 14 de 16), segunda reprovou nas aspas (5 de 16), terceira passou (0 de 16, com 16 respostas certas).
+- 29/12/2026: CI manual [#208](https://github.com/Soturine/VozNativa/actions/runs/52459601917) sobre `c696479`: 8 de 8. Suíte local: 2.557 passaram, 4 puladas, nenhuma falha.
