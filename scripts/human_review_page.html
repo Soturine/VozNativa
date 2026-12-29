@@ -1,0 +1,48 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="@CSP@">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Qual texto ficou melhor?</title>
+<style>
+:root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1f2328;--soft:#5d646c;--line:#d5d2ca;--card:#fff;--acc:#1c5d99;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--fg:#e8e6e1;--soft:#a3a9b0;--line:#3a3f45;--card:#1f2226;--acc:#7db7ea;--on:#101418}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 Georgia,serif}
+main{max-width:1060px;margin:0 auto;padding:24px 16px 80px}h1{font-size:1.7rem;margin:.2em 0;line-height:1.25}h2{font-size:1.15rem;margin:1.2em 0 .4em}
+.soft{color:var(--soft);font-size:.92em}.narrow{max-width:42rem}
+.text{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+.ask{border-left:4px solid var(--acc);padding:2px 0 2px 12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:720px){.pair{grid-template-columns:1fr;gap:0}}
+fieldset{border:0;margin:22px 0;padding:0}legend{font-weight:bold;padding:0;margin-bottom:8px}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}@media(max-width:720px){.choices{grid-template-columns:1fr 1fr}}
+.choices label{display:flex;gap:8px;align-items:center;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer}
+.choices label:has(:checked){border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+button,input,textarea{font:inherit;color:inherit}input[type=radio]{accent-color:var(--acc);width:1.1em;height:1.1em;flex:none}
+button{min-height:48px;background:var(--card);border:1px solid var(--acc);border-radius:8px;padding:8px 20px;cursor:pointer}
+button.main{background:var(--acc);color:var(--on)}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=text],textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
+nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}progress{width:100%;height:10px;accent-color:var(--acc)}#warn{color:var(--acc);font-weight:bold}a{color:var(--acc)}
+</style></head><body><main>
+
+<section id="start" class="narrow"><h1>Qual texto ficou melhor?</h1>
+<p>Você lê um texto e duas respostas a um pedido sobre ele, e marca qual prefere. Não precisa saber gramática, e não há resposta certa: vale a sua opinião.</p>
+<p>São @BLOCK@ textos por vez, uns 20 minutos. Dá para parar e continuar depois, neste mesmo aparelho e navegador.</p>
+<p><label for="who">Um apelido (não precisa ser seu nome)</label><input type="text" id="who" maxlength="60" autocomplete="off"></p>
+<nav><button id="go" class="main">Começar</button></nav>
+<p class="soft" id="privacy"></p></section>
+
+<section id="read" hidden><p id="pos" class="soft" tabindex="-1"></p><progress id="bar" aria-hidden="true"></progress>
+<h2>O pedido</h2><p class="ask" id="ask"></p>
+<h2>Texto original</h2><div class="text" id="o"></div>
+<div class="pair"><div><h2>Texto A</h2><div class="text" id="a"></div></div><div><h2>Texto B</h2><div class="text" id="b"></div></div></div>
+<div id="q"></div><p><label for="note">Quer comentar? (opcional)</label><textarea id="note" rows="2" maxlength="600"></textarea></p>
+<p id="warn" role="alert"></p>
+<nav><button id="next" class="main">Próximo</button><button id="prev">Voltar</button><button id="stop">Parar por aqui</button></nav>
+<p class="soft" id="credit"></p></section>
+
+<section id="end" class="narrow" hidden><h1 id="endtitle" tabindex="-1"></h1><p id="endtext"></p>
+<form id="form" method="post" target="_blank" rel="noopener"></form>
+<nav><button id="send" class="main"></button><button id="more">Ler mais @BLOCK@</button><button id="back">Rever minhas respostas</button></nav>
+<p id="sent" role="status"></p>
+<p class="soft" id="filenote">Não conseguiu enviar? <button id="save">Baixar minhas respostas</button> e mande o arquivo a quem convidou você.</p></section>
+
+<noscript><p>Esta página precisa de JavaScript.</p></noscript>
+</main><script id="data" type="application/json">@DATA@</script><script>@SCRIPT@</script></body></html>

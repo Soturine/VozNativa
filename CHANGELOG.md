@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.110.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.110/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- The blind review is a page of the site: a person reads a text and two answers, marks the preferred one and sends with one click, six texts at a time. A second page collects new requests. Nothing leaves the page before the click.
+- `scripts/human_review_package.py` reads the answers saved from the form (.csv or .zip), counts each person once and can keep only who was invited.
+
+### Changed
+- The sides of the 36 pairs were drawn again with no recorded seed: the one of v0.62 is in the public code and could have told whose text is whose. Nobody had answered.
+
+### Unchanged
+- The program and the Skill. H1 and H2 still wait for people.
+
 ## 0.109.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.109/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

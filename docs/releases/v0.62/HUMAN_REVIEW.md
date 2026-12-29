@@ -1,6 +1,6 @@
 # Revisão humana cega (H1): pacote com 36 pares
 
-**Estado:** `BLOCKED (pessoas)`. O pacote está pronto; nenhuma pessoa respondeu, e o agente não responde.
+**Estado:** substituído pelas [páginas da v0.110](../v0.110/HUMAN_REVIEW.md). Não envie mais estes arquivos. Nenhuma pessoa respondeu a eles.
 
 Substitui o da [v0.39](../v0.39/HUMAN_REVIEW.md), que tinha 18 pares. Aqui são 36, acima dos 30 que o protocolo pede para dar proporção.
 
