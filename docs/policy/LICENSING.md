@@ -15,7 +15,7 @@
 | Packs de evidência (`voznativa/data/regional_packs/`, packs temporais e de comunidade) | MIT para a curadoria | **fatos e contagens** de fontes citadas; nenhum texto das fontes é reproduzido |
 | Corpora externos | licença de cada fonte (tabela §3) | o VozNativa não os redistribui; a política por operação está em `voznativa/corpus/policy.py` (v0.6.0) |
 | Derivados de corpora (estatísticas, índices) | condicionados à licença da fonte | publicados só quando a política permite `EXPORT_STATISTICS` |
-| Listas de palavras contadas (`voznativa/data/plurals_pt_br.json`, `voznativa/data/period_words_pt_br.json`) | MIT para a seleção | só formas de palavras, contadas em livros do Project Gutenberg e na Wikipédia em português (CC BY-SA); nenhuma frase das fontes; a fonte está dita em cada arquivo |
+| Listas de palavras contadas (`voznativa/data/plurals_pt_br.json`, `voznativa/data/period_words_pt_br.json`, `voznativa/data/real_words_pt_br.json`, `voznativa/data/typo_signs_pt_br.json`) | MIT para a seleção | só formas de palavras, contadas em livros do Project Gutenberg e na Wikipédia em português (CC BY-SA), ou escolhidas à mão entre as palavras da Wikipédia, das entradas portuguesas do Wikcionário em inglês (CC BY-SA, extraídas por kaikki.org), de textos publicados e de perguntas de fórum; nenhuma frase das fontes; a fonte está dita em cada arquivo |
 | Modelos externos | licença de cada modelo | nenhum é distribuído |
 | Skills de terceiros usadas em benchmark | licença de cada skill | buscadas por commit em tempo de execução, nunca versionadas |
 | Relatórios de avaliação e saídas de ferramentas (`evals/assurance/runs/`, `benchmarks/runs/`) | MIT para o registro | contêm saídas de modelos e ferramentas sobre textos do projeto; sem texto de corpus |
