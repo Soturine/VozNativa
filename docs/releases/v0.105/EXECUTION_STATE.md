@@ -110,3 +110,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 29/12/2026: rodada aberta a partir de `main` em `7d1cee0`.
 - 29/12/2026: conferência em 40 PDFs públicos e em oito sessões do agente; o critério do agente reprovou por um na primeira medida e passou na confirmação.
+- 29/12/2026: CI manual [#228](https://github.com/Soturine/VozNativa/actions/runs/52576250645) sobre `d1bed70`: 8 de 8. Suíte local: 2.695 passaram, 4 puladas, nenhuma falha.
