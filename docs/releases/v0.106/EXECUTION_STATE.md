@@ -112,3 +112,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 29/12/2026: rodada aberta a partir de `main` em `d427cd2`.
 - 29/12/2026: conferência em 25 arquivos Word públicos, com o Word como juiz, e em quatro sessões do agente; a mudança da Skill reprovou.
+- 29/12/2026: CI manual [#229](https://github.com/Soturine/VozNativa/actions/runs/52579253418) sobre `caa52f9`: 8 de 8. Suíte local: 2.704 passaram, 4 puladas, nenhuma falha.
