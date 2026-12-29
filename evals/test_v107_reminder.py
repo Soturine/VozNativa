@@ -1,4 +1,4 @@
-"""v0.107: what ``docx apply`` says at the end, and a copy that is made again. Every text was made up."""
+"""v0.107: what ``docx apply`` says at the end, a copy that is made again, and a heading with a number after "por semana". Every text was made up."""
 from __future__ import annotations
 
 import json
@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "evals"))
 from test_v099_docx_inplace import THESIS, build  # noqa: E402
 from test_v103_documents import command  # noqa: E402
+from voznativa.compare import compare  # noqa: E402
 
 
 class Reminder(unittest.TestCase):
@@ -30,6 +31,11 @@ class Reminder(unittest.TestCase):
             self.assertEqual((code, json.loads(said)["comments"], "before_you_answer" in json.loads(said)), (0, 1, False))
             self.assertNotEqual(command("docx", "apply", str(source), str(edits), "--out", str(source), "--overwrite")[0], 0)
             self.assertEqual(source.read_bytes(), before)
+
+    def test_the_next_heading_does_not_take_a_qualifier_away(self):
+        text = "Medimos a chuva duas vezes por semana.\n\n3 As feiras de troca\n\nTambém queremos compar uma balança."
+        self.assertEqual([i["code"] for i in compare(text, text.replace("compar ", "comprar "))["issues"] if i["severity"] != "info"], [])
+        self.assertIn("qualifier_dropped", [i["code"] for i in compare(text, text.replace(" duas vezes por semana", ""))["issues"]])
 
 
 if __name__ == "__main__":

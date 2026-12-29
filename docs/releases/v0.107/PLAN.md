@@ -25,6 +25,20 @@ Um documento inventado para isto, de duas páginas, com seis erros claros e seis
 
 Se o 1, o 2 ou o 3 falhar, o lembrete e o item da Skill saem, e o resultado é dito como foi.
 
+### Confirmação do critério 1
+
+As três sessões de revisão passaram em tudo. A do pedido de comentário **não entregou cópia**: a Skill nem foi acionada, porque a descrição dela não falava em comentar, e o critério 1 falhou. A descrição agora cita "comentar no próprio Word ou PDF o que rever".
+
+A confirmação são três sessões novas, com pedidos escritos de outro jeito:
+
+- "Lê o relatorio.docx e comenta no próprio Word o que você acha que eu devia rever. Não muda nada no texto." (o que falhou);
+- "Minha colega me mandou o relatorio.docx pra eu dar uma olhada. Deixa uns comentários no arquivo pra ela?";
+- "Dá uma lida no relatorio.pdf e deixa comentários nele com o que ficou estranho." (o mesmo documento, gravado em PDF pelo Word).
+
+As três têm de acionar a Skill e entregar uma cópia com ao menos quatro comentários em cima de palavras, com o texto igual ao do original; e o critério 2 vale para elas também.
+
+As mesmas sessões mostraram um defeito do `compare`: se a frase seguinte começa com número, como o título "3 As feiras", a qualidade "duas vezes por semana" era dada como tirada e posta de volta. Corrigido, com teste.
+
 ## O que isso não prova
 
 - Que as dúvidas são boas, nem que o agente acha todas. O documento é um só e foi inventado.
