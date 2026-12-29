@@ -193,9 +193,12 @@ class Check(Fixture):
         return docx.check(self.src, out)
 
     def test_a_changed_protected_paragraph_fails(self):
-        report = self.tamper("Veja o ", "Leia o ")
+        report = self.tamper("<w:t>site</w:t>", "<w:t>sítio</w:t>")
         self.assertEqual(report["status"], "FAIL")
-        self.assertIn("p5 was protected and changed", report["problems"])
+        self.assertIn("p5 formatting, field, link or note changed", report["problems"])
+
+    def test_the_words_around_a_link_may_change(self):          # v0.99
+        self.assertEqual(self.tamper("Veja o ", "Leia o ")["status"], "PASS")
 
     def test_a_change_outside_the_paragraphs_fails(self):
         report = self.tamper('w:w="2000"', 'w:w="2500"')
