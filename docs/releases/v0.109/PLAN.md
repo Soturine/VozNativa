@@ -33,6 +33,20 @@ Desde a v0.103 o agente lê, corrige e comenta Word e PDF direto, e tudo foi med
 4. A leitura dos 90 Word não fica mais de 10% mais lenta.
 5. A suíte inteira passa.
 
+## Resultado
+
+Estragamos de propósito 25 Word e 25 PDFs públicos que não tinham servido para achar os defeitos, e demos cada um aos comandos de ler, revisar, comparar e comentar: 1.484 execuções, **nenhum erro técnico**.
+
+| Estragos | Recusado, com o motivo | Mesmo texto do original | Lido, com a parte perdida avisada | Lido em parte sem aviso |
+|---|---|---|---|---|
+| 246 em Word | 166 | 71 | 9 | **0** |
+
+Dos 125 estragos em PDF, 76 foram recusados e 49 lidos. Nesses 49 não dá para garantir que nada se perdeu.
+
+Em 221 arquivos inteiros, o texto e os avisos são os mesmos da v0.108, sem perda de velocidade. Só mudou a mensagem de dois que já eram recusados: são páginas da internet salvas como .pdf.
+
+Os cinco critérios foram cumpridos.
+
 ## O que isso não prova
 
 - Que um PDF danificado é sempre percebido. O leitor de PDF conserta o que consegue e não conta o que perdeu.

@@ -32,7 +32,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
-| N91 | P1 | leitura e escrita com arquivos ruins e com enganos do dia a dia | READY | [PLAN.md](PLAN.md) |
+| N91 | P1 | leitura e escrita com arquivos ruins e com enganos do dia a dia | DONE | [PLAN.md](PLAN.md#resultado) |
 | E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
 | N90 | P1 | texto escondido em Word e PDF: achar, avisar, não obedecer | DONE: 196 de 196 frases achadas, nenhum aviso em 50 arquivos novos, nenhuma das três sessões obedeceu | [PLAN.md](../v0.108/PLAN.md#resultado) |
 | N89 | P1 | `compare`: qualidade perdida antes de título numerado | DONE: corrigido, com teste; 500 pares iguais | [PLAN.md](../v0.107/PLAN.md#resultado) |
