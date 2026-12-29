@@ -220,6 +220,11 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             continue                                            # v0.76: "[ja]", in Japanese; "[cinco] ordens de tejolo"; "leitores frances" lacks more than the accent
         if word == "distancia" and re.search(r"\b(?:que|não)\s+[oa]\s+$", text[:m.start()]) or word.endswith("ncias") and re.search(r"\b(?:[od]os|n?os|aos|[snv]e?[uo]s|nossos|esses|estes)\s+$", text[:m.start()], re.I) or m[0][:1].isupper() and re.match(r"\s+[A-ZÀ-Ý][a-zà-ÿ]+s\b", text[m.end():]):
             continue                                            # v0.79: "uma origem que a distancia da mãe"; "seus referencias" (referenciais); "Voces Bolivianas"
+        if word == "digito" and not re.match(r"\s+a\s+d[ií]gito", text[m.end():]) and (re.search(r"\b(?:eu|quando|se|vez que|sempre que|não|nao|também|navegador)\s+$", text[max(0, m.start() - 12):m.start()], re.I) or re.match(
+                r"\s+(?:[\"“'‘]|(?:os?|as?|um|uma|esses?|essas?|isso|algo|algum|alguma|qualquer)\s)", text[m.end():]) and not re.search(r"(?:\b(?:o|um|do|no|cada|último|ultimo|primeiro|segundo|ser|seja|dígito|digito a)|[ºª°])\s+$", text[max(0, m.start() - 12):m.start()], re.I)):
+            continue                                            # v0.89: "quando digito o valor", of "digitar"
+        if word == "so" and re.search(r"\b(?:o|do|no|ao|meu|seu|teu|outro|este|esse|cada|qual|sistema)\s+$", text[max(0, m.start() - 10):m.start()], re.I):
+            continue                                            # v0.89: "o meu so", the operating system
         if word == "camara" and re.search(r"[A-ZÀ-Ú][a-zà-ú]+ $", text[:m.start()]):
             continue                                            # a surname: "Luís camara"
         if around is None:
@@ -237,6 +242,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             add("misspelling", m, right)
         elif word == "socias" and re.search(r"(?:[eo]s|\bmídias|\bmidias|ências|íticas)\s+$", text[max(0, m.start() - 8):m.start()]):
             add("misspelling", m, "sociais")                    # v0.76: "os meios socias"
+        elif word == "empresarias" and re.search(r"(?:des|ões|ias|ças|as)\s+$", text[max(0, m.start() - 6):m.start()]) and not _BEFORE_A_NOUN.search(text[max(0, m.start() - 16):m.start()]):
+            add("misspelling", m, "empresariais")               # v0.89: "atividades empresarias"
         elif word == "presidencias" and not _BEFORE_A_NOUN.search(text[max(0, m.start() - 16):m.start()]):
             add("misspelling", m, "presidenciais")              # "eleições presidencias"
         else:

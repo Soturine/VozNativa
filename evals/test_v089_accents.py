@@ -10,11 +10,18 @@ SEEN = {
     "Não sei como trocar o conteudo da div quando alguém clica no botão.": "conteudo",
     "Tenho um site com varias divs, e preciso que uma delas não apareça.": "varias",
     "Preciso explicar o codigo quando for fazer a apresentação para uma turma.": "codigo",
+    "Eu so quero trocar a imagem, mas não consigo.": "so",
+    "Eu proprio já fiz isso no meu projeto, mas não ficou bom.": "proprio",
+    "Ele não mostra o 4º digito quando eu uso isso no campo.": "digito",
+    "A conversão deve ser feita digito a dígito, mas eu não consigo.": "digito",
+    "O campo só aparece em um so lugar e não nos dois que eu preciso.": "so",
     "Eu tambem queria fazer isso no meu projeto, mas não consigo.": "tambem",
 }
 LEFT = (
     "Eu digito o endereço no meu navegador, mas ele não abre.",
     "Eu publico o texto quando ele ficar pronto, mas não hoje.",
+    "Quando digito isso no meu navegador, ele não abre.",
+    "Não sei qual comando serve para o meu so, mas vou procurar.",
     "Ele escreveu isso, and so on, mas não explicou o que era.",
     "A canção se chama La historia sin fin del mundo.",
     "Ele não conhece a planta Hosta vitoria nem a outra.",

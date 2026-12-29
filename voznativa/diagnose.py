@@ -301,7 +301,7 @@ def _second_reading_explains(kind: str, text: str, a: int, b: int) -> bool:
     if kind == "repeated_word":                                 # "o comprimento de onda de de Broglie", "um/a candidato/a a dirigente", "Z e e"
         return bool(re.fullmatch(r"de\s+de", said) and re.match(r"\s+(?:Broglie|Gaulle|Beauvoir|Saussure|Moivre|Man|Certeau|Gennes|Tocqueville|Sade|Vries|Sitter)\b", after) or before.endswith("/") or re.fullmatch(r"e\s+e", said) and re.search(r"(?<!\w)[A-Z]\W+$", before))
     if kind == "missing_accent":                                # "enquanto eu digito", "que o republica com a permissão", "forte e fortissimo"
-        return bool(re.search(r"(?<!\w)[Ee]u\s+$", before) and said[-1:] == "o" and said.lower() != "nao" or said.lower() == "republica" and re.search(r"(?<!\w)[oa]s?\s+$", before) and re.match(r"\s+(?:com|em|sem|aqui|hoje)\b", after) or said.lower() in ("fortissimo", "pianissimo"))
+        return bool(re.search(r"(?<!\w)[Ee]u\s+$", before) and said[-1:] == "o" and said.lower() not in ("nao", "so", "proprio", "unico", "ultimo") or said.lower() == "republica" and re.search(r"(?<!\w)[oa]s?\s+$", before) and re.match(r"\s+(?:com|em|sem|aqui|hoje)\b", after) or said.lower() in ("fortissimo", "pianissimo"))
     if kind == "plural_agreement":                              # "somos todos meio ruins", "eu os estudo e então os rasgo", "dos iorubá": peoples are often left without the plural
         return bool(re.fullmatch(r"tod[oa]s\s+meio", said) or re.fullmatch(r"os\s+[^\W\d_]+o", said) and re.match(r"\s+(?:um a um|uma a uma)\b", after) or re.search(r"\sioruba?á?$|\sbanto$|\snagô$", said))
     return False
@@ -330,7 +330,7 @@ def _settled_by_the_text(found: list[dict], text: str) -> list[dict]:
             near = [w for w in _beside(text, a, b) if w.islower()]
             if any(w in _FOREIGN_BESIDE or _FOREIGN_SHAPE.match(w) for w in near) and not (kind == "missing_accent" and spelling.surely_portuguese(text, a, b)):
                 continue
-        if kind == "repeated_word" and _UNIT_AFTER.match(text, b) or kind == "repeated_word" and d["text"].lower().split()[0] == "tanto" or kind == "missing_accent" and re.match(r"\s*[~=^_]", text[b:]):
+        if kind == "repeated_word" and _UNIT_AFTER.match(text, b) or kind == "repeated_word" and d["text"].lower().split()[0] == "tanto" or kind == "missing_accent" and re.match(r"\s*[~=^]|_", text[b:]):
             continue
         if _second_reading_explains(kind, text, a, b):
             continue
