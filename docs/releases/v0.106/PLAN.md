@@ -27,6 +27,12 @@ Vinte e cinco arquivos Word públicos, em português, do Zenodo, com licença CC
 
 Se o 3 falhar, os comandos saem, a Skill fica como estava, e o resultado é dito como foi.
 
+### Confirmação do critério 3
+
+O critério 3 falhou em uma parte. As duas cópias passaram em `docx check`, e os descuidos corrigidos ou comentados foram 23 de 24. Mas uma das sessões contou três dúvidas só na resposta, sem pôr na cópia. Na Skill, a instrução estava no meio de um parágrafo longo; agora tem um item próprio.
+
+A confirmação usa outro documento, o da confirmação da v0.105, em Word, com outros 12 descuidos, e duas sessões novas. O critério é o mesmo: as duas cópias passam em `docx check`, ao menos 22 de 24 descuidos corrigidos ou comentados, e cada dúvida da resposta está num comentário da cópia. Se falhar, a Skill fica como estava na v0.105.
+
 ## O que isso não prova
 
 - Que as dúvidas do agente são boas. A conferência mede onde o comentário fica, não o que ele diz.
