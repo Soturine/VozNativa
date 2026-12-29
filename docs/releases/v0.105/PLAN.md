@@ -30,6 +30,12 @@ O lugar da marca é julgado por outro leitor: o pdfium diz que letras estão den
 
 Se o 4 falhar, os comandos saem, a Skill fica como estava, e o resultado é dito como foi.
 
+### Confirmação do critério 4
+
+O critério 4 falhou por um descuido: 22 de 24 com a Skill nova, 23 de 24 com a anterior. Nas duas sessões novas faltou o mesmo, uma palavra errada no resumo em inglês: o agente a viu, contou na resposta e não comentou no PDF. A Skill não dizia onde vai a dúvida. Agora diz: num comentário também, porque comentário não muda o texto.
+
+A confirmação usa outro documento público, com outros 12 descuidos sorteados (semente 1052), e quatro sessões novas, duas de cada lado. O critério é o mesmo, sem folga. Se falhar, a Skill fica como estava na v0.104.
+
 ## O que isso não prova
 
 - Que o agente acha mais erros. São quatro sessões, com um documento.
