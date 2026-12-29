@@ -52,6 +52,10 @@ Isso é indício, não prova: vi os números antes de escolher os limites de 8% 
 
 Depois da medida, a leitura nova entra na contagem.
 
+### Texto que nenhuma revista revisou
+
+Leio também os avisos nos 40 arquivos Word públicos da [v0.99](../v0.99/PLAN.md#conferência), que são o texto como o autor deixou. Nenhum aviso deles foi visto até este commit. Se passarem de 200, sorteio 200 (semente 100). **Não é critério**: serve para dizer se a taxa muda com o tipo de texto. Esses avisos não entram na contagem de `record`, que é de texto revisado.
+
 ## O que isso não prova
 
 - Quem lê é quem escreveu as regras.
