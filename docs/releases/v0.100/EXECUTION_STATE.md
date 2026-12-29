@@ -105,3 +105,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 29/12/2026: rodada aberta a partir de `main` em `978417a`.
 - 29/12/2026: conferência: 322 avisos em 180 artigos novos; 3 falsos em 194 `firm`, 11 em 128 dos outros.
+- 29/12/2026: CI manual [#223](https://github.com/Soturine/VozNativa/actions/runs/52558751900) sobre `a9572cf`: 8 de 8. Suíte local: 2.654 passaram, 4 puladas, nenhuma falha.
