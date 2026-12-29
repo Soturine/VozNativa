@@ -91,7 +91,7 @@ Each version fixes its plan and criteria before the change and is tested **once*
 | slips of writing as one speaks that the program points at, of 1,036 | 372 | 761 | [0.90](docs/releases/v0.90/AUDIT.md) |
 | false warnings on published texts, among those read | 27 of 351 | 21 of 344 | [0.91](docs/releases/v0.91/AUDIT.md) |
 | agreement slips put into right sentences that the program points at, of 2,000 | 555 | 1,583 | [0.92](docs/releases/v0.92/AUDIT.md) |
-| false warnings in scientific articles | 43 of 249 | 33 of 238 | [0.93](docs/releases/v0.93/AUDIT.md) |
+| false warnings in scientific articles (no better) | 33 of 238 | 39 of 256 | [0.98](docs/releases/v0.98/AUDIT.md) |
 | right summaries that the program fails, of 773 | 273 | 133 | [0.83](docs/releases/v0.83/AUDIT.md) |
 | accusations the agent leaves told as facts, in 154 summaries | 12 | 4 | [0.82](docs/releases/v0.82/AUDIT.md) |
 | questions about registered exams the agent gets right: with web search only, and with the Skill called | 14 of 30 | 30 of 30 | [0.84](docs/releases/v0.84/AUDIT.md) |
@@ -134,7 +134,7 @@ The texts are new, but the project itself chose how to collect them, and most of
 
 - **It does not prove that the meaning is the same.** When nothing is found, the answer is still "a judge is missing".
 - **It is strict.** On texts from a small model, the checker refuses about one rewrite in three, and most of the refused ones are good. You get the original instead of a risk.
-- **Some warnings are false.** On published texts, 6% were wrong in the last reading ([0.91](docs/releases/v0.91/AUDIT.md)). In scientific articles, 14%; in text nobody revised, about 1% ([0.93](docs/releases/v0.93/AUDIT.md)).
+- **Some warnings are false.** On published texts, 6% were wrong in the last reading ([0.91](docs/releases/v0.91/AUDIT.md)). In scientific articles, 15% ([0.98](docs/releases/v0.98/AUDIT.md)); in text nobody revised, about 1% ([0.93](docs/releases/v0.93/AUDIT.md)).
 - **It is not a spell checker** and does not promise to pass an AI detector.
 - **It sends your text to nobody** on its own. If you connect an external model, the text goes to that model.
 - **PDF** has no OCR and no layout editing. **Word** covers the text of the body, also around italics, notes and citations; the citation, the note and tracked changes stay untouched. A paragraph with a tab, an image or an equation does not change.

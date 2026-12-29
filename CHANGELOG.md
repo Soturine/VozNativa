@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.98.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.98/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Changed
+- `diagnose` no longer comments on one interviewed person's answer after another, on old books copied without quotation marks, on Latin and Greek, and on some right sentences that looked like slips.
+- For "autonôma" the suggestion is "autônoma", and not the form of Portugal.
+
+### Measured
+- 180 new scientific articles, all 412 warnings read: 43 false (10.4%). Without the two newest kinds, 39 of 256 (15.2%). The limit was 8%, so it failed. In 0.93 the same count gave 13.9%.
+- 148 of the 180 articles have no false warning.
+
+### Known limits
+- In scientific articles expect about 15% of false warnings, old spelling and typing slips aside. They are suggestions.
+- Three readings, each after the causes of the one before were fixed, gave 14.9%, 13.9% and 15.2%.
+
 ## 0.97.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.97/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

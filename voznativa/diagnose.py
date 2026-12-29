@@ -288,7 +288,7 @@ def _beside_a_doubled_word(found: list[dict], text: str = "") -> list[dict]:
 
 # v0.79: what the first reading of its plan found wrong (docs/releases/v0.79/PLAN.md)
 _BESIDE_ANOTHER_LANGUAGE = frozenset("plural_agreement missing_accent crase number_clash repeated_word".split())
-_FOREIGN_BESIDE = frozenset("button buttons business usual such factors we you he she it's je tu nous vous mes ses ces aux devais usage muestras las los el una y del magistra vitae urna".split()) | oldspelling._NOT_PORTUGUESE
+_FOREIGN_BESIDE = frozenset("button buttons business usual such factors we you he she it's je tu nous vous mes ses ces aux devais usage disease muestras las los el una y del magistra vitae urna".split()) | oldspelling._NOT_PORTUGUESE
 _FOREIGN_SHAPE = re.compile(r"[a-zàâéèêîôû]{3,}(?:tions?|eurs?|eaux|ness)$")
 _SAID_OR_QUOTED = re.compile(r"\[(?:\.\.\.|…)\]|\((?:[A-ZÀ-Ý][\w.]{0,14}\s*\d{0,3}|[^()\n]{2,60},\s*(?:19|20)\d\d[^()\n]*)\)\W*\Z|\ba gente\b|\bné\b")
 _UNIT_AFTER = re.compile(r"\s*[-−–⁻]\s?[\d¹²³]")
@@ -372,7 +372,7 @@ def _second_reading_explains(kind: str, text: str, a: int, b: int) -> bool:
 # v0.91: what somebody interviewed said, copied into an article or a report ("tinha fraqueza nas perna", "Tem poucos jovens aqui"): nobody corrects it
 _SPOKEN_KINDS = frozenset("plural_agreement ter_existential pronoun_place missing_de onde_aonde number_clash same_plural verb_agreement subject_verb repeated_word tense_switch double_preposition relative_preposition "
                           "nos_agreement para_mim_infinitive vir_form ago_twice time_where participle_number participle_gender mais_mas number_noun pleonasm subject_comma why_form "
-                          "connective accent_in_context plural_accent esta_estar lost_r verb_first which_number article_gender subjunctive future_subjunctive e_is".split())      # from "nos_agreement" on: v0.93, readings of scientific articles
+                          "connective accent_in_context plural_accent esta_estar lost_r verb_first which_number article_gender subjunctive future_subjunctive e_is existential_haver repeated_sentence".split())      # from "nos_agreement" on: v0.93, readings of scientific articles
 _SAYS_I = re.compile(r"(?<![\w-])(?:eu|me|mim|meu|minha|meus|minhas|a\s+gente|né|pra|pro|tava|tavam|tô|tá|você|vocês|comigo|acho|gosto|sei|fui|fiquei|estava|tinha)(?![\w-])", re.I)
 _A_WHOLE_TEXT = 3000                                            # letters; in a shorter text nothing tells the voices apart
 
@@ -406,9 +406,37 @@ def _somebody_speaks(text: str, a: int, b: int, all_of_it: int) -> bool:
 _SOMEBODY_SAID = re.compile(r"(?<![\w-])(?:segundo|conforme|para|diz|disse|conta|contou|relata|relatou|afirma|afirmou|explica|explicou|reforça|comenta|comentou|destaca)(?![\w-])[^.:\n]{0,90}:\s", re.I)
 
 
+def _the_reading_explains(kind: str, before: str, said: str, after: str) -> bool:
+    """v0.98: wrong warnings of its own reading of 180 articles, put right after the count (docs/releases/v0.98/PLAN.md)."""
+    if kind == "connective":                                    # "o que não se pode nem se quer mais controlar"
+        return said.lower() == "se quer" and bool(re.match(r"\s+(?:mais\s+)?[a-zà-ú]{2,}(?:ar|er|ir)(?![\w-])", after))
+    if kind in ("missing_accent", "accent_in_context"):          # "não suplica favores", "a ideologia que a legitima", "o modelo especifica como", "colonia(l/is)", "<acor:do>"
+        return bool(re.match(r"\(\w|:\w", after) or kind == "missing_accent" and said[-1:] == "a" and (re.search(r"(?<![\w-])não\s+$", before) or re.search(r"(?<![\w-])que\s+[oa]s?\s+$", before) and re.match(r"\s*[(.,;)]", after))
+                    or said == "especifica" and re.match(r"\s+(?:exatamente|como|quais|qual|que|quando|onde)(?![\w-])", after))
+    if kind == "subjunctive":                                   # "Caso é, que a natureza mostra": the fact is
+        return bool(re.match(r"\s*,?\s*que(?![\w-])", after))
+    if kind == "written_apart":                                 # "pré versus pós", "as respostas pré e pós esteve"
+        return bool(re.search(r"(?:pré|pós)\s+(?:versus|vs|esteve|estava|foi|foram|é|são|era|eram|teve|tem)$", said, re.I))
+    if kind in ("participle_number", "participle_gender"):      # "não foram material de análise", "não são resultados de arranjos": nouns
+        return said.lower() in ("material", "histórico", "resultado", "resultados") and bool(re.match(r"\s+d[eoa]s?(?![\w-])", after))
+    if kind == "comma_after_joint":                             # "Além do que, as crianças exigiam cuidados"
+        return bool(re.search(r"(?<![\w-])além\s+do\s+$", before, re.I))
+    if kind == "pronoun_place":                                 # "os sistemas vivos ou não apresentam-se complexos"
+        return bool(re.search(r"(?<![\w-])ou\s+não\s+$", before))
+    if kind == "verb_agreement":                                # "mais importante que as instalações foi a equipe"
+        return bool(re.search(r"(?<![\w-])(?:mais|menos)\s+[a-zà-ú]+\s+(?:do\s+)?que\s+[oa]s\s+[a-zà-ú]+\s+$", before, re.I))
+    if kind == "repeated_word":                                 # "Par\ufeffa a modelagem": a mark nobody sees inside the word
+        return before[-1:] in "\ufeff\u200b\u200c\u200d\u00ad" and bool(before)
+    if kind == "plural_agreement":                              # "às minhas experiência e formação"
+        return bool(re.match(r"(?:minhas|meus|suas|seus|nossas|nossos)\s", said, re.I) and re.match(r"\s+e\s+(?!(?:é|são|foi|foram|se|que|não|de|do|da|o|a|os|as)\s)[a-zà-ú]+(?<!s)(?![\w-])", after))
+    return False
+
+
 def _an_article_quotes(kind: str, text: str, a: int, b: int) -> bool:
     """v0.98: what was left of the wrong warnings in 360 scientific articles."""
     before, said, after = text[max(0, a - 160):a], text[a:b], text[b:b + 60]
+    if _the_reading_explains(kind, before, said, after):
+        return True
     if kind == "repeated_sentence":
         return bool(re.match(r"\s*\([A-ZÀ-Ý][\wÀ-ÿ]+[^()\n]{0,40},\s*(?:19|20)\d\d", after) or len(said.split()) < 16 and re.match(r"(?:Não\s+)?[Hh]ouve\s", said))      # the passage of a book, and its page; two results alike
     if kind == "plural_agreement":
@@ -440,7 +468,7 @@ def _an_article_quotes(kind: str, text: str, a: int, b: int) -> bool:
 
 _OLD_IN_QUOTES = re.compile(r"(?<![^\W\d_])[a-zà-ÿ]*(?:aõ|oens|[aeiou]ct[aeiou]|[aeiou]p[çt][aeiouã]|ph[aeiou]|th[aeiou]|mm[aeiou]|nn[aeiou]|ll[aeiou]|oy|uy)[a-zà-ÿ]*(?![^\W\d_])")
 
-_OF_THE_TIME = re.compile(r"(?<![^\W\d_])(?:[a-zà-ÿ]{2,}(?:aes|oens|eaes|[aei]l-[oa]s?)|peor|h[ei]r[a-z]*mpt[a-z]*|elle|ella|elles|ellas|delle|della|aquelle|aquella|assucar|cousa|cousas)(?![^\W\d_])")
+_OF_THE_TIME = re.compile(r"(?<![^\W\d_])(?:[a-zà-ÿ]{2,}(?:aes|oens|eaes|çam|[aei]l-[oa]s?)|peor|h[ei]r[a-z]*mpt[a-z]*|elle|ella|elles|ellas|delle|della|aquelle|aquella|assucar|cousa|cousas)(?![^\W\d_])")
 
 
 def _old_quotation(text: str, at: int) -> bool:

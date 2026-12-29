@@ -44,3 +44,40 @@ Nos artigos do sorteio `eleventh` saem 18 avisos, todos falsos, e não entra nen
 
 - Quem lê os avisos é quem escreveu as regras.
 - São artigos de um só acervo. Tese, monografia e relatório podem ter outras causas.
+
+## Resultado
+
+**O limite de 8% reprovou pela terceira vez.** Li os 412 avisos dos 180 artigos (1.009.252 palavras).
+
+| Critério | Medido | |
+|---|---|---|
+| 1. até 8% de falsos, contando todos | 43 de 412 (10,4%) | reprovou |
+| 2. até 8% sem `old_accent` e `typo` | 39 de 256 (15,2%) | reprovou |
+| 3. correção automática errada | 0 de 2 | passou |
+| 4. nenhum tipo com dez avisos ou mais acima de 10% | `missing_accent` 9 de 26, `written_apart` 5 de 17, `comma_after_joint` 4 de 11, `plural_agreement` 2 de 10, `connective` 2 de 12 | reprovou |
+| 5. avisos da v0.97 que somem | 1, em fala transcrita, falso pela regra | passou |
+| 6. tempo | igual ao da v0.97 | passou |
+| 7. suíte, nada novo corrigido sozinho | passa | passou |
+
+Como o plano manda, **as mudanças ficam e a versão não promete taxa**. O número que se compara com os 13,9% da v0.93 é 15,2%: não melhorou. Nos artigos novos, as regras desta rodada só calaram um aviso.
+
+**Onde estão os falsos.** Em 148 dos 180 artigos não há nenhum.
+
+| Causa | Avisos |
+|---|---:|
+| fala transcrita | 14 |
+| o texto está certo como está | 23 |
+| forma oferecida errada | 4 |
+| livro do século XVI citado | 2 |
+
+**A regra de leitura é dura com fala transcrita.** Em 9 dos 14 casos o descuido é de escrita de quem transcreveu ("atras", "obvio"). Contam como falsos porque o plano dizia assim, mas quem revisa uma tese pode querer vê-los. Por isso o programa continua a apontá-los.
+
+### Depois da medida
+
+Corrigi as causas que não deixam dúvida, cada uma com teste: "nem se quer mais controlar", "não suplica", "a ideologia que a legitima", "Caso é, que", "Além do que,", "vivos ou não apresentam-se" e outras. O programa também oferecia "autónoma", de Portugal, para "autonôma"; agora oferece "autônoma".
+
+Nestes mesmos artigos saem 20 falsos e nenhum aviso certo. **Isso não é medida**, porque as correções foram feitas olhando os textos.
+
+### O que aprendi
+
+Três leituras deram 14,9%, 13,9% e 15,2%, cada uma depois de corrigir as causas da anterior. Cada sorteio traz causas novas, quase todas de um aviso só. **Corrigir caso a caso não baixa a taxa**, e não abro outra rodada desse tipo. O que protege o texto é outra coisa: esses avisos são só sugestões, e quem decide é o agente ou a pessoa.
