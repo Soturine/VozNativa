@@ -99,3 +99,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 29/12/2026: rodada aberta a partir de `main` em `5a74433`.
 - 29/12/2026: primeira conferência reprovada em artigos (7 falsos em 44); regra estreitada. Segunda: 1 em 51 em artigos, 4 em 150 no fórum.
+- 29/12/2026: CI manual [#217](https://github.com/Soturine/VozNativa/actions/runs/52535312881) sobre `ec90e1f`: 8 de 8. Suíte local: 2.620 passaram, 4 puladas, nenhuma falha.
