@@ -533,7 +533,7 @@ def _rewrite_docx(args):
     if result.get("outcome") in ("accepted", "needs_judgment", "needs_review") and result["text"] != text:
         try:
             edits = docx.from_text(ir, ids, result["text"])
-            edits, kept = docx.fitting(source, edits)
+            edits, kept = docx.fitting(source, edits, track=args.track)
             if kept:
                 report["kept_original"] = kept
             if not edits:

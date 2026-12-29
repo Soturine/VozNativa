@@ -248,6 +248,8 @@ def normal(xml_p: str) -> list[tuple[str, str, str]]:
 def track(xml_p: str, new: str, stamp, dropped: list[str] | None = None) -> str:
     """``edit`` written as tracked changes. ``stamp()`` gives the attributes of each mark (number, author, date). Word by word, as a person reads them, unless
     that would format the new text in another way than ``edit`` does; then letter by letter."""
+    if "<w:rPrChange" in xml_p:
+        raise InPlaceError("the paragraph already has a tracked change of format: accept or refuse it in Word first, or apply without tracked changes")
     plain = normal(edit(xml_p, new, dropped))
     for whole in (True, False):
         try:

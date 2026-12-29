@@ -51,6 +51,12 @@ class OneParagraph(unittest.TestCase):
         self.assertEqual(after.count("w:footnoteReference"), 1)
         self.assertEqual(docx_inplace.normal(docx_inplace.accepted(after)), docx_inplace.normal(old.replace("barco", "barcos")))
 
+    def test_a_format_change_already_tracked_is_left_alone(self):
+        old = "<w:p>" + run("Os barco saem.", '<w:rPr><w:b/><w:rPrChange w:id="7" w:author="Ana"><w:rPr/></w:rPrChange></w:rPr>') + "</w:p>"
+        self.assertIn("barcos", docx_inplace.edit(old, "Os barcos saem."))
+        with self.assertRaises(docx_inplace.InPlaceError):
+            docx_inplace.track(old, "Os barcos saem.", stamp())
+
     def test_changes_at_random(self):
         rnd, words = random.Random(102), 'barco rede maré & <sal> "porto" vila foz, peixe'.split()
         done = 0

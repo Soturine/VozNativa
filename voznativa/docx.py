@@ -730,7 +730,7 @@ def _same_frame(pa: str, pb: str) -> bool:
     return [x for x in a if x[0] == "tag"] == [x for x in b if x[0] == "tag"] and {x[1] for x in b if x[0] == "text"} <= {x[1] for x in a if x[0] == "text"}
 
 
-def fitting(source: str | Path, edits: dict[str, str]) -> tuple[dict[str, str], list[dict]]:
+def fitting(source: str | Path, edits: dict[str, str], track: bool = False) -> tuple[dict[str, str], list[dict]]:
     """The edits that can be written, and those that cannot, with the reason (v0.99). ``apply`` refuses the whole set for one
     that does not fit; a rewrite of a whole document keeps those paragraphs as they were and says which."""
     texts, fit, kept = {DOCUMENT: _read_document(Path(source))[0]}, {}, []
@@ -742,7 +742,9 @@ def fitting(source: str | Path, edits: dict[str, str]) -> tuple[dict[str, str], 
         xml_p = texts[part][span["start"]:span["end"]]
         info = _analyse(xml_p)
         try:
-            if info["reasons"] and _open_pieces(xml_p, info, span):
+            if track and text != info["text"]:
+                docx_inplace.track(xml_p, text, lambda: 'w:id="1"')
+            elif info["reasons"] and _open_pieces(xml_p, info, span):
                 docx_inplace.edit(xml_p, text)
             fit[pid] = text
         except docx_inplace.InPlaceError as error:
