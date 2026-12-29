@@ -32,3 +32,28 @@ Se o 3 falhar, os comandos saem, mas a Skill não manda usá-los primeiro, e o r
 
 - Que o agente acha mais erros em qualquer documento. São quatro sessões, com um documento.
 - Que os descuidos sorteados se parecem com os de uma pessoa.
+
+## Resultado
+
+**Passou.**
+
+| Critério | Resultado |
+|---|---|
+| 1. Nada se perde na lista | 79 arquivos, 12.145 parágrafos em 167 páginas; nenhum perdido, repetido ou cortado |
+| 2. Troca igual ao texto inteiro | 10.027 trocas, a mesma cópia nas duas formas em todos os arquivos |
+| 3. Agente | passou, veja abaixo |
+| 4. Suíte | passa |
+
+A lista, com os avisos, tem 3,1 milhões de letras. O JSON tem 7,3 milhões.
+
+| Duas sessões de cada lado, somadas | Skill da v0.103 | Skill nova |
+|---|---:|---:|
+| descuidos corrigidos | 22 de 24 | 22 de 24 |
+| texto escrito pelo agente, em tokens | 16.841 | 6.978 |
+| tempo | 173 s | 93 s |
+| respostas cortadas por serem longas | houve, nas duas | nenhuma |
+| outros parágrafos mudados | 0 | 0 |
+
+O descuido que ficou nas quatro estava no resumo em inglês. O pedido era revisar o português, e as quatro sessões avisaram a pessoa.
+
+**O que não melhorou:** o número de descuidos achados foi o mesmo. A Skill nova chega lá com menos trabalho.
