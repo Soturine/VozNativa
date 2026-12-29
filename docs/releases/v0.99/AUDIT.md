@@ -22,12 +22,12 @@ Em duas sessões, o agente corrigiu os 10 descuidos de um capítulo inventado, c
 
 As 10 recusas eram dentro do endereço de um link. Um segundo programa, que não usa a conferência do VozNativa, chegou ao mesmo resultado.
 
-**Texto que pode ser corrigido:** de 74% para 97% das palavras nos 40 arquivos públicos. Em dois trabalhos acadêmicos cheios de notas e citações, de 20% para 97%.
+**Texto que pode ser corrigido:** de 74% para 97% das palavras nos 40 arquivos públicos.
 
 ## Limites
 
 - O teste principal trocou **uma letra por parágrafo**. Em mudanças maiores, nenhuma saiu errada, mas o programa recusa mais: 28% quando se trocam dez palavras seguidas.
-- Só 2 dos 40 arquivos públicos têm campo de citação. A prova com citações vem do sorteio, do arquivo feito no Word e dos dois trabalhos acadêmicos.
+- Só 2 dos 40 arquivos públicos têm campo de citação. A prova com citações vem do sorteio e do arquivo feito no Word.
 - A bibliografia do Zotero e o sumário ficam fechados: o Word escreve esse texto de novo, e a correção se perderia.
 - Parágrafo com tabulação, quebra de linha, imagem, equação, caixa de texto ou alteração controlada continua fechado.
 - Só um arquivo foi aberto no Word de verdade. Nos 40 públicos, a prova é que o arquivo ficou igual fora das letras trocadas.

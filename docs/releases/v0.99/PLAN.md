@@ -4,7 +4,7 @@
 
 Até a v0.98, a cópia corrigida de um arquivo Word só mudava parágrafo **sem nenhuma formatação interna**. Uma palavra em itálico, uma nota de rodapé ou uma citação do Zotero bastavam para o parágrafo ficar protegido por inteiro.
 
-Num trabalho acadêmico isso é quase tudo. Em dois documentos reais, medidos só em totais, 20% das palavras do corpo podiam ser corrigidas.
+Num trabalho acadêmico cheio de notas e citações, isso é quase tudo.
 
 ## O que muda
 
@@ -19,8 +19,6 @@ Num trabalho acadêmico isso é quase tudo. Em dois documentos reais, medidos s�
 **A prova** é o esqueleto do parágrafo, isto é, o XML sem o texto livre. Ele tem de ser igual, byte a byte, antes e depois.
 
 **Continuam fechados:** parágrafo com tabulação, quebra de linha, imagem, equação, alteração controlada ou caixa de texto. Neles, o texto que o programa lê não é tudo o que o parágrafo tem.
-
-Nos mesmos dois documentos, passam a ser corrigíveis 97% das palavras.
 
 ## Conferência
 
@@ -62,11 +60,10 @@ Se o critério 1, 2 ou 3 falhar com cópia estragada, a mudança não sai.
 | | Antes | Agora |
 |---|---:|---:|
 | 40 arquivos do Zenodo | 159.441 de 216.475 (74%) | 210.150 (97%) |
-| dois trabalhos acadêmicos com muitas notas e citações | 20% | 97% |
 
 O ganho depende do documento. Em texto quase sem formatação ele é pequeno.
 
-**Poucos arquivos públicos têm citação de gerenciador.** Só 2 dos 40 têm algum campo. A prova com citações do Zotero e parecidos vem do sorteio, do arquivo feito no Word e dos dois trabalhos acadêmicos, em que 59 de 59 correções de uma palavra foram entregues e conferidas.
+**Poucos arquivos públicos têm citação de gerenciador.** Só 2 dos 40 têm algum campo. A prova com citações do Zotero e parecidos vem do sorteio e do arquivo feito no Word.
 
 ### Revisão depois da conferência
 
