@@ -34,7 +34,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 |---|---|---|---|---|
 | N52 | P1 | resumo certo reprovado: 38% de 779, por leitura errada de datas, nomes, negrito e frases reescritas | DONE: 273 para 133 de 773 em textos novos; o agente deixa 1 erro em 153, contra 3 | [PLAN.md](PLAN.md#resultado-passou) |
 | N12 | P2 | explicação em tópicos sempre reprova | DONE: hoje 63 de 505 textos em tópicos reprovam (12%), menos que os outros | [PLAN.md](PLAN.md) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #205 8/8; PR #82; merge `bc10ee1`; tag e pre-release `v0.83.0rc1` |
 | N51 | P1 | "acusado" que vira "culpado"; no resumo, a suspeita contada como fato | DONE: a troca reprova, e o agente recebe a lista das suspeitas; 4 deixadas como fato em 154, contra 12 | [PLAN.md](../v0.82/PLAN.md#resultado-da-segunda-conferência) |
 | N48 | P1 | regras de prova por ano (Enem desde 2013, Encceja, Fuvest, Unicamp) e manuais de universidade | DONE: registradas; 17 de 18 respostas certas com a Skill, 8 sem ela | [AUDIT.md](../v0.81/AUDIT.md) |
 | N49 | P2 | a Skill chamada por quem só pergunta sobre a prova | duas descrições reprovaram nos pedidos apressados | [PLAN.md](../v0.81/PLAN.md#resultado-a-segunda-descrição-também-reprovou) |
@@ -78,3 +78,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 28/12/2026: rodada aberta sobre a branch da v0.82; a `main` com a v0.82 entrou em 29/12. Referência a partir de `main` em `5860357`.
 - 29/12/2026: conferência: 273 → 133 reprovações em 773 resumos certos; o agente deixa 1 erro em 153, contra 3; passou.
 - 29/12/2026: CI manual [#205](https://github.com/Soturine/VozNativa/actions/runs/52445973976) sobre `ca6fb61`: 8 de 8. Suíte local: 2.532 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #82 integrado em `bc10ee1`; tag e pre-release `v0.83.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.84 continua em `evolution/v0.84`.
