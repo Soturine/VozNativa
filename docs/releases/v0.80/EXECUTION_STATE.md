@@ -73,3 +73,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 28/12/2026: rodada aberta a partir de `main` em `cbf3a84`.
 - 28/12/2026: primeira conferência, com o código de `8e5f35b`: 96 de 100 contra 100; reprovou no critério 1.
 - 29/12/2026: segunda conferência, com o mesmo código: 103 de 104 com as duas páginas, 381 frases mudadas contra 804; passou.
+- 29/12/2026: CI manual [#202](https://github.com/Soturine/VozNativa/actions/runs/52438168937) sobre `eb95bfd`: 8 de 8. Suíte local: 2.485 passaram, 4 puladas, nenhuma falha.
