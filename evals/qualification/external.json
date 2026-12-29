@@ -868,6 +868,16 @@
         "conclusion": "success",
         "jobs_passed": "8/8",
         "evidence": "final CI of the v0.95 round (PR #94), 0.95.0rc1; later commits only add evidence paths"
+      },
+      {
+        "run": 218,
+        "id": 52536721237,
+        "head_sha": "30ef5c06272bee42ad5da3976255ac1ed3f79864",
+        "branch": "evolution/v0.96",
+        "event": "workflow_dispatch",
+        "conclusion": "success",
+        "jobs_passed": "8/8",
+        "evidence": "final CI of the v0.96 round (PR #95), 0.96.0rc1; later commits only add evidence paths"
       }
     ],
     "history": [

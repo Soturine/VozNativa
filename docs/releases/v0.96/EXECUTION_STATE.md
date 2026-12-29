@@ -101,3 +101,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 29/12/2026: rodada aberta a partir de `main` em `f81f147`.
 - 29/12/2026: conferência: fórum, 3 falsos em 107; artigos, 4 em 4, três deles de uma regra que saiu. Ficaram 80 avisos no fórum, 2 falsos.
+- 29/12/2026: CI manual [#218](https://github.com/Soturine/VozNativa/actions/runs/52536721237) sobre `30ef5c0`: 8 de 8. Suíte local: 2.625 passaram, 4 puladas, nenhuma falha.
