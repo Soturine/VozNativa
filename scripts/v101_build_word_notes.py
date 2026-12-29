@@ -3,7 +3,7 @@
 first, without the records of v0.99; the first ``.docx`` of each record, up to 30 files with at least one note of five words. The files stay in
 ``~/.voznativa/docx-v101/``, outside the repository; the manifest keeps the record, the licence and the size, no title and no name. Prints counts only.
 
-    python scripts/v101_build_word_notes.py
+    python scripts/v101_build_word_notes.py [second]        "second": the next ten, for the confirmation
 """
 from __future__ import annotations
 
@@ -17,7 +17,9 @@ sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 from v099_build_word_files import LARGEST, SEARCH, _get  # noqa: E402
 from voznativa import docx  # noqa: E402
 
-OUT, WANTED, PAGES = Path("~/.voznativa/docx-v101").expanduser(), 30, 40
+SECOND = sys.argv[1:] == ["second"]
+OUT, WANTED, PAGES = Path("~/.voznativa/docx-v101" + ("-second" if SECOND else "")).expanduser(), 10 if SECOND else 30, 40
+BEFORE = ["v099/WORD_FILES_MANIFEST.json", *(["v101/WORD_NOTES_MANIFEST.json"] if SECOND else [])]
 
 
 def has_notes(path: Path) -> bool:
@@ -26,8 +28,8 @@ def has_notes(path: Path) -> bool:
 
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
-    before = {i["record"] for i in json.loads((ROOT / "evals" / "v099" / "WORD_FILES_MANIFEST.json").read_text(encoding="utf-8"))["items"]}
-    kept, seen, refused, late, plain, page = [], 0, 0, 0, 0, 1
+    before = {i["record"] for name in BEFORE for i in json.loads((ROOT / "evals" / name).read_text(encoding="utf-8"))["items"]}
+    kept, seen, refused, late, plain, page = [], 0, 0, 0, 0, 10 if SECOND else 1        # the first draw stopped at page 10
     while len(kept) < WANTED and page < PAGES:
         for record in json.loads(_get(f"{SEARCH}&page={page}"))["hits"]["hits"]:
             if len(kept) == WANTED:
@@ -55,7 +57,7 @@ def main() -> int:
                 continue
             kept.append({"record": record["id"], "doi": record.get("doi") or meta.get("doi"), "url": f"https://zenodo.org/records/{record['id']}", "license": "CC-BY-4.0", "bytes": path.stat().st_size})
         page += 1
-    out = ROOT / "evals" / "v101" / "WORD_NOTES_MANIFEST.json"
+    out = ROOT / "evals" / "v101" / f"WORD_NOTES{'_SECOND' if SECOND else ''}_MANIFEST.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"kind": "voznativa.corpus_manifest", "source": "zenodo-docx-por", "license": "CC-BY-4.0", "role": "unread_until_the_plan",
                                "attribution": "the authors of each record, https://zenodo.org", "selection": {"rule": "scripts/v101_build_word_notes.py", "kept": len(kept), "without_notes": plain, "not_opened": refused, "not_downloaded": late}, "items": kept},
