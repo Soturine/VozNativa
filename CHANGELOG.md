@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.109.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.109/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- A file is told by what it holds and not by its name: .doc, .odt, .rtf, slides, spreadsheets, images and web pages saved as documents are refused with what they are and what to do. An RTF used to be read with its codes.
+- Text files in UTF-16 (with its mark) and in Windows-1252 are read, the last with a warning. The lists of corrections and comments too.
+
+### Fixed
+- A Word file cut in the middle could be read in part with no notice, and other damage ended in a technical error. It is refused whole now. A damaged footnote part is said to be unread.
+- `docx comment`, `docx apply` and `pdf annotate` ended in a technical error with a list of another shape or a damaged PDF. They show the right shape or say what is wrong, with the line where a JSON breaks.
+- `docx comment --out copy.pdf` wrote a Word file with the name of a PDF.
+- "No permission" now says that the file may be open in Word, and a folder that does not exist is told as such.
+
+### Measured
+- 50 public files damaged on purpose, 1,484 commands: no technical error. Of 246 damaged Word files, 166 are refused, 71 give the same text, 9 are read with the lost part told, and none is read in part in silence. Of 125 damaged PDF files, 76 are refused and 49 read, with no guarantee that nothing was lost.
+- 221 whole files give the same text and the same warnings as v0.108.
+
+### Documentation and site
+- Shorter README and documentation index. All the results are in `docs/evaluation/RESULTS.md`, the versions in `docs/releases/README.md`, and `docs/guide/DOCUMENTS.md` explains Word and PDF.
+- The site shows the work with Word and PDF, and its list of results scrolls inside its own box.
+
 ## 0.108.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.108/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
