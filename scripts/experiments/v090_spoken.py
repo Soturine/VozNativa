@@ -2,8 +2,8 @@
 """v0.90: "referente a linha", "o código em baixo", "um projeto aonde uso", "haviam erros", "existe outras formas". Are the suggestions right?
 
     python scripts/experiments/v090_spoken.py articles --dump <pages-articles file, bz2> --dir <folder> [--skip <paragraphs.json> ...]
-    python scripts/experiments/v090_spoken.py measure --src <checkout> --name old|new --part kept|articles --dir <folder>
-    python scripts/experiments/v090_spoken.py sample --part kept|articles --dir <folder> [--take 40]
+    python scripts/experiments/v090_spoken.py measure --src <checkout> --name old|new --part kept|conf|articles --dir <folder>
+    python scripts/experiments/v090_spoken.py sample --part kept|conf|articles --dir <folder> [--take 40]
 
 ``kept`` is the last part of the forum texts of ``v088_hurried.py``, and ``articles`` a draw like that of ``v089_accents.py`` from another file.
 """
@@ -27,7 +27,7 @@ if __name__ == "__main__":
     ap.add_argument("--skip", type=Path, nargs="*", default=[])
     ap.add_argument("--src", default=".")
     ap.add_argument("--name", choices=("old", "new"), default="new")
-    ap.add_argument("--part", choices=("kept", "articles"), default="kept")
+    ap.add_argument("--part", choices=("kept", "conf", "articles"), default="kept")
     ap.add_argument("--take", type=int, default=40)
     a = ap.parse_args()
     if a.step == "articles":
