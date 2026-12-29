@@ -51,7 +51,19 @@ def _read(path: str) -> str:
     if str(path).lower().endswith((".docx", ".pdf")):
         raise ValueError(f"este comando lê só texto; `diagnose` e `compare` leem {Path(path).suffix.lower()} direto. Para os outros, tire o texto antes: "
                          f"{Path(path).suffix.lower()[1:]} extract ARQUIVO --text texto.txt")
-    return Path(path).read_text(encoding="utf-8-sig")
+    from . import files
+    return files.text(path)
+
+
+def _json(path: str):
+    """v0.109: a file of JSON, and where it breaks when it does."""
+    said = _read(path)
+    try:
+        return json.loads(said)
+    except json.JSONDecodeError as error:
+        near = said[max(0, error.pos - 30):error.pos + 10].replace("\n", " ")
+        raise ValueError(f"{Path(path).name}: JSON inválido na linha {error.lineno}, coluna {error.colno}, perto de «{near}» ({error.msg}). "
+                         'Aspas retas dentro de um texto levam barra antes: \\"') from None
 
 
 def _read_any(path: str) -> tuple[str, dict | None]:
@@ -99,7 +111,7 @@ def _write_editorial_html(args, original, candidate, report, *, notes=None, **de
     from .editorial_report import render, write
     notes_path = getattr(args, "editorial_notes", None)
     if notes_path:
-        notes = json.loads(_read(notes_path))
+        notes = _json(notes_path)
         if notes is None:
             raise ValueError("--editorial-notes exige uma lista JSON")
     reason = delivery.pop("reason", "") or getattr(args, "delivery_reason", "")
@@ -187,7 +199,7 @@ def cmd_analyze(args):
 
 def cmd_audit(args):
     from .audit import audit
-    profile = json.loads(_read(args.profile)) if args.profile else None
+    profile = _json(args.profile) if args.profile else None
     _emit(audit(_read(args.text), _read(args.original) if args.original else None, profile))
 
 
@@ -207,7 +219,7 @@ def cmd_regional(args):
         raise ValueError("regional check needs a text")
     from .router import route
     text = _read(args.text)
-    profile = json.loads(_read(args.profile)) if args.profile else None
+    profile = _json(args.profile) if args.profile else None
     context = route(text, genre=args.genre, channel=args.channel, region=args.region,
                     region_strength=args.region_strength)
     result = activate(context, text, profile)
@@ -229,7 +241,7 @@ def cmd_regional(args):
 
 def cmd_drift(args):
     from .drift import inspect
-    profile = json.loads(_read(args.profile)) if args.profile else None
+    profile = _json(args.profile) if args.profile else None
     _emit(inspect(_read(args.text), profile=profile))
 
 
@@ -283,7 +295,7 @@ def _task_attributes(args) -> tuple[dict, dict | None]:
     from .task_context import parse_pairs, validate_proposal
     attrs = {}
     if getattr(args, "attrs_file", None):
-        data = json.loads(_read(args.attrs_file))
+        data = _json(args.attrs_file)
         if not isinstance(data, dict):
             raise ValueError("--attrs-file must hold a JSON object")
         attrs.update(data)
@@ -296,7 +308,7 @@ def _task_attributes(args) -> tuple[dict, dict | None]:
         for k in given:
             del attrs[k]
         attrs["pedido"] = request
-    proposal = (validate_proposal(json.loads(_read(args.context_proposal)))
+    proposal = (validate_proposal(_json(args.context_proposal))
                 if getattr(args, "context_proposal", None) else None)
     return attrs, proposal
 
@@ -309,7 +321,7 @@ def _route(args, text: str | None = None):
                      region_strength=args.region_strength, community=args.community,
                      slang_strength=args.slang_strength, epoch=args.epoch, fact_sources=args.fact,
                      voice_samples=args.voice_sample, voice_channel=args.voice_channel, repo=args.repo,
-                     document_profile=json.loads(_read(args.document_profile))
+                     document_profile=_json(args.document_profile)
                      if getattr(args, "document_profile", None) else None)
     attrs, proposal = _task_attributes(args)
     if attrs or proposal:
@@ -335,7 +347,7 @@ def cmd_route(args):
 
 def cmd_refs(args):
     from .references import select
-    contract = json.loads(_read(args.contract)) if args.contract else _route(args)
+    contract = _json(args.contract) if args.contract else _route(args)
     _emit(select(contract, budget_words=args.budget))
 
 
@@ -370,7 +382,7 @@ def cmd_profile(args):
     if args.manifest:
         from .profile import STRATA
         base = Path(args.manifest).expanduser().resolve().parent
-        for item in json.loads(_read(args.manifest)):
+        for item in _json(args.manifest):
             samples.append({"text": _read(str(base / item["path"])),
                             **{k: item.get(k) for k in (*STRATA, "date")}})
     if not samples:
@@ -382,8 +394,8 @@ def cmd_contract(args):
     from .contract import compact, resolve
     from .profile import validate
     text = _read(args.text) if args.text is not None else None
-    context = json.loads(_read(args.context)) if args.context else _route(args, text)
-    profile = json.loads(_read(args.profile)) if args.profile else None
+    context = _json(args.context) if args.context else _route(args, text)
+    profile = _json(args.profile) if args.profile else None
     if profile:
         errors = validate(profile)
         if errors:
@@ -395,7 +407,7 @@ def cmd_contract(args):
 
 def _voice_inputs(args):
     from .profile import validate
-    profile = json.loads(_read(args.profile)) if args.profile else None
+    profile = _json(args.profile) if args.profile else None
     if profile and validate(profile):
         raise ValueError("invalid voice profile: " + "; ".join(validate(profile)))
     explicit = json.loads(args.set) if args.set else None
@@ -593,11 +605,14 @@ def cmd_docx(args):
             _emit(ir)
         return 0
     if args.docx_command == "comment":
-        written = docx.apply(args.file, {}, args.out, comments=json.loads(_read(args.notes)), author=args.author)
+        notes = _json(args.notes)
+        if not notes or isinstance(notes, dict) and not any(notes.values()):
+            raise ValueError(f"{Path(args.notes).name}: não há comentário nenhum na lista")
+        written = docx.apply(args.file, {}, args.out, comments=notes, author=args.author)
         _emit({k: written[k] for k in ("output", "comments", "source_sha256", "output_sha256")} | {"check": written["verified"]})
         return 0
     if args.docx_command == "apply":
-        edits = json.loads(_read(args.edits))
+        edits = _json(args.edits)
         if isinstance(edits, dict) and "elements" in edits:       # an edited IR: take the changed texts
             fresh = docx.extract(args.file, other_parts="other_parts" in edits)
             # integral round (CP3): headers, footers, notes and comments are read only; a change there is
@@ -612,7 +627,7 @@ def cmd_docx(args):
             base = {e["id"]: e["text"] for e in fresh["elements"]}
             edits = {e["id"]: e["text"] for e in edits["elements"] if e["text"] != base.get(e["id"])} | notes
         written = docx.apply(args.file, edits, args.out, track=args.author if args.track else None, author=args.author, overwrite=args.overwrite,
-                             comments=json.loads(_read(args.comments)) if args.comments else None)
+                             comments=_json(args.comments) if args.comments else None)
         written["check"] = docx.check(args.file, args.out, allowed=written["edited"])
         if not args.comments:                                   # v0.107: said here because this is what is read just before the answer is written
             written["before_you_answer"] = ("Vai contar à pessoa uma dúvida ou sugestão sobre um trecho? Ponha também num comentário da cópia: repita o comando com --overwrite e "
@@ -695,7 +710,7 @@ def cmd_pdf(args):
             else:
                 _emit(ir)
             return 0
-        _emit(pdf.annotate(args.file, json.loads(_read(args.notes)), args.out, author=args.author))
+        _emit(pdf.annotate(args.file, _json(args.notes), args.out, author=args.author))
         return 0
     except pdf.PdfUnavailable as error:
         sys.stderr.write(f"voznativa: {error}\n")
@@ -948,7 +963,7 @@ def cmd_patterns(args):
 
 def cmd_blind_tasks(args):
     from .blind import build_tasks
-    tasks = build_tasks(json.loads(_read(args.run)), focus=args.focus, seed=args.seed)
+    tasks = build_tasks(_json(args.run), focus=args.focus, seed=args.seed)
     Path(args.out).write_text(json.dumps(tasks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     sys.stdout.write(f"{len(tasks['tasks'])} blind tasks written to {args.out}\n")
 
@@ -957,7 +972,7 @@ def cmd_blind_review(args):
     from .blind import review
     if not (sys.stdin.isatty() and sys.stdout.isatty()):
         raise ValueError("blind-review needs an interactive terminal: a person must answer it")
-    answers = review(json.loads(_read(args.tasks)), args.reviewer, limit=args.limit, ssh_key=args.ssh_key,
+    answers = review(_json(args.tasks), args.reviewer, limit=args.limit, ssh_key=args.ssh_key,
                      principal=args.principal)
     with open(args.out, "a", encoding="utf-8") as handle:
         for answer in answers:
@@ -967,7 +982,7 @@ def cmd_blind_review(args):
 
 def cmd_blind_summary(args):
     from .blind import load_jsonl, summarize
-    _emit(summarize(json.loads(_read(args.tasks)), load_jsonl(Path(args.answers)),
+    _emit(summarize(_json(args.tasks), load_jsonl(Path(args.answers)),
                     Path(args.reviewers) if args.reviewers else None))
 
 
@@ -1465,8 +1480,12 @@ def _explain(error: Exception) -> str:
     if isinstance(error, IsADirectoryError) or (isinstance(error, PermissionError) and error.filename
                                                 and Path(str(error.filename)).is_dir()):
         return f"{error.filename} é uma pasta; passe o caminho de um arquivo de texto."
+    if isinstance(error, PermissionError) and getattr(error, "filename2", None):
+        return f"não deu para gravar {error.filename2}. Se ele está aberto no Word ou em outro programa, feche e tente de novo, ou dê outro nome à cópia."
     if isinstance(error, PermissionError) and error.filename:
-        return f"sem permissão para ler {error.filename}."
+        if str(error.filename).endswith(".partial"):
+            return f"sem permissão para gravar na pasta {Path(str(error.filename)).parent}; escolha outra."
+        return f"sem permissão para ler {error.filename}. Se ele está aberto no Word ou em outro programa, feche e tente de novo."
     if isinstance(error, UnicodeDecodeError):
         return ("o arquivo não está em UTF-8 (byte inválido na posição "
                 f"{error.start}). Salve-o como UTF-8 e tente de novo.")
@@ -1476,7 +1495,7 @@ def _explain(error: Exception) -> str:
 def cmd_rubric(args):
     from .rubric import evaluate
     if args.document_profile:
-        profile = json.loads(_read(args.document_profile))
+        profile = _json(args.document_profile)
     elif args.document_type:
         from datetime import date
         # v0.81: the year of the exam names the edition; today's date would say that an essay of 2019 has none
@@ -1585,19 +1604,19 @@ def cmd_standards(args):
 def cmd_evaluate(args):
     from . import evaluation
     if args.verify:
-        problems = evaluation.verify_run(json.loads(_read(args.verify)))
+        problems = evaluation.verify_run(_json(args.verify))
         _emit({"kind": "voznativa.eval_run_verification", "run": args.verify, "consistent": not problems,
                "problems": problems,
                "scope": "internal consistency only (digest and metrics); not authenticity: the digest is not a "
                         "signature. --replay re-executes the run at its revision."})
         return 0 if not problems else 1
     if args.replay:
-        result = evaluation.replay_run(json.loads(_read(args.replay)), Path(args.root).resolve())
+        result = evaluation.replay_run(_json(args.replay), Path(args.root).resolve())
         _emit(result)
         return {"REPRODUCED": 0, "DIFFERENT": 1}.get(result["status"], 3)
     if not args.dataset:
         raise ValueError("evaluate needs a dataset spec (e.g. evals/v08/datasets/gate-and-planner.json) or --verify RUN")
-    record = evaluation.run(json.loads(_read(args.dataset)), Path(args.root).resolve())
+    record = evaluation.run(_json(args.dataset), Path(args.root).resolve())
     if args.out:
         Path(args.out).write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if args.report:
