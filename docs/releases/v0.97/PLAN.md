@@ -56,7 +56,7 @@ Cinco dos nove falsos do fórum acham o descuido e oferecem a forma errada: "se 
 
 **Um erro meu.** A exceção que protege "pois, ó senhores" também calava "Mas, o portão não abriu". Corrigi depois da medida e li os oito avisos que isso trouxe de volta nos mesmos 40.000 parágrafos: todos certos.
 
-**O que ainda passa.** Em 60 parágrafos novos anotei 21 descuidos sem olhar a saída. A v0.94, a v0.96 e a v0.97 apontam 9. **Nesta amostra, a versão não viu nada a mais.** O volume existe (356 avisos em 40.000 parágrafos), mas é menos de 1 em cada 100 parágrafos. O que faltou: palavra repetida às pressas ("tenho criei"), "estou tento", "precisam ser avaliado", "são motor de busca", "se alguém poder".
+**O que ainda passa.** Em 60 parágrafos novos anotei 21 descuidos sem olhar a saída. A v0.94, a v0.96 e a v0.97 apontam 9. **Nesta amostra, a versão não viu nada a mais.** O volume existe (356 avisos em 40.000 parágrafos), mas é menos de 1 em cada 100 parágrafos. Com a correção de "Mas, o…", feita depois, são 10. O que faltou: "estou tento", "precisam ser avaliado", "são motor de busca", "differente", "não da" antes de vírgula.
 
 ## O que isso não prova
 
