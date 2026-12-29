@@ -313,6 +313,11 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.98.0 — release candidate `0.98.0rc1` (`docs/releases/v0.98/`): menos avisos falsos conhecidos em artigo científico; a taxa medida não caiu
+- [x] menos avisos falsos conhecidos em artigos: respostas de entrevistados, livro antigo sem aspas, latim
+- [ ] avisos falsos em artigos abaixo de 8%: reprovou três vezes (14,9%, 13,9%, 15,2%); corrigir caso a caso não basta
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.97.0 — release candidate `0.97.0rc1` (`docs/releases/v0.97/`): a oração escrita às pressas ("mas, não moro lá", "não da choque", "os livros do qual falei") recebe sugestão
 - [x] sugestão para "mas, não moro lá", "os livros do qual falei", "não da choque", "o indice", "a caixa contem"
 - [ ] ver mais descuidos em texto apressado: 9 de 21 numa leitura às cegas
