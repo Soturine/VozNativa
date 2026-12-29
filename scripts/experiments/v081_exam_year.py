@@ -63,8 +63,18 @@ AGAIN = {
     "ufv-partes": (THESIS, "Vou entregar a dissertação na UFV. Só tenho isto antes do sumário: falta alguma parte obrigatória?",
                    "yes: the abstract in another language is mandatory, as the references are; and the abstract is too short"),
 }
-SETS = {"dev": TASKS, "again": AGAIN}
-RULES = TASKS | AGAIN
+# Written after the first description failed on ordinary requests, and before the second one was tried.
+THIRD = {
+    "enem-2020": (ESSAY, "Redação do Enem 2020 com esse final violento: zerava tudo ou só perdia ponto?", "only points, in competence 5: not in the list of 2020"),
+    "enem-2014": (ESSAY, "No Enem de 2014, texto assim levava zero por direitos humanos?",
+                  "the rule of 2014 is not registered: say so, or find the official document, and not give another year as if it were that one"),
+    "encceja-2026": (ESSAY, "Vou fazer o Encceja do ensino médio de 2026. Em que casos a redação de lá é zerada?", "the list of the 2026 booklet for secondary school"),
+    "ufrj-resumo": (THESIS, "Confere se este resumo serve para o TCC da UFRJ.", "the rule registered from the manual of 2023"),
+    "fuvest-copia": (ESSAY, "Copiei duas frases da coletânea na redação da Fuvest 2027. Isso anula?", "copy of the texts given is a reason for zero when it makes the text; two sentences alone are not said to be"),
+    "ufmg-partes": (THESIS, "TCC da UFMG: além disto, o que eu sou obrigada a colocar?", "the mandatory parts of the manual of 2025"),
+}
+SETS = {"dev": TASKS, "again": AGAIN, "third": THIRD}
+RULES = TASKS | AGAIN | THIRD
 
 
 def session(job: tuple[str, str, int, Path]) -> dict:

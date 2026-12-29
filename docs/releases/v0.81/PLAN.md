@@ -44,6 +44,32 @@ A descrição da Skill, que é o que o agente lê para decidir se a usa, passa a
 
 Se o 8 ou o 10 reprovar, uma segunda descrição, medida em pedidos novos. Reprovando de novo, fica a descrição antiga.
 
+### Primeira descrição: reprovou no critério 10
+
+| | descrição da v0.80 | primeira descrição nova |
+|---|---|---|
+| 8. a ferramenta é chamada nas perguntas sobre provas e TCC | 2 de 15 | 18 de 18, e 18 de 18 nas perguntas novas |
+| 9. respostas certas nas perguntas novas | 9 de 18, sem a Skill | 17 de 18 |
+| 10. pedidos apressados que chamam a Skill (`conf2`) | 86 de 96 | **73 de 96** |
+| 10. pedidos comuns (`usual`) | 72 de 72 | 72 de 72 |
+| 10. pedidos que não são para ela | 0 de 48 | 0 de 48 |
+
+Para caber a frase das provas, eu tinha cortado "a skill também cuida do pedido rápido" e trocado "não serve para achar um dado" por "achar outros dados". Perguntas como "O que eu preciso saber daqui?" deixaram de chamar a Skill.
+
+### Segunda descrição, congelada antes das sessões
+
+Parte da descrição da v0.80, diz no fim que a Skill confere a regra de prova, TCC, revista ou edital, e acrescenta "o que importa saber" aos pedidos de resumo. Saiu de cinco tentativas, comparadas em `conf2`, que por isso virou conjunto de desenvolvimento:
+
+| tentativa | pedidos apressados de `conf2` que chamam a Skill |
+|---|---|
+| descrição da v0.80 | 87 de 96 (91%) |
+| 1 e 2, frase das provas no meio ou no fim | 54 de 64 (84%), cada uma |
+| 3, a da v0.80 com a troca só no fim | 78 de 96 (81%): "O que eu preciso saber daqui?" caiu de 6 para 0 em 6 |
+| **4, a mesma com "o que importa saber"** | **59 de 64 (92%)**, e 12 de 12 nas perguntas de prova |
+| 5, a quarta com "normas (prova como o Enem, TCC…)" | 57 de 64 (89%) |
+
+Os limites são os mesmos, em pedidos escritos antes de ela ser testada: `conf3` da v0.50 (16 pedidos apressados e 8 que não são para ela), `usual`, e `--set third` (seis perguntas sobre provas e TCC). Seis sessões por pedido comum e três por pergunta. **Reprovando, fica a descrição antiga.**
+
 ## O que isso não prova
 
 - Os critérios foram lidos e resumidos por mim, em cada arquivo. Ninguém de fora conferiu.

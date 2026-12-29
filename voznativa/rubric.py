@@ -96,6 +96,8 @@ def evaluate(text: str, profile: dict, entries: tuple[dict, ...] | None = None) 
         for c in source["criteria"]:
             base = dict(cite, criterion=c["id"], kind=c["kind"], statement=c.get("statement"),
                         criterion_verification=c["verification"], **{k: c[k] for k in ("effect", "note") if c.get(k)})
+            if c.get("effect") == "zero":                       # an agent could not tell which of the two it was
+                base["effect_scope"] = "the whole text gets zero, not one criterion"
             # Evidence first, for every kind: an unverified criterion is not presented as applicable.
             if resolution["decision"] not in ENFORCEABLE_SOURCE:
                 results.append(dict(base, status="NOT_ENFORCED",
