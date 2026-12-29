@@ -1,2 +1,2 @@
 """VozNativa: Brazilian Portuguese voice engine with semantic preservation gates."""
-__version__ = "0.92.0rc1"
+__version__ = "0.93.0rc1"

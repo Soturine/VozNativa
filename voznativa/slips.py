@@ -116,8 +116,10 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             out.append(("ha_time", *m.span("at"), f"'{m[0]}': time gone by is written with 'há'", _cased("há", m["at"])))
     for m in seen(_WANTS_A, *_ENDS_AND_ARTICLE):
         word, article = (m["word"] or "quanto").lower(), m["at"].lower()
-        if word.endswith("do") and re.search(r"\b(?:t[eê]m|tinham?|ter|tendo|teve|haviam?|haver)\s+$", text[:m.start()], re.I):
+        if word.endswith("do") and re.search(r"\b(?:t[eê]m|tenham?|tenhamos|tínhamos|tivessem?|tinham?|ter|terem|teriam?|terão|tendo|teve|haviam?|haver|haja|hajam|houvessem?)\s+$", text[:m.start()], re.I):
             continue                                            # "tem relacionado os filhos"
+        if word.startswith("relativ") and re.search(r"\b(?:torn|deix|faz)[a-zê]*\s+$", text[:m.start()], re.I):
+            continue                                            # v0.93: "podem tornar relativas as medidas"
         if word == "quanto" and re.match(r"\W*quanto\s+[oa]s\s[^?]*\?\W*$", text, re.I):
             continue                                            # v0.79: "Quanto os presidentes pressionam?"
         if "Relação" in m[0] or word == "quanto" and re.search(r"\b(?:tanto|tão|tant[oa]s)\b", text[:m.start()], re.I):
