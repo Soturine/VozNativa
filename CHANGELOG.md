@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.106.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.106/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `docx comment`: comments over the quoted words of a Word file, `{"p12": [["the words as they are", "the comment"]]}`, in a new copy. The text stays as it is.
+- `docx apply --comments FILE`: corrections and comments in the same copy, with or without tracked changes.
+- `docx check` accepts a copy with new comments when everything else is the same.
+
+### Measured
+- 25 public Word files nobody had opened: 554 comments, all over the exact words according to Microsoft Word, which opened every copy without repair. 67 quotations were refused because they are in the paragraph more than once.
+- The change to the Skill failed twice and was left out: in two of four sessions the agent told a doubt in its answer and did not put it in the copy.
+
 ## 0.105.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.105/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

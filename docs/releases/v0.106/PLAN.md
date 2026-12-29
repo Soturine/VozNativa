@@ -39,3 +39,17 @@ A confirmação usa outro documento, o da confirmação da v0.105, em Word, com 
 
 - Que as dúvidas do agente são boas. A conferência mede onde o comentário fica, não o que ele diz.
 - Que outro programa mostra o comentário como o Word mostra.
+
+## Resultado
+
+**Os comandos passaram; a mudança da Skill não.**
+
+| Critério | Resultado |
+|---|---|
+| 1. Lugar | 621 trechos sorteados em 25 arquivos: 554 comentados, todos em cima das palavras exatas, segundo o Word; 67 recusados porque se repetem no parágrafo |
+| 2. Cópia | o texto é o mesmo em todos os parágrafos, nenhum erro, e o Word abriu as 25 cópias sem reparo |
+| 3. Agente, primeira medida | **reprovou**: 23 de 24 descuidos, as duas cópias passam em `docx check`, mas uma sessão contou três dúvidas só na resposta |
+| 3. Agente, confirmação | **reprovou**: 24 de 24 descuidos, mas uma sessão contou uma sugestão só na resposta |
+| 4. Suíte | passa |
+
+A Skill fica como na v0.105. O uso dos comentários pelo agente é o assunto da próxima versão.
