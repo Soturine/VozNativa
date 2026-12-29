@@ -85,3 +85,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 29/12/2026: rodada aberta a partir de `main` em `0a955bb`.
 - 29/12/2026: primeira conferência: 237 achados lidos, quatro tipos reprovaram.
 - 29/12/2026: segunda conferência: "não existe provas" passou (60 de 60); as outras três regras saíram.
+- 29/12/2026: CI manual [#209](https://github.com/Soturine/VozNativa/actions/runs/52471366638) sobre `e4a5ca1`: 8 de 8. Suíte local: 2.560 passaram, 4 puladas, nenhuma falha.
