@@ -62,7 +62,7 @@ Parte da descrição da v0.80, diz no fim que a Skill confere a regra de prova, 
 
 | tentativa | pedidos apressados de `conf2` que chamam a Skill |
 |---|---|
-| descrição da v0.80 | 87 de 96 (91%) |
+| descrição da v0.80 | 86 de 96 (90%) |
 | 1 e 2, frase das provas no meio ou no fim | 54 de 64 (84%), cada uma |
 | 3, a da v0.80 com a troca só no fim | 78 de 96 (81%): "O que eu preciso saber daqui?" caiu de 6 para 0 em 6 |
 | **4, a mesma com "o que importa saber"** | **59 de 64 (92%)**, e 12 de 12 nas perguntas de prova |
