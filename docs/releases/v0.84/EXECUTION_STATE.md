@@ -36,7 +36,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | N55 | P2 | Enem 1998 a 2012, 2014, 2015 e 2021; Unesp 2027; outras provas | READY | [guia](../../guide/STANDARDS.md) |
 | N53 | P2 | as regras registradas estão em inglês, e a página é em português | READY | [AUDIT.md](AUDIT.md#limites) |
 | N54 | P1 | arquivo com 100 mil linhas em branco, ou uma palavra de 200 mil letras, trava o programa | READY, para a v0.85 | testes de entrada estranha |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #206 8/8; PR #83; merge `04b3a7b`; tag e pre-release `v0.84.0rc1` |
 | N52 | P1 | resumo certo reprovado: 38% de 779, por leitura errada de datas, nomes, negrito e frases reescritas | DONE: 273 para 133 de 773 em textos novos; o agente deixa 1 erro em 153, contra 3 | [PLAN.md](../v0.83/PLAN.md#resultado-passou) |
 | N12 | P2 | explicação em tópicos sempre reprova | DONE: hoje 63 de 505 textos em tópicos reprovam (12%), menos que os outros | [PLAN.md](../v0.83/PLAN.md) |
 | N51 | P1 | "acusado" que vira "culpado"; no resumo, a suspeita contada como fato | DONE: a troca reprova, e o agente recebe a lista das suspeitas; 4 deixadas como fato em 154, contra 12 | [PLAN.md](../v0.82/PLAN.md#resultado-da-segunda-conferência) |
@@ -81,3 +81,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 29/12/2026: rodada aberta em cima da v0.83, e junta com a `main` em `a9af1cf`.
 - 29/12/2026: conferência: 30 de 30 respostas certas com a Skill, 14 de 30 sem ela e com web, 6 de 30 sem nenhuma das duas; passou.
 - 29/12/2026: CI manual [#206](https://github.com/Soturine/VozNativa/actions/runs/52448683696) sobre `c0c8847`: 8 de 8. Suíte local: 2.544 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #83 integrado em `04b3a7b`; tag e pre-release `v0.84.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.85 continua em `evolution/v0.85`.
