@@ -12,9 +12,12 @@ A outra sobra da v0.99 era a frase reescrita. Trocar dez palavras seguidas foi r
 |---|---|
 | nota de rodapé e nota de fim: só leitura | corrigidas na cópia, com o mesmo cuidado do corpo |
 | a frase nova não podia passar por cima de uma palavra em itálico | pode, se a palavra em itálico sai inteira; o relatório diz o que perdeu o formato (`format_dropped`) |
+| parágrafo recuado com a tecla Tab: fechado | corrigido; a tabulação fica antes do texto. No meio do texto, ela continua fechando o parágrafo |
 | formato que só vale para árabe e hebraico contava como diferença | não conta, porque ninguém o vê num texto em português |
 
 **O que continua fechado:** cabeçalho, rodapé da página e comentário. O número da nota e a chamada dela no texto não mudam. Uma frase nova que passaria por cima da chamada de uma nota é recusada, porque não há como saber onde a chamada deve ficar.
+
+**Acrescentado depois do primeiro commit deste plano, e antes de qualquer medida nos arquivos novos:** o recuo com Tab. Nos 40 arquivos da v0.99, ele era 6.168 das 6.523 palavras que ainda ficavam fechadas.
 
 ## Conferência
 

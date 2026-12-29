@@ -117,6 +117,11 @@ class TwoFormats(unittest.TestCase):
         self.assertIn("call of a note", str(error.exception))
         self.assertEqual("".join(p["text"] for p in docx_inplace.pieces(docx_inplace.edit(noted, "Os homens saem tarde."))), "Os homens saem tarde.")
 
+    def test_a_tab_before_the_text(self):
+        tab = '<w:r><w:tab/><w:t>Os barco saem.</w:t></w:r>'
+        self.assertEqual(docx_inplace.edit(f"<w:p>{tab}</w:p>", "Todos os barcos saem."), "<w:p>" + tab.replace("Os barco", "Todos os barcos") + "</w:p>")
+        self.assertIsNone(docx_inplace.pieces("<w:p>" + run("Rio") + tab + "</w:p>"))
+
     def test_changes_at_random(self):
         rnd, words = random.Random(101), "barco rede maré porto vila foz peixe canoa".split()
         for _ in range(3000):

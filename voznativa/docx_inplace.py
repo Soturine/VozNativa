@@ -49,7 +49,7 @@ def pieces(xml_p: str) -> list[dict] | None:
             if not closing and not alone:
                 skip = tag
             continue
-        if tag not in _KNOWN:
+        if tag not in _KNOWN and not (tag == "w:tab" and alone and at == 0):      # v0.101: a paragraph set in with the Tab key; nothing is written before it
             return None
         if closing:
             if not stack or stack.pop()[0] != tag:
