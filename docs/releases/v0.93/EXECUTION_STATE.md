@@ -36,7 +36,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | N69 | P1 | avisos falsos em texto que ninguém revisou | DONE: 4 em 300 | [PLAN.md](PLAN.md#resultado-em-texto-sem-revisão) |
 | N70 | P2 | página com os textos em que o programa foi medido | DONE | [CORPORA.md](../../evaluation/CORPORA.md) |
 | N71 | P1 | os 15 avisos falsos que vieram da própria regra na segunda leitura | READY | [PLAN.md](PLAN.md#segunda-leitura-reprovada-de-novo) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #215 8/8; PR #92; merge `be0f6c4`; tag e pre-release `v0.93.0rc1` |
 | N61 | P1 | "as casas bonita", "eles foram declaradas", "isso e importante", "os professor" | DONE: 1.583 de 2.000 plantados, contra 555; 145 de 150 achados certos. "Seção" por "sessão" já tinha regra | [PLAN.md](../v0.92/PLAN.md#resultado-passou) |
 | N64 | P2 | "Eu ja usei o z-index": o acento depois da primeira palavra da frase | DONE | [AUDIT.md](../v0.92/AUDIT.md) |
 | N66 | P2 | avisos certos que as correções da v0.91 calaram ("uma pasta especifica que") | DONE | [PLAN.md](../v0.92/PLAN.md#resultado-passou) |
@@ -96,3 +96,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 29/12/2026: rodada aberta a partir de `main` em `48366af`.
 - 29/12/2026: primeira leitura, 50 falsos de 335; corrigidas as causas. Segunda leitura, 33 falsos de 238: reprovou de novo. Texto sem revisão: 4 falsos em 300.
 - 29/12/2026: CI manual [#215](https://github.com/Soturine/VozNativa/actions/runs/52523039680) sobre `988047c`: 8 de 8. Suíte local: 2600 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #92 integrado em `be0f6c4`; tag e pre-release `v0.93.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.94 continua em `evolution/v0.94`.
