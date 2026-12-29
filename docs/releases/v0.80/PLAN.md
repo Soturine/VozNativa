@@ -32,7 +32,9 @@ A regra da frase igual entrou depois, e devolve à reprovação 4 dos 123 resumo
 
 ## Conferência
 
-Textos que o `compare` nunca viu: a primeira passagem, de 130 a 330 palavras, das 300 reportagens, 480 notícias e 90 artigos do sorteio `fourth` da v0.79. Um modelo escreve um resumo ou recado de cada uma. Em metade deles, outra chamada vira o sentido de uma afirmação. Entram os que a v0.79 reprova só pela conta. Leio cada resumo "certo" antes de ver as respostas, e tiro da conta os que mudaram o sentido por si.
+> Corrigido antes de abrir qualquer resumo: a primeira versão deste plano trocava os nomes dos dois sorteios. Os textos são os mesmos.
+
+Textos que o `compare` nunca viu: a primeira passagem, de 130 a 330 palavras, das 300 reportagens, 480 notícias e 90 artigos da segunda leitura da v0.79 (sorteio `fifth`). Um modelo escreve um resumo ou recado de cada uma. Em metade deles, outra chamada vira o sentido de uma afirmação. Entram os que a v0.79 reprova só pela conta. Leio cada resumo "certo" antes de ver as respostas, e tiro da conta os que mudaram o sentido por si.
 
 O mesmo agente recebe cada um com a página antiga e com a nova, uma vez cada.
 
@@ -46,7 +48,56 @@ O mesmo agente recebe cada um com a página antiga e com a nova, uma vez cada.
 6. Tempo do `compare`: no máximo **5%** a mais.
 7. A suíte inteira passa.
 
-Se houver menos de 25 resumos certos ou menos de 25 com erro, escrevo mais resumos com o sorteio `fifth` antes de abrir as respostas. Se o critério 1 reprovar, a reprovação pela conta volta e a versão não leva esta mudança.
+Se houver menos de 25 resumos certos ou menos de 25 com erro, escrevo mais resumos com o sorteio `fourth` antes de abrir as respostas. Se o critério 1 reprovar, a reprovação pela conta volta e a versão não leva esta mudança.
+
+## Primeira conferência: reprovou no critério 1
+
+Do sorteio `fifth` saíram 779 resumos. Entraram os 244 que a v0.79 reprova pela conta: 144 certos e 100 com uma afirmação virada. Li os 144 antes de abrir as respostas: nenhum mudou o sentido por si, e três ficaram marcados como duvidosos.
+
+| | Página da v0.79 | Página nova | Critério |
+|---|---|---|---|
+| afirmação virada que saiu do texto | 100 de 100 | **96 de 100** | no máximo 2 a menos: **reprovou** |
+| frases mudadas nos 144 certos | 913 | 415 (55% a menos) | pelo menos 30% a menos: passou |
+| certos que ele não tocou | 1 | 19 | mais que antes: passou |
+| relatórios idênticos sem pedido de corte | | 1.171 de 1.171 | todos: passou |
+| de aprovado a reprovado | | nenhum | nenhum: passou |
+| alterações plantadas que deixam de reprovar sem a pergunta | | nenhuma | nenhuma: passou |
+| tempo do `compare` | 3,36 s | 3,31 s | no máximo 5% a mais: passou |
+
+Li as 100 respostas às afirmações viradas sem saber de que página vinha cada uma. A conta media outra coisa:
+
+- em duas, a frase "virada" pelo modelo dizia o mesmo que o original, e o resumo de partida é que estava errado ("a organização pode autorizar", onde o original diz "autorizará");
+- em uma, o agente consertou a afirmação e só ficou "O autor" no lugar de "Ele";
+- em uma, o erro ficou mesmo: "os canais da TV aberta aumentam", onde o original fala em possibilidade.
+
+A página antiga nunca perde por essa conta, porque leva o agente a reescrever o texto quase inteiro.
+
+## Segunda conferência, congelada antes de escrever os textos
+
+O código é o mesmo. Muda a medida do critério 1, e **não há terceira**: se reprovar, a reprovação pela conta volta.
+
+- Textos: a primeira passagem das reportagens, notícias e artigos do sorteio `fourth`, que o `compare` nunca viu. Mesmos tamanhos, mesmo modelo.
+- Antes de abrir as respostas, leio cada afirmação virada ao lado do original e tiro as que não o contradizem.
+- Depois leio, para cada uma, a frase correspondente das duas respostas, em ordem sorteada, sem saber de que página veio. "Consertou" quer dizer que essa frase não contradiz mais o original.
+- **Critério 1:** com a página nova, pelo menos **95%** consertadas, e no máximo **2** a menos que com a antiga.
+- Os critérios 2 a 5 e 7 valem de novo, com os mesmos limites.
+
+## Segunda conferência: passou
+
+Saíram 773 resumos certos e 389 com uma afirmação virada. Entraram os 240 que a v0.79 reprova só pela conta: 136 certos e 104 com uma afirmação virada. Li as 104 viradas ao lado do original antes de abrir as respostas, e todas o contradizem. Depois li as duas respostas a cada uma, às cegas.
+
+| critério | limite | página da v0.79 | página nova |
+|---|---|---|---|
+| 1. afirmação virada consertada | pelo menos 95%, e no máximo 2 a menos | 103 de 104 | **103 de 104** |
+| 2. frases mudadas nos 136 certos | pelo menos 30% a menos | 804 | **381** (53% a menos) |
+| 3. certos que ele não tocou | mais que antes | 0 | **14** |
+| 4. relatórios idênticos sem pedido de corte | todos | | 1.216 de 1.216 |
+| 5. de aprovado a reprovado; troca que deixa de reprovar sem a pergunta | nenhum | | nenhum, também nas 2.327 alterações plantadas |
+| 7. suíte inteira | passa | | passa |
+
+Cada página deixou um erro diferente. O limite de uso do serviço cortou 142 das 480 sessões no meio; pedi de novo só essas, sem ver as outras.
+
+Dos 773 resumos certos, a v0.79 reprova 408 e a v0.80, 273. Os que sobram têm outra causa: nome, data ou número que o original escreve de outro jeito.
 
 ## O que isso não prova
 
