@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.102.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.102/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- Word: `--track` writes the corrections as tracked changes, to accept or refuse one by one, in `docx apply` and in `rewrite --docx-out`. `--author` gives the name shown beside them.
+- `docx check` says which paragraphs are tracked, and fails when refusing the changes would not give the original back.
+
+### Measured
+- 4,948 tracked changes in 29 public Word files nobody had opened: none wrong, none refused because of the marks.
+- Word 16 opened a marked file, accepted all the changes and refused them all, with the planned text both times.
+
+### Known limits
+- A paragraph that already has tracked changes stays closed, so the corrections have to go in at once.
+- Only Word was tested, not LibreOffice nor Google Docs.
+
 ## 0.101.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.101/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
