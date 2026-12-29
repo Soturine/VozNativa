@@ -33,7 +33,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | N90 | P1 | texto escondido em Word e PDF: achar, avisar, não obedecer | DONE: 196 de 196 frases achadas, nenhum aviso em 50 arquivos novos, nenhuma das três sessões obedeceu | [PLAN.md](PLAN.md#resultado) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #231 8/8; PR #107; merge `d26afd1`; tag e pre-release `v0.108.0rc1` |
 | N89 | P1 | `compare`: qualidade perdida antes de título numerado | DONE: corrigido, com teste; 500 pares iguais | [PLAN.md](../v0.107/PLAN.md#resultado) |
 | N87 | P1 | Word: comentário em cima das palavras citadas, sozinho ou com controle de alterações | DONE: 554 em 25 arquivos públicos, todos no lugar exato, segundo o Word; a mudança da Skill reprovou duas vezes e não entrou | [PLAN.md](../v0.106/PLAN.md#resultado) |
 | N88 | P1 | a dúvida do agente chega ao documento, não só à resposta | DONE: 14 de 16 dúvidas na cópia; os pedidos de comentário passaram na confirmação | [PLAN.md](../v0.107/PLAN.md#resultado) |
@@ -115,3 +115,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 29/12/2026: rodada aberta a partir de `main` em `0dba55c`.
 - 29/12/2026: conferência completa; todos os critérios passaram na primeira medida.
 - 29/12/2026: CI manual [#231](https://github.com/Soturine/VozNativa/actions/runs/52585703131) sobre `5892ba2`: 8 de 8. Suíte local: 2.716 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #107 integrado em `d26afd1`; tag e pre-release `v0.108.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.109 continua em `evolution/v0.109`.
