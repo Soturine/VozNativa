@@ -109,3 +109,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 29/12/2026: rodada aberta a partir de `main` em `ae1d4cc`.
 - 29/12/2026: conferência em 79 arquivos Word públicos e em quatro sessões do agente.
+- 29/12/2026: CI manual [#227](https://github.com/Soturine/VozNativa/actions/runs/52568213123) sobre `f894f83`: 8 de 8. Suíte local: 2.686 passaram, 4 puladas, nenhuma falha.
