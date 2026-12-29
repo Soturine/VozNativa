@@ -1,0 +1,1467 @@
+{
+ "kind": "voznativa.corpus_manifest",
+ "source": "scielo-brasil-cc-by",
+ "license": "CC-BY (version per item)",
+ "role": "unread_until_the_plan",
+ "attribution": "the authors of each article, SciELO Brasil (https://www.scielo.br); each item names its pid and DOI",
+ "selection": {
+  "rule": "scripts/v071_build_published_corpora.py science eighth",
+  "seed": 71,
+  "window": [
+   "2026-01-01",
+   "2026-11-30"
+  ],
+  "pool": 21872,
+  "skipped": {
+   "not_pt_original": 553,
+   "not_research": 52,
+   "short": 3,
+   "page_unavailable": 4,
+   "license": 5
+  },
+  "kept": 180,
+  "words": 1039802
+ },
+ "items": [
+  {
+   "id": "pi-0001",
+   "pid": "S0101-47142026000101802",
+   "doi": "10.11606/1982-02672026V34E35",
+   "url": "https://www.scielo.br/j/anaismp/a/dyJdRgqrqnMnyYjs9Thpppt/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 15104
+  },
+  {
+   "id": "pi-0002",
+   "pid": "S2317-99372025000100304",
+   "doi": "10.33871/VORTEX.2025.13.9870",
+   "url": "https://www.scielo.br/j/rv/a/pGBfVSRgCFvTSv7wryFPFmq/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 8128
+  },
+  {
+   "id": "pi-0003",
+   "pid": "S1413-81232026000601804",
+   "doi": "10.1590/1413-81232026316.05602026",
+   "url": "https://www.scielo.br/j/csc/a/TbjJw5JhVZtYgVKX4Q4KKkw/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5380
+  },
+  {
+   "id": "pi-0004",
+   "pid": "S0104-71831995000300031",
+   "doi": "10.1590/S0104-71831995000300003",
+   "url": "https://www.scielo.br/j/ha/a/3pSzF5g6gTYfZ5qDqVVyvDc/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 3145
+  },
+  {
+   "id": "pi-0005",
+   "pid": "S0103-21002026000100609",
+   "doi": "10.37689/ACTA-APE/2026AO0000651",
+   "url": "https://www.scielo.br/j/ape/a/KLD7rJB74HNCRnqTYpTVmvD/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 3840
+  },
+  {
+   "id": "pi-0006",
+   "pid": "S1414-32832026000101818",
+   "doi": "10.1590/INTERFACE.250533",
+   "url": "https://www.scielo.br/j/icse/a/q7VRgqwPb4wS36YCWMMcwsL/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4462
+  },
+  {
+   "id": "pi-0007",
+   "pid": "S1809-58442026000100223",
+   "doi": "10.1590/1809-58442026126PT",
+   "url": "https://www.scielo.br/j/interc/a/pXkrW5CN5DNZzsgVzHTGgtc/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4510
+  },
+  {
+   "id": "pi-0008",
+   "pid": "S0102-69922026000301401",
+   "doi": "10.1590/S1980-5462-20264103E61358",
+   "url": "https://www.scielo.br/j/se/a/FP3fr3XBW7Pt64sTmNmq5WJ/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 6678
+  },
+  {
+   "id": "pi-0009",
+   "pid": "S2178-27922025000300401",
+   "doi": "10.4322/DILEMAS.V18.N3.65767",
+   "url": "https://www.scielo.br/j/dilemas/a/VgRD8pmPPLMZ4vHxWF3SNGj/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 10238
+  },
+  {
+   "id": "pi-0010",
+   "pid": "S2596-304X2026000101405",
+   "doi": "10.1590/2596-304X202628E20261076",
+   "url": "https://www.scielo.br/j/rblc/a/G4Qgy4dJPYBDsvX4T5kR9Rd/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 7162
+  },
+  {
+   "id": "pi-0011",
+   "pid": "S0102-46982025000100256",
+   "doi": "10.1590/0102-469860472",
+   "url": "https://www.scielo.br/j/edur/a/FVQcPPSYVwgV5x6bXc9s9tf/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 10560
+  },
+  {
+   "id": "pi-0012",
+   "pid": "S1414-81452026000100504",
+   "doi": "10.1590/2177-9465-EAN-2026-0160PT",
+   "url": "https://www.scielo.br/j/ean/a/4T8wHgx77yrN9nDMR7nqygz/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 2988
+  },
+  {
+   "id": "pi-0013",
+   "pid": "S1413-41522025000100235",
+   "doi": "10.1590/S1413-415220250103",
+   "url": "https://www.scielo.br/j/esa/a/YybBNcnBqhsKhQTPWHFrYDP/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5587
+  },
+  {
+   "id": "pi-0014",
+   "pid": "S0103-21002026000100605",
+   "doi": "10.37689/ACTA-APE/2026AO0000371",
+   "url": "https://www.scielo.br/j/ape/a/6pZhtm83568Xjr5Dq6kkwHH/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 3541
+  },
+  {
+   "id": "pi-0015",
+   "pid": "S0066-782X2026000700608",
+   "doi": "10.36660/ABC.20260474",
+   "url": "https://www.scielo.br/j/abc/a/NSF9VqvWDFrVpd7qxqwXj7K/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 2429
+  },
+  {
+   "id": "pi-0016",
+   "pid": "S0102-71822026000101004",
+   "doi": "10.1590/1807-0310/2026V38293469",
+   "url": "https://www.scielo.br/j/psoc/a/kKM4YFYk6grRBw6HccGmnvy/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5931
+  },
+  {
+   "id": "pi-0017",
+   "pid": "S2175-79682025000400607",
+   "doi": "10.5007/2175-7968.2025.E108423",
+   "url": "https://www.scielo.br/j/ct/a/nWK9C7crVxNdyRYpzMLVcgx/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 8777
+  },
+  {
+   "id": "pi-0018",
+   "pid": "S0103-65642026000100625",
+   "doi": "10.1590/0103-6564E240044",
+   "url": "https://www.scielo.br/j/pusp/a/NwrjFqzyKnm83PBh3f3B6MG/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 7126
+  },
+  {
+   "id": "pi-0019",
+   "pid": "S0104-40362025000400204",
+   "doi": "10.1590/S0104-40362025003304953",
+   "url": "https://www.scielo.br/j/ensaio/a/pkbJNr8LpmXNhb9VXKhXdWt/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4510
+  },
+  {
+   "id": "pi-0020",
+   "pid": "S0103-40142026000100606",
+   "doi": "10.1590/S0103-4014.2026.40116.006",
+   "url": "https://www.scielo.br/j/ea/a/qf6pqFqKDBt5csH6NbZvGdQ/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 7064
+  },
+  {
+   "id": "pi-0021",
+   "pid": "S2316-40182026000100410",
+   "doi": "10.1590/2316-40187561",
+   "url": "https://www.scielo.br/j/elbc/a/L7FQpQNDYGSPYjBwJXQsZVM/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 6350
+  },
+  {
+   "id": "pi-0022",
+   "pid": "S0100-06831996000200199",
+   "doi": "10.36783/18069657RBCS19962004",
+   "url": "https://www.scielo.br/j/rbcs/a/pYjqfvNK8K7nZdxbjwKsWtR/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 3374
+  },
+  {
+   "id": "pi-0023",
+   "pid": "S1413-24782026000100609",
+   "doi": "10.1590/S1413-24782026310014",
+   "url": "https://www.scielo.br/j/rbedu/a/GksnVNfnZxJTL33SFgJJBMB/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5934
+  },
+  {
+   "id": "pi-0024",
+   "pid": "S0020-38742026000101008",
+   "doi": "10.11606/2316901X.N93.2026.E10784",
+   "url": "https://www.scielo.br/j/rieb/a/HPrNkQptPbmf5M6tk9wNCPm/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 6187
+  },
+  {
+   "id": "pi-0025",
+   "pid": "S0100-55022026000300612",
+   "doi": "10.1590/1981-5271V50.3-2026-0270",
+   "url": "https://www.scielo.br/j/rbem/a/TfJRdzxD7jvbF4KvrJRHwNg/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4078
+  },
+  {
+   "id": "pi-0026",
+   "pid": "S1808-52452026000100626",
+   "doi": "10.1590/1808-5245.32.146819",
+   "url": "https://www.scielo.br/j/emquestao/a/xksBzSs7F8B4sVvLFhTmtQR/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4569
+  },
+  {
+   "id": "pi-0027",
+   "pid": "S2764-15892026000100608",
+   "doi": "10.53855/BJT.V29I1.792_PORT",
+   "url": "https://www.scielo.br/j/bjt/a/YBt3cxZZ6ZzKLzdhvzy5crD/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 3278
+  },
+  {
+   "id": "pi-0028",
+   "pid": "S1413-73722025000100241",
+   "doi": "10.4025/PSICOLESTUD.V30I0.60450",
+   "url": "https://www.scielo.br/j/pe/a/QRZ77VQLQDGZtMsnpkb9GzG/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 6739
+  },
+  {
+   "id": "pi-0029",
+   "pid": "S2317-17822026000500612",
+   "doi": "10.1590/2317-1782/E20250202PT",
+   "url": "https://www.scielo.br/j/codas/a/mWDtbbfKBdsbZDCjCYstzwP/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 2470
+  },
+  {
+   "id": "pi-0030",
+   "pid": "S2236-57102026000300209",
+   "doi": "10.12660/CGPC.V31.N3.99263",
+   "url": "https://www.scielo.br/j/cgpc/a/PS3C4pznjr8HBczgLbmvRYp/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 7306
+  },
+  {
+   "id": "pi-0031",
+   "pid": "S0102-44502026000301003",
+   "doi": "10.1590/1678-460X202642367801",
+   "url": "https://www.scielo.br/j/delta/a/vsd99NLyfCzxvjpMHtVrtyQ/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 6545
+  },
+  {
+   "id": "pi-0032",
+   "pid": "S1982-45131989000200045",
+   "doi": "10.14393/SN-V1-1989-60669",
+   "url": "https://www.scielo.br/j/sn/a/bB8yL7LGbND7m7kQQ94vzYb/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 2102
+  },
+  {
+   "id": "pi-0033",
+   "pid": "S0102-44502026000301005",
+   "doi": "10.1590/1678-460X202642368910",
+   "url": "https://www.scielo.br/j/delta/a/JcdbKXr7JdhLdwBSJCTYFwR/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5961
+  },
+  {
+   "id": "pi-0034",
+   "pid": "S0101-66282026000301004",
+   "doi": "10.1590/0101-6628.518",
+   "url": "https://www.scielo.br/j/sssoc/a/crXJBnYxxZSQrXhPbXJvhbB/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4218
+  },
+  {
+   "id": "pi-0035",
+   "pid": "S0104-12902026000201403",
+   "doi": "10.1590/S0104-12902026250636-PT",
+   "url": "https://www.scielo.br/j/sausoc/a/fMwcyBCqr3pfbSMrtn6TvfN/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4306
+  },
+  {
+   "id": "pi-0036",
+   "pid": "S0101-66282026000101010",
+   "doi": "10.1590/0101-6628.538",
+   "url": "https://www.scielo.br/j/sssoc/a/HLLS3ChhvxhD4k36WTG4LXc/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4867
+  },
+  {
+   "id": "pi-0037",
+   "pid": "S1517-97022026000101450",
+   "doi": "10.1590/S1678-4634202652297642POR",
+   "url": "https://www.scielo.br/j/ep/a/fVsBD9BmswZ9SFDsSHMjbXH/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 6933
+  },
+  {
+   "id": "pi-0038",
+   "pid": "S1516-73132026000100608",
+   "doi": "10.1590/1516-731320260008",
+   "url": "https://www.scielo.br/j/ciedu/a/chbNH8t44WYHkqz4rBLFhND/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 6924
+  },
+  {
+   "id": "pi-0039",
+   "pid": "S2176-97452026000200613",
+   "doi": "10.32635/2176-9745.RBC.2026V72N2.5439",
+   "url": "https://www.scielo.br/j/rbcan/a/4vYh6YV6CvrwRy43NVVRLtJ/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 3419
+  },
+  {
+   "id": "pi-0040",
+   "pid": "S0102-71822026000105009",
+   "doi": "10.1590/1807-0310/2026V38307607",
+   "url": "https://www.scielo.br/j/psoc/a/k3TrPmjnR5VRsPCz7zYPzYs/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5808
+  },
+  {
+   "id": "pi-0041",
+   "pid": "S0103-49792026000102221",
+   "doi": "10.9771/CCRH.V39I0.68996",
+   "url": "https://www.scielo.br/j/ccrh/a/sJxPP5tRYvnJNPyM6XGtfbL/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 9377
+  },
+  {
+   "id": "pi-0042",
+   "pid": "S0102-69092026000100211",
+   "doi": "10.1590/41013/2026",
+   "url": "https://www.scielo.br/j/rbcsoc/a/vR3LNZh6sHyTwqtKJwN5hzd/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 10013
+  },
+  {
+   "id": "pi-0043",
+   "pid": "S1414-81452026000100223",
+   "doi": "10.1590/2177-9465-EAN-2026-0016PT",
+   "url": "https://www.scielo.br/j/ean/a/mPmCYcgj8cfWWDswhzG8JdL/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4786
+  },
+  {
+   "id": "pi-0044",
+   "pid": "S0104-12902025000400608",
+   "doi": "10.1590/S0104-12902025250205PT",
+   "url": "https://www.scielo.br/j/sausoc/a/ZGMFwDjpMdVPmJvXPHg8dBx/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 3858
+  },
+  {
+   "id": "pi-0045",
+   "pid": "S0100-40422026000100647",
+   "doi": "10.21577/0100-4042.20260064",
+   "url": "https://www.scielo.br/j/qn/a/5YTHwy6kWLtqNfrwm3MXnFB/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 6139
+  },
+  {
+   "id": "pi-0046",
+   "pid": "S1413-24782026000100604",
+   "doi": "10.1590/S1413-24782026310001",
+   "url": "https://www.scielo.br/j/rbedu/a/XsQbZcL6q3dm48SNndRT8Ns/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 6707
+  },
+  {
+   "id": "pi-0047",
+   "pid": "S0102-46982026000100247",
+   "doi": "10.1590/0102-4698-55844",
+   "url": "https://www.scielo.br/j/edur/a/Rtq8tRscPQyPcs8Cw8Q5sVm/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 8742
+  },
+  {
+   "id": "pi-0048",
+   "pid": "S1983-36522026000102605",
+   "doi": "10.1590/1983-3652.2026.62945",
+   "url": "https://www.scielo.br/j/tl/a/sYrQnqKHRTsVHgfZrPCYBRB/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 7313
+  },
+  {
+   "id": "pi-0049",
+   "pid": "S1413-73722026000100604",
+   "doi": "10.4025/PSICOLESTUD.V31I1.63736",
+   "url": "https://www.scielo.br/j/pe/a/9YzgYcMXRkbKGZTC3pznKYb/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 7157
+  },
+  {
+   "id": "pi-0050",
+   "pid": "S0103-20032026000100227",
+   "doi": "10.1590/1806-9479.2026.305579",
+   "url": "https://www.scielo.br/j/resr/a/ZPBY8f4J3JkzD5qtKhdrQnm/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 8517
+  },
+  {
+   "id": "pi-0051",
+   "pid": "S2176-91332026000100643",
+   "doi": "10.1590/CE.V31I0.102595PT",
+   "url": "https://www.scielo.br/j/cenf/a/GGGTsSgRjhRzcMMGGvdLzhz/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 3153
+  },
+  {
+   "id": "pi-0052",
+   "pid": "S2317-64312026000101022",
+   "doi": "10.1590/2317-6431-2025-3072PT",
+   "url": "https://www.scielo.br/j/acr/a/cKwQ6QY7XDGvJHzHzTXH89t/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4091
+  },
+  {
+   "id": "pi-0053",
+   "pid": "S1678-765X2026000101810",
+   "doi": "10.20396/RDBCI.V24I00.8682583",
+   "url": "https://www.scielo.br/j/rdbci/a/J4zrgcBQp6q84MhF4Pc3QbL/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 3189
+  },
+  {
+   "id": "pi-0054",
+   "pid": "S1982-45131989000100029",
+   "doi": "10.14393/SN-V1-1989-61557",
+   "url": "https://www.scielo.br/j/sn/a/4J8jTLS36sjMzyNXJBYhQ6t/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 2361
+  },
+  {
+   "id": "pi-0055",
+   "pid": "S1980-85852026000102218",
+   "doi": "10.1590/1980-858508803402018",
+   "url": "https://www.scielo.br/j/remhu/a/mWCZxMbnRSyXJSckvX63JmP/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 6719
+  },
+  {
+   "id": "pi-0056",
+   "pid": "S0066-782X2025001200304",
+   "doi": "10.36660/ABC.20250188",
+   "url": "https://www.scielo.br/j/abc/a/Dqh59rwTVsbDnG49T8x3wds/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 3143
+  },
+  {
+   "id": "pi-0057",
+   "pid": "S1678-765X2018000100056",
+   "doi": "10.20396/RDBCI.V16I1.8649700",
+   "url": "https://www.scielo.br/j/rdbci/a/5JbtCsMwVkpjyZ7VY85s8Nw/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 6588
+  },
+  {
+   "id": "pi-0058",
+   "pid": "S2525-510X2026000101002",
+   "doi": "10.22197/RBDPP.V12I1.1333",
+   "url": "https://www.scielo.br/j/rbdpp/a/nrpDsYKdsWjLxXskTJkB6zs/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4828
+  },
+  {
+   "id": "pi-0059",
+   "pid": "S0102-71822026000101007",
+   "doi": "10.1590/1807-0310/2026V38297469",
+   "url": "https://www.scielo.br/j/psoc/a/wFHT3vRy5fJXBtwsFwLtxhD/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5520
+  },
+  {
+   "id": "pi-0060",
+   "pid": "S0104-71832026000100606",
+   "doi": "10.1590/1806-9983E0740606",
+   "url": "https://www.scielo.br/j/ha/a/NcvvCPWmyfdgCmTLY5nrBWz/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 9164
+  },
+  {
+   "id": "pi-0061",
+   "pid": "S1982-45132001000200017",
+   "doi": "10.14393/SN-V13-2001-29111",
+   "url": "https://www.scielo.br/j/sn/a/GYH9sJXWS5PLdFcmg7hy8LL/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 3768
+  },
+  {
+   "id": "pi-0062",
+   "pid": "S0102-44502026000301002",
+   "doi": "10.1590/1678-460X202642364755",
+   "url": "https://www.scielo.br/j/delta/a/rb5Cm9bf5gfydmsdrdbSKfb/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 6975
+  },
+  {
+   "id": "pi-0063",
+   "pid": "S1806-11172026000100468",
+   "doi": "10.1590/1806-9126-RBEF-2026-0226",
+   "url": "https://www.scielo.br/j/rbef/a/4tyCshF5pSV7FJsXD6ys5Dv/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 13291
+  },
+  {
+   "id": "pi-0064",
+   "pid": "S1982-45131993000100125",
+   "doi": "10.14393/SN-V5-1993-61007",
+   "url": "https://www.scielo.br/j/sn/a/5kWpykzXsqyWsj45sfWvbgf/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 1956
+  },
+  {
+   "id": "pi-0065",
+   "pid": "S0103-65642026000100630",
+   "doi": "10.1590/0103-6564E241861",
+   "url": "https://www.scielo.br/j/pusp/a/j5jpxGXcGm8Lb6yg6dqvSDw/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5625
+  },
+  {
+   "id": "pi-0066",
+   "pid": "S0034-72802026000100621",
+   "doi": "10.37039/1982.8551.20260044",
+   "url": "https://www.scielo.br/j/rbof/a/NsTqJ7XvDPSpPHbhP4V6mCN/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 1593
+  },
+  {
+   "id": "pi-0067",
+   "pid": "S1414-32832026000101004",
+   "doi": "10.1590/INTERFACE.250314",
+   "url": "https://www.scielo.br/j/icse/a/WDwPXggYjHxx9BX7CkXG8GS/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4742
+  },
+  {
+   "id": "pi-0068",
+   "pid": "S0103-11042026001201005",
+   "doi": "10.1590/2358-28982026E311499P",
+   "url": "https://www.scielo.br/j/sdeb/a/Tr4qzdMKnKJG7F49xNVtr5j/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5315
+  },
+  {
+   "id": "pi-0069",
+   "pid": "S1983-36522026000100601",
+   "doi": "10.1590/1983-3652.2025.57811",
+   "url": "https://www.scielo.br/j/tl/a/TPskVggWBtLttz7pk47tC5g/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4145
+  },
+  {
+   "id": "pi-0070",
+   "pid": "S2236-34592026000102201",
+   "doi": "10.1590/2236-3459/155713",
+   "url": "https://www.scielo.br/j/heduc/a/NJzKHNJVZXxXmksC7CcGpSb/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 3695
+  },
+  {
+   "id": "pi-0071",
+   "pid": "S0066-782X2026000900603",
+   "doi": "10.36660/ABC.20250776",
+   "url": "https://www.scielo.br/j/abc/a/4tqtbkdzvY38WD3TgCPBvyK/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4169
+  },
+  {
+   "id": "pi-0072",
+   "pid": "S0101-33002025000300400",
+   "doi": "10.25091/S01013300202500030006",
+   "url": "https://www.scielo.br/j/nec/a/wPxfc4HwGSJShz9yqMWH4vm/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 8727
+  },
+  {
+   "id": "pi-0073",
+   "pid": "S1413-82712025000100229",
+   "doi": "10.1590/1413-8271202530E286000",
+   "url": "https://www.scielo.br/j/pusf/a/XdXDnYpVkwB3RJWdJn4j99t/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5420
+  },
+  {
+   "id": "pi-0074",
+   "pid": "S1983-80422025000100554",
+   "doi": "10.1590/1983-803420253999PT",
+   "url": "https://www.scielo.br/j/bioet/a/vxmSrtLznYDRsDPgXwM5KHr/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5535
+  },
+  {
+   "id": "pi-0075",
+   "pid": "S0366-69132026000100618",
+   "doi": "10.1590/RPQM8915",
+   "url": "https://www.scielo.br/j/ce/a/nY9tFPPVtkhqF9VTWBm3nMG/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 2211
+  },
+  {
+   "id": "pi-0076",
+   "pid": "S0101-66282026000101024",
+   "doi": "10.1590/0101-6628.582",
+   "url": "https://www.scielo.br/j/sssoc/a/D8Nsx9DJX5SN6ckfrRxdPkB/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4505
+  },
+  {
+   "id": "pi-0077",
+   "pid": "S1516-18462000000100047",
+   "doi": "10.1590/1516-1846/200021P0047",
+   "url": "https://www.scielo.br/j/rcefac/a/s7X7CwTtfnvzG9bWrYM6fVr/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 3389
+  },
+  {
+   "id": "pi-0078",
+   "pid": "S2236-89062026000100230",
+   "doi": "10.1590/2236-8906E182025",
+   "url": "https://www.scielo.br/j/hoehnea/a/M4n3HrdjKxHWxZ4wg6xzkGr/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 12432
+  },
+  {
+   "id": "pi-0079",
+   "pid": "S0100-06831996000300387",
+   "doi": "10.36783/18069657RBCS19963005",
+   "url": "https://www.scielo.br/j/rbcs/a/xgktYgdL8FYb5j37kWnbyHK/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 2724
+  },
+  {
+   "id": "pi-0080",
+   "pid": "S0103-11042026001201002",
+   "doi": "10.1590/2358-28982026E311080P",
+   "url": "https://www.scielo.br/j/sdeb/a/CdsH4WfQ7P7rw88bDcWmdYy/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4898
+  },
+  {
+   "id": "pi-0081",
+   "pid": "S1982-61252025000100403",
+   "doi": "10.7784/RBTUR.V19.3269",
+   "url": "https://www.scielo.br/j/rbtur/a/jP7XvRqjjPXLsDVHXBcvNLd/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 7282
+  },
+  {
+   "id": "pi-0082",
+   "pid": "S0103-11042026000201010",
+   "doi": "10.1590/2358-2898202614910788P",
+   "url": "https://www.scielo.br/j/sdeb/a/8vssLhRNc9rGRp6Nm6ZHzqJ/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 3686
+  },
+  {
+   "id": "pi-0083",
+   "pid": "S0103-49792026000102207",
+   "doi": "10.9771/CCRH.V39I0.69432",
+   "url": "https://www.scielo.br/j/ccrh/a/VdRmgbjRB6NMkBjD8Jqr8JN/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 8630
+  },
+  {
+   "id": "pi-0084",
+   "pid": "S2317-17822026000300618",
+   "doi": "10.1590/2317-1782/E20250212PT",
+   "url": "https://www.scielo.br/j/codas/a/C6DbJ9KZSkzNTgy6xG8sPhj/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5382
+  },
+  {
+   "id": "pi-0085",
+   "pid": "S0066-782X2026001000604",
+   "doi": "10.36660/ABC.20260026",
+   "url": "https://www.scielo.br/j/abc/a/JGTYzmpjJKm68wKWqSBbmTR/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 2530
+  },
+  {
+   "id": "pi-0086",
+   "pid": "S1806-67552025000400203",
+   "doi": "10.1590/1806-675520252811033",
+   "url": "https://www.scielo.br/j/nera/a/ZTwtpPvtHwRSP9TGXfnbGfH/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5520
+  },
+  {
+   "id": "pi-0087",
+   "pid": "S2317-99372025000101102",
+   "doi": "10.33871/VORTEX.2025.13.9958",
+   "url": "https://www.scielo.br/j/rv/a/LcqrXzDg3fPZzrQttbhvcXL/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 9793
+  },
+  {
+   "id": "pi-0088",
+   "pid": "S1414-32832026000105001",
+   "doi": "10.1590/INTERFACE.250037",
+   "url": "https://www.scielo.br/j/icse/a/37RZPjFND7xFJVKGBR8DLBP/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 1991
+  },
+  {
+   "id": "pi-0089",
+   "pid": "S1516-18462003000100031",
+   "doi": "10.1590/1516-1846/20035P0031",
+   "url": "https://www.scielo.br/j/rcefac/a/wM9HNxTg8TMbwt3wjMnmMmJ/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4014
+  },
+  {
+   "id": "pi-0090",
+   "pid": "S1413-81232026000103003",
+   "doi": "10.1590/1413-81232026311.00252024",
+   "url": "https://www.scielo.br/j/csc/a/hkwwnzBTdJrFMWrDY594k5z/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 3836
+  },
+  {
+   "id": "pi-0091",
+   "pid": "S1516-73132026000100653",
+   "doi": "10.1590/1516-731320260053",
+   "url": "https://www.scielo.br/j/ciedu/a/6yNTV5BzGf6x5djKRcvRyht/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4426
+  },
+  {
+   "id": "pi-0092",
+   "pid": "S2176-66812026000100205",
+   "doi": "10.24109/2176-6681.RBEP.107.6642",
+   "url": "https://www.scielo.br/j/rbeped/a/QJqctctdRr6xRGfsX746CCS/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 6225
+  },
+  {
+   "id": "pi-0093",
+   "pid": "S0102-311X2026000105052",
+   "doi": "10.1590/0102-311XPT220525",
+   "url": "https://www.scielo.br/j/csp/a/sswyDxSDhj6K9DJXfFbsccc/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4299
+  },
+  {
+   "id": "pi-0094",
+   "pid": "S1982-89182025000100445",
+   "doi": "10.22456/1982-8918.148791",
+   "url": "https://www.scielo.br/j/mov/a/zgn46fhDjfbyyLPnx85w9FN/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5700
+  },
+  {
+   "id": "pi-0095",
+   "pid": "S0103-18132026000100611",
+   "doi": "10.1590/01031813V65020268682850",
+   "url": "https://www.scielo.br/j/tla/a/FH8wdD6HPWmHJcPgDwpq4vz/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5149
+  },
+  {
+   "id": "pi-0096",
+   "pid": "S0102-71822026000105007",
+   "doi": "10.1590/1807-0310/2026V38307532",
+   "url": "https://www.scielo.br/j/psoc/a/CqmgC76Cpgvw7h7WWN5sJdr/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5161
+  },
+  {
+   "id": "pi-0097",
+   "pid": "S1981-81222025000100501",
+   "doi": "10.1590/2178-2547-BGOELDI-2024-0024",
+   "url": "https://www.scielo.br/j/bgoeldi/a/YrnB8qH6mzqcSjrKbn8QPVc/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 7133
+  },
+  {
+   "id": "pi-0098",
+   "pid": "S0104-026X2026000101407",
+   "doi": "10.1590/1806-9584-2026V34N1109437",
+   "url": "https://www.scielo.br/j/ref/a/8JfF7cdRG4ysF5S5L5sHXHy/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 7556
+  },
+  {
+   "id": "pi-0099",
+   "pid": "S1983-80422026000100633",
+   "doi": "10.1590/1983-803420264126PT",
+   "url": "https://www.scielo.br/j/bioet/a/7Q34f9Rm8RCVhjYwFmHY8wM/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 2974
+  },
+  {
+   "id": "pi-0100",
+   "pid": "S2448-35832026000100206",
+   "doi": "10.25053/REDUFOR.V11.E15753",
+   "url": "https://www.scielo.br/j/edufor/a/6yhBdnjQQSGhKZytKHMyXNK/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4167
+  },
+  {
+   "id": "pi-0101",
+   "pid": "S0104-71832026000100609",
+   "doi": "10.1590/1806-9983E0740609",
+   "url": "https://www.scielo.br/j/ha/a/N8X3jvzP86npJTv5TzmFQ8C/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 7551
+  },
+  {
+   "id": "pi-0102",
+   "pid": "S1806-11172026000100437",
+   "doi": "10.1590/1806-9126-RBEF-2025-0547",
+   "url": "https://www.scielo.br/j/rbef/a/NtHCGpfDGbs8wyZ73XYcdry/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 30964
+  },
+  {
+   "id": "pi-0103",
+   "pid": "S1517-97022026000101451",
+   "doi": "10.1590/S1678-4634202652300550POR",
+   "url": "https://www.scielo.br/j/ep/a/xzPhQwdZ5XScpVKMWbPKm6p/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 6085
+  },
+  {
+   "id": "pi-0104",
+   "pid": "S0103-11042026001001001",
+   "doi": "10.1590/2358-28982026E110951P",
+   "url": "https://www.scielo.br/j/sdeb/a/sWnTVnYSRk35Z6RYJVrxHyx/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5614
+  },
+  {
+   "id": "pi-0105",
+   "pid": "S1981-57942026000100602",
+   "doi": "10.1590/1981-5794-E20175",
+   "url": "https://www.scielo.br/j/alfa/a/QJDXK4W8Wqz7D453YZ8dLGx/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 8574
+  },
+  {
+   "id": "pi-0106",
+   "pid": "S2176-97452026000400615",
+   "doi": "10.32635/2176-9745.RBC.2026V72N4.5844",
+   "url": "https://www.scielo.br/j/rbcan/a/ZNXpTBbHw8BQ8TNtYBL7Hnh/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 3471
+  },
+  {
+   "id": "pi-0107",
+   "pid": "S0101-73302026000104215",
+   "doi": "10.1590/ES.310424",
+   "url": "https://www.scielo.br/j/es/a/WQJFKJrP5ByzwvzsjKRcwDt/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5517
+  },
+  {
+   "id": "pi-0108",
+   "pid": "S2236-99962026000300603",
+   "doi": "10.1590/2236-9996.2026-6773567-PT",
+   "url": "https://www.scielo.br/j/cm/a/m3DHLz4M9wrfCYWwjqVrzmy/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 9418
+  },
+  {
+   "id": "pi-0109",
+   "pid": "S1516-18462000000100006",
+   "doi": "10.1590/1516-1846/200021P0006",
+   "url": "https://www.scielo.br/j/rcefac/a/46tVD85fVQhLHZZcJrRy4jd/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 1956
+  },
+  {
+   "id": "pi-0110",
+   "pid": "S1983-21172026000100621",
+   "doi": "10.1590/1983-2117-64375",
+   "url": "https://www.scielo.br/j/epec/a/VzGrkPBx9dnw4ppX6cLwT5J/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 7219
+  },
+  {
+   "id": "pi-0111",
+   "pid": "S0101-73302026000100615",
+   "doi": "10.1590/ES.309984_PT",
+   "url": "https://www.scielo.br/j/es/a/pjSKVbYNV7fsv4ZY49KwVCv/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 8378
+  },
+  {
+   "id": "pi-0112",
+   "pid": "S1413-81232025000900913",
+   "doi": "10.1590/1413-81232025309.06132024",
+   "url": "https://www.scielo.br/j/csc/a/bdSYKL3shxX48sKZkWQYJnm/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5461
+  },
+  {
+   "id": "pi-0113",
+   "pid": "S0100-40422026000101802",
+   "doi": "10.21577/0100-4042.20260005",
+   "url": "https://www.scielo.br/j/qn/a/sLQzTNj4Wy4VLx54HxZNgds/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5799
+  },
+  {
+   "id": "pi-0114",
+   "pid": "S0103-63512026000100601",
+   "doi": "10.1590/0103-6351/8673",
+   "url": "https://www.scielo.br/j/neco/a/Zckbg87YwyLLtLsGL7sKGsr/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 8136
+  },
+  {
+   "id": "pi-0115",
+   "pid": "S0101-73302026000100612",
+   "doi": "10.1590/ES.305814",
+   "url": "https://www.scielo.br/j/es/a/FNMTt3Hh5YPhSYPQHnvBbqy/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 6578
+  },
+  {
+   "id": "pi-0116",
+   "pid": "S1806-67552026000100211",
+   "doi": "10.1590/1806-675520262911269",
+   "url": "https://www.scielo.br/j/nera/a/pLwjvhGFSMKDYkcCc7wbrbn/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 7433
+  },
+  {
+   "id": "pi-0117",
+   "pid": "S1414-98932026000100619",
+   "doi": "10.1590/1982-3703003286601",
+   "url": "https://www.scielo.br/j/pcp/a/drfpyR5SHBYcfbyCrGg7HFj/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 7298
+  },
+  {
+   "id": "pi-0118",
+   "pid": "S2317-17822026000200614",
+   "doi": "10.1590/2317-1782/E20250145PT",
+   "url": "https://www.scielo.br/j/codas/a/N4RDNgLkDzjxNpznyDvPJGD/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4480
+  },
+  {
+   "id": "pi-0119",
+   "pid": "S0102-44502025000300305",
+   "doi": "10.1590/1678-460X202541366117",
+   "url": "https://www.scielo.br/j/delta/a/8qgNf4h63zNQ5yp9rYs9MHs/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5278
+  },
+  {
+   "id": "pi-0120",
+   "pid": "S0100-55022026000300602",
+   "doi": "10.1590/1981-5271V50.3-2025-0339",
+   "url": "https://www.scielo.br/j/rbem/a/gpfMX5KFrdk9Yp4HskJ6cPw/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 2872
+  },
+  {
+   "id": "pi-0121",
+   "pid": "S0103-49792026000102217",
+   "doi": "10.9771/CCRH.V39I0.66908",
+   "url": "https://www.scielo.br/j/ccrh/a/MNYmg9WCrwFYZVVbwKnzvsQ/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 8901
+  },
+  {
+   "id": "pi-0122",
+   "pid": "S0020-38742026000101013",
+   "doi": "10.11606/2316901X.N93.2026.E10791",
+   "url": "https://www.scielo.br/j/rieb/a/BYkMYfnh43dFFdJSTp5vFtF/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 6409
+  },
+  {
+   "id": "pi-0123",
+   "pid": "S1413-81232025000600303",
+   "doi": "10.1590/1413-81232025306.21422024",
+   "url": "https://www.scielo.br/j/csc/a/Sd6kKMChLzW6LLD44bLFHgz/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4147
+  },
+  {
+   "id": "pi-0124",
+   "pid": "S0103-20702026000100201",
+   "doi": "10.11606/0103-2070.TS.2026.243197",
+   "url": "https://www.scielo.br/j/ts/a/dBNwH5CD6ZXSkz3DBcRFgTF/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 8223
+  },
+  {
+   "id": "pi-0125",
+   "pid": "S0100-55022026000500617",
+   "doi": "10.1590/1981-5271V50.SUPL.1-20260172",
+   "url": "https://www.scielo.br/j/rbem/a/XssBTqTryVCyd5j3nWrs4cq/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 3500
+  },
+  {
+   "id": "pi-0126",
+   "pid": "S2357-738X2026000103011",
+   "doi": "10.4000/160DT",
+   "url": "https://www.scielo.br/j/aantropol/a/54LZbRMkjLZMSm7NhV5hffz/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 7770
+  },
+  {
+   "id": "pi-0127",
+   "pid": "S1413-81232026005001818",
+   "doi": "10.1590/1413-8123202631.11262024",
+   "url": "https://www.scielo.br/j/csc/a/dYy3htyzNTHKf6SskTK6b7h/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4215
+  },
+  {
+   "id": "pi-0128",
+   "pid": "S1982-45132004000100081",
+   "doi": "10.14393/SN-V16-2004-9194",
+   "url": "https://www.scielo.br/j/sn/a/HP4xMDk5wZzfT6SqKHhcSrQ/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 8169
+  },
+  {
+   "id": "pi-0129",
+   "pid": "S1983-71512026000100608",
+   "doi": "10.14210/TVA.V28.21871",
+   "url": "https://www.scielo.br/j/tva/a/98sYKdXyHSdhF4szHbQnKwq/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 6733
+  },
+  {
+   "id": "pi-0130",
+   "pid": "S2448-35832026000100237",
+   "doi": "10.25053/REDUFOR.V11.E17024",
+   "url": "https://www.scielo.br/j/edufor/a/PhKX8LwkCsgMWMRDMYgfcnN/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4117
+  },
+  {
+   "id": "pi-0131",
+   "pid": "S1678-53202025000100410",
+   "doi": "10.11606/ISSN.2178-0447.ARS.2025.222980",
+   "url": "https://www.scielo.br/j/ars/a/FvVwKcFQDmTDYZfZ7YfznZF/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5316
+  },
+  {
+   "id": "pi-0132",
+   "pid": "S1516-18462003000100323",
+   "doi": "10.1590/1516-1846/20035P0323",
+   "url": "https://www.scielo.br/j/rcefac/a/r4JYRJbvs8vgv6kWQzKrsMF/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 2308
+  },
+  {
+   "id": "pi-0133",
+   "pid": "S1414-98932026000100635",
+   "doi": "10.1590/1982-3703003285638",
+   "url": "https://www.scielo.br/j/pcp/a/vxjffdgmNVmWR9FgB4H8bqH/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 8245
+  },
+  {
+   "id": "pi-0134",
+   "pid": "S0034-77012026000103406",
+   "doi": "10.11606/1678-9857.RA.221355",
+   "url": "https://www.scielo.br/j/ra/a/cDrPL9FGFcVvNnZ5wqXXRGn/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 7887
+  },
+  {
+   "id": "pi-0135",
+   "pid": "S1809-58442025000100904",
+   "doi": "10.1590/1809-58442025124",
+   "url": "https://www.scielo.br/j/interc/a/BdkFFwkFVCFfdqNwQhdhpGh/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4067
+  },
+  {
+   "id": "pi-0136",
+   "pid": "S1809-58442026000100217",
+   "doi": "10.1590/1809-58442026119PT",
+   "url": "https://www.scielo.br/j/interc/a/K53q3pVQmXqhqjCX45LZJ6K/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4207
+  },
+  {
+   "id": "pi-0137",
+   "pid": "S0103-73312026000101817",
+   "doi": "10.1590/S0103-733120263601525PT",
+   "url": "https://www.scielo.br/j/physis/a/FpGVHhYQkW3k4fFwwx57kxy/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5874
+  },
+  {
+   "id": "pi-0138",
+   "pid": "S0104-44782026000101804",
+   "doi": "10.1590/1678-98732434E013",
+   "url": "https://www.scielo.br/j/rsocp/a/6qfbypHKcN5wrwgNGYb9xxq/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4445
+  },
+  {
+   "id": "pi-0139",
+   "pid": "S0102-46982026000100224",
+   "doi": "10.1590/0102-469849268",
+   "url": "https://www.scielo.br/j/edur/a/74TjcKrNKfptzpb4CVpQFQj/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 8370
+  },
+  {
+   "id": "pi-0140",
+   "pid": "S1677-54492026000102202",
+   "doi": "10.1590/1677-5449.202600221",
+   "url": "https://www.scielo.br/j/jvb/a/gFjSLzVwBKFkGSt4M6TDTxB/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 1603
+  },
+  {
+   "id": "pi-0141",
+   "pid": "S0104-06182026000300205",
+   "doi": "10.1590/1982-3533.2026V35N3.291796",
+   "url": "https://www.scielo.br/j/ecos/a/JDQbggyZK9d3gC3JcCk6Zgj/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 10864
+  },
+  {
+   "id": "pi-0142",
+   "pid": "S1415-47142026000101001",
+   "doi": "10.1590/1415-4714.E2507068",
+   "url": "https://www.scielo.br/j/rlpf/a/48QPk4vSYYVDjcQYwyV6gHJ/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 7257
+  },
+  {
+   "id": "pi-0143",
+   "pid": "S1413-81232026002001807",
+   "doi": "10.1590/1413-812320263110.11252024",
+   "url": "https://www.scielo.br/j/csc/a/NnTjq5s5GD5d33QkHhpW4cP/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 2391
+  },
+  {
+   "id": "pi-0144",
+   "pid": "S0103-11042026001100603",
+   "doi": "10.1590/2358-28982026E210715P",
+   "url": "https://www.scielo.br/j/sdeb/a/9FDjxywRDr7F8MXtYpz44tR/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 7801
+  },
+  {
+   "id": "pi-0145",
+   "pid": "S1982-45132000000100081",
+   "doi": "10.14393/SN-V12-2000-28496",
+   "url": "https://www.scielo.br/j/sn/a/4Dwf8PnqfWj7sy54vcyTGVJ/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 6032
+  },
+  {
+   "id": "pi-0146",
+   "pid": "S0102-01882025000300303",
+   "doi": "10.1590/1806-93472025V45N100-05",
+   "url": "https://www.scielo.br/j/rbh/a/RqBs6GL7H7cDXnWwkFnwbyD/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 7584
+  },
+  {
+   "id": "pi-0147",
+   "pid": "S1413-81232026000301805",
+   "doi": "10.1590/1413-81232026313.04892024",
+   "url": "https://www.scielo.br/j/csc/a/P6HWC9Zs9RDKxyyCzDJSybK/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4594
+  },
+  {
+   "id": "pi-0148",
+   "pid": "S2176-45732026000301006",
+   "doi": "10.1590/2176-4573P70066",
+   "url": "https://www.scielo.br/j/bak/a/XCDzkBwXJMJqcpF3xR8vhjN/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5149
+  },
+  {
+   "id": "pi-0149",
+   "pid": "S0100-55022026000100617",
+   "doi": "10.1590/1981-5271V50.1-2025-0262",
+   "url": "https://www.scielo.br/j/rbem/a/zTbDxL4zTPJZZ8Pg3XDwhxg/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4000
+  },
+  {
+   "id": "pi-0150",
+   "pid": "S2448-35832025000100232",
+   "doi": "10.25053/REDUFOR.V10.E15476",
+   "url": "https://www.scielo.br/j/edufor/a/DSS5mgBnWK8bPGGbqFg8vrN/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 3519
+  },
+  {
+   "id": "pi-0151",
+   "pid": "S1982-45131995000100091",
+   "doi": "10.14393/SN-V7-1995-61117",
+   "url": "https://www.scielo.br/j/sn/a/gQNctNXWbBbmhH5v8p7GRqP/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 3266
+  },
+  {
+   "id": "pi-0152",
+   "pid": "S1982-45132001000200027",
+   "doi": "10.14393/SN-V13-2001-29446",
+   "url": "https://www.scielo.br/j/sn/a/ttWLm4py97YwdpCLVJdJhpm/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 1949
+  },
+  {
+   "id": "pi-0153",
+   "pid": "S0103-11042026001102203",
+   "doi": "10.1590/2358-28982026E210836P",
+   "url": "https://www.scielo.br/j/sdeb/a/3JrnNkYpFHRgKc3nLFc99JC/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 6025
+  },
+  {
+   "id": "pi-0154",
+   "pid": "S1983-51752026000100610",
+   "doi": "10.1055/S-0046-1816563",
+   "url": "https://www.scielo.br/j/rbcp/a/rJv93xmwMyXDLdyNKPLVwSG/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 1878
+  },
+  {
+   "id": "pi-0155",
+   "pid": "S1413-81232026000601810",
+   "doi": "10.1590/1413-81232026316.05332026",
+   "url": "https://www.scielo.br/j/csc/a/xh96LJs7yKh85V769CmBTzr/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4683
+  },
+  {
+   "id": "pi-0156",
+   "pid": "S2358-41142025000100515",
+   "doi": "10.22409/GRAGOATA.V30I66.64443.PT",
+   "url": "https://www.scielo.br/j/gragoata/a/kTkLfzsMhfxqZx8hm8Ktphd/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 7433
+  },
+  {
+   "id": "pi-0157",
+   "pid": "S1983-80422025000100538",
+   "doi": "10.1590/1983-803420253830PT",
+   "url": "https://www.scielo.br/j/bioet/a/cwP7KRMbzkvMGbFnHgWqxdx/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5300
+  },
+  {
+   "id": "pi-0158",
+   "pid": "S0100-55022026000500619",
+   "doi": "10.1590/1981-5271V50.SUPL.1-20260215",
+   "url": "https://www.scielo.br/j/rbem/a/n6FNSTPKzYj4wPRc9yqJYyJ/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 3941
+  },
+  {
+   "id": "pi-0159",
+   "pid": "S0101-73302026000102206",
+   "doi": "10.1590/ES.305130",
+   "url": "https://www.scielo.br/j/es/a/nTsJtBRvBxySZvGtVjFBjjd/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 7706
+  },
+  {
+   "id": "pi-0160",
+   "pid": "S2317-16342024000101010",
+   "doi": "10.12820/RBAFS.29E0353",
+   "url": "https://www.scielo.br/j/rbafs/a/3yRBjB5G7KYCC7x4skqFDMj/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 2536
+  },
+  {
+   "id": "pi-0161",
+   "pid": "S2236-99962026000300615",
+   "doi": "10.1590/2236-9996.2026-6765468-PT",
+   "url": "https://www.scielo.br/j/cm/a/jDXkryMLxBRYxt4ssGzPR8g/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 7735
+  },
+  {
+   "id": "pi-0162",
+   "pid": "S1679-39512026000102202",
+   "doi": "10.1590/1679-395120240191",
+   "url": "https://www.scielo.br/j/cebape/a/LF6tYGBJ95GkwfZzykWtLny/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 7929
+  },
+  {
+   "id": "pi-0163",
+   "pid": "S1415-47142026000100627",
+   "doi": "10.1590/1415-4714.E2512125",
+   "url": "https://www.scielo.br/j/rlpf/a/BcmYVVPdYYdp7gx7FvRWkZp/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 6476
+  },
+  {
+   "id": "pi-0164",
+   "pid": "S1808-52452026000100603",
+   "doi": "10.1590/1808-5245.32.145326",
+   "url": "https://www.scielo.br/j/emquestao/a/pkTBdRqqC94sHmSqgLHWbFg/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4733
+  },
+  {
+   "id": "pi-0165",
+   "pid": "S2176-97452026000201401",
+   "doi": "10.32635/2176-9745.RBC.2026V72N2.5566",
+   "url": "https://www.scielo.br/j/rbcan/a/BjfLzRHWHf5Z9L6XdGGSFbQ/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 1429
+  },
+  {
+   "id": "pi-0166",
+   "pid": "S1678-765X2026000101011",
+   "doi": "10.20396/RDBCI.V24I00.8679700",
+   "url": "https://www.scielo.br/j/rdbci/a/jVckQmhPQDWfZR36gZL54sj/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 3645
+  },
+  {
+   "id": "pi-0167",
+   "pid": "S1413-81232026002101802",
+   "doi": "10.1590/1413-812320263111.17392024",
+   "url": "https://www.scielo.br/j/csc/a/n4zMw37Y5ytSgxykbcnvJ4N/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4316
+  },
+  {
+   "id": "pi-0168",
+   "pid": "S1413-24782026000100640",
+   "doi": "10.1590/S1413-24782026310064",
+   "url": "https://www.scielo.br/j/rbedu/a/fgBv4nv8SKBhjf9QWhPnyMt/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 7728
+  },
+  {
+   "id": "pi-0169",
+   "pid": "S0103-21862025000100608",
+   "doi": "10.1590/S2178-149420250409",
+   "url": "https://www.scielo.br/j/eh/a/bkc67gLnSTY7ymFLFgx45XK/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4519
+  },
+  {
+   "id": "pi-0170",
+   "pid": "S0102-69922026000100607",
+   "doi": "10.1590/S0102-6992-20264101E62726",
+   "url": "https://www.scielo.br/j/se/a/5bXp96v89zWg4VcXLZzWrRq/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 8017
+  },
+  {
+   "id": "pi-0171",
+   "pid": "S2176-87572026000201004",
+   "doi": "10.20911/21768757V58N2E06415/2026",
+   "url": "https://www.scielo.br/j/pteo/a/JFXhGns636syJjvj87NCbNt/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 6381
+  },
+  {
+   "id": "pi-0172",
+   "pid": "S2176-66812025000100230",
+   "doi": "10.24109/2176-6681.RBEP.106.6557",
+   "url": "https://www.scielo.br/j/rbeped/a/5xsJ3wgQvCbYk5rySrBxPnj/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 7521
+  },
+  {
+   "id": "pi-0173",
+   "pid": "S0066-782X2025001000306",
+   "doi": "10.36660/ABC.20250151",
+   "url": "https://www.scielo.br/j/abc/a/cvZQBHZvVVNtxCHSZt8b4wy/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 2920
+  },
+  {
+   "id": "pi-0174",
+   "pid": "S2236-57102026000200207",
+   "doi": "10.12660/CGPC.V31.N2.91229",
+   "url": "https://www.scielo.br/j/cgpc/a/S9GWhBhzS9VDzbQqjKrC7Wp/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 6078
+  },
+  {
+   "id": "pi-0175",
+   "pid": "S0100-06831996000100151",
+   "doi": "10.36783/18069657RBCS19961019",
+   "url": "https://www.scielo.br/j/rbcs/a/BJRh3XfcJNNxnqkxvnHNRvg/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 2898
+  },
+  {
+   "id": "pi-0176",
+   "pid": "S0102-44502025000300303",
+   "doi": "10.1590/1678-460X202541366518",
+   "url": "https://www.scielo.br/j/delta/a/QtLWxDqF8WRgMjdrYRbkncK/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5659
+  },
+  {
+   "id": "pi-0177",
+   "pid": "S1808-24322026000100603",
+   "doi": "10.1590/2317-6172202609",
+   "url": "https://www.scielo.br/j/rdgv/a/w6NnsSwMntGGXRn3FVc4BGs/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 5081
+  },
+  {
+   "id": "pi-0178",
+   "pid": "S0101-47142026000101010",
+   "doi": "10.11606/1982-02672026V34E26",
+   "url": "https://www.scielo.br/j/anaismp/a/mFvJw7Wc3DyfqVTgRKRGTfS/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 9101
+  },
+  {
+   "id": "pi-0179",
+   "pid": "S2448-35832025000100238",
+   "doi": "10.25053/REDUFOR.V10.E15342",
+   "url": "https://www.scielo.br/j/edufor/a/TwRjGqncQCkfZ69733XgtWS/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 4517
+  },
+  {
+   "id": "pi-0180",
+   "pid": "S0104-83332026000101407",
+   "doi": "10.1590/18094449202600760010",
+   "url": "https://www.scielo.br/j/cpa/a/TGgp7yGNvqY7zJPfnKSLV8m/?lang=pt",
+   "license": "CC-BY-4.0",
+   "words": 6161
+  }
+ ]
+}

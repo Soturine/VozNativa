@@ -11,7 +11,7 @@ A tabela sai dos manifestos, por `python scripts/corpora_table.py`, e um teste r
 <!-- corpora:start -->
 | Fonte | Tipo de texto | Variedade | Textos | Palavras | Ano dos textos | Licença |
 |---|---|---|---:|---:|---|---|
-| [SciELO Brasil](https://www.scielo.br) | artigo científico | Brasil, com alguns autores de Portugal | 2.444 | 4.650.279 | 1982 a 2026 | CC BY 4.0 |
+| [SciELO Brasil](https://www.scielo.br) | artigo científico | Brasil, com alguns autores de Portugal | 2.804 | 6.746.211 | 1982 a 2026 | CC BY 4.0 |
 | [Global Voices em Português](https://pt.globalvoices.org) | reportagem, muitas traduzidas | Brasil e Portugal | 2.293 | 2.075.513 | 2007 a 2026 | CC BY 3.0 |
 | [Wikinotícias](https://pt.wikinews.org) | notícia | Brasil | 5.886 | 1.607.453 | sem ano no manifesto | CC BY 4.0 |
 | [Câmara dos Deputados](https://dadosabertos.camara.leg.br) | discurso de plenário | Brasil, vários estados | 1.072 | 511.472 | 2022 a 2026 | domínio público, citando a fonte |

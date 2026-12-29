@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.93.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.93/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Fixed
+- Fewer false warnings in scientific articles: speech of an interviewee followed by who said it, quotations of old books, "as" and "os" used as pronouns, "as diferenças entre eles serão ressaltadas", an acronym explained in two languages.
+- "Devido as" before an infinitive clause is a suggestion now, not an automatic fix.
+
+### Added
+- A page with every set of texts the program was measured on, with licences and gaps (`docs/evaluation/CORPORA.md`).
+
+### Measured
+- Scientific articles, second reading: 33 of 238 warnings were false (13.9%); 0.92 had 43 of 249 on the same articles. **The 8% limit failed twice**, so no rate is promised.
+- Text nobody revised (a forum): 4 of the 300 warnings that were read were false (1.3%).
+- Same speed as 0.92.
+
 ## 0.92.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.92/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

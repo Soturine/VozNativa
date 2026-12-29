@@ -50,7 +50,7 @@ _NOT_ASKING = re.compile(r"(?<![\w-])(?:(?:pela|na|à|a)\s+frente|(?:[dn]?o|ao|d
                          # "como no ano anterior a sede mudou"; "receberam de volta a indiferença do rei"; "vê como equivalentes a fala e a escrita"
                          r"[dn]?[oa]\s+(?:ano|mês|dia|século|noite|semana|década|temporada)\s+anterior|(?:receb|coloc|pe[dç]|quer|quis|ped|pega|peg|dev|traz|trou|obt|ganh|compr)\w*\s+(?:\w+\s+)?de\s+volta|como\s+(?:equivalentes?|semelhantes?|iguais)|"
                          # v0.76: "adotou como referência a média do ano"; "caso contrário a candidatura cai"
-                         r"(?:adot|tom|us|utiliz|escolh|eleg|consider|colo[cq]|te(?:r|m|ve|ndo)|tê[mn]|tinha|tiver)\w*(?:-se)?\s+(?:\w+\s+)?como\s+(?:[^\W\d_]+\s+de\s+)?[^\W\d_]+|com\s+[^\W\d_]+\s+e\s+respeito|(?:caso|pelo|ao|do)\s+contrário)$", re.I)
+                         r"(?:adot|tom|us|utiliz|escolh|eleg|consider|colo[cq]|receb|apont|apresent|indic|mencion|te(?:r|m|ve|ndo)|tê[mn]|tinha|tiver)\w*(?:-se)?\s+(?:\w+\s+)?como\s+(?:[^\W\d_]+\s+de\s+)?[^\W\d_]+|com\s+[^\W\d_]+\s+e\s+respeito|(?:caso|pelo|ao|do)\s+contrário)$", re.I)
 _REFERS = re.compile(r"(?<![\w-])(?:se|me|nos)\s+(?:\w+\s+)?$", re.I)                                      # "que se refere a"; "os estudos referem a latência" reports it
 _AS_MUCH = re.compile(r"(?<![\w-])(?:tão|tant[oa]s?)\b", re.I)
 
