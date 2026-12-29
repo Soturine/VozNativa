@@ -33,7 +33,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | N65 | P1 | descuidos de quem escreve como fala | DONE: 761 de 1.036 casos apontados em texto novo, contra 372; 298 de 301 achados lidos certos | [AUDIT.md](AUDIT.md) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #212 8/8; PR #89; merge `b57cdd4`; tag e pre-release `v0.90.0rc1` |
 | N63 | P1 | "nao", "voce" e "codigo" passavam sem aviso perto de palavra estrangeira | DONE: 10.105 de 10.981 vistos no fórum, contra 9.194 | [AUDIT.md](../v0.89/AUDIT.md) |
 | N64 | P2 | "Eu ja usei o z-index": o acento que falta depois de palavra com maiúscula ainda passa (132 de 876) | READY | [AUDIT.md](../v0.89/AUDIT.md#limites) |
 | N60 | P1 | descuidos de quem escreve com pressa | DONE: 804 de 1.044 casos apontados em texto novo, contra 203; 162 de 164 achados lidos certos | [AUDIT.md](../v0.88/AUDIT.md) |
@@ -91,3 +91,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 29/12/2026: primeira conferência: "em baixo" reprovou por textos de Portugal; os outros tipos passaram.
 - 29/12/2026: segunda conferência: "em baixo" passou, 38 de 38.
 - 29/12/2026: CI manual [#212](https://github.com/Soturine/VozNativa/actions/runs/52491481264) sobre `0b8d7a2`: 8 de 8. Suíte local: 2.567 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #89 integrado em `b57cdd4`; tag e pre-release `v0.90.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.91 continua em `evolution/v0.91`.
