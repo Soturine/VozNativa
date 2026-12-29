@@ -82,3 +82,7 @@ O ganho depende do documento. Em texto quase sem formatação ele é pequeno.
 | trocar dez palavras seguidas | 284 (28%) | 0 |
 
 Toda recusa foi por atravessar dois formatos. Nesses casos a frase fica como estava, e o relatório diz qual.
+
+### Com o agente
+
+Duas sessões, só para ver se o texto novo da Skill basta. O capítulo foi inventado: itálico, nota, duas citações e bibliografia do Zotero, com 10 descuidos. Nas duas, o agente corrigiu os 10, entregou um arquivo novo que passa na conferência e deixou as citações como estavam. O título com descuido na bibliografia automática ficou no lugar, e a pessoa foi avisada para corrigir na fonte. Duas sessões não medem taxa.
