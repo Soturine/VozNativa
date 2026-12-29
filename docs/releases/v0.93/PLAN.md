@@ -41,3 +41,13 @@ Os textos são os 180 artigos do sorteio `eighth` de `scripts/v071_build_publish
 6. A suíte inteira passa, e nada passa a ser corrigido sozinho.
 
 Se o critério 1, 2 ou 3 reprovar, há **uma** segunda tentativa, com os 180 artigos do sorteio `ninth`, depois de corrigidas as causas. Vale o número da segunda, e o da primeira fica escrito ao lado. Se reprovar de novo, os documentos dizem o número medido e a versão não promete nada.
+
+## Segunda medida: texto sem revisão
+
+Os números de avisos falsos vêm todos de texto publicado, que alguém já revisou. Falta saber quanto o programa erra em **texto que ninguém revisou**, que é o que as pessoas de fato colam nele.
+
+**Método, escrito antes de sortear.** Passo o `diagnose` desta versão em 40.000 parágrafos do Stack Overflow em português, 10.000 de cada uma das quatro partes, sorteados com a semente 93. Dos avisos que saem, sorteio 300 com a mesma semente e leio todos, com a mesma regra de leitura da conferência. Os números vão por tipo.
+
+**Não há limite a passar**: é a primeira vez que isso é medido. O número vai para a documentação como sair. As causas que eu corrigir depois não mudam o número.
+
+Ressalva: as regras de escrita apressada (v0.87 a v0.92) foram feitas olhando partes desse mesmo fórum. O número pode ser melhor do que seria noutro tipo de rascunho.
