@@ -509,7 +509,8 @@ def _rewrite_docx(args):
     """``rewrite FILE.docx --docx-out NEW.docx`` (v0.9 CP5): the editable paragraphs
     go through the long-form engine as blocks (headings as context), and the
     rewritten text is applied to a new file only if every block came back;
-    protected paragraphs never reach the model. The original is never written."""
+    closed paragraphs never reach the model. A new text that does not fit around the citation fields, links and formats of its
+    paragraph is left out, and ``kept_original`` says which (v0.99). The original is never written."""
     import tempfile
 
     from . import docx
@@ -532,6 +533,11 @@ def _rewrite_docx(args):
     if result.get("outcome") in ("accepted", "needs_judgment", "needs_review") and result["text"] != text:
         try:
             edits = docx.from_text(ir, ids, result["text"])
+            edits, kept = docx.fitting(source, edits)
+            if kept:
+                report["kept_original"] = kept
+            if not edits:
+                raise docx.DocxError("no new text fits around the formatting, fields and links of its paragraph")
             written = docx.apply(source, edits, args.docx_out)
             report.update(applied=True, output=written["output"], edited=written["edited"],
                           check=docx.check(source, args.docx_out, allowed=written["edited"]))
@@ -959,12 +965,12 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("docx", help="Word documents: extract the editable paragraphs, apply edits to a new copy, "
                                     "check a copy against its original (the original is never written)")
     ds = p.add_subparsers(dest="docx_command", required=True)
-    q = ds.add_parser("extract", help="intermediate representation: paragraphs, types, editable or protected (why)")
+    q = ds.add_parser("extract", help="intermediate representation: paragraphs, types, editable, open to a correction in place, or protected (why)")
     q.add_argument("file")
     q.add_argument("--out", help="write the JSON here instead of printing it")
     q.add_argument("--other-parts", action="store_true",
                    help="also read (never edit) the text of headers, footers, notes and comments")
-    q = ds.add_parser("apply", help="write a NEW file with the edited paragraphs; protected ones are refused")
+    q = ds.add_parser("apply", help="write a NEW file with the edited paragraphs; a change to a protected piece is refused")
     q.add_argument("file")
     q.add_argument("edits", help='JSON {"p3": "new text", ...} or an edited extract')
     q.add_argument("--out", required=True, help="new .docx (must not be the original nor exist)")

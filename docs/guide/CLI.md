@@ -569,9 +569,10 @@ usage: voznativa docx [-h] {extract,apply,check} ...
 
 positional arguments:
   {extract,apply,check}
-    extract             intermediate representation: paragraphs, types, editable or protected
-                        (why)
-    apply               write a NEW file with the edited paragraphs; protected ones are refused
+    extract             intermediate representation: paragraphs, types, editable, open to a
+                        correction in place, or protected (why)
+    apply               write a NEW file with the edited paragraphs; a change to a protected piece
+                        is refused
     check               integrity of a copy: parts, bytes outside document.xml, protected
                         paragraphs
 

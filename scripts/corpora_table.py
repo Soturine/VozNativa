@@ -22,6 +22,7 @@ KNOWN = {
     "wikinoticias": ("[Wikinotícias](https://pt.wikinews.org)", "notícia", "Brasil"),
     "camara-dos-deputados": ("[Câmara dos Deputados](https://dadosabertos.camara.leg.br)", "discurso de plenário", "Brasil, vários estados"),
     "wikisource-pt": ("[Wikisource](https://pt.wikisource.org)", "livro, carta, discurso e lei antigos", "Brasil e Portugal"),
+    "zenodo-docx-por": ("[Zenodo](https://zenodo.org), em Word", "documento acadêmico", "autores de vários países, sem separar"),
     "wikipedia-pt": ("[Wikipédia](https://pt.wikipedia.org)", "verbete com citação estrangeira", "Brasil e Portugal"),
 }
 WIKISOURCE = "obra em domínio público, transcrição CC BY-SA 4.0"

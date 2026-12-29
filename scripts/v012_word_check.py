@@ -30,6 +30,7 @@ NEW_TEXT = "A compra do regador foi aprovada por todos os presentes."
 
 PS_HEAD = r"""
 $ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding $false
 $m = [Type]::Missing
 $out = @{}
 $w = $null
@@ -99,7 +100,7 @@ def sha(path: Path) -> str:
 def powershell(script: str, env: dict) -> dict:
     try:
         done = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", script],
-                              env=dict(os.environ, **env), capture_output=True, text=True, timeout=240)
+                              env=dict(os.environ, **env), capture_output=True, text=True, encoding="utf-8", timeout=240)
         lines = done.stdout.strip().splitlines()
         return json.loads(lines[-1]) if lines else {"word_error": (done.stderr.strip().splitlines() or ["?"])[-1]}
     except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError) as error:

@@ -53,6 +53,11 @@ Integral round (CP3): ``extract(other_parts=True)`` also reads, never edits,
 the text of headers, footers, notes, comments and building blocks into
 ``other_parts`` (no comment author), and counts those parts as read only. An
 edited extract that changes them is refused by the CLI.
+
+v0.99 (``docx_inplace``): a protected paragraph with ``in_place: true`` takes a
+correction too. Its formatting, notes, links and citation fields stay as they
+are, byte by byte; ``fixed`` lists the text that no change may touch, and a
+change that would mix two formats is refused.
 """
 from __future__ import annotations
 
@@ -64,6 +69,8 @@ import zipfile
 from pathlib import Path
 from xml.etree import ElementTree
 from xml.sax.saxutils import escape, unescape
+
+from . import docx_inplace
 
 SCHEMA_VERSION = 1
 DOCUMENT = "word/document.xml"
@@ -303,7 +310,7 @@ def _paragraph_spans(xml: str) -> list[dict]:
         if selfclosing:
             if tag == "w:p" and not any(t == "w:p" for t, _ in stack):
                 spans.append({"start": m.start(), "end": m.end(), "in_table": any(t == "w:tbl" for t, _ in stack),
-                              "nested": False, "data_bound": _data_bound(xml, stack)})
+                              "nested": False, "restored": _data_bound(xml, stack)})
             continue
         if not closing:
             stack.append((tag, m.start()))
@@ -317,19 +324,35 @@ def _paragraph_spans(xml: str) -> list[dict]:
             inner = xml[start:m.end()]
             spans.append({"start": start, "end": m.end(), "in_table": any(t == "w:tbl" for t, _ in stack),
                           "nested": inner.count("<w:p ") + inner.count("<w:p>") > 1,
-                          "data_bound": _data_bound(xml, stack)})
+                          "restored": _data_bound(xml, stack)})
+    inside = _long_fields(xml)
+    for s in spans:
+        if any(a < s["start"] < b for a, b in inside):
+            s["restored"] = "text made by a field"
     return sorted(spans, key=lambda s: s["start"])
 
 
-def _data_bound(xml: str, stack: list) -> bool:
-    """Inside a content control whose properties bind it to custom XML (``w:dataBinding``): Word can restore
+def _long_fields(xml: str) -> list[tuple[int, int]]:
+    """Where each outermost field begins and ends. A table of contents or the reference list of Zotero is one field over many paragraphs, and those in the
+    middle carry no mark of it: Word or the reference manager writes them again, and a correction there would be lost (v0.99)."""
+    out, open_at = [], []
+    for m in re.finditer(r'<w:fldChar\b[^>]*?w:fldCharType="(begin|end)"', xml):
+        if m[1] == "begin":
+            open_at.append(m.start())
+        elif open_at:
+            out.append((open_at.pop(), m.start()))
+    return out
+
+
+def _data_bound(xml: str, stack: list) -> str:
+    """Why, when inside a content control whose properties bind it to custom XML (``w:dataBinding``): Word can restore
     the bound value when the file opens, so an edit there could be silently undone (integral round, DOCX audit)."""
     for tag, start in stack:
         if tag == "w:sdt":
             props = re.match(r"<w:sdt(?:\s[^>]*)?>\s*<w:sdtPr>(.*?)</w:sdtPr>", xml[start:start + 20000], re.S)
             if props and "<w:dataBinding" in props.group(1):
-                return True
-    return False
+                return "data-bound content control"
+    return ""
 
 
 def _analyse(xml_p: str) -> dict:
@@ -426,13 +449,15 @@ def extract(path: str | Path, other_parts: bool = False) -> dict:
         reasons = list(info["reasons"])
         if span["nested"]:
             reasons.append("nested paragraphs")
-        if span.get("data_bound"):
-            reasons.append("data-bound content control")
+        if span["restored"]:
+            reasons.append(span["restored"])
         kind = ("table_cell" if span["in_table"] else
                 "heading" if info["style"] and _HEADING.match(info["style"]) else
                 "list_item" if info["numbered"] else "paragraph")
+        found = _open_pieces(xml_p, info, span) if reasons else None
         elements.append({"id": f"p{n}", "type": kind, "style": info["style"], "text": info["text"],
                          "editable": not reasons, "protected_reasons": sorted(set(reasons)),
+                         **({"in_place": True, "fixed": docx_inplace.fixed_text(found)} if found else {}),
                          "sha256": _sha(xml_p)})
     coverage, risks = _package_report(path, xml)
     extra = {}
@@ -447,7 +472,17 @@ def extract(path: str | Path, other_parts: bool = False) -> dict:
             "untouched_parts": sorted(n for n in names if n != DOCUMENT),
             "elements": elements,
             "summary": {"paragraphs": len(elements), "editable": sum(e["editable"] for e in elements),
+                        "in_place": sum(e.get("in_place", False) for e in elements),
                         "protected": sum(not e["editable"] for e in elements)}}
+
+
+def _open_pieces(xml_p: str, info: dict, span: dict) -> list[dict] | None:
+    """The pieces of a protected paragraph that takes a correction in place, or ``None``."""
+    if span["nested"] or span["restored"] or not info["text"].strip():
+        return None
+    found = docx_inplace.pieces(xml_p)
+    ok = found and "".join(p["text"] for p in found) == info["text"] and any(p["open"] and p["text"].strip() for p in found)
+    return found if ok else None
 
 
 def _new_paragraph(xml_p: str, info: dict, text: str) -> str:
@@ -483,8 +518,15 @@ def apply(source: str | Path, edits: dict[str, str], output: str | Path, overwri
         span = by_id[pid]
         xml_p = xml[span["start"]:span["end"]]
         info = _analyse(xml_p)
-        if info["reasons"] or span["nested"] or span.get("data_bound"):
-            why = info["reasons"] or (["nested paragraphs"] if span["nested"] else ["data-bound content control"])
+        if info["reasons"] and _open_pieces(xml_p, info, span):
+            if text != info["text"]:
+                try:
+                    replaced.append((span["start"], span["end"], docx_inplace.edit(xml_p, text), pid))
+                except docx_inplace.InPlaceError as error:
+                    raise DocxError(f"{pid}: {error}") from None
+            continue
+        if info["reasons"] or span["nested"] or span["restored"]:
+            why = info["reasons"] or (["nested paragraphs"] if span["nested"] else [span["restored"]])
             raise DocxError(f"{pid} is protected ({', '.join(why)})")
         if text != info["text"]:
             replaced.append((span["start"], span["end"], _new_paragraph(xml_p, info, text), pid))
@@ -557,10 +599,14 @@ def check(original: str | Path, candidate: str | Path, allowed: list[str] | None
         changed.append(pid)
         source_info = _analyse(pa)
         candidate_info = _analyse(pb)
-        if source_info["reasons"] or sa["nested"]:
+        in_place = bool(source_info["reasons"] and _open_pieces(pa, source_info, sa))
+        if (source_info["reasons"] or sa["nested"] or sa["restored"]) and not in_place:
             problems.append(f"{pid} was protected and changed")
         elif allowed is not None and pid not in allowed:
             problems.append(f"{pid} changed without being listed")
+        elif in_place:
+            if docx_inplace.skeleton(pa) != docx_inplace.skeleton(pb):
+                problems.append(f"{pid} formatting, field, link or note changed")
         elif (candidate_info["reasons"] or sb["nested"]
               or _PARAGRAPH_OPEN.match(pa).group(0) != _PARAGRAPH_OPEN.match(pb).group(0)
               or any(source_info[key] != candidate_info[key] for key in ("p_pr", "first_rpr"))):
@@ -581,8 +627,26 @@ def check(original: str | Path, candidate: str | Path, allowed: list[str] | None
             "note": "content compared part by part; the ZIP container itself is rewritten (timestamps, compression)"}
 
 
+def fitting(source: str | Path, edits: dict[str, str]) -> tuple[dict[str, str], list[dict]]:
+    """The edits that can be written, and those that cannot, with the reason (v0.99). ``apply`` refuses the whole set for one
+    that does not fit; a rewrite of a whole document keeps those paragraphs as they were and says which."""
+    xml, _ = _read_document(Path(source))
+    spans, fit, kept = _paragraph_spans(xml), {}, []
+    for pid, text in edits.items():
+        span = spans[int(pid[1:])]
+        xml_p = xml[span["start"]:span["end"]]
+        info = _analyse(xml_p)
+        try:
+            if info["reasons"] and _open_pieces(xml_p, info, span):
+                docx_inplace.edit(xml_p, text)
+            fit[pid] = text
+        except docx_inplace.InPlaceError as error:
+            kept.append({"id": pid, "reason": str(error)})
+    return fit, kept
+
+
 def to_text(ir: dict) -> tuple[str, list[str]]:
-    """Text for the long-form engine: editable paragraphs and list items as blocks,
+    """Text for the long-form engine: editable paragraphs and list items as blocks (v0.99: also those that take a correction in place),
     headings as '## ' lines for context (their changes are never applied). Returns
     the text and the element id of each block, in order."""
     blocks, ids = [], []
@@ -590,7 +654,7 @@ def to_text(ir: dict) -> tuple[str, list[str]]:
         if e["type"] == "heading" and e["text"].strip():
             blocks.append("## " + " ".join(e["text"].split()))
             ids.append("#" + e["id"])
-        elif e["editable"] and e["type"] in ("paragraph", "list_item"):
+        elif (e["editable"] or e.get("in_place")) and e["type"] in ("paragraph", "list_item"):
             blocks.append(" ".join(e["text"].split()))
             ids.append(e["id"])
     return "\n\n".join(blocks) + "\n", ids
