@@ -33,7 +33,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | N82 | P1 | Word: nota de rodapé, parágrafo com Tab e frase com palavra em itálico | DONE: 84 de 84 notas em 39 arquivos públicos; reprovou em 1 na primeira medida, corrigido e confirmado | [PLAN.md](PLAN.md#resultado-da-confirmação) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #224 8/8; PR #100; merge `98bbea0`; tag e pre-release `v0.101.0rc1` |
 | N81 | P1 | avisos com `trust` e `record` | DONE: em artigos novos, 3 falsos em 194 `firm` e 11 em 128 dos outros | [PLAN.md](../v0.100/PLAN.md#resultado-da-conferência) |
 | N80 | P1 | Word: parágrafo com itálico, link, nota ou citação aceita correção no lugar | DONE: 1.198 de 1.208 em 40 arquivos públicos, nenhuma errada | [PLAN.md](../v0.99/PLAN.md#resultado) |
 | N79 | P1 | avisos falsos em artigos: 15,2% sem os tipos novos, limite de 8% | DONE: reprovou, 39 em 256 | [PLAN.md](../v0.98/PLAN.md#resultado) |
@@ -106,3 +106,5 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 29/12/2026: rodada aberta a partir de `main` em `34388ae`.
 - 29/12/2026: a primeira medida reprovou em 1 de 29 arquivos (dois pedaços de mesmo formato juntados); corrigido e confirmado em 10 arquivos novos.
+- 29/12/2026: CI manual [#224](https://github.com/Soturine/VozNativa/actions/runs/52563088942) sobre `3dae776`: 8 de 8. Suíte local: 2.665 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #100 integrado em `98bbea0`; tag e pre-release `v0.101.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.102 continua em `evolution/v0.102`.
