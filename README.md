@@ -63,7 +63,7 @@ Em nenhum deles ela muda sozinha um fato, uma causa, uma intenção ou um compro
 - **Respeita grafia antiga.** "Pharmacia" num texto de 1920 não é erro. Antes de corrigir, a Skill consulta como se escrevia na época. Se a reescrita atualizar a grafia, você recebe a lista do que mudou.
 - **Divide documentos longos** em partes. Código e tabelas nunca vão para o modelo, e o documento inteiro é conferido no fim.
 - **Lê e reescreve Word** numa cópia, sem gravar no original, com controle de alterações se você quiser aceitar ou recusar cada mudança.
-- **Lê PDF como quem o escreveu**: junta o parágrafo que a página cortou e deixa de fora cabeçalho, número de linha e tabela. Também põe notas numa cópia.
+- **Lê PDF como quem o escreveu**: junta o parágrafo que a página cortou e deixa de fora cabeçalho, número de linha e tabela. Também comenta uma cópia, com o destaque em cima das palavras.
 - **Acha caracteres escondidos**: espaço invisível, letra de outro alfabeto, marca de direção.
 - **Explica o que fez** num relatório local com o antes, o depois e o motivo de cada mudança.
 
@@ -127,7 +127,7 @@ Servidor local, juiz independente e configuração: [guia de provedores](docs/gu
 | `profile` | perfil de voz a partir de amostras |
 | `atlas` | variação regional e histórica com fonte |
 | `docx` | Word: extrair, reescrever numa cópia, conferir |
-| `pdf` | PDF: extrair o texto por página, anotar uma cópia |
+| `pdf` | PDF: extrair o texto por página, lista curta com os avisos, comentários em cima das palavras numa cópia |
 | `integrity` | caracteres invisíveis e trocados |
 
 Todas as opções estão na [referência da CLI](docs/guide/CLI.md).

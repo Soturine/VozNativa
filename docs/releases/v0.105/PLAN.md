@@ -40,6 +40,29 @@ A confirmação usa outro documento público, com outros 12 descuidos sorteados 
 
 ## O que isso não prova
 
-- Que o agente acha mais erros. São quatro sessões, com um documento.
+- Que o agente acha mais erros. São oito sessões, com dois documentos.
 - Que todo programa mostra o destaque do mesmo jeito. O desenho é conferido com o pdfium, o leitor do Chrome e do Edge.
 - Nada sobre PDF escaneado: sem texto, não há o que destacar.
+
+## Resultado
+
+**Passou, com o critério 4 só na confirmação.**
+
+| Critério | Resultado |
+|---|---|
+| 1. Lista | 7.477 parágrafos de 40 PDFs, nenhum perdido, repetido ou cortado; os mesmos 97 avisos |
+| 2. Lugar | 1.169 trechos sorteados: 1.098 marcados, nenhum em lugar errado; 71 recusados porque se repetem na página; nenhum sem achar |
+| 3. Cópia | 596 páginas marcadas, nenhuma mudou fora das marcas; nenhuma anotação perdida, nenhum erro |
+| 4. Agente, primeira medida | **reprovou por um**: 22 de 24 com a Skill nova, 23 de 24 com a anterior |
+| 4. Agente, confirmação | passou: 24 de 24 dos dois lados, todos em cima da palavra, com o texto igual ao do original |
+| 5. Suíte | passa |
+
+| Duas sessões de cada lado, somadas | Skill da v0.104 | Skill nova |
+|---|---:|---:|
+| tempo, primeiro documento | 187 s | 90 s |
+| tempo, segundo documento | 110 s | 87 s |
+| texto escrito pelo agente, em tokens, nos dois | 26.944 | 16.403 |
+
+**O que não melhorou:** o número de descuidos comentados é o mesmo. A Skill anterior também punha os comentários nas palavras, mas escrevendo um programa na hora, com uma biblioteca que calhou de estar instalada. Em outra máquina, sobraria a nota no canto da página.
+
+Dos 62 PDFs com a licença, 22 ficaram de fora da amostra por serem curtos ou longos demais, escaneados ou em outra língua.
