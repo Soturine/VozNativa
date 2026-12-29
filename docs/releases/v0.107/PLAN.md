@@ -27,7 +27,7 @@ Se o 1, o 2 ou o 3 falhar, o lembrete e o item da Skill saem, e o resultado é d
 
 ### Confirmação do critério 1
 
-As três sessões de revisão passaram em tudo. A do pedido de comentário **não entregou cópia**: a Skill nem foi acionada, porque a descrição dela não falava em comentar, e o critério 1 falhou. A descrição agora cita "comentar no próprio Word ou PDF o que rever".
+As três sessões de revisão passaram em tudo. A do pedido de comentário **não entregou cópia**: a Skill nem foi acionada, porque a descrição dela não falava em comentar, e o critério 1 falhou. A descrição agora cita "comentar no Word ou PDF o que rever".
 
 A confirmação são três sessões novas, com pedidos escritos de outro jeito:
 
