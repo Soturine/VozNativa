@@ -66,9 +66,11 @@ import os
 import re
 import tempfile
 import zipfile
+from datetime import datetime, timezone
+from itertools import count
 from pathlib import Path
 from xml.etree import ElementTree
-from xml.sax.saxutils import escape, unescape
+from xml.sax.saxutils import escape, quoteattr, unescape
 
 from . import docx_inplace
 
@@ -533,11 +535,12 @@ def _new_paragraph(xml_p: str, info: dict, text: str) -> str:
     return f"{open_tag}{info['p_pr']}{run}</w:p>"
 
 
-def apply(source: str | Path, edits: dict[str, str], output: str | Path, overwrite: bool = False) -> dict:
+def apply(source: str | Path, edits: dict[str, str], output: str | Path, overwrite: bool = False, track: str | None = None) -> dict:
     """Write ``output``: ``source`` with the text of the listed editable
     paragraphs replaced. ``edits`` maps element id -> new text. Refuses to
     write over the source, over an existing file (unless ``overwrite``), to
-    edit a protected paragraph, or to put a line break inside a paragraph."""
+    edit a protected paragraph, or to put a line break inside a paragraph.
+    ``track`` (v0.102) is the name of who makes the changes: they are written as tracked changes, to accept or refuse in Word."""
     source, output = Path(source).resolve(), Path(output).resolve()
     if source == output:
         raise DocxError("the output must be a new file; the original is never written")
@@ -553,6 +556,7 @@ def apply(source: str | Path, edits: dict[str, str], output: str | Path, overwri
         with _open_package(source) as z:
             texts.update(_notes(z))
     by_id = _places(texts)
+    stamp = _stamp(track, texts) if track else None
     replaced: list[tuple[str, int, int, str, str]] = []
     dropped: dict[str, list[str]] = {}
     for pid, text in edits.items():
@@ -567,7 +571,8 @@ def apply(source: str | Path, edits: dict[str, str], output: str | Path, overwri
             if text != info["text"]:
                 try:
                     lost: list[str] = []
-                    replaced.append((part, span["start"], span["end"], docx_inplace.edit(xml_p, text, lost), pid))
+                    new = docx_inplace.track(xml_p, text, stamp, lost) if stamp else docx_inplace.edit(xml_p, text, lost)
+                    replaced.append((part, span["start"], span["end"], new, pid))
                     if lost:
                         dropped[pid] = lost
                 except docx_inplace.InPlaceError as error:
@@ -577,7 +582,11 @@ def apply(source: str | Path, edits: dict[str, str], output: str | Path, overwri
             why = info["reasons"] or (["nested paragraphs"] if span["nested"] else [span["restored"]])
             raise DocxError(f"{pid} is protected ({', '.join(why)})")
         if text != info["text"]:
-            replaced.append((part, span["start"], span["end"], _new_paragraph(xml_p, info, text), pid))
+            try:
+                new = docx_inplace.track(xml_p, text, stamp) if stamp else _new_paragraph(xml_p, info, text)
+            except docx_inplace.InPlaceError as error:
+                raise DocxError(f"{pid}: {error}") from None
+            replaced.append((part, span["start"], span["end"], new, pid))
     written = {DOCUMENT: xml}
     for part, start, end, new, _ in sorted(replaced, reverse=True):
         before = written.get(part, texts[part])
@@ -620,12 +629,22 @@ def apply(source: str | Path, edits: dict[str, str], output: str | Path, overwri
             "verified": verified}
 
 
+def _stamp(author: str, texts: dict[str, str]):
+    """The attributes of each tracked change: a number no other mark of the file has, who and when."""
+    if not author.strip() or re.search(r"[\x00-\x1f]", author):
+        raise DocxError("tracked changes need the name of who makes them, in one line")
+    numbers = count(1 + max((int(n) for xml in texts.values() for n in re.findall(r'\sw:id="(\d{1,9})"', xml)), default=0))
+    who, when = quoteattr(author.strip()), datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return lambda: f'w:id="{next(numbers)}" w:author={who} w:date="{when}"'
+
+
 def check(original: str | Path, candidate: str | Path, allowed: list[str] | None = None) -> dict:
     """Integrity of a rewritten copy against its original. ``allowed`` lists
     the element ids that were meant to change (default: any editable one)."""
     original, candidate = Path(original), Path(candidate)
     problems: list[str] = []
     changed: list[str] = []
+    tracked: list[str] = []
     with _open_package(original) as a, _open_package(candidate) as b:
         names_a, names_b = sorted(a.namelist()), sorted(b.namelist())
         if names_a != names_b:
@@ -639,11 +658,11 @@ def check(original: str | Path, candidate: str | Path, allowed: list[str] | None
                 else:
                     problems.append(f"part changed: {name}")
         xml_a, xml_b = a.read(DOCUMENT).decode("utf-8"), b.read(DOCUMENT).decode("utf-8")
-    gaps_equal = _compare_part(DOCUMENT, xml_a, xml_b, allowed, problems, changed)
+    gaps_equal = _compare_part(DOCUMENT, xml_a, xml_b, allowed, problems, changed, tracked)
     for name in notes:
-        gaps_equal = _compare_part(name, notes_a[name], notes_b[name], allowed, problems, changed) and gaps_equal
+        gaps_equal = _compare_part(name, notes_a[name], notes_b[name], allowed, problems, changed, tracked) and gaps_equal
     return {"kind": "voznativa.docx_check", "schema_version": SCHEMA_VERSION, "status": "PASS" if not problems else "FAIL",
-            "changed_paragraphs": changed, "parts": len(names_a), "outside_paragraphs_identical": gaps_equal,
+            "changed_paragraphs": changed, **({"tracked": tracked} if tracked else {}), "parts": len(names_a), "outside_paragraphs_identical": gaps_equal,
             "problems": problems,
             "note": "content compared part by part; the ZIP container itself is rewritten (timestamps, compression)"}
 
@@ -657,7 +676,7 @@ def _places(texts: dict[str, str]) -> dict[str, tuple[str, dict]]:
     return out
 
 
-def _compare_part(part: str, xml_a: str, xml_b: str, allowed: list[str] | None, problems: list[str], changed: list[str]) -> bool:
+def _compare_part(part: str, xml_a: str, xml_b: str, allowed: list[str] | None, problems: list[str], changed: list[str], tracked: list[str]) -> bool:
     """Adds to ``problems`` what changed in one part and should not have, and to ``changed`` the paragraphs that did. Whether all outside the paragraphs is the same."""
     file = part.removeprefix("word/")
     for label, xml in (("original", xml_a), ("candidate", xml_b)):
@@ -677,6 +696,12 @@ def _compare_part(part: str, xml_a: str, xml_b: str, allowed: list[str] | None, 
         pid = f"p{n}" if part == DOCUMENT else ids.get(sa["start"], f"{_stem(part)}, paragraph {n}")
         changed.append(pid)
         source_info = _analyse(pa)
+        marked = docx_inplace.is_tracked(pb) and not docx_inplace.is_tracked(pa)
+        if marked:                                              # v0.102: what the person gets by refusing all, and then by accepting all
+            tracked.append(pid)
+            if docx_inplace.normal(docx_inplace.refused(pb)) != docx_inplace.normal(pa):
+                problems.append(f"{pid} refusing the tracked changes does not give the original back")
+            pb = docx_inplace.accepted(pb)
         candidate_info = _analyse(pb)
         in_place = bool(source_info["reasons"] and _open_pieces(pa, source_info, sa))
         if (source_info["reasons"] or sa["nested"] or sa["restored"]) and not in_place:
@@ -684,7 +709,7 @@ def _compare_part(part: str, xml_a: str, xml_b: str, allowed: list[str] | None, 
         elif allowed is not None and pid not in allowed:
             problems.append(f"{pid} changed without being listed")
         elif in_place:
-            if docx_inplace.skeleton(pa) != docx_inplace.skeleton(pb):
+            if not _same_frame(pa, pb) if marked else docx_inplace.skeleton(pa) != docx_inplace.skeleton(pb):
                 problems.append(f"{pid} formatting, field, link or note changed")
         elif (candidate_info["reasons"] or sb["nested"]
               or _PARAGRAPH_OPEN.match(pa).group(0) != _PARAGRAPH_OPEN.match(pb).group(0)
@@ -703,7 +728,13 @@ def _compare_part(part: str, xml_a: str, xml_b: str, allowed: list[str] | None, 
     return gaps_equal
 
 
-def fitting(source: str | Path, edits: dict[str, str]) -> tuple[dict[str, str], list[dict]]:
+def _same_frame(pa: str, pb: str) -> bool:
+    """A paragraph whose runs were cut by tracked changes: the same tags in the same order, and no format that was not there."""
+    a, b = docx_inplace.normal(pa), docx_inplace.normal(pb)
+    return [x for x in a if x[0] == "tag"] == [x for x in b if x[0] == "tag"] and {x[1] for x in b if x[0] == "text"} <= {x[1] for x in a if x[0] == "text"}
+
+
+def fitting(source: str | Path, edits: dict[str, str], track: bool = False) -> tuple[dict[str, str], list[dict]]:
     """The edits that can be written, and those that cannot, with the reason (v0.99). ``apply`` refuses the whole set for one
     that does not fit; a rewrite of a whole document keeps those paragraphs as they were and says which."""
     texts, fit, kept = {DOCUMENT: _read_document(Path(source))[0]}, {}, []
@@ -715,7 +746,9 @@ def fitting(source: str | Path, edits: dict[str, str]) -> tuple[dict[str, str], 
         xml_p = texts[part][span["start"]:span["end"]]
         info = _analyse(xml_p)
         try:
-            if info["reasons"] and _open_pieces(xml_p, info, span):
+            if track and text != info["text"]:
+                docx_inplace.track(xml_p, text, lambda: 'w:id="1"')
+            elif info["reasons"] and _open_pieces(xml_p, info, span):
                 docx_inplace.edit(xml_p, text)
             fit[pid] = text
         except docx_inplace.InPlaceError as error:

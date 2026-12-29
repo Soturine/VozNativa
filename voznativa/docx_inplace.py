@@ -7,6 +7,8 @@ reference manager. Here only the letters that changed are written, inside the ru
   that Zotero, Mendeley or Word put there) are **fixed**: a change that touches one is refused, with the piece named.
 * A change that would join two formats ("*habitus* social" for one new word) is refused too: which format the new word takes is not for the program to say.
   v0.101: unless the word with a format of its own is gone whole; then the new words look like the rest of the paragraph, and the report says what was lost.
+* v0.102: the same change can be written as **tracked changes**, which the person accepts or refuses in Word one by one. Accepting them all has to give the
+  corrected paragraph, and refusing them all the original one (``accepted``, ``refused``, ``normal``).
 * The proof is the **skeleton**: the paragraph with its open text taken out has to be the same before and after, byte by byte.
 """
 from __future__ import annotations
@@ -20,6 +22,7 @@ _TOKENS = re.compile(r"\w+|\s+|[^\w\s]")
 _RPR = re.compile(r"<w:rPr>.*?</w:rPr>|<w:rPr/>", re.S)
 # v0.101: "bCs", "iCs" and "szCs" are for Arabic and Hebrew letters: on Portuguese text nobody sees them
 _NOT_A_LOOK = re.compile(r"<w:(?:lang|noProof|bCs|iCs|szCs|rFonts\s+w:hint)(?![A-Za-z])[^>]*/>|\s+")
+_QUOTES = {"&quot;": '"', "&apos;": "'"}
 _SPACE = ' xml:space="preserve"'
 # What a paragraph may hold besides its own text. Anything else, a tab, an image, an equation, a tracked change, keeps it closed: the text read would not be all of it.
 _KNOWN = frozenset("w:p w:r w:t w:proofErr w:lastRenderedPageBreak w:hyperlink w:fldSimple w:fldChar w:fldData w:instrText w:footnoteReference w:endnoteReference w:footnoteRef w:endnoteRef "
@@ -35,7 +38,7 @@ def pieces(xml_p: str) -> list[dict] | None:
     if "<!" in xml_p or "<?" in xml_p:
         return None
     out, stack, field, skip = [], [], 0, None                   # ``skip``: inside w:pPr or w:rPr, whose tags are of no concern
-    look, at, notes = "", 0, 0                                    # ``notes``: how many calls of a note came before
+    look, run, at, notes = "", ("", ""), 0, 0                                    # ``notes``: how many calls of a note came before
     for m in _TAG.finditer(xml_p):
         closing, tag, attributes, alone = m[1], m[2], m[3], m[4]
         if skip:
@@ -52,8 +55,8 @@ def pieces(xml_p: str) -> list[dict] | None:
             if not stack or stack.pop()[0] != tag:
                 return None
             if tag == "w:t":
-                text = unescape(xml_p[opened.end():m.start()], {"&quot;": '"', "&apos;": "'"})
-                out.append({"from": opened.start(), "to": m.end(), "open_tag": opened[0], "text": text, "at": at, "look": look, "notes": notes,
+                text = unescape(xml_p[opened.end():m.start()], _QUOTES)
+                out.append({"from": opened.start(), "to": m.end(), "open_tag": opened[0], "text": text, "at": at, "look": look, "run": run, "notes": notes,
                             "open": field == 0 and [t for t, _ in stack] == ["w:p", "w:r"]})
                 at += len(text)
             continue
@@ -65,6 +68,7 @@ def pieces(xml_p: str) -> list[dict] | None:
                 return None                                     # the field began in another paragraph
         if tag == "w:r":
             own = _RPR.match(xml_p, m.end())
+            run = (m[0], own[0] if own else "")
             look = _NOT_A_LOOK.sub("", own[0]) if own else ""
             look = "" if look in ("<w:rPr></w:rPr>", "<w:rPr/>") else look
         if not alone:
@@ -99,8 +103,8 @@ def skeleton(xml_p: str) -> str | None:
     return xml_p
 
 
-def _changes(old: str, new: str) -> list[tuple[int, int, str]]:
-    """(from, to, new text) of each change, as short as it can be."""
+def _changes(old: str, new: str, whole: bool = False) -> list[tuple[int, int, str]]:
+    """(from, to, new text) of each change, as short as it can be, or word by word when ``whole``."""
     a, b = _TOKENS.findall(old), _TOKENS.findall(new)
     where = [0]
     for t in a:
@@ -110,9 +114,9 @@ def _changes(old: str, new: str) -> list[tuple[int, int, str]]:
         if tag == "equal":
             continue
         start, end, text = where[i], where[j], "".join(b[k:n])
-        while start < end and text and old[start] == text[0]:
+        while not whole and start < end and text and old[start] == text[0]:
             start, text = start + 1, text[1:]
-        while start < end and text and old[end - 1] == text[-1]:
+        while not whole and start < end and text and old[end - 1] == text[-1]:
             end, text = end - 1, text[:-1]
         out.append((start, end, text))
     return out
@@ -154,14 +158,14 @@ def _survivor(found: list[dict], touched: list[dict], start: int, end: int) -> d
     return next((p for p in touched if p["look"] == most), None)
 
 
-def edit(xml_p: str, new: str, dropped: list[str] | None = None) -> str:
-    """``xml_p`` with ``new`` as its text. ``dropped`` receives the words that had a format of their own and are not in the new text (v0.101)."""
+def _plan(xml_p: str, new: str, dropped: list[str] | None = None, whole: bool = False) -> list[tuple[dict, list[tuple[int, int, str]]]]:
+    """Each piece of the paragraph with its changes, (from, to, new text) inside the piece, the last one first."""
     found = pieces(xml_p)
     if found is None or not any(p["open"] and p["text"].strip() for p in found):
         raise InPlaceError("the paragraph has nothing open to a change")
     old = "".join(p["text"] for p in found)
-    texts = [p["text"] for p in found]
-    for start, end, text in reversed(_changes(old, new)):
+    plan: list[tuple[dict, list[tuple[int, int, str]]]] = [(p, []) for p in found]
+    for start, end, text in reversed(_changes(old, new, whole)):
         if start == end:
             touched = [_home(found, old, start, text)]
         else:
@@ -179,10 +183,17 @@ def edit(xml_p: str, new: str, dropped: list[str] | None = None) -> str:
             if dropped is not None:
                 dropped += [p["text"].strip() for p in touched if p["look"] != home["look"] and p["text"].strip()]
         for p in touched:
-            i = found.index(p)
             a, b = max(0, start - p["at"]), min(len(p["text"]), end - p["at"])
-            texts[i] = texts[i][:a] + (text if p is home else "") + texts[i][max(a, b):]
-    for p, text in reversed(list(zip(found, texts))):
+            plan[found.index(p)][1].append((a, max(a, b), text if p is home else ""))
+    return plan
+
+
+def edit(xml_p: str, new: str, dropped: list[str] | None = None) -> str:
+    """``xml_p`` with ``new`` as its text. ``dropped`` receives the words that had a format of their own and are not in the new text (v0.101)."""
+    for p, changes in reversed(_plan(xml_p, new, dropped)):
+        text = p["text"]
+        for a, b, put in changes:
+            text = text[:a] + put + text[b:]
         if text == p["text"]:
             continue
         tag = p["open_tag"]
@@ -190,3 +201,82 @@ def edit(xml_p: str, new: str, dropped: list[str] | None = None) -> str:
             tag = tag[:-1] + _SPACE + ">"
         xml_p = xml_p[:p["from"]] + tag + escape(text) + "</w:t>" + xml_p[p["to"]:]
     return xml_p
+
+
+# v0.102: tracked changes. A paragraph that already has some is closed (``_KNOWN``), so every mark found here was put by this program.
+_INS, _DEL = re.compile(r"<w:ins\s[^>]*>(.*?)</w:ins>", re.S), re.compile(r"<w:del\s[^>]*>(.*?)</w:del>", re.S)
+_EMPTY_RUN = re.compile(r"<w:r(?:\s[^>]*)?>(?:<w:rPr>(?:(?!</w:rPr>).)*</w:rPr>|<w:rPr/>)?</w:r>", re.S)
+
+
+def is_tracked(xml_p: str) -> bool:
+    return bool(_INS.search(xml_p) or _DEL.search(xml_p))
+
+
+def accepted(xml_p: str) -> str:
+    """The paragraph after "accept all"."""
+    return _INS.sub(lambda m: m[1], _DEL.sub("", xml_p))
+
+
+def refused(xml_p: str) -> str:
+    """The paragraph after "reject all"."""
+    return _DEL.sub(lambda m: m[1].replace("<w:delText", "<w:t").replace("</w:delText>", "</w:t>"), _INS.sub("", xml_p))
+
+
+def normal(xml_p: str) -> list[tuple[str, str, str]]:
+    """What the paragraph says and shows, however many runs it is cut into: its text with the format of each stretch, and every other tag in its place."""
+    out: list[tuple[str, str, str]] = []
+    rpr = ""
+    for m in re.finditer(r"<w:pPr>.*?</w:pPr>|<w:rPr>.*?</w:rPr>|<w:t(?:\s[^>]*)?(?<!/)>([^<]*)</w:t>|<[^>]+>|[^<]+", xml_p, re.S):
+        piece = m[0]
+        if piece.startswith(("<w:rPr>", "<w:rPr/>")):
+            rpr = piece
+        elif re.match(r"<w:r[\s>]", piece):
+            rpr = ""
+        elif piece == "</w:r>" or re.fullmatch(r"<w:t(?:\s[^>]*)?/>", piece):
+            continue
+        elif m[1] is not None:
+            text = unescape(m[1], _QUOTES)
+            if out and out[-1][0] == "text" and out[-1][1] == rpr:
+                out[-1] = ("text", rpr, out[-1][2] + text)
+            elif text:
+                out.append(("text", rpr, text))
+        else:
+            out.append(("tag", "", piece))
+    return out
+
+
+def track(xml_p: str, new: str, stamp, dropped: list[str] | None = None) -> str:
+    """``edit`` written as tracked changes. ``stamp()`` gives the attributes of each mark (number, author, date). Word by word, as a person reads them, unless
+    that would format the new text in another way than ``edit`` does; then letter by letter."""
+    if "<w:rPrChange" in xml_p:
+        raise InPlaceError("the paragraph already has a tracked change of format: accept or refuse it in Word first, or apply without tracked changes")
+    plain = normal(edit(xml_p, new, dropped))
+    for whole in (True, False):
+        try:
+            out = _marked(xml_p, _plan(xml_p, new, whole=whole), stamp)
+        except InPlaceError:
+            continue
+        if normal(accepted(out)) == plain and normal(refused(out)) == normal(xml_p):
+            return out
+    raise InPlaceError("this change cannot be written as tracked changes: apply it without them")
+
+
+def _marked(xml_p: str, plan: list, stamp) -> str:
+    empty = bool(_EMPTY_RUN.search(xml_p))
+    for p, changes in reversed(plan):
+        if not changes:
+            continue
+        (run, rpr), text, at, out = p["run"], p["text"], 0, ""
+        for a, b, put in sorted(changes):
+            out += _said(text[at:a]) + "</w:r>"
+            if b > a:
+                out += f"<w:del {stamp()}><w:r>{rpr}<w:delText{_SPACE}>{escape(text[a:b])}</w:delText></w:r></w:del>"
+            if put:
+                out += f"<w:ins {stamp()}><w:r>{rpr}{_said(put)}</w:r></w:ins>"
+            out, at = out + run + rpr, b
+        xml_p = xml_p[:p["from"]] + out + _said(text[at:]) + xml_p[p["to"]:]
+    return xml_p if empty else _EMPTY_RUN.sub("", xml_p)
+
+
+def _said(text: str) -> str:
+    return f"<w:t{_SPACE}>{escape(text)}</w:t>" if text else ""

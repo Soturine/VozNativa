@@ -583,15 +583,17 @@ options:
 ### `voznativa docx apply`
 
 ```text
-usage: voznativa docx apply [-h] --out OUT file edits
+usage: voznativa docx apply [-h] --out OUT [--track] [--author AUTHOR] file edits
 
 positional arguments:
   file
-  edits       JSON {"p3": "new text", ...} or an edited extract
+  edits            JSON {"p3": "new text", ...} or an edited extract
 
 options:
-  -h, --help  show this help message and exit
-  --out OUT   new .docx (must not be the original nor exist)
+  -h, --help       show this help message and exit
+  --out OUT        new .docx (must not be the original nor exist)
+  --track          Word: write the changes as tracked changes, to accept or refuse one by one
+  --author AUTHOR  with --track: the name shown beside each change (default: VozNativa)
 ```
 
 ### `voznativa docx check`
@@ -1168,7 +1170,7 @@ options:
 ## `voznativa rewrite`
 
 ```text
-usage: voznativa rewrite [-h] [--profile PROFILE] [--set SET] [--budget BUDGET] [--task {rewrite,audit,create,profile,compare}] [--genre GENRE] [--channel CHANNEL] [--register REGISTER] [--audience AUDIENCE] [--region REGION] [--region-strength REGION_STRENGTH] [--community COMMUNITY] [--slang-strength SLANG_STRENGTH] [--epoch EPOCH] [--fact FACT] [--voice-sample VOICE_SAMPLE] [--voice-channel VOICE_CHANNEL] [--repo REPO] [--document-profile DOCUMENT_PROFILE] [--attr NAME=VALUE] [--attrs-file ATTRS_FILE] [--request-file REQUEST_FILE] [--context-proposal CONTEXT_PROPOSAL] [--protect PROTECT] [--protect-file PROTECT_FILE] [--cmd CMD] [--emulate] [--candidate CANDIDATE] [--judge-cmd JUDGE_CMD] [--api-url API_URL] [--api-model API_MODEL] [--api-key-env API_KEY_ENV] [--api-allow-remote] [--judge-api-url JUDGE_API_URL] [--judge-api-model JUDGE_API_MODEL] [--attempts ATTEMPTS] [--candidates CANDIDATES] [--timeout TIMEOUT] [--provider-env {inherit,minimal}] [--provider-env-allow PROVIDER_ENV_ALLOW] [--text-only] [--judge-votes JUDGE_VOTES] [--force] [--long-form {auto,on,off}] [--segment-words SEGMENT_WORDS] [--max-calls MAX_CALLS] [--docx-out DOCX_OUT] [--dry-run] [--mode {PRESERVE,REVIEW,PROOFREAD,POLISH,ADAPT}] [--rewrite-verse] [--html-out HTML_OUT] text
+usage: voznativa rewrite [-h] [--profile PROFILE] [--set SET] [--budget BUDGET] [--task {rewrite,audit,create,profile,compare}] [--genre GENRE] [--channel CHANNEL] [--register REGISTER] [--audience AUDIENCE] [--region REGION] [--region-strength REGION_STRENGTH] [--community COMMUNITY] [--slang-strength SLANG_STRENGTH] [--epoch EPOCH] [--fact FACT] [--voice-sample VOICE_SAMPLE] [--voice-channel VOICE_CHANNEL] [--repo REPO] [--document-profile DOCUMENT_PROFILE] [--attr NAME=VALUE] [--attrs-file ATTRS_FILE] [--request-file REQUEST_FILE] [--context-proposal CONTEXT_PROPOSAL] [--protect PROTECT] [--protect-file PROTECT_FILE] [--cmd CMD] [--emulate] [--candidate CANDIDATE] [--judge-cmd JUDGE_CMD] [--api-url API_URL] [--api-model API_MODEL] [--api-key-env API_KEY_ENV] [--api-allow-remote] [--judge-api-url JUDGE_API_URL] [--judge-api-model JUDGE_API_MODEL] [--attempts ATTEMPTS] [--candidates CANDIDATES] [--timeout TIMEOUT] [--provider-env {inherit,minimal}] [--provider-env-allow PROVIDER_ENV_ALLOW] [--text-only] [--judge-votes JUDGE_VOTES] [--force] [--long-form {auto,on,off}] [--segment-words SEGMENT_WORDS] [--max-calls MAX_CALLS] [--docx-out DOCX_OUT] [--track] [--author AUTHOR] [--dry-run] [--mode {PRESERVE,REVIEW,PROOFREAD,POLISH,ADAPT}] [--rewrite-verse] [--html-out HTML_OUT] text
 
 positional arguments:
   text                  text to rewrite (or the request, with --task create)
@@ -1255,6 +1257,8 @@ options:
                         provider call budget for a long document (default 800)
   --docx-out DOCX_OUT   with a .docx input: the new .docx to write (the original is never written;
                         protected paragraphs never reach the model)
+  --track               Word: write the changes as tracked changes, to accept or refuse one by one
+  --author AUTHOR       with --track: the name shown beside each change (default: VozNativa)
   --dry-run             show the plan, units, call budget and effective configuration; start no
                         provider
   --mode {PRESERVE,REVIEW,PROOFREAD,POLISH,ADAPT}
