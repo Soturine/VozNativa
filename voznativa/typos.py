@@ -25,7 +25,7 @@ _GLUED = re.compile(r"[aeiáêé]l[oa]s?$|[aeo]rse$|[aei]ndo(?:me|se|lhe)$")
 _FOREIGN = re.compile(r"(?:ci[oó]n|mient[oa]s?|iend[oa]|aciones|[aeiou]ble[s]?|tions?|ings?|ity|ness|ment|ould|ght|eux|ique|ette|zione|[bcdfgjkpqtvwxyh])$|[wk]|[^s]sh|th|ph|y|ñ|oo|ee|ck|uo|ue[bcdlnrstv]|ie[nrst][toa]")
 _VOWELS = "aeiou"
 # Not words, and the word meant is two letters away: the nearest one would be another ("implentar": "implementar", not "implantar")
-_UNSURE = frozenset("freiado freiada implentar implentado implentada implentados implentadas implentando simplicada simplicado desabiltada desabiltado reposicoes contectar contectado deserealização parametos paramentos caractér reuniã contúdo contúdos".split())
+_UNSURE = frozenset("minahs freiado freiada implentar implentado implentada implentados implentadas implentando simplicada simplicado desabiltada desabiltado reposicoes contectar contectado deserealização parametos paramentos caractér reuniã contúdo contúdos".split())
 _OF_THE_NOUN = re.compile(r"[áéíóúâêô][a-z]{1,2}ic[ao]s?$|[áéíóúâêô]g?ic[ao]s?$")    # "dicotômica" is of "dicotomia"
 _PORTUGAL_CC = re.compile("c(?=[çt]|ci)")                                                # "direccionar", "sintáctica": Portugal before 2009
 _ACCENTED = re.compile("[áàâãéêíóôõú]")
@@ -151,8 +151,10 @@ def meant(word: str) -> str | None:
     for other in sorted(_by_plain().keys() & _one_away(bare) - {bare}):
         for right, level in _by_plain()[other]:
             near[right] = (level, _how(bare, other))
-    if not near:
-        return None
+    if not near or word.startswith("prae"):
+        return None                                             # "praeceptor", in Latin
+    said = {w: how for w, how in near.items() if w[-1] == word[-1]} if word[-1] in "áéíóúâêô" else {}
+    near = said or near                                         # "recberá": "receberá", and not "recebera"
     top = max(level for level, _ in near.values())
     best = [w for w in near if near[w][0] == top]
     if len({oldspelling._folded(w) for w in best}) != 1 or any(level > 0 and level >= top - 1 and oldspelling._folded(w) != oldspelling._folded(best[0]) for w, (level, _) in near.items()):

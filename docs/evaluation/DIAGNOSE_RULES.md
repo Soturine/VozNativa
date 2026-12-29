@@ -181,8 +181,8 @@ Com fontes informadas (`--facts`), há ainda `<tipo>_differs` (o valor discorda 
 | `old_hyphen` | 79 de 80 | não medido | [v0.70](../releases/v0.70/PLAN.md) |
 | `old_accent` | 78 de 78, em 180 artigos | 88 de 90, em texto de fórum | [v0.94](../releases/v0.94/PLAN.md) |
 | `article_gender` | 1 de 2, em 180 artigos | 59 de 61, em texto de fórum | [v0.94](../releases/v0.94/PLAN.md) |
-| `typo` | não medido | não medido | — |
-| `lost_r` | não medido | não medido | — |
+| `typo` | 50 de 51, em 180 artigos (41 deles num só artigo) | 146 de 150, em texto de fórum | [v0.95](../releases/v0.95/PLAN.md) |
+| `lost_r` | não apareceu em 180 artigos | 27 de 29, em texto de fórum | [v0.96](../releases/v0.96/PLAN.md) |
 | `comma_after_joint` | 15 de 17, em 180 artigos | 32 de 34, em texto de fórum | [v0.97](../releases/v0.97/PLAN.md) |
 | `which_number` | não apareceu em 180 artigos | 4 de 5, em texto de fórum | [v0.97](../releases/v0.97/PLAN.md) |
 | `accent_in_context` | 162 de 164, com os outros tipos da v0.88 | não medido à parte | [v0.88](../releases/v0.88/AUDIT.md) |
