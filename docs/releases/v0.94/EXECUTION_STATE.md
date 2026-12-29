@@ -36,7 +36,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | N73 | P1 | "um requisição", "no tabela" | DONE: 2 falsos em 61 no fórum | [PLAN.md](PLAN.md#resultado) |
 | N74 | P1 | palavra digitada errada ("tranporte") | READY, com ideia nova: reprovou em artigos | [PLAN.md](PLAN.md#resultado) |
 | N75 | P1 | o que a leitura às cegas mostrou que ainda passa | READY | [PLAN.md](PLAN.md#resultado) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #216 8/8; PR #93; merge `cf6417d`; tag e pre-release `v0.94.0rc1` |
 | N68 | P1 | avisos falsos em artigos científicos | DONE: 33 de 238 (13,9%), contra 43 de 249 na v0.92; limite de 8% reprovado duas vezes | [PLAN.md](../v0.93/PLAN.md#segunda-leitura-reprovada-de-novo) |
 | N69 | P1 | avisos falsos em texto que ninguém revisou | DONE: 4 em 300 | [PLAN.md](../v0.93/PLAN.md#resultado-em-texto-sem-revisão) |
 | N70 | P2 | página com os textos em que o programa foi medido | DONE | [CORPORA.md](../../evaluation/CORPORA.md) |
@@ -100,3 +100,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 29/12/2026: rodada aberta a partir de `main` em `e4d6bfd`.
 - 29/12/2026: conferência: acento de antes de 2009, 2 falsos em 90; artigo, 2 em 61; palavra digitada errada reprovou em artigos (10 em 21) e saiu.
 - 29/12/2026: CI manual [#216](https://github.com/Soturine/VozNativa/actions/runs/52524481074) sobre `dce41bb`: 8 de 8. Suíte local: 2608 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #93 integrado em `cf6417d`; tag e pre-release `v0.94.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.95 continua em `evolution/v0.95`.
