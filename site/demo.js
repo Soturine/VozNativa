@@ -3,7 +3,7 @@ window.DEMO = {
  "version": "0.107.0rc1",
  "counts": {
   "commands": 40,
-  "tests": 2600
+  "tests": 2700
  },
  "measures": [
   {
