@@ -51,3 +51,20 @@ Os números de avisos falsos vêm todos de texto publicado, que alguém já revi
 **Não há limite a passar**: é a primeira vez que isso é medido. O número vai para a documentação como sair. As causas que eu corrigir depois não mudam o número.
 
 Ressalva: as regras de escrita apressada (v0.87 a v0.92) foram feitas olhando partes desse mesmo fórum. O número pode ser melhor do que seria noutro tipo de rascunho.
+
+### Resultado em texto sem revisão
+
+40.000 parágrafos, 1.018.880 palavras. O programa deu 7.837 avisos, em 5.562 parágrafos: 77 por 10 mil palavras.
+
+| | Lidos | Falsos | Taxa | Intervalo de 95% |
+|---|---:|---:|---:|---|
+| todos os avisos sorteados | 300 | 4 | **1,3%** | 0,5% a 3,4% |
+| só palavra sem acento (`missing_accent`) | 181 | 2 | 1,1% | — |
+| todos os outros tipos | 119 | 2 | 1,7% | 0,5% a 5,9% |
+| correções automáticas (todas, sem sorteio) | 27 | 0 | zero | — |
+
+Os quatro falsos: "video" em inglês ("video display terminal"); "radio", o campo do HTML; "os pelos enquanto", em que "pelos" é cabelo; e "funções que esta na parte nativa", em que o certo é "estão", e não "está".
+
+**Por que é tão menor que em texto publicado:** porque há muito mais descuido verdadeiro para apontar, e não porque o programa erre menos. Contado por palavra, ele erra mais aqui: cerca de 1 aviso falso em 10 mil palavras, contra 0,3 em texto publicado. Mas para cada um há uns 75 certos, e em texto já revisado os poucos avisos que saem são quase todos dos casos difíceis.
+
+A leitura é de quem escreveu as regras, e o fórum é um só tipo de escrita.
