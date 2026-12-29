@@ -34,7 +34,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 |---|---|---|---|---|
 | N87 | P1 | Word: comentário em cima das palavras citadas, sozinho ou com controle de alterações | DONE: 554 em 25 arquivos públicos, todos no lugar exato, segundo o Word; a mudança da Skill reprovou duas vezes e não entrou | [PLAN.md](PLAN.md#resultado) |
 | N88 | P1 | a dúvida do agente chega ao documento, não só à resposta | READY: v0.107 | [PLAN.md](PLAN.md#resultado) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #229 8/8; PR #105; merge `8f88842`; tag e pre-release `v0.106.0rc1` |
 | N86 | P1 | PDF: comentário em cima das palavras citadas, e lista curta com os avisos | DONE: 1.098 marcas em 40 PDFs públicos, nenhuma no lugar errado; o critério do agente reprovou por um e passou na confirmação | [PLAN.md](../v0.105/PLAN.md#resultado) |
 | N85 | P1 | Word longo: lista em páginas com os avisos, e correção por troca | DONE: nenhum parágrafo perdido em 79 arquivos; o agente escreveu 59% menos, com os mesmos achados | [PLAN.md](../v0.104/PLAN.md#resultado) |
 | N84 | P1 | `diagnose` e `compare` leem Word e PDF, com o lugar de cada aviso | DONE: 112 avisos iguais e no lugar certo em 69 arquivos públicos | [PLAN.md](../v0.103/PLAN.md#resultado) |
@@ -113,3 +113,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 29/12/2026: rodada aberta a partir de `main` em `d427cd2`.
 - 29/12/2026: conferência em 25 arquivos Word públicos, com o Word como juiz, e em quatro sessões do agente; a mudança da Skill reprovou.
 - 29/12/2026: CI manual [#229](https://github.com/Soturine/VozNativa/actions/runs/52579253418) sobre `caa52f9`: 8 de 8. Suíte local: 2.704 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #105 integrado em `8f88842`; tag e pre-release `v0.106.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.107 continua em `evolution/v0.107`.
