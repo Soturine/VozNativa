@@ -281,7 +281,7 @@ def annotate(source: str | Path, notes: list[dict], output: str | Path, overwrit
     except BaseException:
         tmp.unlink(missing_ok=True)
         raise
-    return {"output": output.name, "pages_annotated": sorted({*by_page, *(m[0] for m in marks)}), "notes": len(notes), "highlights": len(marks),
+    return {"output": output.name, "pages_annotated": sorted({*by_page, *(m[0] for m in marks)}), "notes": len(notes), "highlights": len(quoted),
             "source_sha256": source_sha} | ({"signature": "the original is signed; in the copy with comments the signature is no longer valid"} if _signed(reader) else {})
 
 
@@ -295,13 +295,13 @@ def _marks(source: Path, notes: list[dict], count: int) -> list[tuple[int, list[
     if not pdf_layout.available():
         raise PdfUnavailable("marking words in a PDF needs the optional dependency: python -m pip install pypdfium2")
     from . import pdf_marks
-    pages, out, wrong = pdf_marks.pages(source, normalise), [], []
+    found, out, wrong = pdf_marks.read(source, normalise, _line_kind), [], []
     for note in notes:
         page = int(note["page"]) if note.get("page") else None
         try:
             if page is not None and not 1 <= page <= count:
                 raise ValueError(f"page {page} does not exist (1-{count})")
-            out.append((*pdf_marks.locate(pages, str(note["quote"]), page, normalise), str(note["text"])))
+            out += [(n, boxes, str(note["text"])) for n, boxes in pdf_marks.locate(found, str(note["quote"]), page, normalise)]
         except ValueError as error:
             wrong.append(str(error))
     if wrong:

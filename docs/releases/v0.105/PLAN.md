@@ -12,7 +12,9 @@ Muita gente recebe e devolve texto em PDF. Até aqui, a revisão de um PDF saía
 | a cópia não era relida | se o texto da cópia não for o do original, nada é entregue |
 | `pdf extract` só em JSON | `--list`, `--warnings` e `--from`, como no Word |
 
-O trecho citado precisa aparecer uma vez só na página. Se não aparece, ou se repete, nada é gravado e o erro diz quais trechos arrumar. Quebra de linha, hífen de fim de linha e espaços não atrapalham a busca.
+O trecho citado precisa aparecer uma vez só na página. Se não aparece, ou se repete, nada é gravado e o erro diz quais trechos arrumar. Quebra de linha, hífen de fim de linha, espaços, número de linha na margem e mudança de página não atrapalham a busca.
+
+Duas regras de cuidado vieram do ensaio, antes da medida. PDF que o dono protegeu é recusado, porque a cópia sairia sem a proteção. Se o PDF é assinado, o relatório diz que a assinatura não vale na cópia.
 
 ## Conferência
 

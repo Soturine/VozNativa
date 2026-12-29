@@ -68,7 +68,7 @@ def one(path: Path, rnd: random.Random, folder: Path) -> tuple[Counter, list]:
     warned = documents.listing(path, warnings=True, limit=10**9).split("\n")
     count.update(warnings=len(diagnose(text)["diagnostics"]), warnings_listed=sum(r.startswith("    ! ") for r in warned))
     long = [e for e in ir["elements"] if e["type"] == "paragraph" and len(e["text"].split()) >= 15]
-    notes, letters = [], pdf_marks.pages(path, pdf.normalise)
+    notes, letters = [], pdf_marks.read(path, pdf.normalise, pdf._line_kind)
     for e in rnd.sample(long, min(EACH, len(long))):
         words, size = e["text"].split(), rnd.choice(SIZES)
         at = rnd.randrange(len(words) - size + 1)
@@ -106,7 +106,7 @@ def one(path: Path, rnd: random.Random, folder: Path) -> tuple[Counter, list]:
             quads = [float(v) for v in mark["/QuadPoints"]]
             these = [(quads[i], quads[i + 5], quads[i + 2], quads[i + 1]) for i in range(0, len(quads), 8)]
             boxes += these
-            found[mark["/Contents"]] = "".join(reader.get_text_bounded(a, b + (d - b) / 3, c, d - (d - b) / 3) for a, b, c, d in these)
+            found[mark["/Contents"]] = found.get(mark["/Contents"], "") + "".join(reader.get_text_bounded(a, b + (d - b) / 3, c, d - (d - b) / 3) for a, b, c, d in these)
         same = drawn(before, number), drawn(after, number)
         height, spare = same[0].shape[0], 2
         apart = (same[0] != same[1]).any(axis=2)

@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "evals"))
 from test_v09_pdf import LINES_PAGE_1, LINES_PAGE_2, build_pdf, pypdf  # noqa: E402
+from test_v055_pdf import draw  # noqa: E402
 from test_v103_documents import command  # noqa: E402
 from voznativa import documents, pdf, pdf_layout  # noqa: E402
 
@@ -70,6 +71,17 @@ class Marks(unittest.TestCase):
         code, said, _ = command("pdf", "annotate", str(self.source), str(notes), "--out", str(self.copy), "--author", "Banca")
         self.assertEqual((code, json.loads(said)["pages_annotated"], json.loads(said)["highlights"]), (0, [1, 3], 1))
         self.assertEqual(self.marks(3)[0]["/T"], "Banca")
+
+    def test_line_numbers_and_the_next_page_do_not_get_in_the_way(self):
+        rows = ["O barco saiu cedo da foz e a neblina", "cobria as duas margens do rio quando", "os remadores chegaram ao trapiche da", "vila velha sem falar com ninguém e a", "maré já tinha virado sobre as pedras"]
+        end = ["do porto novo antes da chuva da tarde.", "A feira abriu depois do almoço."]
+        first = [x for n, row in enumerate(rows, 11) for x in ((40, 800 - 20 * n, 11, str(n)), (72, 800 - 20 * n, 11, row))]
+        source = draw(self.folder / "remo.pdf", [first, [(72, 780 - 20 * n, 11, row) for n, row in enumerate(end)]])
+        report = pdf.annotate(source, [{"page": 1, "quote": "margens do rio quando os remadores", "text": "a"}, {"page": 1, "quote": "sobre as pedras do porto novo", "text": "b"}], self.copy)
+        self.assertEqual((report["highlights"], report["pages_annotated"]), (2, [1, 2]))
+        self.assertEqual([len(self.marks(n)) for n in (1, 2)], [2, 1])
+        self.assertEqual(self.under(1, self.marks(1)[0]), ["margens do rio quando", "os remadores"])
+        self.assertEqual(self.under(2, self.marks(2)[0]), ["do porto novo"])
 
     def test_the_lock_of_the_owner_is_not_taken_off(self):
         writer = pypdf.PdfWriter(clone_from=str(self.source))
