@@ -719,16 +719,37 @@ def diagnose(text: str, context: dict | None = None, facts: list[str] | None = N
     for d in out:
         d["status"] = status_of(d, informal)
         d["recommend_edit"] = d["status"] == "ERROR_CONFIRMED"
+        d["trust"], d["record"] = _trust(d["type"])
     counts = {c: sum(d["class"] == c for d in out) for c in CLASSES}
     return {"kind": "voznativa.diagnosis", "schema_version": SCHEMA_VERSION, "diagnostics": out,
             "register": register_info,
             "counts": {k: v for k, v in counts.items() if v},
             "statuses": {st: n for st in STATUSES if (n := sum(d["status"] == st for d in out))},
             "grounding": grounding["status"],
+            "trust": {t: n for t in ("firm", "check", "unmeasured") if (n := sum(d["trust"] == t for d in out))},
             **({"language": language, "skipped": "Portuguese grammar checks: the text is in English"}
                if language["value"] == "en" else {}),
             "note": "diagnostics of the source; none is applied automatically except formal fixes in an "
-                    "authorising mode"}
+                    "authorising mode. 'trust' says how the kind did in texts somebody had revised: 'firm' was wrong "
+                    "in at most 8% of 10 readings or more, 'check' in more than that, 'unmeasured' was read fewer than 10 times; "
+                    "read the sentence before passing on one that is not firm"}
+
+
+# v0.100: three times the causes of the wrong warnings were put right one by one, and the rate of the next reading did not fall. What does carry over from
+# one reading to the next is the kind: those that were right before are right again (docs/releases/v0.100/PLAN.md).
+FIRM_WRONG, FIRM_READ = 0.08, 10
+
+
+@lru_cache(maxsize=1)
+def _record() -> dict[str, list[int]]:
+    path = Path(__file__).resolve().parent / "data" / "diagnose_record.json"
+    return json.loads(path.read_text(encoding="utf-8"))["types"]
+
+
+def _trust(kind: str) -> tuple[str, dict]:
+    """How far a kind of warning can be trusted, and the count behind it: how many were read, and how many of them were wrong."""
+    wrong, read = _record().get(kind, (0, 0))
+    return "unmeasured" if read < FIRM_READ else "firm" if wrong <= FIRM_WRONG * read else "check", {"read": read, "wrong": wrong}
 
 
 # v0.9 CP4 (V09-GAP-08): grammar errors that standard Brazilian Portuguese grammars treat as

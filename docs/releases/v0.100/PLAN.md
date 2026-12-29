@@ -1,0 +1,59 @@
+# v0.100: dizer em que aviso confiar
+
+## Por que esta rodada
+
+Três vezes o projeto corrigiu, uma por uma, as causas dos avisos falsos em artigos científicos. A leitura seguinte deu 14,9%, 13,9% e 15,2%. A taxa não cai, porque cada texto novo traz causas novas ([v0.98](../v0.98/PLAN.md#o-que-aprendi)).
+
+O que se repete de uma leitura para outra é o **tipo** do aviso. "Infra-estrutura" quase nunca é alarme falso; "circulo" sem acento erra mais de uma vez em dez. Até a v0.99 o programa mostrava os dois do mesmo jeito.
+
+## O que muda
+
+Cada aviso do `diagnose` passa a trazer `trust` e `record`:
+
+| `trust` | Quando | O que fazer |
+|---|---|---|
+| `firm` | o tipo foi lido 10 vezes ou mais, e errou em no máximo 8% | pode ser passado à pessoa |
+| `check` | foi lido 10 vezes ou mais, e errou mais que isso | ler a frase antes |
+| `unmeasured` | foi lido menos de 10 vezes | ler a frase antes |
+
+`record` diz quantos avisos daquele tipo foram lidos e quantos estavam errados. As contagens vêm das cinco leituras de textos inteiros desde a v0.91: 1.691 avisos, 172 falsos. Elas ficam em `voznativa/data/diagnose_record.json`, feito por `scripts/v100_diagnose_record.py`. O arquivo só tem números.
+
+Nenhum aviso entra, sai ou muda de texto.
+
+## O que os dados já dizem
+
+Escolhi os tipos por quatro leituras e conferi na quinta, uma de cada vez:
+
+| Leitura de fora | Falsos nos firmes | Falsos nos outros |
+|---|---:|---:|
+| v0.91 | 5 de 132 | 20 de 230 |
+| v0.91, segunda | 1 de 116 | 20 de 228 |
+| v0.93 | 14 de 205 | 36 de 130 |
+| v0.93, segunda | 6 de 97 | 27 de 141 |
+| v0.98 | 3 de 96 | 40 de 316 |
+| **todas** | **29 de 646 (4,5%)** | **143 de 1.045 (13,7%)** |
+
+Isso é indício, não prova: vi os números antes de escolher os limites de 8% e de 10 leituras.
+
+## Conferência
+
+180 artigos do sorteio `thirteenth` de `scripts/v071_build_published_corpora.py` (SciELO Brasil, CC BY, 2026), nenhum repetido. A coleta imprime só contagens, e nenhum texto foi aberto antes deste commit. Leio todos os avisos, com a mesma regra da [v0.98](../v0.98/PLAN.md#conferência): caso duvidoso e descuido em fala transcrita contam como falsos. Leio **sem ver** a coluna `trust`.
+
+### Critérios
+
+1. Avisos `firm`: no máximo **8%** de falsos.
+2. O mesmo, no máximo **8%**, sem `old_accent`, `old_hyphen` e `typo`, que são muitos e quase não erram. Só vale se sobrarem 30 avisos ou mais.
+3. Os `firm` são pelo menos **40%** dos avisos.
+4. A taxa de falsos dos `firm` é no máximo **metade** da dos outros.
+5. Nos 180 artigos da v0.98, os avisos são os mesmos da v0.99.
+6. O tempo do `diagnose` sobe no máximo **2%**, e a suíte inteira passa.
+
+**Se 1 ou 4 reprovar, `trust` não sai no produto.** Se só o 2 ou o 3 reprovar, sai, e os documentos dizem o número. Não há segunda tentativa nesta versão.
+
+Depois da medida, a leitura nova entra na contagem.
+
+## O que isso não prova
+
+- Quem lê é quem escreveu as regras.
+- As leituras são de texto **já revisado**, onde quase não há descuido. Em texto que ninguém revisou, cerca de 1% dos avisos foram falsos, de qualquer tipo.
+- `firm` não quer dizer certo. Quer dizer que o tipo errou pouco até aqui.

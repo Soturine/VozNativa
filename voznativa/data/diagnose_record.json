@@ -1,0 +1,330 @@
+{
+ "schema_version": "1.0",
+ "kind": "voznativa.diagnose_record",
+ "evidence": {
+  "level": "project_measurement",
+  "note": "each warning read by the agent that wrote the rules, in whole texts that somebody had revised; doubtful counts as wrong"
+ },
+ "readings": [
+  {
+   "reading": "v0.91",
+   "texts": "news, essays, laws and speeches",
+   "read": 362,
+   "wrong": 25
+  },
+  {
+   "reading": "v0.91, second",
+   "texts": "news, essays, laws and speeches",
+   "read": 344,
+   "wrong": 21
+  },
+  {
+   "reading": "v0.93",
+   "texts": "180 scientific articles",
+   "read": 335,
+   "wrong": 50
+  },
+  {
+   "reading": "v0.93, second",
+   "texts": "180 scientific articles",
+   "read": 238,
+   "wrong": 33
+  },
+  {
+   "reading": "v0.98",
+   "texts": "180 scientific articles",
+   "read": 412,
+   "wrong": 43
+  }
+ ],
+ "types": {
+  "a_ver": [
+   0,
+   1
+  ],
+  "accent_in_context": [
+   7,
+   25
+  ],
+  "acronym_redefined": [
+   2,
+   5
+  ],
+  "ago_twice": [
+   0,
+   6
+  ],
+  "article_gender": [
+   0,
+   1
+  ],
+  "bastante_plural": [
+   0,
+   1
+  ],
+  "clitic_hyphen": [
+   0,
+   2
+  ],
+  "comma_after_joint": [
+   4,
+   11
+  ],
+  "connective": [
+   6,
+   35
+  ],
+  "crase": [
+   3,
+   120
+  ],
+  "cujo_article": [
+   0,
+   6
+  ],
+  "daqui_ha": [
+   0,
+   1
+  ],
+  "devido_a": [
+   1,
+   3
+  ],
+  "distance_a": [
+   0,
+   3
+  ],
+  "double_preposition": [
+   1,
+   4
+  ],
+  "entre_mim": [
+   0,
+   1
+  ],
+  "esta_estar": [
+   2,
+   6
+  ],
+  "existential_haver": [
+   1,
+   6
+  ],
+  "fixed_expression": [
+   0,
+   1
+  ],
+  "ha_time": [
+   1,
+   7
+  ],
+  "haver_modal": [
+   0,
+   1
+  ],
+  "historical_spelling": [
+   0,
+   2
+  ],
+  "impersonal_fazer": [
+   0,
+   1
+  ],
+  "impersonal_se": [
+   0,
+   6
+  ],
+  "infinitive_accent": [
+   1,
+   10
+  ],
+  "look_alike": [
+   0,
+   2
+  ],
+  "lost_crase": [
+   3,
+   28
+  ],
+  "mais_mas": [
+   1,
+   1
+  ],
+  "male_crase": [
+   0,
+   7
+  ],
+  "missing_accent": [
+   25,
+   223
+  ],
+  "missing_de": [
+   0,
+   2
+  ],
+  "misspelling": [
+   0,
+   35
+  ],
+  "near_word": [
+   2,
+   8
+  ],
+  "needed_agreement": [
+   1,
+   2
+  ],
+  "nos_agreement": [
+   2,
+   2
+  ],
+  "number_clash": [
+   3,
+   43
+  ],
+  "number_noun": [
+   3,
+   4
+  ],
+  "old_accent": [
+   0,
+   96
+  ],
+  "old_hyphen": [
+   8,
+   403
+  ],
+  "onde_aonde": [
+   2,
+   3
+  ],
+  "owner_number": [
+   0,
+   2
+  ],
+  "para_mim_infinitive": [
+   2,
+   3
+  ],
+  "participle_gender": [
+   3,
+   8
+  ],
+  "participle_number": [
+   5,
+   7
+  ],
+  "passive_agreement": [
+   0,
+   16
+  ],
+  "pleonasm": [
+   1,
+   1
+  ],
+  "plural_accent": [
+   1,
+   28
+  ],
+  "plural_agreement": [
+   21,
+   69
+  ],
+  "pronoun_place": [
+   5,
+   52
+  ],
+  "relative_preposition": [
+   1,
+   6
+  ],
+  "repeated_sentence": [
+   5,
+   10
+  ],
+  "repeated_word": [
+   8,
+   47
+  ],
+  "same_plural": [
+   2,
+   8
+  ],
+  "singular_accent": [
+   0,
+   2
+  ],
+  "singular_crase": [
+   10,
+   78
+  ],
+  "subject_comma": [
+   1,
+   5
+  ],
+  "subjunctive": [
+   2,
+   3
+  ],
+  "tampouco": [
+   0,
+   1
+  ],
+  "tense_switch": [
+   1,
+   1
+  ],
+  "ter_existential": [
+   4,
+   4
+  ],
+  "thousand_gender": [
+   0,
+   3
+  ],
+  "time_where": [
+   0,
+   4
+  ],
+  "typo": [
+   4,
+   60
+  ],
+  "verb_agreement": [
+   1,
+   3
+  ],
+  "verb_first": [
+   0,
+   2
+  ],
+  "verb_form": [
+   0,
+   1
+  ],
+  "verb_government": [
+   1,
+   9
+  ],
+  "weekday_date_mismatch": [
+   1,
+   1
+  ],
+  "why_form": [
+   1,
+   15
+  ],
+  "word_division": [
+   0,
+   5
+  ],
+  "word_form": [
+   0,
+   4
+  ],
+  "written_apart": [
+   13,
+   109
+  ]
+ }
+}
