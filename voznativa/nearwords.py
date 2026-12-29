@@ -61,7 +61,7 @@ _PHRASES = [(signs, re.compile(p, re.I), fix) for signs, p, fix in (
     (("senão ",), r"(?:^|[.;,!?]\s+|\be\s+)(?P<at>senão)\s+(?=(?:chover|for|forem|houver|tiver|tiverem|puder|puderem|vier|quiser|fizer|der|estiver|me\s+engano|fosse|tivesse|houvesse)\b)", "se não"),
     ((" se quer",), r"\b(?:nem|sem)\s+(?P<at>se\s+quer)\b", "sequer"),
     (("de baixo d",), r"(?<!andar )(?<!parte )(?<!lado )(?<!piso )(?<!quarto )\b(?P<at>de\s+baixo)\s+(?=d[aeo]s?\s+(?:mesa|cama|chuva|sol|ponte|terra|água|árvore|braço|tapete|carro|casa|chão|viaduto|lona|neve|nariz|sofá|pano|teto)\b)", "debaixo"),
-    ((" em baixo d", " em baixo,", " em baixo."), r"\b(?:fic\w+|est(?:á|ão|ava|avam|ar)|logo|ali|aí|lá|aqui|coloc\w+|escrit[oa]|assin\w+|bem|moram?)\s+(?P<at>em\s+baixo)(?=\s+d[aeo]s?\b|\s*[.,;!?])", "embaixo"),
+    ((" em baixo d", " em baixo,", " em baixo."), r"\b(?:fic\w+|est(?:á|ão|ava|avam|ar)|logo|ali|aí|lá|aqui|coloc\w+|escrit[oa]|assin\w+|bem|moram?)\s+(?P<at>em\s+baixo)(?=\s+d[aeo]s?\b|\s*[.,;!?])(?!,\s+(?:médio|moderado|alto|regular)\b)", "embaixo"),
     ((" por ventura",), r"\b(?:se|caso|quem|que|quando|acaso|e|não|você|alguém|algo|,)\s+(?P<at>por\s+ventura)\b|^(?P<too>por\s+ventura)\s+(?=[^.]*\?)", "porventura"),
     (("as vezes ",), r"(?:^|[,;:(]\s*|\b(?:e|mas|que|porque|pois|só|também|é|ou|eu|ele|ela)\s+)(?P<at>as\s+vezes)\s+(?!que\b|em\b|d[aeo]s?\b|n[ao]s?\b(?=\s+quais))(?=[a-zà-ú])", "às vezes"),
     ((" as pressas", " as escondidas", " as claras", " as cegas"), r"\b(?P<at>as\s+(?:pressas|escondidas|cegas(?!\s+(?:e|tão|que|são|eram|d\w+)\b)))\b", ("as ", "às ")),
