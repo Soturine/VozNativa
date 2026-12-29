@@ -33,7 +33,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | N51 | P1 | "acusado" que vira "culpado"; no resumo, a suspeita contada como fato | DONE: a troca reprova, e o agente recebe a lista das suspeitas; 4 deixadas como fato em 154, contra 12 | [PLAN.md](PLAN.md#resultado-da-segunda-conferência) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #204 8/8; PR #81; merge `4d5d5f9`; tag e pre-release `v0.82.0rc1` |
 | N48 | P1 | regras de prova por ano (Enem desde 2013, Encceja, Fuvest, Unicamp) e manuais de universidade | DONE: registradas; 17 de 18 respostas certas com a Skill, 8 sem ela | [AUDIT.md](../v0.81/AUDIT.md) |
 | N49 | P2 | a Skill chamada por quem só pergunta sobre a prova | duas descrições reprovaram nos pedidos apressados | [PLAN.md](../v0.81/PLAN.md#resultado-a-segunda-descrição-também-reprovou) |
 | N50 | P2 | Vunesp, UERJ, concursos, Enem 1998 a 2012, 2014, 2015 e 2021 | READY | [guia](../../guide/STANDARDS.md) |
@@ -78,3 +78,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 28/12/2026: primeira conferência: a regra apontou 29 de 197 acusações contadas como fato; reprovou.
 - 29/12/2026: segunda conferência: 4 deixadas como fato com a lista, 12 sem ela; passou.
 - 29/12/2026: CI manual [#204](https://github.com/Soturine/VozNativa/actions/runs/52444296658) sobre `82c507b`: 8 de 8. Suíte local: 2.508 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #81 integrado em `4d5d5f9`; tag e pre-release `v0.82.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.83 continua em `evolution/v0.83`.
