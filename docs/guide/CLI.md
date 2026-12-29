@@ -586,7 +586,7 @@ options:
 ### `voznativa docx apply`
 
 ```text
-usage: voznativa docx apply [-h] --out OUT [--track] [--author AUTHOR] [--comments FILE] file edits
+usage: voznativa docx apply [-h] --out OUT [--track] [--author AUTHOR] [--comments FILE] [--overwrite] file edits
 
 positional arguments:
   file
@@ -600,6 +600,7 @@ options:
   --author AUTHOR  the name shown beside each tracked change and comment (default: VozNativa)
   --comments FILE  also put comments over words of the corrected text: JSON {"p3": [["words as
                    they are", "the comment"]]}
+  --overwrite      replace a copy made before (never the original)
 ```
 
 ### `voznativa docx check`
