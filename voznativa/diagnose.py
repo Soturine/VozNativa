@@ -36,7 +36,7 @@ from pathlib import Path
 
 from .modes import MODES
 from .oldspelling import _is_known, _old_spelling_near
-from . import commas, concord, crase, forms, govern, hyphens, mixups, nearwords, oldspelling, placement, slips, spelling, usage
+from . import commas, concord, crase, everyday, forms, govern, hyphens, mixups, nearwords, oldspelling, placement, slips, spelling, usage
 
 SCHEMA_VERSION = 2   # v0.10 CP4: every diagnostic also has ``status`` and ``recommend_edit``
 CLASSES = ("formal_error", "possible_contextual_error", "internal_contradiction", "source_mismatch",
@@ -49,7 +49,7 @@ STATUSES = ("ERROR_CONFIRMED", "ACCEPTABLE_VARIANT", "STYLE_PREFERENCE", "CONTEX
 VARIANT_IN_INFORMAL = frozenset({"plural_agreement", "existential_haver", "impersonal_fazer", "para_mim_infinitive",
                                  "ter_existential", "nos_agreement", "verb_agreement", "number_clash", "passive_agreement",
                                  "participle_number", "needed_agreement", "verb_government", "ago_twice", "haver_modal", "verb_first", "number_noun", "hour_verb", "pronoun_place", "self_agreement", "subject_verb", "pleonasm", "pronoun_case", "missing_accent",
-                                 "time_where", "it_was_me", "missing_de", "half_adverb"})
+                                 "time_where", "it_was_me", "clitic_hyphen", "missing_de", "half_adverb"})
 
 
 # v0.11 (V011-GAP-13, maintainer decision): the register is three-valued. Registers the router knows as formal
@@ -666,7 +666,7 @@ _SINGULAR_GROUP = re.compile(r"\s+(?:a\s+(?!respeito\b|partir\b)|uma?\s+(?!s[ée
 # What is a slip today and was how one wrote before the reforms
 _OF_OLD_BOOKS = frozenset({"fixed_expression", "tras_traz", "word_division", "word_form", "male_crase", "why_form", "onde_aonde", "look_alike", "singular_accent",
                            "near_word", "connective", "haver_modal", "verb_first", "number_noun",
-                           "written_apart", "old_hyphen", "pronoun_place", "self_agreement", "subject_comma", "half_adverb", "time_where", "singular_crase", "tampouco", "long_participle", "thousand_gender", "subjunctive", "relative_preposition", "whose_alone", "same_plural"})
+                           "written_apart", "old_hyphen", "pronoun_place", "self_agreement", "subject_comma", "half_adverb", "time_where", "singular_crase", "tampouco", "long_participle", "thousand_gender", "subjunctive", "relative_preposition", "whose_alone", "same_plural", "clitic_hyphen"})
 
 
 # v0.70: the forms of these kinds are read by ``compare`` before anybody sees them. Mending the reading case by case left one form in
@@ -674,7 +674,7 @@ _OF_OLD_BOOKS = frozenset({"fixed_expression", "tras_traz", "word_division", "wo
 _READ_BEFORE_OFFERING = frozenset({"written_apart", "old_hyphen", "pronoun_place", "verb_form", "subject_verb", "self_agreement", "pleonasm", "subject_comma",
                                   "singular_crase", "distance_a", "tampouco", "long_participle",
                                   "owner_number", "bastante_plural", "thousand_gender", "subjunctive",
-                                  "relative_preposition", "vir_form", "same_plural", "whose_alone", "sent_plural"})
+                                  "relative_preposition", "vir_form", "same_plural", "whose_alone", "sent_plural", "clitic_hyphen"})
 
 
 def _reads_the_same(sentence: str, start: int, end: int, fix: str) -> bool:
@@ -1461,8 +1461,8 @@ def _group_and_verb(c: _Reading) -> None:
 
 def _listed_slips(c: _Reading) -> None:
     """The slips each lexicon module knows, one sentence at a time."""
-    s, text = c.s, c.text
-    for kind, start, end, message, fix in (*slips.find(s.text), *mixups.find(s.text), *forms.find(s.text), *nearwords.find(s.text), *hyphens.find(s.text), *placement.find(s.text), *commas.find(s.text), *usage.find(s.text), *crase.find(s.text), *concord.find(s.text), *govern.find(s.text)):
+    s, text, new = c.s, c.text, everyday.find(c.s.text)
+    for kind, start, end, message, fix in (*slips.find(s.text), *mixups.find(s.text), *forms.find(s.text), *nearwords.find(s.text), *hyphens.find(s.text), *placement.find(s.text), *commas.find(s.text), *usage.find(s.text), *crase.find(s.text), *concord.find(s.text), *govern.find(s.text), *new):
         if kind in _OF_OLD_BOOKS and _old_spelling_near(text, s.start + start):
             continue                                                    # "afim de ver", "olhou para traz": how old books wrote them
         if kind == "pronoun_place" and "does not open" in message and _inside_a_quotation(text, s.start + start):
@@ -1471,6 +1471,8 @@ def _listed_slips(c: _Reading) -> None:
             continue                                                    # an older rule already says it
         if kind == "same_plural" and fix:                               # v0.77: the note without a form gives way to the form
             c.out[:] = [d for d in c.out if not (d["type"] == "plural_agreement" and d["start"] < s.start + end and s.start + start < d["end"])]
+        if (kind, start, end, message, fix) in new and any(d["start"] < s.start + end and s.start + start < d["end"] and d["type"] != "repeated_word" for d in c.out):
+            continue                                                    # v0.87: another rule already says it
         if kind in ("near_word", "number_noun"):
             same = [d for d in c.out if d["start"] == s.start + start and d["end"] == s.start + end]
             if same:                                                    # "risco eminente", "alguns trecho": an older rule says it already

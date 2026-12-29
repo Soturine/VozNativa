@@ -59,6 +59,8 @@ _THEIRS = frozenset("são foram estão têm vão estavam tinham fazem querem pod
 
 def _known(verb: str) -> bool:
     """The word list has "encontrou" and not "encontrei": the first person is known by its infinitive."""
+    if verb.endswith(("ça", "çam")) and oldspelling.is_current(verb.split("ç")[0] + "cer") or verb.endswith(("aram", "eram", "iram", "asse", "esse", "isse")) and oldspelling.is_current(re.sub(r"(?:ram|sse)$", "r", verb)):
+        return True                                             # v0.87: "não esqueça-se", "não intimidaram-se"
     ends = next((e for e in (("ei", "ar"), ("i", "er"), ("i", "ir"), ("ávamos", "ar"), ("íamos", "er"), ("íamos", "ir")) if verb.endswith(e[0]) and oldspelling.is_current(verb[:-len(e[0])] + e[1])), None)
     return ends is not None or oldspelling.is_current(verb)
 
