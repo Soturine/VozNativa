@@ -30,6 +30,11 @@ O que não foi lido, como imagem, comentário ou página sem texto, aparece em `
 
 Se o 4 falhar só na redigitação, os comandos saem e o texto da Skill é dito como não provado.
 
+## O que isso não prova
+
+- Que o PDF é lido inteiro: tabela, figura e página escaneada ficam de fora, e o relatório diz.
+- Que o agente lê melhor. Mostra só que ele não precisa mais digitar o documento.
+
 ## Resultado
 
 **Passou.**
