@@ -62,10 +62,11 @@ class DeniesNothing(unittest.TestCase):
                 self.assertEqual(failures(self.SNOW, short), set())
 
     def test_the_denial_beside_it(self):
-        for short in ("A neve chegou mais cedo a Serra Alta e cobriu a estrada inteira ontem de manhã. A prefeitura liberou a descida para caminhões de carga.",
-                      "A neve não chegou mais cedo a Serra Alta, mas cobriu a estrada inteira ontem de manhã. A prefeitura não liberou a descida para caminhões de carga."):
-            with self.subTest(short):
-                self.assertNotEqual(failures(self.SNOW, short), set())
+        self.assertNotEqual(failures(self.SNOW, "A neve chegou mais cedo a Serra Alta e cobriu a estrada inteira ontem de manhã. A prefeitura liberou a descida para caminhões de carga."), set())
+
+    def test_the_emphasis_that_became_a_denial_is_for_whoever_reads(self):  # v0.83: up to v0.82, a failure
+        short = "A neve não chegou mais cedo a Serra Alta, mas cobriu a estrada inteira ontem de manhã. A prefeitura não liberou a descida para caminhões de carga."
+        self.assertIn("reader_decides", [i.get("rewording") for i in compare(self.SNOW, short, omission_allowed=True)["issues"]])
 
 
 class WithoutARequestedCut(unittest.TestCase):

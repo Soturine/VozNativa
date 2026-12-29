@@ -30,7 +30,7 @@ _READ = ("Releia cada ponto ao lado do original. Trocar palavras ou cortar o que
          "conserte se mudou quem fez ou disse, quanto, quando, ou se é certo ou só possível:")
 # v0.80: the count of "não", "pode" and "deve" does not close, and only reading tells whether the sense changed
 _DECIDE = ("Decida primeiro, lendo: a conta destas palavras não fecha, e a conta não sabe dizer se o sentido mudou. Para cada frase, ache no outro texto a que diz a mesma coisa. "
-           "Se uma afirma e a outra nega, ou se uma dá como certo o que a outra dá como possível, conserte. Se dizem o mesmo com outras palavras, não mexa:")
+           "Se uma afirma e a outra nega, se uma dá como certo o que a outra dá como possível, ou se uma dá como causa o que a outra não liga, conserte. Se dizem o mesmo com outras palavras, não mexa:")
 _SAY = {
     "identical": "O texto ficou igual ao original.",
     "fail": "Comparei com o original e falta conferir este trecho: \"…\".",
@@ -251,6 +251,7 @@ def page(report: dict, left_out_on_request: bool = False) -> str:
         out += ["", _FIX] + _points(first)
     if decide:
         out += ["", _DECIDE] + list(dict.fromkeys(f"- {'no texto' if c['side'] == 'candidate' else 'no original'}, “{c['word'].lower()}”: {_quoted(c['sentence'], c['word'])}" for i in decide for c in i["counted"][:4]))
+        out += [f"- no original: {_quoted(i['source_sentence'])}\n  no texto: {_quoted(i['candidate_sentence'])}" for i in decide if "source_sentence" in i]
     if rest:
         out += ["", _READ] + _points(sorted(rest, key=_rank))
     if asked and left_out_on_request:
