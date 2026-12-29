@@ -6,7 +6,7 @@ O VozNativa guarda as regras de algumas provas e universidades, cada uma lida no
 
 | Documento | Tipo (`--document-type`) | Edições |
 |---|---|---|
-| Redação do Enem | `redacao-enem` | 2013, 2016 a 2020, 2022 a 2026 |
+| Redação do Enem | `redacao-enem` | todas, de 1998 a 2026 |
 | Redação do Encceja | `redacao-encceja-medio`, `redacao-encceja-fundamental` | 2026 |
 | Redação da Fuvest | `redacao-fuvest` | 2027 |
 | Redação da Unicamp (Comvest) | `redacao-unicamp` | diretrizes de 2025, em uso na prova de 2027 |
@@ -25,13 +25,15 @@ O VozNativa guarda as regras de algumas provas e universidades, cada uma lida no
 
 `voznativa standards list --plain` mostra essa lista no terminal, e `voznativa standards show <id>`, os critérios, o endereço oficial e o dia da leitura.
 
-**O que falta:** as cartilhas do Enem de 2012, 2014, 2015 e 2021 não foram achadas no site do Inep, e de 1998 a 2011 não procurei documento próprio da redação. Para esses anos o programa responde que não tem a regra. Ele não usa a de outro ano. O manual da Unesp 2027 também falta: o servidor da Vunesp não aceita leitura automática, e o programa não contorna isso.
+**De onde vem a regra do Enem:** da cartilha de redação em 2013, de 2016 a 2020 e de 2022 a 2026. Nos outros anos, do edital, da portaria ou do caderno de prova. De 1998 a 2010, os documentos lidos trazem as instruções ao candidato, mas não uma lista do que dá zero. O edital da prova regular de 2010 não foi achado.
+
+**O que falta:** o manual da Unesp 2027. O servidor da Vunesp não aceita leitura automática, e o programa não contorna isso. Para um ano sem documento, o programa responde que não tem a regra. Ele não usa a de outro ano.
 
 **Concurso:** a regra é do edital de cada um. O Cebraspe e a FCC mudam a fórmula, os pesos e o número de linhas de um concurso para outro. As linhas da tabela valem só para o concurso citado.
 
 ## Cada ano com a sua regra
 
-As regras mudam. Desrespeitar os direitos humanos zerava a redação em 2013 e em 2016. Em 2017 a cartilha ainda trazia a regra, mas a Justiça a suspendeu, e o Supremo Tribunal Federal manteve a suspensão na véspera da prova. Desde 2018 ela não está na lista. A competência 5 continua a pedir respeito aos direitos humanos em todos os anos.
+As regras mudam. O primeiro Enem, em 1998, pedia título; hoje ele é opcional. De 2001 a 2006 a redação precisava de 15 linhas; desde 2011, a que tem até 7 leva zero. Desrespeitar os direitos humanos zerava a redação de 2012 a 2016. Em 2017 a cartilha ainda trazia a regra, mas a Justiça a suspendeu, e o Supremo Tribunal Federal manteve a suspensão na véspera da prova. Desde 2018 ela não está na lista. A competência 5 continua a pedir esse respeito.
 
 Por isso, diga o ano da prova:
 
@@ -87,4 +89,4 @@ O resto fica como critério de leitura, sem resposta automática.
 1. O documento vem do site de quem faz a prova ou do sistema de bibliotecas da universidade.
 2. Fica registrado o resumo criptográfico do arquivo (`sha256`), para se saber qual versão foi lida.
 3. Os critérios são escritos com outras palavras. O documento não é copiado para cá, nem as redações que ele traz.
-4. A data é a da publicação. Quando nenhuma página a informa, vale o dia em que o arquivo foi fechado, e o registro diz isso.
+4. A data é a da publicação. Quando nenhuma página a informa, vale o dia em que o arquivo foi fechado. De um caderno de prova antigo, só se sabe o ano. O registro diz qual dos casos é.

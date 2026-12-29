@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.86.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.86/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- The official essay rules of every Enem, 1998 to 2026. The 18 editions that were missing (1998 to 2012, 2014, 2015, 2021) were read in the exam booklets, calls and ordinance published by Inep.
+- `dated_by: year`, for an official document of which only the year is known.
+
+### Changed
+- `rubric --plain` is in Portuguese to the last line. The JSON is the same.
+- The page says that its sentences are a summary: agents were quoting them as the words of the official document.
+- The Skill answers a question about an exam with its rule, instead of writing another version of the text.
+
+### Fixed
+- The rules of an exam now end with its year. A text dated November 2027 used to get the rules of Enem 2026.
+
+### Measured
+- New questions about old exams, same agent: 14 of 16 right with the Skill, then 16 of 16 after a fix. Without it, and with web search allowed: 9 and 12 of 16.
+- No JSON report of the 37 earlier sources changed.
+
+### Known limits
+- For 1998 to 2010 the documents that were read give instructions to the candidate, not a list of what gets a zero.
+- The call for the regular exam of 2010 and the participant's booklet of 2021 were not found.
+
 ## 0.85.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.85/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

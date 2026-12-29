@@ -1,0 +1,123 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: inep-enem-redacao-edital-2015
+authority: Inep
+series: enem-redacao-prova
+category: edital
+title: Edital Inep nº 6, de 15 de maio de 2015 | Enem 2015
+urls:
+  official: https://download.inep.gov.br/educacao_basica/enem/edital/2015/edital_enem_2015.pdf
+  file: https://download.inep.gov.br/educacao_basica/enem/edital/2015/edital_enem_2015.pdf
+edition: '2015'
+published: '2015-05-15'
+validity:
+  from: '2015-05-15'
+  until: '2015-12-31'
+  note: date of the call; the exam booklet of the same year was read too; it governs the exam of its own year, never another
+applies_to:
+  document_types:
+  - redacao-enem
+  event: enem
+  event_year: 2015
+rights:
+  text: metadata_only
+  note: the official documents, the source texts and the essay theme are not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: publication
+  checked_at: '2026-12-29'
+  evidence: 'official files read on 2026-12-29: the essay items of the call and the essay page of the exam booklet (https://download.inep.gov.br/educacao_basica/enem/provas/2015/CAD_ENEM%202015_DIA%202_05_AMARELO.pdf,
+    sha256 e758e8479c0d25cc5baac02eb2cbf199d4561ca3d7bc7a4cd47dc97af7586f98)'
+  sha256: 74728cc3ef9466449011fd7ca6736c494c16c5c677a85d8759336c0fa480fd3a
+criteria:
+- id: competencia-1
+  kind: subjective
+  verification: VERIFIED
+  statement: masters the formal written standard of Portuguese
+  source: official call for the exam, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-2
+  kind: subjective
+  verification: VERIFIED
+  statement: understands the task and develops the theme with concepts from several fields of knowledge, inside the structure
+    of a dissertative-argumentative prose text
+  source: official call for the exam, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-3
+  kind: subjective
+  verification: VERIFIED
+  statement: selects, relates, organises and interprets information, facts, opinions and arguments in defence of a point of
+    view
+  source: official call for the exam, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-4
+  kind: subjective
+  verification: VERIFIED
+  statement: knows and uses the linguistic means (cohesion) an argument needs
+  source: official call for the exam, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-5
+  kind: subjective
+  verification: VERIFIED
+  statement: proposes an intervention for the problem discussed, respecting human rights
+  source: official call for the exam, paraphrased
+  weight: 200
+  weight_official: true
+- id: zero-fuga-ao-tema
+  kind: subjective
+  verification: VERIFIED
+  statement: complete departure from the theme
+  source: official call and exam booklet, paraphrased
+  effect: zero
+- id: zero-outro-tipo-textual
+  kind: subjective
+  verification: VERIFIED
+  statement: the text is not dissertative-argumentative
+  source: official call and exam booklet, paraphrased
+  effect: zero
+- id: zero-em-branco
+  kind: subjective
+  verification: VERIFIED
+  statement: the answer sheet is blank
+  source: official call for the exam, paraphrased
+  effect: zero
+- id: zero-poucas-linhas
+  kind: objective
+  verification: VERIFIED
+  statement: at most 7 lines written
+  source: official call and exam booklet, paraphrased
+  effect: zero
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'
+- id: zero-anulacao-proposital
+  kind: subjective
+  verification: VERIFIED
+  statement: insults, drawings or another deliberate way of annulling the essay
+  source: official call for the exam, paraphrased
+  effect: zero
+- id: zero-parte-desconectada
+  kind: subjective
+  verification: VERIFIED
+  statement: a part deliberately disconnected from the theme
+  source: official call and exam booklet, paraphrased
+  effect: zero
+- id: zero-direitos-humanos
+  kind: subjective
+  verification: VERIFIED
+  statement: a proposal of intervention that disrespects human rights
+  source: official call and exam booklet, paraphrased
+  effect: zero
+- id: linhas-copiadas
+  kind: subjective
+  verification: VERIFIED
+  statement: lines copied from the exam do not count towards the minimum
+  source: official call and exam booklet, paraphrased
+- id: maximo-30-linhas
+  kind: objective
+  verification: VERIFIED
+  statement: at most 30 lines
+  source: official exam booklet, essay page, paraphrased
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'

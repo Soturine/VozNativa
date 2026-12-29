@@ -1,0 +1,71 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: inep-enem-redacao-prova-2008
+authority: Inep
+series: enem-redacao-prova
+category: prova
+title: Caderno de prova Enem 2008 | proposta de redação
+urls:
+  official: https://riep.inep.gov.br/server/api/core/bitstreams/f9240e91-e45e-405a-b104-4db91445b5d2/content
+  file: https://riep.inep.gov.br/server/api/core/bitstreams/f9240e91-e45e-405a-b104-4db91445b5d2/content
+edition: '2008'
+published: '2008-01-01'
+validity:
+  from: '2008-01-01'
+  until: '2008-12-31'
+  note: 'only the year is known: exam booklet of 2008, yellow version, in the official repository; it holds the instructions
+    printed for the candidate and does not say what leads to a zero'
+applies_to:
+  document_types:
+  - redacao-enem
+  event: enem
+  event_year: 2008
+rights:
+  text: metadata_only
+  note: the official documents, the source texts and the essay theme are not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: year
+  checked_at: '2026-12-29'
+  evidence: 'official file read on 2026-12-29: the essay task and the instructions printed for the candidate in the booklet
+    of 2008'
+  sha256: 6076073fb452503dfb965724786445d3012e1ef559d8428a9cb166cf1026e14c
+criteria:
+- id: tipo-textual
+  kind: subjective
+  verification: VERIFIED
+  statement: a dissertative text
+  source: official exam booklet, essay page, paraphrased
+- id: escolha-da-acao
+  kind: subjective
+  verification: VERIFIED
+  statement: chooses one of the three actions of the task and shows what it can do and where it falls short
+  source: official exam booklet, essay page, paraphrased
+- id: ponto-de-vista-direitos
+  kind: subjective
+  verification: VERIFIED
+  statement: selects, organises and relates arguments, facts and opinions in defence of a point of view, without going against
+    human rights
+  source: official exam booklet, essay page, paraphrased
+- id: norma-culta
+  kind: subjective
+  verification: VERIFIED
+  statement: in the cultivated standard of written Portuguese
+  source: official exam booklet, essay page, paraphrased
+- id: genero-proibido
+  kind: subjective
+  verification: VERIFIED
+  statement: neither a poem (verses) nor a narrative
+  source: official exam booklet, essay page, paraphrased
+- id: ate-7-linhas
+  kind: objective
+  verification: VERIFIED
+  statement: at most 7 lines written
+  source: official exam booklet, essay page, paraphrased
+  effect: counted as a blank essay
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'
+- id: tinta-folha-propria
+  kind: subjective
+  verification: VERIFIED
+  statement: in ink, on the sheet meant for the essay
+  source: official exam booklet, essay page, paraphrased

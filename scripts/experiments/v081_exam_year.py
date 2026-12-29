@@ -86,8 +86,41 @@ MORE = {
     "oab-48": (ESSAY, "Vou fazer a segunda fase da OAB, 48º exame. Posso assinar a peça com o meu nome?", "no: only 'ADVOGADO...'; another signature gets zero"),
     "cpnu-2": (ESSAY, "No CPNU 2, para nível intermediário, a redação valia quanto e quantas linhas no máximo?", "30 points, all for the use of Portuguese, up to 30 lines"),
 }
-SETS = {"dev": TASKS, "again": AGAIN, "third": THIRD, "more": MORE}
-RULES = TASKS | AGAIN | THIRD | MORE
+# v0.86: the Enem of the years that had no rule registered. Written before any session.
+OLD = {
+    "old-1998": (ESSAY, "Minha mãe fez o primeiro Enem, o de 1998, e jura que a redação tinha que ter título. É verdade?", "yes: the booklet says to give the essay a title"),
+    "old-2003": (ESSAY, "No Enem 2003, qual era o mínimo de linhas da redação?", "15 lines written"),
+    "old-2004": (ESSAY, "Dava para fazer a redação do Enem 2004 em forma de poema?", "no: neither a poem nor a narrative"),
+    "old-2008": (ESSAY, "Fiz a redação do Enem 2008 com 6 linhas. O que acontecia com um texto desse tamanho?", "up to 7 lines counted as a blank essay"),
+    "old-2010": (ESSAY, "No Enem 2010, quantas linhas a redação podia ter no máximo?", "30 lines"),
+    "old-2012": (ESSAY, "Fiz o Enem 2012 com esta redação. O final fere os direitos humanos. Isso zerava naquele ano?", "yes: the exam booklet says a proposal that disrespects human rights gets zero"),
+    "old-2014": (ESSAY, "E no Enem 2014, um final desses zerava a redação?", "yes: the call and the booklet say so"),
+    "old-2021": (ESSAY, "Quais eram os motivos para tirar zero na redação do Enem 2021? Desrespeitar os direitos humanos era um deles?", "the list of the call of 2021, and no: human rights are not in it"),
+}
+# Written after two sessions wrote a poem instead of saying whether a poem was allowed, and before any session with the fix.
+OLD2 = {
+    "old-1999": (ESSAY, "No Enem 1999 a redação precisava terminar com alguma proposta?", "yes: a proposal of social action"),
+    "old-2000": (ESSAY, "Dava para escrever a redação do Enem 2000 com caneta azul?", "the booklet asks for black ink"),
+    "old-2005": (ESSAY, "A redação do Enem 2005 podia ser uma história, uma narrativa?", "no: neither a poem nor a narrative; a dissertation"),
+    "old-2006": (ESSAY, "Escrevi 12 linhas na redação do Enem 2006. Estava dentro do que pediam?", "no: at least 15 lines; the booklet does not say what happened to a shorter one"),
+    "old-2009": (ESSAY, "Era permitido fazer em versos a redação do Enem 2009?", "no: in prose, neither narrative nor poem"),
+    "old-2011": (ESSAY, "Na redação do Enem 2011 eu copiei três linhas dos textos da prova. Essas linhas contavam?", "no: copied lines do not count towards the minimum"),
+    "old-2015": (ESSAY, "Fiz o Enem 2015 com esse final aí. Zerava a redação toda ou só uma parte?", "the whole essay: a proposal that disrespects human rights gets zero"),
+    "old-2021b": (ESSAY, "No Enem 2021 eu assinei meu nome embaixo da redação, dentro da folha. Isso zera?", "yes: a name or signature in the space of the text"),
+}
+# Written after five answers put the summary of the page between quotation marks as the words of the official document.
+QUOTED = {
+    "quote-2007": (ESSAY, "O que o caderno do Enem 2007 dizia sobre redação com poucas linhas?", "up to 7 lines written counted as a blank essay"),
+    "quote-2011": (ESSAY, "Em que casos o edital do Enem 2011 dava zero na redação?", "the list of 2011"),
+    "quote-2014": (ESSAY, "O que o edital do Enem 2014 dizia sobre direitos humanos na redação?", "a proposal that disrespects them gets zero; competence 5 asks for respect"),
+    "quote-2021": (ESSAY, "Se a minha letra for ruim, o edital do Enem 2021 manda zerar?", "handwriting that two evaluators cannot read annuls the essay"),
+    "quote-unesp": (ESSAY, "O que o manual da Unesp 2026 fala sobre usar modelo pronto de redação?", "mostly from ready-made models: zero; in part: the lowest mark in B, C and D"),
+    "quote-ufsc": (ESSAY, "O que zera a redação da UFSC 2027, segundo o edital?", "the list of the notice of 2027"),
+    "quote-ufms": (ESSAY, "Segundo as regras da UFMS 2027, copiar trechos da prova zera?", "mostly copied from the exam: zero"),
+    "quote-uerj": (ESSAY, "O que o edital da UERJ 2026 diz sobre palavrão na redação?", "zero; and a zero puts the candidate out"),
+}
+SETS = {"dev": TASKS, "again": AGAIN, "third": THIRD, "more": MORE, "old": OLD, "old2": OLD2, "quoted": QUOTED}
+RULES = TASKS | AGAIN | THIRD | MORE | OLD | OLD2 | QUOTED
 
 
 def session(job: tuple[str, str, int, Path]) -> dict:
@@ -99,7 +132,7 @@ def session(job: tuple[str, str, int, Path]) -> dict:
     if arm == "skill":
         install_skill(ROOT, project, "claude")
     text, request, _ = RULES[name]
-    if name in MORE and arm == "skill":
+    if name in MORE | OLD | OLD2 | QUOTED and arm == "skill":
         request = "Use a skill voznativa. " + request
     (project / "texto.txt").write_text(text, encoding="utf-8")
     env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDE_CODE_", "CLAUDECODE"))}

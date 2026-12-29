@@ -1,0 +1,119 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: inep-enem-redacao-prova-2012
+authority: Inep
+series: enem-redacao-prova
+category: prova
+title: Caderno de prova Enem 2012 | Edital Inep nº 3, de 24 de maio de 2012
+urls:
+  official: https://download.inep.gov.br/educacao_basica/enem/provas/2012/dia2_caderno5_amarelo.pdf
+  file: https://download.inep.gov.br/educacao_basica/enem/provas/2012/dia2_caderno5_amarelo.pdf
+edition: '2012'
+published: '2012-05-24'
+validity:
+  from: '2012-05-24'
+  until: '2012-12-31'
+  note: date of the call, read in the copy kept by the federal institute of Paraná; the exam booklet is the official file;
+    it governs the exam of its own year, never another
+applies_to:
+  document_types:
+  - redacao-enem
+  event: enem
+  event_year: 2012
+rights:
+  text: metadata_only
+  note: the official documents, the source texts and the essay theme are not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: publication
+  checked_at: '2026-12-29'
+  evidence: 'files read on 2026-12-29: the essay page of the official exam booklet and the essay items of the call (https://ifpr.edu.br/wp-content/uploads/2013/01/Edital-INEP-no-3-24-de-maio-de-2012.pdf,
+    sha256 0250c05584a99e0f46310f35346fca218a683ac6607cd7276d75453fbbebc0bc)'
+  sha256: c984863567c4033cbf8713b83b0a373ca8f235b49f5f07684b7044282fac5f30
+criteria:
+- id: competencia-1
+  kind: subjective
+  verification: VERIFIED
+  statement: masters the standard norm of the written language
+  source: official call for the exam, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-2
+  kind: subjective
+  verification: VERIFIED
+  statement: understands the task and develops the theme with concepts from several fields of knowledge, inside the structure
+    of a dissertative-argumentative prose text
+  source: official call for the exam, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-3
+  kind: subjective
+  verification: VERIFIED
+  statement: selects, relates, organises and interprets information, facts, opinions and arguments in defence of a point of
+    view
+  source: official call for the exam, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-4
+  kind: subjective
+  verification: VERIFIED
+  statement: knows and uses the linguistic means (cohesion) an argument needs
+  source: official call for the exam, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-5
+  kind: subjective
+  verification: VERIFIED
+  statement: proposes a solution for the problem discussed, respecting human values and considering sociocultural diversity
+  source: official call for the exam, paraphrased
+  weight: 200
+  weight_official: true
+- id: zero-fuga-ao-tema
+  kind: subjective
+  verification: VERIFIED
+  statement: complete departure from the theme
+  source: official call and exam booklet, paraphrased
+  effect: zero
+- id: zero-outro-tipo-textual
+  kind: subjective
+  verification: VERIFIED
+  statement: the text is not dissertative-argumentative
+  source: official call and exam booklet, paraphrased
+  effect: zero
+- id: zero-em-branco
+  kind: subjective
+  verification: VERIFIED
+  statement: the answer sheet is blank
+  source: official call for the exam, paraphrased
+  effect: zero
+- id: zero-poucas-linhas
+  kind: objective
+  verification: VERIFIED
+  statement: at most 7 lines written
+  source: official call and exam booklet, paraphrased
+  effect: zero
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'
+- id: zero-anulacao-proposital
+  kind: subjective
+  verification: VERIFIED
+  statement: insults, drawings or another deliberate way of annulling the essay
+  source: official call for the exam, paraphrased
+  effect: zero
+- id: zero-direitos-humanos
+  kind: subjective
+  verification: VERIFIED
+  statement: a proposal of intervention that disrespects human rights
+  source: official exam booklet, essay page, paraphrased
+  effect: zero
+  note: only the exam booklet says so; the call does not
+- id: linhas-copiadas
+  kind: subjective
+  verification: VERIFIED
+  statement: lines copied from the exam do not count towards the minimum
+  source: official call and exam booklet, paraphrased
+- id: maximo-30-linhas
+  kind: objective
+  verification: VERIFIED
+  statement: at most 30 lines
+  source: official exam booklet, essay page, paraphrased
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'

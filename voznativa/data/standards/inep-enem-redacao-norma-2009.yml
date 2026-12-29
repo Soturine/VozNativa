@@ -1,0 +1,88 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: inep-enem-redacao-norma-2009
+authority: Inep
+series: enem-redacao-prova
+category: norma
+title: Portaria Inep nº 109, de 27 de maio de 2009 | Caderno de prova Enem 2009
+urls:
+  official: https://riep.inep.gov.br/server/api/core/bitstreams/f3bc596b-e795-4ab0-a3f1-8340378d1736/content
+  file: https://riep.inep.gov.br/server/api/core/bitstreams/f3bc596b-e795-4ab0-a3f1-8340378d1736/content
+edition: '2009'
+published: '2009-05-28'
+validity:
+  from: '2009-05-28'
+  until: '2009-12-31'
+  note: publication date of the ordinance in the official gazette; the instructions come from the exam booklet, which was
+    read too and does not say what leads to a zero
+applies_to:
+  document_types:
+  - redacao-enem
+  event: enem
+  event_year: 2009
+rights:
+  text: metadata_only
+  note: the official documents, the source texts and the essay theme are not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: publication
+  checked_at: '2026-12-29'
+  evidence: 'official files read on 2026-12-29: annex V of the ordinance and the essay page of the booklet (https://download.inep.gov.br/educacao_basica/enem/provas/2009/dia2_caderno5_amarelo.pdf,
+    sha256 f58ff0790218fa48676c7c8472f79be3e4ec74f70ca7dc6fc8915c7cfde82538)'
+  sha256: ede0f90f52ae9ac61ba2d5959c525835204bf8cacfd927b1ddb7a531d3252e1c
+criteria:
+- id: competencia-1
+  kind: subjective
+  verification: VERIFIED
+  statement: masters the cultivated standard of the written language
+  source: official ordinance, annex V, paraphrased
+- id: competencia-2
+  kind: subjective
+  verification: VERIFIED
+  statement: understands the task and develops the theme with concepts from several fields of knowledge, inside the structure
+    of a dissertative-argumentative prose text
+  source: official ordinance, annex V, paraphrased
+- id: competencia-3
+  kind: subjective
+  verification: VERIFIED
+  statement: selects, relates, organises and interprets information, facts, opinions and arguments in defence of a point of
+    view
+  source: official ordinance, annex V, paraphrased
+- id: competencia-4
+  kind: subjective
+  verification: VERIFIED
+  statement: knows and uses the linguistic means (cohesion) an argument needs
+  source: official ordinance, annex V, paraphrased
+- id: competencia-5
+  kind: subjective
+  verification: VERIFIED
+  statement: proposes an intervention for the problem discussed, respecting human rights
+  source: official ordinance, annex V, paraphrased
+- id: proposta-acao-social-direitos
+  kind: subjective
+  verification: VERIFIED
+  statement: makes a proposal of social action that respects human rights
+  source: official exam booklet, essay page, paraphrased
+- id: prosa
+  kind: subjective
+  verification: VERIFIED
+  statement: 'in prose: neither a narrative nor a poem'
+  source: official exam booklet, essay page, paraphrased
+- id: ate-7-linhas
+  kind: objective
+  verification: VERIFIED
+  statement: at most 7 lines written
+  source: official exam booklet, essay page, paraphrased
+  effect: counted as a blank essay
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'
+- id: maximo-30-linhas
+  kind: objective
+  verification: VERIFIED
+  statement: at most 30 lines
+  source: official exam booklet, essay page, paraphrased
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'
+- id: tinta-folha-propria
+  kind: subjective
+  verification: VERIFIED
+  statement: in ink, on the sheet meant for the essay
+  source: official exam booklet, essay page, paraphrased

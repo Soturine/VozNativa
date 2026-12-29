@@ -313,6 +313,12 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.86.0 — release candidate `0.86.0rc1` (`docs/releases/v0.86/`): a regra da redação do Enem de todos os anos, de 1998 a 2026, com a página em português; regra de prova acaba com o ano da prova
+- [x] a regra oficial da redação do Enem de todos os anos, de 1998 a 2026
+- [x] `rubric --plain` em português até a última linha, com o aviso de que é um resumo
+- [x] a regra de uma prova não vale depois do ano dela
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.85.0 — release candidate `0.85.0rc1` (`docs/releases/v0.85/`): o mesmo resultado, mais rápido: comparar um livro leva pouco mais de um minuto, o `compare` parte 28% antes, e arquivo estranho não trava mais
 - [x] as regras de gramática numa função por família, sem mudar nenhum relatório
 - [x] comparar um livro em pouco mais de um minuto; uma letra grega não atrasa mais
