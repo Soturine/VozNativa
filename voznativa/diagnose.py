@@ -410,19 +410,31 @@ def _an_article_quotes(kind: str, text: str, a: int, b: int) -> bool:
     """v0.98: what was left of the wrong warnings in 360 scientific articles."""
     before, said, after = text[max(0, a - 160):a], text[a:b], text[b:b + 60]
     if kind == "repeated_sentence":
-        return bool(re.match(r"\s*\([A-ZÀ-Ý][\wÀ-ÿ]+[^()\n]{0,40},\s*(?:19|20)\d\d", after))      # the passage of a book, and its page
+        return bool(re.match(r"\s*\([A-ZÀ-Ý][\wÀ-ÿ]+[^()\n]{0,40},\s*(?:19|20)\d\d", after) or len(said.split()) < 16 and re.match(r"(?:Não\s+)?[Hh]ouve\s", said))      # the passage of a book, and its page; two results alike
     if kind == "plural_agreement":
-        return bool(re.match(r"\s[sm](?![^\W\d_])", after))     # "dos anúncio s": the PDF broke the word
+        return bool(re.match(r"\s[sm](?![^\W\d_])", after)      # "dos anúncio s": the PDF broke the word
+                    or re.match(r"[oa]s\s+[a-zà-ú]+[ae]$", said) and re.search(r"(?:[a-zà-ú]{3,}s\s+|[a-zà-ú]a,\s+)$", before) and re.match(r"\s*(?:\d{1,3}\s*)?[.;]|\s+e\s+(?:é|são|se)\s", after))      # "uma parte dos profissionais as pratica."; "ela os ilustra, os forma e é formada"
     if kind == "repeated_word":
-        return bool(re.search(r"\((?:como|ex\.:?|p\. ex\.:?)\s+$", before))                       # "(como apenas apenas)": the example of a linguist
+        return bool(re.search(r"\((?:como|ex\.:?|p\. ex\.:?)\s+$", before)                        # "(como apenas apenas)": the example of a linguist
+                    or re.fullmatch(r"([a-zà-ú]{1,2})\s+\1", said) and (before.rstrip()[-1:] in ("[", "(", "]") or after.lstrip()[:1] in ("]", ")") or said == "au au" or re.search(r"\([A-Z]\.\s?\d+\)", after))      # "[é é] (T.10)": speech copied out
+                    or said == "ser ser" and re.search(r"(?<![\w-])(?:cada|o|um|do|ao|todo)\s+$", before))       # "melhor para cada ser ser o que é"
     if kind == "connective":
         return said.lower() == "em baixo" and bool(re.match(r",?\s+(?:e|ou|a|médio|moderado|regular)\s", after))
     if kind == "devido_a":                                      # "devido as variáveis serem qualitativas": "porque as variáveis são"
         return bool(re.match(r"\s+(?:[^\W\d_]+\s+){1,5}(?:serem|terem|estarem|haverem|ficarem)(?![\w-])", text[b:b + 120]))
     if kind == "number_noun":
-        return bool(re.search(r"(?<![\w-])(?:nota|escala|zero)(?![\w-])", before, re.I))            # "zero significou nenhum incômodo e dez incômodo severo"
-    if kind == "missing_accent" and said.lower() == "historia":
-        return after.lower().lstrip().startswith("magistra")
+        return bool(re.search(r"(?<![\w-])(?:nota|escala|zero)(?![\w-])", before, re.I)            # "zero significou nenhum incômodo e dez incômodo severo"
+                    or said.lower().endswith(" taxa") and re.match(r"\s+[a-zà-ú]+[oe]s(?![\w-])", after))       # "oito taxa válidos": the plural of "táxon"
+    if kind in ("missing_accent", "accent_in_context"):          # "ultima ratio", "historia peri phuseôs", "ante oculos"; "mas também o influencia": of "influência" it would be "a"
+        return bool(re.match(r"\s+(?:magistra|ratio|peri|vitae|mundi|sacra|naturalis|animalium)(?![\w-])", after, re.I) or re.search(r"(?<![\w-])ante\s+$", before) and said == "oculos"
+                    or re.fullmatch(r"(?:influ|experi|evid|refer|sent|pot|viv|silen|negoc)[a-z]*[ei]?ncia", said) and re.search(r"(?<![\w-])os?\s+$", before)
+                    or said == "experiencia" and re.match(r"\s+(?:ou|e)\s+[a-zà-ú]+(?:ou|a|ava)(?![\w-])", after) and re.search(r"(?<![\w-])que\s+[oa]s?\s+$", before))
+    if kind == "singular_crase":                                # "devido a junção delas não propiciarem": "porque a junção"
+        return bool(re.search(r"devido\s+$", before) and re.match(r"\s+(?:[^\W\d_]+\s+){1,9}[a-zà-ú]{3,}(?:ar|er|ir)em(?![\w-])", text[b:b + 120]))
+    if kind == "same_plural":                                   # "ela toma suas decisões influenciada pela posse": she
+        return bool(re.search(r"(?<![\w-])(?:suas|seus)\s+[a-zà-ú]+s\s+$", before) and re.match(r"\s+(?:pel[oa]s?|por)(?![\w-])", after))
+    if kind == "pronoun_place":                                 # "Você treinou? Me mostre": the questions that were asked
+        return said[:1].isupper() and bool(re.search(r"(?<![\w-])[Vv]ocê(?![\w-])[^\n]*\?\s+$", before))
     return False
 
 

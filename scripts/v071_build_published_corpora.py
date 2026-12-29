@@ -13,7 +13,7 @@ The earlier sets were passages chosen for a rule. These are whole texts, drawn w
 The script prints counts only: nobody reads a text before the plan that uses it is committed. Text goes to
 ``~/.voznativa/published-v071/<stratum>.jsonl``; the repository gets the manifests in ``evals/v071/``.
 
-    python scripts/v071_build_published_corpora.py voices|science|speech|news [second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh]
+    python scripts/v071_build_published_corpora.py voices|science|speech|news [second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth]
 
 ``second`` draws the texts that follow those in the same shuffled lists, for the second conference: ``~/.voznativa/published-v071-second/`` and the
 manifests ``evals/v071/<STRATUM>_SECOND_MANIFEST.json``. ``third`` goes on from there, for the measure of v0.76: ``~/.voznativa/published-v076/`` and ``evals/v076/``; ``fourth`` is its second reading
@@ -21,7 +21,8 @@ manifests ``evals/v071/<STRATUM>_SECOND_MANIFEST.json``. ``third`` goes on from 
 ``fifth`` is for the second reading of v0.79, if there has to be one (``published-v079/``, ``evals/v079/``), and
 ``sixth`` and ``seventh`` are the two readings of v0.91 (``published-v091/``, ``published-v091-second/``, ``evals/v091/``). ``eighth`` and ``ninth`` are the two of v0.93, of 180 scientific
 articles each and nothing else (``published-v093/``, ``published-v093-second/``, ``evals/v093/``). ``tenth`` is for v0.95, 300 articles of Global Voices and nothing else (``published-v095/``, ``evals/v095/``),
-and ``eleventh`` is its second reading, of 180 scientific articles (``published-v095-second/``).
+and ``eleventh`` is its second reading, of 180 scientific articles (``published-v095-second/``). ``twelfth`` is for v0.98, 180 scientific
+articles (``published-v098/``).
 """
 from __future__ import annotations
 
@@ -50,8 +51,8 @@ SEED, VOICES, ARTICLES, NEWS = 71, 300, 90, 480
 DRAWS = (("first", "published-v071", "v071", False), ("second", "published-v071-second", "v071", True), ("third", "published-v076", "v076", False), ("fourth", "published-v076-second", "v076", True),
          ("fifth", "published-v079", "v079", False), ("sixth", "published-v091", "v091", False), ("seventh", "published-v091-second", "v091", True),
          ("eighth", "published-v093", "v093", False), ("ninth", "published-v093-second", "v093", True), ("tenth", "published-v095", "v095", False),
-         ("eleventh", "published-v095-second", "v095", True))
-ONLY = {"eighth": "SCIENCE", "ninth": "SCIENCE", "tenth": "VOICES", "eleventh": "SCIENCE"}      # draws of one stratum
+         ("eleventh", "published-v095-second", "v095", True), ("twelfth", "published-v098", "v098", False))
+ONLY = {"eighth": "SCIENCE", "ninth": "SCIENCE", "tenth": "VOICES", "eleventh": "SCIENCE", "twelfth": "SCIENCE"}      # draws of one stratum
 DRAW = next((n for n, (word, *_) in enumerate(DRAWS) if n and word in sys.argv[2:]), 0)
 OUT, MANIFESTS = HOME / DRAWS[DRAW][1], ROOT / "evals" / DRAWS[DRAW][2]
 NAME = "{}_SECOND_MANIFEST.json" if DRAWS[DRAW][3] else "{}_MANIFEST.json"
@@ -94,7 +95,7 @@ def build_voices() -> dict:
     for a in pool:
         text = v028._paragraphs(a["content"]["rendered"])
         if len(text.split()) >= MIN_WORDS:
-            rows.append({"id": f"p{'vwxyzcdefgh'[DRAW]}-{len(rows) + 1:04d}", "url": a["link"], "title": html.unescape(a["title"]["rendered"]), "text": text})
+            rows.append({"id": f"p{'vwxyzcdefghi'[DRAW]}-{len(rows) + 1:04d}", "url": a["link"], "title": html.unescape(a["title"]["rendered"]), "text": text})
         if len(rows) == VOICES:
             break
     return _save("voices", rows, "globalvoices-pt", "CC-BY-3.0", "Global Voices em Português and its authors and translators, https://pt.globalvoices.org (CC BY 3.0)", pool=len(pool))
@@ -138,7 +139,7 @@ def build_science() -> dict:
         if d["skip"] or (d["doi"] or "").lower() in used:
             skipped[d["skip"] or "used"] = skipped.get(d["skip"] or "used", 0) + 1
             continue
-        rows.append({"id": f"p{'stuabeqijkl'[DRAW]}-{len(rows) + 1:04d}", "pid": code, "doi": d["doi"], "url": d["url"], "license": f"CC-BY-{d['version']}", "text": d["text"]})
+        rows.append({"id": f"p{'stuabeqijklm'[DRAW]}-{len(rows) + 1:04d}", "pid": code, "doi": d["doi"], "url": d["url"], "license": f"CC-BY-{d['version']}", "text": d["text"]})
         print(len(rows), file=sys.stderr, flush=True)
         if len(rows) == (180 if DRAW > 6 else ARTICLES):
             break
