@@ -66,13 +66,15 @@ import os
 import re
 import tempfile
 import zipfile
+import zlib
 from datetime import datetime, timezone
 from itertools import count
 from pathlib import Path
 from xml.etree import ElementTree
+from xml.parsers import expat
 from xml.sax.saxutils import escape, quoteattr, unescape
 
-from . import docx_comments, docx_inplace, hidden
+from . import docx_comments, docx_inplace, files, hidden
 
 SCHEMA_VERSION = 1
 DOCUMENT = "word/document.xml"
@@ -185,18 +187,40 @@ def _conformance(xml: str, name: str) -> str:
     return next(_NAMESPACES[uri] for uri, pre in found.items() if pre == "w")
 
 
+def _damaged(name: str, detail: object) -> DocxError:
+    return DocxError(f"{name}: o arquivo está danificado ou incompleto ({detail}); peça outra cópia, ou abra no Word e salve de novo. Nada foi lido")
+
+
+class _Package(zipfile.ZipFile):
+    """v0.109: a part that cannot be taken out of the package is a damaged file, and not one more kind of technical error."""
+
+    def read(self, name, pwd=None):
+        try:
+            return super().read(name, pwd)
+        except (zipfile.BadZipFile, zlib.error, EOFError, NotImplementedError) as error:
+            raise _damaged(Path(str(self.filename)).name, f"{getattr(name, 'filename', name)}: {type(error).__name__}") from None
+
+
+def _broken(xml: str) -> str | None:
+    """Where the XML of a part breaks. Word does not open such a file, and what is read of it would be a part with no notice."""
+    try:
+        expat.ParserCreate().Parse(xml.encode("utf-8", "surrogatepass"), True)
+    except expat.ExpatError as error:
+        return str(error)
+    return None
+
+
 def _open_package(path: Path) -> zipfile.ZipFile:
     """The package, opened only after the container and its member list are known to be safe (v0.12 D5)."""
     with open(path, "rb") as fh:
         head = fh.read(8)
     if head == _CFB_MAGIC:
-        raise DocxError(f"{path.name}: OLE container, not a DOCX package: a password-protected (encrypted) "
-                        "document or a legacy .doc. Nothing was read; remove the password or save as .docx in "
-                        "Word, then try again")
+        raise DocxError(files.told(path))
     try:
-        z = zipfile.ZipFile(path)
-    except zipfile.BadZipFile as error:
-        raise DocxError(f"{path.name}: not a ZIP package ({error})") from None
+        z = _Package(path)
+    except (zipfile.BadZipFile, NotImplementedError, ValueError) as error:
+        other = files.told(path)
+        raise (DocxError(other) if other else _damaged(path.name, error)) from None
     infos = z.infolist()
     problem = None
     if len(infos) > MAX_MEMBERS:
@@ -219,16 +243,21 @@ def _read_document(path: Path) -> tuple[str, list[str]]:
     with _open_package(path) as z:
         names = z.namelist()
         if DOCUMENT not in names:
-            raise DocxError(f"{path.name}: no {DOCUMENT} (not a Word document)")
+            raise _damaged(path.name, f"no {DOCUMENT}") if any(n.startswith("word/") for n in names) else DocxError(files.told(path) or f"{path.name}: no {DOCUMENT} (not a Word document)")
+        if "[Content_Types].xml" not in names:
+            raise _damaged(path.name, "no [Content_Types].xml")
         if z.getinfo(DOCUMENT).file_size > MAX_DOCUMENT_BYTES:
             raise DocxError(f"{path.name}: {DOCUMENT} larger than {MAX_DOCUMENT_BYTES} bytes uncompressed")
         try:
             xml = z.read(DOCUMENT).decode("utf-8")
         except UnicodeDecodeError:
-            raise DocxError(f"{path.name}: {DOCUMENT} is not UTF-8") from None
+            raise _damaged(path.name, f"{DOCUMENT} is not UTF-8") from None
     # A Word document never declares a DTD; one here is the entity-expansion vector, refused before any parse.
     if re.search(r"<!DOCTYPE|<!ENTITY", xml[:4096] + xml[-4096:], re.I) or "<!ENTITY" in xml:
         raise DocxError(f"{path.name}: {DOCUMENT} declares a DTD or entities (refused)")
+    broken = _broken(xml)
+    if broken:
+        raise _damaged(path.name, f"{DOCUMENT}: {broken}")
     _conformance(xml, path.name)
     return xml, names
 
@@ -416,6 +445,9 @@ def _other_parts(path: Path) -> tuple[list[dict], dict[str, str]]:
             if re.search(r"<!DOCTYPE|<!ENTITY", xml, re.I):
                 refused[name] = "declares a DTD or entities (refused, not parsed)"
                 continue
+            if _broken(xml.lstrip("\ufeff").split("?>", 1)[-1]):
+                refused[name] = "damaged: its text was not read"
+                continue
             stem = name.removeprefix("word/").removesuffix(".xml")
             kind = _text_kind(name, types)
             if name in notes:
@@ -518,7 +550,7 @@ def _notes(z: zipfile.ZipFile) -> dict[str, str]:
                 xml = z.read(name).decode("utf-8")
             except UnicodeDecodeError:
                 continue
-            if not re.search(r"<!DOCTYPE|<!ENTITY", xml, re.I):
+            if not re.search(r"<!DOCTYPE|<!ENTITY", xml, re.I) and not _broken(xml):
                 out[name] = xml
     return out
 
@@ -583,9 +615,14 @@ def apply(source: str | Path, edits: dict, output: str | Path, overwrite: bool =
     edit a protected paragraph, or to put a line break inside a paragraph.
     ``track`` (v0.102) is the name of who makes the changes: they are written as tracked changes, to accept or refuse in Word.
     ``comments`` (v0.106) are put over words of the corrected text, in the name of ``author`` (``docx_comments``)."""
+    for what, example in ((edits, '{"p3": [["as it is", "as it should be"]]}'), (comments or {}, '{"p3": [["the words as they are", "the comment"]]}')):
+        if not isinstance(what, dict):
+            raise DocxError(f"the list goes by paragraph, {example}, and not as {type(what).__name__}")
+    comments = {pid: asked for pid, asked in (comments or {}).items() if asked != []}
     source, output = Path(source).resolve(), Path(output).resolve()
     if source == output:
         raise DocxError("the output must be a new file; the original is never written")
+    files.place_for(output, ".docx")
     if output.exists() and not overwrite:
         raise DocxError(f"{output.name} already exists")
     source_sha = hashlib.sha256(source.read_bytes()).hexdigest()

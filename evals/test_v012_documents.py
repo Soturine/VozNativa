@@ -144,7 +144,7 @@ class UnsafePackages(Fixture):
     def test_an_encrypted_or_legacy_container_gets_an_actionable_error(self):
         src = self.tmp / "e.docx"
         src.write_bytes(bytes.fromhex("d0cf11e0a1b11ae1") + b"\x00" * 600)
-        with self.assertRaisesRegex(docx.DocxError, "password-protected .* save as \\.docx"):
+        with self.assertRaisesRegex(docx.DocxError, "documento com senha; .* salve como \\.docx"):
             docx.extract(src)
 
     def test_unsafe_member_names_are_refused(self):

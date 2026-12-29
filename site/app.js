@@ -148,6 +148,8 @@
     {nome: TF.integrity[0], mostra() { const t = linha(); const txt = F.integrity.text;
       for (const c of txt) { const o = c.charCodeAt(0); t.append(o === 0x200b ? el("span", {className: "oculto vazio"}) : o > 0x3ff && o < 0x530 ? el("span", {className: "oculto", textContent: c}) : c); }
       palco.append(t, fala(TF.integrity[1](F.integrity.found.length))); }},
+    {nome: TF.document[0], mostra() { const w = F.document, t = linha(), v = fala(""), c = opcoes(TF.document[1], n => {
+      escreve(t, [w.fixed, w.doubt, w.hidden][n], n === 0 ? {pino: ["os potes"]} : n === 1 ? {pino: [w.about]} : {}); t.classList.toggle("branco", n === 2); v.innerHTML = TF.document[2](w)[n]; }); palco.append(t, v, c.grupo); c.inicia(); }},
     {nome: TF.long[0], mostra() { const u = el("div", {className: "unidades"}), L = F.long;
       const fixas = L.units.filter(s => s === "protected").length;
       L.units.forEach((s, i) => { const b = el("i", {className: s === "protected" ? "fixo" : ""}); b.style.setProperty("--n", i); u.append(b); });

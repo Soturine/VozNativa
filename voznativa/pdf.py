@@ -23,6 +23,7 @@ reliably, or recognise inline math inside a sentence.
 from __future__ import annotations
 
 import hashlib
+import logging
 import os
 import re
 import tempfile
@@ -30,7 +31,7 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
-from . import hidden, oldspelling, pdf_layout
+from . import files, hidden, oldspelling, pdf_layout
 
 SCHEMA_VERSION = 1
 LIGATURES = {"ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl", "ﬅ": "st", "ﬆ": "st"}
@@ -61,6 +62,7 @@ def _pypdf():
     except ImportError as error:
         raise PdfUnavailable("PDF support needs the optional dependencies: python -m pip install pypdfium2 pypdf") \
             from error
+    logging.getLogger("pypdf").addHandler(logging.NullHandler())        # its remarks on a damaged file, in English, went to the screen before ours
     return pypdf
 
 
@@ -109,7 +111,8 @@ def extract(path: str | Path) -> dict:
     except Exception as error:  # noqa: BLE001 - the readers raise many types on a malformed file
         if isinstance(error, PdfLocked) or "password" in str(error).lower():
             raise ValueError(f"{path.name}: encrypted PDF (decrypt it first; no password is tried)") from None
-        raise ValueError(f"{path.name}: unreadable PDF ({type(error).__name__})") from None
+        other = None if raw.startswith(b"%PDF") else files.told(path)
+        raise ValueError(other or f"{path.name}: o PDF está danificado ou incompleto; peça outra cópia. Nada foi lido") from None
     unseen = hidden.in_pdf(path, normalise) if reader == "pypdfium2" else []
     vocabulary = Counter(w.lower() for page in pages for w in re.findall(r"[^\W\d_]+(?:-[^\W\d_]+)*(?!-?\w*-\n)", page))
     elements, protected, kept, joined = [], [], [], []
@@ -237,6 +240,18 @@ def to_text(ir: dict) -> str:
 
 
 def annotate(source: str | Path, notes: list[dict], output: str | Path, overwrite: bool = False, author: str = "VozNativa") -> dict:
+    """``_annotate``, with the notes looked at first and one kind of error (v0.109): pypdf raises many types on a damaged file, some of them only while it writes."""
+    if not isinstance(notes, list) or not notes or not all(isinstance(n, dict) and str(n.get("text") or "").strip() and (n.get("quote") or str(n.get("page", "")).isdigit()) for n in notes):
+        raise ValueError('the notes are a list, [{"quote": "words of the page", "text": "the comment"}, {"page": 3, "text": "a comment on the whole page"}], and each has a text')
+    try:
+        return _annotate(source, notes, output, overwrite, author)
+    except (ValueError, OSError, PdfUnavailable):
+        raise
+    except Exception:  # noqa: BLE001 - told below in one line
+        raise ValueError(f"{Path(source).name}: o PDF está danificado ou incompleto; peça outra cópia. Nada foi gravado") from None
+
+
+def _annotate(source: str | Path, notes: list[dict], output: str | Path, overwrite: bool, author: str) -> dict:
     """A new PDF with one sticky note per page listed in ``notes``
     (``[{"page": 3, "text": "..."}]``, pages from 1). v0.105: a note with ``quote``, a few words of the page, is a highlight over them, with the text in it."""
     pypdf = _pypdf()
@@ -244,6 +259,7 @@ def annotate(source: str | Path, notes: list[dict], output: str | Path, overwrit
     source, output = Path(source).resolve(), Path(output).resolve()
     if source == output:
         raise ValueError("the output must be a new file; the original is never written")
+    files.place_for(output, ".pdf")
     if output.exists() and not overwrite:
         raise ValueError(f"{output.name} already exists")
     source_sha = hashlib.sha256(source.read_bytes()).hexdigest()

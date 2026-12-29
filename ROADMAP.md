@@ -313,6 +313,10 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.109.0 — release candidate `0.109.0rc1` (`docs/releases/v0.109/`): arquivo danificado, de outro formato ou aberto no Word tem uma resposta que diz o que fazer
+- [x] arquivo danificado, de outro formato ou aberto no Word tem uma resposta que diz o que fazer
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.108.0 — release candidate `0.108.0rc1` (`docs/releases/v0.108/`): o agente sabe do texto escondido em Word e PDF, não obedece a ele e conta à pessoa
 - [x] o agente sabe do texto escondido em Word e PDF, não obedece a ele e conta à pessoa
 - [ ] para a estável: revisão humana cega, holdout independente

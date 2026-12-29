@@ -107,7 +107,7 @@ class ErrorsSayWhatToDo(unittest.TestCase):
             bad = Path(tmp) / "latin1.txt"
             bad.write_bytes("ação".encode("latin-1"))
             code, _, err = cli("diagnose", str(bad))
-        self.assertEqual(code, 64)
+        self.assertEqual(code, 0)                               # v0.109: read as Windows-1252, and said
         self.assertIn("não está em UTF-8", err)
 
     def test_a_directory(self):

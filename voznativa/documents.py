@@ -72,7 +72,8 @@ def listing(path: str | Path, start: str | None = None, warnings: bool = False, 
         for d in diagnose(text)["diagnostics"]:
             found.setdefault(about["ids"][_nth(about, d["start"])], []).append(_warning(text, d))
     unread = ir["coverage"]["not_read"]
-    out = [f"{Path(path).name}: {len(rows)} parágrafos com texto. " + ("O número depois de pg é a página." if is_pdf else "Entre colchetes, o que o parágrafo é e o que não pode mudar nele.")]
+    out = [f"{Path(path).name}: {len(rows)} parágrafos com texto. " + ("O número depois de pg é a página." if is_pdf else "Entre colchetes, o que o parágrafo é e o que não pode mudar nele.")
+           + ("" if any("part" not in e for e in rows) else " O corpo não tem texto. Se quem abre vê texto, ele está dentro de imagem, e imagem não é lida: conte à pessoa.")]
     if ir.get("hidden"):
         out.append(hidden.told(ir["hidden"]))
     if unread:
