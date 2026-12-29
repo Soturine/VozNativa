@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.91.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.91/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Fixed
+- `diagnose` gives fewer false warnings on whole published texts: "essa variável especifica a causa", "chegar aonde as pessoas estão", "e os agride quando", "foi preciso a ajuda", "vários media", "ao calhas". For "estavam dormido" it now offers "dormindo".
+- In a long text, what somebody interviewed says ("dor nas perna") is no longer corrected.
+
+### Measured
+- Published texts nobody had opened: 6.1% of the warnings are false (21 of 344), under the limit of 8% for the first time. The three measures before gave 12.6%, 12.8% and 9.1%.
+- No automatic correction was wrong. Same speed.
+
+### Known limits
+- The 95% interval goes from 4.0% to 9.2%. In scientific articles 10 of 97 warnings were wrong.
+- About 30 right warnings in 25,000 no longer appear in forum texts ("numa pasta especifica que guarda"). They come back in 0.92.
+
 ## 0.90.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.90/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
