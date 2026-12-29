@@ -27,3 +27,8 @@ Uma troca é recusada quando o trecho antigo não aparece no parágrafo, aparece
 - A suíte inteira passa.
 
 Se o 3 falhar, os comandos saem, mas a Skill não manda usá-los primeiro, e o resultado é dito como foi.
+
+## O que isso não prova
+
+- Que o agente acha mais erros em qualquer documento. São quatro sessões, com um documento.
+- Que os descuidos sorteados se parecem com os de uma pessoa.
