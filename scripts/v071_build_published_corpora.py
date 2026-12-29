@@ -124,7 +124,7 @@ def _whole(code: str) -> dict:
 def build_science() -> dict:
     science.AGENT = "corpus-research-client/1.0"
     science.WINDOW, science.OUT = SCIENCE_WINDOW, OUT / "science-pool" / "items.jsonl"      # pool() keeps its list there
-    old = [i for path in (ROOT / "evals").glob("v0*/*SCIENCE*_MANIFEST.json") for i in json.loads(path.read_text(encoding="utf-8"))["items"]]
+    old = [i for path in (ROOT / "evals").glob("v*/*SCIENCE*_MANIFEST.json") if path.parent.name != MANIFESTS.name for i in json.loads(path.read_text(encoding="utf-8"))["items"]]
     used = _first("SCIENCE", "pid") | {i.get("pid") for i in old} | {(i.get("doi") or "").lower() for i in old} - {""}
     codes = [c for c in science.pool() if c not in used]
     random.Random(SEED).shuffle(codes)
@@ -176,7 +176,7 @@ def build_speech() -> dict:
 
 def build_news() -> dict:
     used = []
-    for path in sorted((ROOT / "evals").glob("v0*/*_MANIFEST.json")):
+    for path in sorted((ROOT / "evals").glob("v*/*_MANIFEST.json")):
         manifest = json.loads(path.read_text(encoding="utf-8"))
         items = manifest.get("items") or []
         if (path.parent.name not in {home for _, _, home, _ in DRAWS} or path in [Path(str(b).format("NEWS")) for b in BEFORE]) and manifest.get("source") == "wikinoticias" and items and all("pageid" in i for i in items):

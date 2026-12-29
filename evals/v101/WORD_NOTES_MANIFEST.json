@@ -6,10 +6,11 @@
  "attribution": "the authors of each record, https://zenodo.org",
  "selection": {
   "rule": "scripts/v101_build_word_notes.py",
-  "kept": 30,
+  "kept": 29,
   "without_notes": 168,
   "not_opened": 0,
-  "not_downloaded": 1
+  "not_downloaded": 1,
+  "repeated_record_removed": 1
  },
  "items": [
   {
@@ -102,13 +103,6 @@
    "url": "https://zenodo.org/records/22962140",
    "license": "CC-BY-4.0",
    "bytes": 48160
-  },
-  {
-   "record": 22925127,
-   "doi": "10.5281/zenodo.22925127",
-   "url": "https://zenodo.org/records/22925127",
-   "license": "CC-BY-4.0",
-   "bytes": 55071
   },
   {
    "record": 22925127,

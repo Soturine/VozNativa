@@ -1,0 +1,86 @@
+{
+ "kind": "voznativa.corpus_manifest",
+ "source": "zenodo-docx-por",
+ "license": "CC-BY-4.0",
+ "role": "unread_until_the_plan",
+ "attribution": "the authors of each record, https://zenodo.org",
+ "selection": {
+  "rule": "scripts/v101_build_word_notes.py",
+  "kept": 10,
+  "without_notes": 27,
+  "not_opened": 0,
+  "not_downloaded": 0
+ },
+ "items": [
+  {
+   "record": 21725734,
+   "doi": "10.5281/zenodo.21725734",
+   "url": "https://zenodo.org/records/21725734",
+   "license": "CC-BY-4.0",
+   "bytes": 103195
+  },
+  {
+   "record": 21540733,
+   "doi": "10.5281/zenodo.21540733",
+   "url": "https://zenodo.org/records/21540733",
+   "license": "CC-BY-4.0",
+   "bytes": 45804
+  },
+  {
+   "record": 21515806,
+   "doi": "10.5281/zenodo.21515806",
+   "url": "https://zenodo.org/records/21515806",
+   "license": "CC-BY-4.0",
+   "bytes": 43577
+  },
+  {
+   "record": 21495695,
+   "doi": "10.5281/zenodo.21495695",
+   "url": "https://zenodo.org/records/21495695",
+   "license": "CC-BY-4.0",
+   "bytes": 46512
+  },
+  {
+   "record": 21493171,
+   "doi": "10.5281/zenodo.21493171",
+   "url": "https://zenodo.org/records/21493171",
+   "license": "CC-BY-4.0",
+   "bytes": 59818
+  },
+  {
+   "record": 21493125,
+   "doi": "10.5281/zenodo.21493125",
+   "url": "https://zenodo.org/records/21493125",
+   "license": "CC-BY-4.0",
+   "bytes": 60354
+  },
+  {
+   "record": 21395809,
+   "doi": "10.5281/zenodo.21395809",
+   "url": "https://zenodo.org/records/21395809",
+   "license": "CC-BY-4.0",
+   "bytes": 57407
+  },
+  {
+   "record": 21178936,
+   "doi": "10.5281/zenodo.21178936",
+   "url": "https://zenodo.org/records/21178936",
+   "license": "CC-BY-4.0",
+   "bytes": 76668
+  },
+  {
+   "record": 21138234,
+   "doi": "10.5281/zenodo.21138234",
+   "url": "https://zenodo.org/records/21138234",
+   "license": "CC-BY-4.0",
+   "bytes": 48884
+  },
+  {
+   "record": 20980789,
+   "doi": "10.5281/zenodo.20980789",
+   "url": "https://zenodo.org/records/20980789",
+   "license": "CC-BY-4.0",
+   "bytes": 70795
+  }
+ ]
+}

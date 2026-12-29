@@ -11,14 +11,14 @@ A tabela sai dos manifestos, por `python scripts/corpora_table.py`, e um teste r
 <!-- corpora:start -->
 | Fonte | Tipo de texto | Variedade | Textos | Palavras | Ano dos textos | Licença |
 |---|---|---|---:|---:|---|---|
-| [SciELO Brasil](https://www.scielo.br) | artigo científico | Brasil, com alguns autores de Portugal | 3.164 | 8.764.900 | 1982 a 2026 | CC BY 4.0 |
+| [SciELO Brasil](https://www.scielo.br) | artigo científico | Brasil, com alguns autores de Portugal | 3.344 | 9.757.576 | 1982 a 2026 | CC BY 4.0 |
 | [Global Voices em Português](https://pt.globalvoices.org) | reportagem, muitas traduzidas | Brasil e Portugal | 2.578 | 2.362.672 | 2005 a 2026 | CC BY 3.0 |
 | [Wikinotícias](https://pt.wikinews.org) | notícia | Brasil | 5.886 | 1.607.453 | sem ano no manifesto | CC BY 4.0 |
 | [Câmara dos Deputados](https://dadosabertos.camara.leg.br) | discurso de plenário | Brasil, vários estados | 1.072 | 511.472 | 2022 a 2026 | domínio público, citando a fonte |
 | [Wikisource](https://pt.wikisource.org) | livro, carta, discurso e lei antigos | Brasil e Portugal | 592 | 221.575 | 1823 a 1979 | obra em domínio público, transcrição CC BY-SA 4.0 |
 | [Wikipédia](https://pt.wikipedia.org) | verbete com citação estrangeira | Brasil e Portugal | 74 | 6.978 | sem ano no manifesto | CC BY-SA 4.0 |
 | [SciELO Brasil](https://www.scielo.br), em PDF | artigo científico | Brasil, com alguns autores de Portugal | 60 | não contadas | 1997 a 2024 | CC BY 4.0 |
-| [Zenodo](https://zenodo.org), em Word | documento acadêmico | autores de vários países, sem separar | 40 | não contadas | sem ano no manifesto | CC BY 4.0 |
+| [Zenodo](https://zenodo.org), em Word | documento acadêmico | autores de vários países, sem separar | 79 | não contadas | sem ano no manifesto | CC BY 4.0 |
 <!-- corpora:end -->
 
 Fora da tabela, porque não têm manifesto por texto:

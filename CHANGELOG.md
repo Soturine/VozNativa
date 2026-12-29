@@ -1,5 +1,45 @@
 # Changelog
 
+## 0.101.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.101/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- Word: footnotes and endnotes can be corrected in the copy, by the ids `docx extract --other-parts` gives (`footnotes:p0`).
+- Word: a paragraph set in with the Tab key can be corrected.
+- Word: a sentence can be written again even when it held a word in italics. The words that lost their format are listed in `format_dropped`.
+
+### Changed
+- Word: in a paragraph without formatting, only the letters that changed are written. Before, the whole paragraph was.
+
+### Measured
+- Public Word files nobody had opened: 62 of 62 notes corrected in 29 files, one of them with two runs of the same format joined into one. That was fixed and confirmed on 10 new files: 22 of 22, none wrong.
+
+### Known limits
+- A change of ten words in a row is still refused in 19% of the paragraphs with formatting (26% before).
+- Headers, footers and comments stay read only.
+
+## 0.100.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.100/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `diagnose`: each warning has `trust` (`firm`, `check` or `unmeasured`) and `record`, with how many warnings of its kind were read and how many were wrong.
+
+### Changed
+- A form that repeats the same instruction four times or more gets one warning, with the place of the others in `others`.
+
+### Fixed
+- A word inside a web address written with "+" is no longer taken for a typing slip.
+
+### Measured
+- 322 warnings in 180 new scientific articles, read without seeing the kind: 3 of 194 `firm` ones were wrong, and 11 of the other 128.
+
+### Known limits
+- The reader is the agent that wrote the rules.
+- Most `firm` warnings are old spelling, hyphens and typing slips. Without them 28 were left, none wrong, too few to conclude.
+- The counts come from text that somebody had revised.
+
 ## 0.99.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.99/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

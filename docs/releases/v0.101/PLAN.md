@@ -47,15 +47,15 @@ Se houver cópia estragada em 1, 2, 3 ou 5, a mudança não sai. Se falhar só o
 
 ## Resultado da primeira medida
 
-30 arquivos novos, com 2.003 palavras em notas.
+29 arquivos novos, com 1.963 palavras em notas. O plano pedia 30, mas a busca mudou de página durante a coleta e um arquivo entrou duas vezes. A repetição saiu da lista, e as contas abaixo foram refeitas com os 29.
 
 | Critério | Resultado |
 |---|---|
 | 1. Sorteio | nenhum caso errado |
 | 2. Word | abriu sem reparo, com o parágrafo e a nota corrigidos |
-| 3. Notas | 63 correções tentadas, 63 entregues, nenhum erro do programa; **reprovou em 1 arquivo** |
-| 4. Notas abertas | 1.985 de 2.003 palavras (99%) |
-| 5. Frases | nenhuma cópia errada; 100 recusas em 558, contra 153 na v0.99 |
+| 3. Notas | 62 correções tentadas, 62 entregues, nenhum erro do programa; **reprovou em 1 arquivo** |
+| 4. Notas abertas | 1.945 de 1.963 palavras (99%) |
+| 5. Frases | nenhuma cópia errada; 93 recusas em 552, contra 140 na v0.99 |
 
 **O arquivo reprovado.** O texto e o formato da nota saíram certos, mas o XML sem o texto mudou, e o plano pedia que não mudasse. A nota tinha dois pedaços vizinhos com o mesmo formato, e o programa os juntou num só. Quem abre o arquivo no Word não vê diferença.
 
@@ -64,3 +64,9 @@ Se houver cópia estragada em 1, 2, 3 ou 5, a mudança não sai. Se falhar só o
 ## Confirmação
 
 Refazer a conta nos mesmos arquivos não prova nada, porque a correção nasceu deles. Os próximos **10** arquivos da mesma busca, com nota de cinco palavras ou mais, que ninguém abriu até este commit (`scripts/v101_build_word_notes.py second`). Mesmos critérios 3, 4 e 5 e a mesma semente. Se houver uma cópia errada, a mudança não sai.
+
+## Resultado da confirmação
+
+**Passou.** 10 arquivos, com 546 palavras em notas, todas abertas à correção. 22 notas corrigidas de 22, nenhuma cópia errada. Nas frases, nenhuma cópia errada e 57 recusas em 239, contra 65 na v0.99.
+
+Nos 39 arquivos juntos, 99,4% das palavras do corpo e das notas podem ser corrigidas. Na v0.99 eram 98,1%.
