@@ -1,0 +1,178 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: vunesp-unesp-manual-candidato-2024
+authority: Vunesp
+series: unesp-vestibular-redacao
+category: manual
+title: Vestibular Unesp 2024 | Manual do Candidato
+urls:
+  official: https://vestibular.unesp.br/
+  file: https://www.ourinhos.unesp.br/Home/manual-do-candidato-2024.pdf
+edition: '2024'
+published: '2023-08-29'
+validity:
+  from: '2023-08-29'
+  until: null
+  note: closing date of the official file; it governs the Unesp entrance exam called 2024
+applies_to:
+  document_types:
+  - redacao-unesp
+  event: unesp
+  event_year: 2024
+rights:
+  text: metadata_only
+  note: the document is not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: file
+  checked_at: '2026-12-29'
+  evidence: 'official file, on a site of the university, read on 2026-12-29: four criteria, reasons for a zero and the notes on length
+    and copy'
+  sha256: 588134cf6d58a6d9530f20724d0bf0702ba0b2f368e101c0238ec8a995f3cd5b
+criteria:
+- id: criterio-a-tema
+  kind: subjective
+  verification: VERIFIED
+  statement: 'A: keeps to the theme proposed'
+  source: official document, paraphrased
+- id: criterio-b-estrutura
+  kind: subjective
+  verification: VERIFIED
+  statement: 'B: a dissertative-argumentative prose text with introduction, development and conclusion, a clear point of view and arguments
+    that follow from one another'
+  source: official document, paraphrased
+- id: criterio-c-lingua
+  kind: subjective
+  verification: VERIFIED
+  statement: 'C: keeps to the written, formal standard: agreement, government, spelling, accents, punctuation and choice of words'
+  source: official document, paraphrased
+- id: criterio-d-coesao
+  kind: subjective
+  verification: VERIFIED
+  statement: 'D: links words, sentences and paragraphs with the right connectives; one block without paragraphs, or paragraphs of a
+    single sentence, count against it'
+  source: official document, paraphrased
+- id: autonomia-do-texto
+  kind: subjective
+  verification: VERIFIED
+  statement: 'the text stands without the exam sheet: first person singular, second person, and mentions such as ''the first text''
+    or ''as the exam asks'' may lose points'
+  source: official document, paraphrased
+  effect: points off in criterion B
+- id: repertorio-ligado-a-tese
+  kind: subjective
+  verification: VERIFIED
+  statement: authors, works and theories help only when tied to the theme and to the thesis; quoted without that link they lose points
+  source: official document, paraphrased
+  effect: points off in criterion B
+- id: proposta-de-intervencao-dispensada
+  kind: subjective
+  verification: VERIFIED
+  statement: no proposal of intervention is asked for, unlike the Enem
+  source: official document, paraphrased
+- id: copia-parcial
+  kind: subjective
+  verification: VERIFIED
+  statement: stretches copied from the source texts without being most of the essay, or a paraphrase of them for most of it
+  source: official document, paraphrased
+  effect: the lowest mark in criteria B, C and D
+- id: modelo-pronto-em-parte
+  kind: subjective
+  verification: VERIFIED
+  statement: stretches of ready-made models, copied, without being most of the essay
+  source: official document, paraphrased
+  effect: a lower mark in criterion B
+- id: vinte-linhas-ou-menos
+  kind: objective
+  verification: VERIFIED
+  statement: 20 lines or fewer
+  source: official document, paraphrased
+  effect: cannot reach the top mark in criterion C (language)
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'
+- id: quinze-linhas-ou-menos
+  kind: objective
+  verification: VERIFIED
+  statement: 15 lines or fewer
+  source: official document, paraphrased
+  effect: points off in criterion C (language)
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'
+- id: titulo-nao-conta
+  kind: subjective
+  verification: VERIFIED
+  statement: the title is not evaluated and is not counted among the lines; the theme copied outside the body of the text is read as
+    a title
+  source: official document, paraphrased
+- id: zero-fuga-ao-tema
+  kind: subjective
+  verification: VERIFIED
+  statement: complete departure from the theme
+  source: official document, paraphrased
+  effect: zero
+- id: zero-outro-tipo-textual
+  kind: subjective
+  verification: VERIFIED
+  statement: complete departure from the genre or type of text asked for
+  source: official document, paraphrased
+  effect: zero
+- id: zero-identificacao
+  kind: subjective
+  verification: VERIFIED
+  statement: a name, initials, signature or any mark that identifies the candidate
+  source: official document, paraphrased
+  effect: zero
+- id: zero-em-branco
+  kind: subjective
+  verification: VERIFIED
+  statement: the answer sheet is blank
+  source: official document, paraphrased
+  effect: zero
+- id: zero-nao-articulado
+  kind: subjective
+  verification: VERIFIED
+  statement: only drawings, numbers or loose words
+  source: official document, paraphrased
+  effect: zero
+- id: zero-lingua-estrangeira
+  kind: subjective
+  verification: VERIFIED
+  statement: the text is in a language other than Portuguese
+  source: official document, paraphrased
+  effect: zero
+- id: zero-ilegivel
+  kind: subjective
+  verification: VERIFIED
+  statement: the handwriting cannot be read
+  source: official document, paraphrased
+  effect: zero
+- id: zero-fora-do-espaco
+  kind: subjective
+  verification: VERIFIED
+  statement: the final text is outside the space meant for it
+  source: official document, paraphrased
+  effect: zero
+- id: zero-poucas-linhas
+  kind: objective
+  verification: VERIFIED
+  statement: 7 lines or fewer, without the title
+  source: official document, paraphrased
+  effect: zero
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'
+- id: zero-copia
+  kind: subjective
+  verification: VERIFIED
+  statement: fewer than 8 running lines of the candidate's own, or a text mostly copied from the exam, from ready-made models or from
+    what others published
+  source: official document, paraphrased
+  effect: zero
+- id: zero-igual-a-outra
+  kind: subjective
+  verification: VERIFIED
+  statement: the same as, or very much like, another essay of this or of another exam
+  source: official document, paraphrased
+  effect: zero
+- id: zero-anulacao-proposital
+  kind: subjective
+  verification: VERIFIED
+  statement: insults, jokes or an open refusal to write on the theme
+  source: official document, paraphrased
+  effect: zero

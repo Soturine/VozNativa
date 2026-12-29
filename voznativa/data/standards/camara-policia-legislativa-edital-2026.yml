@@ -1,0 +1,87 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: camara-policia-legislativa-edital-2026
+authority: Câmara dos Deputados
+series: camara-policia-legislativa-discursiva
+category: edital
+title: Câmara dos Deputados | Policial Legislativo Federal | Edital nº 1 – CD/PLF
+urls:
+  official: https://www.cebraspe.org.br/concursos/cd_26_pl
+  file: https://cdn.cebraspe.org.br/concursos/CD_26_PL/arquivos/CC59A3AB7EA481F1C0062EA3EEDC1AC0926DA7C34A04A1ED0EEAADACF837C85C.html
+edition: '2026'
+published: '2026-01-23'
+validity:
+  from: '2026-01-23'
+  until: null
+  note: date of the notice; another Cebraspe exam may use another formula
+applies_to:
+  document_types:
+  - prova-discursiva-policia-legislativa
+  event: camara-policia-legislativa
+  event_year: 2026
+rights:
+  text: metadata_only
+  note: the document is not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: publication
+  checked_at: '2026-12-29'
+  evidence: 'official notice read on 2026-12-29: parts, formulas and reasons for a zero of the written exam'
+  sha256: 057505e6a23efa8f4266eab89aeec12f5df8e6ebe67d63f2269df4e64f304691
+criteria:
+- id: partes
+  kind: objective
+  verification: VERIFIED
+  statement: two questions of 15 points, up to 20 lines each, and a technical piece of 30 points, up to 50 lines
+  source: official document, paraphrased
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'
+- id: conteudo-nc
+  kind: subjective
+  verification: VERIFIED
+  statement: 'NC: presentation, structure and development of the theme'
+  source: official document, paraphrased
+- id: erros-de-lingua-ne
+  kind: subjective
+  verification: VERIFIED
+  statement: 'NE: each mistake of spelling, syntax, morphology or choice of words is counted'
+  source: official document, paraphrased
+- id: formula-das-questoes
+  kind: subjective
+  verification: VERIFIED
+  statement: 'each question: NC - 3 x NE / TL, where TL is the number of lines written'
+  source: official document, paraphrased
+  note: 'the program does not compute it: NC and NE come from the examiners'
+- id: formula-da-peca
+  kind: subjective
+  verification: VERIFIED
+  statement: 'technical piece: NC - 6 x NE / TL'
+  source: official document, paraphrased
+  note: 'the program does not compute it: NC and NE come from the examiners'
+- id: alem-das-linhas
+  kind: subjective
+  verification: VERIFIED
+  statement: what is written beyond the last line allowed, or outside the space meant for it, is not read
+  source: official document, paraphrased
+- id: nota-minima
+  kind: subjective
+  verification: VERIFIED
+  statement: 30 points or more in the written exam as a whole, of 60, to pass
+  source: official document, paraphrased
+- id: zero-fuga-ao-tema
+  kind: subjective
+  verification: VERIFIED
+  statement: departure from the theme
+  source: official document, paraphrased
+  effect: zero of that answer
+- id: zero-em-branco
+  kind: subjective
+  verification: VERIFIED
+  statement: there is no text
+  source: official document, paraphrased
+  effect: zero of that answer
+- id: identificacao-anula
+  kind: subjective
+  verification: VERIFIED
+  statement: a signature, initials, or any word or mark that identifies the candidate outside its place
+  source: official document, paraphrased
+  effect: the written exam is annulled

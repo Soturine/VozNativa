@@ -1,0 +1,76 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: uerj-exame-discursivo-edital-2026
+authority: UERJ
+series: uerj-vestibular-redacao
+category: edital
+title: Vestibular Estadual 2026 | Exame Discursivo | Edital
+urls:
+  official: https://www.vestibular.uerj.br/?page_id=16001
+  file: https://www.vestibular.uerj.br/anexos/263/Manual_2fase_2026_Edital_14-10-2025.pdf
+edition: '2026'
+published: '2025-10-13'
+validity:
+  from: '2025-10-13'
+  until: null
+  note: closing date of the official file; it governs the state entrance exam of 2026
+applies_to:
+  document_types:
+  - redacao-uerj
+  event: uerj
+  event_year: 2026
+rights:
+  text: metadata_only
+  note: the document is not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: file
+  checked_at: '2026-12-29'
+  evidence: 'official file read on 2026-12-29: worth of the essay and reasons for a zero'
+  sha256: 3b33426bf1212ca2e19241f0b7c7f536490d20f0f93b02f3cd2aee39b92d560e
+criteria:
+- id: vale-vinte-pontos
+  kind: subjective
+  verification: VERIFIED
+  statement: one of the three written exams, worth 20 points, for every course
+  source: official document, paraphrased
+- id: sem-consulta-aos-livros
+  kind: subjective
+  verification: VERIFIED
+  statement: the books of literature set for the essay cannot be consulted during the exam
+  source: official document, paraphrased
+- id: zero-palavras-ofensivas
+  kind: subjective
+  verification: VERIFIED
+  statement: swear words and insults
+  source: official document, paraphrased
+  effect: zero
+- id: zero-a-lapis
+  kind: subjective
+  verification: VERIFIED
+  statement: written in pencil
+  source: official document, paraphrased
+  effect: zero
+- id: zero-local-inadequado
+  kind: subjective
+  verification: VERIFIED
+  statement: written outside the space meant for it
+  source: official document, paraphrased
+  effect: zero
+- id: zero-identificacao
+  kind: subjective
+  verification: VERIFIED
+  statement: anything the candidate writes that identifies them
+  source: official document, paraphrased
+  effect: zero
+- id: zero-elimina
+  kind: subjective
+  verification: VERIFIED
+  statement: a zero in any of the three written exams puts the candidate out
+  source: official document, paraphrased
+  effect: eliminated
+- id: criterios-de-correcao-nao-publicados
+  kind: subjective
+  verification: VERIFIED
+  statement: the notice does not say how the essay is graded nor how many lines it must have
+  source: official document, paraphrased
