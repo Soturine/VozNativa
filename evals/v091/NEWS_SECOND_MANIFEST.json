@@ -1,0 +1,27 @@
+{
+ "kind": "voznativa.corpus_manifest",
+ "source": "wikinoticias",
+ "license": "CC-BY-4.0",
+ "role": "fresh_holdout",
+ "attribution": "Wikinotícias contributors, https://pt.wikinews.org (CC BY 4.0); each item names its revision",
+ "selection": {
+  "rule": "scripts/v071_build_published_corpora.py news seventh",
+  "category": "Categoria:Brasil",
+  "after_page": 95749,
+  "seed": 7,
+  "target": 480,
+  "min_words": 80,
+  "max_words": 600,
+  "excluded": "pages in evals/v013/NEWS_MANIFEST.json, evals/v015/NEWS_FRESH_MANIFEST.json, evals/v016/NEWS_THIRD_MANIFEST.json, evals/v017/NEWS_FOURTH_MANIFEST.json, evals/v018/NEWS_FIFTH_MANIFEST.json, evals/v019/NEWS_SIXTH_MANIFEST.json, evals/v020/NEWS_SEVENTH_MANIFEST.json, evals/v021/NEWS_EIGHTH_MANIFEST.json, evals/v022/NEWS_NINTH_MANIFEST.json, evals/v023/FOOTBALL_MANIFEST.json, evals/v023/NEWS_TENTH_MANIFEST.json, evals/v024/CRASE_NEWS_MANIFEST.json, evals/v024/NEWS_ELEVENTH_MANIFEST.json, evals/v024/NEWS_TWELFTH_MANIFEST.json, evals/v025/NEWS_THIRTEENTH_MANIFEST.json, evals/v026/LONG_QUOTES_MANIFEST.json, evals/v026/NEWS_FOURTEENTH_MANIFEST.json, evals/v027/CROSS_QUOTES_NEWS_2_MANIFEST.json, evals/v027/CROSS_QUOTES_NEWS_MANIFEST.json, evals/v027/MIXED_QUOTES_2_MANIFEST.json, evals/v027/MIXED_QUOTES_MANIFEST.json, evals/v027/NESTED_QUOTES_MANIFEST.json, evals/v027/NEWS_FIFTEENTH_MANIFEST.json, evals/v027/NEWS_SIXTEENTH_MANIFEST.json, evals/v028/CROSS_NEWS_MANIFEST.json, evals/v028/NEWS_SEVENTEENTH_MANIFEST.json, evals/v052/NEWS_EIGHTEENTH_MANIFEST.json, evals/v054/NEWS_NINETEENTH_MANIFEST.json, evals/v071/NEWS_MANIFEST.json, evals/v071/NEWS_SECOND_MANIFEST.json, evals/v076/NEWS_MANIFEST.json, evals/v076/NEWS_SECOND_MANIFEST.json, evals/v079/NEWS_MANIFEST.json, evals/v091/NEWS_MANIFEST.json",
+  "pool": 3,
+  "kept": 0,
+  "skipped": {
+   "portugal": 0,
+   "other_terms": 1,
+   "short": 0,
+   "used_before": 2
+  },
+  "words": 0
+ },
+ "items": []
+}

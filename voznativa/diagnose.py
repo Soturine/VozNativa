@@ -229,6 +229,8 @@ _KEY_OF_LETTERS = re.compile(r"[A-Z][\w-]{1,7}: [^;:.]+; [A-Z][\w-]{1,7}: ")    
 def _is_a_label(sentence: str) -> bool:
     """v0.71: a caption, a key or the note of a table, which each figure repeats on purpose: no verb, or only what the symbols mean."""
     from .morph import verbs
+    if re.search(r";(?:\s+e)?\s*$", sentence) and len(sentence.split()) < 20:
+        return True                                             # v0.91: "P é a produção real do centro;", in the legend of each formula
     if sentence.count(" = ") > 1 or sentence.rstrip().endswith("/") or _KEY_OF_LETTERS.match(sentence) or _TABLE_NOTE.match(sentence):
         return True
     if any(not _NOT_THE_VERB.search(v.form.lower()) for v in verbs(sentence)):
@@ -285,7 +287,7 @@ def _beside_a_doubled_word(found: list[dict], text: str = "") -> list[dict]:
 
 # v0.79: what the first reading of its plan found wrong (docs/releases/v0.79/PLAN.md)
 _BESIDE_ANOTHER_LANGUAGE = frozenset("plural_agreement missing_accent crase number_clash repeated_word".split())
-_FOREIGN_BESIDE = frozenset("business usual such factors we you he she it's je tu nous vous mes ses ces aux devais usage muestras las los el una y del".split()) | oldspelling._NOT_PORTUGUESE
+_FOREIGN_BESIDE = frozenset("button buttons business usual such factors we you he she it's je tu nous vous mes ses ces aux devais usage muestras las los el una y del".split()) | oldspelling._NOT_PORTUGUESE
 _FOREIGN_SHAPE = re.compile(r"[a-zàâéèêîôû]{3,}(?:tions?|eurs?|eaux|ness)$")
 _SAID_OR_QUOTED = re.compile(r"\[(?:\.\.\.|…)\]|\((?:[A-ZÀ-Ý][\w.]{0,14}\s*\d{0,3}|[^()\n]{2,60},\s*(?:19|20)\d\d[^()\n]*)\)\W*\Z|\ba gente\b|\bné\b")
 _UNIT_AFTER = re.compile(r"\s*[-−–⁻]\s?[\d¹²³]")
@@ -300,11 +302,33 @@ def _second_reading_explains(kind: str, text: str, a: int, b: int) -> bool:
     before, said, after = text[max(0, a - 40):a], text[a:b], text[b:b + 30]
     if kind == "repeated_word":                                 # "o comprimento de onda de de Broglie", "um/a candidato/a a dirigente", "Z e e"
         return bool(re.fullmatch(r"de\s+de", said) and re.match(r"\s+(?:Broglie|Gaulle|Beauvoir|Saussure|Moivre|Man|Certeau|Gennes|Tocqueville|Sade|Vries|Sitter)\b", after) or before.endswith("/") or re.fullmatch(r"e\s+e", said) and re.search(r"(?<!\w)[A-Z]\W+$", before))
+    if kind == "missing_accent" and (said.lower() == "tamil" or said.lower() == "potencias" and re.match(r"\s+[a-zà-ú]{5,}s\b", after)):
+        return True                                             # v0.91: "o original tamil"; "potencias colaborações" lacks an "i"
     if kind == "missing_accent":                                # "enquanto eu digito", "que o republica com a permissão", "forte e fortissimo"
         return bool(re.search(r"(?<!\w)[Ee]u\s+$", before) and said[-1:] == "o" and said.lower() not in ("nao", "so", "proprio", "unico", "ultimo") or said.lower() == "republica" and re.search(r"(?<!\w)[oa]s?\s+$", before) and re.match(r"\s+(?:com|em|sem|aqui|hoje)\b", after) or said.lower() in ("fortissimo", "pianissimo"))
     if kind == "plural_agreement":                              # "somos todos meio ruins", "eu os estudo e então os rasgo", "dos iorubá": peoples are often left without the plural
         return bool(re.fullmatch(r"tod[oa]s\s+meio", said) or re.fullmatch(r"os\s+[^\W\d_]+o", said) and re.match(r"\s+(?:um a um|uma a uma)\b", after) or re.search(r"\sioruba?á?$|\sbanto$|\snagô$", said))
     return False
+
+
+# v0.91: what somebody interviewed said, copied into an article or a report ("tinha fraqueza nas perna", "Tem poucos jovens aqui"): nobody corrects it
+_SPOKEN_KINDS = frozenset("plural_agreement ter_existential pronoun_place missing_de onde_aonde number_clash same_plural verb_agreement subject_verb repeated_word tense_switch double_preposition relative_preposition".split())
+_SAYS_I = re.compile(r"(?<![\w-])(?:eu|me|mim|meu|minha|meus|minhas|a\s+gente|né|pra|pro|tava|tavam|tô|tá|você|vocês|comigo|acho|gosto|sei|fui|fiquei|estava|tinha)(?![\w-])", re.I)
+_A_WHOLE_TEXT = 3000                                            # letters; in a shorter text nothing tells the voices apart
+
+
+_A_VOICE = re.compile(r"""[“”"«»]|^\s*[-–—]|\[(?:\.\.\.|…)\]|\((?:\.\.\.|…)\)|\)\W*$|(?<![\w-])(?:né|pra|pro|tava|tavam|tô|tá|a\s+gente)(?![\w-])""", re.I)
+
+
+def _somebody_speaks(text: str, a: int, b: int, all_of_it: int) -> bool:
+    """Whether the words around speak as "I" in a text that as a whole does not."""
+    near = len(_SAYS_I.findall(text[max(0, a - 220, text.rfind("\n", 0, a)):b])) + len(_SAYS_I.findall(text[b:min(b + 220, (text.find("\n", b) + 1 or len(text) + 1) - 1)]))
+    if near < 2 or all_of_it * 400 >= len(text) + 400 * near:
+        return False
+    line = text.rfind("\n", 0, a) + 1
+    end = text.find("\n", b)
+    said = text[line:end if end >= 0 else len(text)]
+    return bool(_A_VOICE.search(said) or text[max(0, line - 200):line].rstrip().endswith(":"))      # without a mark it is who writes telling the own story
 
 
 def _settled_by_the_text(found: list[dict], text: str) -> list[dict]:
@@ -314,12 +338,18 @@ def _settled_by_the_text(found: list[dict], text: str) -> list[dict]:
 
     from .text import fold
     says = Counter(fold(d["text"]).split()[-1] for d in found if d["type"] in ("plural_agreement", "number_clash") and d["text"].split())
-    out = []
+    out, says_i = [], None
     for d in found:
         kind, a, b = d["type"], d["start"], d["end"]
+        if len(text) >= _A_WHOLE_TEXT and kind in _SPOKEN_KINDS:
+            says_i = len(_SAYS_I.findall(text)) if says_i is None else says_i
+            if _somebody_speaks(text, a, b, says_i):
+                continue
         if d["action"] == "preserve" or a == b:
             out.append(d)
             continue
+        if text[b:b + 2] in ("[s", "[a", "[o", "[e") or "¿" in text[max(0, a - 120):a]:
+            continue                                            # v0.91: "dos indígena[s]", an editor already put it right; "¿Y ahora? Ya os dije"
         if any(unicodedata.combining(c) for c in (text[max(0, a - 1):a] + text[b:b + 1])):
             continue
         if kind == "plural_agreement" and (d["text"].lower().split()[-1] in ("nao", "cada") or d["text"].lower().split()[-1] in ("mídia", "media") and re.search(r"os\s", d["text"])):
@@ -704,7 +734,7 @@ _NO_ARTICLE = re.compile(             # "às 10 horas" and "às 95 escolas" are 
     r"|(?P<verb>[^\W\d_]*[aei]rem)\b"
     r"|(?<=[àÀ]\s)(?P<num>\d+(?:[.,]\d+)*)(?=\s*(?:%|°|º\s?C)|" + _UNITS + r"\b(?!\s*ª)|\s+(?!hs?\b|horas?\b|º|°|ª)|[,;.)]?(?:\s|$)))", re.I)
 _CRASE_PLURAL = re.compile(r"\bà\s+(?P<word>[a-zà-ú]{2,}(?:as|os|ns|[õã]es|[aeo]is|[dtr]es))\b")
-_NOT_A_PLURAL = frozenset("mais das dos nas nos pelas pelos demais aids herpes diabetes pelvis pélvis bílis cútis íris práxis sífilis cannabis ônibus "
+_NOT_A_PLURAL = frozenset("communitas humanitas societas civitas mais das dos nas nos pelas pelos demais aids herpes diabetes pelvis pélvis bílis cútis íris práxis sífilis cannabis ônibus "
                           "trois antes depois três dois menos simples reis atrás através lápis".split())
 # "compra-la": the infinitive that loses its "r" before "-lo" keeps the stress in writing. Not "devemo-lo" (nós), nor "ama-lo-á"
 _LOST_ACCENT = re.compile(r"(?<![\w-])(?P<stem>[^\W\d_]*[^\W\d_aeiouAEIOU](?P<vowel>[aeAE]))-(?:l[ao]s?|L[AO]S?)\b(?!-)")
@@ -864,7 +894,7 @@ def _stands_for_para_eu(before: str, word: str) -> bool:
     """Whether "para mim" + ``word``, after ``before`` in its sentence, may be "para eu" + infinitive."""
     word = word.lower()
     if (word in _NOT_INFINITIVE or word in _CRASE_NOMINAL or word.endswith("or") and not _VERB_IN_POR.match(word)
-            or _OPINION.search(before[-40:])):
+            or _OPINION.search(before[-40:]) or re.search(r"\b(?:facilit|dificult)[a-zà-ú]+\s+$", before, re.I)):
         return False
     clause = re.split(r"[,;:()]", before[-300:])[-1]
     too = _TOO.search(clause[-60:])
@@ -978,6 +1008,10 @@ _VERB_AFTER_PRONOUN = frozenset(
 _HAS_ASIDE = re.compile(r"\b(?:te(?:m|r|nha|nham|ria|riam|rá|rão|ndo)|têm|tinham?|hav(?:er|ia|iam|eria|eriam))\s*,[^,.;:]{2,40},\s+$", re.I)
 
 
+# v0.91: "tem assustado os vizinhos e os levado a refletir"
+_HAS_DONE = re.compile(r"\b(?:te(?:m|r|nha|nham|ria|riam|rá|rão|ndo)|têm|tinham?|hav(?:er|ia|iam|eria|eriam))\s+[a-zà-ú]+[ai]do\b", re.I)
+
+
 def _not_a_slip(det: str, previous: str, word: str, ahead: str) -> bool:
     """Whether ``word`` (lower case) after the plural determiner ``det`` is not a noun that lacks its plural: a verb, a word with no
     plural in -s, a cut word. ``previous`` is the word before the determiner and ``ahead`` the rest of the sentence."""
@@ -1007,8 +1041,14 @@ def _not_a_slip(det: str, previous: str, word: str, ahead: str) -> bool:
         return True                                                     # "as micro e pequenas empresas"
     if not _is_known(word) and not any(_is_known(word + end) for end in ("s", "es")):
         return True                                                     # v0.71: a word of another language ("os izibongo"); "as informaçõe" lacks only its s
-    if previous == "e" and det in _SENTENCE_START_ONLY and word.endswith("e") and re.match(r"\s+de\s+[^\W\d_]+[aei]r\b", ahead) and not any(_has_plural(word, g) for g in genders):
-        return True                                                     # "congela os bens e os proíbe de entrar"
+    if previous == "e" and det in _SENTENCE_START_ONLY and word.endswith("e") and not any(_has_plural(word, g) for g in genders):
+        return True                                                     # "congela os bens e os proíbe de entrar"; v0.91: "não separa os grupos e os agride"
+    if det in _SENTENCE_START_ONLY and previous in ("mesmo", "mesma", "eu") and word.endswith("o") and _plain(word) in _plurals()["verbs"]:
+        return True                                                     # v0.91: "eu mesma os preparo"
+    if det in ("todos", "todas") and previous in ("de", "por", "para", "com", "entre", "a", "em", "sobre"):
+        return True                                                     # v0.91: "pela boca de todos corre", "o esforço de todos rumo à mudança"
+    if (after := re.match(r"\s+(?:micro\s+)?([a-zà-ú]{3,}s)(?![\w-])", ahead)) and not _is_known(after[1]) and (re.search(r"(?:[^aeiou]ers|ings|[^aeiou]ys|[kpt]s)$", after[1]) or not any(_has_plural(word, g) for g in ("masculine", "feminine"))):
+        return True                                                     # v0.91: "as due dates"
     if previous == "e" and det in _SENTENCE_START_ONLY and re.search(r"[ae]$", word) and re.match(r"\s+a\s+[^\W\d_]+[aei]r\b", ahead):
         return True                                                     # "entrega as passagens e as ajuda a fugir"
     article, pronoun = det in _SENTENCE_START_ONLY, det in _PRONOUN_DETERMINERS
@@ -1170,7 +1210,7 @@ def _no_noun_to_agree(sentence: str, tokens: list, k: int, low: str, fold) -> bo
             or sentence[tokens[k].end():tokens[k + 1].start()].strip()):
         return True
     if (tokens[k].group(0)[:1].isupper() and k and tokens[k - 1].group(0)[:1].isupper() and not sentence[tokens[k - 1].end():tokens[k].start()].strip()
-            or word.endswith("do") and _HAS_ASIDE.search(sentence[:tokens[k].start()])):
+            or word.endswith("do") and (_HAS_ASIDE.search(sentence[:tokens[k].start()]) or low in ("os", "as") and k and tokens[k - 1].group(0) == "e" and _HAS_DONE.search(sentence[:tokens[k].start()]))):
         return True        # "Pritom Das comenta", a name; "teriam, provavelmente, os responsabilizado"
     if low.startswith("divers") and _PARTICIPLE.search(word) and k and re.search(r"[ao]s$", tokens[k - 1].group(0)):
         return True        # v0.71: "o setor de indústrias diversas usado no cálculo"
@@ -1654,6 +1694,8 @@ def _tense_mix(text: str, artistic: bool) -> list[dict]:
     for s in sentences(text):
         tenses = {next(iter(v)) for v in tense_profile(s.text, prefer_indicative=True).values() if len(v) == 1}
         labels.append((s, tenses))
+    if len(text) >= _A_WHOLE_TEXT and sum(t == {"pret_perf"} for _, t in labels) < 3 * sum(t == {"pres_ind"} for _, t in labels):
+        return []       # v0.91: an article that is not a story; in six draws of published texts all four were a present chosen on purpose
     for (a, ta), (b, tb) in zip(labels, labels[1:]):
         if ta == {"pret_perf"} and tb == {"pres_ind"} and not artistic and _tells_event(a.text, b.text) and _inside_a_quotation(text, a.start + 1) == _inside_a_quotation(text, b.start + 1) \
                 and not b.text[:1].islower() and not b.text.rstrip().endswith(":") and not a.text.rstrip().endswith(":") and not re.match(r"então,", b.text, re.I):                              # v0.71: from what is told to what somebody says, nothing switches

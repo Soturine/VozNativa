@@ -33,6 +33,12 @@ _AFTER_NOUN = re.compile(rf"(?<![\w-])(?P<one>um|uma|algum|alguma|o|a|no|na|do|d
 _HOW = re.compile(r"(?<![\w-])(?:mais|muito|bem|algo|menos|tão|em|nada|bastante|extremamente)\s+(?P<at>especific[oa]s?|pratico|generico|basico|dinamico|critico|logico)(?![\w-])", re.I)
 _NOT_THAT_NOUN = re.compile(r"(?:que|não|nao|se|já|também|só|quando|onde|mesmo|qual|eu|você|sempre|mais|menos|ano|dia|mês|tempo|[a-zà-ú]+mente)$", re.I)
 
+# "Essa variável especifica a causa", "a segunda evidencia o caráter": before an article these are verbs
+_VERB_AFTER = re.compile(r"(?:,\s+[a-zà-ú]+,)?\s+(?:o|a|os|as|um|uma|uns|umas|que|se|seus?|suas?|quais|qual|como)(?![\w-])", re.I)
+_ORDER = re.compile(r"(?:primeir|segund|terceir|quart|quint|últim|outr|mesm)[oa]\s+$", re.I)
+# "Ai, amor", "ai que saudade": a sigh
+_SIGH = re.compile(r"\s+que\s+(?!est|entra|vem|eu\b|você|fica|começa|mora|tá|o\b|a\b)[a-zà-ú]+", re.I)
+
 # "So que", "eu so preciso": in English it is another word
 _ONLY = re.compile(r"(?:(?<![\w-])(?:eu|ele|ela|isso|você|voce|vc|mas|e|que|não|nao|é|e|aí|ai|porém|porem|agora|se|ou|está|esta|é|tem|como|aparece|funciona|pega|por|nem)\s+|^\W*|(?<=[.,;:!?(]\s))(?P<at>so)\s+(?=(?:que|um|uma|os?|as?|não|nao|preciso|consigo|consegui|funciona|quero|queria|para|pra|tem|tenho|com|"
                    r"falta|faltou|ele|ela|depois|quando|se|mesmo|isso|aparece|está|esta|estou|preciso|precisa|vai|vou|pega|retorna|mostra|em|no|na|pode|posso|dá|da|fazer|usar|mudar|colocar|trocar|pelo|assim|é|deu|dava|tinha|ver|ir|por)\b)", re.I)
@@ -78,7 +84,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
 
     if not _BARE.isdisjoint(have):
         for m in _NOUN_F.finditer(text):
-            accent(m, _FEM[m["at"].lower()])
+            if not (_ORDER.search(text[:m.start("at")]) and _VERB_AFTER.match(text, m.end("at"))):
+                accent(m, _FEM[m["at"].lower()])
         for m in _NOUN_M.finditer(text):
             accent(m, _MASC[m["at"].lower()])
         for m in _NOUN_A.finditer(text):
@@ -86,7 +93,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             if fix and not _PRONOUN.match(m["before"].strip()):
                 accent(m, fix)
         for m in _AFTER_NOUN.finditer(text):
-            if not _NOT_THAT_NOUN.match(m["noun"]) and m["noun"][1:].islower():     # "o OAuth especifica" is a verb
+            if not _NOT_THAT_NOUN.match(m["noun"]) and not (m["at"][-1:] in "aA" and _VERB_AFTER.match(text, m.end("at"))) and m["noun"][1:].islower():     # "o OAuth especifica" is a verb
                 accent(m, _QUALITY[m["at"].lower()])
         for m in _HOW.finditer(text):
             accent(m, _QUALITY[m["at"].lower()])
@@ -97,7 +104,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
     for m in _THERE_IS.finditer(text) if "ha" in have else ():
         accent(m, "há", "at" if m["at"] else "too")
     for m in _SO_THEN.finditer(text) if ("ai" in have or "dai" in have) and "=" not in text else ():
-        accent(m, "daí" if m["at"].lower() == "dai" else "aí")
+        if not (m["at"].lower() == "ai" and (_SIGH.match(text, m.end("at")) or text[m.end("at"):m.end("at") + 1] == "," and not text[:m.start("at")].rstrip(" \t").strip("([\"“ "))):
+            accent(m, "daí" if m["at"].lower() == "dai" else "aí")
     for m in _DOING.finditer(text) if "esta" in have else ():
         if not _ONE_THAT.search(m["next"]):
             add("esta_estar", m, f"'esta {m['next']}': the verb is written with an accent ('está')", "está")
@@ -112,6 +120,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         for m in _WHEN_ONE.finditer(text):
             add("future_subjunctive", m, f"after 'se' or 'quando' the form is '{_IF[m['at'].lower()]}'", _IF[m["at"].lower()])
         for m in _WHEN_THEY.finditer(text):
+            if re.search(r"(?<![\w-])(?:a|para|de|por|sem|ao)\s+(?:se\s+)?[a-zà-ú]+rem(?:-se)?\s+(?:[^.;!?]*\s)?e\s+$", text[:m.start()], re.I) or re.match(r"\s+(?:ouvir|escutar|ver|notar|sentir|respeitar|entender|valer|passar)(?![\w-])", text[m.end():]):
+                continue                                        # "a se erguerem e se fazerem ouvir"
             add("future_subjunctive", m, f"after 'se' or 'quando' the form is '{_IF[m['at'].lower()]}'", _IF[m["at"].lower()])
     return out
 

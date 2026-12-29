@@ -18,7 +18,7 @@ _NEVER_A_WORD = frozenset("sao nao dao apos vitimas vitima vitoria virus veiculo
                           "estadio espanhois empresario dolares cientifico cientifica cientificas areas aniversario albuns album videos video audio radio sera ate mes juri dificil dai penalti penaltis bonus "
                           "camera misseis construiram substituido substituida atribuido cha propos simbolo especificas".split())
 # Also a form of a verb ("ele publica", "eu duvido"): a slip only after a word that asks for a noun
-_VERB_TOO = frozenset("instancia potencia amalgama publica publicas publico copia copias continuo continua negocio negocios influencia influencias noticia noticias duvida duvidas critico critica criticas celebre exercito deposito depositos transito premio premios "
+_VERB_TOO = frozenset("sumaria instancia potencia amalgama publica publicas publico copia copias continuo continua negocio negocios influencia influencias noticia noticias duvida duvidas critico critica criticas celebre exercito deposito depositos transito premio premios "
                       "medico historia titulo circulo auxilio beneficio beneficios silencio vicio vicios sacrificio indicio indicios incendio exilio dialogo diagnostico pronuncia renuncia denuncia denuncias agencia comercio oficio estagio "
                       "calculo calculos catalogo modulo orbita anuncio anuncios inicio parodia termino musica habito habitos domestico pratico lirico fabrica fabricas maquina analise analises arbitro numero secretario plastico contrario equilibrio "
                       "divorcio premia sequencia sequencias evidencia evidencias referencia referencias providencia existencia licencia financia vario medio media ultimo legitimo legitima solicito valida valido liquido liquida fluido "
@@ -143,6 +143,10 @@ _THEIRS_TOO = frozenset("no na nos nas do em ser qual ou mais ate das tem num".s
 _NO_OTHER_LANGUAGE = frozenset("nao voce voces tambem alguem ninguem porem entao estao atraves funcao funcoes botao usuario usuarios codigo codigos variavel variaveis pagina paginas possivel necessario conteudo conteudos duvida duvidas".split())
 
 
+_BESIDE_ENGLISH = (_ENGLISH | _NOT_HERE | frozenset("on and far under over the of mes ses tes des les et il lo gli".split())) - {"do", "a"}
+_FOREIGN_END = re.compile(r"[a-zéèêô]{4,}(?:tions?|eurs?|eaux|ness)$")
+
+
 def surely_portuguese(text: str, start: int, end: int) -> bool:
     """Whether the sentence is Portuguese beyond doubt, and so is the word just before (or just after, when nothing comes before)."""
     left = max((m.end() for m in _SENTENCE_ENDS.finditer(text, max(0, start - 300), start)), default=max(0, start - 300))
@@ -151,7 +155,7 @@ def surely_portuguese(text: str, start: int, end: int) -> bool:
     here = {w.lower() for w in before + after} & _ONLY_HERE
     if len(here) < 3 or len(here - _THEIRS_TOO) < 2:
         return False
-    if not (_ENGLISH | _NOT_HERE | {"on", "and"}).isdisjoint(w.lower() for w in before[-1:] + after[:1] if w.lower() not in ("do", "a")):
+    if any(w in _BESIDE_ENGLISH or _FOREIGN_END.search(w) for w in map(str.lower, before[-1:] + after[:1])):
         return False                                            # "and so on"
     if text[start:end].lower() in _NO_OTHER_LANGUAGE:
         return True

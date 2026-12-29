@@ -313,6 +313,11 @@ Plano: `docs/releases/v0.7/PLAN_v0.7.0.md`. Estado por checkpoint: `docs/release
 - [ ] ampliar o piloto online com fala e gíria regional atestadas, correspondência, redação, notícia, relatório e outros registros contemporâneos, com direitos por operação
 - [ ] matriz live em projetos independentes, Gemini CLI, retomada do Claude Code, revisão humana cega, holdout de terceiro, juiz de outro fornecedor, modelo local, macOS e Word
 
+## v0.91.0 — release candidate `0.91.0rc1` (`docs/releases/v0.91/`): os avisos falsos em textos publicados: 6,1% na leitura que vale, abaixo do limite de 8%
+- [x] avisos falsos em textos inteiros abaixo de 8%, em textos novos: 6,1%
+- [x] fala transcrita dentro de um texto longo fica sem correção
+- [ ] para a estável: revisão humana cega, holdout independente
+
 ## v0.90.0 — release candidate `0.90.0rc1` (`docs/releases/v0.90/`): quem escreve como fala: "referente a linha", "o código em baixo", "um projeto aonde uso", "haviam erros"
 - [x] sugestão para "referente a linha", "o código em baixo", "um projeto aonde uso", "haviam erros" e "ao invez"
 - [x] "lá em baixo" sem aviso em texto de Portugal
