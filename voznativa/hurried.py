@@ -86,7 +86,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             if fix and not _PRONOUN.match(m["before"].strip()):
                 accent(m, fix)
         for m in _AFTER_NOUN.finditer(text):
-            if not _NOT_THAT_NOUN.match(m["noun"]):
+            if not _NOT_THAT_NOUN.match(m["noun"]) and m["noun"][1:].islower():     # "o OAuth especifica" is a verb
                 accent(m, _QUALITY[m["at"].lower()])
         for m in _HOW.finditer(text):
             accent(m, _QUALITY[m["at"].lower()])

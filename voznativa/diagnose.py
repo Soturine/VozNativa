@@ -1461,8 +1461,10 @@ def _group_and_verb(c: _Reading) -> None:
 
 def _listed_slips(c: _Reading) -> None:
     """The slips each lexicon module knows, one sentence at a time."""
-    s, text, new = c.s, c.text, [*everyday.find(c.s.text), *hurried.find(c.s.text)]
-    for kind, start, end, message, fix in (*slips.find(s.text), *mixups.find(s.text), *forms.find(s.text), *nearwords.find(s.text), *hyphens.find(s.text), *placement.find(s.text), *commas.find(s.text), *usage.find(s.text), *crase.find(s.text), *concord.find(s.text), *govern.find(s.text), *new):
+    s, text = c.s, c.text
+    older = (*slips.find(s.text), *mixups.find(s.text), *forms.find(s.text), *nearwords.find(s.text), *hyphens.find(s.text), *placement.find(s.text), *commas.find(s.text), *usage.find(s.text), *crase.find(s.text), *concord.find(s.text), *govern.find(s.text))
+    new = [found for found in (*everyday.find(s.text), *hurried.find(s.text)) if found not in older]
+    for kind, start, end, message, fix in (*older, *new):
         if (kind in _OF_OLD_BOOKS or (kind, start, end, message, fix) in new) and _old_spelling_near(text, s.start + start):
             continue                                                    # "afim de ver", "olhou para traz": how old books wrote them
         if kind == "pronoun_place" and "does not open" in message and _inside_a_quotation(text, s.start + start):
