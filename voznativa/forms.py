@@ -30,7 +30,9 @@ _SHORT = {"chego": "chegado", "trago": "trazido", "compro": "comprado", "perco":
 _TINHA_CHEGO = re.compile(rf"\b{_HAD}\s+(?:(?:já|não|lhe|me|se|o|a|os|as)\s+)?(?P<at>chego|trago|compro|perco|peço|faço)\b", re.I)
 
 # "É necessário a presença", "é proibido a entrada"
-_NEEDED = re.compile(r"(?<![\w-])(?P<be>é|era|foi|será|seria|torna-se|faz-se|fosse|seja)\s+(?:(?:muito|sempre|também|expressamente|terminantemente|estritamente|ainda|mais)\s+)?(?P<at>(?P<stem>proibid|necessári|permitid|obrigatóri|precis|vedad)o)\s+a\s+"
+_ASLEEP = frozenset(("dormido", "corrido", "chorado", "brincado", "trabalhado", "andado", "gritado"))      # v0.91: "estavam dormido" lacks an "n", not an "s"
+# v0.91: "é preciso a ajuda" stays as it is: today the word hardly ever agrees
+_NEEDED = re.compile(r"(?<![\w-])(?P<be>é|era|foi|será|seria|torna-se|faz-se|fosse|seja)\s+(?:(?:muito|sempre|também|expressamente|terminantemente|estritamente|ainda|mais)\s+)?(?P<at>(?P<stem>proibid|necessári|permitid|obrigatóri|vedad)o)\s+a\s+"
                      r"(?P<noun>[a-zà-ú]+(?:ção|são|dade|agem|ência|ância|ura|ise|ença|trada|eza)|ajuda|troca|venda|compra|leitura|retirada|data|fonte|posse|prova|entrega|escolha|busca|pesquisa|análise|mudança|cobrança)\b", re.I)
 
 # "Tratam-se de casos": with "de" there is no subject for the verb to agree with
@@ -229,7 +231,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         if word == "assado" and re.search(r"\bassim\b", text[:m.start()], re.I):
             continue                                            # v0.71: "uns são assim, outros são assado"
         unsure = lone and not re.match(r"\s*(?:[.;!?)]|$)|\s+(?:em|n[ao]s?|de|d[ao]s?|por|pel[ao]s?|com|como|para|ao?s?|às?|até|entre|sob|sobre)\s", after) or re.match(r"\s+(?:o|a|um|uma)\s+[a-zà-ú]*[^s\W]\b", after)      # "estão tentado ajudar" is "tentando"; "sejam alterada a lista" is "seja"
-        add("participle_number", m, f"'{m[0]}': one word is plural and the other singular" + (", or what goes on is written with '-ndo'" if lone else ""), None if unsure else word + "s")
+        add("participle_number", m, f"'{m[0]}': one word is plural and the other singular" + (", or what goes on is written with '-ndo'" if lone else ""), None if unsure else word[:-2] + "ndo" if lone and word in _ASLEEP else word + "s")
     for m in seen(_WAS_MANY, " foi ", " será ", " é "):
         if m["noun"].lower() in _WHEN or m["noun"].lower() in _MEASURES or not _is_plural(m["noun"].lower()):
             continue

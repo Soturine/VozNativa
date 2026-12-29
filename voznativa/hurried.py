@@ -34,7 +34,7 @@ _HOW = re.compile(r"(?<![\w-])(?:mais|muito|bem|algo|menos|tão|em|nada|bastante
 _NOT_THAT_NOUN = re.compile(r"(?:que|não|nao|se|já|também|só|quando|onde|mesmo|qual|eu|você|sempre|mais|menos|ano|dia|mês|tempo|[a-zà-ú]+mente)$", re.I)
 
 # "Essa variável especifica a causa", "a segunda evidencia o caráter": before an article these are verbs
-_VERB_AFTER = re.compile(r"\s+(?:o|a|os|as|um|uma|uns|umas|que|se|seus?|suas?|quais|qual|como)(?![\w-])", re.I)
+_VERB_AFTER = re.compile(r"(?:,\s+[a-zà-ú]+,)?\s+(?:o|a|os|as|um|uma|uns|umas|que|se|seus?|suas?|quais|qual|como)(?![\w-])", re.I)
 _ORDER = re.compile(r"(?:primeir|segund|terceir|quart|quint|últim|outr|mesm)[oa]\s+$", re.I)
 # "Ai, amor", "ai que saudade": a sigh
 _SIGH = re.compile(r"\s+que\s+(?!est|entra|vem|eu\b|você|fica|começa|mora|tá|o\b|a\b)[a-zà-ú]+", re.I)

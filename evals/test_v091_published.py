@@ -42,6 +42,32 @@ class Published(unittest.TestCase):
     def test_a_letter_that_an_editor_put_back(self):
         self.assertNotIn("plural_agreement", _types("O projeto põe em risco o território dos indígena[s] da região."))
 
+    # the causes of the first reading
+    def test_a_pronoun_is_not_a_determiner(self):
+        for text in ("Pela boca de todos corre que a ponte vai fechar.", "O folheto pede o esforço de todos rumo à limpeza da praia.", "A guarda não separa os vendedores e os agride quando recolhem as barracas.",
+                     "A seca tem assustado os criadores e os levado a vender o gado.", "Eu mesma os preparo na cozinha da escola.", "Nesse método, as due dates também são períodos."):
+            self.assertNotIn("plural_agreement", _types(text), text)
+        for text in ("Em todos os meio de transporte há fila.", "Fique com as conta arrumadas.", "Vi as casa pintadinhas."):
+            self.assertIn("plural_agreement", _types(text), text)
+
+    def test_words_that_only_look_wrong(self):
+        for text in ("As pancadas ao calhas assustaram a rua.", "Os vários media do Porto falaram da greve.", "Isso facilitou para mim aprender a nadar.", "Foi preciso a ajuda da vizinha.",
+                     "O nome vem do original tamil e chegou pelo francês.", "Era a arte de viver na polis; depois mudou."):
+            self.assertEqual(_types(text), [], text)
+
+    def test_what_lacks_an_n_is_not_a_plural(self):
+        found = [d for d in diagnose("As crianças que estavam dormido no barco acordaram.")["diagnostics"] if d["type"] == "participle_number"]
+        self.assertEqual([d["fix"] for d in found], ["dormindo"])
+
+    def test_the_legend_of_a_formula_is_not_repeated(self):
+        key = "P é a produção real do forno de cerâmica ;"
+        self.assertNotIn("repeated_sentence", _types(f"E é a eficiência do forno ;\n\n{key}\n\nC é a capacidade do forno .\n\n{key}\n\nN é a capacidade nominal ."))
+
+    def test_who_writes_telling_the_own_story_is_not_quoted(self):
+        own = "Até o fim da escola eu escrevia cartas para mim mesma e tinha um caderno azul. Me aproximava das palavras devagar e ficava ali até a noite."
+        self.assertIn("pronoun_place", _types(f"{ARTICLE}\n\n{own}\n\n{ARTICLE}"))
+        self.assertNotIn("pronoun_place", _types(f"{ARTICLE}\n\nA oleira contou:\n\n{own}\n\n{ARTICLE}"))
+
 
 if __name__ == "__main__":
     unittest.main()

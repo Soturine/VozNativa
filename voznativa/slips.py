@@ -136,7 +136,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             continue                                            # "a obra por este enviada"
         if re.match(r"d(?:[ao]s$|aquel|ess|est)", m["noun"], re.I) or m["one"].lower() in ("desse", "deste") and re.search(r"\bque\s+(?:[^\W\d_]+\s+){1,4}$", text[:m.start("at")]):
             continue                                            # v0.71: "um aumento no daquelas que"; "para que a ministra desse evidências"
-        if m["noun"] in ("logos", "whats") or m["one"] == "no" and not oldspelling.is_current(m["noun"].lower()):
+        if m["noun"].lower() in ("logos", "whats", "polis", "calhas", "communitas") or m["one"] == "no" and not oldspelling.is_current(m["noun"].lower()):
             continue                                            # v0.76: "do logos", "grupos do whats app", "no threats"
         if _is_plural(m["noun"]) and m["noun"] != "libras":              # v0.71: "da libras", the sign language
             out.append(("number_clash", *m.span("at"), f"'{m['at']}': one word is singular and the other plural", None))

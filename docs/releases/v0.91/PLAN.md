@@ -42,6 +42,42 @@ Se o critério 1, 2 ou 3 reprovar, há **uma** segunda tentativa, com os textos 
 
 Um tipo que passe de 10% de falsos com dez avisos ou mais vira nota, sem forma oferecida, como na v0.76.
 
+## Resultado da primeira leitura: reprovou num critério
+
+490 textos novos, 828.598 palavras: 300 reportagens, 90 artigos e só 100 notícias, porque **as notícias inéditas dessa fonte acabaram**. O programa deu 362 avisos, e li todos.
+
+| Critério | Limite | Resultado | |
+|---|---|---|---|
+| 1. avisos falsos | 8%; 0,4 por 10 mil palavras | **6,9%** (25 de 362, intervalo de 95% de 4,7% a 10,0%); 0,30 por 10 mil | passou |
+| 2. correção automática errada | zero | zero, em 1 | passou |
+| 3. tipo com dez avisos ou mais | 10% de falsos | `plural_agreement` 5 de 21; os outros seis, no máximo 1 de 16 | **reprovou** |
+| 4. avisos da v0.90 que somem | no máximo um podia ter ficado | 3 somem: um falso, um em trecho citado, e um que devia ter ficado | passou |
+| 5. tempo do `diagnose` | +5% | igual | passou |
+| 6. suíte inteira; nada corrigido sozinho | — | passa | passou |
+
+Por grupo: reportagens, 15 falsos em 244; artigos científicos, 10 em 105; notícias, nenhum em 13.
+
+A v0.90 dá 365 avisos nestes mesmos textos, 26 deles falsos (7,1%). **A melhora em relação às leituras da v0.79 vem dos textos sorteados, não das correções**: as causas de um sorteio quase não se repetem no seguinte.
+
+O que mudou depois da leitura:
+
+| Causa | O que o programa faz agora |
+|---|---|
+| "pela boca de todos corre", "os agride", "e os levado a refletir" | é pronome, não artigo: cala |
+| "as due dates", "vários media", "ao calhas", "na polis", "à communitas", "tamil" | cala |
+| "foi preciso a interferência" | não pede mais "precisa": a palavra quase não concorda hoje |
+| "estavam dormido" | oferece "dormindo", não "dormidos" |
+| "isso facilitou para mim aprender" | não pede "para eu" |
+| legenda que se repete a cada fórmula | não é frase repetida |
+| presente histórico em artigo | só avisa em texto que narra |
+| a autora de um artigo conta a própria história | volta a avisar: sem aspas, sem dois-pontos e sem marca de fala, quem diz "eu" é quem escreve |
+
+Com isso, dos 25 falsos ficam 9, e nenhum dos 337 certos some. **Isso não é medida.**
+
+## Segunda leitura
+
+Congelada neste commit, antes de coletar os textos do sorteio `seventh`: 300 reportagens, 90 artigos e as notícias que ainda houver. Leio todos os avisos, com os mesmos seis critérios.
+
 ## O que isso não prova
 
 A leitura é de quem escreveu as regras, não de um revisor de fora. Textos publicados têm poucos descuidos: a conta não diz quantos avisos falsos saem num rascunho.

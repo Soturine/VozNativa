@@ -207,7 +207,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         for m in _TWO_ONE.finditer(text):
             noun = m["noun"].lower()
             fix = _plural_of(noun)
-            if fix and not _clash(m["many"].lower(), noun) and not _NOT_COUNTED.search(text[:m.start()]) and not _HALF_A_NOUN.match(text, m.start("noun")):
+            if fix and noun != "media" and not _clash(m["many"].lower(), noun) and not _NOT_COUNTED.search(text[:m.start()]) and not _HALF_A_NOUN.match(text, m.start("noun")):
                 after = _NEXT.match(text, m.start("noun"))
                 if after and _FOREIGN.search(after[1].lower()):
                     continue                                    # "duas visual novels", "cinco pole positions"
