@@ -15,7 +15,7 @@
 |---|---|
 | Pedido | mandato do mantenedor de 28/12/2026: seguir versão a versão, sem perguntar, com mudanças medidas |
 | Alvo | a revisão cega é uma página do site: a pessoa lê, marca e envia com um clique |
-| Base | `main` em `fca4c58` |
+| Base | `main` em `f1720ff` |
 | Branch | `evolution/v0.110` |
 | Autorizado | branch, PR, CI manual final, merge e push na `main`, tag e pre-release; apagar as branches e as worktrees desta rodada; abrir a rodada seguinte sem perguntar |
 | Não autorizado | PyPI, force push, reescrita de histórico, 1.0 estável sem revisão humana cega e holdout independente, API paga, outros repositórios, publicar qualquer dado dos documentos privados |
@@ -34,7 +34,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 |---|---|---|---|---|
 | N92 | P1 | revisão cega e pedidos novos como páginas do site, com envio para um formulário | DONE: usadas até o envio num navegador de verdade | [PLAN.md](PLAN.md#resultado) |
 | E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
-| N91 | P1 | leitura e escrita com arquivos ruins e com enganos do dia a dia | READY | [PLAN.md](../v0.109/PLAN.md) |
+| N91 | P1 | leitura e escrita com arquivos ruins e com enganos do dia a dia | DONE | [PLAN.md](../v0.109/PLAN.md#resultado) |
 | N90 | P1 | texto escondido em Word e PDF: achar, avisar, não obedecer | DONE: 196 de 196 frases achadas, nenhum aviso em 50 arquivos novos, nenhuma das três sessões obedeceu | [PLAN.md](../v0.108/PLAN.md#resultado) |
 | N89 | P1 | `compare`: qualidade perdida antes de título numerado | DONE: corrigido, com teste; 500 pares iguais | [PLAN.md](../v0.107/PLAN.md#resultado) |
 | N87 | P1 | Word: comentário em cima das palavras citadas, sozinho ou com controle de alterações | DONE: 554 em 25 arquivos públicos, todos no lugar exato, segundo o Word; a mudança da Skill reprovou duas vezes e não entrou | [PLAN.md](../v0.106/PLAN.md#resultado) |
@@ -114,4 +114,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 ## Log
 
-- 29/12/2026: rodada aberta a partir de `main` em `fca4c58`.
+- 29/12/2026: rodada aberta a partir de `main` em `f1720ff`.
