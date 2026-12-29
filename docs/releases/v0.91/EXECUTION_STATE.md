@@ -34,7 +34,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 |---|---|---|---|---|
 | N46 | P1 | avisos falsos em textos inteiros: 8% ou menos, medido em textos novos | DONE: 6,1% (21 de 344); antes, 12,6%, 12,8% e 9,1% | [PLAN.md](PLAN.md#resultado-da-segunda-leitura-passou) |
 | N66 | P2 | avisos certos que as correções da v0.91 calaram ("numa pasta especifica que") | READY, consertado na v0.92 | [AUDIT.md](AUDIT.md#limites) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #213 8/8; PR #90; merge `745c29e`; tag e pre-release `v0.91.0rc1` |
 | N65 | P1 | descuidos de quem escreve como fala | DONE: 761 de 1.036 casos apontados em texto novo, contra 372; 298 de 301 achados lidos certos | [AUDIT.md](../v0.90/AUDIT.md) |
 | N63 | P1 | "nao", "voce" e "codigo" passavam sem aviso perto de palavra estrangeira | DONE: 10.105 de 10.981 vistos no fórum, contra 9.194 | [AUDIT.md](../v0.89/AUDIT.md) |
 | N64 | P2 | "Eu ja usei o z-index": o acento que falta depois de palavra com maiúscula ainda passa (132 de 876) | READY | [AUDIT.md](../v0.89/AUDIT.md#limites) |
@@ -92,3 +92,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 29/12/2026: primeira leitura: 6,9% de falsos, e o aviso de plural reprovou.
 - 29/12/2026: segunda leitura: 6,1% de falsos, todos os critérios passaram.
 - 29/12/2026: CI manual [#213](https://github.com/Soturine/VozNativa/actions/runs/52505601794) sobre `95c3ee3`: 8 de 8. Suíte local: 2578 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #90 integrado em `745c29e`; tag e pre-release `v0.91.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.92 continua em `evolution/v0.92`.
