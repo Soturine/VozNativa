@@ -89,6 +89,15 @@ Dos 200 resumos virados, tirei 45 antes de abrir qualquer resposta: 30 que não 
 
 Duas das quatro que ficaram com a lista só ficaram com ela (outras frases, as mesmas páginas): a leitura de um modelo varia de uma vez para outra. A lista também aparece em quase todo resumo de texto que fala de acusação (235 de 240 certos), porque mostra o que o original conta como suspeita, e não um erro.
 
+### Tempo e suíte
+
+| critério | limite | medido |
+|---|---|---|
+| 5. tempo do `compare` em 200 pares, contra a v0.81 | até 5% a mais | 0,6% a mais com corte pedido, 2,7% a menos sem corte |
+| 6. suíte inteira | passa | passa |
+
+**Os seis critérios passaram.**
+
 ## O que isso não prova
 
 - As viradas são escritas por um modelo a pedido. As de uma pessoa descuidada podem ser outras.

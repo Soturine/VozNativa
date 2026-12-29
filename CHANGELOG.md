@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.82.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.82/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `accusation_settled`: somebody the source gives as accused becomes "culpado", "condenado" or "bandido". It fails when the source convicts nobody and asks when it convicts somebody.
+- `open_claims`, and a list on the `--plain` page of a requested cut: up to six sentences of the source that are a suspicion, an accusation or somebody's version, for the agent to check that the summary does not tell them as facts. It does not change the status.
+
+### Fixed
+- Six tests that went through a list of cases would have passed with the list empty (found by Assertiva).
+- The `--plain` page put double quotation marks around a word traded for its opposite.
+
+### Measured
+- The same agent with and without the list, on 154 summaries with an accusation told as a fact: 4 left as facts instead of 12. In 60 right summaries it changes 229 sentences instead of 245.
+- "acusado" → "culpado" or "condenado": seen in 82 of 92; no alert in 240 right summaries.
+- The first conference **failed**: a rule on the words alone found 29 of 197, and is not in this version.
+
+### Known limits
+- The errors were written by a model on request.
+- The program does not know who is guilty; it only sees that the text says more than the source.
+
 ## 0.81.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.81/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
