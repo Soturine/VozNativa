@@ -103,3 +103,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 29/12/2026: rodada aberta a partir de `main` em `15cbc60`.
 - 29/12/2026: conferência: 43 falsos em 412 avisos de 180 artigos; 39 em 256 sem os tipos novos. O limite de 8% reprovou.
+- 29/12/2026: CI manual [#220](https://github.com/Soturine/VozNativa/actions/runs/52548655571) sobre `dde9af8`: 8 de 8. Suíte local: 2.637 passaram, 4 puladas, nenhuma falha.
