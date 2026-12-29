@@ -116,3 +116,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 29/12/2026: rodada aberta a partir de `main` em `f1720ff`.
 - 29/12/2026: páginas usadas até o envio, com respostas de teste marcadas para apagar.
+- 29/12/2026: CI manual [#234](https://github.com/Soturine/VozNativa/actions/runs/52602121992) sobre `70824e2`: 8 de 8. Suíte local: 2.737 passaram, 4 puladas, nenhuma falha.
