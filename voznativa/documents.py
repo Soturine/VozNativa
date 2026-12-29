@@ -9,6 +9,8 @@ import re
 from bisect import bisect_right
 from pathlib import Path
 
+from . import hidden
+
 FORMATS = (".docx", ".pdf")
 _ASIDE = ("comment", "glossary")         # what somebody else said beside the text, and building blocks nobody sees
 
@@ -40,7 +42,7 @@ def read(path: str | Path, ir: dict | None = None) -> tuple[str, dict]:
             at += len(text) + 2
     if not blocks:
         raise ValueError(f"{path.name} has no text that can be read" + (f": {'; '.join(unread)}" if unread else ""))
-    return "\n\n".join(blocks) + "\n", {"file": path.name, "format": path.suffix.lower()[1:], "not_read": unread, "places": places, "ids": ids}
+    return "\n\n".join(blocks) + "\n", {"file": path.name, "format": path.suffix.lower()[1:], "not_read": unread, "places": places, "ids": ids, "hidden": ir.get("hidden", [])}
 
 
 _WHAT = {"heading": "título", "list_item": "item", "table_cell": "tabela", "footnote": "nota", "endnote": "nota de fim", "header": "cabeçalho", "footer": "rodapé", "comment": "comentário"}
@@ -71,6 +73,8 @@ def listing(path: str | Path, start: str | None = None, warnings: bool = False, 
             found.setdefault(about["ids"][_nth(about, d["start"])], []).append(_warning(text, d))
     unread = ir["coverage"]["not_read"]
     out = [f"{Path(path).name}: {len(rows)} parágrafos com texto. " + ("O número depois de pg é a página." if is_pdf else "Entre colchetes, o que o parágrafo é e o que não pode mudar nele.")]
+    if ir.get("hidden"):
+        out.append(hidden.told(ir["hidden"]))
     if unread:
         out.append("Não lido, conte à pessoa: " + "; ".join(unread))
     size, first = sum(map(len, out)), ids.index(start) if start is not None else 0
@@ -118,4 +122,4 @@ def place(about: dict, start: int) -> dict:
 
 
 def summary(about: dict) -> dict:
-    return {k: about[k] for k in ("file", "format", "not_read")}
+    return {k: about[k] for k in ("file", "format", "not_read")} | ({"hidden": about["hidden"], "warning": hidden.told(about["hidden"])} if about["hidden"] else {})

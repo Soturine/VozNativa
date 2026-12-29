@@ -72,7 +72,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 from xml.sax.saxutils import escape, quoteattr, unescape
 
-from . import docx_comments, docx_inplace
+from . import docx_comments, docx_inplace, hidden
 
 SCHEMA_VERSION = 1
 DOCUMENT = "word/document.xml"
@@ -450,8 +450,11 @@ def extract(path: str | Path, other_parts: bool = False) -> dict:
     path = Path(path)
     raw = path.read_bytes()
     xml, names = _read_document(path)
-    elements = []
-    for n, span in enumerate(_paragraph_spans(xml)):
+    elements, spans = [], _paragraph_spans(xml)
+    with _open_package(path) as z:
+        styles = _decode(z.read("word/styles.xml")) or "" if "word/styles.xml" in names and z.getinfo("word/styles.xml").file_size <= MAX_DOCUMENT_BYTES else ""
+    unseen = hidden.in_word(xml, spans, styles)
+    for n, span in enumerate(spans):
         xml_p = xml[span["start"]:span["end"]]
         info = _analyse(xml_p)
         kind = ("table_cell" if span["in_table"] else
@@ -466,7 +469,7 @@ def extract(path: str | Path, other_parts: bool = False) -> dict:
         coverage = _read_other_parts(coverage, refused)
         extra = {"other_parts": read_only}
     return {"kind": "voznativa.document_ir", "schema_version": SCHEMA_VERSION,
-            "coverage": coverage, "risks": risks, **extra,
+            "coverage": coverage, "risks": risks, **extra, **({"hidden": unseen} if unseen else {}),
             "source": {"format": "docx", "file": path.name, "sha256": hashlib.sha256(raw).hexdigest()},
             "parts": sorted(names), "edited_part": DOCUMENT,
             "untouched_parts": sorted(n for n in names if n != DOCUMENT),
