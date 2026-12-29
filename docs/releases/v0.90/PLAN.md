@@ -43,6 +43,37 @@ Leio até **40** achados novos de cada tipo e texto, um por página ou conversa.
 5. Tempo do `diagnose`: no máximo **5%** a mais que na v0.89.
 6. A suíte inteira passa, e nada passa a ser corrigido sozinho.
 
+## Resultado da segunda conferência: "em baixo" passou
+
+38 achados lidos, nenhum em texto de Portugal e nenhum errado.
+
+## Os outros critérios
+
+| critério | medido |
+|---|---|
+| 3. achado da v0.89 que some | nenhum, em 449 mil parágrafos |
+| 4. forma que o `compare` reprova | **nenhuma** em 8.007 |
+| 5. tempo do `diagnose` | igual: 3,35 s e 3,36 s em 800 textos |
+| 6. suíte inteira | passa |
+
+"Não sei se isso **e** possível" apareceu três vezes nos textos novos, as três certas. É uma medida pequena.
+
+**Quanto o programa passou a ver.** Procurei oito descuidos por busca de texto na parte `kept`, sem olhar o que o programa dizia:
+
+| Procurado | Casos | v0.89 | v0.90 |
+|---|---|---|---|
+| referente **a** linha | 84 | 11 | 77 |
+| cheguei **a** conclusão | 12 | 0 | 12 |
+| **em baixo** | 143 | 10 | 40 |
+| **a cima**, **a baixo** | 162 | 73 | 135 |
+| **aonde** | 276 | 55 | 211 |
+| **as vezes** | 272 | 172 | 203 |
+| **haviam**, **houverem** | 22 | 7 | 18 |
+| ao **invez** | 65 | 44 | 65 |
+| **total** | **1.036** | **372** | **761** |
+
+Alguns desses casos estão certos ("aonde ele vai", "em baixo" em Portugal): a busca não distingue.
+
 ## O que isso não prova
 
 - Eu leio sozinho, sabendo qual regra apontou.

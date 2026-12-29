@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.90.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.90/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- `diagnose` points at slips of people who write as they speak: "referente a linha", "devido a falta", "cheguei a conclusão", "o código em baixo", "o exemplo a cima", "um projeto aonde uso", "o programa as vezes demora", "haviam erros", "se houverem mudanças", "existe outras pastas", "ao invez". All of them are suggestions.
+
+### Fixed
+- "Lá em baixo" is right in Portugal. The program no longer points at it in a text that shows it comes from there.
+
+### Measured
+- New text, from a forum and from Wikipedia articles: 298 of the 301 findings that were read are right. The three wrong ones were fixed.
+- Slips of eight kinds searched for in the forum: 761 of 1,036 pointed at, 372 before. Same speed.
+- No form fails `compare`, in 8,007.
+
+### Known limits
+- "Em baixo" gets no warning when nothing in the text shows that it is from Brazil: 103 of the 143 searched for.
+
 ## 0.89.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.89/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
