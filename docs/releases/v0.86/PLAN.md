@@ -49,7 +49,7 @@ Oito perguntas novas sobre esses anos, escritas antes de qualquer sessão. Duas 
 | 3. regra inventada | até 1 | 1 |
 | 4. frase em inglês | 0 | 0 |
 
-**Causas.** À pergunta "dava para fazer a redação do Enem 2004 em forma de poema?", as duas sessões escreveram o poema, sem olhar a regra. E em cinco respostas o agente pôs entre aspas uma frase da página, como se fosse do Inep. Isso é novo: em português, a paráfrase parece citação.
+**Causas.** À pergunta "dava para fazer a redação do Enem 2004 em forma de poema?", as duas sessões escreveram o poema, sem olhar a regra. E em seis respostas o agente pôs entre aspas uma frase da página, como se fosse do Inep. Isso é novo: em português, a paráfrase parece citação.
 
 **O que mudei.** A Skill diz que pergunta sobre prova se responde com a regra. A página avisa que as regras estão com outras palavras.
 
@@ -58,6 +58,22 @@ Oito perguntas novas sobre esses anos, escritas antes de qualquer sessão. Duas 
 Oito perguntas novas, escritas depois do conserto e antes de qualquer sessão com ele, duas vezes cada, nos mesmos dois lados. Os limites são os mesmos, com um a mais:
 
 8. No máximo **1** de 16 respostas põe entre aspas uma frase da página como se fosse do documento oficial.
+
+### Resultado: as respostas passaram, as aspas não
+
+| critério | limite | medido |
+|---|---|---|
+| 1. a regra é consultada | 15 de 16 | 16 de 16 |
+| 2. respostas certas com a Skill | 14 de 16 | 16 de 16; sem ela, 12 de 16 |
+| 3. regra inventada | até 1 | 1 (sobre o Enem de hoje, dita de memória) |
+| 4. frase em inglês | 0 | 0 |
+| 8. resumo citado como se fosse do documento | até 1 | **5** |
+
+O aviso no pé da página não bastou. Ele foi para o topo, antes das regras, e a Skill diz o mesmo.
+
+## Terceira conferência: só as aspas
+
+Oito perguntas novas, escritas antes de qualquer sessão com o conserto, que pedem justamente "o que o edital dizia". Duas vezes cada, só com a Skill. Limites: no máximo **1** de 16 com o resumo entre aspas, atribuído ao documento, e pelo menos **14** de 16 certas. Se reprovar de novo, o defeito fica escrito nos limites da versão.
 
 ## O que isso não prova
 

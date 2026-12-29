@@ -173,7 +173,8 @@ def page(report: dict, entries: tuple[dict, ...]) -> str:
     for i in found["selected"]:
         e = by_id[i]
         out += [f"Vale: {e['title']} ({e['authority']}, edição {e['edition']}).", f"Documento oficial: {e['urls'].get('file') or e['urls']['official']}",
-                f"Sobre a edição: {_said(e['validity'].get('note') or e['validity']['from'])}"]
+                f"Sobre a edição: {_said(e['validity'].get('note') or e['validity']['from'])}",
+                "As frases abaixo são um RESUMO do VozNativa, não o texto do documento. Conte a regra com as suas palavras, sem aspas; para citar, abra o documento."]
     groups: dict[str, list[str]] = {}
     for c in report["criteria"]:
         effect = c.get("effect")
@@ -190,5 +191,4 @@ def page(report: dict, entries: tuple[dict, ...]) -> str:
     for title in ("Contado no texto, NÃO cumpre:", "Dá zero na redação inteira, e só lendo se sabe:", "Outra consequência que o documento dá:", "O que se avalia lendo:", "O programa não confere:", "Contado no texto, cumpre:"):
         if groups.get(title):
             out += ["", title] + groups[title]
-    return "\n".join(out + ["", "Não dê nota nem estimativa de nota. O que não está nesta página o documento registrado não diz: não complete de memória. "
-                             "As regras estão aqui com outras palavras: não as ponha entre aspas, como se fossem do documento."])
+    return "\n".join(out + ["", "Não dê nota nem estimativa de nota. O que não está nesta página o documento registrado não diz: não complete de memória."])
