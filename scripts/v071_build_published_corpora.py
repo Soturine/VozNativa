@@ -51,12 +51,13 @@ DRAWS = (("first", "published-v071", "v071", False), ("second", "published-v071-
          ("fifth", "published-v079", "v079", False), ("sixth", "published-v091", "v091", False), ("seventh", "published-v091-second", "v091", True),
          ("eighth", "published-v093", "v093", False), ("ninth", "published-v093-second", "v093", True), ("tenth", "published-v095", "v095", False),
          ("eleventh", "published-v095-second", "v095", True))
-ONLY_SCIENCE = {"v093"}                                         # draws with no other stratum
+ONLY = {"eighth": "SCIENCE", "ninth": "SCIENCE", "tenth": "VOICES", "eleventh": "SCIENCE"}      # draws of one stratum
 DRAW = next((n for n, (word, *_) in enumerate(DRAWS) if n and word in sys.argv[2:]), 0)
 OUT, MANIFESTS = HOME / DRAWS[DRAW][1], ROOT / "evals" / DRAWS[DRAW][2]
 NAME = "{}_SECOND_MANIFEST.json" if DRAWS[DRAW][3] else "{}_MANIFEST.json"
 WORD = " " + DRAWS[DRAW][0] if DRAW else ""
 BEFORE = [ROOT / "evals" / home / ("{}_SECOND_MANIFEST.json" if second else "{}_MANIFEST.json") for _, _, home, second in DRAWS[:DRAW]]          # what the draws before this one kept
+HOLDS = [ONLY.get(word) for word, *_ in DRAWS[:DRAW]]
 SCIENCE_WINDOW, SPEECH_YEARS, PER_PERSON, MIN_WORDS = ("2026-01-01", "2026-11-30"), (2025, 2026), 2, 150
 
 
@@ -78,7 +79,7 @@ def _save(stratum: str, rows: list[dict], source: str, licence: str, attribution
 
 def _first(stratum: str, key: str) -> set:
     """What the draws before this one kept."""
-    return {i.get(key) for path in BEFORE if stratum == "SCIENCE" or path.parent.name not in ONLY_SCIENCE for i in json.loads(Path(str(path).format(stratum)).read_text(encoding="utf-8"))["items"]}
+    return {i.get(key) for path, only in zip(BEFORE, HOLDS) if only in (None, stratum) for i in json.loads(Path(str(path).format(stratum)).read_text(encoding="utf-8"))["items"]}
 
 
 def _used_links() -> set[str]:
@@ -93,7 +94,7 @@ def build_voices() -> dict:
     for a in pool:
         text = v028._paragraphs(a["content"]["rendered"])
         if len(text.split()) >= MIN_WORDS:
-            rows.append({"id": f"p{'vwxyzcdefg'[DRAW]}-{len(rows) + 1:04d}", "url": a["link"], "title": html.unescape(a["title"]["rendered"]), "text": text})
+            rows.append({"id": f"p{'vwxyzcdefgh'[DRAW]}-{len(rows) + 1:04d}", "url": a["link"], "title": html.unescape(a["title"]["rendered"]), "text": text})
         if len(rows) == VOICES:
             break
     return _save("voices", rows, "globalvoices-pt", "CC-BY-3.0", "Global Voices em Português and its authors and translators, https://pt.globalvoices.org (CC BY 3.0)", pool=len(pool))
@@ -137,7 +138,7 @@ def build_science() -> dict:
         if d["skip"] or (d["doi"] or "").lower() in used:
             skipped[d["skip"] or "used"] = skipped.get(d["skip"] or "used", 0) + 1
             continue
-        rows.append({"id": f"p{'stuabeqij'[DRAW]}-{len(rows) + 1:04d}", "pid": code, "doi": d["doi"], "url": d["url"], "license": f"CC-BY-{d['version']}", "text": d["text"]})
+        rows.append({"id": f"p{'stuabeqijkl'[DRAW]}-{len(rows) + 1:04d}", "pid": code, "doi": d["doi"], "url": d["url"], "license": f"CC-BY-{d['version']}", "text": d["text"]})
         print(len(rows), file=sys.stderr, flush=True)
         if len(rows) == (180 if DRAW > 6 else ARTICLES):
             break

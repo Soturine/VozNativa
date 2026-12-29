@@ -92,6 +92,23 @@ Conta como falso o mesmo que na primeira.
 
 Não há terceira. Se 1, 2 ou 3 reprovar, fica só o acento em outra letra se ele, sozinho, passar nos três; senão a regra sai.
 
+### Resultado da segunda
+
+| Critério | Resultado | |
+|---|---|---|
+| 1. artigos inteiros | 1 de 51 (2%), limite 8% | passou |
+| 2. parágrafo a parágrafo | 1 de 51 (2%), limite 8% | passou |
+| 3. fórum | 4 de 150 (2,7%), limite 5% | passou |
+| 4. correção automática nova | nenhuma | passou |
+| 5. tempo | +4,7%, fora uma carga única de 0,1 s; limite 10% | passou |
+| 6. suíte | passa | passou |
+
+**O número dos artigos engana um pouco.** Dos 51 avisos, 41 vêm de um único artigo, digitalizado com "çáo" no lugar de "ção". Nos outros 179 artigos são 10 avisos, com 1 falso: "praeceptor", palavra latina.
+
+Os quatro falsos do fórum ofereciam a forma errada ou acusavam palavra certa. Depois da medida, corrigi três casos, cada um com teste: "recberá" agora dá "receberá", "minahs" fica sem aviso (oferecia "minas") e "praeceptor" também.
+
+**A regra ficou.**
+
 ## O que isso não prova
 
 - Quem lê os avisos é quem escreveu a regra.
