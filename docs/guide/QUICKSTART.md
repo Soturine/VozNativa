@@ -67,7 +67,8 @@ No PowerShell, troque `/` por `\` no caminho. Com um modelo de verdade (consome 
 ```bash
 voznativa rewrite examples/quickstart/documento-longo.md --long-form on --segment-words 80 --cmd "python $PWD/examples/quickstart/stub_provider.py"  # exit 3
 voznativa standards list   # exit 0
+voznativa standards changes inep-enem-redacao-cartilha-2017 inep-enem-redacao-cartilha-2018   # exit 0
 voznativa evaluate evals/v08/datasets/events.json   # exit 0
 ```
 
-Mais: [referência da CLI](CLI.md), [problemas comuns](TROUBLESHOOTING.md).
+Mais: [regras de provas e manuais](STANDARDS.md), [referência da CLI](CLI.md), [problemas comuns](TROUBLESHOOTING.md).

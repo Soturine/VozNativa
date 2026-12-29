@@ -10,6 +10,7 @@ from pathlib import Path
 
 import yaml
 
+from .text import YAML_LOADER
 from .paths import home
 
 DEFAULT_BUDGET = 6000
@@ -17,7 +18,7 @@ DEFAULT_BUDGET = 6000
 
 def load_index(path: Path | None = None) -> list[dict]:
     path = path or home() / "references" / "index.yml"
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = yaml.load(path.read_text(encoding="utf-8"), Loader=YAML_LOADER) or {}
     entries = data.get("entries", [])
     for entry in entries:
         for key in ("path", "purpose", "when", "priority"):

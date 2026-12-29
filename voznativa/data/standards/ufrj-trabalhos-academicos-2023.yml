@@ -1,0 +1,78 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: ufrj-trabalhos-academicos-2023
+authority: UFRJ
+series: ufrj-trabalhos-academicos
+category: manual
+title: Manual para elaboração e normalização de trabalhos acadêmicos, 8ª edição revisada
+urls:
+  official: https://ppgci.ibict.br/media/uploads/2024/05/Manual-para-elaboracao-e-normalizacao-de-trabalhos-academicos-SiBI-UFRJ-2023.pdf
+edition: '2023'
+published: '2024-02-08'
+validity:
+  from: '2024-02-08'
+  until: null
+  note: closing date of the file; the edition is of 2023; a course or programme may have rules of its own, which come first
+applies_to:
+  document_types:
+  - tcc
+  - monografia
+  - dissertacao
+  - tese
+  requires_authority: true
+  event: null
+  event_year: null
+rights:
+  text: metadata_only
+  note: the manual is not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: file
+  checked_at: '2026-12-28'
+  evidence: file of the library system, served by a graduate programme, read on 2026-12-28
+  sha256: 1dd094f87d0be0f74776d45d55d9283cdbc2af9c46360441d0710310e8f3514b
+criteria:
+- id: resumo-tamanho
+  kind: objective
+  verification: VERIFIED
+  statement: the abstract in Portuguese has 150 to 500 words
+  source: official document, paraphrased
+  check:
+    type: labelled_block_words
+    label: RESUMO
+    min: 150
+    max: 500
+- id: partes-obrigatorias
+  kind: objective
+  verification: VERIFIED
+  statement: an abstract in Portuguese, keywords, an abstract in another language and the list of references are mandatory
+  source: official document, paraphrased
+  check:
+    type: required_labels
+    labels:
+    - RESUMO
+    - PALAVRAS-CHAVE
+    - ABSTRACT
+    - REFERÊNCIAS
+  note: the abstract in another language is looked for as ABSTRACT; in Spanish or French, read by eye
+- id: palavras-chave
+  kind: objective
+  verification: VERIFIED
+  statement: keywords close the abstract, separated by semicolons, in lower case except for proper and scientific names
+  source: official document, paraphrased
+  check:
+    type: labelled_list_count
+    label: PALAVRAS-CHAVE
+    separator: ;
+    min: 2
+- id: resumo-conteudo
+  kind: subjective
+  verification: VERIFIED
+  statement: the abstract gives the aim, the method, the results and the conclusions, in one paragraph, preferably in the third person
+    singular and the active voice
+  source: official document, paraphrased
+- id: partes-graficas
+  kind: subjective
+  verification: VERIFIED
+  statement: 'cover, title page, approval sheet and table of contents are mandatory: they are seen in the document, not in the text'
+  source: official document, paraphrased

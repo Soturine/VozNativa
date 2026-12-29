@@ -28,7 +28,7 @@ from pathlib import Path
 
 import yaml
 
-from .text import fold
+from .text import YAML_LOADER, fold
 
 SCHEMA_VERSION = 1
 PACKS_DIR = Path(__file__).resolve().parent / "data" / "regional_packs"
@@ -124,7 +124,7 @@ def validate_pack(pack: dict) -> list[str]:
 def _load(directory: str) -> tuple[dict, ...]:
     packs = []
     for path in sorted(Path(directory).glob("*.yml")):
-        pack = yaml.safe_load(path.read_text(encoding="utf-8"))
+        pack = yaml.load(path.read_text(encoding="utf-8"), Loader=YAML_LOADER)
         problems = validate_pack(pack)
         if problems:
             raise ValueError(f"{path.name}: invalid regional evidence pack: {problems}")

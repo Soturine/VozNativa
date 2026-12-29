@@ -1,0 +1,71 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: comvest-redacao-diretrizes-2025
+authority: Comvest
+series: comvest-redacao
+category: rubrica
+title: Diretrizes de Avaliação da Redação
+urls:
+  official: https://www.comvest.unicamp.br/ingresso-2027/vestibular-2027/
+  file: https://www.comvest.unicamp.br/wp-content/uploads/2025/05/Diretrizes-de-Avaliacao-da-Redacao-site.pdf
+edition: '2025'
+published: '2025-05-26'
+validity:
+  from: '2025-05-26'
+  until: null
+  note: closing date of the official file, which names no year; the page of the 2027 exam links to it, and the 2027 programme states
+    the same four criteria
+applies_to:
+  document_types:
+  - redacao-unicamp
+  event: vestibular-unicamp
+  event_year: null
+rights:
+  text: metadata_only
+  note: the document is not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: file
+  checked_at: '2026-12-28'
+  evidence: 'official file read on 2026-12-28: the grid of four criteria and the three reasons for annulment'
+  sha256: d1030c285439f2b037041e9ee44bf8ebd021a1037eca8dad981ce97ddb56df07
+criteria:
+- id: proposta-tematica
+  kind: subjective
+  verification: VERIFIED
+  statement: carries out the task or tasks asked for, inside the theme (0 to 2 points; the grid of each exam gives the details)
+  source: official document, paraphrased
+- id: genero-discursivo
+  kind: subjective
+  verification: VERIFIED
+  statement: 'builds the genre asked for: its composition, its situation of production and the interlocutors (0 to 3 points)'
+  source: official document, paraphrased
+- id: leitura
+  kind: subjective
+  verification: VERIFIED
+  statement: reads the source texts critically and puts them to use in the plan of the text, instead of quoting or paraphrasing them
+    (0 to 3 points)
+  source: official document, paraphrased
+- id: convencoes-e-coesao
+  kind: subjective
+  verification: VERIFIED
+  statement: makes productive choices of words, syntax and cohesion; occasional slips are allowed even at the top (1 to 4 points)
+  source: official document, paraphrased
+- id: zero-fuga-ao-tema
+  kind: subjective
+  verification: VERIFIED
+  statement: another theme than the one of the exam
+  source: official document, paraphrased
+  effect: zero
+- id: zero-proposta-e-genero
+  kind: subjective
+  verification: VERIFIED
+  statement: neither the task nor the genre is carried out
+  source: official document, paraphrased
+  effect: zero
+- id: zero-copia
+  kind: subjective
+  verification: VERIFIED
+  statement: copies of the statement or of the source texts prevail
+  source: official document, paraphrased
+  effect: zero

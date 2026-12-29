@@ -1,0 +1,129 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: inep-enem-redacao-cartilha-2019
+authority: Inep
+series: enem-redacao-cartilha
+category: cartilha
+title: A Redação no Enem 2019 | Cartilha do Participante
+urls:
+  official: https://download.inep.gov.br/educacao_basica/enem/downloads/2019/redacao_enem2019_cartilha_participante.pdf
+  file: https://download.inep.gov.br/educacao_basica/enem/downloads/2019/redacao_enem2019_cartilha_participante.pdf
+edition: '2019'
+published: '2019-10-10'
+validity:
+  from: '2019-10-10'
+  until: '2019-12-31'
+  note: closing date of the official file (2019-10-10); the page that announced it was not located; it governs the exam of its own year,
+    never another
+applies_to:
+  document_types:
+  - redacao-enem
+  event: enem
+  event_year: 2019
+rights:
+  text: metadata_only
+  note: the booklet and its sample essays are not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: file
+  checked_at: '2026-12-28'
+  evidence: 'official file read on 2026-12-28: the five competences, the points of each and the reasons for a zero'
+  sha256: d96d7b410a27a56002aea22d5ff60fd49668e8ff6e4c09dbf097842bd6d5f908
+criteria:
+- id: competencia-1
+  kind: subjective
+  verification: VERIFIED
+  statement: masters the formal written standard of Portuguese
+  source: official booklet, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-2
+  kind: subjective
+  verification: VERIFIED
+  statement: understands the task and develops the theme with concepts from several fields of knowledge, inside the structure of a dissertative-argumentative
+    prose text
+  source: official booklet, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-3
+  kind: subjective
+  verification: VERIFIED
+  statement: selects, relates, organises and interprets information, facts, opinions and arguments in defence of a point of view
+  source: official booklet, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-4
+  kind: subjective
+  verification: VERIFIED
+  statement: knows and uses the linguistic means (cohesion) an argument needs
+  source: official booklet, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-5
+  kind: subjective
+  verification: VERIFIED
+  statement: proposes an intervention for the problem discussed, respecting human rights
+  source: official booklet, paraphrased
+  weight: 200
+  weight_official: true
+- id: zero-fuga-ao-tema
+  kind: subjective
+  verification: VERIFIED
+  statement: complete departure from the theme
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-outro-tipo-textual
+  kind: subjective
+  verification: VERIFIED
+  statement: the text is not dissertative-argumentative
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-poucas-linhas
+  kind: objective
+  verification: VERIFIED
+  statement: at most 7 lines written
+  source: official booklet, paraphrased
+  effect: zero
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'
+- id: zero-copia
+  kind: subjective
+  verification: VERIFIED
+  statement: the whole essay copies the texts of the exam
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-anulacao-proposital
+  kind: subjective
+  verification: VERIFIED
+  statement: insults, drawings or another deliberate way of annulling the essay
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-sinais-sem-funcao
+  kind: subjective
+  verification: VERIFIED
+  statement: numbers or graphic signs without a clear function
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-parte-desconectada
+  kind: subjective
+  verification: VERIFIED
+  statement: a part deliberately disconnected from the theme
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-identificacao
+  kind: subjective
+  verification: VERIFIED
+  statement: a name, signature or other identification outside the place meant for the signature
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-lingua-estrangeira
+  kind: subjective
+  verification: VERIFIED
+  statement: the text is wholly or mostly in a foreign language
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-em-branco
+  kind: subjective
+  verification: VERIFIED
+  statement: the answer sheet is blank, even when the draft sheet has text
+  source: official booklet, paraphrased
+  effect: zero

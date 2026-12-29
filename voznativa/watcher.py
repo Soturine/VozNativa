@@ -30,6 +30,8 @@ from pathlib import Path
 
 import yaml
 
+from .text import YAML_LOADER
+
 KIND = "voznativa.watch_sources"
 SCHEMA_VERSION = 1
 DATA = Path(__file__).resolve().parent / "data" / "watch_sources.yml"
@@ -61,7 +63,7 @@ def _clean(text, limit: int = MAX_TITLE) -> str:
 
 
 def load_sources(path: Path | None = None) -> list[dict]:
-    data = yaml.safe_load((path or DATA).read_text(encoding="utf-8"))
+    data = yaml.load((path or DATA).read_text(encoding="utf-8"), Loader=YAML_LOADER)
     if not isinstance(data, dict) or data.get("kind") != KIND or data.get("schema_version") != SCHEMA_VERSION:
         raise WatchError(f"watch source file must be {KIND} schema {SCHEMA_VERSION}")
     out, seen = [], set()

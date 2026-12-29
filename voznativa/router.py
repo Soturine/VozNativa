@@ -19,8 +19,9 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
+from .modes import TASKS
+
 DATA = Path(__file__).resolve().parent / "data" / "router_pt_br.json"
-TASKS = ("rewrite", "audit", "create", "profile", "compare")
 REGISTERS = ("colloquial", "casual", "professional-natural", "professional-formal", "technical",
              "academic", "journalistic", "marketing", "spoken", "personalized")
 

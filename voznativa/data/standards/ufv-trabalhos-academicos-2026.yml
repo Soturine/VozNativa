@@ -1,0 +1,83 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: ufv-trabalhos-academicos-2026
+authority: UFV
+series: ufv-trabalhos-academicos
+category: manual
+title: Normalização de trabalhos acadêmicos, atualizada conforme as NBR 14724/2025, 6023/2025 e 10520/2023
+urls:
+  official: https://www.bbt.ufv.br/wp-content/uploads/2026/08/NORMALIZACAO-DE-TRABALHOS-ACADEMICOS_UFV_2026-2.pdf
+edition: '2026'
+published: '2026-08-01'
+validity:
+  from: '2026-08-01'
+  until: null
+  note: month of the official address; the file has no date of its own; a course or programme may have rules of its own, which come
+    first
+applies_to:
+  document_types:
+  - tcc
+  - monografia
+  - dissertacao
+  - tese
+  requires_authority: true
+  event: null
+  event_year: null
+rights:
+  text: metadata_only
+  note: the manual is not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: address
+  checked_at: '2026-12-28'
+  evidence: official file read on 2026-12-28; it gives two rules for the capital letter of the keywords, so none is registered
+  sha256: 704793c6074df1c4a91aac1ea3bc27e5244812da768f315f5667cda026065bec
+criteria:
+- id: resumo-tamanho
+  kind: objective
+  verification: VERIFIED
+  statement: the abstract in Portuguese has 150 to 500 words
+  source: official document, paraphrased
+  check:
+    type: labelled_block_words
+    label: RESUMO
+    min: 150
+    max: 500
+- id: partes-obrigatorias
+  kind: objective
+  verification: VERIFIED
+  statement: an abstract in Portuguese, keywords, an abstract in another language and the list of references are mandatory
+  source: official document, paraphrased
+  check:
+    type: required_labels
+    labels:
+    - RESUMO
+    - PALAVRAS-CHAVE
+    - ABSTRACT
+    - REFERÊNCIAS
+  note: the abstract in another language is looked for as ABSTRACT; in Spanish or French, read by eye
+- id: palavras-chave
+  kind: objective
+  verification: VERIFIED
+  statement: keywords come right below the abstract, separated by semicolons, with a final full stop
+  source: official document, paraphrased
+  check:
+    type: labelled_list_count
+    label: PALAVRAS-CHAVE
+    separator: ;
+    min: 2
+- id: resumo-pessoa
+  kind: subjective
+  verification: VERIFIED
+  statement: the abstract is one paragraph, in the active voice and in the third person singular
+  source: official document, paraphrased
+- id: agradecimentos
+  kind: subjective
+  verification: VERIFIED
+  statement: acknowledgements are mandatory in theses and dissertations of this university
+  source: official document, paraphrased
+- id: partes-graficas
+  kind: subjective
+  verification: VERIFIED
+  statement: 'cover, title page, approval sheet and table of contents are mandatory: they are seen in the document, not in the text'
+  source: official document, paraphrased

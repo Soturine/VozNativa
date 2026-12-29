@@ -1,0 +1,148 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: inep-enem-redacao-cartilha-2023
+authority: Inep
+series: enem-redacao-cartilha
+category: cartilha
+title: A Redação do Enem 2023 | Cartilha do Participante
+urls:
+  official: https://www.gov.br/inep/pt-br/centrais-de-conteudo/acervo-linha-editorial/publicacoes-institucionais/avaliacoes-e-exames-da-educacao-basica/a-redacao-no-enem-2023-cartilha-do-participante-
+  file: https://download.inep.gov.br/publicacoes/institucionais/avaliacoes_e_exames_da_educacao_basica/a_redacao_no_enem_2023_cartilha_do_participante.pdf
+edition: '2023'
+published: '2023-10-06'
+validity:
+  from: '2023-10-06'
+  until: '2024-10-01'
+  note: publication date reported by Agência Gov (06/10/2023); the official page answers with an error and the file was exported again
+    in 2026; it governs the exam of its own year, never another
+applies_to:
+  document_types:
+  - redacao-enem
+  event: enem
+  event_year: 2023
+rights:
+  text: metadata_only
+  note: the booklet and its sample essays are not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: publication
+  checked_at: '2026-12-28'
+  evidence: 'official file read on 2026-12-28: the five competences, the points of each and the reasons for a zero; pages read as images,
+    because the text layer is damaged'
+  sha256: cfae33a040ac24139f5c4adc63c1275b0066aa6800f8060aef873491ba372a37
+criteria:
+- id: competencia-1
+  kind: subjective
+  verification: VERIFIED
+  statement: masters the formal written standard of Portuguese
+  source: official booklet, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-2
+  kind: subjective
+  verification: VERIFIED
+  statement: understands the task and develops the theme with concepts from several fields of knowledge, inside the structure of a dissertative-argumentative
+    prose text
+  source: official booklet, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-3
+  kind: subjective
+  verification: VERIFIED
+  statement: selects, relates, organises and interprets information, facts, opinions and arguments in defence of a point of view
+  source: official booklet, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-4
+  kind: subjective
+  verification: VERIFIED
+  statement: knows and uses the linguistic means (cohesion) an argument needs
+  source: official booklet, paraphrased
+  weight: 200
+  weight_official: true
+- id: competencia-5
+  kind: subjective
+  verification: VERIFIED
+  statement: proposes an intervention for the problem discussed, respecting human rights
+  source: official booklet, paraphrased
+  weight: 200
+  weight_official: true
+- id: zero-fuga-ao-tema
+  kind: subjective
+  verification: VERIFIED
+  statement: complete departure from the theme
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-outro-tipo-textual
+  kind: subjective
+  verification: VERIFIED
+  statement: the text is not dissertative-argumentative
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-poucas-linhas
+  kind: objective
+  verification: VERIFIED
+  statement: at most 7 handwritten lines, or at most 10 in Braille
+  source: official booklet, paraphrased
+  effect: zero
+  note: 'lines of the handwritten answer sheet: they cannot be counted in a digital text'
+- id: zero-copia
+  kind: subjective
+  verification: VERIFIED
+  statement: copy of the texts of the exam without at least 8 lines of the participant's own
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-improperios
+  kind: subjective
+  verification: VERIFIED
+  statement: insults or offensive terms, even when they are part of the plan of the text
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-anulacao-proposital
+  kind: subjective
+  verification: VERIFIED
+  statement: drawings or another deliberate way of annulling the essay, anywhere on the answer sheet, the line numbers in the margin
+    included
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-sinais-sem-funcao
+  kind: subjective
+  verification: VERIFIED
+  statement: numbers or graphic signs without a clear function
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-parte-desconectada
+  kind: subjective
+  verification: VERIFIED
+  statement: a part deliberately disconnected from the theme
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-identificacao
+  kind: subjective
+  verification: VERIFIED
+  statement: a name, signature or other identification outside the place meant for the signature
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-lingua-estrangeira
+  kind: subjective
+  verification: VERIFIED
+  statement: the text is wholly or mostly in a foreign language
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-em-branco
+  kind: subjective
+  verification: VERIFIED
+  statement: the answer sheet is blank, even when the draft sheet has text
+  source: official booklet, paraphrased
+  effect: zero
+- id: zero-ilegivel
+  kind: subjective
+  verification: VERIFIED
+  statement: the text cannot be read by two independent evaluators
+  source: official booklet, paraphrased
+  effect: zero
+- id: titulo-opcional
+  kind: subjective
+  verification: VERIFIED
+  statement: the title is optional and counts as a written line; it is not evaluated, but can annul the essay
+  source: official booklet, paraphrased

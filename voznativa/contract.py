@@ -23,6 +23,7 @@ from pathlib import Path
 
 import yaml
 
+from .text import YAML_LOADER
 from .drift import DEFAULT_FLOOR, SCALE_FLOOR
 from .profile import confidence as habit_confidence
 
@@ -58,7 +59,7 @@ DO_NOT = [
 
 @lru_cache(maxsize=1)
 def defaults() -> dict:
-    return yaml.safe_load(DATA.read_text(encoding="utf-8"))
+    return yaml.load(DATA.read_text(encoding="utf-8"), Loader=YAML_LOADER)
 
 
 def _bucket(feature: str, value: float) -> str:

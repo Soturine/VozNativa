@@ -29,7 +29,7 @@ from pathlib import Path
 
 import yaml
 
-from .text import fold
+from .text import YAML_LOADER, fold
 
 SCHEMA_VERSION = 2
 PACKS_DIR = Path(__file__).resolve().parent / "data" / "community_packs"
@@ -89,7 +89,7 @@ def validate_pack(pack: dict) -> list[str]:
 def _load(directory: str) -> tuple[dict, ...]:
     packs, problems = [], []
     for path in sorted(Path(directory).glob("*.yml")):
-        pack = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        pack = yaml.load(path.read_text(encoding="utf-8"), Loader=YAML_LOADER) or {}
         problems += validate_pack(pack)
         if pack.get("id") != path.stem:
             problems.append(f"{path.name}: id must match the file name")
@@ -114,7 +114,7 @@ def _load_external(directory: str) -> tuple[dict, ...]:
         if report["kind"] != "voznativa.community_pack":
             problems.append(f"{path.name}: only community packs can be added from VOZNATIVA_PACKS_DIR")
             continue
-        packs.append(yaml.safe_load(path.read_text(encoding="utf-8")))
+        packs.append(yaml.load(path.read_text(encoding="utf-8"), Loader=YAML_LOADER))
     if problems:
         raise ValueError("invalid external packs: " + "; ".join(problems))
     return tuple(packs)

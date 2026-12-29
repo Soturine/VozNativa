@@ -147,20 +147,21 @@ class RealRegistry(unittest.TestCase):
 
     def test_enem_entries_carry_their_real_evidence(self):
         by_id = {e["id"]: e for e in standards.load()}
-        e2026 = by_id["inep-enem-redacao-cartilha-2026"]
-        self.assertEqual(e2026["verification"]["status"], "SOURCE_CITED")
-        self.assertIsNone(e2026["verification"]["sha256"], "the file was not downloaded: no hash may be claimed")
-        self.assertEqual(by_id["inep-enem-redacao-cartilha-2025"]["verification"]["status"], "CATALOGUED")
-        unverified = [c["id"] for c in e2026["criteria"] if c["verification"] == "CATALOGUED"]
-        self.assertIn("limite-de-linhas", unverified)
+        for year in (2013, 2016, 2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025, 2026):    # v0.81: the official files were read
+            entry = by_id[f"inep-enem-redacao-cartilha-{year}"]
+            self.assertEqual((entry["verification"]["status"], entry["applies_to"]["event_year"]), ("VERIFIED", year))
+            lines = next(c for c in entry["criteria"] if c["id"] == "zero-poucas-linhas")
+            self.assertNotIn("check", lines, "handwritten lines cannot be counted in a digital text")
+        for year in (2014, 2015, 2021):
+            self.assertNotIn(f"inep-enem-redacao-cartilha-{year}", by_id, "no official file was found: nothing may be registered")
 
     def test_enem_resolution(self):
         enem = {"document_type": "redacao-enem", "series": "enem-redacao-cartilha"}
         r2026 = standards.resolve(dict(enem, event_year=2026, submission_date="2026-11-08"))
-        self.assertEqual((r2026["decision"], r2026["selected"]), ("APPLICABLE_UNVERIFIED",
+        self.assertEqual((r2026["decision"], r2026["selected"]), ("APPLICABLE",
                                                                    ["inep-enem-redacao-cartilha-2026"]))
         r2025 = standards.resolve(dict(enem, event_year=2025, submission_date="2025-11-09"))
-        self.assertEqual((r2025["decision"], r2025["selected"]), ("UNKNOWN", []))
+        self.assertEqual((r2025["decision"], r2025["selected"]), ("APPLICABLE", ["inep-enem-redacao-cartilha-2025"]))
 
 
 class DocumentProfileInTheContract(unittest.TestCase):
@@ -173,7 +174,7 @@ class DocumentProfileInTheContract(unittest.TestCase):
     def test_profile_is_validated_and_resolved(self):
         contract = route("Texto.", document_profile={"document_type": "redacao-enem", "series": "enem-redacao-cartilha",
                                                      "event_year": 2026, "submission_date": "2026-11-08"})
-        self.assertEqual(contract["document_profile"]["standards"]["decision"], "APPLICABLE_UNVERIFIED")
+        self.assertEqual(contract["document_profile"]["standards"]["decision"], "APPLICABLE")
         with self.assertRaises(ValueError):
             route("Texto.", document_profile={"document_type": "tcc", "nota": 1000})
         with self.assertRaises(ValueError):

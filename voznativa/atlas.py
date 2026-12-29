@@ -26,7 +26,7 @@ from pathlib import Path
 
 import yaml
 
-from .text import fold
+from .text import YAML_LOADER, fold
 
 SCHEMA_VERSION = 1
 DATA = Path(__file__).resolve().parent / "data" / "atlas"
@@ -42,7 +42,7 @@ SET_REQUIRED = ("schema_version", "kind", "id", "source", "study", "evidence_lev
 
 @lru_cache(maxsize=2)
 def _places(directory: str) -> dict:
-    return yaml.safe_load((Path(directory) / "places.yml").read_text(encoding="utf-8"))
+    return yaml.load((Path(directory) / "places.yml").read_text(encoding="utf-8"), Loader=YAML_LOADER)
 
 
 def places(directory: Path | None = None) -> dict:
@@ -233,7 +233,7 @@ def _granularity(loc: dict) -> str:
 def _load(directory: str) -> tuple[dict, ...]:
     out: list[dict] = []
     for path in sorted((Path(directory) / "attestations").glob("*.yml")):
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data = yaml.load(path.read_text(encoding="utf-8"), Loader=YAML_LOADER)
         problems = validate_set(data)
         if problems:
             raise ValueError(f"{path.name}: invalid attestation set: {problems}")
@@ -546,7 +546,7 @@ def coverage(directory: Path | None = None) -> dict:
 
 @lru_cache(maxsize=2)
 def _regimes(directory: str) -> dict:
-    data = yaml.safe_load((Path(directory) / "orthography.yml").read_text(encoding="utf-8"))
+    data = yaml.load((Path(directory) / "orthography.yml").read_text(encoding="utf-8"), Loader=YAML_LOADER)
     compiled = []
     for m in data["markers"]:
         if m["source"] not in data["sources"]:

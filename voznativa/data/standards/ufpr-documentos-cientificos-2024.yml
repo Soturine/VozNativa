@@ -1,0 +1,77 @@
+schema_version: 1
+kind: voznativa.standard_source
+id: ufpr-documentos-cientificos-2024
+authority: UFPR
+series: ufpr-documentos-cientificos
+category: manual
+title: Manual de normalização de documentos científicos de acordo com as normas da ABNT, 2ª edição
+urls:
+  official: https://litoral.ufpr.br/lecampo/wp-content/uploads/sites/10/2025/04/Manual_de_Normalizacao-2024-1.pdf
+edition: '2024'
+published: '2024-04-12'
+validity:
+  from: '2024-04-12'
+  until: null
+  note: closing date of the file served by the university; a course or programme may have rules of its own, which come first
+applies_to:
+  document_types:
+  - tcc
+  - monografia
+  - dissertacao
+  - tese
+  requires_authority: true
+  event: null
+  event_year: null
+rights:
+  text: metadata_only
+  note: the manual is not copied into this repository; criteria are paraphrased
+verification:
+  status: VERIFIED
+  dated_by: file
+  checked_at: '2026-12-28'
+  evidence: file of the library system, served by a campus of the university, read on 2026-12-28
+  sha256: 2354a3bb6df851793b3eaa5dd7e98253a59bd418eefa280646543c020ef91bf5
+criteria:
+- id: resumo-tamanho
+  kind: objective
+  verification: VERIFIED
+  statement: the abstract in Portuguese has 150 to 500 words
+  source: official document, paraphrased
+  check:
+    type: labelled_block_words
+    label: RESUMO
+    min: 150
+    max: 500
+- id: partes-obrigatorias
+  kind: objective
+  verification: VERIFIED
+  statement: an abstract in Portuguese, keywords, an abstract in another language and the list of references are mandatory
+  source: official document, paraphrased
+  check:
+    type: required_labels
+    labels:
+    - RESUMO
+    - PALAVRAS-CHAVE
+    - ABSTRACT
+    - REFERÊNCIAS
+  note: the abstract in another language is looked for as ABSTRACT; in Spanish or French, read by eye
+- id: palavras-chave
+  kind: objective
+  verification: VERIFIED
+  statement: keywords come right below the abstract, separated by semicolons, with a final full stop
+  source: official document, paraphrased
+  check:
+    type: labelled_list_count
+    label: PALAVRAS-CHAVE
+    separator: ;
+    min: 2
+- id: resumo-pessoa
+  kind: subjective
+  verification: VERIFIED
+  statement: the abstract is one paragraph; the third person is advised
+  source: official document, paraphrased
+- id: partes-graficas
+  kind: subjective
+  verification: VERIFIED
+  statement: 'cover, title page, approval sheet and table of contents are mandatory: they are seen in the document, not in the text'
+  source: official document, paraphrased
