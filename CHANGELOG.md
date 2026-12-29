@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.96.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.96/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- Suggestions for slips that a blind reading showed going by: "será listado os pedidos", "nenhuma das soluções deram certo", "caso ele quiser", "de onde vem essas informações", "o jornal trás", "vou te ajuda", "chegou os livros", "bem sucedida".
+
+### Changed
+- Thirteen kinds of right sentence are no longer pointed at, such as "até que esta coincida" and "em baixo, moderado e alto".
+
+### Measured
+- Forum text nobody revised: 2 false of 80 new warnings. In 180 new scientific articles, 1 new warning, false, and 2 false ones gone.
+- A suggestion for "preciso de um pratos" failed in articles, 3 false of 3, and was left out.
+- Same speed.
+
+### Known limits
+- The gain in hurried text is small: 10 of the 27 slips found by reading 60 new paragraphs, against 9 before.
+
+## 0.95.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.95/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- Slips of the fingers get a suggestion when the word itself shows the slip: "tranporte", "arqiuvo", "váriavel", "ocontrário". Rare but right terms are left alone.
+
+### Measured
+- 180 new scientific articles: 1 false of 51 (41 of the 51 come from a single article, scanned with "çáo" for "ção"). Forum text nobody revised: 4 false of 150.
+- The first version of the rule failed in articles, 7 false of 44, and was narrowed.
+- 4.7% slower, plus 0.1 s once to load the word list.
+
+### Known limits
+- A slip that looks like a possible word still goes unseen: "enfretamento".
+
 ## 0.94.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.94/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.

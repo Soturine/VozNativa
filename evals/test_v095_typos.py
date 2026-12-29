@@ -6,6 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from voznativa.diagnose import diagnose
+from voznativa.typos import meant  # noqa: E402
 
 
 def found(text: str) -> list[tuple[str, str | None]]:
@@ -52,6 +53,9 @@ class SlipsOfTheFingers(unittest.TestCase):
                 self.assertIn(pair, found(text))
         self.assertIn(("tornarâ", "tornará"), found("O preço poderâ mudar, e o barco tornarâ a sair."))
         self.assertEqual(found("O livro se chama Filosofía y poesía de las teorías."), [])
+
+    def test_what_the_second_conference_showed(self):
+        self.assertEqual([meant(w) for w in ("recberá", "minahs", "praeceptor")], ["receberá", None, None])
 
     def test_no_form_is_guessed(self):
         for text in ("Olhe o ciculo no quadro.", "Falta implentar a rotina."):                  # "ciclo" or "círculo"; "implementar" is two letters away, and "implantar" one
