@@ -307,6 +307,18 @@ def _second_reading_explains(kind: str, text: str, a: int, b: int) -> bool:
     return False
 
 
+# v0.91: what somebody interviewed said, copied into an article or a report ("tinha fraqueza nas perna", "Tem poucos jovens aqui"): nobody corrects it
+_SPOKEN_KINDS = frozenset("plural_agreement ter_existential pronoun_place missing_de onde_aonde number_clash same_plural verb_agreement subject_verb repeated_word tense_switch double_preposition relative_preposition".split())
+_SAYS_I = re.compile(r"(?<![\w-])(?:eu|me|mim|meu|minha|meus|minhas|a\s+gente|né|pra|pro|tava|tavam|tô|tá|você|vocês|comigo|acho|gosto|sei|fui|fiquei|estava|tinha)(?![\w-])", re.I)
+_A_WHOLE_TEXT = 3000                                            # letters; in a shorter text nothing tells the voices apart
+
+
+def _somebody_speaks(text: str, a: int, b: int, all_of_it: int) -> bool:
+    """Whether the words around speak as "I" in a text that as a whole does not."""
+    near = len(_SAYS_I.findall(text[max(0, a - 220, text.rfind("\n", 0, a)):b])) + len(_SAYS_I.findall(text[b:min(b + 220, (text.find("\n", b) + 1 or len(text) + 1) - 1)]))
+    return near >= 2 and all_of_it * 400 < len(text) + 400 * near
+
+
 def _settled_by_the_text(found: list[dict], text: str) -> list[dict]:
     """Drops what the text itself explains: an expression it repeats ("os medida", 17 times in one article), a word of another language beside it,
     a letter written with the accent apart, a unit ("kg kg-1"), and preferences about how somebody spoke."""
@@ -314,12 +326,18 @@ def _settled_by_the_text(found: list[dict], text: str) -> list[dict]:
 
     from .text import fold
     says = Counter(fold(d["text"]).split()[-1] for d in found if d["type"] in ("plural_agreement", "number_clash") and d["text"].split())
-    out = []
+    out, says_i = [], None
     for d in found:
         kind, a, b = d["type"], d["start"], d["end"]
+        if len(text) >= _A_WHOLE_TEXT and kind in _SPOKEN_KINDS:
+            says_i = len(_SAYS_I.findall(text)) if says_i is None else says_i
+            if _somebody_speaks(text, a, b, says_i):
+                continue
         if d["action"] == "preserve" or a == b:
             out.append(d)
             continue
+        if text[b:b + 2] in ("[s", "[a", "[o", "[e") or "¿" in text[max(0, a - 120):a]:
+            continue                                            # v0.91: "dos indígena[s]", an editor already put it right; "¿Y ahora? Ya os dije"
         if any(unicodedata.combining(c) for c in (text[max(0, a - 1):a] + text[b:b + 1])):
             continue
         if kind == "plural_agreement" and (d["text"].lower().split()[-1] in ("nao", "cada") or d["text"].lower().split()[-1] in ("mídia", "media") and re.search(r"os\s", d["text"])):

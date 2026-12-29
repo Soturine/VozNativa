@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Every warning of ``diagnose`` on the published texts of ``scripts/v071_build_published_corpora.py``, for a person to read (v0.71).
 
-    python scripts/experiments/v071_published.py <out.json> [--root <another checkout>] [--workers 4] [--second | --third | --fourth | --fifth]
+    python scripts/experiments/v071_published.py <out.json> [--root <another checkout>] [--workers 4] [--second | --third | --fourth | --fifth | --sixth | --seventh]
 
 The output has excerpts of the texts: it stays outside the repository.
 """
@@ -15,6 +15,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 TEXTS = Path("~/.voznativa/published-v071").expanduser()
+FOLDERS = {"published-v091-second": "seventh", "published-v091": "sixth", "published-v079": "fifth", "published-v076-second": "fourth", "published-v076": "third", "published-v071-second": "second"}
 
 
 def _one(job: tuple[str, str, str, str]) -> list[dict]:
@@ -39,8 +40,10 @@ def main() -> int:
     ap.add_argument("--third", action="store_true", help="the texts of v0.76")
     ap.add_argument("--fourth", action="store_true", help="the texts of its second reading")
     ap.add_argument("--fifth", action="store_true", help="the texts of the second reading of v0.79")
+    ap.add_argument("--sixth", action="store_true", help="the texts of v0.91")
+    ap.add_argument("--seventh", action="store_true", help="the texts of its second reading")
     args = ap.parse_args()
-    folder = TEXTS.with_name("published-v079") if args.fifth else TEXTS.with_name("published-v076-second") if args.fourth else TEXTS.with_name("published-v076") if args.third else TEXTS.with_name("published-v071-second") if args.second else TEXTS
+    folder = TEXTS.with_name(next((name for name in FOLDERS if getattr(args, FOLDERS[name])), TEXTS.name))
     jobs, words = [], Counter()
     for path in sorted(folder.glob("*.jsonl")):
         for line in path.read_text(encoding="utf-8").splitlines():

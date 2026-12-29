@@ -1,0 +1,47 @@
+# Plano da v0.91: os avisos falsos que as versões 0.80 a 0.90 trouxeram para texto publicado
+
+Aberta em 29/12/2026, por ordem permanente do mantenedor. Congelada neste commit, antes de coletar os textos da conferência.
+
+## O problema
+
+A [v0.79](../v0.79/PLAN.md) mediu 9,1% de avisos falsos em textos inteiros já publicados, com limite de 8%, e não prometeu nada. Depois dela vieram onze versões com regras novas, quase todas para rascunho e conversa. Cada uma foi conferida nos textos a que se destina, e nenhuma refez a conta em texto publicado.
+
+## O que os textos conhecidos mostram
+
+Nos 5.221 textos dos cinco sorteios anteriores, a v0.79 dava 1.923 avisos e a v0.90 dá 2.066. Li todos os 143 que entraram: **20 são falsos (14%)**. As regras novas pioraram a taxa.
+
+| Aviso | Falsos entre os novos | Causa | O que mudou |
+|---|---|---|---|
+| `accent_in_context` | 6 de 33 | "essa variável especifica a causa", "a segunda evidencia o caráter", "Ai, amor" | antes de artigo, a forma em -a é verbo; "ai" que suspira fica como está |
+| `onde_aonde` | 5 de 8 | "chegar aonde as pessoas estão" | olha também o verbo que vem antes |
+| `missing_accent` | 4 de 48 | palavra ao lado de inglês ou francês | mais palavras estrangeiras vizinhas |
+| `singular_crase` | 2 de 12 | "pode ter relacionado a quantidade" | não pede crase depois de "ter" e "por" |
+| `future_subjunctive` | 2 de 2 | "a se erguerem e se fazerem ouvir" | infinitivo coordenado |
+| `connective` | 1 de 1 | "em baixo e alto apoio" | nível, não lugar |
+
+Uma causa vale para muitos tipos: **fala transcrita dentro de um artigo ou de uma reportagem** ("tinha fraqueza nas perna"). Em texto de 3.000 letras ou mais que, no todo, não fala na primeira pessoa, os avisos de concordância, regência e colocação calam no trecho em que alguém diz "eu". O custo é conhecido: some também o descuido de quem transcreveu.
+
+Nos textos já lidos saem 25 avisos falsos, 6 certos e 11 sem leitura anterior. Dos 6 certos, todos estão em fala citada ou em carta reproduzida. Nos textos de fórum, para os quais as regras da v0.88 à v0.90 foram feitas, some 1 aviso em 1.308. **Nada disso é medida**, porque as correções foram feitas olhando para esses textos.
+
+## Conferência
+
+Os textos são os do sorteio `sixth` de `scripts/v071_build_published_corpora.py`: até 300 reportagens, 480 notícias e 90 artigos científicos, nenhum repetido dos anteriores. `scripts/experiments/v071_published.py <saída> --sixth` passa o `diagnose` em tudo. Leio todos os avisos, se forem até 600. Se passarem disso, leio 400 sorteados e, além deles, todas as correções automáticas e todos os avisos graves.
+
+Conta-se como nas leituras anteriores: é **falso** o aviso em que o texto está certo como está, ou em que o descuido existe mas a forma oferecida está errada. Grafia de Portugal e grafia de antes de 2009 não contam como falso quando o aviso diz a regra brasileira de hoje. Caso duvidoso conta como falso.
+
+### Critérios
+
+1. No máximo **8%** de avisos falsos, e no máximo **0,4** por 10 mil palavras.
+2. Correção automática errada: **zero**.
+3. Nenhum tipo com dez avisos ou mais passa de **10%** de falsos.
+4. Avisos da v0.90 que somem nesses textos: leio todos, e no máximo **10%** podiam ter ficado. Com menos de dez, no máximo um.
+5. Tempo do `diagnose`: no máximo **5%** a mais que na v0.90.
+6. A suíte inteira passa, e nada passa a ser corrigido sozinho.
+
+Se o critério 1, 2 ou 3 reprovar, há **uma** segunda tentativa, com os textos do sorteio `seventh`, depois de corrigidas as causas. Vale o número da segunda, e o da primeira fica escrito ao lado. Se reprovar de novo, os documentos dizem o número medido e a versão não promete nada.
+
+Um tipo que passe de 10% de falsos com dez avisos ou mais vira nota, sem forma oferecida, como na v0.76.
+
+## O que isso não prova
+
+A leitura é de quem escreveu as regras, não de um revisor de fora. Textos publicados têm poucos descuidos: a conta não diz quantos avisos falsos saem num rascunho.

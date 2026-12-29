@@ -13,6 +13,7 @@ from .slips import _START, _cased, _flat, _is_plural, _word_set
 _ONE_OF_MANY = (r"tabela|página|pagina|linha|coluna|classe|função|funcao|variável|variavel|imagem|pasta|tela|lista|opção|opcao|tarefa|questão|pergunta|resposta|planilha|máquina|maquina|conta|entrada|saída|"
                 r"quantidade|soma|posição|chave|palavra|letra|frase|figura|versão|sessão|query|consulta|string|url|aplicação|janela|câmera|foto|loja|empresa|turma|escola|data|hora|última|primeira|segunda|mesma|seguinte|outra\s+parte")
 _ASKS = (r"referentes?|(?:em|com)\s+relação|acesso|igua(?:l|is)|relacionad[oa]s?|associad[oa]s?|vinculad[oa]s?|correspondentes?|pertencentes?|semelhantes?|equivalentes?|refere-se|referem-se|se\s+referem?|devido|graças|respeito")
+_HAS_RELATED = re.compile(r"(?<![\w-])(?:ter|tem|têm|tinha|tinham|havia|haviam|tenha|tenham|teria|teriam|por|como)\s+$", re.I)          # "pode ter relacionado a quantidade", "tendo por referente a imagem"
 _SUBJECT_AFTER = re.compile(r"(?<![\w-])(?:a|à|ao|às|aos)\s+(?:que|qual|quais|quem)(?:\s+se)?\s*$", re.I)                                  # "a questão a que se refere a nota"
 _CRASE = re.compile(rf"(?<![\w-])(?:{_ASKS})\s+(?P<at>a)\s+(?P<noun>{_ONE_OF_MANY})(?![\w-])(?!\s+(?:e|ou)\s+(?:o|os|as)\b)", re.I)
 _HAS_ACCESS = re.compile(r"(?<![\w-])(?:ter|terá|terão|tenha|tenho|tem|têm|teria|tinha|tive|teve|tendo|dar|dá|dou|dando|o|um|de|do|sem|seu|meu|com|ao|no|qualquer|algum|nenhum|todo|livre|total|permitir|permite|obter|ganhar|negar|bloquear|liberar|consigo|conseguir|conseguem|consegue)\s+$", re.I)      # "eu acesso a tela" is the verb
@@ -32,6 +33,8 @@ _UP_DOWN = re.compile(rf"(?:(?<![\w-])(?P<before>{_HERE_BELOW})\s+|{_START})(?P<
 
 # "Um projeto aonde uso": nobody goes anywhere. With a verb that goes, "aonde" is right ("aonde ele vai", "aonde quero chegar")
 _WHERE = re.compile(r"(?<![\w-])(?P<at>aonde)\s+(?P<rest>[^.;!?]{3,60})", re.I)
+# "O dinheiro chega aonde as pessoas estão": the verb before goes too
+_ARRIVES = re.compile(r"(?<![\w-])(?:cheg|lev|volt|mand|envi|dirig|retorn|encaminh|vou|vai|vão|ir|foi|foram|fui|ia|iam|indo|v[aá])\w*\s+(?:(?!onde)[^\W\d_]+\s+){0,2}$", re.I)
 _GOES = re.compile(r"(?<![\w-])(?:ir|vá|vás|vão|irei|irá|irão|iria|vou|vai|vamos|vão|foi|fui|foram|fomos|for|forem|ia|iam|indo|cheg\w*|lev[aeo]\w*|volt[aeo]\w*|mand\w+|envi\w+|dirig\w+|retorn\w+|redirecion\w+|direcion\w+|aponta\w*|sub[aei]\w*|desc[ei]\w*|mov\w+|jog[aou]\w*|encaminh\w+|quis\w*|quiser\w*|queira\w*|vem|veio|vier\w*|pass[aeo]\w*|entr[aeo]\w*|coloc\w+|aport\w+|atrac\w+|desembarc\w+|migr\w+|emigr\w+|mud\w+|segu\w+|corr\w+|cai\w*|part\w+|caminh\w+|viaj\w+|fug\w+|conduz\w*)(?![\w-])", re.I)
 
 # "Haviam erros", "se houverem registros"; "haviam chegado" and "haviam os alunos saído" have a subject
@@ -68,7 +71,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
 
     if "a" in have:
         for m in (*_CRASE.finditer(text), *_WHY.finditer(text)):
-            if m["at"] == "a" and not _SUBJECT_AFTER.search(text[:m.start()]) and not (m[0].lower().startswith("devido") and re.match(r"\s+(?:não\s+)?[a-zà-ú]*[aeio]r(?![\w-])", text[m.end():])) and not text[m.start():m.end()].isupper() and (
+            if m["at"] == "a" and not _SUBJECT_AFTER.search(text[:m.start()]) and not (re.match(r"(?:relacionad|referente)", m[0], re.I) and _HAS_RELATED.search(text[:m.start()])) and not (m[0].lower().startswith("devido") and re.match(r"\s+(?:não\s+)?[a-zà-ú]*[aeio]r(?![\w-])", text[m.end():])) and not text[m.start():m.end()].isupper() and (
                     not m[0].lower().startswith("acesso") or _HAS_ACCESS.search(text[:m.start()])):
                 add("singular_crase", m, f"'{' '.join(m[0].split())}': the word before it asks for 'a', which joins the article ('à')", "à")
         if " conclusão" in low:
@@ -81,13 +84,13 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
             for m in _UP_DOWN.finditer(text):
                 fix = "acima" if m["way"].lower() == "cima" else "abaixo"
                 add("word_division", m, f"'{m['at']}' is written '{fix}'", fix)
-    if " em baixo" in low:
+    if " em baixo" in low and not re.search(r"\bem\s+baixo,?\s+(?:e|ou|a|médio|e\s+médio)\s+(?:em\s+)?(?:alto|médio|baixo|elevado)", text, re.I):
         for m in _BELOW.finditer(text):
             if m["at"][3:].strip()[0] == "b":
                 add("connective", m, "'em baixo', of a place, is written 'embaixo'", "embaixo")
     if "aonde" in have:
         for m in _WHERE.finditer(text):
-            if not _GOES.search(m["rest"]) and not re.search(r"(?<![\w-])(?:até|de)\s+$", text[:m.start()], re.I):
+            if not _GOES.search(m["rest"]) and not _ARRIVES.search(text[:m.start()]) and not re.search(r"(?<![\w-])(?:até|de)\s+$", text[:m.start()], re.I):
                 add("onde_aonde", m, "'aonde' is for going to a place; to be in one, 'onde'", "onde")
     if not _WAS.keys().isdisjoint(have):
         for m in _THERE_WERE.finditer(text):
