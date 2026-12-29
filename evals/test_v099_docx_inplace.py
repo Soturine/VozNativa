@@ -53,6 +53,24 @@ def text_of(xml_p: str) -> str:
 
 
 class InPlace(unittest.TestCase):
+    def test_the_middle_of_a_long_field_is_closed(self):
+        """The reference list of Zotero is one field: it begins in the first entry and ends in the last, and Zotero writes all of it again."""
+        first = '<w:p><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText> ADDIN ZOTERO_BIBL </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r>' + run("ALVES, B. Rios.") + "</w:p>"
+        middle, plain = "<w:p>" + run("COSTA, D. ") + run("Redes", ITALIC) + run(".") + "</w:p>", "<w:p>" + run("DIAS, E. Barcos.") + "</w:p>"
+        last = "<w:p>" + run("FARIA, G. Marés.") + '<w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>'
+        with tempfile.TemporaryDirectory() as folder:
+            source = build(folder, plain, first, middle, plain, last, plain)
+            found = docx.extract(source)["elements"]
+            self.assertEqual([bool(e["editable"] or e.get("in_place")) for e in found], [True, False, False, False, False, True])
+            self.assertIn("text made by a field", found[3]["protected_reasons"])
+            with self.assertRaises(docx.DocxError):
+                docx.apply(source, {"p3": "DIAS, E. Canoas."}, Path(folder) / "copia.docx")
+
+    def test_a_field_that_never_ends_closes_nothing_else(self):
+        begin = '<w:p><w:r><w:fldChar w:fldCharType="begin"/></w:r>' + run("O barco saiu.") + "</w:p>"
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertTrue(docx.extract(build(folder, begin, "<w:p>" + run("A rede ficou.") + "</w:p>"))["elements"][1]["editable"])
+
     def test_the_paragraph_of_a_thesis(self):
         with tempfile.TemporaryDirectory() as folder:
             source = build(folder, THESIS)

@@ -65,3 +65,20 @@ Se o critério 1, 2 ou 3 falhar com cópia estragada, a mudança não sai.
 | dois trabalhos acadêmicos com muitas notas e citações | 20% | 97% |
 
 O ganho depende do documento. Em texto quase sem formatação ele é pequeno.
+
+**Poucos arquivos públicos têm citação de gerenciador.** Só 2 dos 40 têm algum campo. A prova com citações do Zotero e parecidos vem do sorteio, do arquivo feito no Word e dos dois trabalhos acadêmicos, em que 59 de 59 correções de uma palavra foram entregues e conferidas.
+
+### Revisão depois da conferência
+
+**Defeito achado e corrigido.** A bibliografia do Zotero e o sumário são um campo só, que começa num parágrafo e termina em outro. Os parágrafos do meio não têm marca nenhuma, e o programa os corrigia, já antes da v0.99. O Zotero ou o Word escreve esse texto de novo ao atualizar, e a correção se perderia sem aviso. Agora eles ficam fechados, com o motivo `text made by a field`. As medidas acima foram refeitas com o código final e não mudaram.
+
+**Mudanças maiores**, fora dos critérios, nos mesmos 40 arquivos (1.005 parágrafos em cada linha):
+
+| Mudança | Recusadas | Erradas |
+|---|---:|---:|
+| apagar uma palavra | 0 | 0 |
+| pôr quatro palavras | 0 | 0 |
+| trocar quatro palavras seguidas | 88 (9%) | 0 |
+| trocar dez palavras seguidas | 284 (28%) | 0 |
+
+Toda recusa foi por atravessar dois formatos. Nesses casos a frase fica como estava, e o relatório diz qual.

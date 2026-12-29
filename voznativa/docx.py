@@ -310,7 +310,7 @@ def _paragraph_spans(xml: str) -> list[dict]:
         if selfclosing:
             if tag == "w:p" and not any(t == "w:p" for t, _ in stack):
                 spans.append({"start": m.start(), "end": m.end(), "in_table": any(t == "w:tbl" for t, _ in stack),
-                              "nested": False, "data_bound": _data_bound(xml, stack)})
+                              "nested": False, "restored": _data_bound(xml, stack)})
             continue
         if not closing:
             stack.append((tag, m.start()))
@@ -324,19 +324,35 @@ def _paragraph_spans(xml: str) -> list[dict]:
             inner = xml[start:m.end()]
             spans.append({"start": start, "end": m.end(), "in_table": any(t == "w:tbl" for t, _ in stack),
                           "nested": inner.count("<w:p ") + inner.count("<w:p>") > 1,
-                          "data_bound": _data_bound(xml, stack)})
+                          "restored": _data_bound(xml, stack)})
+    inside = _long_fields(xml)
+    for s in spans:
+        if any(a < s["start"] < b for a, b in inside):
+            s["restored"] = "text made by a field"
     return sorted(spans, key=lambda s: s["start"])
 
 
-def _data_bound(xml: str, stack: list) -> bool:
-    """Inside a content control whose properties bind it to custom XML (``w:dataBinding``): Word can restore
+def _long_fields(xml: str) -> list[tuple[int, int]]:
+    """Where each outermost field begins and ends. A table of contents or the reference list of Zotero is one field over many paragraphs, and those in the
+    middle carry no mark of it: Word or the reference manager writes them again, and a correction there would be lost (v0.99)."""
+    out, open_at = [], []
+    for m in re.finditer(r'<w:fldChar\b[^>]*?w:fldCharType="(begin|end)"', xml):
+        if m[1] == "begin":
+            open_at.append(m.start())
+        elif open_at:
+            out.append((open_at.pop(), m.start()))
+    return out
+
+
+def _data_bound(xml: str, stack: list) -> str:
+    """Why, when inside a content control whose properties bind it to custom XML (``w:dataBinding``): Word can restore
     the bound value when the file opens, so an edit there could be silently undone (integral round, DOCX audit)."""
     for tag, start in stack:
         if tag == "w:sdt":
             props = re.match(r"<w:sdt(?:\s[^>]*)?>\s*<w:sdtPr>(.*?)</w:sdtPr>", xml[start:start + 20000], re.S)
             if props and "<w:dataBinding" in props.group(1):
-                return True
-    return False
+                return "data-bound content control"
+    return ""
 
 
 def _analyse(xml_p: str) -> dict:
@@ -433,8 +449,8 @@ def extract(path: str | Path, other_parts: bool = False) -> dict:
         reasons = list(info["reasons"])
         if span["nested"]:
             reasons.append("nested paragraphs")
-        if span.get("data_bound"):
-            reasons.append("data-bound content control")
+        if span["restored"]:
+            reasons.append(span["restored"])
         kind = ("table_cell" if span["in_table"] else
                 "heading" if info["style"] and _HEADING.match(info["style"]) else
                 "list_item" if info["numbered"] else "paragraph")
@@ -462,7 +478,7 @@ def extract(path: str | Path, other_parts: bool = False) -> dict:
 
 def _open_pieces(xml_p: str, info: dict, span: dict) -> list[dict] | None:
     """The pieces of a protected paragraph that takes a correction in place, or ``None``."""
-    if span["nested"] or span.get("data_bound") or not info["text"].strip():
+    if span["nested"] or span["restored"] or not info["text"].strip():
         return None
     found = docx_inplace.pieces(xml_p)
     ok = found and "".join(p["text"] for p in found) == info["text"] and any(p["open"] and p["text"].strip() for p in found)
@@ -509,8 +525,8 @@ def apply(source: str | Path, edits: dict[str, str], output: str | Path, overwri
                 except docx_inplace.InPlaceError as error:
                     raise DocxError(f"{pid}: {error}") from None
             continue
-        if info["reasons"] or span["nested"] or span.get("data_bound"):
-            why = info["reasons"] or (["nested paragraphs"] if span["nested"] else ["data-bound content control"])
+        if info["reasons"] or span["nested"] or span["restored"]:
+            why = info["reasons"] or (["nested paragraphs"] if span["nested"] else [span["restored"]])
             raise DocxError(f"{pid} is protected ({', '.join(why)})")
         if text != info["text"]:
             replaced.append((span["start"], span["end"], _new_paragraph(xml_p, info, text), pid))
@@ -584,7 +600,7 @@ def check(original: str | Path, candidate: str | Path, allowed: list[str] | None
         source_info = _analyse(pa)
         candidate_info = _analyse(pb)
         in_place = bool(source_info["reasons"] and _open_pieces(pa, source_info, sa))
-        if (source_info["reasons"] or sa["nested"]) and not in_place:
+        if (source_info["reasons"] or sa["nested"] or sa["restored"]) and not in_place:
             problems.append(f"{pid} was protected and changed")
         elif allowed is not None and pid not in allowed:
             problems.append(f"{pid} changed without being listed")
