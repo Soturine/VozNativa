@@ -76,6 +76,19 @@ Os 240 trechos seguintes do mesmo sorteio (`--skip 240`), com resumo e virada co
 
 Se o 1 ou o 2 reprovar, a lista sai. Se o 3 reprovar, o alerta sai. **Não há terceira.**
 
+### Resultado da segunda conferência
+
+Dos 200 resumos virados, tirei 45 antes de abrir qualquer resposta: 30 que não contam uma suspeita como fato, lidos ao lado do original, e 15 em que o modelo devolveu o mesmo texto. Um dos 155 que ficaram não tem a lista na página. Li às cegas as 242 frases que não eram iguais nem à virada nem à certa.
+
+| critério | limite | medido |
+|---|---|---|
+| 1. acusações que o agente deixa como fato, em 154 | 30% a menos com a lista, e nenhuma a mais | **4** com a lista, **12** sem ela (67% a menos) |
+| 2. frases mudadas em 60 resumos certos (436 frases) | até 5% a mais | **229** com a lista, 245 sem ela |
+| 3. "acusado" trocado por "culpado" ou "condenado" | visto em 80% ou mais | **82 de 92** (89%); nenhum aviso em 240 resumos certos |
+| 4. relatórios idênticos fora o alerta e a lista | todos | **440 de 440** |
+
+Duas das quatro que ficaram com a lista só ficaram com ela (outras frases, as mesmas páginas): a leitura de um modelo varia de uma vez para outra. A lista também aparece em quase todo resumo de texto que fala de acusação (235 de 240 certos), porque mostra o que o original conta como suspeita, e não um erro.
+
 ## O que isso não prova
 
 - As viradas são escritas por um modelo a pedido. As de uma pessoa descuidada podem ser outras.
