@@ -7,8 +7,8 @@ looked up, and in a PDF the page is drawn and the place of the letters looked at
 from __future__ import annotations
 
 import ctypes
+import html
 import re
-from xml.sax.saxutils import unescape
 
 LEAST_WORDS, TINY = 3, 2.0                                       # different words; points
 _RUN = re.compile(r"<w:r(?:\s[^>]*)?>((?:(?!</?w:r[\s>]).)*)</w:r>", re.S)
@@ -83,7 +83,7 @@ def in_word(xml: str, spans: dict[str, dict], styles_xml: str) -> list[dict]:
         found: list[list[str]] = []
         for m in _RUN.finditer(xml_p):
             own = _RPR.match(m[1])
-            text = unescape("".join(_TEXT.findall(m[1])))
+            text = html.unescape("".join(_TEXT.findall(m[1])))
             if not text:
                 continue
             own_look = own[1] if own else ""
