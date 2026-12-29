@@ -42,3 +42,21 @@ As mesmas sessões mostraram um defeito do `compare`: se a frase seguinte começ
 ## O que isso não prova
 
 - Que as dúvidas são boas, nem que o agente acha todas. O documento é um só e foi inventado.
+
+## Resultado
+
+**Passou, com o critério 1 só na confirmação.**
+
+| Critério | Resultado |
+|---|---|
+| 1. Cópias, primeira medida | **reprovou**: as três de revisão passam em `docx check`; o pedido de comentário não acionou a Skill e ficou sem cópia |
+| 1. Cópias, confirmação | passou: as três sessões acionaram a Skill e entregaram cópias com 12, 13 e 13 comentários, com o texto igual ao do original |
+| 2. A dúvida está na cópia | passou: 14 de 16 nas de revisão, e todas nas de comentário; as duas que faltam são a mesma, "mantive humidade", contada como dúvida por cautela |
+| 3. Erros claros | 18 de 18 |
+| 4. Suíte | passa |
+
+Nas três sessões de comentário, os seis erros e os seis pontos de dúvida do documento foram marcados.
+
+O lembrete `before_you_answer` não chegou a ser necessário: com o item próprio na Skill, as três sessões de revisão já mandaram os comentários no primeiro comando. Ele fica para quando o agente não o fizer.
+
+O defeito do `compare` não aparece em 68 documentos públicos com um descuido corrigido em cada um: neles, só um teve alarme, e era um endereço de site que mudou mesmo. A correção não muda nenhum dos 500 pares usados na comparação das versões.
