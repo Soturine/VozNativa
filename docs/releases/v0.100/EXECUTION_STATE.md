@@ -33,7 +33,7 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 | ID | Pri. | Item | Estado | Evidência / retomada |
 |---|---|---|---|---|
 | N81 | P1 | avisos com `trust` e `record` | DONE: em artigos novos, 3 falsos em 194 `firm` e 11 em 128 dos outros | [PLAN.md](PLAN.md#resultado-da-conferência) |
-| E1 | P0 | qualificação final, uma CI manual, merge | READY | — |
+| E1 | P0 | qualificação final, uma CI manual, merge | DONE | CI #223 8/8; PR #99; merge `c36c5a7`; tag e pre-release `v0.100.0rc1` |
 | N80 | P1 | Word: parágrafo com itálico, link, nota ou citação aceita correção no lugar | DONE: 1.198 de 1.208 em 40 arquivos públicos, nenhuma errada | [PLAN.md](../v0.99/PLAN.md#resultado) |
 | N79 | P1 | avisos falsos em artigos: 15,2% sem os tipos novos, limite de 8% | DONE: reprovou, 39 em 256 | [PLAN.md](../v0.98/PLAN.md#resultado) |
 | N78 | P1 | "mas, não moro lá", "os livros do qual falei", "não da choque", "o indice" | DONE: 9 falsos em 200 no fórum, 2 em 19 em artigos | [PLAN.md](../v0.97/PLAN.md#resultado) |
@@ -106,3 +106,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 29/12/2026: rodada aberta a partir de `main` em `978417a`.
 - 29/12/2026: conferência: 322 avisos em 180 artigos novos; 3 falsos em 194 `firm`, 11 em 128 dos outros.
 - 29/12/2026: CI manual [#223](https://github.com/Soturine/VozNativa/actions/runs/52558751900) sobre `a9572cf`: 8 de 8. Suíte local: 2.654 passaram, 4 puladas, nenhuma falha.
+- 29/12/2026: PR #99 integrado em `c36c5a7`; tag e pre-release `v0.100.0rc1` publicadas, com a `v0.10.0` ainda como Latest. **Rodada encerrada.** A v0.101 continua em `evolution/v0.101`.
