@@ -60,6 +60,7 @@ _IT_IS = re.compile(r"(?:^|(?<=[.!?]\s))(?:o|a|meu|minha|seu|sua|esse|essa|este|
                     r"(?=\s*(?:[.!?;,]|$)|\s+(?:de|para|porque|pois|mas|demais|que)(?![\w-]))", re.I)
 
 _AFTER_PREPOSITION = re.compile(r"(?<![\w-])(?:de|em|a|à|para|por|com|sem|sobre|entre|contra|sob|até|desde|perante|após|ante|e|ou|nem|que|como)\s+$", re.I)
+_RELATIVE = re.compile(r"(?<![\w-])que\s+$", re.I)
 _JOINED = re.compile(r"(?:d|n|pel)[oa]s$|aos$|às$")
 _ALL_MANY = re.compile(r"(?<![\w-])(?!(?:mais|menos|depois|antes|através|atrás|apenas|dois|três|seis|dez|vezes)\s)[a-zà-ú]{3,}[aeor]s\s+$")             # "as reuniões dos ministros anual": one way or the other it is plural
 _BE_MANY = frozenset("são eram foram serão seriam estão estavam estarão ficaram ficam ficarão ficavam parecem pareciam continuam continuaram permanecem".split())
@@ -70,12 +71,21 @@ _FEMININE_IN_O = frozenset("foto moto tribo libido".split())
 _NOUN_TOO = frozenset("lado estado sábado resultado mercado significado cuidado passado sentido pedido conteúdo partido período vestido ouvido marido tecido líquido apelido lide unido coitado obrigado devido segundo "
                       "caso casa medida saída entrada vida comida bebida ida chegada vez política preso presa físico química matemática física prática lógica público dado dada ferida jogada camada década estrada escada "
                       "retirada tomada parada chamada caminhada virada queda moda soda roda todo toda cada nada nado grado prosa rosa mariposa esposa esposo coisa causa pausa curioso visto vista escrita feito feita dito dita "
-                      "demasiado demasiada assado imposto oposto composto aposto posto posta sido tido".split())
+                      "demasiado demasiada assado enunciado media imposto oposto composto aposto posto posta sido tido".split())
 
 
 def _verbs() -> frozenset:
     from .diagnose import _plurals
     return _plurals()["verbs"]                                  # "a função que a utiliza é mostrado": here the "a" is a pronoun
+
+
+def _has_plural(noun: str, gender: str) -> bool:
+    from .diagnose import _has_plural as known
+    return known(noun, gender)
+
+
+def _of_the_other_gender(noun: str, female: bool) -> bool:
+    return _has_plural(noun, "masculine" if female else "feminine") and not _has_plural(noun, "feminine" if female else "masculine")
 
 
 def _bare(noun: str) -> str:
@@ -101,7 +111,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         female = det.endswith(("as", "às"))
         if noun.lower() == "vezes" or m["shape"] and (word in _NOT_SHAPED or word.endswith("mente")) or word == "independente" and re.match(r"\s+d", text[m.end():]) or _AFTER_PREPOSITION.search(text[:m.start()]) or det not in ("os", "as") and _JOINED.match(det) and not _ALL_MANY.search(text[:m.start()]) or word in _NOUN_TOO or word in _LIKE_A_PARTICIPLE or not noun.islower() or word[-1] in "oa" and (word[-1] == "a") != female or not oldspelling.is_current(plural(m)) or not oldspelling.is_current(_bare(noun.lower())) and not noun.endswith("es"):
             continue
-        add("same_plural", m, f"'{m['noun']} {m['at']}': the plural goes on to the adjective", plural(m))
+        add("same_plural", m, f"'{m['noun']} {m['at']}': the plural goes on to the adjective" + (", or it is 'com base em'" if word.startswith("basead") else ""), None if word.startswith("basead") else plural(m))
     many, one = not have.isdisjoint(_BE_MANY), not have.isdisjoint(_BE_ONE)
     for m in _DONE_TO.finditer(text) if many else ():
         word = m["at"].lower()
@@ -118,13 +128,13 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         add("participle_number", m, f"'{m['be']} {m['at']}': the verb is plural, and the adjective goes with it", plural(m))
     for m in _ONE_GENDER.finditer(text) if one else ():
         art, noun, word = m["art"].lower(), (m["noun"] or "").lower(), m["at"].lower()
-        if (art in ("ele", "ela")) == bool(noun) or word in _NOUN_TOO - {"feito", "feita", "visto", "vista", "preso", "presa"} or noun in _NO_PLACE or re.search(r"(?<![\w-])que\s+$", text[:m.start()], re.I) and art in ("a", "o") and noun in _verbs():
+        if (art in ("ele", "ela")) == bool(noun) or word in _NOUN_TOO - {"feito", "feita", "visto", "vista", "preso", "presa"} or noun in _NO_PLACE:
             continue
         female = art in ("a", "ela") or art.endswith("a")
         if female and noun.endswith("o") and not noun.endswith("ão") and noun not in _FEMININE_IN_O or noun.endswith(("ar", "er", "ir")) and noun not in ("mulher", "colher") and female:
             continue                                            # "a princípio foi dito", "a seguir foi mostrado"
-        if (m["end"].lower() == "a") == female:
-            continue
+        if (m["end"].lower() == "a") == female or noun and _of_the_other_gender(noun, female) or art in ("a", "o") and _RELATIVE.search(text[:m.start()]) and not _has_plural(noun, "feminine" if female else "masculine"):
+            continue                                            # "este pergunta foi feita": the slip is before; "o objeto que a contém é apagado"
         fix = m["stem"].lower() + ("a" if female else "o")
         if oldspelling.is_current(fix) and not re.match(r"determinad|certa?$", word):         # "ele é determinada pessoa"
             add("participle_gender", m, f"'{m[0].strip()}': the adjective agrees with '{noun or art}'", fix)
@@ -142,7 +152,7 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         for m in _COUNTED.finditer(text):
             word = m["at"].lower()
             fix = word + "es" if word in _EITHER else _plural_of(word)
-            if fix and (m["ends"] is not None or word not in _verbs()) and not re.match(r"\s+(?:a|à|e)\s", text[m.end():]) and word not in ("junto", "aqui", "ali", "agora", "mesmo", "lado", "frente", "cara"):
+            if fix and word != "media" and (m["ends"] is not None or word not in _verbs()) and not re.match(r"\s+(?:a|à|e)\s", text[m.end():]) and word not in ("junto", "aqui", "ali", "agora", "mesmo", "lado", "frente", "cara"):
                 add("same_plural", m, f"'{m['many']} {m['at']}': the noun is plural too", fix)
     if " e " in low:
         for m in (*(_THAT_IS.finditer(text) if not have.isdisjoint(("isso", "isto", "tudo", "aquilo")) else ()), *_IT_IS.finditer(text)):

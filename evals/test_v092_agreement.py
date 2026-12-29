@@ -39,7 +39,9 @@ class Agreement(unittest.TestCase):
         for text in ("Isso torna a vida das pessoas mais fácil.", "A foto das manifestações publicada no jornal é antiga.", "As línguas portuguesa e francesa são lindas.", "Os setores público e privado assinaram o acordo.",
                      "A princípio foi decidido que não haveria feira.", "A seguir foi mostrado o vídeo.", "A pedido do pai foi marcado outro dia.", "Os dois lado a lado caminharam até a praia.",
                      "Quando chamo a função que a utiliza é mostrado um erro.", "A gente foi convidado para a festa.", "Isso serve para nos auxiliar na escola.", "Eles se entenderiam uns aos outros melhor.",
-                     "Essas perdas foram motivo de piada.", "As pessoas estão demasiado cansadas.", "Isso e muito mais você encontra na feira.", "Voltaram às suas cidades natal.", "Muitas vezes esquecida, a praça reabriu."):
+                     "Essas perdas foram motivo de piada.", "As pessoas estão demasiado cansadas.", "Isso e muito mais você encontra na feira.", "Voltaram às suas cidades natal.", "Muitas vezes esquecida, a praça reabriu.",
+                     # the wrong ones of the conference
+                     "O objeto que a contém é apagado no fim.", "As frases que parecem enunciado de prova cansam.", "Mudei as duas media queries do site."):
             self.assertEqual(_fixes(text), [], text)
 
 
