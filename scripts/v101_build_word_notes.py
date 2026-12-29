@@ -36,7 +36,7 @@ def main() -> int:
                 break
             meta = record["metadata"]
             file = next((f for f in record["files"] if f["key"].lower().endswith(".docx") and f["size"] <= LARGEST), None)
-            if record["id"] in before or not file or not (meta.get("license") or {}).get("id", "").startswith("cc-by-4"):
+            if record["id"] in before | {k["record"] for k in kept} or not file or not (meta.get("license") or {}).get("id", "").startswith("cc-by-4"):
                 continue
             seen += 1
             path = OUT / f"{record['id']}.docx"

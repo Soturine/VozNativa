@@ -171,6 +171,8 @@ Cada versão fixa o plano e os critérios antes da mudança e é testada **uma v
 
 | Medida em texto novo | Antes | Depois | Versão |
 |---|---|---|---|
+| palavras de notas de rodapé que podem ser corrigidas, em 39 arquivos Word públicos | 0 de 2.509 | 2.491 de 2.509 | [0.101](docs/releases/v0.101/AUDIT.md) |
+| avisos falsos em artigos: todos os avisos, e só os que o programa marca como `firm` | 14 de 322 | 3 de 194 | [0.100](docs/releases/v0.100/AUDIT.md) |
 | palavras que podem ser corrigidas em 40 arquivos Word públicos | 74% | 97% | [0.99](docs/releases/v0.99/AUDIT.md) |
 | avisos falsos em artigos científicos (não melhorou) | 33 de 238 | 39 de 256 | [0.98](docs/releases/v0.98/AUDIT.md) |
 | descuidos de concordância postos em frases certas que o programa aponta, de 2.000 | 555 | 1.583 | [0.92](docs/releases/v0.92/AUDIT.md) |
@@ -233,20 +235,20 @@ Cada versão fixa o plano e os critérios antes da mudança e é testada **uma v
 
 São mais de 2.000 testes, conferidos em Linux e Windows com Python 3.11, 3.12 e 3.13. Toda correção entra com um teste que falhava antes dela.
 
-Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto. Isso mostra que o código faz o que promete, não que leitores preferem o resultado. O estado de cada promessa está na [matriz](docs/releases/v0.99/PROMISE_MATRIX.md).
+Os textos são novos, mas quem escolheu a regra de coleta foi o próprio projeto. Isso mostra que o código faz o que promete, não que leitores preferem o resultado. O estado de cada promessa está na [matriz](docs/releases/v0.101/PROMISE_MATRIX.md).
 
 ## Limites
 
 - **Não prova que o sentido é igual.** Quando nada é encontrado, a resposta ainda é "falta um juiz". Troca de pronome passa, e também o oposto que não está na lista ou é dito com outras palavras.
 - **É severo.** Em textos de um modelo pequeno, o comparador recusa cerca de uma reescrita em cada três, e a maioria das recusadas é boa. Você recebe o original em vez de um risco.
-- **Também acusa em falso.** Em textos já publicados, 6% dos avisos estavam errados na última leitura ([0.91](docs/releases/v0.91/AUDIT.md)). Em artigos científicos, 15% ([0.98](docs/releases/v0.98/AUDIT.md)); em texto que ninguém revisou, cerca de 1% ([0.93](docs/releases/v0.93/AUDIT.md)).
+- **Também acusa em falso.** Em textos já publicados, 6% dos avisos estavam errados na última leitura ([0.91](docs/releases/v0.91/AUDIT.md)). Em artigos científicos, a taxa muda muito de uma leitura para outra: 10% na [0.98](docs/releases/v0.98/AUDIT.md) e 4% na [0.100](docs/releases/v0.100/AUDIT.md). Cada aviso diz em `trust` quanto o seu tipo já errou; em texto que ninguém revisou, cerca de 1% ([0.93](docs/releases/v0.93/AUDIT.md)).
 - **Não é corretor ortográfico.** Ele sugere a forma certa das palavras que mais gente erra ("voce", "excessão") e das digitadas com descuido evidente ("tranporte"). Para os outros erros de grafia, use o [LanguageTool](docs/releases/v0.39/BENCHMARK.md), que acha quase todos.
 - **Não promete passar em detector de IA** nem atribui autoria. O projeto mede detectores; não ensina a contorná-los.
 - **Não envia seu texto a ninguém** por conta própria. Se você ligar um modelo externo, o texto vai para ele.
 - **Não remove marca d'água estatística** nem diz que um texto não tem.
 - **PDF** não tem OCR nem edição de layout. **Word** cobre o texto do corpo, também em volta de itálico, notas e citações, e as notas de rodapé; a citação, a chamada da nota e as revisões ficam intactas. Parágrafo com tabulação, imagem ou equação não muda.
 
-**Estado:** `0.99.0rc1`, candidata a versão final. A última estável é a `0.10.0`. Para a 1.0 faltam duas coisas que código não resolve: [revisão humana cega](docs/releases/v0.62/HUMAN_REVIEW.md) e um conjunto de teste escrito por alguém de fora.
+**Estado:** `0.101.0rc1`, candidata a versão final. A última estável é a `0.10.0`. Para a 1.0 faltam duas coisas que código não resolve: [revisão humana cega](docs/releases/v0.62/HUMAN_REVIEW.md) e um conjunto de teste escrito por alguém de fora.
 
 ## Contribuir
 

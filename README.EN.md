@@ -85,6 +85,8 @@ Each version fixes its plan and criteria before the change and is tested **once*
 
 | Measured on new text | Before | After | Version |
 |---|---|---|---|
+| words in footnotes open to correction, in 39 public Word files | 0 of 2,509 | 2,491 of 2,509 | [0.101](docs/releases/v0.101/AUDIT.md) |
+| false warnings in articles: all the warnings, and only those marked `firm` | 14 of 322 | 3 of 194 | [0.100](docs/releases/v0.100/AUDIT.md) |
 | words open to correction in 40 public Word files | 74% | 97% | [0.99](docs/releases/v0.99/AUDIT.md) |
 | common slips put into published sentences that the program points at, of 1,379 | 754 | 861 | [0.87](docs/releases/v0.87/AUDIT.md) |
 | slips of hurried writing that the program points at, of 1,044 | 203 | 804 | [0.88](docs/releases/v0.88/AUDIT.md) |
@@ -135,7 +137,7 @@ The texts are new, but the project itself chose how to collect them, and most of
 
 - **It does not prove that the meaning is the same.** When nothing is found, the answer is still "a judge is missing".
 - **It is strict.** On texts from a small model, the checker refuses about one rewrite in three, and most of the refused ones are good. You get the original instead of a risk.
-- **Some warnings are false.** On published texts, 6% were wrong in the last reading ([0.91](docs/releases/v0.91/AUDIT.md)). In scientific articles, 15% ([0.98](docs/releases/v0.98/AUDIT.md)); in text nobody revised, about 1% ([0.93](docs/releases/v0.93/AUDIT.md)).
+- **Some warnings are false.** On published texts, 6% were wrong in the last reading ([0.91](docs/releases/v0.91/AUDIT.md)). In scientific articles the rate changes a lot from one reading to the next: 10% in [0.98](docs/releases/v0.98/AUDIT.md) and 4% in [0.100](docs/releases/v0.100/AUDIT.md). Each warning says in `trust` how often its kind was wrong; in text nobody revised, about 1% ([0.93](docs/releases/v0.93/AUDIT.md)).
 - **It is not a spell checker** and does not promise to pass an AI detector.
 - **It sends your text to nobody** on its own. If you connect an external model, the text goes to that model.
 - **PDF** has no OCR and no layout editing. **Word** covers the text of the body, also around italics, notes and citations, and the footnotes; the citation, the call of a note and tracked changes stay untouched. A paragraph with a tab, an image or an equation does not change.
