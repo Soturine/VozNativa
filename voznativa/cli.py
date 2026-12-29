@@ -573,7 +573,7 @@ def _rewrite_docx(args):
 
 def _track_flags(parser):
     parser.add_argument("--track", action="store_true", help="Word: write the changes as tracked changes, to accept or refuse one by one")
-    parser.add_argument("--author", default="VozNativa", help="with --track: the name shown beside each change (default: VozNativa)")
+    parser.add_argument("--author", default="VozNativa", help="the name shown beside each tracked change and comment (default: VozNativa)")
 
 
 def cmd_docx(args):
@@ -592,6 +592,10 @@ def cmd_docx(args):
         else:
             _emit(ir)
         return 0
+    if args.docx_command == "comment":
+        written = docx.apply(args.file, {}, args.out, comments=json.loads(_read(args.notes)), author=args.author)
+        _emit({k: written[k] for k in ("output", "comments", "source_sha256", "output_sha256")} | {"check": written["verified"]})
+        return 0
     if args.docx_command == "apply":
         edits = json.loads(_read(args.edits))
         if isinstance(edits, dict) and "elements" in edits:       # an edited IR: take the changed texts
@@ -607,7 +611,8 @@ def cmd_docx(args):
                                      "comments are not edited (suggest the change in the review report instead)")
             base = {e["id"]: e["text"] for e in fresh["elements"]}
             edits = {e["id"]: e["text"] for e in edits["elements"] if e["text"] != base.get(e["id"])} | notes
-        written = docx.apply(args.file, edits, args.out, track=args.author if args.track else None)
+        written = docx.apply(args.file, edits, args.out, track=args.author if args.track else None, author=args.author,
+                             comments=json.loads(_read(args.comments)) if args.comments else None)
         written["check"] = docx.check(args.file, args.out, allowed=written["edited"])
         _emit(written)
         return 0 if written["check"]["status"] == "PASS" else 1
@@ -1013,6 +1018,12 @@ def build_parser() -> argparse.ArgumentParser:
     q.add_argument("edits", help='JSON {"p3": [["as it is", "as it should be"], ...], "p4": "whole new text"} or an edited extract')
     q.add_argument("--out", required=True, help="new .docx (must not be the original nor exist)")
     _track_flags(q)
+    q.add_argument("--comments", metavar="FILE", help='also put comments over words of the corrected text: JSON {"p3": [["words as they are", "the comment"]]}')
+    q = ds.add_parser("comment", help="write a NEW file with comments over the quoted words; the text stays as it is")
+    q.add_argument("file")
+    q.add_argument("notes", help='JSON {"p3": [["words as they are", "the comment"], ...], "p4": "a comment on the whole paragraph"}')
+    q.add_argument("--out", required=True, help="new .docx (must not be the original nor exist)")
+    q.add_argument("--author", default="VozNativa", help="the name shown in each comment (default: VozNativa)")
     q = ds.add_parser("check", help="integrity of a copy: parts, bytes outside document.xml, protected paragraphs")
     q.add_argument("original")
     q.add_argument("candidate")

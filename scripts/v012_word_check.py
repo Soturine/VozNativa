@@ -97,10 +97,10 @@ def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def powershell(script: str, env: dict) -> dict:
+def powershell(script: str, env: dict, timeout: int = 240) -> dict:
     try:
         done = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", script],
-                              env=dict(os.environ, **env), capture_output=True, text=True, encoding="utf-8", timeout=240)
+                              env=dict(os.environ, **env), capture_output=True, text=True, encoding="utf-8", timeout=timeout)
         lines = done.stdout.strip().splitlines()
         return json.loads(lines[-1]) if lines else {"word_error": (done.stderr.strip().splitlines() or ["?"])[-1]}
     except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError) as error:

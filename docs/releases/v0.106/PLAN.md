@@ -1,0 +1,33 @@
+# v0.106: a dúvida como comentário no Word
+
+## Por que esta rodada
+
+Desde a v0.102, uma correção no Word sai como controle de alterações. Mas nem tudo que um revisor vê é erro: um termo que pode estar certo, um deslize no resumo em inglês, uma frase ambígua. Isso ficava só na resposta do agente, longe do texto. Na v0.105, em PDF, o comentário resolveu esse caso.
+
+## O que muda
+
+| Antes | Agora |
+|---|---|
+| dúvida só na resposta | `docx comment doc.docx notas.json --out copia.docx` põe o comentário em cima das palavras |
+| cópia só com correções | `docx apply ... --track --comments notas.json`: correções e dúvidas na mesma cópia |
+| `docx check` recusava uma cópia comentada | confere que, tirados os comentários novos, o resto é igual |
+
+O formato é o das correções: `{"p12": [["palavras como estão", "o comentário"]]}`. Uma frase sozinha, `{"p12": "o comentário"}`, vale para o parágrafo inteiro. Citação, link e campo são tomados inteiros. O Word não aceita comentário em nota de rodapé, cabeçalho ou rodapé, e o programa diz isso.
+
+## Conferência
+
+Vinte e cinco arquivos Word públicos, em português, do Zenodo, com licença CC BY, que ninguém abriu (`scripts/v106_build_word_files.py`). De cada um, até 25 trechos sorteados, com semente 106, de 1, 3 ou 6 palavras (`scripts/experiments/v106_word_comments.py`). **O juiz do lugar é o Microsoft Word:** ele abre a cópia, sem reparo, e diz que texto está embaixo de cada comentário.
+
+### Critérios
+
+1. **Lugar.** Nenhum comentário perdido nem em cima de outras palavras. Pegar mais do que o trecho só é aceito quando ele toca uma citação, um link ou um campo.
+2. **Cópia.** O texto de todos os parágrafos é igual ao do original, nenhum erro não tratado, e o Word abre todas as cópias.
+3. **Agente.** Duas sessões novas, com o documento e o pedido da v0.104, comparadas com as duas da Skill de então (22 de 24 descuidos corrigidos). As duas entregam uma cópia com controle de alterações que passa em `docx check`; os descuidos corrigidos ou comentados, somados, não são menos que 22; e a dúvida que a resposta conta está também num comentário da cópia.
+4. A suíte inteira passa.
+
+Se o 3 falhar, os comandos saem, a Skill fica como estava, e o resultado é dito como foi.
+
+## O que isso não prova
+
+- Que as dúvidas do agente são boas. A conferência mede onde o comentário fica, não o que ele diz.
+- Que outro programa mostra o comentário como o Word mostra.

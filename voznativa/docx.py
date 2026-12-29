@@ -72,7 +72,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 from xml.sax.saxutils import escape, quoteattr, unescape
 
-from . import docx_inplace
+from . import docx_comments, docx_inplace
 
 SCHEMA_VERSION = 1
 DOCUMENT = "word/document.xml"
@@ -557,12 +557,14 @@ def _whole(pid: str, asked, text: str) -> str:
     return text
 
 
-def apply(source: str | Path, edits: dict, output: str | Path, overwrite: bool = False, track: str | None = None) -> dict:
+def apply(source: str | Path, edits: dict, output: str | Path, overwrite: bool = False, track: str | None = None,
+          comments: dict | None = None, author: str = "VozNativa") -> dict:
     """Write ``output``: ``source`` with the text of the listed editable
     paragraphs replaced. ``edits`` maps element id -> new text, or a list of ``[old, new]`` (v0.104). Refuses to
     write over the source, over an existing file (unless ``overwrite``), to
     edit a protected paragraph, or to put a line break inside a paragraph.
-    ``track`` (v0.102) is the name of who makes the changes: they are written as tracked changes, to accept or refuse in Word."""
+    ``track`` (v0.102) is the name of who makes the changes: they are written as tracked changes, to accept or refuse in Word.
+    ``comments`` (v0.106) are put over words of the corrected text, in the name of ``author`` (``docx_comments``)."""
     source, output = Path(source).resolve(), Path(output).resolve()
     if source == output:
         raise DocxError("the output must be a new file; the original is never written")
@@ -632,6 +634,7 @@ def apply(source: str | Path, edits: dict, output: str | Path, overwrite: bool =
             for item in zin.infolist():
                 data = written[item.filename].encode("utf-8") if item.filename in written else zin.read(item.filename)
                 zout.writestr(item, data, compress_type=item.compress_type)
+        commented = _comment(tmp, comments, author) if comments else 0
         verified = check(source, tmp, allowed=edited)
         fresh = extract(tmp, other_parts=len(texts) > 1)
         read_back = {e["id"]: e["text"] for e in (*fresh["elements"], *fresh.get("other_parts", []))}
@@ -648,9 +651,41 @@ def apply(source: str | Path, edits: dict, output: str | Path, overwrite: bool =
         raise
     return {"output": output.name, "edited": edited,
             "unchanged_edits": sorted(set(edits) - set(edited)),
-            **({"format_dropped": dropped} if dropped else {}),
+            **({"format_dropped": dropped} if dropped else {}), **({"comments": commented} if comments else {}),
             "source_sha256": source_sha, "output_sha256": hashlib.sha256(output.read_bytes()).hexdigest(),
             "verified": verified}
+
+
+def _comment(path: Path, asked: dict, author: str) -> int:
+    """Puts the comments in the copy that is being written. How many they are."""
+    if not author.strip() or re.search(r"[\x00-\x1f]", author):
+        raise DocxError("comments need the name of who makes them, in one line")
+    xml, _ = _read_document(path)
+    with _open_package(path) as z:
+        items = [(i, z.read(i.filename)) for i in z.infolist()]
+    parts = {i.filename: data for i, data in items}
+    listed = parts.get(docx_comments.PART, b"").decode("utf-8", "replace")
+    number = count(1 + max((int(n) for text in (xml, listed) for n in re.findall(r'\sw:id="(\d{1,9})"', text)), default=0))
+    places, written, notes = _places({DOCUMENT: xml}), [], []
+    try:
+        for pid, wanted in asked.items():
+            if pid not in places:
+                raise DocxError(f"unknown element {pid}" + (": Word has no comments in notes, headers and footers; comment on the paragraph of the text that calls the note" if ":" in str(pid) else ""))
+            span = places[pid][1]
+            new, found = docx_comments.mark(pid, xml[span["start"]:span["end"]], wanted, lambda: next(number))
+            written.append((span["start"], span["end"], new))
+            notes += found
+        for start, end, new in sorted(written, reverse=True):
+            xml = xml[:start] + new + xml[end:]
+        parts |= docx_comments.write(parts, sorted(notes), author, _conformance(xml, path.name)) | {DOCUMENT: xml.encode("utf-8")}
+    except (docx_comments.CommentError, UnicodeDecodeError) as error:
+        raise DocxError(str(error)) from None
+    with zipfile.ZipFile(path, "w") as z:
+        for item, _ in items:
+            z.writestr(item, parts.pop(item.filename), compress_type=item.compress_type)
+        for name, data in parts.items():
+            z.writestr(name, data, compress_type=zipfile.ZIP_DEFLATED)
+    return len(notes)
 
 
 def _stamp(author: str, texts: dict[str, str]):
@@ -671,22 +706,29 @@ def check(original: str | Path, candidate: str | Path, allowed: list[str] | None
     tracked: list[str] = []
     with _open_package(original) as a, _open_package(candidate) as b:
         names_a, names_b = sorted(a.namelist()), sorted(b.namelist())
+        xml_a, xml_b = a.read(DOCUMENT).decode("utf-8"), b.read(DOCUMENT).decode("utf-8")
+        new = docx_comments.numbers(xml_b) - docx_comments.numbers(xml_a)                    # v0.106: comments change nothing of the text
+        gained: set[str] = set()
+        if new:
+            wrong, gained = docx_comments.problems(*({n: z.read(n) for n in (docx_comments.PART, docx_comments.TYPES, docx_comments.RELS) if n in z.namelist()} for z in (a, b)), xml_b, new)
+            problems += wrong
+            names_b = [n for n in names_b if n in names_a or n not in gained]
         if names_a != names_b:
             problems.append(f"parts differ: {sorted(set(names_a) ^ set(names_b))}")
         notes_a, notes_b = _notes(a), _notes(b)
         notes = []
         for name in sorted(set(names_a) & set(names_b)):
-            if name != DOCUMENT and a.read(name) != b.read(name):
+            if name != DOCUMENT and name not in gained and a.read(name) != b.read(name):
                 if name in notes_a and name in notes_b:
                     notes.append(name)
                 else:
                     problems.append(f"part changed: {name}")
-        xml_a, xml_b = a.read(DOCUMENT).decode("utf-8"), b.read(DOCUMENT).decode("utf-8")
-    gaps_equal = _compare_part(DOCUMENT, xml_a, xml_b, allowed, problems, changed, tracked)
+    commented: list[str] = []
+    gaps_equal = _compare_part(DOCUMENT, xml_a, xml_b, allowed, problems, changed, tracked, new, commented)
     for name in notes:
         gaps_equal = _compare_part(name, notes_a[name], notes_b[name], allowed, problems, changed, tracked) and gaps_equal
     return {"kind": "voznativa.docx_check", "schema_version": SCHEMA_VERSION, "status": "PASS" if not problems else "FAIL",
-            "changed_paragraphs": changed, **({"tracked": tracked} if tracked else {}), "parts": len(names_a), "outside_paragraphs_identical": gaps_equal,
+            "changed_paragraphs": changed, **({"tracked": tracked} if tracked else {}), **({"commented": commented, "comments": len(new)} if new else {}), "parts": len(names_a), "outside_paragraphs_identical": gaps_equal,
             "problems": problems,
             "note": "content compared part by part; the ZIP container itself is rewritten (timestamps, compression)"}
 
@@ -700,7 +742,8 @@ def _places(texts: dict[str, str]) -> dict[str, tuple[str, dict]]:
     return out
 
 
-def _compare_part(part: str, xml_a: str, xml_b: str, allowed: list[str] | None, problems: list[str], changed: list[str], tracked: list[str]) -> bool:
+def _compare_part(part: str, xml_a: str, xml_b: str, allowed: list[str] | None, problems: list[str], changed: list[str], tracked: list[str],
+                  new: set[str] | frozenset = frozenset(), commented: list[str] | None = None) -> bool:
     """Adds to ``problems`` what changed in one part and should not have, and to ``changed`` the paragraphs that did. Whether all outside the paragraphs is the same."""
     file = part.removeprefix("word/")
     for label, xml in (("original", xml_a), ("candidate", xml_b)):
@@ -718,6 +761,13 @@ def _compare_part(part: str, xml_a: str, xml_b: str, allowed: list[str] | None, 
         if pa == pb:
             continue
         pid = f"p{n}" if part == DOCUMENT else ids.get(sa["start"], f"{_stem(part)}, paragraph {n}")
+        plain = docx_comments.without(pb, new) if new else pb
+        cut = plain != pb                                       # the runs may be cut where a comment begins or ends
+        if cut:
+            commented.append(pid)
+            pb = plain
+            if docx_inplace.normal(pa) == docx_inplace.normal(pb):
+                continue
         changed.append(pid)
         source_info = _analyse(pa)
         marked = docx_inplace.is_tracked(pb) and not docx_inplace.is_tracked(pa)
@@ -733,7 +783,7 @@ def _compare_part(part: str, xml_a: str, xml_b: str, allowed: list[str] | None, 
         elif allowed is not None and pid not in allowed:
             problems.append(f"{pid} changed without being listed")
         elif in_place:
-            if not _same_frame(pa, pb) if marked else docx_inplace.skeleton(pa) != docx_inplace.skeleton(pb):
+            if not _same_frame(pa, pb) if marked or cut else docx_inplace.skeleton(pa) != docx_inplace.skeleton(pb):
                 problems.append(f"{pid} formatting, field, link or note changed")
         elif (candidate_info["reasons"] or sb["nested"]
               or _PARAGRAPH_OPEN.match(pa).group(0) != _PARAGRAPH_OPEN.match(pb).group(0)
