@@ -77,3 +77,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 28/12/2026: rodada aberta sobre a branch da v0.81; a `main` em `62489bd` entrou em 29/12.
 - 28/12/2026: primeira conferência: a regra apontou 29 de 197 acusações contadas como fato; reprovou.
 - 29/12/2026: segunda conferência: 4 deixadas como fato com a lista, 12 sem ela; passou.
+- 29/12/2026: CI manual [#204](https://github.com/Soturine/VozNativa/actions/runs/52444296658) sobre `82c507b`: 8 de 8. Suíte local: 2.508 passaram, 4 puladas, nenhuma falha.
