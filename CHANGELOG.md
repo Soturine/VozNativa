@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.97.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.97/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- Suggestions for slips of hurried writing: the comma after "mas" ("gosto do bairro mas, não moro lá"), "os livros do qual falei", "onde esta o casaco", "não da choque", "o indice", "a caixa contem um relógio", "pode me da uma ajuda", "segue algumas fotos", "um nova loja", "embora eu não acho".
+
+### Measured
+- Forum text nobody revised: 9 false of 200 read, out of 356 new warnings. In 180 new scientific articles, 2 false of 19.
+- 3% slower.
+
+### Known limits
+- In a blind reading of 60 new paragraphs the version saw no more slips than the one before, 9 of 21.
+- "Mas," at the start of a sentence is common in news and translations, and it gets a suggestion.
+
 ## 0.96.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.96/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
