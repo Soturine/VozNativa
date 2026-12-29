@@ -33,6 +33,8 @@ O critério 3 falhou em uma parte. As duas cópias passaram em `docx check`, e o
 
 A confirmação usa outro documento, o da confirmação da v0.105, em Word, com outros 12 descuidos, e duas sessões novas. O critério é o mesmo: as duas cópias passam em `docx check`, ao menos 22 de 24 descuidos corrigidos ou comentados, e cada dúvida da resposta está num comentário da cópia. Se falhar, a Skill fica como estava na v0.105.
 
+**A confirmação falhou.** As duas cópias passaram e os 24 descuidos foram corrigidos, mas uma sessão contou uma sugestão de estilo só na resposta. O documento também quase não tinha dúvidas, e por isso provaria pouco. A Skill volta ao texto da v0.105; os comandos saem.
+
 ## O que isso não prova
 
 - Que as dúvidas do agente são boas. A conferência mede onde o comentário fica, não o que ele diz.
