@@ -58,25 +58,33 @@ CODE = {"A": "A", "B": "B", "E": "equal", "N": "neither"}
 PLAIN = {"meaning": "Qual diz melhor o que o original diz, sem errar nem inventar?",   # the protocol's questions, for a lay reader
          "natural": "Qual parece mais natural, escrito por gente?", "send": "Se o pedido fosse seu, qual você usaria?"}
 
-HOLDOUT = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pedidos novos de revisão de texto</title>%(style)s</head><body><main>
-<h1>Pedidos novos de revisão de texto</h1>
-<p>Escreva pedidos como você faria a alguém que revisa ou adapta textos em português do Brasil. Eles vão testar uma ferramenta que ainda não os viu, então escreva do seu jeito, sem perguntar como a ferramenta funciona.</p>
-<ul><li>Varie: mensagem, e-mail, trabalho escolar, legenda, aviso, conto, texto técnico.</li>
-<li>Inclua alguns textos que já estão bons e não precisam de mudança.</li>
-<li><strong>Invente os textos.</strong> Não use mensagens reais, nomes de conhecidos, documentos de trabalho nem texto copiado.</li></ul>
-<p class="soft">Dez pedidos já ajudam. Tudo fica neste navegador até você salvar o arquivo e enviá-lo a quem convidou você.</p>
-<div id="list"></div><nav><button id="add">Acrescentar pedido</button><button id="save">Salvar arquivo de pedidos</button><span id="msg" class="soft" aria-live="polite"></span></nav>
-</main><script>"use strict";const $=i=>document.getElementById(i),K="vn-holdout";let L=[{}];try{L=JSON.parse(localStorage.getItem(K))||L}catch(e){}
+HOLDOUT_JS = """"use strict";const $=i=>document.getElementById(i),K="vn-holdout",FORM=JSON.parse($("data").textContent);let L=[{}];try{L=JSON.parse(localStorage.getItem(K))||L}catch(e){}
 const F=[["request","O que você pede",2],["text","O texto",5],["keep","O que não pode mudar nem sumir (um item por linha, copiado do texto)",2],["wrong","O que seria um erro no resultado (em suas palavras)",2]];
 const keep=()=>{try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}};
 function show(){$("list").textContent="";L.forEach((r,n)=>{const f=document.createElement("fieldset"),g=document.createElement("legend");g.textContent="Pedido "+(n+1);f.append(g);
 for(const [k,t,h] of F){const p=document.createElement("p"),l=document.createElement("label"),a=document.createElement("textarea");a.rows=h;a.id=k+n;a.value=r[k]||"";a.oninput=()=>{r[k]=a.value;keep()};l.htmlFor=a.id;l.textContent=t;p.append(l,a);f.append(p)}
 const p=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.checked=!!r.good;c.onchange=()=>{r.good=c.checked;keep()};p.append(c," Este texto já está bom: o certo é não mexer");f.append(p);$("list").append(f)})}
 $("add").onclick=()=>{L.push({});keep();show();$("request"+(L.length-1)).focus()};
-$("save").onclick=()=>{const r=L.filter(x=>(x.request||"").trim()&&(x.text||"").trim());if(!r.length){$("msg").textContent="Escreva ao menos um pedido com o texto.";return}
-const u=URL.createObjectURL(new Blob([JSON.stringify({kind:"voznativa.holdout_requests",requests:r},null,1)],{type:"application/json"})),x=document.createElement("a");x.href=u;x.download="pedidos-novos.json";x.click();setTimeout(()=>URL.revokeObjectURL(u),1000);$("msg").textContent=r.length+" pedidos salvos."};show();
-</script></body></html>"""
+const ready=()=>{const r=L.filter(x=>(x.request||"").trim()&&(x.text||"").trim());if(!r.length)$("msg").textContent="Escreva ao menos um pedido com o texto.";return r};
+$("save").onclick=()=>{const r=ready();if(!r.length)return;const u=URL.createObjectURL(new Blob([JSON.stringify({kind:"voznativa.holdout_requests",requests:r},null,1)],{type:"application/json"})),x=document.createElement("a");x.href=u;x.download="pedidos-novos.json";x.click();setTimeout(()=>URL.revokeObjectURL(u),1000);$("msg").textContent=r.length+" pedidos salvos."};
+let ID=null;try{ID=localStorage.getItem(K+"-id")}catch(e){}
+if(!ID){ID=[...crypto.getRandomValues(new Uint8Array(6))].map(x=>x.toString(16).padStart(2,"0")).join("");try{localStorage.setItem(K+"-id",ID)}catch(e){}}
+$("send").hidden=!FORM;$("where").textContent=FORM?"Tudo fica neste aparelho até você clicar em Enviar. Aí os pedidos vão para um formulário do Google de quem cuida desta pesquisa. Não pedimos nome nem e-mail.":"Tudo fica neste navegador até você salvar o arquivo e enviá-lo a quem convidou você.";
+$("send").onclick=()=>{const r=ready();if(!r.length)return;const f=$("form"),v={who:"pedidos novos",answers:"p1 "+ID+" "+JSON.stringify(r),notes:""};f.action=FORM.action;f.textContent="";
+for(const k in v){const t=document.createElement("textarea");t.name=FORM[k];t.value=v[k];t.hidden=true;f.append(t)}f.submit();$("msg").textContent="Abriu uma página do Google dizendo “Sua resposta foi registrada”? Então chegou. Se quiser mandar mais, acrescente e envie de novo: vale o último envio."};show();
+"""
+
+HOLDOUT = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="%(csp)s"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Pedidos novos de revisão de texto</title>%(style)s</head><body><main>
+<h1>Pedidos novos de revisão de texto</h1>
+<p>Escreva pedidos como você faria a alguém que revisa ou adapta textos em português do Brasil. Eles vão testar uma ferramenta que ainda não os viu, então escreva do seu jeito, sem perguntar como a ferramenta funciona.</p>
+<ul><li>Varie: mensagem, e-mail, trabalho escolar, legenda, aviso, conto, texto técnico.</li>
+<li>Inclua alguns textos que já estão bons e não precisam de mudança.</li>
+<li><strong>Invente os textos.</strong> Não use mensagens reais, nomes de conhecidos, documentos de trabalho nem texto copiado.</li></ul>
+<p class="soft">Dez pedidos já ajudam. <span id="where"></span></p>
+<div id="list"></div><nav><button id="add">Acrescentar pedido</button><button id="send">Enviar pedidos</button><button id="save">Baixar os pedidos num arquivo</button><span id="msg" class="soft" aria-live="polite"></span></nav>
+<form id="form" method="post" target="_blank" rel="noopener"></form></main><script id="data" type="application/json">%(form)s</script><script>%(script)s</script></body></html>"""
 
 
 def form_pairs(tasks: dict) -> tuple[str, list[dict]]:
@@ -84,6 +92,13 @@ def form_pairs(tasks: dict) -> tuple[str, list[dict]]:
     pairs = [{"id": f"p{n:02}", "original": t["original"], "a": t["a"]["text"], "b": t["b"]["text"]}
              for n, t in enumerate(tasks["tasks"], 1)]
     return content_hash(json.dumps(pairs, ensure_ascii=False, sort_keys=True))[:16], pairs
+
+
+def _policy(script: str, form: dict | None) -> str:
+    """The page runs its own script and no other, loads nothing, and can only post to the form."""
+    digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
+    return (f"default-src 'none'; script-src 'sha256-{digest}'; style-src 'unsafe-inline'; base-uri 'none'; "
+            f"form-action {'https://docs.google.com' if form else chr(39) + 'none' + chr(39)}")
 
 
 def build(tasks: dict, form: dict | None = None, credits: dict | None = None) -> dict[str, str]:
@@ -97,25 +112,42 @@ def build(tasks: dict, form: dict | None = None, credits: dict | None = None) ->
         data["credits"] = {p["id"]: credits[t["case"]] for p, t in zip(pairs, tasks["tasks"])}
     here = Path(__file__).resolve().parent
     script = (here / "human_review_page.js").read_text(encoding="utf-8")
-    digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
-    csp = (f"default-src 'none'; script-src 'sha256-{digest}'; style-src 'unsafe-inline'; base-uri 'none'; "
-           f"form-action {'https://docs.google.com' if form else chr(39) + 'none' + chr(39)}")
-    page = (here / "human_review_page.html").read_text(encoding="utf-8").replace("@CSP@", csp).replace("@BLOCK@", str(BLOCK))
+    page = (here / "human_review_page.html").read_text(encoding="utf-8").replace("@CSP@", _policy(script, form)).replace("@BLOCK@", str(BLOCK))
     page = page.replace("@SCRIPT@", script)
     embedded = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")     # no tag can close the data block
-    return {"revisao-cega.html": page.replace("@DATA@", embedded), "pedidos-novos.html": HOLDOUT % {"style": STYLE}}
+    return {"revisao-cega.html": page.replace("@DATA@", embedded), "pedidos-novos.html": HOLDOUT % {
+        "style": STYLE, "script": HOLDOUT_JS, "csp": _policy(HOLDOUT_JS, form), "form": json.dumps(form)}}
+
+
+def _rows(path: Path) -> list[dict]:
+    raw = path.read_bytes()
+    if raw[:2] == b"PK":
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            raw = z.read(next(n for n in z.namelist() if n.lower().endswith(".csv")))
+    return list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
+
+
+def form_requests(path: Path) -> list[dict]:
+    """The requests written for the holdout, from the same form: the last sending of each person."""
+    last: dict[str, dict] = {}
+    for row in _rows(path):
+        got = re.fullmatch(r"p1 (\w+) (\[.*\])", (row.get("Respostas") or "").strip(), re.S)
+        try:
+            requests = json.loads(got[2]) if got else None
+        except json.JSONDecodeError:
+            requests = None
+        if requests:
+            last.pop(got[1], None)
+            last[got[1]] = {"kind": "voznativa.holdout_requests", "requests": requests}
+    return list(last.values())
 
 
 def form_answers(path: Path, tasks: dict) -> tuple[list[dict], int]:
     """The answers of the form, from the .csv (or the .zip with it) that Google saves: the last sending of each person, and
     how many rows are not an answer of the page."""
-    raw = path.read_bytes()
-    if raw[:2] == b"PK":
-        with zipfile.ZipFile(io.BytesIO(raw)) as z:
-            raw = z.read(next(n for n in z.namelist() if n.lower().endswith(".csv")))
     _, pairs = form_pairs(tasks)
     last, other = {}, 0
-    for row in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
+    for row in _rows(path):
         got = re.fullmatch(r"v1 (\w+) (\w+) ([\w-]+) ([ABEN-]+)", (row.get("Respostas") or "").strip())
         if not got or len(got[4]) != len(pairs) * len(QUESTIONS):
             other += 1
@@ -216,7 +248,7 @@ def main(argv=None) -> int:
     b.add_argument("--out", required=True)
     b.add_argument("--form", help="JSON with the address and the field names of the Google form that receives the answers")
     b.add_argument("--credits", help="JSON with address, title and people of each original text")
-    b.add_argument("--site", action="store_true", help="write only the review, as index.html")
+    b.add_argument("--site", action="store_true", help="write revisao/index.html and pedidos/index.html, as the site has them")
     s = sub.add_parser("summary")
     s.add_argument("--tasks", required=True)
     s.add_argument("answers", nargs="+", help="files of the page (.json) or the answers saved from the form (.csv or .zip)")
@@ -230,7 +262,10 @@ def main(argv=None) -> int:
         out = Path(args.out)
         out.mkdir(parents=True, exist_ok=True)
         pages = build(read(args.tasks), *(read(p) if p else None for p in (args.form, args.credits)))
-        for name, html in ({"index.html": pages["revisao-cega.html"]} if args.site else pages).items():
+        if args.site:
+            pages = {"revisao/index.html": pages["revisao-cega.html"], "pedidos/index.html": pages["pedidos-novos.html"]}
+        for name, html in pages.items():
+            (out / name).parent.mkdir(parents=True, exist_ok=True)
             (out / name).write_text(html, encoding="utf-8", newline="\n")
             print(out / name)
     elif args.command == "summary":
@@ -246,7 +281,10 @@ def main(argv=None) -> int:
             other, files = other + sum(f.get("invite") not in wanted for f in files), [f for f in files if f.get("invite") in wanted]
         print(json.dumps(summary(tasks, files) | {"left_out_rows": other}, ensure_ascii=False, indent=1))
     else:
-        data = holdout([read(p) for p in args.requests])
+        files = []
+        for p in map(Path, args.requests):
+            files += [read(p)] if p.suffix.lower() == ".json" else form_requests(p)
+        data = holdout(files)
         Path(args.out).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
         print(json.dumps({"tasks": len(data["tasks"]), "problems": data["problems"]}))
     return 0

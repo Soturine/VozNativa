@@ -1,0 +1,38 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XjItsV+2zvgfGCmKDQK2yYz/rqEIqetXKy154ocAbzo='; style-src 'unsafe-inline'; base-uri 'none'; form-action https://docs.google.com"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Pedidos novos de revisão de texto</title><style>
+:root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1f2328;--soft:#5d646c;--line:#d5d2ca;--card:#fff;--acc:#1c5d99}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--fg:#e8e6e1;--soft:#a3a9b0;--line:#3a3f45;--card:#1f2226;--acc:#7db7ea}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 Georgia,serif}
+main{max-width:1060px;margin:0 auto;padding:24px 16px 80px}h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.1rem}
+.soft{color:var(--soft)}.text{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:720px){.pair{grid-template-columns:1fr}}
+fieldset{border:1px solid var(--line);border-radius:6px;margin:14px 0;padding:10px 14px}legend{padding:0 6px}
+fieldset label{display:inline-block;margin:4px 18px 4px 0}button,input,textarea{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--acc);border-radius:6px;padding:8px 16px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=text],textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px}
+nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+</style></head><body><main>
+<h1>Pedidos novos de revisão de texto</h1>
+<p>Escreva pedidos como você faria a alguém que revisa ou adapta textos em português do Brasil. Eles vão testar uma ferramenta que ainda não os viu, então escreva do seu jeito, sem perguntar como a ferramenta funciona.</p>
+<ul><li>Varie: mensagem, e-mail, trabalho escolar, legenda, aviso, conto, texto técnico.</li>
+<li>Inclua alguns textos que já estão bons e não precisam de mudança.</li>
+<li><strong>Invente os textos.</strong> Não use mensagens reais, nomes de conhecidos, documentos de trabalho nem texto copiado.</li></ul>
+<p class="soft">Dez pedidos já ajudam. <span id="where"></span></p>
+<div id="list"></div><nav><button id="add">Acrescentar pedido</button><button id="send">Enviar pedidos</button><button id="save">Baixar os pedidos num arquivo</button><span id="msg" class="soft" aria-live="polite"></span></nav>
+<form id="form" method="post" target="_blank" rel="noopener"></form></main><script id="data" type="application/json">{"action": "https://docs.google.com/forms/d/e/1FAIpQLSedrySHuLhxalVIlGgQC5-r45S61s9DyXZTkJJCUO2XJ2KG_w/formResponse", "who": "entry.1589157562", "answers": "entry.1910890982", "notes": "entry.1268880296"}</script><script>"use strict";const $=i=>document.getElementById(i),K="vn-holdout",FORM=JSON.parse($("data").textContent);let L=[{}];try{L=JSON.parse(localStorage.getItem(K))||L}catch(e){}
+const F=[["request","O que você pede",2],["text","O texto",5],["keep","O que não pode mudar nem sumir (um item por linha, copiado do texto)",2],["wrong","O que seria um erro no resultado (em suas palavras)",2]];
+const keep=()=>{try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}};
+function show(){$("list").textContent="";L.forEach((r,n)=>{const f=document.createElement("fieldset"),g=document.createElement("legend");g.textContent="Pedido "+(n+1);f.append(g);
+for(const [k,t,h] of F){const p=document.createElement("p"),l=document.createElement("label"),a=document.createElement("textarea");a.rows=h;a.id=k+n;a.value=r[k]||"";a.oninput=()=>{r[k]=a.value;keep()};l.htmlFor=a.id;l.textContent=t;p.append(l,a);f.append(p)}
+const p=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.checked=!!r.good;c.onchange=()=>{r.good=c.checked;keep()};p.append(c," Este texto já está bom: o certo é não mexer");f.append(p);$("list").append(f)})}
+$("add").onclick=()=>{L.push({});keep();show();$("request"+(L.length-1)).focus()};
+const ready=()=>{const r=L.filter(x=>(x.request||"").trim()&&(x.text||"").trim());if(!r.length)$("msg").textContent="Escreva ao menos um pedido com o texto.";return r};
+$("save").onclick=()=>{const r=ready();if(!r.length)return;const u=URL.createObjectURL(new Blob([JSON.stringify({kind:"voznativa.holdout_requests",requests:r},null,1)],{type:"application/json"})),x=document.createElement("a");x.href=u;x.download="pedidos-novos.json";x.click();setTimeout(()=>URL.revokeObjectURL(u),1000);$("msg").textContent=r.length+" pedidos salvos."};
+let ID=null;try{ID=localStorage.getItem(K+"-id")}catch(e){}
+if(!ID){ID=[...crypto.getRandomValues(new Uint8Array(6))].map(x=>x.toString(16).padStart(2,"0")).join("");try{localStorage.setItem(K+"-id",ID)}catch(e){}}
+$("send").hidden=!FORM;$("where").textContent=FORM?"Tudo fica neste aparelho até você clicar em Enviar. Aí os pedidos vão para um formulário do Google de quem cuida desta pesquisa. Não pedimos nome nem e-mail.":"Tudo fica neste navegador até você salvar o arquivo e enviá-lo a quem convidou você.";
+$("send").onclick=()=>{const r=ready();if(!r.length)return;const f=$("form"),v={who:"pedidos novos",answers:"p1 "+ID+" "+JSON.stringify(r),notes:""};f.action=FORM.action;f.textContent="";
+for(const k in v){const t=document.createElement("textarea");t.name=FORM[k];t.value=v[k];t.hidden=true;f.append(t)}f.submit();$("msg").textContent="Abriu uma página do Google dizendo “Sua resposta foi registrada”? Então chegou. Se quiser mandar mais, acrescente e envie de novo: vale o último envio."};show();
+</script></body></html>
