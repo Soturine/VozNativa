@@ -25,7 +25,7 @@ class Inventory(unittest.TestCase):
     rows = ROW.findall(DOC.read_text(encoding="utf-8"))
 
     def test_the_table_says_what_the_code_does(self):
-        self.assertEqual(len(self.rows), 90)
+        self.assertEqual(len(self.rows), 91)
         for kind, example, *said in self.rows:
             with self.subTest(kind):
                 self.assertEqual([_action(kind, example.strip(), c) for c in CONTEXTS], said)
@@ -38,7 +38,7 @@ class Inventory(unittest.TestCase):
         slips += (Path(module.__file__).parent / "forms.py").read_text(encoding="utf-8")
         slips += (near := (Path(module.__file__).parent / "nearwords.py").read_text(encoding="utf-8"))
         kinds |= set(re.findall(r'\("(\w+)", _(?:PAIRS|PHRASES)\)', near))
-        for name in ("spelling.py", "hyphens.py", "placement.py", "commas.py", "usage.py", "crase.py", "concord.py", "govern.py", "everyday.py", "hurried.py", "spoken.py", "agreement.py", "oldaccent.py", "nounsgender.py", "typos.py"):
+        for name in ("spelling.py", "hyphens.py", "placement.py", "commas.py", "usage.py", "crase.py", "concord.py", "govern.py", "everyday.py", "hurried.py", "spoken.py", "agreement.py", "oldaccent.py", "nounsgender.py", "typos.py", "loose.py"):
             slips += (Path(module.__file__).parent / name).read_text(encoding="utf-8")
         kinds |= set(re.findall(r'(?:out\.append\(\(|\badd\(|\baccent\()"(\w+)"', slips))
         self.assertEqual(kinds - {"repetition"}, {r[0] for r in self.rows})

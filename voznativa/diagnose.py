@@ -36,7 +36,7 @@ from pathlib import Path
 
 from .modes import MODES
 from .oldspelling import _is_known, _old_spelling_near
-from . import agreement, commas, concord, crase, everyday, forms, govern, hurried, hyphens, mixups, nearwords, nounsgender, oldaccent, oldspelling, placement, slips, spelling, spoken, typos, usage
+from . import agreement, commas, concord, crase, everyday, forms, govern, hurried, hyphens, loose, mixups, nearwords, nounsgender, oldaccent, oldspelling, placement, slips, spelling, spoken, typos, usage
 
 SCHEMA_VERSION = 2   # v0.10 CP4: every diagnostic also has ``status`` and ``recommend_edit``
 CLASSES = ("formal_error", "possible_contextual_error", "internal_contradiction", "source_mismatch",
@@ -332,6 +332,29 @@ def _an_article_explains(kind: str, text: str, a: int, b: int) -> bool:
     return False
 
 
+def _the_sentence_explains(kind: str, text: str, a: int, b: int) -> bool:
+    """v0.96: the second reading of v0.93. Right sentences that looked like a slip because the word before or after was not read."""
+    before, said, after = text[max(0, a - 90):a], text[a:b], text[b:b + 60]
+    if kind == "esta_estar":                                    # "até que esta coincida com o eixo": a verb after it, so "esta" is the subject
+        return bool(re.search(r"(?:^|\W)que\s+$", before, re.I) and re.match(r"\s+(?:coincid|incid|decid|divid|resid|presid|colid|progrid|regrid|agrid|transgrid)a\b", after))
+    if kind == "missing_accent":                                # "esta influencia a outra": the subject before, the object after
+        return said.lower() in ("influencia", "evidencia", "sentencia", "referencia", "potencia") and bool(re.search(r"(?:^|\W)(?:est[ea]|ess[ea]|aquel[ea]|el[ea]|isso|isto|que|quem|não|também|se)\s+$", before, re.I) and re.match(r"\s+(?:[ao]s?|uma?|n[ao]s?|tod[oa]s?|noss[oa]s?|su[oa]s?|seus?)\s+[a-zà-ú]", after) and not re.search(r"(?:^|\W)(?:d|n|por\s)(?:est|ess|aquel)[ea]\s+$", before, re.I))
+    if kind == "participle_gender":                             # "uma tipografia maior que o normal foi utilizada"
+        return bool(re.search(r"(?:^|\W)(?:maior|menor|melhor|pior|mais\s+[a-zà-ú]+|menos\s+[a-zà-ú]+)\s+(?:do\s+)?que\s+[ao]s?\s+[a-zà-ú]+\s+(?:foi|foram|é|são|era|eram|será|serão|ficou|ficaram|está|estão)\s+$", before, re.I))
+    if kind == "participle_number":                             # "a venda e o consumo são característica de um território": what they are, together
+        return said.lower() in ("característica", "marca", "parte", "fruto", "prova", "sinal", "exemplo", "motivo", "causa", "resultado") and bool(re.match(r"\s+d[eoa]s?\b", after))
+    if kind == "plural_agreement":                              # "um padrão de crescimento de pelos masculino": hair
+        return bool(re.match(r"pelos\s", said, re.I) and re.search(r"(?:^|\W)(?:de|com|os|dos|sem|em|nos|aos|e|seus|poucos|muitos)\s+$", before, re.I))
+    if kind == "repeated_word":                                 # "tornar-se quem se é é a tarefa"; "e-banking, e-health e e -learning"
+        return said.lower() == "é é" and bool(re.search(r"(?:^|\W)(?:quem|o\s+que)\s+se\s+$", before, re.I)) or said.lower() == "e e" and bool(re.match(r"\s*-", after))
+    if kind == "singular_crase":                                # "associada a menor confiança"; "exigiam do candidato a identificação"; "foi adaptada a metodologia"
+        return bool(re.match(r"\s+(?:maior|menor|melhor|pior)\b", after) or re.search(r"associad[oa]s?\s+$", before, re.I) and re.match(r"\s+(?:doença|infecção|deficiência|insuficiência)\s+[a-zà-ú]{5,}", after) or re.search(r"(?:^|\W)(?:exig|ped|cobr|requer|solicit|esper|retir|extra)[^\W\d_]*\s+d[oa]s?\s+[^\W\d_]+\s+$", before, re.I)
+                    or re.search(r"(?:^|[.;:!?]\s+|\n)(?:Foi|É|Será|Era)\s+adaptada\s+$", before))
+    if kind == "double_preposition":                            # "a noção de das Ding": the article is German
+        return bool(re.match(r"de\s+(?:das|dos)$", said, re.I) and re.match(r"\s+(?:Ding|Man|Es|Sein|Kapital|Unheimliche|Selbst|Ich)\b", after))
+    return False
+
+
 def _second_reading_explains(kind: str, text: str, a: int, b: int) -> bool:
     """The causes found in the second reading of v0.79; written after its measure, so its numbers do not count them."""
     before, said, after = text[max(0, a - 40):a], text[a:b], text[b:b + 30]
@@ -422,7 +445,7 @@ def _settled_by_the_text(found: list[dict], text: str) -> list[dict]:
             continue
         if kind == "typo" and not typos.holds(text, a, b, _A_WHOLE_TEXT):
             continue
-        if _second_reading_explains(kind, text, a, b) or _an_article_explains(kind, text, a, b):
+        if _second_reading_explains(kind, text, a, b) or _an_article_explains(kind, text, a, b) or _the_sentence_explains(kind, text, a, b):
             continue
         if kind in ("accent_in_context", "missing_accent", "esta_estar", "typo") and _old_quotation(text, a):
             continue
@@ -758,12 +781,12 @@ _SINGULAR_GROUP = re.compile(r"\s+(?:a\s+(?!respeito\b|partir\b)|uma?\s+(?!s[ée
 # What is a slip today and was how one wrote before the reforms
 _OF_OLD_BOOKS = frozenset({"fixed_expression", "tras_traz", "word_division", "word_form", "male_crase", "why_form", "onde_aonde", "look_alike", "singular_accent",
                            "near_word", "connective", "haver_modal", "verb_first", "number_noun",
-                           "written_apart", "old_hyphen", "old_accent", "article_gender", "typo", "pronoun_place", "self_agreement", "subject_comma", "half_adverb", "time_where", "singular_crase", "tampouco", "long_participle", "thousand_gender", "subjunctive", "relative_preposition", "whose_alone", "same_plural", "clitic_hyphen"})
+                           "written_apart", "old_hyphen", "old_accent", "article_gender", "typo", "lost_r", "pronoun_place", "self_agreement", "subject_comma", "half_adverb", "time_where", "singular_crase", "tampouco", "long_participle", "thousand_gender", "subjunctive", "relative_preposition", "whose_alone", "same_plural", "clitic_hyphen"})
 
 
 # v0.70: the forms of these kinds are read by ``compare`` before anybody sees them. Mending the reading case by case left one form in
 # 7,400 that ``compare`` took for another number, another name or a path ("semi-duplicados", "pré-/pós processador")
-_READ_BEFORE_OFFERING = frozenset({"written_apart", "old_hyphen", "old_accent", "article_gender", "typo", "pronoun_place", "verb_form", "subject_verb", "self_agreement", "pleonasm", "subject_comma",
+_READ_BEFORE_OFFERING = frozenset({"written_apart", "old_hyphen", "old_accent", "article_gender", "typo", "lost_r", "pronoun_place", "verb_form", "subject_verb", "self_agreement", "pleonasm", "subject_comma",
                                   "singular_crase", "distance_a", "tampouco", "long_participle",
                                   "owner_number", "bastante_plural", "thousand_gender", "subjunctive",
                                   "relative_preposition", "vir_form", "same_plural", "whose_alone", "sent_plural", "clitic_hyphen"})
@@ -1567,7 +1590,7 @@ def _listed_slips(c: _Reading) -> None:
     """The slips each lexicon module knows, one sentence at a time."""
     s, text = c.s, c.text
     older = (*slips.find(s.text), *mixups.find(s.text), *forms.find(s.text), *nearwords.find(s.text), *hyphens.find(s.text), *placement.find(s.text), *commas.find(s.text), *usage.find(s.text), *crase.find(s.text), *concord.find(s.text), *govern.find(s.text))
-    new = [found for found in (*everyday.find(s.text), *hurried.find(s.text), *spoken.find(s.text), *agreement.find(s.text), *oldaccent.find(s.text), *nounsgender.find(s.text), *typos.find(s.text)) if found not in older]
+    new = [found for found in (*everyday.find(s.text), *hurried.find(s.text), *spoken.find(s.text), *agreement.find(s.text), *loose.find(s.text), *oldaccent.find(s.text), *nounsgender.find(s.text), *typos.find(s.text)) if found not in older]
     for kind, start, end, message, fix in (*older, *new):
         if kind in _OF_OLD_BOOKS and _old_spelling_near(text, s.start + start) or (kind, start, end, message, fix) in new and oldspelling.old_book_near(text, s.start + start):
             continue                                                    # "afim de ver", "olhou para traz": how old books wrote them

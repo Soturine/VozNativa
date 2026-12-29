@@ -72,7 +72,7 @@ _SET = [(signs, re.compile(p, re.I), fix) for signs, p, fix in (
 )]
 # "Sócio-fundador" is a partner who founded; "socioeconômico" is one word
 _OF_SOCIETY = re.compile(r"(?:econ|polít|polit|cultur|hist|ambient|educa|psic|demogr|linguí|técnic|espaci|jur|biol|geogr|emocion|afetiv|profission|relig|comunit)")
-_NOT_AFTER_POS = frozenset("primeiro segundo terceiro primeira segunda terceira todas todos três dois quatro conceito conceitos".split())
+_NOT_AFTER_POS = frozenset("idade primeiro segundo terceiro primeira segunda terceira todas todos três dois quatro conceito conceitos".split())
 # "Re-formada" is formed again, and "reformada" is another thing; the lottery is "Mega-Sena"
 _ANOTHER_THING = re.compile(r"sub-zero|re-(?:form|cri|conhe|lembr|produ|present|solv|cort|ver|cobr|mover|part)|mega-sena|termo-chave|infra-red\b|re-volta\b|co-(?:mandante|missão|incid|aç(?:ão|ões)$)")
 PREFIXES = frozenset((*_PREFIXES, "sócio", "aero", "agro", "eletro", "foto", "geo", "psico", "radio", "termo", "vídeo", "video", "bio", "moto"))
