@@ -61,3 +61,22 @@ Leio também os avisos nos 40 arquivos Word públicos da [v0.99](../v0.99/PLAN.m
 - Quem lê é quem escreveu as regras.
 - As leituras são de texto **já revisado**, onde quase não há descuido. Em texto que ninguém revisou, cerca de 1% dos avisos foram falsos, de qualquer tipo.
 - `firm` não quer dizer certo. Quer dizer que o tipo errou pouco até aqui.
+
+## Resultado da segunda leitura: arquivos Word públicos
+
+40 arquivos, 225.320 palavras, 56 avisos, todos lidos.
+
+| | Falsos |
+|---|---:|
+| `repeated_sentence` | 30 de 30 |
+| todos os outros tipos | **0 de 26** |
+
+**A frase repetida errou sempre.** São formulários e modelos, em que a mesma instrução volta em cada parte. Depois da leitura, o programa passou a dar **um** aviso só quando quatro ou mais passagens se repetem, com o lugar das outras em `others`. Nos mesmos arquivos, os 30 viram 7. Isso não é medida nova.
+
+Também corrigi dois avisos falsos de digitação achados em outros textos: palavra dentro de endereço de internet ("curva+de+uma+substncia") e "quinato", termo da química.
+
+A conferência dos 180 artigos usa o código de antes dessas correções, o commit `695fcd9`.
+
+### Com o agente
+
+Quatro sessões, duas com a Skill da v0.99 e duas com a nova, no mesmo trecho inventado: 6 descuidos e 3 frases certas em que o programa ainda erra. As quatro acharam os 6 e não corrigiram nenhuma das 3. **Em trecho curto, `trust` não fez diferença**: três das quatro nem rodaram o `diagnose`. A utilidade em texto longo não foi medida com agente.

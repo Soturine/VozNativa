@@ -669,7 +669,14 @@ def _repeated_sentences(text: str, entries: list, artistic: bool) -> list[dict]:
                           "none" if artistic else "redundancy", "preserve" if artistic else "suggest"))
             again = (n + 1, seen[key] + 1, out[-1])
         seen.setdefault(key, n)
+    if len(out) >= _A_FORM and not artistic:                    # v0.100: a form gives the same instruction in each of its parts: one warning, and where the others are
+        first, *others = out
+        return [{**first, "message": f"{len(out)} passages appear twice: a form that repeats its instructions, or a part that was pasted twice",
+                 "others": [[d["start"], d["end"]] for d in others]}]
     return out
+
+
+_A_FORM = 4
 
 
 def diagnose(text: str, context: dict | None = None, facts: list[str] | None = None) -> dict:

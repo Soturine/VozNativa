@@ -38,5 +38,30 @@ class Trust(unittest.TestCase):
         self.assertEqual(sum(wrong for wrong, _ in RECORD["types"].values()), sum(r["wrong"] for r in RECORD["readings"]))
 
 
+class WhatTheReadingsShowed(unittest.TestCase):
+    PARTS = ("Data da busca", "Quem fez", "Limites", "Resultado")
+    ASKS = ("Escreva aqui o dia em que a rede foi lançada ao rio.", "Escreva aqui o nome da pessoa que contou os peixes do barco.",
+            "Diga aqui quais trechos do rio ficaram de fora da contagem deste mês.", "Anote aqui o peso de cada caixa que chegou ao porto da vila.")
+
+    def repeated(self, text):
+        return [d for d in diagnose(text)["diagnostics"] if d["type"] == "repeated_sentence"]
+
+    def test_a_form_is_said_once(self):
+        block = "\n\n".join(f"{part}\n\n{asks}" for part, asks in zip(self.PARTS, self.ASKS))
+        found = self.repeated("\n\n".join(f"Barco {n}\n\n{block}" for n in ("azul", "verde", "branco")))
+        self.assertEqual(len(found), 1)
+        self.assertGreaterEqual(len(found[0]["others"]), 3)
+
+    def test_a_sentence_pasted_twice_is_still_said(self):
+        found = self.repeated(f"{self.ASKS[1]} A maré subiu cedo. {self.ASKS[1]}")
+        self.assertEqual(len(found), 1)
+        self.assertNotIn("others", found[0])
+
+    def test_an_address_and_a_term(self):
+        kinds = [d["type"] for d in diagnose("O arquivo está em curva+de+uma+substncia+em+solução. A enzima é a quinato transferase.")["diagnostics"]]
+        self.assertNotIn("typo", kinds)
+        self.assertIn("typo", [d["type"] for d in diagnose("A substncia foi diluída em água.")["diagnostics"]])
+
+
 if __name__ == "__main__":
     unittest.main()

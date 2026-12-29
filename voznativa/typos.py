@@ -17,7 +17,7 @@ from pathlib import Path
 
 from . import oldspelling, spelling
 
-_WORD = re.compile(r"(?<![\w./\\@#$%&=_'’`<\]-])[a-zà-ü]{5,}(?![\w/\\@(_='’`>-]|\.\w|:\w)")
+_WORD = re.compile(r"(?<![\w./\\@#$%&=+_'’`<\]-])[a-zà-ü]{5,}(?![\w/\\@(_=+'’`>-]|\.\w|:\w)")
 _LETTERS = "abcdefghijklmnopqrstuvwxyz"
 # "Exibilo", "listalos": the pronoun lost its hyphen, and the word one letter away ("exibido") is another
 _GLUED = re.compile(r"[aeiáêé]l[oa]s?$|[aeo]rse$|[aei]ndo(?:me|se|lhe)$")
@@ -25,7 +25,7 @@ _GLUED = re.compile(r"[aeiáêé]l[oa]s?$|[aeo]rse$|[aei]ndo(?:me|se|lhe)$")
 _FOREIGN = re.compile(r"(?:ci[oó]n|mient[oa]s?|iend[oa]|aciones|[aeiou]ble[s]?|tions?|ings?|ity|ness|ment|ould|ght|eux|ique|ette|zione|[bcdfgjkpqtvwxyh])$|[wk]|[^s]sh|th|ph|y|ñ|oo|ee|ck|uo|ue[bcdlnrstv]|ie[nrst][toa]")
 _VOWELS = "aeiou"
 # Not words, and the word meant is two letters away: the nearest one would be another ("implentar": "implementar", not "implantar")
-_UNSURE = frozenset("crístico crística crísticos crísticas minahs freiado freiada implentar implentado implentada implentados implentadas implentando simplicada simplicado desabiltada desabiltado reposicoes contectar contectado deserealização parametos paramentos caractér reuniã contúdo contúdos".split())
+_UNSURE = frozenset("quinato quinatos crístico crística crísticos crísticas minahs freiado freiada implentar implentado implentada implentados implentadas implentando simplicada simplicado desabiltada desabiltado reposicoes contectar contectado deserealização parametos paramentos caractér reuniã contúdo contúdos".split())
 _OF_THE_NOUN = re.compile(r"[áéíóúâêô][a-z]{1,2}ic[ao]s?$|[áéíóúâêô]g?ic[ao]s?$")    # "dicotômica" is of "dicotomia"
 _PORTUGAL_CC = re.compile("c(?=[çt]|ci)")                                                # "direccionar", "sintáctica": Portugal before 2009
 _ACCENTED = re.compile("[áàâãéêíóôõú]")
