@@ -34,6 +34,21 @@ Dez perguntas novas, escritas antes de qualquer sessão, sobre as provas que ent
 5. Os relatórios em JSON continuam iguais para as provas que já existiam, salvo o peso oficial, que passa a aparecer em cada critério.
 6. A suíte inteira passa.
 
+## Resultado: passou
+
+| critério | limite | medido |
+|---|---|---|
+| 1. sessões com a Skill que consultam a ferramenta | 90% | **30 de 30** |
+| 2. respostas certas com a Skill | 80%, e mais que sem ela | **30 de 30**; sem ela, 6 de 30 |
+| 3. respostas com a Skill que inventam regra | no máximo 1 | **1**: "só uma palavra basta", sobre palavrão na UERJ 2027 |
+| 4. cada edição responde pelo seu ano | teste automático | passa |
+| 5. relatórios em JSON iguais, salvo o peso oficial | iguais | em 20 consultas, só a da Unicamp 2027 muda: é o conserto descrito acima |
+| 6. suíte inteira | passa | passa |
+
+**Uma medida que o plano não previa.** Nas sessões sem a Skill, a busca na web estava bloqueada, e 17 das 30 tentaram usá-la. Comparar com um agente sem internet favorece a Skill. Repeti as dez perguntas sem a Skill e com a web liberada: **14 de 30** certas, contando como certas as que acertam com ressalva. Essas eu li sabendo de onde vinham.
+
+A leitura cega também não foi perfeita: as respostas com a Skill citam o documento, e isso as denuncia.
+
 ## O que isso não prova
 
 As regras foram resumidas por mim, e ninguém de fora conferiu. Dez perguntas são poucas. Saber a regra não melhora a redação.

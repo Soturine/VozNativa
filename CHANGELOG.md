@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.84.0rc1 — release candidate (2026-12-29; not on PyPI)
+
+Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.84/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
+
+### Added
+- Official essay rules, by exam and year: Unesp 2024 to 2026, UERJ and UFRGS 2025 to 2027, UFSC 2026 and 2027, UnB and UFMS 2027, the second phase of the bar exam (OAB, 46th to 48th), and the written exams of CPNU 2, of the Câmara dos Deputados police and of the Fundação Florestal.
+- `standards list --plain`: which exams and years are registered, in a few lines.
+- `rubric --plain`: what gets a zero, what costs points and what only a reader can judge, on one page.
+- `weight` in each criterion of the `rubric` JSON: the official weight, when the document gives one.
+
+### Fixed
+- `rubric --event-year 2027` for Unicamp answered that no rule was registered. A document without a year of its own now names the years an official source uses it in (`event_years`).
+
+### Measured
+- Ten new questions, three times each, same agent: 30 of 30 right with the Skill, 14 of 30 without it and with web search, 6 of 30 with neither.
+- The 0.81 table (8 against 17 of 18) compared with an agent that could not search the web, and did not say so. It does now.
+
+### Known limits
+- The questions are about registered documents. For any other exam or year the program says it has no rule.
+- The rules are shown in English, as they were registered.
+
 ## 0.83.0rc1 — release candidate (2026-12-29; not on PyPI)
 
 Release candidate, not stable: blind human review and an independent holdout remain for 1.0. Queue in `docs/releases/v0.83/EXECUTION_STATE.md`, plan and results in `PLAN.md` and `AUDIT.md`, the cumulative promise matrix in `PROMISE_MATRIX.md`.
