@@ -141,10 +141,11 @@ class Forms(unittest.TestCase):
                 self.assertEqual(text, proofread(text, report, "PROOFREAD")["text"])
 
     def test_the_form_offered_is_accepted_by_compare(self):
-        for text, (_, wrong, fix) in FOUND.items():
-            if fix:
-                with self.subTest(text):
-                    self.assertNotEqual("fail", compare(text, text.replace(wrong, fix, 1))["status"])
+        offered = [(text, wrong, fix) for text, (_, wrong, fix) in FOUND.items() if fix]
+        self.assertTrue(offered)
+        for text, wrong, fix in offered:
+            with self.subTest(text):
+                self.assertNotEqual("fail", compare(text, text.replace(wrong, fix, 1))["status"])
 
 
 class WhatCompareReads(unittest.TestCase):

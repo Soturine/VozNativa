@@ -21,6 +21,7 @@ from decimal import ROUND_FLOOR, ROUND_HALF_UP, Decimal, InvalidOperation
 from functools import lru_cache
 from pathlib import Path
 
+from . import allegations
 from . import hyphens
 from . import ledger as ledger_mod
 from . import morph
@@ -113,6 +114,7 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = (), omis
     issues += _polarity_issues(src, out, alignment)
     issues += _opposite_issues(src, out, alignment, issues)
     issues += _attribution_issues(src, out)
+    issues += _allegation_issues(src, out, alignment)
     issues += _coverage_issues(src, out)
     issues += _omitted_clause_issues(src, out, alignment, issues)
     issues += _length_issues(original, candidate)
@@ -142,6 +144,8 @@ def compare(original: str, candidate: str, protect: list[str] | tuple = (), omis
     unread = [p for p in otherlanguage.passages(original) if len(p.split()) > 5] if omission_allowed else []
     if sum(len(p.split()) for p in unread) >= 20:                # v0.56: only the dates, amounts and denials of these were read
         report["other_language"] = unread
+    if omission_allowed and (told := allegations.open_claims([e.sentence.text for e in src.entries], candidate)):
+        report["open_claims"] = told                            # v0.82: suspicions and accusations a summary may tell as facts; whoever reads decides
     return report
 
 
@@ -2924,6 +2928,30 @@ def _opposite_issues(src, out, alignment, issues) -> list[dict]:
                              location={"source_sentence": texts[i], "candidate_sentence": text}) for before, after in pairs]
             if pairs:
                 break
+    return found
+
+
+def _allegation_issues(src, out, alignment) -> list[dict]:
+    """v0.82: a person the original only accuses is called guilty, condemned or a criminal."""
+    texts = [e.sentence.text for e in src.entries]
+    source = allegations.Source(texts)
+    if not source.open:
+        return []
+    paired: dict[int, set[int]] = {}
+    for i, j, _ in alignment:
+        if j is not None:
+            paired.setdefault(j, set()).add(i)
+    written, stems, found = set(texts), [set(content_stems(t)) for t in texts], []
+    for j, entry in enumerate(out.entries):
+        text = entry.sentence.text
+        if text in written:
+            continue
+        mine = set(content_stems(text))
+        near = paired.get(j, set()) | {i for i, those in enumerate(stems) if len(mine & those) >= 2}
+        if said := source.called_guilty(text, near):
+            severity, i, before, after = said
+            found.append(_issue("accusation_settled", severity, f"'{before}' of the original became '{after}'", before=before, after=after,
+                                location={"source_sentence": texts[i], "candidate_sentence": text}))
     return found
 
 

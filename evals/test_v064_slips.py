@@ -58,11 +58,12 @@ class Slips(unittest.TestCase):
                 self.assertEqual(text, proofread(text, report, "PROOFREAD")["text"])
 
     def test_the_text_with_the_form_offered_passes_the_comparison(self):
-        for text, (_, wrong, fix) in FOUND.items():
-            if fix:
-                with self.subTest(text):
-                    at = diagnose(text)["diagnostics"][0]
-                    self.assertNotEqual("fail", compare(text, text[:at["start"]] + fix + text[at["end"]:])["status"])
+        offered = {text: fix for text, (_, _, fix) in FOUND.items() if fix}
+        self.assertTrue(offered)
+        for text, fix in offered.items():
+            with self.subTest(text):
+                at = diagnose(text)["diagnostics"][0]
+                self.assertNotEqual("fail", compare(text, text[:at["start"]] + fix + text[at["end"]:])["status"])
 
     def test_inside_a_quotation_the_suggestion_says_it_stays(self):
         for text in ("O vizinho disse: “os barcos tem dono e nome”, e saiu.", "O cartaz dizia “fechado devido o temporal da noite”, em vermelho."):

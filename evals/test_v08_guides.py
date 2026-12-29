@@ -61,7 +61,9 @@ class Guides(unittest.TestCase):
 
     def test_every_guide_is_linked_from_the_docs_home(self):
         home = (ROOT / "docs" / "README.md").read_text(encoding="utf-8")
-        for guide in sorted(GUIDE.glob("*.md")):
+        guides = sorted(GUIDE.glob("*.md"))
+        self.assertTrue(guides)
+        for guide in guides:
             self.assertIn(f"guide/{guide.name}", home, guide.name)
 
 

@@ -66,9 +66,10 @@ class ThePage(unittest.TestCase):
         report = compare(SOURCE, candidate)
         from voznativa.plain import _what
         said = page(report)
-        for issue in report["issues"]:
-            if issue["severity"] != "info":
-                self.assertIn(_what(issue) if issue["code"] not in ("span_missing", "span_added", "span_repeated") else issue["text"], said)
+        loud = [issue for issue in report["issues"] if issue["severity"] != "info"]
+        self.assertGreaterEqual(len(loud), 5)
+        for issue in loud:
+            self.assertIn(_what(issue) if issue["code"] not in ("span_missing", "span_added", "span_repeated") else issue["text"], said)
 
     def test_the_words_are_not_the_tool_s(self):
         for candidate in (SOURCE.replace("9h", "10h"), "O viveiro vendeu 70 vasos, e a feira não abre.", SOURCE.replace("doou", "entregou"), SOURCE):
