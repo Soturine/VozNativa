@@ -91,3 +91,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 - 29/12/2026: rodada aberta a partir de `main` em `a27a9e8`.
 - 29/12/2026: primeira leitura: 6,9% de falsos, e o aviso de plural reprovou.
 - 29/12/2026: segunda leitura: 6,1% de falsos, todos os critérios passaram.
+- 29/12/2026: CI manual [#213](https://github.com/Soturine/VozNativa/actions/runs/52505601794) sobre `95c3ee3`: 8 de 8. Suíte local: 2578 passaram, 4 puladas, nenhuma falha.
