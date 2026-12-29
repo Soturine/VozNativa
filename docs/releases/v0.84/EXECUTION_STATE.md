@@ -80,3 +80,4 @@ Os da [v0.22](../v0.22/EXECUTION_STATE.md#estados).
 
 - 29/12/2026: rodada aberta em cima da v0.83, e junta com a `main` em `a9af1cf`.
 - 29/12/2026: conferência: 30 de 30 respostas certas com a Skill, 14 de 30 sem ela e com web, 6 de 30 sem nenhuma das duas; passou.
+- 29/12/2026: CI manual [#206](https://github.com/Soturine/VozNativa/actions/runs/52448683696) sobre `c0c8847`: 8 de 8. Suíte local: 2.544 passaram, 4 puladas, nenhuma falha.
