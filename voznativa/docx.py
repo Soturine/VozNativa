@@ -402,7 +402,7 @@ def _other_parts(path: Path) -> tuple[list[dict], dict[str, str]]:
     that declares a DTD or is too large is not parsed and is returned with the reason."""
     elements, refused = [], {}
     with _open_package(path) as z:
-        types = _content_types(z)
+        types, notes = _content_types(z), _notes(z)
         for name in sorted(n for n in z.namelist() if n.endswith(".xml") and _text_kind(n, types)):
             if z.getinfo(name).file_size > MAX_DOCUMENT_BYTES:
                 refused[name] = f"larger than {MAX_DOCUMENT_BYTES} bytes uncompressed (not parsed)"
@@ -416,6 +416,12 @@ def _other_parts(path: Path) -> tuple[list[dict], dict[str, str]]:
                 continue
             stem = name.removeprefix("word/").removesuffix(".xml")
             kind = _text_kind(name, types)
+            if name in notes:
+                for pid, span in _note_spans(name, xml).items():
+                    xml_p = xml[span["start"]:span["end"]]
+                    info = _analyse(xml_p)
+                    elements.append({"id": pid, "part": name, "kind": kind, "text": info["text"], **_what_may_change(xml_p, info, span)})
+                continue
             texts = [unescape("".join(t.group(1) or "" for t in _TEXT.finditer(xml_p)), {"&quot;": '"', "&apos;": "'"})
                      for xml_p in re.findall(r"<w:p[\s>].*?</w:p>", xml, re.S)]
             for n, text in enumerate(t for t in texts if t.strip()):
@@ -429,7 +435,7 @@ def _read_other_parts(coverage: dict, refused: dict[str, str]) -> dict:
     with its reason. The other limits (tracked deletions, text boxes, visual content) are unchanged."""
     readable = {p["part"] for p in coverage["parts"]
                 if p["part"] != DOCUMENT and p.get("kind") not in (None, "other") and p["part"] not in refused}
-    parts = [dict(p, read=True, read_only=True) if p["part"] in readable else p for p in coverage["parts"]]
+    parts = [dict(p, read=True, read_only=p.get("kind") not in _NOTES) if p["part"] in readable else p for p in coverage["parts"]]
     kept = [n for n in coverage["not_read"] if n.split(": ", 1)[0] not in readable | set(refused)]
     not_read = [f"{name}: {why}" for name, why in sorted(refused.items())] + kept
     return dict(coverage, parts=parts, not_read=not_read,
@@ -446,18 +452,10 @@ def extract(path: str | Path, other_parts: bool = False) -> dict:
     for n, span in enumerate(_paragraph_spans(xml)):
         xml_p = xml[span["start"]:span["end"]]
         info = _analyse(xml_p)
-        reasons = list(info["reasons"])
-        if span["nested"]:
-            reasons.append("nested paragraphs")
-        if span["restored"]:
-            reasons.append(span["restored"])
         kind = ("table_cell" if span["in_table"] else
                 "heading" if info["style"] and _HEADING.match(info["style"]) else
                 "list_item" if info["numbered"] else "paragraph")
-        found = _open_pieces(xml_p, info, span) if reasons else None
-        elements.append({"id": f"p{n}", "type": kind, "style": info["style"], "text": info["text"],
-                         "editable": not reasons, "protected_reasons": sorted(set(reasons)),
-                         **({"in_place": True, "fixed": docx_inplace.fixed_text(found)} if found else {}),
+        elements.append({"id": f"p{n}", "type": kind, "style": info["style"], "text": info["text"], **_what_may_change(xml_p, info, span),
                          "sha256": _sha(xml_p)})
     coverage, risks = _package_report(path, xml)
     extra = {}
@@ -476,6 +474,45 @@ def extract(path: str | Path, other_parts: bool = False) -> dict:
                         "protected": sum(not e["editable"] for e in elements)}}
 
 
+def _what_may_change(xml_p: str, info: dict, span: dict) -> dict:
+    reasons = list(info["reasons"])
+    if span["nested"]:
+        reasons.append("nested paragraphs")
+    if span["restored"]:
+        reasons.append(span["restored"])
+    found = _open_pieces(xml_p, info, span) if reasons else None
+    return {"editable": not reasons, "protected_reasons": sorted(set(reasons)),
+            **({"in_place": True, "fixed": docx_inplace.fixed_text(found)} if found else {})}
+
+
+# v0.101: the text of a note is corrected as the text of the body is, with the same proof. Headers, footers, comments and building blocks stay read only.
+_NOTES = ("footnote", "endnote")
+
+
+def _notes(z: zipfile.ZipFile) -> dict[str, str]:
+    """The parts that hold notes and can be written: UTF-8, of a fair size, with no DTD."""
+    types, out = _content_types(z), {}
+    for name in sorted(n for n in z.namelist() if n.endswith(".xml") and _text_kind(n, types) in _NOTES):
+        if z.getinfo(name).file_size <= MAX_DOCUMENT_BYTES:
+            try:
+                xml = z.read(name).decode("utf-8")
+            except UnicodeDecodeError:
+                continue
+            if not re.search(r"<!DOCTYPE|<!ENTITY", xml, re.I):
+                out[name] = xml
+    return out
+
+
+def _stem(part: str) -> str:
+    return part.removeprefix("word/").removesuffix(".xml")
+
+
+def _note_spans(part: str, xml: str) -> dict[str, dict]:
+    """id -> place of each paragraph with text of a part of notes; the ids are those of ``extract(other_parts=True)``."""
+    with_text = [s for s in _paragraph_spans(xml) if "".join(t.group(1) or "" for t in _TEXT.finditer(xml[s["start"]:s["end"]])).strip()]
+    return {f"{_stem(part)}:p{n}": s for n, s in enumerate(with_text)}
+
+
 def _open_pieces(xml_p: str, info: dict, span: dict) -> list[dict] | None:
     """The pieces of a protected paragraph that takes a correction in place, or ``None``."""
     if span["nested"] or span["restored"] or not info["text"].strip():
@@ -486,6 +523,10 @@ def _open_pieces(xml_p: str, info: dict, span: dict) -> list[dict] | None:
 
 
 def _new_paragraph(xml_p: str, info: dict, text: str) -> str:
+    try:                                   # v0.101: only the letters that changed, as in a paragraph with formatting; runs side by side stay as they were
+        return docx_inplace.edit(xml_p, text)
+    except docx_inplace.InPlaceError:
+        pass
     open_tag = _PARAGRAPH_OPEN.match(xml_p).group(0)
     attr = ' xml:space="preserve"' if text != text.strip() or "  " in text else ""
     run = f"<w:r>{info['first_rpr']}<w:t{attr}>{escape(text)}</w:t></w:r>"
@@ -507,21 +548,28 @@ def apply(source: str | Path, edits: dict[str, str], output: str | Path, overwri
     if any(n.startswith("_xmlsignatures/") for n in names):
         raise DocxError(f"{source.name} carries a digital signature: any edit invalidates it, so no copy is "
                         "written. Ask for a review report instead, or remove the signature in Word first")
-    spans = _paragraph_spans(xml)
-    by_id = {f"p{n}": s for n, s in enumerate(spans)}
-    replaced = []
+    texts = {DOCUMENT: xml}
+    if any(isinstance(pid, str) and ":" in pid for pid in edits):
+        with _open_package(source) as z:
+            texts.update(_notes(z))
+    by_id = _places(texts)
+    replaced: list[tuple[str, int, int, str, str]] = []
+    dropped: dict[str, list[str]] = {}
     for pid, text in edits.items():
         if pid not in by_id:
-            raise DocxError(f"unknown element {pid}")
+            raise DocxError(f"unknown element {pid}" + (": headers, footers and comments are read only" if ":" in str(pid) else ""))
         if not isinstance(text, str) or not text.strip() or "\n" in text or "\r" in text:
             raise DocxError(f"{pid}: the new text must be one non-empty line (a paragraph)")
-        span = by_id[pid]
-        xml_p = xml[span["start"]:span["end"]]
+        part, span = by_id[pid]
+        xml_p = texts[part][span["start"]:span["end"]]
         info = _analyse(xml_p)
         if info["reasons"] and _open_pieces(xml_p, info, span):
             if text != info["text"]:
                 try:
-                    replaced.append((span["start"], span["end"], docx_inplace.edit(xml_p, text), pid))
+                    lost: list[str] = []
+                    replaced.append((part, span["start"], span["end"], docx_inplace.edit(xml_p, text, lost), pid))
+                    if lost:
+                        dropped[pid] = lost
                 except docx_inplace.InPlaceError as error:
                     raise DocxError(f"{pid}: {error}") from None
             continue
@@ -529,14 +577,16 @@ def apply(source: str | Path, edits: dict[str, str], output: str | Path, overwri
             why = info["reasons"] or (["nested paragraphs"] if span["nested"] else [span["restored"]])
             raise DocxError(f"{pid} is protected ({', '.join(why)})")
         if text != info["text"]:
-            replaced.append((span["start"], span["end"], _new_paragraph(xml_p, info, text), pid))
-    new_xml = xml
-    for start, end, new, _ in sorted(replaced, reverse=True):
-        new_xml = new_xml[:start] + new + new_xml[end:]
-    try:
-        ElementTree.fromstring(new_xml.encode("utf-8"))
-    except ElementTree.ParseError as error:          # pragma: no cover - escape() makes this unreachable
-        raise DocxError(f"the edited document.xml is not well-formed: {error}") from None
+            replaced.append((part, span["start"], span["end"], _new_paragraph(xml_p, info, text), pid))
+    written = {DOCUMENT: xml}
+    for part, start, end, new, _ in sorted(replaced, reverse=True):
+        before = written.get(part, texts[part])
+        written[part] = before[:start] + new + before[end:]
+    for part, new_xml in written.items():
+        try:
+            ElementTree.fromstring(new_xml.encode("utf-8"))
+        except ElementTree.ParseError as error:      # a control character in the new text
+            raise DocxError(f"the edited {part.removeprefix('word/')} is not well-formed: {error}") from None
     edited = sorted(pid for *_, pid in replaced)
     # v0.12 (D2/D3): the copy is written to a partial file next to the output, re-read from disk and checked
     # (parts, protected paragraphs, formatting, and the text of each edit) before it gets its final name. Any
@@ -547,10 +597,11 @@ def apply(source: str | Path, edits: dict[str, str], output: str | Path, overwri
     try:
         with _open_package(source) as zin, zipfile.ZipFile(tmp, "w") as zout:
             for item in zin.infolist():
-                data = new_xml.encode("utf-8") if item.filename == DOCUMENT else zin.read(item.filename)
+                data = written[item.filename].encode("utf-8") if item.filename in written else zin.read(item.filename)
                 zout.writestr(item, data, compress_type=item.compress_type)
         verified = check(source, tmp, allowed=edited)
-        read_back = {e["id"]: e["text"] for e in extract(tmp)["elements"]}
+        fresh = extract(tmp, other_parts=len(texts) > 1)
+        read_back = {e["id"]: e["text"] for e in (*fresh["elements"], *fresh.get("other_parts", []))}
         mismatched = [pid for pid in edited if read_back.get(pid) != edits[pid]]
         if verified["status"] != "PASS" or mismatched:
             raise DocxError("the written copy does not read back as planned "
@@ -564,6 +615,7 @@ def apply(source: str | Path, edits: dict[str, str], output: str | Path, overwri
         raise
     return {"output": output.name, "edited": edited,
             "unchanged_edits": sorted(set(edits) - set(edited)),
+            **({"format_dropped": dropped} if dropped else {}),
             "source_sha256": source_sha, "output_sha256": hashlib.sha256(output.read_bytes()).hexdigest(),
             "verified": verified}
 
@@ -572,30 +624,57 @@ def check(original: str | Path, candidate: str | Path, allowed: list[str] | None
     """Integrity of a rewritten copy against its original. ``allowed`` lists
     the element ids that were meant to change (default: any editable one)."""
     original, candidate = Path(original), Path(candidate)
-    problems = []
+    problems: list[str] = []
+    changed: list[str] = []
     with _open_package(original) as a, _open_package(candidate) as b:
         names_a, names_b = sorted(a.namelist()), sorted(b.namelist())
         if names_a != names_b:
             problems.append(f"parts differ: {sorted(set(names_a) ^ set(names_b))}")
+        notes_a, notes_b = _notes(a), _notes(b)
+        notes = []
         for name in sorted(set(names_a) & set(names_b)):
             if name != DOCUMENT and a.read(name) != b.read(name):
-                problems.append(f"part changed: {name}")
+                if name in notes_a and name in notes_b:
+                    notes.append(name)
+                else:
+                    problems.append(f"part changed: {name}")
         xml_a, xml_b = a.read(DOCUMENT).decode("utf-8"), b.read(DOCUMENT).decode("utf-8")
+    gaps_equal = _compare_part(DOCUMENT, xml_a, xml_b, allowed, problems, changed)
+    for name in notes:
+        gaps_equal = _compare_part(name, notes_a[name], notes_b[name], allowed, problems, changed) and gaps_equal
+    return {"kind": "voznativa.docx_check", "schema_version": SCHEMA_VERSION, "status": "PASS" if not problems else "FAIL",
+            "changed_paragraphs": changed, "parts": len(names_a), "outside_paragraphs_identical": gaps_equal,
+            "problems": problems,
+            "note": "content compared part by part; the ZIP container itself is rewritten (timestamps, compression)"}
+
+
+def _places(texts: dict[str, str]) -> dict[str, tuple[str, dict]]:
+    """id -> the part and the place of each paragraph that may be asked for."""
+    out = {f"p{n}": (DOCUMENT, s) for n, s in enumerate(_paragraph_spans(texts[DOCUMENT]))}
+    for part, xml in texts.items():
+        if part != DOCUMENT:
+            out.update({pid: (part, s) for pid, s in _note_spans(part, xml).items()})
+    return out
+
+
+def _compare_part(part: str, xml_a: str, xml_b: str, allowed: list[str] | None, problems: list[str], changed: list[str]) -> bool:
+    """Adds to ``problems`` what changed in one part and should not have, and to ``changed`` the paragraphs that did. Whether all outside the paragraphs is the same."""
+    file = part.removeprefix("word/")
     for label, xml in (("original", xml_a), ("candidate", xml_b)):
         try:
             ElementTree.fromstring(xml.encode("utf-8"))
         except ElementTree.ParseError as error:
-            problems.append(f"{label} document.xml is not well-formed: {error}")
+            problems.append(f"{label} {file} is not well-formed: {error}")
     spans_a, spans_b = _paragraph_spans(xml_a), _paragraph_spans(xml_b)
     if len(spans_a) != len(spans_b):
-        problems.append(f"paragraph count {len(spans_a)} -> {len(spans_b)}")
-    changed = []
+        problems.append(f"paragraph count {len(spans_a)} -> {len(spans_b)}" + ("" if part == DOCUMENT else f" in {file}"))
+    ids = {} if part == DOCUMENT else {s["start"]: pid for pid, s in _note_spans(part, xml_a).items()}
     gaps_equal = True
     for n, (sa, sb) in enumerate(zip(spans_a, spans_b)):
         pa, pb = xml_a[sa["start"]:sa["end"]], xml_b[sb["start"]:sb["end"]]
         if pa == pb:
             continue
-        pid = f"p{n}"
+        pid = f"p{n}" if part == DOCUMENT else ids.get(sa["start"], f"{_stem(part)}, paragraph {n}")
         changed.append(pid)
         source_info = _analyse(pa)
         candidate_info = _analyse(pb)
@@ -620,21 +699,20 @@ def check(original: str | Path, candidate: str | Path, allowed: list[str] | None
         return out + [xml[cursor:]]
     if len(spans_a) == len(spans_b) and gaps(xml_a, spans_a) != gaps(xml_b, spans_b):
         gaps_equal = False
-        problems.append("XML outside the paragraphs changed")
-    return {"kind": "voznativa.docx_check", "schema_version": SCHEMA_VERSION, "status": "PASS" if not problems else "FAIL",
-            "changed_paragraphs": changed, "parts": len(names_a), "outside_paragraphs_identical": gaps_equal,
-            "problems": problems,
-            "note": "content compared part by part; the ZIP container itself is rewritten (timestamps, compression)"}
+        problems.append("XML outside the paragraphs changed" + ("" if part == DOCUMENT else f" in {file}"))
+    return gaps_equal
 
 
 def fitting(source: str | Path, edits: dict[str, str]) -> tuple[dict[str, str], list[dict]]:
     """The edits that can be written, and those that cannot, with the reason (v0.99). ``apply`` refuses the whole set for one
     that does not fit; a rewrite of a whole document keeps those paragraphs as they were and says which."""
-    xml, _ = _read_document(Path(source))
-    spans, fit, kept = _paragraph_spans(xml), {}, []
+    texts, fit, kept = {DOCUMENT: _read_document(Path(source))[0]}, {}, []
+    with _open_package(Path(source)) as z:
+        texts.update(_notes(z))
+    places = _places(texts)
     for pid, text in edits.items():
-        span = spans[int(pid[1:])]
-        xml_p = xml[span["start"]:span["end"]]
+        part, span = places[pid]
+        xml_p = texts[part][span["start"]:span["end"]]
         info = _analyse(xml_p)
         try:
             if info["reasons"] and _open_pieces(xml_p, info, span):

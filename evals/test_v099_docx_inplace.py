@@ -88,9 +88,11 @@ class InPlace(unittest.TestCase):
         self.assertIn(run("habitats", ITALIC), docx_inplace.edit(THESIS, OLD.replace("habitat", "habitats")))
 
     def test_a_citation_and_two_formats_are_refused(self):
-        for new, said in ((OLD.replace("2020", "2021"), "(MARES, 2020)"), (OLD.replace("habitat explica o", "lugar"), "two formats")):
+        long = "<w:p>" + run("O conceito de ") + run("habitat natural", ITALIC) + run(" explica o porto da vila.") + "</w:p>"
+        for xml_p, new, said in ((THESIS, OLD.replace("2020", "2021"), "(MARES, 2020)"),
+                                 (long, "O conceito de habitat vivo-mostra o porto da vila.", "two formats")):
             with self.subTest(new), self.assertRaises(docx_inplace.InPlaceError) as error:
-                docx_inplace.edit(THESIS, new)
+                docx_inplace.edit(xml_p, new)
             self.assertIn(said, str(error.exception))
 
     def test_one_change_that_does_not_fit_leaves_the_others(self):

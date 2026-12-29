@@ -6,6 +6,7 @@ reference manager. Here only the letters that changed are written, inside the ru
 * A piece of text is **open** when its run is a direct child of the paragraph and outside a field. The text of a link and the result of a field (the citation
   that Zotero, Mendeley or Word put there) are **fixed**: a change that touches one is refused, with the piece named.
 * A change that would join two formats ("*habitus* social" for one new word) is refused too: which format the new word takes is not for the program to say.
+  v0.101: unless the word with a format of its own is gone whole; then the new words look like the rest of the paragraph, and the report says what was lost.
 * The proof is the **skeleton**: the paragraph with its open text taken out has to be the same before and after, byte by byte.
 """
 from __future__ import annotations
@@ -17,10 +18,11 @@ from xml.sax.saxutils import escape, unescape
 _TAG = re.compile(r"<(/?)([\w:]+)([^>]*?)(/?)>", re.S)
 _TOKENS = re.compile(r"\w+|\s+|[^\w\s]")
 _RPR = re.compile(r"<w:rPr>.*?</w:rPr>|<w:rPr/>", re.S)
-_NOT_A_LOOK = re.compile(r"<w:(?:lang|noProof|rFonts\s+w:hint)[^>]*/>|\s+")
+# v0.101: "bCs", "iCs" and "szCs" are for Arabic and Hebrew letters: on Portuguese text nobody sees them
+_NOT_A_LOOK = re.compile(r"<w:(?:lang|noProof|bCs|iCs|szCs|rFonts\s+w:hint)(?![A-Za-z])[^>]*/>|\s+")
 _SPACE = ' xml:space="preserve"'
 # What a paragraph may hold besides its own text. Anything else, a tab, an image, an equation, a tracked change, keeps it closed: the text read would not be all of it.
-_KNOWN = frozenset("w:p w:r w:t w:proofErr w:lastRenderedPageBreak w:hyperlink w:fldSimple w:fldChar w:fldData w:instrText w:footnoteReference w:endnoteReference "
+_KNOWN = frozenset("w:p w:r w:t w:proofErr w:lastRenderedPageBreak w:hyperlink w:fldSimple w:fldChar w:fldData w:instrText w:footnoteReference w:endnoteReference w:footnoteRef w:endnoteRef "
                    "w:bookmarkStart w:bookmarkEnd w:commentRangeStart w:commentRangeEnd w:commentReference w:annotationRef".split())
 
 
@@ -33,7 +35,7 @@ def pieces(xml_p: str) -> list[dict] | None:
     if "<!" in xml_p or "<?" in xml_p:
         return None
     out, stack, field, skip = [], [], 0, None                   # ``skip``: inside w:pPr or w:rPr, whose tags are of no concern
-    look, at = "", 0
+    look, at, notes = "", 0, 0                                    # ``notes``: how many calls of a note came before
     for m in _TAG.finditer(xml_p):
         closing, tag, attributes, alone = m[1], m[2], m[3], m[4]
         if skip:
@@ -44,17 +46,19 @@ def pieces(xml_p: str) -> list[dict] | None:
             if not closing and not alone:
                 skip = tag
             continue
-        if tag not in _KNOWN:
+        if tag not in _KNOWN and not (tag == "w:tab" and alone and at == 0):      # v0.101: a paragraph set in with the Tab key; nothing is written before it
             return None
         if closing:
             if not stack or stack.pop()[0] != tag:
                 return None
             if tag == "w:t":
                 text = unescape(xml_p[opened.end():m.start()], {"&quot;": '"', "&apos;": "'"})
-                out.append({"from": opened.start(), "to": m.end(), "open_tag": opened[0], "text": text, "at": at, "look": look,
+                out.append({"from": opened.start(), "to": m.end(), "open_tag": opened[0], "text": text, "at": at, "look": look, "notes": notes,
                             "open": field == 0 and [t for t, _ in stack] == ["w:p", "w:r"]})
                 at += len(text)
             continue
+        if tag in ("w:footnoteReference", "w:endnoteReference"):
+            notes += 1
         if tag == "w:fldChar":
             field += {"begin": 1, "end": -1}.get((re.search(r'w:fldCharType="(\w+)"', attributes) or [""] * 2)[1], 0)
             if field < 0:
@@ -135,8 +139,23 @@ def _home(found: list[dict], old: str, at: int, text: str) -> dict:
     return max(sides, key=lambda p: letters[p["look"]])
 
 
-def edit(xml_p: str, new: str) -> str:
-    """``xml_p`` with ``new`` as its text."""
+def _survivor(found: list[dict], touched: list[dict], start: int, end: int) -> dict | None:
+    """v0.101: a sentence is written again, and its word in italics is gone. The new words take the look that most of the paragraph has, when every piece of
+    another look goes away whole; a piece that would keep half of its words says that the change is not that, and there is no answer."""
+    letters: dict[str, int] = {}
+    for p in found:
+        if p["open"]:
+            letters[p["look"]] = letters.get(p["look"], 0) + len(p["text"])
+    most = max(letters, key=lambda look: letters[look])
+    for p in touched:
+        left = p["text"][:max(0, start - p["at"])] + p["text"][max(0, end - p["at"]):]
+        if p["look"] != most and left.strip():
+            return None
+    return next((p for p in touched if p["look"] == most), None)
+
+
+def edit(xml_p: str, new: str, dropped: list[str] | None = None) -> str:
+    """``xml_p`` with ``new`` as its text. ``dropped`` receives the words that had a format of their own and are not in the new text (v0.101)."""
     found = pieces(xml_p)
     if found is None or not any(p["open"] and p["text"].strip() for p in found):
         raise InPlaceError("the paragraph has nothing open to a change")
@@ -150,12 +169,19 @@ def edit(xml_p: str, new: str) -> str:
         closed = next((p for p in touched if not p["open"]), None)
         if closed:
             raise InPlaceError(f"the change touches a protected piece, a citation field or a link ('{closed['text'].strip()[:60]}'): leave that piece as it is")
+        home = touched[0]
+        if text and len({p["notes"] for p in touched}) > 1:
+            raise InPlaceError(f"the change '{old[start:end][:40]}' -> '{text[:40]}' goes over the call of a note: change each side on its own")
         if text and len({p["look"] for p in touched}) > 1:
-            raise InPlaceError(f"the change '{old[start:end][:40]}' -> '{text[:40]}' goes over two formats: change each piece on its own")
-        for n, p in enumerate(touched):
+            home = _survivor(found, touched, start, end)
+            if home is None:
+                raise InPlaceError(f"the change '{old[start:end][:40]}' -> '{text[:40]}' goes over two formats: change each piece on its own")
+            if dropped is not None:
+                dropped += [p["text"].strip() for p in touched if p["look"] != home["look"] and p["text"].strip()]
+        for p in touched:
             i = found.index(p)
             a, b = max(0, start - p["at"]), min(len(p["text"]), end - p["at"])
-            texts[i] = texts[i][:a] + (text if n == 0 else "") + texts[i][max(a, b):]
+            texts[i] = texts[i][:a] + (text if p is home else "") + texts[i][max(a, b):]
     for p, text in reversed(list(zip(found, texts))):
         if text == p["text"]:
             continue
