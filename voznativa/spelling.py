@@ -215,6 +215,8 @@ def find(text: str) -> list[tuple[str, int, int, str, str | None]]:
         genus = _A_SPECIES.search(text[max(0, m.start() - 24):m.start()])
         if genus and (genus[1] or "").lower() not in oldspelling._words() or not {"\xad", "•", "¬"}.isdisjoint((text[m.start() - 1:m.start()], text[m.end():m.end() + 1])) or text.count("`", 0, m.start()) % 2:
             continue                                            # "C. sanguinea"; a word cut at the end of a line; code
+        if text[:m.start()].endswith(("<", "</")) and re.match(r"[\s/>]", text[m.end():]):
+            continue                                            # "<video controls>", "</video>": the name of an HTML tag
         if _LATIN.search(text[max(0, m.start() - 100):m.end() + 40]) or oldspelling.was_written_so(word) and _OF_ITS_TIME.search(text[max(0, m.start() - 200):m.end() + 200]):
             continue
         if _CITED.search(text[max(0, m.start() - 14):m.start()]) or _ANOTHER_WORD.search(text[max(0, m.start() - 12):m.end()]) or word in _IN_ENGLISH_TOO and _english(text, *m.span()):
