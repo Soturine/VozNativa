@@ -228,7 +228,9 @@ def foreign_terms(text: str, genre: str) -> dict:
                          if len(terms) >= DOMAIN_EVIDENCE_TERMS and dom not in home and dom in DOMAIN_EVIDENCE_DOMAINS)
     home |= set(established)
     in_domain = [h for h in hits if h["domain"] in home]
-    out_domain = [h for h in hits if h["domain"] not in home]
+    # Code tells the domain of the text, but it is a protected value: "POST /pedidos" is never a word to replace
+    code = [m.span() for m in _CODE.finditer(text)]
+    out_domain = [h for h in hits if h["domain"] not in home and not any(s <= h["start"] < e for s, e in code)]
     return {"in_domain": in_domain, "out_of_domain": out_domain, "genre_domains": sorted(home),
             "established_by_text": established}
 
