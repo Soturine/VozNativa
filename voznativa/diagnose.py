@@ -953,6 +953,8 @@ _FRENCH_YEARS = re.compile(r"\s*(?:ans|mois|jours|heures|euros)\b")
 _MONTH_AHEAD = re.compile(r"\s*(?:º\s*)?de\s+(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\b", re.I)
 _DATE_BEHIND = re.compile(r"\d(?:º|ª)?(?:\s+de\s+[^\W\d_]+)?(?:\s+de\s+\d{4})?\s*$")
 _FROM_THE = re.compile(r"\bda\s+(?:[^\W\d_]+\s+)?\d+(?:[.,]\d+)?\s*$", re.I)
+# "resumos anteriores à 1.3.0", "da 1.2.0 à 2.0.1": the version. Not a date ("de 1.3.2024 à 5.3.2024") nor thousands ("à 1.300.000")
+_VERSION = re.compile(r"(?!\d\d?\.(?:0?[1-9]|1[0-2])\.(?:\d\d|\d{4})$)(?!\d{1,3}(?:\.\d{3})+$)\d+(?:\.\d+){2,}$")
 # A number may stand for a feminine noun left unsaid ("a carreira 784 e à 786", "promovido à 3. Liga", "vinculado à 15a. Região"). It is
 # certain only when it ends a range ("de 1912 à 1916"), carries a unit or a plural noun ("à 300 cópias"), or is a year.
 _ORDINAL_AHEAD = re.compile(r"\s*(?:ª|º(?!\s?C\b)|a\b)")
@@ -1623,7 +1625,7 @@ def _crase_without_article(c: _Reading, crase_said: set) -> None:
         if (m.group("det") or "").lower() in ("um", "uma") and _TIME_AHEAD.match(ahead):
             certain, why_not = False, "'há' for time gone by, 'a' for the rest; never 'à'"
         if m.group("num"):
-            if m.group("num") in ("0", "1") or _FRENCH_YEARS.match(ahead) or oldspelling.in_another_language(
+            if m.group("num") in ("0", "1") or _VERSION.match(m.group("num")) or _FRENCH_YEARS.match(ahead) or oldspelling.in_another_language(
                     re.findall(r"[^\W\d_]+", s.text[:m.start()])[-5:] + re.findall(r"[^\W\d_]+", ahead)[:4]):
                 continue
             if _MONTH_AHEAD.match(ahead) and not _DATE_BEHIND.search(s.text[:m.start()]):

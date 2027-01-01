@@ -10,7 +10,9 @@ from functools import lru_cache
 
 from . import oldspelling
 
-_START = r"(?:^|(?<=[.;:!?(–—\n]\s)|(?<=[.;:!?(–—\n“\"«])|(?<=,\s))"
+# A line that ends in "de" or "com" goes on in the next one ("o fator de\ntodas as pessoas precisa"): no sentence starts there
+_GOES_ON = "".join(rf"(?<!\s{word}\n)" for word in "de do da dos das em no na nos nas com para por pelo pela sobre entre sem".split())
+_START = rf"(?:^|(?<=[.;:!?(–—\n]\s)|(?<=[.;:!?(–—\n“\"«])|(?<=,\s)){_GOES_ON}"
 _STILL = re.compile(r"(?<![\w-])(?P<at>ainda (?-i:sim|SIM))\b(?!\s*[,.;:!?…\"”)]|\s*$)", re.I)
 
 # "existe a séculos", "a algum tempo": time gone by. Not "de meses a anos", "a dias da prova", "a anos-luz", "de tempos a tempos"
